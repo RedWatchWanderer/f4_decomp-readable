@@ -344,7 +344,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -448,7 +448,7 @@ bool TESLandTexture::Load(TESFile* apFile)
     do {
         switch (apFile->GetTESChunk()) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope editorScope(0x62);
@@ -518,16 +518,16 @@ void BGSTextureSet_QueueTextureSet(TESLandTexture_QueueTexture_Object* object, v
 // Reasoned: forwards to the object at 0x20 (with the flag set) when there is one.
 struct TESLandTexture_QueueTexture_Owner
 {
-    void TESLandTexture_QueueTexture(void* a, void* b);
+    void TESLandTexture_QueueTexture(void* aePriority, void* apParent);
 
     uint8_t               unk00[0x20];
     TESLandTexture_QueueTexture_Object* pTextureSet; // 0x20
 };
 
-void TESLandTexture_QueueTexture_Owner::TESLandTexture_QueueTexture(void* a, void* b)
+void TESLandTexture_QueueTexture_Owner::TESLandTexture_QueueTexture(void* aePriority, void* apParent)
 {
     if (pTextureSet)
-        BGSTextureSet_QueueTextureSet(pTextureSet, a, b, true);
+        BGSTextureSet_QueueTextureSet(pTextureSet, aePriority, apParent, true);
 }
 
 // @f4 0x1403ab480  shared/tesforms/world/TESLandTexture.cpp:273
@@ -797,9 +797,9 @@ void TESLandTexture::SetSpecularExponent(bool acVal) { cSpecularExponent = acVal
 
 // @f4 0x1403ab730  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESLandTexture_lambda_34f346f2_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESLandTexture_lambda_34f346f2_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

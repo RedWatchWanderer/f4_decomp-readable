@@ -214,7 +214,7 @@ struct PathFollowerStateUpdateData {
 
 // src: RTTI (slot 1 of PathFollowerStatePlayIdle's vtable). Steps the idle
 // state: 5 moves to 3; 3 waits while the context's idle still plays, then moves to 2; 2 reports 1.
-int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFollowerStateUpdateData* context)
+int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFollowerStateUpdateData* arData)
 {
     switch (follower->eState) {
     case PathFollowerStatePlayIdle::STATE_IDLE:
@@ -224,8 +224,8 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFo
     case PathFollowerStatePlayIdle::STATE_DONE:
         return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_DONE;
     case PathFollowerStatePlayIdle::STATE_PLAYED:
-        if (context->pRegisterInterface) {
-            PlayIdleInterface* pselectIdle = context->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
+        if (arData->pRegisterInterface) {
+            PlayIdleInterface* pselectIdle = arData->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
             if (pselectIdle && pselectIdle->IsPlaying()) {
                 return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_CONTINUE;
             }
@@ -286,25 +286,25 @@ struct PathFollowerStatePlayIdle
 
 struct BSPathingStreamRead
 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(uint32_t* value);
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
     virtual void DoRead(bool* needed);
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
+    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual bool DoRead(float &) = 0;
+    virtual bool DoRead(BSFixedString &) = 0;
     virtual void unk58();
     virtual void DoReadNumericID(void* data);
 };
 
-void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPathingStreamRead* source)
+void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPathingStreamRead* arStream)
 {
     bool needed = false;
-    source->DoRead(&needed);
+    arStream->DoRead(&needed);
     if (needed) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -318,10 +318,10 @@ void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPat
             target->spIdleData = fresh;
             BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
         }
-        source->DoReadNumericID(&target->spIdleData->IdleData_IdleFormID);
+        arStream->DoReadNumericID(&target->spIdleData->IdleData_IdleFormID);
     }
     uint32_t value;
-    source->unk20(&value);
+    arStream->DoRead(&value);
     target->eState = value;
 }
 }   // namespace ns_PathFollowerStatePlayIdle_LoadGame

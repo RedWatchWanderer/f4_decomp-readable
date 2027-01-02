@@ -139,12 +139,12 @@ struct Elem {
 struct Container {
     uint64_t pScrapHeap;
     Elem** pBuffer;
-    void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItems(uint32_t startIdx, uint32_t count);
+    void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount);
 };
 
-void Container::BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItems(uint32_t startIdx, uint32_t count) {
-    Elem** p = pBuffer + startIdx;
-    for (uint32_t i = 0; i < count; ++i) {
+void Container::BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount) {
+    Elem** p = pBuffer + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         Elem* obj = p[i];
         if (obj) {
             NiRef* r = &obj->ref;
@@ -204,11 +204,11 @@ TESObjectWEAP* TESObjectWEAP_GetBaseInstanceData(const TESObjectWEAP* self) { re
 
 // @f4 0x140359730  shared/tesforms/objects/TESObjectWEAP.h:566
 // src: PDB 1.10.155 name TESObjectWEAP::GetBoltChargeSeconds; description (ours): — reads a nested scalar from instance data or the base object.
-float TESObjectWEAP_GetBoltChargeSeconds(const void *owner, const void *instance) {
+float TESObjectWEAP_GetBoltChargeSeconds(const void *owner, const void *apData) {
   const void *data = 0;
-  if (instance)
+  if (apData)
     data = *reinterpret_cast<void *const *>(
-        static_cast<const uint8_t *>(instance) + 0x98);
+        static_cast<const uint8_t *>(apData) + 0x98);
   if (!data)
     data = *reinterpret_cast<void *const *>(
         static_cast<const uint8_t *>(owner) + 0x230);
@@ -269,11 +269,11 @@ float Weapon::TESObjectWEAP_GetBoltChargeTime(const TESObjectWEAP::InstanceData*
 struct BGSAimModel {
     char m_pad_0[0x20];
     char m_arr[1];
-    void GetData(unsigned __int64 a);
+    void GetData(unsigned __int64 arData);
 };
 
 extern "C" void BGSAimModel_Data_operator_assign(unsigned __int64, void*);
-void BGSAimModel::GetData(unsigned __int64 a) { BGSAimModel_Data_operator_assign(a, m_arr); }
+void BGSAimModel::GetData(unsigned __int64 arData) { BGSAimModel_Data_operator_assign(arData, m_arr); }
 
 // @f4 0x1403597c0  shared/tesforms/objects/TESObjectWEAP.h:377
 namespace ns_TESObjectWEAP_GetDescriptionOwnerFile {
@@ -504,16 +504,16 @@ struct TESObjectWEAP_InstanceData
 // Reasoned: the item's value, or this object's default (0x1f0) without an item.
 struct TESObjectWEAP_GetImpactDataSet_Owner
 {
-    void* TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_InstanceData* item) const;
+    void* TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_InstanceData* apData) const;
 
     uint8_t unk000[0x1f0];
     void*    WeaponData_pImpactDataSet; // 0x1f0
 };
 
-void* TESObjectWEAP_GetImpactDataSet_Owner::TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_InstanceData* item) const
+void* TESObjectWEAP_GetImpactDataSet_Owner::TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_InstanceData* apData) const
 {
-    if (item)
-        return item->pImpactDataSet;
+    if (apData)
+        return apData->pImpactDataSet;
     return WeaponData_pImpactDataSet;
 }
 
@@ -589,9 +589,9 @@ const char* TESObjectWEAP_GetObjectTypeName(const layout::TESObjectWEAP* weapon)
 
 // @f4 0x140359980  shared/tesforms/objects/TESObjectWEAP.h:599
 // src: PDB 1.10.155 name TESObjectWEAP::GetOverrideProjectile; description (ours): — reads a nested pointer from instance data or the base object.
-void *TESObjectWEAP_GetOverrideProjectile(const layout::TESObjectWEAP* owner, const layout::TESObjectWEAP_InstanceData* instance) {
-  if (instance) {
-    const void *data = instance->pRangedData;
+void *TESObjectWEAP_GetOverrideProjectile(const layout::TESObjectWEAP* owner, const layout::TESObjectWEAP_InstanceData* apData) {
+  if (apData) {
+    const void *data = apData->pRangedData;
     if (data)
       return *static_cast<void *const *>(data);
   }
@@ -723,8 +723,8 @@ extern "C" {
     extern const void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pDisplayName[];
 }
 
-void* BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectWEAP(void* unused_rcx, uint32_t index) {
-    uint64_t offset = (uint64_t)index * 3;
+void* BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectWEAP(void* unused_rcx, uint32_t auiIndex) {
+    uint64_t offset = (uint64_t)auiIndex * 3;
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pDisplayName[offset];
 }
@@ -775,9 +775,9 @@ struct Entry
 
 extern Entry BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_bHigherIsBad[];
 
-uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyHigherIsBad(void* object, uint32_t index)
+uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyHigherIsBad(void* object, uint32_t auiIndex)
 {
-    return BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_bHigherIsBad[index].unknown000;
+    return BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_bHigherIsBad[auiIndex].unknown000;
 }
 
 // @f4 0x140359ac0  shared/tesforms/objects/BGSMod_Bridge.h:148
@@ -809,8 +809,8 @@ extern "C" {
     extern const void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[];
 }
 
-void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyName(void* unused_rcx, uint32_t index) {
-    uint64_t offset = (uint64_t)index * 3;
+void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyName(void* unused_rcx, uint32_t auiIndex) {
+    uint64_t offset = (uint64_t)auiIndex * 3;
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[offset];
 }
@@ -958,7 +958,7 @@ struct MovingActor {
 };
 
 struct MovementDefaults {
-    float TESObjectWEAP_GetReloadTime(MovingActor* actor) const;
+    float TESObjectWEAP_GetReloadTime(MovingActor* apData) const;
 
     uint8_t unk000[0x230];
     SpeedStats* WeaponData_pRangedData;
@@ -967,13 +967,13 @@ struct MovementDefaults {
 };
 
 // The actor's (or the default) speed value divided by its scale.
-float MovementDefaults::TESObjectWEAP_GetReloadTime(MovingActor* actor) const {
+float MovementDefaults::TESObjectWEAP_GetReloadTime(MovingActor* apData) const {
     float value = 0.0f;
-    SpeedStats* source = (actor && actor->pRangedData) ? actor->pRangedData : WeaponData_pRangedData;
+    SpeedStats* source = (apData && apData->pRangedData) ? apData->pRangedData : WeaponData_pRangedData;
     if (source) {
         value = source->fReloadSeconds;
     }
-    return value / (actor ? actor->fReloadSpeed : WeaponData_fReloadSpeed);
+    return value / (apData ? apData->fReloadSpeed : WeaponData_fReloadSpeed);
 }
 
 // @f4 0x140359c20  shared/tesforms/objects/TESObjectWEAP.h:721
@@ -1061,25 +1061,25 @@ struct SmartPtr {
 };
 
 // Resolves a handle into a ref-counted smart pointer and clears stale entries.
-bool __fastcall BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(const layout::BSPointerHandle_Projectile* handle, SmartPtr& out) {
-    uint32_t id = handle->iBits;
+bool __fastcall BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(const layout::BSPointerHandle_Projectile* aHandle, SmartPtr& spSmartPointerOut) {
+    uint32_t id = aHandle->iBits;
     if (id != 0) {
         uint32_t iindex = id & 0x1FFFFF;
         uint32_t age = id & 0x3E00000;
         HandleEntry* arrayEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iindex];
         RefBase* r = arrayEntry->objRef;
         TargetObj* target = r ? reinterpret_cast<TargetObj*>(reinterpret_cast<uintptr_t>(r) - 0x20) : NULL;
-        out.Assign(target);
+        spSmartPointerOut.Assign(target);
         uint32_t flags = arrayEntry->flags;
-        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(out.ptr->ref.m_uiRefCount) >> 11) != iindex) {
-            out.Assign(NULL);
+        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(spSmartPointerOut.ptr->ref.m_uiRefCount) >> 11) != iindex) {
+            spSmartPointerOut.Assign(NULL);
         }
     } else {
-        if (out.ptr) {
-            out.Clear();
+        if (spSmartPointerOut.ptr) {
+            spSmartPointerOut.Clear();
         }
     }
-    return out.ptr != NULL;
+    return spSmartPointerOut.ptr != NULL;
 }
 
 // @f4 0x140359d90  shared/tesforms/objects/BGSMod_Bridge.h:229
@@ -1168,10 +1168,10 @@ bool TESLeveledList::HasObject(unsigned int aiFormID)
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t index)
+void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 8);
 }
 
 // @f4 0x140359f00  shared/tesforms/objects/TESObjectWEAP.cpp:206
@@ -1239,14 +1239,14 @@ template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::
 
 // @f4 0x14035a100  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_SubgraphIdentifier(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_SubgraphIdentifier(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0) {
-        size_t bytes = count * sizeof(uint64_t);
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        memcpy_s(&destination[to], bytes, &source[from], bytes);
-        memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
+    if (auiCount != 0) {
+        size_t bytes = auiCount * sizeof(uint64_t);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        memcpy_s(&apDestNode[to], bytes, &apSourceNode[from], bytes);
+        memcpy_s(&apDestNode[to + 7], bytes, &apSourceNode[from + 7], bytes);
     }
 }
 
@@ -1450,14 +1450,14 @@ template bool BSTArray<NiPoint2, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x14035b330  bscore/bstbtree.h:883
 // Shifts the slots above index up by one in both 64-bit arrays.
-void BSTBTreePolicy_ShiftRight_SubgraphIdentifier(uint64_t* items, uint32_t index, uint32_t last)
+void BSTBTreePolicy_ShiftRight_SubgraphIdentifier(uint64_t* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - index;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0)
         return;
 
-    memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
-    memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 1, count * sizeof(uint64_t), apNode + auiStart, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 8, count * sizeof(uint64_t), apNode + auiStart + 7, count * sizeof(uint64_t));
 }
 
 // @f4 0x14035b3d0  bscore/bstevent.h:166
@@ -5354,12 +5354,12 @@ void init_WeaponUtils_weaponToWeaponBoneName()
 }   // namespace ns_init_WeaponUtils_weaponToWeaponBoneName
 
 // @f4 0x142b65650
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -5612,13 +5612,13 @@ namespace ns_atexit_WeaponProperties_fPropModScaleWeapeStaggerValue {
 class Setting
 {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;       // 0x08
     const char* name;  // 0x10
 };
 
-void Setting_dtor(Setting* setting);
 void SettingT_GameSettingCollection_InitCollection();
 
 // The collection a setting registers with.
@@ -5641,7 +5641,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -7152,13 +7151,13 @@ namespace ns_atexit_WeaponProperties_fPropModScaleWeapuiValue {
 class Setting
 {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;       // 0x08
     const char* name;  // 0x10
 };
 
-void Setting_dtor(Setting* setting);
 void SettingT_GameSettingCollection_InitCollection();
 
 // The collection a setting registers with.
@@ -7181,7 +7180,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

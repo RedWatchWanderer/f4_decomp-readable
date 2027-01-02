@@ -6,6 +6,10 @@
 #include "shared/Counted.h"
 #include "shared/MemoryHeap.h"
 #include "types/Scaleform_Render_MeshProvider.h"
+#include "types/Scaleform_ArrayDefaultPolicy.h"
+#include "types/Scaleform_GFx_ConstShapeWithStyles.h"
+#include "types/Scaleform_Render_FillStyleType.h"
+#include "types/Scaleform_Render_StrokeStyleType.h"
 
 // @f4 0x14231faf0  Scaleform/gfx/GFx_ShapeSwf.h:196
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_ShapeDataBase {
@@ -93,12 +97,7 @@ namespace Scaleform
     template <class T, int Stat>
     struct AllocatorGH;
 
-    // src: Reasoned from the array's storage size and default growth policy.
-    struct ArrayDefaultPolicy
-    {
-        size_t Capacity;
-    };
-
+    using ::Scaleform::ArrayDefaultPolicy;
     template <class T, class Allocator, class SizePolicy>
     struct ArrayDataBase
     {
@@ -154,11 +153,7 @@ struct StrokeStyleType;
 template <class T, int Stat>
 struct AllocatorGH;
 
-// src: reasoned from the array's pointer, size and capacity
-struct ArrayDefaultPolicy {
-    size_t Capacity;
-};
-
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {
     T* Data;
@@ -370,8 +365,6 @@ struct ShapeBaseCharacterDef;
 struct GFxObjectInterface;
 struct MemoryHeap;
 
-struct ConstShapeWithStyles;
-
 struct ShapeBaseCharacterDef
 {
     void* vfptr;
@@ -494,11 +487,7 @@ bool Scaleform_GFx_MorphCharacterDef_IsEqualGeometry()
 
 // @f4 0x142320160  Scaleform/gfx/GFx_MorphCharacter.h:59
 namespace ns_Scaleform_GFx_MorphCharacterDef_NeedsResolving {
-struct ConstShapeWithStyles
-{
-    uint8_t unk00[0x18];
-    uint8_t Flags; // 0x18
-};
+using ::Scaleform::GFx::ConstShapeWithStyles;
 
 // Reasoned: whether either part (0x28, 0x30) has flag 4.
 struct MorphCharacterDef
@@ -741,11 +730,7 @@ class Ptr
 namespace Render {
 struct ComplexFill;
 
-struct FillStyleType
-{
-    unsigned long Color;
-    Scaleform::Ptr<Scaleform::Render::ComplexFill> pFill;
-};
+using ::Scaleform::Render::FillStyleType;
 }
 }
 
@@ -862,16 +847,7 @@ struct ComplexFill;
 
 struct DashArray;
 
-struct StrokeStyleType
-{
-    float Width;
-    float Units;
-    unsigned int Flags;
-    float Miter;
-    unsigned long Color;
-    Scaleform::Ptr<Scaleform::Render::ComplexFill> pFill;
-    Scaleform::Ptr<Scaleform::Render::DashArray> pDashes;
-};
+using ::Scaleform::Render::StrokeStyleType;
 }
 }
 

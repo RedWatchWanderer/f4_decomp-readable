@@ -317,28 +317,28 @@ inline bool MatchesSlot(const TESObjectARMO* armor, unsigned slot)
     return false;
 }
 // src: PC_PDB_2019 0x140c0a960
-unsigned GetNumSlotMatches(const TESObjectARMO* armor)
+unsigned GetNumSlotMatches(const TESObjectARMO* apArmor)
 {
     unsigned numSlotsMatched = 0;
-    if (MatchesSlot(armor, 0)) {
+    if (MatchesSlot(apArmor, 0)) {
         numSlotsMatched = 5;
     } else {
-        if (MatchesSlot(armor, 5))
+        if (MatchesSlot(apArmor, 5))
             ++numSlotsMatched;
-        if (MatchesSlot(armor, 3))
+        if (MatchesSlot(apArmor, 3))
             ++numSlotsMatched;
-        if (MatchesSlot(armor, 4))
+        if (MatchesSlot(apArmor, 4))
             ++numSlotsMatched;
-        if (MatchesSlot(armor, 1))
+        if (MatchesSlot(apArmor, 1))
             ++numSlotsMatched;
-        if (MatchesSlot(armor, 2))
+        if (MatchesSlot(apArmor, 2))
             ++numSlotsMatched;
     }
-    bool coversHead = MatchesSlot(armor, 6);
+    bool coversHead = MatchesSlot(apArmor, 6);
     if (!coversHead)
-        coversHead = MatchesSlot(armor, 7);
+        coversHead = MatchesSlot(apArmor, 7);
     if (!coversHead)
-        coversHead = MatchesSlot(armor, 8);
+        coversHead = MatchesSlot(apArmor, 8);
     if (coversHead)
         ++numSlotsMatched;
     return numSlotsMatched;
@@ -1871,7 +1871,7 @@ class PipboyValue {
 public:
   PipboyValue(PipboyValue *parent) throw();
   virtual ~PipboyValue();
-  virtual void CleanDirtyToGame();
+  virtual void ClearDirtyToGame();
   virtual void Serialize(void *);
   virtual void SerializeChanges(void *, bool);
   virtual unsigned char GetType();
@@ -5057,8 +5057,8 @@ void PipboyArray_CreateElement_unsigned_int(char*, uint32_t);
 uint32_t PipboyInventoryData_lambda_88d973a9_operator_call(char* self, char* apItementry)
 {
     uint32_t id = PipboyValue_GetId(apItementry);
-    char* value3 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
-    PipboyArray_CreateElement_unsigned_int(value3, id);
+    char* sortedItemsData = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
+    PipboyArray_CreateElement_unsigned_int(sortedItemsData, id);
     return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_88d973a9_operator_call
@@ -7093,7 +7093,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<ENUM_FORM_ID,BSTScatterTableDefaultHashPolicy,BSTScatt  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_ENUM_FORM_ID(F& functor);
+    void BSTScatterTableBase_ForEachImpl_ENUM_FORM_ID(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -7114,7 +7114,7 @@ struct SetWork5fb977fc {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_ENUM_FORM_ID<SetWork5fb977fc>(SetWork5fb977fc& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_ENUM_FORM_ID<SetWork5fb977fc>(SetWork5fb977fc& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -7133,7 +7133,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_ENUM_FORM_ID<SetWork5f
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->key);
+        result = aFunctor(entry->key);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -8077,11 +8077,11 @@ inline BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* Find(BSTScatt
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -8092,11 +8092,11 @@ bool BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousV
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pentry = BSTScatterTableKernel_GetNewEntry_PipboyInventoryData(table, entries);
+                BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pentry = BSTScatterTableKernel_GetNewEntry_PipboyInventoryData(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
@@ -8133,20 +8133,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -8163,11 +8163,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_NoOp
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSComponent(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSComponent(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -8621,7 +8621,7 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void OnChanged();
+    virtual void OnValueChanged();
 
     uint8_t unk08[0x10];
     bool enabled;  // 0x18
@@ -8635,7 +8635,7 @@ Option& Option::PipboyPrimitiveValue_bool_operator_assign(bool aValue)
     if (enabled != aValue)
     {
         enabled = aValue;
-        OnChanged();
+        OnValueChanged();
     }
     return *this;
 }
@@ -11038,12 +11038,12 @@ struct CountedTableObject {
 };
 
 // Marks the end of the backwards-walked table.  src: table address in the executable
-extern CountedTableEntry BSTSingletonSDMBase_pinstanceS_Pathing;
+extern CountedTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryData()
 {
     int index = 0x1fffff;
-    CountedTableEntry* entry = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    CountedTableEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; index >= 0; --index) {
         CountedTableEntry* current = entry - 1;
         void* object = current->object;

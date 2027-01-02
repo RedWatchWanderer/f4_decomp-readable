@@ -237,8 +237,8 @@ struct MovementPlannerAgentNavmeshBounds {
     void* pRegisterInterface;
 };
 
-void MovementPlannerAgentNavmeshBounds_RegisterWithController(MovementPlannerAgentNavmeshBounds* self, void* value) {
-    self->pRegisterInterface = value;
+void MovementPlannerAgentNavmeshBounds_RegisterWithController(MovementPlannerAgentNavmeshBounds* self, void* arRegisterInterface) {
+    self->pRegisterInterface = arRegisterInterface;
 }
 
 // @f4 0x142549240  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:106
@@ -425,13 +425,13 @@ void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(voi
 
 // src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable). Resets the
 // planner from the agent: two of the agent data's values, FLT_MAX, and the member at +0x2E8 from the argument.
-void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* planner, NavmeshBoundsAgent** agent, void* value)
+void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* planner, NavmeshBoundsAgent** aspRequest, void* aspSolution)
 {
-    float first = (*agent)->spDefaultParameters->GetDeceleration();
+    float first = (*aspRequest)->spDefaultParameters->GetDeceleration();
     planner->unk28 = FLT_MAX;
     planner->unk24 = first;
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(planner->unk2E8, value);
-    planner->unk2F0 = (*agent)->spDefaultParameters->GetMaxSpeed();
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(planner->unk2E8, aspSolution);
+    planner->unk2F0 = (*aspRequest)->spDefaultParameters->GetMaxSpeed();
 }
 
 // @f4 0x142549700  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:512
@@ -492,13 +492,17 @@ namespace ns_MovementPlannerAgentNavmeshBounds_SaveGame {
 // handle)
 class BSPathingStreamWrite {
 public:
-    virtual void v00();
-    virtual void WriteFloat(float value);
-    virtual void v02();
-    virtual void v03();
-    virtual void WriteUInt32(uint32_t value);
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void DoWriteNumericID(); virtual void DoWritePathingRequest();
+    virtual bool DoWrite(bool) = 0;
+    virtual bool DoWrite(char) = 0;
+    virtual bool DoWrite(unsigned char) = 0;
+    virtual bool DoWrite(short) = 0;
+    virtual bool DoWrite(unsigned short) = 0;
+    virtual bool DoWrite(int) = 0;
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0; virtual void DoWriteNumericID(); virtual void DoWritePathingRequest();
     virtual void DoWritePathingSolution(const void* handle);
 };
 
@@ -520,12 +524,12 @@ void BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite* stream, 
 // at +0x40, the floats at +0x44 and +0x48, the bounds at +0x58, the handle at +0x308 and the float at +0x310.
 void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamWrite* arStream)
 {
-    arStream->WriteUInt32(agent->eState);
-    arStream->WriteFloat(agent->fNormalizedDeceleration);
-    arStream->WriteFloat(agent->fTimeSinceLastRequest);
+    arStream->DoWrite(agent->eState);
+    arStream->DoWrite(agent->fNormalizedDeceleration);
+    arStream->DoWrite(agent->fTimeSinceLastRequest);
     BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->CurrentObstacles);
     arStream->DoWritePathingSolution(agent->spPath);
-    arStream->WriteFloat(agent->fNormalizedPathSpeed);
+    arStream->DoWrite(agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_SaveGame
 
@@ -535,17 +539,17 @@ namespace ns_MovementPlannerAgentNavmeshBounds_LoadGame {
 // 14 a handle)
 class BSPathingStreamRead {
 public:
-    virtual void v00();
-    virtual void ReadFloat(float* value);
-    virtual void v02();
-    virtual void v03();
-    virtual void ReadUInt32(uint32_t* value);
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
+    virtual bool DoRead(bool &) = 0;
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
+    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual void DoRead(float* value);
+    virtual bool DoRead(BSFixedString &) = 0;
     virtual void v11();
     virtual void v12();
     virtual void DoReadPathingRequest();
@@ -572,17 +576,17 @@ void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBound
 {
     {
         uint32_t value;
-        arStream.ReadUInt32(&value);
+        arStream.DoRead(&value);
         agent->eState = value;
     }
-    arStream.ReadFloat(&agent->fNormalizedDeceleration);
-    arStream.ReadFloat(&agent->fTimeSinceLastRequest);
+    arStream.DoRead(&agent->fNormalizedDeceleration);
+    arStream.DoRead(&agent->fTimeSinceLastRequest);
     BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->CurrentObstacles);
     arStream.DoReadPathingSolution(agent->spPath);
     if (agent->eState == 0) {
         agent->eState = 0xFFFFFFFF;
     }
-    arStream.ReadFloat(&agent->fNormalizedPathSpeed);
+    arStream.DoRead(&agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_LoadGame
 
@@ -1734,10 +1738,10 @@ struct BSPathingStreamRead {
 void BSTArray_SetSize_VelocityObstacle(Array* array, uint32_t count);
 void VelocityObstacle_ObstaclePolygon_Read(Element* element, BSPathingStreamRead* source);
 
-bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* source, Array* arRetVal)
+bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* arStream, Array* arRetVal)
 {
     uint32_t isize;
-    source->DoRead(&isize);
+    arStream->DoRead(&isize);
     BSTArray_SetSize_VelocityObstacle(arRetVal, isize);
 
     for (uint32_t i = 0; i < isize; i++)
@@ -1745,7 +1749,7 @@ bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* source, Ar
         Element* data = (arRetVal->flags & 0x80000000) ? (Element*)((uint8_t*)arRetVal + 8) : arRetVal->data;
         uint32_t index = i;
         Element* element = &data[index];
-        VelocityObstacle_ObstaclePolygon_Read(element, source);
+        VelocityObstacle_ObstaclePolygon_Read(element, arStream);
     }
 
     return true;

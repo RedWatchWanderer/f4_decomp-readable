@@ -265,9 +265,9 @@ void BSScript_Object_dtor(void* object);
 void GameScript_TimerEventHandler_CancelTimer(void* handler, unsigned int timerID, void** object);
 
 // Papyrus native body: cancels a timer through the timer handler and drops the object references it took.
-void GameScript_mem_ScriptObject_CancelTimer(void* apVM, unsigned int auiStackID, void* self, int arg1)
+void GameScript_mem_ScriptObject_CancelTimer(void* apVM, unsigned int auiStackID, void* apSelf, int arg1)
 {
-    void* object = self;
+    void* object = apSelf;
     if (object != nullptr) {
         BSScript_Object_IncRef(object);
     }
@@ -292,9 +292,9 @@ void BSScript_Object_dtor(void* object);
 void GameScript_TimerEventHandler_CancelGameTimeTimer(void* handler, unsigned int timerID, void** object);
 
 // Papyrus native body: cancels a timer through the timer handler and drops the object references it took.
-void GameScript_mem_ScriptObject_CancelTimerGameTime(void* apVM, unsigned int auiStackID, void* self, int arg1)
+void GameScript_mem_ScriptObject_CancelTimerGameTime(void* apVM, unsigned int auiStackID, void* apSelf, int arg1)
 {
-    void* object = self;
+    void* object = apSelf;
     if (object != nullptr) {
         BSScript_Object_IncRef(object);
     }
@@ -362,10 +362,10 @@ void GameVM_GetPropertyValueLatent(ScriptHandler* handler, BSTSmartPointer_BSScr
 extern ScriptHandler* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // Hands the object and the name to the script handler for the given stack; always succeeds.
-bool GameScript_latentMem_ScriptObject_GetPropertyValue(VirtualMachine* apVM, uint32_t auiStackID, ScriptObject* object, const BSFixedString& arg1)
+bool GameScript_latentMem_ScriptObject_GetPropertyValue(VirtualMachine* apVM, uint32_t auiStackID, ScriptObject* apSelf, const BSFixedString& arg1)
 {
     BSFixedString propertyName(arg1);
-    BSTSmartPointer_BSScript_Object pointer(object);
+    BSTSmartPointer_BSScript_Object pointer(apSelf);
     GameVM_GetPropertyValueLatent(BSTSingletonSDMBase_pinstanceS_GameVM, &pointer, &propertyName, auiStackID);
     return true;
 }
@@ -1082,9 +1082,9 @@ void GameScript_InventoryEventHandler_RemoveInventoryEventFilter(void* table, vo
 
 // Resolve an object through the global table; release it and report a
 // diagnostic when the resolved object is no longer valid.
-void GameScript_mem_ScriptObject_RemoveInventoryEventFilter(void* apVM, void* auiStackID, void* object, void* arg1)
+void GameScript_mem_ScriptObject_RemoveInventoryEventFilter(void* apVM, void* auiStackID, void* apSelf, void* arg1)
 {
-    void* found = object;
+    void* found = apSelf;
     void** slot = &found;
     if (found) BSScript_Object_IncRef(found);
     GameScript_InventoryEventHandler_RemoveInventoryEventFilter(BSTSingletonSDMBase_pinstanceS_InventoryEventHandler, slot, arg1);
@@ -1378,7 +1378,7 @@ struct IObjectHandlePolicy {
 }
 
 // Papyrus native: removes this object's hit-event registrations for the target.
-void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(ScriptVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
+void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(ScriptVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* apSelf, ScriptObject* arg1)
 {
     void* handle;
     if (arg1 != 0) {
@@ -1387,9 +1387,9 @@ void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(ScriptVirtualMachine*
         ScriptObject* noneTarget = reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->GetObjectHandlePolicy();
         handle = reinterpret_cast<BSScript::IObjectHandlePolicy*>(noneTarget)->EmptyHandle();
     }
-    ScriptObject* previous = self;
-    if (self != 0) {
-        BSScript_Object_IncRef(self);
+    ScriptObject* previous = apSelf;
+    if (apSelf != 0) {
+        BSScript_Object_IncRef(apSelf);
     }
     GameScript_CombatEventHandler_UnregisterForAllHitEvents(BSTSingletonSDMBase_pinstanceS_CombatEventHandler, &previous, handle);
     ScriptObject* released = previous;
@@ -1493,7 +1493,7 @@ struct IObjectHandlePolicy {
 }
 
 // Papyrus native: removes this object's hit-event registrations for the target.
-void GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents(ScriptVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
+void GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents(ScriptVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* apSelf, ScriptObject* arg1)
 {
     void* handle;
     if (arg1 != 0) {
@@ -1502,9 +1502,9 @@ void GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents(ScriptVi
         ScriptObject* noneTarget = reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->GetObjectHandlePolicy();
         handle = reinterpret_cast<BSScript::IObjectHandlePolicy*>(noneTarget)->EmptyHandle();
     }
-    ScriptObject* previous = self;
-    if (self != 0) {
-        BSScript_Object_IncRef(self);
+    ScriptObject* previous = apSelf;
+    if (apSelf != 0) {
+        BSScript_Object_IncRef(apSelf);
     }
     GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(BSTSingletonSDMBase_pinstanceS_CombatEventHandler, &previous, handle);
     ScriptObject* released = previous;
@@ -1759,9 +1759,9 @@ int32_t BSScript_Object_DecRef(Listener* listener) throw();
 void BSScript_Object_dtor(Listener* listener) throw();
 void RemoveRegisteredListener(ListenerRegistry* registry, void** listener) throw();
 
-void GameScript_mem_ScriptObject_UnregisterForLooksMenuEvent(void* apVM, void* auiStackID, Listener* listener)
+void GameScript_mem_ScriptObject_UnregisterForLooksMenuEvent(void* apVM, void* auiStackID, Listener* apSelf)
 {
-    Listener* slot = listener;
+    Listener* slot = apSelf;
     if (slot)
         BSScript_Object_IncRef(slot);
     RemoveRegisteredListener(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, (void**)&slot);
@@ -1994,9 +1994,9 @@ struct ScriptObjectReference
     }
 };
 
-void GameScript_mem_ScriptObject_UnregisterForTrackedStatsEvent(ScriptReceiver*, ScriptContext*, ScriptObject* object, const ScriptEvent* arg1)
+void GameScript_mem_ScriptObject_UnregisterForTrackedStatsEvent(ScriptReceiver*, ScriptContext*, ScriptObject* apSelf, const ScriptEvent* arg1)
 {
-    ScriptObjectReference reference(object);
+    ScriptObjectReference reference(apSelf);
     GameScript_TrackedStatsEventHandler_UnregisterObjForEvent(BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler, reference.object, arg1);
     reference.Release();
 }
@@ -2041,9 +2041,9 @@ struct ScriptEventManager
 extern ScriptEventManager* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 
 // Hands the script object and argument on to the manager.
-void GameScript_mem_ScriptObject_UnregisterForTutorialEvent(void* apVM, uint32_t auiStackID, ScriptObject* object, void* arg1)
+void GameScript_mem_ScriptObject_UnregisterForTutorialEvent(void* apVM, uint32_t auiStackID, ScriptObject* apSelf, void* arg1)
 {
-    BSTSmartPointer_BSScript_Object ptr(object);
+    BSTSmartPointer_BSScript_Object ptr(apSelf);
     BSTSingletonSDMBase_pinstanceS_MenuEventHandler->GameScript_MenuEventHandler_UnregisterForTutorialEvent(ptr, arg1);
     ptr.Release();
 }
@@ -6124,9 +6124,9 @@ void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis, const B
 // @f4 0x1413e3180  bsscript/bsscripttypetraits.h:162
 void BSScript_Variable_AsVar(void*, void*);
 
-void* BSScript_TypeTraits_BSScript_Variable_ExtractFromVariable(void* apArg1, void* apArg2, BSScript::IVirtualMachine&)
+void* BSScript_TypeTraits_BSScript_Variable_ExtractFromVariable(void* apArg1, void* aVar, BSScript::IVirtualMachine&)
 {
-    BSScript_Variable_AsVar(apArg2, apArg1);
+    BSScript_Variable_AsVar(aVar, apArg1);
     return apArg1;
 }
 
@@ -6217,7 +6217,7 @@ void BGSScriptObjectBindings_lambda_9581e4b0_operator_call(void* owner, StringHa
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(MessageObject* object, void* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6227,7 +6227,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(Messag
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSScriptObjectBindings_lambda_9581e4b0_operator_call(object->owner, &object->name);
     }
-    BSFixedString_operator_assign(destination, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 
 // @f4 0x1413e3330  bsscript/BSScriptErrorLogger.h:164
@@ -7667,7 +7667,7 @@ BSTSmartPointer_BSScript_Object* BSScript_Variable_AsObjectReference(void* value
 BSFixedString* BSScript_Variable_AsStringReference(void* value);
 void BSFixedString_ctor_char(BSFixedString* str, const char* text);
 void atexit_atonexit(char* target);
-int BSScript_NativeFunction2_StubHandler_CallStub_Object_BSFixedString_0(void* a1, void* a2, void* a3, BSFixedString* a4, void* a5, uint32_t a6, void* a7);
+int BSScript_NativeFunction2_StubHandler_CallStub_Object_BSFixedString_0(void* arSelf, void* apStub, void* p1, BSFixedString* p2, void* apVM, uint32_t auiStackID, void* arRetValue);
 }
 
 int BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString(BSScript_NativeFunction2* ctx, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
@@ -8168,7 +8168,7 @@ const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int atexit_atonexit(void (*fn)());
 void* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable* var, void* vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString(Variable* self, void* callback, void* a0, const BSFixedString* a1, void* vm, uint32_t stackId, Variable* outResult);
+bool BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString(Variable* arSelf, void* apStub, void* p1, const BSFixedString* p2, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
@@ -8402,7 +8402,7 @@ const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int atexit_atonexit(void (*fn)());
 void* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable* var, void* vm);
-bool BSScript_NativeFunction4_StubHandler_CallStub_Object_BSFixedString(Variable* self, void* callback, void* a0, void* a1, const BSFixedString* a2, const BSFixedString* a3, void* vm, uint32_t stackId, Variable* outResult);
+bool BSScript_NativeFunction4_StubHandler_CallStub_Object_BSFixedString(Variable* arSelf, void* apStub, void* p1, void* p2, const BSFixedString* p3, const BSFixedString* p4, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
@@ -8581,10 +8581,10 @@ struct ScriptArrayCallbackImpl2 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_0b964dbed50845a5b080c9e8b152e95b>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl2* ThreadScrapFunction_0b964dbe_Copy(const ScriptArrayCallbackImpl2* impl, void* where)
+ScriptArrayCallbackImpl2* ThreadScrapFunction_0b964dbe_Copy(const ScriptArrayCallbackImpl2* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl2* copy = static_cast<ScriptArrayCallbackImpl2*>(where);
+    ScriptArrayCallbackImpl2* copy = static_cast<ScriptArrayCallbackImpl2*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
@@ -8625,10 +8625,10 @@ struct ScriptArrayCallbackImpl2 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_6b0764d404d008b173edce8b25a702d1>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl2* ThreadScrapFunction_6b0764d4_Copy(const ScriptArrayCallbackImpl2* impl, void* where)
+ScriptArrayCallbackImpl2* ThreadScrapFunction_6b0764d4_Copy(const ScriptArrayCallbackImpl2* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl2* copy = static_cast<ScriptArrayCallbackImpl2*>(where);
+    ScriptArrayCallbackImpl2* copy = static_cast<ScriptArrayCallbackImpl2*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
@@ -8803,10 +8803,10 @@ struct ScriptArrayCallbackImpl2 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_0b964dbed50845a5b080c9e8b152e95b>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl2* ThreadScrapFunction_0b964dbe_Move(const ScriptArrayCallbackImpl2* impl, void* where)
+ScriptArrayCallbackImpl2* ThreadScrapFunction_0b964dbe_Move(const ScriptArrayCallbackImpl2* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl2* copy = static_cast<ScriptArrayCallbackImpl2*>(where);
+    ScriptArrayCallbackImpl2* copy = static_cast<ScriptArrayCallbackImpl2*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
@@ -8847,10 +8847,10 @@ struct ScriptArrayCallbackImpl2 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_6b0764d404d008b173edce8b25a702d1>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl2* ThreadScrapFunction_6b0764d4_Move(const ScriptArrayCallbackImpl2* impl, void* where)
+ScriptArrayCallbackImpl2* ThreadScrapFunction_6b0764d4_Move(const ScriptArrayCallbackImpl2* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl2* copy = static_cast<ScriptArrayCallbackImpl2*>(where);
+    ScriptArrayCallbackImpl2* copy = static_cast<ScriptArrayCallbackImpl2*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
@@ -9144,12 +9144,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScriptObjectBindings()
 
 // @f4 0x142bf9950
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScriptObjectBindings {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

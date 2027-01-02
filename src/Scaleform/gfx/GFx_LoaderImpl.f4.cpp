@@ -3855,13 +3855,13 @@ enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown };
 
 // The arguments of image creation.
 struct ImageCreateArgs {
-    ImageCreateArgs() : Format(0), pHeap(0), pManager(0), pUpdateSync(0), Use(0) {}
+    ImageCreateArgs() : Use(0), pHeap(0), pManager(0), pUpdateSync(0), Format(0) {}
 
-    int Format;
+    int Use;
     MemoryHeap* pHeap;
     TextureManager* pManager;
     ImageUpdateSync* pUpdateSync;
-    unsigned Use;
+    unsigned Format;
 };
 
 class ImageFileReader {

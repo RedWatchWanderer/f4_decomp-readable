@@ -407,11 +407,11 @@ bool CombatBehaviorContextGrenade::CheckShouldThrow() const
 namespace ns_CombatBehaviorContextGrenade_CalcThrowChance {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long count;
   void release() {
     if (!(_InterlockedDecrement(&count) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 class Actor {
@@ -1507,8 +1507,8 @@ void* CombatBehaviorExpression::CombatBehaviorExpression_operator_cast_bool_bool
 
 // @f4 0x140889460  game/ai/combat/CombatBehaviorExpression.h:99
 namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorContextGrenade {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x140889460
+// src: reasoned; PC_PDB_2019 0x140889460 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -3475,7 +3475,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t uiOffset;  // 10
@@ -3508,7 +3508,7 @@ LayoutData30* CombatStaticBlackboard_ctor_CombatBehaviorContextGrenade(LayoutDat
         memset(object->block, 0, memberArray->uiMemberSize);
         for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->uiOffset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->uiOffset);
         }
     }
     return object;
@@ -3794,7 +3794,7 @@ struct CombatStaticBlackboardMemberBase
     virtual void GetObjectSize();
     virtual void unk2();
     virtual void unk3();
-    virtual void apply(void* target) = 0;
+    virtual void DestroyObject(void* target) = 0;
     unsigned long long pad; // +8
     unsigned int uiOffset; // +0x10
 };
@@ -3864,7 +3864,7 @@ CombatBehaviorContextGrenade::~CombatBehaviorContextGrenade()
         {
             CombatStaticBlackboardMemberBase* member = array->pBuffer[memberIndex];
             char* target = &this->gap0 + member->uiOffset;
-            member->apply(target);
+            member->DestroyObject(target);
         }
     }
 }
@@ -4606,8 +4606,6 @@ public:
     uint32_t eStatus;
     uint32_t eState;
 };
-
-class CombatBehaviorTreeNode;
 
 
 template <class Context>
@@ -5800,17 +5798,17 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_LoadGame(void* 
 // @f4 0x14088d6b0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 void CombatBehaviorStack_CheckBuffer(void*, int);
 
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGrenadeThrowAtGroup(void* apArg1, void* apArg2)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGrenadeThrowAtGroup(void* apArg1, void* apThread)
 {
-    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
     offset += 4;
-    CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
+    CombatBehaviorStack_CheckBuffer(apThread, offset);
+    *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize = offset;
 }
 
 // @f4 0x14088d6e0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextGrenade {
-// addr: 0x140886780
+// addr: 0x14088d6e0
 // src: reasoned name
 
 extern "C" {
@@ -6434,7 +6432,7 @@ public:
     virtual void V10();
     virtual void CheckExactAim();
     virtual void GetTargetLocation();
-    virtual void Act();  // 68
+    virtual void Update();  // 68
 
     bool IsRunning() const { return !((Flags >> 1) & 1); }
 
@@ -6450,7 +6448,7 @@ public:
 void CombatAimController::Start()
 {
     if (AITimer_fTimer - UpdateTimer_fStartTime >= UpdateTimer_fTargetTime && IsRunning()) {
-        Act();
+        Update();
     }
 }
 }   // namespace ns_CombatAimController_Start
@@ -6463,15 +6461,15 @@ void CombatBehaviorContext_CombatBehaviorContextGrenade_Update()
 
 // @f4 0x14088e1d0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeFlushTarget_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorGrenadeFlushTarget) in the given frame.
 void CombatBehaviorGrenadeThrow_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeFlushTarget>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeFlushTarget_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeFlushTarget>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeFlushTarget_Update(BehaviorThread* apThread)
 {
@@ -6481,15 +6479,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeFlu
 
 // @f4 0x14088e1e0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorGrenadeThrow) in the given frame.
 void CombatBehaviorGrenadeThrow_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrow>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrow>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_Update(BehaviorThread* apThread)
 {
@@ -6499,15 +6497,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThr
 
 // @f4 0x14088e1f0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGrenadeThrowAtGroup {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorGrenadeThrowAtGroup) in the given frame.
 void CombatBehaviorGrenadeThrow_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrowAtGroup>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGrenadeThrowAtGroup(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGrenadeThrowAtGroup>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGrenadeThrowAtGroup(BehaviorThread* apThread)
 {
@@ -6847,12 +6845,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGrenade()
 }
 
 // @f4 0x142bc5240
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -61,7 +61,7 @@ public:
 };
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
-  virtual int getExternalId(int) const;
+  virtual int getExternal(int) const;
 };
 class hkbBehaviorGraph {
 public:
@@ -142,7 +142,7 @@ static __forceinline void sendEventProperty(const hkbContext &context, hkbEventQ
   hkbNode *sender = root->getNodeTemplate(node);
   hkbEvent event = {prop.m_id, prop.m_payload, sender};
   if (map)
-    event.m_id = map->getExternalId(prop.m_id);
+    event.m_id = map->getExternal(prop.m_id);
   hkQueue_hkbEvent_enqueue(queue, event);
 }
 
@@ -434,14 +434,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbFootIkControlsModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbFootIkControlsModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ed80c0

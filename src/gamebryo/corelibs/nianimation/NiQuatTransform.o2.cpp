@@ -41,7 +41,7 @@ struct NiBinaryStream
     virtual void Seek();
     virtual void Tell();
     virtual void Write();
-    virtual size_t Read(void* destination, uint32_t size);
+    virtual size_t DoWrite(void* destination, uint32_t size);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -72,7 +72,7 @@ void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* kStream)
     NiPoint3_SaveBinary(&transform->m_kTranslate, kStream);
     NiQuaternion_SaveBinary(&transform->m_kRotate, kStream);
     NiBinaryStream* stream = kStream->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&transform->m_fScale, sizeof(transform->m_fScale));
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&transform->m_fScale, sizeof(transform->m_fScale));
 }
 
 // @f4 0x142af0930  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:25

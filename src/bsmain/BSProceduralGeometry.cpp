@@ -258,13 +258,13 @@ struct Object
 	unsigned short usNumBranchesVar;
 };
 
-unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, BSProceduralGeometry::Lightning::GenerationParams* arParam2)
+unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* arParam1, BSProceduralGeometry::Lightning::GenerationParams* arParam2)
 {
-	if (apThis->usSubdivisions == arParam2->usSubdivisions)
+	if (arParam1->usSubdivisions == arParam2->usSubdivisions)
 	{
-	if (apThis->usNumBranches == arParam2->usNumBranches)
+	if (arParam1->usNumBranches == arParam2->usNumBranches)
 	{
-	if (apThis->usNumBranchesVar == arParam2->usNumBranchesVar)
+	if (arParam1->usNumBranchesVar == arParam2->usNumBranchesVar)
 	{
 	return 1;
 	}
@@ -904,9 +904,9 @@ bool BSProceduralGeometry_lambda_05a7882d_operator_call(const uint32_t* id, Item
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSProceduralGeometry_lambda_7afe24af_operator_call(void*, void** handle)
+bool BSProceduralGeometry_lambda_7afe24af_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

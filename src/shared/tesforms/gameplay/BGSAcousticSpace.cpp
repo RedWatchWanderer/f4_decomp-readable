@@ -216,7 +216,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -287,7 +287,7 @@ bool BGSAcousticSpace::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -888,7 +888,7 @@ struct BGSAcousticSpace {
     unsigned char bIsInterior;
 };
 
-void BGSAcousticSpace_SetIsInterior(BGSAcousticSpace* self, unsigned char v) { self->bIsInterior = v; }
+void BGSAcousticSpace_SetIsInterior(BGSAcousticSpace* self, unsigned char abIsInterior) { self->bIsInterior = abIsInterior; }
 
 // @f4 0x14049f2f0  shared/tesforms/gameplay/BGSAcousticSpace.h:42
 namespace ns_BGSAcousticSpace_SetLoopingSound {

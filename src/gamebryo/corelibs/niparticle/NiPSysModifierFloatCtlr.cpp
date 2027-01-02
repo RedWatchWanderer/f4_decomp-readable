@@ -228,7 +228,7 @@ class NiPSysModifierFloatCtlr : public NiPSysModifierCtlr
 {
 public:
     virtual void Update(NiUpdateData& UpdateData);
-    virtual void SetModifierValue(float fValue) = 0;   // 66
+    virtual void SetTargetFloatValue(float fValue) = 0;   // 66
 };
 
 void NiPSysModifierFloatCtlr::Update(NiUpdateData& UpdateData)
@@ -248,7 +248,7 @@ void NiPSysModifierFloatCtlr::Update(NiUpdateData& UpdateData)
         float fValue;
         if (m_spInterpolator->Update(m_fScaledTime, m_pkTarget, fValue))
         {
-            SetModifierValue(fValue);
+            SetTargetFloatValue(fValue);
         }
     }
 }
@@ -415,10 +415,10 @@ extern void BSFixedString_dtor(void* p);
 extern void NiPSysModifierCtlr_ctor_BSFixedString(void* self, void* str);
 extern void* NiPSysModifierFloatCtlr_vftable;
 
-void* NiPSysModifierFloatCtlr_ctor_char(void* self, const char* name)
+void* NiPSysModifierFloatCtlr_ctor_char(void* self, const char* pcModifierName)
 {
     void* str;
-    NiPSysModifierCtlr_ctor_BSFixedString(self, BSFixedString_ctor_char(&str, name));
+    NiPSysModifierCtlr_ctor_BSFixedString(self, BSFixedString_ctor_char(&str, pcModifierName));
     BSFixedString_dtor(&str);
     *(void**)self = &NiPSysModifierFloatCtlr_vftable;
     return self;

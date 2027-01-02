@@ -299,7 +299,7 @@ struct HUDActionPointMeter {
     virtual void Slot12();
     virtual void OnFinishedFlashingMeter();
     virtual void GetValueInfo();
-    virtual bool ShouldRefresh();
+    virtual bool CanPlaySoundEffects();
 
     char unknown[0x4d0];
     bool SuppressLowAPSoundEffect;
@@ -312,7 +312,7 @@ void HUDActorValueMeterBase_OnBeginFlashingMeter(HUDActionPointMeter* meter);
 void HUDActionPointMeter::OnBeginFlashingMeter()
 {
     HUDActorValueMeterBase_OnBeginFlashingMeter(this);
-    if (ShouldRefresh()) {
+    if (CanPlaySoundEffects()) {
         SuppressLowAPSoundEffect = true;
     }
 }
@@ -329,9 +329,9 @@ extern ActionPointSource* BSTSingletonImplicit_ActorValue_QInstance(HUDActionPoi
 extern float HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(void* values);
 extern void HUDMeter_SetPercent(HUDActionPointMeter*, bool);
 
-void HUDActionPointMeter_SetPercent(HUDActionPointMeter* meter, bool forceVisible)
+void HUDActionPointMeter_SetPercent(HUDActionPointMeter* meter, bool abForce)
 {
-    bool shouldShowMeter = forceVisible || !(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance(meter)->values) >= 100.0f);
+    bool shouldShowMeter = abForce || !(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance(meter)->values) >= 100.0f);
     HUDMeter_SetPercent(meter, shouldShowMeter);
 }
 
@@ -352,15 +352,15 @@ uint32_t HUDActionPointMeter_ProcessEvent(Record* record)
 // @f4 0x140a03a80  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& HUDActionPointMeter_lambda_19ec1712_ctor(const Handle32& other);
+    Handle32& HUDActionPointMeter_lambda_19ec1712_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::HUDActionPointMeter_lambda_19ec1712_ctor(const Handle32& other)
+Handle32& Handle32::HUDActionPointMeter_lambda_19ec1712_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -719,10 +719,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitl
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_ShowingWideSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_ShowingWideSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingWideSubtitleEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingWideSubtitleEvent, aArg1);
     }
 }
 
@@ -2509,9 +2509,9 @@ struct HUDMeter {
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void HUDMeter_SetForceVisible(HUDMeter* holder, uint8_t value)
+void HUDMeter_SetForceVisible(HUDMeter* holder, uint8_t abForceVisible)
 {
-    holder->bForceVisible = value;
+    holder->bForceVisible = abForceVisible;
 }
 
 // @f4 0x140a066c0  bscore/bstevent.h:166
@@ -2626,12 +2626,12 @@ void init_bhkConvert_vHk2BSScaleSC_HUDActionPointMeter()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActionPointMeter
 
 // @f4 0x142bc7db0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

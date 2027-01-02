@@ -226,7 +226,7 @@ struct Array
         size = 0;
         if (capacityAndFlags >= 0)
         {
-            GetAllocator().Free(data, (capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+            GetAllocator().bufFree(data, (capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
         }
         data = NULL;
         capacityAndFlags = 0x80000000;
@@ -264,7 +264,7 @@ void hkArray_hclClothState_TransformSetAccess::hkArray_hclClothState_TransformSe
     entries.size = 0;
     if (entries.capacityAndFlags >= 0)
     {
-        GetAllocator().Free(entries.data, (entries.capacityAndFlags & 0x3FFFFFFF) * sizeof(Entry));
+        GetAllocator().bufFree(entries.data, (entries.capacityAndFlags & 0x3FFFFFFF) * sizeof(Entry));
     }
     entries.data = NULL;
     entries.capacityAndFlags = 0x80000000;
@@ -431,7 +431,7 @@ struct Array
         size = 0;
         if (capacityAndFlags >= 0)
         {
-            GetAllocator().Free(data, (capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+            GetAllocator().bufFree(data, (capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
         }
         data = NULL;
         capacityAndFlags = 0x80000000;
@@ -469,7 +469,7 @@ void hkArray_hclClothState_TransformSetAccess::hkArray_clearAndDeallocate_Transf
     entries.size = 0;
     if (entries.capacityAndFlags >= 0)
     {
-        GetAllocator().Free(entries.data, (entries.capacityAndFlags & 0x3FFFFFFF) * sizeof(Entry));
+        GetAllocator().bufFree(entries.data, (entries.capacityAndFlags & 0x3FFFFFFF) * sizeof(Entry));
     }
     entries.data = NULL;
     entries.capacityAndFlags = 0x80000000;

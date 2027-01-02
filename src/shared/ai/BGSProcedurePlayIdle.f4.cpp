@@ -28,7 +28,6 @@ namespace ns_BGSProcedurePlayIdleExecState_SaveGame {
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
-
 // A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int I, int J>
 class BSUntypedPointerHandle {
@@ -37,7 +36,6 @@ public:
 
     unsigned int iBits;
 };
-
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -49,7 +47,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -130,8 +127,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 // An idle animation form.  src: PC_PDB_2019 TESIdleForm
 class TESIdleForm : public TESForm {
 };
-
-
 
 // The running state of a PlayIdle procedure.  src: PC_PDB_2019 BGSProcedurePlayIdleExecState
 class BGSProcedurePlayIdleExecState : public BGSTypedItem<BGSProcedurePlayIdleExecState, IProcedureTreeExecState>,
@@ -266,7 +261,6 @@ public:
     unsigned char m_pad_0000[8];
 };
 
-
 class ActionOutput
 {
 public:
@@ -296,7 +290,6 @@ namespace ns_BGSActionData_scalar_deleting_dtor {
 
 class TESIdleForm;
 
-
 // src: modding community (layout, names)
 class ActionOutput
 {
@@ -317,7 +310,6 @@ public:
     unsigned int uiFlags;
 };
 
-
 // BGSActionData::`scalar deleting destructor'
 void* BGSActionData_scalar_deleting_dtor(BGSActionData* p, unsigned int uiFlags)
 {
@@ -334,7 +326,6 @@ namespace ns_TESActionData_scalar_deleting_dtor {
 // Shared/AI/BGSProcedurePlayIdle.cpp
 
 class TESIdleForm;
-
 
 // src: modding community (layout, names)
 class ActionOutput
@@ -371,56 +362,6 @@ void* TESActionData_scalar_deleting_dtor(TESActionData* p, unsigned int uiFlags)
     return p;
 }
 }   // namespace ns_TESActionData_scalar_deleting_dtor
-
-// @f4 0x1400144e0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedurePlayIdle : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedurePlayIdle();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Create()
-{
-    return new BGSProcedurePlayIdle();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Create
 
 // @f4 0x140014580  shared/misc/BGSActionData.h:160
 namespace ns_BGSActionData_CreateCopy {

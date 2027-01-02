@@ -36,7 +36,7 @@ class MovementAgent
 public:
     MovementAgent();
     virtual void Unused0();
-    virtual void Unused1();
+    virtual void GetAgentType();
 
     uint64_t m_uiPad08;   // 0x08
     uint64_t m_uiPad10;   // 0x10
@@ -204,7 +204,7 @@ unsigned char MovementHandlerAgentStandard_QClassAgentSaveType() { return 22; }
 struct Primary
 {
     virtual void unk00();
-    virtual void Run(); // slot 1
+    virtual void GetAgentType(); // slot 1
 
     uint8_t unk08[0x10];
 };
@@ -223,7 +223,7 @@ struct Owner : Primary, Interface
 // Forwards the call to the primary base's Run.
 void Owner::Forward()
 {
-    Run();
+    GetAgentType();
 }
 
 // @f4 0x142551510  bspathfinding/MovementHandlerAgentStandard.cpp:143
@@ -422,13 +422,17 @@ namespace ns_MovementHandlerAgentStandard_SaveGame {
 // bool)
 class BSPathingStreamWrite {
 public:
-    virtual void v00();
-    virtual void WriteFloat(float value);
-    virtual void v02();
-    virtual void v03();
-    virtual void WriteUInt32(uint32_t value);
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
     virtual void DoWrite(bool value);
+    virtual bool DoWrite(char) = 0;
+    virtual bool DoWrite(unsigned char) = 0;
+    virtual bool DoWrite(short) = 0;
+    virtual bool DoWrite(unsigned short) = 0;
+    virtual bool DoWrite(int) = 0;
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0;
 };
 
 // src: RTTI (.?AVMovementHandlerAgentStandard@@); fields from this function
@@ -458,16 +462,16 @@ void MovementLargeDelta_IdleSelectionData_SaveGame(void* value, BSPathingStreamW
 void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, BSPathingStreamWrite* arStream)
 {
     MovementLargeDelta_IdleSelectionData_SaveGame(agent->unk30, arStream);
-    arStream->WriteFloat(agent->State_TweenedRotationDelta_x);
-    arStream->WriteFloat(agent->State_TweenedRotationDelta_y);
-    arStream->WriteFloat(agent->State_TweenedRotationDelta_z);
-    arStream->WriteFloat(agent->State_TweenedDelta_x);
-    arStream->WriteFloat(agent->State_TweenedDelta_y);
-    arStream->WriteFloat(agent->State_TweenedDelta_z);
-    arStream->WriteUInt32(agent->State_eState);
-    arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_x);
-    arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_y);
-    arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_z);
+    arStream->DoWrite(agent->State_TweenedRotationDelta_x);
+    arStream->DoWrite(agent->State_TweenedRotationDelta_y);
+    arStream->DoWrite(agent->State_TweenedRotationDelta_z);
+    arStream->DoWrite(agent->State_TweenedDelta_x);
+    arStream->DoWrite(agent->State_TweenedDelta_y);
+    arStream->DoWrite(agent->State_TweenedDelta_z);
+    arStream->DoWrite(agent->State_eState);
+    arStream->DoWrite(agent->State_LastFrameMomentumVectorRotationVelocity_x);
+    arStream->DoWrite(agent->State_LastFrameMomentumVectorRotationVelocity_y);
+    arStream->DoWrite(agent->State_LastFrameMomentumVectorRotationVelocity_z);
     arStream->DoWrite(agent->State_bLastFrameNonAnimatedNoSpeedRotateTowardsDesired);
 }
 }   // namespace ns_MovementHandlerAgentStandard_SaveGame
@@ -476,17 +480,17 @@ void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, 
 namespace ns_MovementHandlerAgentStandard_LoadGame {
 class BSPathingStreamRead {
 public:
-    virtual void Unk00();
-    virtual bool ReadFloat(float&);
-    virtual bool ReadDouble(double&);
-    virtual bool ReadInt(int&);
-    virtual bool ReadUInt(unsigned int&);
-    virtual bool ReadShort(short&);
-    virtual bool ReadUShort(unsigned short&);
-    virtual bool ReadChar(char&);
-    virtual bool ReadByte(unsigned char&);
-    virtual bool ReadString(char*&);
     virtual bool DoRead(bool&);
+    virtual bool DoRead(char*&);
+    virtual bool DoRead(unsigned char&);
+    virtual bool DoRead(char&);
+    virtual bool DoRead(unsigned short&);
+    virtual bool DoRead(short&);
+    virtual bool DoRead(unsigned int&);
+    virtual bool DoRead(int&);
+    virtual bool DoRead(double&);
+    virtual bool DoRead(float&);
+    virtual bool DoRead(BSFixedString &) = 0;
     virtual void Slot11();
     virtual void Slot12();
     virtual void DoReadPathingRequest();
@@ -508,9 +512,9 @@ struct IdleSelectionData {
 
 static inline bool ReadPoint(BSPathingStreamRead& stream, NiPoint3& point)
 {
-    bool read = stream.ReadFloat(point.x);
-    read &= stream.ReadFloat(point.y);
-    read &= stream.ReadFloat(point.z);
+    bool read = stream.DoRead(point.x);
+    read &= stream.DoRead(point.y);
+    read &= stream.DoRead(point.z);
     return read;
 }
 
@@ -558,7 +562,7 @@ void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& arStream)
     ReadPoint(arStream, lastRotationDelta);
 
     unsigned int state;
-    arStream.ReadUInt(state);
+    arStream.DoRead(state);
     currentState = static_cast<State>(state);
 
     ReadPoint(arStream, lastRequestedVelocity);
@@ -981,13 +985,16 @@ class MovementHandlerAgentStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -1052,13 +1059,16 @@ class MovementHandlerAgentStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

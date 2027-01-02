@@ -168,17 +168,17 @@ inline NiFloatDataKey* GetKeyAt(char* keys, unsigned int index, uint8_t keySize)
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiFloatData) and RTTI. Equal when the base part,
 // the key count, key type and key size agree and every key compares equal with the type's function.
-bool IsEqual(NiFloatDataView* data, NiFloatDataView* other)
+bool IsEqual(NiFloatDataView* data, NiFloatDataView* pkObject)
 {
-    if (!NiObject_IsEqual(data, other)) {
+    if (!NiObject_IsEqual(data, pkObject)) {
         return false;
     }
-    if (data->m_uiNumKeys != other->m_uiNumKeys || data->m_eType != other->m_eType || data->m_ucKeySize != other->m_ucKeySize) {
+    if (data->m_uiNumKeys != pkObject->m_uiNumKeys || data->m_eType != pkObject->m_eType || data->m_ucKeySize != pkObject->m_ucKeySize) {
         return false;
     }
     NiFloatDataKeyEqual equal = NiAnimationKey_ms_equals[data->m_eType];
     for (unsigned int i = 0; i < data->m_uiNumKeys; ++i) {
-        if (!equal(*GetKeyAt(data->m_pkKeys, i, data->m_ucKeySize), *GetKeyAt(other->m_pkKeys, i, data->m_ucKeySize))) {
+        if (!equal(*GetKeyAt(data->m_pkKeys, i, data->m_ucKeySize), *GetKeyAt(pkObject->m_pkKeys, i, data->m_ucKeySize))) {
             return false;
         }
     }
@@ -312,7 +312,7 @@ struct NiFloatData
     uint8_t pad14[0x4];
     NiFloatKey* m_pkKeys;
     int m_eType;
-    void GetSequenceData(float apArg2, float apArg3, NiPointer_NiFloatData* apArg4);
+    void GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiFloatData* aspFloatData);
 };
 
 struct NiPointer_NiFloatData
@@ -338,12 +338,12 @@ void* NiObject_CreateDeepCopy(void*, void*, float, void*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 
-void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiFloatData* apArg4)
+void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiFloatData* aspFloatData)
 {
     unsigned int uiNewNumKeys;
     void* pkNewKeys;
     NiRefObject* spDeepCopy = 0;
-    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
+    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, aspFloatData);
     Object4* value8 = (Object4*)spDeepCopy;
     if (spDeepCopy != 0)
     {
@@ -356,16 +356,16 @@ void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
         NiAnimationKey_CopySequence(0, m_eType, m_pkKeys, m_uiNumKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiFloatData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
-    if (apArg4->m_pObject != (void*)value8)
+    if (aspFloatData->m_pObject != (void*)value8)
     {
-        Object5* ptmp = apArg4->m_pObject;
+        Object5* ptmp = aspFloatData->m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apArg4->m_pObject;
+            void* value9 = aspFloatData->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
             ptmp = (Object5*)value9;
         }
-        apArg4->m_pObject = (Object5*)value8;
+        aspFloatData->m_pObject = (Object5*)value8;
         if (ptmp != 0)
         {
             long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
@@ -439,9 +439,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiAnimationKey_KeyType(NiStream* apThis, void* value)
+void NiStreamLoadEnum_NiAnimationKey_KeyType(NiStream* kStream, void* value)
 {
-	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
+	Stream* pStream = reinterpret_cast<Stream*>(kStream->m_pkIstr);
 	pStream->iPos += pStream->Read(value, 4);
 }
 

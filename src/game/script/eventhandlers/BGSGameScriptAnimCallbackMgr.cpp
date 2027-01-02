@@ -123,7 +123,7 @@ extern GlobalData* BSTSingletonSDMBase_pinstanceS_GameVM;
 class LatentAnimationCallback
 {
 public:
-	bool GameScript_Internal_LatentAnimationCallback_Load(IStorage* a_storage);
+	bool GameScript_Internal_LatentAnimationCallback_Load(IStorage* akStorage);
 
 	uint32_t                        uiRefCount;  // 00
 	uint32_t                        uiRemainingEvents;  // 04
@@ -131,14 +131,14 @@ public:
 	BSTSmartPointer<IVirtualMachine> pVM;  // 10
 };
 
-bool LatentAnimationCallback::GameScript_Internal_LatentAnimationCallback_Load(IStorage* a_storage)
+bool LatentAnimationCallback::GameScript_Internal_LatentAnimationCallback_Load(IStorage* akStorage)
 {
 	bool result;
 	uint32_t first;
-	if (a_storage->Read(4, &first) == 0) {
+	if (akStorage->Read(4, &first) == 0) {
 		uiRemainingEvents = first;
 		uint32_t second;
-		if (a_storage->Read(4, &second) == 0) {
+		if (akStorage->Read(4, &second) == 0) {
 			uiStackID = second;
 			result = true;
 		} else {
@@ -844,17 +844,17 @@ struct Cls {
     uint32_t iSize;
 };
 
-extern "C" void GameScript_GetEventSources(uint32_t id, Cls* self)
+extern "C" void GameScript_GetEventSources(uint32_t auiFormID, Cls* arSourcesA)
 {
-    if (self->pBuffer != nullptr) {
-        BSScrapArrayAllocator_Deallocate(self);
-        self->iSize = 0;
+    if (arSourcesA->pBuffer != nullptr) {
+        BSScrapArrayAllocator_Deallocate(arSourcesA);
+        arSourcesA->iSize = 0;
     }
-    void* pform = TESForm_GetFormByNumericID(id);
+    void* pform = TESForm_GetFormByNumericID(auiFormID);
     if (pform != nullptr) {
         void* r = reinterpret_cast<TESForm*>(pform)->IsReference();
         if (r != nullptr) {
-            AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(pform, self);
+            AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(pform, arSourcesA);
         }
     }
 }
@@ -1015,13 +1015,13 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_29f1d852_operator_call(char* self, 
         char* f18;
     };
     Local20 out1;
-    char* value1 = *reinterpret_cast<char**>(aspCallbackList);
-    if (value1 != 0) {
+    char* callbackList = *reinterpret_cast<char**>(aspCallbackList);
+    if (callbackList != 0) {
         out1.f0 = *reinterpret_cast<char**>(self);
         out1.f8 = *reinterpret_cast<char**>((self + 0x8));
         out1.f10 = *reinterpret_cast<char**>((self + 0x10));
         out1.f18 = *reinterpret_cast<char**>((self + 0x18));
-        BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce((value1 + 0x30), &out1);
+        BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce((callbackList + 0x30), &out1);
     }
     return BSContainer::Continue;
 }
@@ -1042,9 +1042,9 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_ebcbc740_operator_call(lambda_ebcbc
     char* result2 = BSTObjectArena_Reserve_GameScript(self->objsToDestruct);
     if (result2 != 0) {
         *reinterpret_cast<char**>(result2) = reinterpret_cast<char*>(aspCallbacks->pPtr);
-        AnimationCallbacks* value4 = aspCallbacks->pPtr;
-        if (value4 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value4->uiRefCount));
+        AnimationCallbacks* callbacks = aspCallbacks->pPtr;
+        if (callbacks != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&callbacks->uiRefCount));
         }
     }
     return BSContainer::Continue;
@@ -1291,18 +1291,18 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {
@@ -2868,7 +2868,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_ef3d62ce8aeebf55b75de341adafabcb_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -2894,7 +2894,7 @@ struct DumpCallbacks {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce<DumpCallbacks>(DumpCallbacks& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce<DumpCallbacks>(DumpCallbacks& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -2913,7 +2913,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce<DumpCa
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -2988,7 +2988,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<GameScript::`anonymous_namespace'::SaveMapFunctor<uint,BSTSmartPointer<GameScr  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFunctor(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -3016,7 +3016,7 @@ struct SaveMapFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void CallbackTable::BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFunctor<GameScript::SaveMapFunctor<uint32_t, BSTSmartPointer<GameScript::Internal::AnimationCallbacks> >>(GameScript::SaveMapFunctor<uint32_t, BSTSmartPointer<GameScript::Internal::AnimationCallbacks> >& functor)
+void CallbackTable::BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFunctor<GameScript::SaveMapFunctor<uint32_t, BSTSmartPointer<GameScript::Internal::AnimationCallbacks> >>(GameScript::SaveMapFunctor<uint32_t, BSTSmartPointer<GameScript::Internal::AnimationCallbacks> >& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -3035,7 +3035,7 @@ void CallbackTable::BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFu
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -3061,7 +3061,7 @@ struct BSStorage {
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteRaw(size_t size, const void* data);
+    virtual int Write(size_t size, const void* data);
     uint64_t f08;
     StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
@@ -3076,7 +3076,7 @@ struct BSStorage {
             b->pHead += 8;
             return true;
         }
-        return WriteRaw(8, &v) == 0;
+        return Write(8, &v) == 0;
     }
 };
 
@@ -3220,7 +3220,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<GameScript::`anonymous_namespace'::SaveMapFunctor<BSFixedString,BSTSmartPointe  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_CallbackList_SaveMapFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_CallbackList_SaveMapFunctor(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -3248,7 +3248,7 @@ struct SaveMapFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void CallbackTable::BSTScatterTableBase_ForEachImpl_CallbackList_SaveMapFunctor<GameScript::SaveMapFunctor<BSFixedString, BSTSmartPointer<GameScript::Internal::CallbackList> >>(GameScript::SaveMapFunctor<BSFixedString, BSTSmartPointer<GameScript::Internal::CallbackList> >& functor)
+void CallbackTable::BSTScatterTableBase_ForEachImpl_CallbackList_SaveMapFunctor<GameScript::SaveMapFunctor<BSFixedString, BSTSmartPointer<GameScript::Internal::CallbackList> >>(GameScript::SaveMapFunctor<BSFixedString, BSTSmartPointer<GameScript::Internal::CallbackList> >& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -3267,7 +3267,7 @@ void CallbackTable::BSTScatterTableBase_ForEachImpl_CallbackList_SaveMapFunctor<
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -3760,7 +3760,7 @@ public:
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
-    virtual void Report(MessageObject* message, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageObject* message, uint32_t flags);
 public:
     void PostErrorToLogger(char* text, uint32_t flags);
 };
@@ -3779,7 +3779,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
     message.text = aFunctorOrString;
     BSFixedString_ctor(&message.name);
-    Report(&message, aSeverity);
+    PostCachedErrorToLogger(&message, aSeverity);
     BSFixedString_dtor(&message.name);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -3845,14 +3845,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const BSTSmartPointer_GameScript_Internal_AnimationCallbacks* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_GameScript_Internal_AnimationCallbacks* aValue);
 };
 
 // src: PC_PDB_2019 0x1412ce960
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_GameScript_Internal_AnimationCallbacks* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_GameScript_Internal_AnimationCallbacks* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -3868,11 +3868,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationCallbacks(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationCallbacks(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -3945,14 +3945,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const BSTSmartPointer_GameScript_Internal_AnimationEventCallback* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_GameScript_Internal_AnimationEventCallback* aValue);
 };
 
 // src: PC_PDB_2019 0x1412ceb20
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_GameScript_Internal_AnimationEventCallback* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_GameScript_Internal_AnimationEventCallback* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -3969,11 +3969,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationEventCallback(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationEventCallback(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -4055,14 +4055,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, const BSTSmartPointer_GameScript_Internal_CallbackList* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_GameScript_Internal_CallbackList* aValue);
 };
 
 // src: PC_PDB_2019 0x1412ced10
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_GameScript_Internal_CallbackList* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_GameScript_Internal_CallbackList* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -4078,11 +4078,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CallbackList(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CallbackList(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_CallbackList(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -6917,13 +6917,13 @@ void* BSTSingletonSDMBase_QInstance_AnimCallbackMgr()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr {
 extern char BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr() const
 {
     return &BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 }
@@ -7501,10 +7501,10 @@ struct AnimationEventFuncImpl {
 
 // src: RTTI (std::_Func_impl<_Callable_obj<GameScript::AnimationEventArguments>, ...>::_Copy): clones the callable
 // into the given storage or a new block from the thread's scrap heap
-AnimationEventFuncImpl* std_Func_impl_Copy_AnimationEventArguments(const AnimationEventFuncImpl* self, void* where)
+AnimationEventFuncImpl* std_Func_impl_Copy_AnimationEventArguments(const AnimationEventFuncImpl* self, void* _Where)
 {
     AnimEventScrapAllocator allocator;
-    AnimationEventFuncImpl* copy = static_cast<AnimationEventFuncImpl*>(where);
+    AnimationEventFuncImpl* copy = static_cast<AnimationEventFuncImpl*>(_Where);
     if (!copy) {
         copy = static_cast<AnimationEventFuncImpl*>(allocator.allocate(sizeof(AnimationEventFuncImpl)));
     }
@@ -7639,10 +7639,10 @@ struct AnimationEventFuncImpl {
 
 // src: RTTI (std::_Func_impl<_Callable_obj<GameScript::AnimationEventArguments>, ...>::_Copy): clones the callable
 // into the given storage or a new block from the thread's scrap heap
-AnimationEventFuncImpl* std_Func_impl_Move_AnimationEventArguments(const AnimationEventFuncImpl* self, void* where)
+AnimationEventFuncImpl* std_Func_impl_Move_AnimationEventArguments(const AnimationEventFuncImpl* self, void* _Where)
 {
     AnimEventScrapAllocator allocator;
-    AnimationEventFuncImpl* copy = static_cast<AnimationEventFuncImpl*>(where);
+    AnimationEventFuncImpl* copy = static_cast<AnimationEventFuncImpl*>(_Where);
     if (!copy) {
         copy = static_cast<AnimationEventFuncImpl*>(allocator.allocate(sizeof(AnimationEventFuncImpl)));
     }

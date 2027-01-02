@@ -872,15 +872,15 @@ struct TypedEntryArray
 
 struct TypedEntryOwner
 {
-	bool BGSPackageDataNameMap_Remove(uint8_t a_type);
+	bool BGSPackageDataNameMap_Remove(uint8_t aucUID);
 
 	uint64_t unk00;           // 00
 	TypedEntryArray NameMap;  // 08
 };
 
-bool TypedEntryOwner::BGSPackageDataNameMap_Remove(uint8_t a_type)
+bool TypedEntryOwner::BGSPackageDataNameMap_Remove(uint8_t aucUID)
 {
-	uint32_t index = NameMap.IndexOf(a_type);
+	uint32_t index = NameMap.IndexOf(aucUID);
 	bool bsuccess = index != 0xFFFFFFFF;
 	if (index != 0xFFFFFFFF)
 		NameMap.BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove(index, 1);
@@ -1279,17 +1279,17 @@ struct SearchValue
     uint8_t key;
 };
 
-int Find_BGSPackageDataNameMap(SearchObject* object, SearchValue* target, uint32_t startIndex)
+int Find_BGSPackageDataNameMap(SearchObject* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    uint64_t offset = (uint64_t)startIndex << 4;
-    for (; startIndex < isize; ++startIndex)
+    uint64_t offset = (uint64_t)aiStartIndex << 4;
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (object->entries[startIndex].key == target->key)
-            result = (int)startIndex;
+        if (arArray->entries[aiStartIndex].key == arValue->key)
+            result = (int)aiStartIndex;
     }
     return result;
 }
@@ -1313,13 +1313,13 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData(HashTable* table, HashEntry* buckets, uint32_t hash, BSFixedString* key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, BSFixedString* aKey, void** aValue)
 {
     HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->uiSize - 1) & hash];
+    if (apTable != 0) {
+        HashEntry* entry = &apTable[(table->uiSize - 1) & auiHashValue];
         if (entry != 0 && entry->pNext != 0) {
-            void* wanted = key->pData;
+            void* wanted = aKey->pData;
             do {
                 if (entry->Key == wanted) {
                     found = entry;
@@ -1331,7 +1331,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
     }
     bool ok = found != 0;
     if (ok)
-        *out = found->Value;
+        *aValue = found->Value;
     return ok;
 }
 
@@ -1852,10 +1852,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_IPackageData();
 FactoryCreator* BSTFactoryManager_GetFactory_IPackageData(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_IPackageData(BSTSingletonImplicit_QInstance_IPackageData(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_IPackageData(BSTSingletonImplicit_QInstance_IPackageData(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -1911,14 +1911,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const BSFixedString* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSNamedPackageData_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
     ScatterEntry24* presult = NULL;
-    if (entries) {
-        ScatterEntry24* pentry = SlotFor(table, entries, hash);
+    if (apTable) {
+        ScatterEntry24* pentry = SlotFor(table, apTable, aHashValue);
         if (pentry && pentry->pNext) {
             do {
-                if (pentry->Key == reinterpret_cast<uint64_t>(key->pData)) {
+                if (pentry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     presult = pentry;
                     break;
                 }

@@ -2760,7 +2760,7 @@ public:
     uint64_t iLastUpdateTime;
     uint64_t unk118;
     uint64_t unk120;
-    BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> NavmeshInfoA;
+    BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> Navmeshes;
 };
 
 enum OBSTACLE_TASK_TYPE {
@@ -2851,8 +2851,8 @@ void NavMeshObstacleManager::ProcessRemovedDoors()
             BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>::iterator& iter2 = it2;   // Q14: the walk goes through a reference
             for (; iter2 != itEnd2; ++iter2) {
                 NiPointer<BSNavmeshObstacleData> obst = *iter2;
-                BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator it3 = obst->NavmeshInfoA.ibegin();
-                BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator itEnd3 = obst->NavmeshInfoA.iend();
+                BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator it3 = obst->Navmeshes.ibegin();
+                BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator itEnd3 = obst->Navmeshes.iend();
                 BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator& iter3 = it3;   // Q14: the walk goes through a reference
                 for (; iter3 != itEnd3; ++iter3)
                     GetTaskForNavMesh(*iter3)->AddOperation(obst, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_REMOVE_DOOR));
@@ -5404,7 +5404,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool IsDynamic(bool abCheck);
+    virtual bool IsDead(bool abCheck);
 
     uint64_t unk20[6];
     IKeywordFormBase keywords;
@@ -5470,11 +5470,11 @@ BSContainer::ForEachResult AddObstaclesFunctor::NavMeshObstacleManager_lambda_70
     } else if (pref->Get3D()) {
         BSNavmeshObstacleData tempData;
         if (pref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0)
-            || (!pref->IsDynamic(false) && pref->keywords.HasKeyword(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0)))
+            || (!pref->IsDead(false) && pref->keywords.HasKeyword(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0)))
             tempData.bExternallyControlled = true;
         else {
             tempData.bExternallyControlled = false;
-            tempData.bExternallyControlled = TESForm_IsCreated(pref) && !pref->IsDynamic(false);
+            tempData.bExternallyControlled = TESForm_IsCreated(pref) && !pref->IsDead(false);
         }
         NiAVObject* p3D = pref->Get3D();
         BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(p3D, CollisionVisitor(tempData));

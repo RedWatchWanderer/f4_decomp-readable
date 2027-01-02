@@ -17,10 +17,10 @@ struct NiBinaryStream {
     virtual void seek(int);
     virtual size_t tell() const;
     virtual void info(void*);
-    virtual size_t readBytes(void*, size_t);
+    virtual size_t DoRead(void*, size_t);
     virtual size_t writeBytes(const void*, size_t);
     size_t m_uiAbsoluteCurrentPos;
-    void read(void* data, unsigned bytes) { m_uiAbsoluteCurrentPos += readBytes(data, bytes); }
+    void read(void* data, unsigned bytes) { m_uiAbsoluteCurrentPos += DoRead(data, bytes); }
     template <class T> void readArray(T* data, unsigned count) { read(data, static_cast<unsigned>(count * sizeof(T))); }
 };
 

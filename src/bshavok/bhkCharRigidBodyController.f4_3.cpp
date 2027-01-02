@@ -171,7 +171,7 @@ public:
     virtual void InitPhysicsSystemImpl();
     virtual void v51();
     virtual void SetPositionImpl();
-    virtual void GetPositionImpl(hkVector4f& arPos, bool abApplyCenterOffset) const;   // 1a8
+    virtual void GetPredictedPositionImpl(hkVector4f& arPos, bool abApplyCenterOffset) const;   // 1a8
 
     bool CalculatePitchAndRoll();
 
@@ -226,7 +226,7 @@ void bhkCharRigidBodyController::AfterWholePhysicsUpdate(BSTArray<NiPointer<bhkN
     }
 
     hkVector4f posHK;
-    GetPositionImpl(posHK, true);
+    GetPredictedPositionImpl(posHK, true);
     const bool bSkipMoveFinishEvent = (uiFlags >> 17) & 1;
     NiPoint3 kPosition;
     kPosition.x = posHK.getComponent(0).getReal() * fHk2BSScaleSC_bhkCharRigidBodyController;

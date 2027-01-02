@@ -74,12 +74,12 @@ void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 unsigned char BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor(BSTScatterTableBase*, void*, unsigned int, void*, void*, void*);
 void BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256(BSTScatterTableBase*);
 
-void NiObject_CopyMembers(NiObject* apArg1, NiObject* pDest, NiCloningProcess& apArg3)
+void NiObject_CopyMembers(NiObject* apArg1, NiObject* pDest, NiCloningProcess& kCloning)
 {
     uint32_t tmp2;
     char tmp3;
     void* tmp = apArg1;
-    BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg3.m8;
+    BSTScatterTableBase* sub = (BSTScatterTableBase*)&kCloning.m8;
     BSCRC32_GenerateCRC_uint64(&tmp2, apArg1, 0);
     int value2 = tmp2;
     if (0 == (BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor(sub, sub->pTable, tmp2, &tmp, &pDest, &tmp3)))
@@ -259,12 +259,12 @@ struct NiObject_Clone_NiCloningProcess_Object {
     NiObject_Clone_NiCloningProcess_Vtable* vtable;
 };
 
-extern "C" void* NiObject_Clone_NiCloningProcess(NiObject_Clone_NiCloningProcess_Object* self, void* arg)
+extern "C" void* NiObject_Clone_NiCloningProcess(NiObject_Clone_NiCloningProcess_Object* self, void* kCloning)
 {
     NiObject_Clone_NiCloningProcess_Vtable* vtable = self->vtable;
-    void* pClone = vtable->CreateClone(self, arg);
+    void* pClone = vtable->CreateClone(self, kCloning);
     NiObject_Clone_NiCloningProcess_Vtable* vtable2 = self->vtable;
-    vtable2->ProcessClone(self, arg);
+    vtable2->ProcessClone(self, kCloning);
     return pClone;
 }
 
@@ -636,16 +636,16 @@ struct Map {
     uint64_t unk08;
     Node* pTerminator;
 
-    bool BSTScatterTableKernel_GetAt_NiObject(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_NiObject(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_NiObject(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_NiObject(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
     Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(uiSize - 1) & hash];
+    if (apTable) {
+        Node* nd = &apTable[(uiSize - 1) & auiHashValue];
         if (nd && nd->pNext) {
             do {
-                if (nd->Key == *key) {
+                if (nd->Key == *aKey) {
                     found = nd;
                     break;
                 }
@@ -655,7 +655,7 @@ bool Map::BSTScatterTableKernel_GetAt_NiObject(Node* buckets, uint32_t hash, con
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->Value;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -703,20 +703,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -733,11 +733,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValue
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -803,11 +803,11 @@ inline BSTScatterTableEntry_NiObject_ptr_bool* Find(BSTScatterTableKernel* table
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_NiObject_ptr_bool* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
+bool BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_NiObject_ptr_bool* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_NiObject_ptr_bool* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_NiObject_ptr_bool* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -818,11 +818,11 @@ bool BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor(BSTS
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_NiObject_ptr_bool* pentry = BSTScatterTableKernel_GetNewEntry_NiObject_bool_256(table, entries);
+                BSTScatterTableEntry_NiObject_ptr_bool* pentry = BSTScatterTableKernel_GetNewEntry_NiObject_bool_256(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_NiObject_ptr_bool* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_NiObject_ptr_bool* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
@@ -1030,12 +1030,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiObject_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_NiObject_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {
@@ -1334,21 +1334,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableH
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_NiObject_BSTScatterTableHeapAllocator_256(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_NiObject_BSTScatterTableHeapAllocator_256(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1384,21 +1384,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiObject_bool_256(BSTScat
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiObject_bool_256(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiObject_bool_256(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

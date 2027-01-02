@@ -7,10 +7,10 @@
 
 void hkbComputeRotationFromAxisAngleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbComputeRotationFromAxisAngleModifier(void* apThis)
+void finishLoadedObjecthkbComputeRotationFromAxisAngleModifier(void* p)
 {
-	if (apThis)
-		hkbComputeRotationFromAxisAngleModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbComputeRotationFromAxisAngleModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de1390  Havok/behavior/behavior/classes/reflections/hkbComputeRotationFromAxisAngleModifierReflection.cpp:135

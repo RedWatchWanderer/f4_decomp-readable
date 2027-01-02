@@ -658,8 +658,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSSaveFormBuffer;
-
 // src: PDB 1.10.155 (class, the member at its offset, the size, 0x8)
 struct bhkCollisionQueryResultHandle
 {
@@ -683,8 +681,6 @@ namespace CELLJobs
 class BGSExplosion;
 
 class MagicItem;
-
-class TESAmmo;
 
 
 // src: PDB 1.10.155 (enumeration, the enumerator the code sets)

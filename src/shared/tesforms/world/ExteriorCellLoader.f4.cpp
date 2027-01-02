@@ -127,18 +127,18 @@ private:
 };
 
 // src: PC_PDB_2019 0x140391390
-CellLoaderTask::CellLoaderTask(ExteriorCellLoader* loader, int x, int y, TESWorldSpace* worldSpace,
-                               bool deferReferences, IO_TASK_PRIORITY priority, bool loadImmediately)
-    : IOTask(priority, true),
-      CellData(worldSpace, x, y, deferReferences, loadImmediately),
-      pLoader(loader),
+CellLoaderTask::CellLoaderTask(ExteriorCellLoader* apLoader, int aiX, int aiY, TESWorldSpace* apWorld,
+                               bool abFull3D, IO_TASK_PRIORITY aePriority, bool abPreload)
+    : IOTask(aePriority, true),
+      CellData(apWorld, aiX, aiY, abFull3D, abPreload),
+      pLoader(apLoader),
       spAuxLoadTask()
 {
-    const unsigned int key = (static_cast<unsigned int>(x) << 16) | static_cast<uint16_t>(y);
-    TESObjectCELL* pcell = worldSpace->GetCellFromKey(key);
+    const unsigned int key = (static_cast<unsigned int>(aiX) << 16) | static_cast<uint16_t>(aiY);
+    TESObjectCELL* pcell = apWorld->GetCellFromKey(key);
     if (!pcell || !pcell->GetFile() || pcell->GetFile()->GetMaster()) {
-        BGSCombinedCellGeometryDB::RequestPreload(worldSpace->GetFormID(), x, y, worldSpace,
-                                                  spAuxLoadTask, priority);
+        BGSCombinedCellGeometryDB::RequestPreload(apWorld->GetFormID(), aiX, aiY, apWorld,
+                                                  spAuxLoadTask, aePriority);
     }
 }
 }   // namespace ns_CellLoaderTask_ctor_int

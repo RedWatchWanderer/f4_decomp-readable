@@ -393,7 +393,7 @@ class NiTriIntersect
 {
 public:
     NiTriIntersect(NiPoint3** const apkP, const NiPoint3& kV0, NiPoint3** const apkQ, const NiPoint3& kV1);
-    bool Find(float fTMax, float& fTime, NiPoint3& kIntr, bool bCalcNormals, NiPoint3* pkNormal0,
+    bool Find(float fTime, float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals, NiPoint3* pkNormal0,
         NiPoint3* pkNormal1);
 
     uint8_t m_aucData[0x260];

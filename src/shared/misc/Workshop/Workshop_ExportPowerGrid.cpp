@@ -87,9 +87,9 @@ public:
     enum OpenMode { READ_ONLY, WRITE_ONLY, APPEND_ONLY, READWRITE };
     virtual ~NiFile();
     virtual void v01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
-    virtual uint64_t WriteImpl(const void *apBuffer, uint64_t auiBytes);
+    virtual uint64_t DoWrite(const void *apBuffer, uint64_t auiBytes);
     uint64_t Write(const void *apBuffer, uint64_t auiBytes) {
-        uint64_t uiBytes = WriteImpl(apBuffer, auiBytes);
+        uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
         absoluteCurrentPos += uiBytes;
         return uiBytes;
     }

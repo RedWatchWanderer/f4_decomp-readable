@@ -230,7 +230,7 @@ void hkArray_hclObjectSpaceDeformer_FourBlendEntryBlock::ClearAndDeallocate() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0xe0);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (cap & 0x3fffffff) * 0xe0);
         m_data = 0;
         m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
@@ -376,7 +376,7 @@ void hkArray_hclObjectSpaceDeformer_ThreeBlendEntryBlock::ClearAndDeallocate() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0xb0);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (cap & 0x3fffffff) * 0xb0);
         m_data = 0;
         m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
@@ -559,15 +559,15 @@ struct ArrayStorage
     uint32_t m_size;
     int32_t m_capacityAndFlags;
 
-    void hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAllocator* allocator);
+    void hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAllocator* alloc);
 };
 
-void ArrayStorage::hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAllocator* allocator)
+void ArrayStorage::hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAllocator* alloc)
 {
     const int32_t capacity = m_capacityAndFlags;
     m_size = 0;
     if (capacity >= 0)
-        allocator->bufFree(m_data, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 0xe0u);
+        alloc->bufFree(m_data, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 0xe0u);
     m_data = 0;
     m_capacityAndFlags = INT32_MIN;
 }

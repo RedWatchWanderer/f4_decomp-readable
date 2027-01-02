@@ -326,10 +326,10 @@ void* getVtablehkbCustomTestGeneratorAnnotatedTypes()
 
 void hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbCustomTestGeneratorBoneTypes(void* apThis)
+void finishLoadedObjecthkbCustomTestGeneratorBoneTypes(void* p)
 {
-	if (apThis)
-		hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141dee010  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:992
@@ -408,10 +408,10 @@ void* getVtablehkbCustomTestGeneratorComplexTypes()
 
 void hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbCustomTestGeneratorHiddenTypes(void* apThis)
+void finishLoadedObjecthkbCustomTestGeneratorHiddenTypes(void* p)
 {
-	if (apThis)
-		hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141dee0d0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1544

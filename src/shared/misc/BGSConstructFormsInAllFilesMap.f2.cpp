@@ -191,7 +191,7 @@ public:
   virtual void refr89();
   virtual void refr8a();
   virtual void refr8b();
-  virtual TESBoundObject *GetObjectReference() const;
+  virtual TESBoundObject *Get3D() const;
 
   float GetScale() const throw();
   void SetScale(float afNewscale) throw();
@@ -244,7 +244,7 @@ public:
 void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructFormData &arFormData, bool abStillLoading) {
   TESObjectREFR *pRef = arFormData.pForm->IsReference();
   if (pRef) {
-    TESBoundObject *pBase = pRef->GetObjectReference();
+    TESBoundObject *pBase = pRef->Get3D();
     if (pBase) {
       float fBaseScale = pBase->fScale;
       if (fBaseScale != pRef->GetScale())

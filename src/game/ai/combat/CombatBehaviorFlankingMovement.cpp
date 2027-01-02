@@ -136,10 +136,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorFlankingMovement_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorFlankingMovement_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -153,25 +153,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1411170d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorFlankingMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorFlankingMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1186,6 +1186,7 @@ extern NiPoint3 NiPoint3_ZERO;      // NiPoint3 zero
 class NiRefObject {
 public:
     NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
+    virtual ~NiRefObject();
     virtual void* DeleteThis(uint32_t flags);
 
     uint32_t refCount;
@@ -1992,12 +1993,12 @@ bool CombatBehaviorFlankingMovement_lambda_01e2893c_helper_func_cdecl(ManagedObj
 namespace ns_CombatBehaviorFlankingMovement_lambda_600aafb8_operator_call {
 struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
         if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            unk08();
+            DeleteThis();
     }
 
     long m_uiRefCount;
@@ -2058,12 +2059,12 @@ struct Reference;
 
 struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
         if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            unk08();
+            DeleteThis();
     }
 
     long m_uiRefCount;
@@ -3028,7 +3029,7 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorStal
 
 // @f4 0x14111f1d0  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorWatchTarget_float {
-// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float>.
+// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget, float>.
 extern char CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_vftable;
 
 // A behaviour-tree node: its vtable and the value copied from the caller.
@@ -3779,7 +3780,7 @@ public:
 	virtual void AddGoalNode();
 	virtual void Search();
 	virtual void GetGoalPolicy();
-	virtual CombatPathingSearchPolicy* GetSearchPolicyByType(unsigned type);
+	virtual CombatPathingSearchPolicy* GetSearchPolicy(unsigned type);
 
 	template <class T>
 	T* GetSearchPolicy();
@@ -3789,7 +3790,7 @@ public:
 template <class T>
 T* CombatNavmeshSearch::GetSearchPolicy()
 {
-	return static_cast<T*>(GetSearchPolicyByType(T::GetClassType()));
+	return static_cast<T*>(GetSearchPolicy(T::GetClassType()));
 }
 
 template CombatPathingSearchPolicyDistract* CombatNavmeshSearch::GetSearchPolicy<CombatPathingSearchPolicyDistract>();
@@ -3817,7 +3818,7 @@ public:
 	virtual void Unk06();
 	virtual void Unk07();
 	virtual void Unk08();
-	virtual void Unk09(uint32_t a_typeID);  // 48
+	virtual void GetSearchPolicy(uint32_t a_typeID);  // 48
 
 	void CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyFlank();
 };
@@ -3831,7 +3832,7 @@ void CombatPathingSearchPolicy::CombatNavmeshSearch_GetSearchPolicy_CombatPathin
 		BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathingSearchPolicyFlank", BSCRC32::FORCE_CASE_NONE, 0);
 		CombatPathingSearchPolicyFlank_GetClassType_uiclassType = id;
 	}
-	Unk09(CombatPathingSearchPolicyFlank_GetClassType_uiclassType);
+	GetSearchPolicy(CombatPathingSearchPolicyFlank_GetClassType_uiclassType);
 }
 }   // namespace ns_CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyFlank
 
@@ -4941,19 +4942,19 @@ CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>::Comb
 
 // @f4 0x141121be0  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_ctor {
-// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>
+// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget, float>
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float {
     const void* const* vtable;
     uint8_t node[0x20];
     float arg1;
 };
 
-// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (src: RTTI)
+// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget, float> (src: RTTI)
 extern const void* const CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_vftable[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
-// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
+// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget, float> (base node, own vtable, the float argument)
 CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float(CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);
@@ -5241,8 +5242,6 @@ struct CombatPathingRequest
     virtual bool SetupSearch(void*);
 };
 
-class CombatNavmeshSearch;
-
 struct Object
 {
     void* vftable;
@@ -5508,7 +5507,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t uiOffset;  // 10
@@ -5541,7 +5540,7 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement(L
         memset(object->block, 0, memberArray->uiMemberSize);
         for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->uiOffset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->uiOffset);
         }
     }
     return object;
@@ -6791,7 +6790,7 @@ public:
     virtual void V01();
     virtual void V02();
     virtual void V03();
-    virtual void Apply(void* target);
+    virtual void DestroyObject(void* target);
 
     uint64_t Name;
     uint32_t uiOffset;
@@ -6828,7 +6827,7 @@ CombatBehaviorContextFlankingMovement::~CombatBehaviorContextFlankingMovement()
         while (i < array->MemberArray_iSize) {
             {
                 CombatStaticBlackboardMemberBase* l = array->MemberArray_pBuffer[i];
-                l->Apply((uint8_t*)self + l->uiOffset);
+                l->DestroyObject((uint8_t*)self + l->uiOffset);
                 ++i;
             }
         }
@@ -12687,19 +12686,19 @@ void CombatBehaviorContext<CombatBehaviorContextFlankingMovement>::Abort() {
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort
 
 // @f4 0x141128df0  game/ai/combat/CombatBehaviorTreeNode.inl:287
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextFlankingMovement) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>.
 struct BehaviorTreeNode {
-    void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* thread);
+    void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* apThread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* apThread)
 {
-    CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort(thread->stack + thread->frameOffset);
+    CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort(apThread->stack + apThread->frameOffset);
 }
 
 // @f4 0x141128e00  game/ai/combat/CombatBehaviorTreeNode.inl:48

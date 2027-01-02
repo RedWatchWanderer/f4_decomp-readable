@@ -325,14 +325,14 @@ public:
     virtual ~MagicTarget();
     virtual void AddTarget();
     virtual TESObjectREFR* GetTargetStatsObject();
-    virtual bool IsActor();
+    virtual bool MagicTargetIsActor();
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual bool CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
     SpellDispelData* pPostUpdateDispelList;
     unsigned char ucFlags;
-    bool IsActorNoThrow() throw() { return IsActor(); }
+    bool IsActorNoThrow() throw() { return MagicTargetIsActor(); }
     TESObjectREFR* GetTargetStatsObjectNoThrow() throw() { return GetTargetStatsObject(); }
     ActiveEffectList* GetActiveEffectListNoThrow() throw() { return GetActiveEffectList(); }
     void UpdateTarget(float afSecondsElapsed);

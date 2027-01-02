@@ -5555,7 +5555,7 @@ namespace BSScript
         virtual void UnknownVirtual50();
         virtual void UnknownVirtual58();
         // Looks the script type name up in the type-id table (name guessed).
-        virtual bool GetTypeIDForType(const BSFixedString& asTypeName, uint32_t& auiTypeID) = 0;
+        virtual bool GetTypeIDForScriptObject(const BSFixedString& asTypeName, uint32_t& auiTypeID) = 0;
     };
 
     class IVMObjectBindInterface
@@ -5572,7 +5572,7 @@ namespace BSScript
         {
         public:
             virtual bool GetScriptObjectType(const BSFixedString& asTypeName, BSTSmartPointer<ObjectTypeInfo>& arTypeInfo);
-            virtual bool GetTypeIDForType(const BSFixedString& asTypeName, uint32_t& auiTypeID);
+            virtual bool GetTypeIDForScriptObject(const BSFixedString& asTypeName, uint32_t& auiTypeID);
             virtual bool TypeCanBeBound(const BSFixedString& asObjType, unsigned __int64 auiCObjHandle);
 
             uint64_t uiUnknown18;   // other bases: not used here
@@ -5609,7 +5609,7 @@ bool BSScript::Internal::VirtualMachine::TypeCanBeBound(const BSFixedString& asO
             while (pobjType && !bFound)
             {
                 uint32_t uitypeID = 0;
-                if (GetTypeIDForType(pobjType->sName, uitypeID))
+                if (GetTypeIDForScriptObject(pobjType->sName, uitypeID))
                 {
                     bFound = true;
                     bCanBind = rkHandlePolicy.HandleIsType(uitypeID, auiCObjHandle);
@@ -7393,7 +7393,19 @@ public:
 
     bool GetAt(const TMapKey& rKey, TMapValue& rValue) const;
     void Grow();
-    // Q14: inline body matching BSTScatterTable::SetAt (0x1427562d0) so c2 sees rValue does not escape
+    // An unused entry of the table, searched backwards from the last one that was given out (0x142766e70).
+    Entry* GetNewEntry()
+    {
+        if (!uiFreeCount)
+            return 0;
+        do
+            uiLastFree = (uiLastFree - 1) & (uiSize - 1);
+        while (pEntries[uiLastFree].pNext);
+        --uiFreeCount;
+        return &pEntries[uiLastFree];
+    }
+    // The insert of BSTScatterTable, 0x1427562d0, false when the table is full. Its body is in view because the compiler looks at what
+    // it does with rValue.
     bool SetAt(const TMapKey& rKey, const TMapValue& rValue)
     {
         if (!pEntries)
@@ -7404,8 +7416,8 @@ public:
         Entry* pEntry = &pEntries[uiIdx];
         if (!pEntry->pNext)
         {
-            pEntry->key = rKey;
-            pEntry->value = rValue;
+            new (&pEntry->key) TMapKey(rKey);
+            new (&pEntry->value) TMapValue(rValue);
             pEntry->pNext = pSentinel;
             --uiFreeCount;
             return true;
@@ -7418,14 +7430,38 @@ public:
                 return true;
             }
         }
-        return false;
+        Entry* pFree = GetNewEntry();
+        if (!pFree)
+            return false;
+        BSCRC32::GenerateCRC(uiHash, pEntry->key, 0);
+        Entry* pOther = &pEntries[uiHash & (uiSize - 1)];
+        if (pOther == pEntry)
+        {
+            // the entry here belongs here: the new one goes behind it
+            new (&pFree->key) TMapKey(rKey);
+            new (&pFree->value) TMapValue(rValue);
+            pFree->pNext = pEntry->pNext;
+            pEntry->pNext = pFree;
+        }
+        else
+        {
+            // it belongs to the chain of another place: it moves away
+            while (pOther->pNext != pEntry)
+                pOther = pOther->pNext;
+            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
+            pOther->pNext = pFree;
+            new (&pEntry->key) TMapKey(rKey);
+            new (&pEntry->value) TMapValue(rValue);
+            pEntry->pNext = pSentinel;
+        }
+        return true;
     }
 
     uint64_t unknown000;
     uint32_t uiPad08;
     uint32_t uiSize;
     uint32_t uiFreeCount;
-    uint32_t uiPad14;
+    uint32_t uiLastFree;
     Entry* pSentinel;
     uint64_t unknown020;
     Entry* pEntries;
@@ -7443,6 +7479,9 @@ public:
     ~Stack();
     static void* operator new(uint64_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static void operator delete(void* pStack) { MemoryManager::Instance().Deallocate(pStack, false); }
+
+private:
+    uint64_t unknown008[20];   // the object has 0xa8 bytes
 };
 
 class IStackCallbackFunctor : public BSIntrusiveRefCounted
@@ -7655,7 +7694,7 @@ inline void BSScript::Internal::VirtualMachine::CreateStackImpl(uint32_t uiStack
 {
     BSAutoLock<BSSpinLock> kLock(kRunningStacksLock);
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spExisting;
-    if (!kAllRunningStacks.GetAt(uiStackID, spExisting))
+    if (!kAllRunningStacks.GetAt(uiStackID, spExisting) || !spExisting)
     {
         AutoMemContext kMemContext(MC_VM_SYSTEM);
         rStack = new Stack(rkMemoryPagePolicy, pProfilePolicy, uiStackID, eStackType, rCallback, rObj);
@@ -7672,11 +7711,11 @@ inline void BSScript::Internal::VirtualMachine::CreateStack(Stack::StackType eSt
     CreateStackImpl(uiNextStackID, eStackType, rCallback, rObj, rStack);
     ++uiNextStackID;
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spExisting;
-    while (kAllRunningStacks.GetAt(uiNextStackID, spExisting))
+    while (kAllRunningStacks.GetAt(uiNextStackID, spExisting) && spExisting)
     {
         char swarningText[1024];
         BSsprintf(swarningText, sizeof(swarningText), "warning: stack id %u already used - checking next one", uiNextStackID);
-        rkErrorLogger.PostError(swarningText, ErrorLogger::kError);
+        rkErrorLogger.PostError(swarningText, ErrorLogger::kWarning);
         ++uiNextStackID;
     }
 }
@@ -12948,7 +12987,7 @@ namespace BSScript
         virtual void Unk3A();
         virtual void Unk3B();
         virtual void Unk3C();
-        virtual void PostError(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
     };
 
     namespace Internal
@@ -12987,7 +13026,7 @@ namespace BSScript
                         if (StructLoadTable.GetValue(uiscriptHandle, spexistingStruct) && spexistingStruct.pPtr)
                         {
                             StructHandleLambda kFunctor(uiscriptHandle);
-                            PostError(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_313bb608_vftable, kFunctor), ErrorLogger::kError);
+                            PostCachedErrorToLogger(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_313bb608_vftable, kFunctor), ErrorLogger::kError);
                             arbDataValid = false;
                         }
                         else
@@ -12996,12 +13035,12 @@ namespace BSScript
                     else
                     {
                         StructHandleLambda kFunctor(uiscriptHandle);
-                        PostError(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_vftable, kFunctor), ErrorLogger::kError);
+                        PostCachedErrorToLogger(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_vftable, kFunctor), ErrorLogger::kError);
                         arbDataValid = false;
                     }
                 }
                 else
-                    PostError(TextMessage("Unable to load struct table entry from save game"), ErrorLogger::kError);
+                    PostCachedErrorToLogger(TextMessage("Unable to load struct table entry from save game"), ErrorLogger::kError);
             }
             return bloadSucceeded;
         }
@@ -13136,7 +13175,7 @@ public:
     virtual void V52(); virtual void V53(); virtual void V54(); virtual void V55();
     virtual void V56(); virtual void V57(); virtual void V58(); virtual void V59();
     virtual void V60();
-    virtual void PostError(const ICachedErrorMessage& arMessage, uint32_t aeSeverity) const; // +0x1e8
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, uint32_t aeSeverity) const; // +0x1e8
     uint64_t uiVMPad; // brings size to 16
 };
 
@@ -13198,7 +13237,7 @@ bool VirtualMachine::SaveArrayTable(BSStorage& akStorage) const {
     }
     if (!bSuccess) {
         CachedErrorMessageImpl<const char*> kMessage("Unable to write array table to save game");
-        PostError(kMessage, 2);
+        PostCachedErrorToLogger(kMessage, 2);
     }
     return bSuccess;
 }
@@ -13855,7 +13894,7 @@ namespace BSScript
         virtual void Unk3A();
         virtual void Unk3B();
         virtual void Unk3C();
-        virtual void PostError(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
+        virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
     };
 
     namespace Internal
@@ -13905,7 +13944,7 @@ namespace BSScript
                 {
                     char serrorString[1024];
                     FormatTextBuffer(serrorString, sizeof(serrorString), "Loaded invalid type %u for array 0x%016I64X", ucType, uiscriptHandle);
-                    PostError(TextMessage(BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serrorString), ErrorLogger::kError);
+                    PostCachedErrorToLogger(TextMessage(BSScript_Internal_CachedErrorMessageImpl_char_vftable_2, serrorString), ErrorLogger::kError);
                     eType = TypeInfo::NONE;
                     arbDataValid = false;
                 }
@@ -13946,7 +13985,7 @@ namespace BSScript
                         if (ArrayLoadTable.GetValue(uiscriptHandle, tempEntry) && tempEntry.spArray.pPtr)
                         {
                             ArrayHandleLambda kFunctor(uiscriptHandle);
-                            PostError(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_03937cd3_vftable, kFunctor), ErrorLogger::kError);
+                            PostCachedErrorToLogger(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_03937cd3_vftable, kFunctor), ErrorLogger::kError);
                             arbDataValid = false;
                         }
                         else
@@ -13956,12 +13995,12 @@ namespace BSScript
                     {
                         ArrayLoadTable.SetAt(uiscriptHandle, LoadedArrayEntry(BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>(), uiCount));
                         ArrayHandleLambda kFunctor(uiscriptHandle);
-                        PostError(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_9c72b51f_vftable, kFunctor), ErrorLogger::kError);
+                        PostCachedErrorToLogger(HandleMessage(BSScript_Internal_CachedErrorMessageImpl_lambda_9c72b51f_vftable, kFunctor), ErrorLogger::kError);
                         arbDataValid = false;
                     }
                 }
                 else
-                    PostError(TextMessage(BSScript_Internal_CachedErrorMessageImpl_char_vftable, "Unable to load array table entry from save game"), ErrorLogger::kError);
+                    PostCachedErrorToLogger(TextMessage(BSScript_Internal_CachedErrorMessageImpl_char_vftable, "Unable to load array table entry from save game"), ErrorLogger::kError);
             }
             return bResult;
         }
@@ -14005,7 +14044,7 @@ struct BSStorage {
   virtual size_t getPosition() const = 0;
   virtual int seek(size_t, int) const = 0;
   virtual int read(size_t, unsigned char *) const = 0;
-  virtual int write(size_t, const unsigned char *) = 0;
+  virtual int Write(size_t, const unsigned char *) = 0;
   struct Buffer {
     size_t Capacity;
     char *start;
@@ -14018,7 +14057,7 @@ struct BSStorage {
   int PrepareStreamBuffer(size_t);
   template <class T> int writeValue(T value) {
     if (!UseStreamBuffer || !upStreamBuffer)
-      return write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
+      return Write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
     int result = PrepareStreamBuffer(sizeof(T));
     if (result)
       return result;
@@ -15559,7 +15598,7 @@ public:
     virtual void V1D0();
     virtual void V1D8();
     virtual void V1E0();
-    virtual void TraceErrorSlot(const ICachedErrorMessage& akMsg, int aiSeverity);   // 1E8, name guessed  src: reasoned
+    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& akMsg, int aiSeverity);   // 1E8, name guessed  src: reasoned
     char pad08[0x10];
 };
 
@@ -15644,7 +15683,7 @@ bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akSto
                 kOverflowFuncMsgArray.Add(kcurMsg);
             ++uiWaitingFunctionMessages;
         } else {
-            TraceErrorSlot(CachedErrorMessageImpl<const char*>("Failed to read function call/return message from save game"), 2);
+            PostCachedErrorToLogger(CachedErrorMessageImpl<const char*>("Failed to read function call/return message from save game"), 2);
             arbDataValid = false;
         }
     }
@@ -16972,7 +17011,7 @@ namespace BSScript
 
         long uiRefCount;
         BSFixedString sName;                                // src: PDB 1.10.155 (name)
-        BSTSmartPointer<ObjectTypeInfo> spParentTypeInfo;   // name guessed
+        BSTSmartPointer<ObjectTypeInfo> pParentTypeInfo;   // name guessed
     };
 
     namespace Internal
@@ -17006,7 +17045,7 @@ namespace BSScript
                                                              const BSTSmartPointer<ObjectTypeInfo>& apObjType)
             {
                 BSTSmartPointer<ObjectTypeInfo> pparentType;
-                pparentType = apObjType->spParentTypeInfo;
+                pparentType = apObjType->pParentTypeInfo;
                 if (pparentType)
                 {
                     BSTSmartPointer<ScriptNode> pparentNode;
@@ -19889,16 +19928,16 @@ struct WriteObjectTableEntryFunctor {
     Logger* kVM;
     uint64_t kObjHandle;
     bool bSuccess;
-    int BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& attached);
+    int BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& akObj);
 };
-int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& attached) {
+int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& akObj) {
     BSFixedString typeName;
     unsigned char ucloadedFromDisk = 0;
     uint64_t uiscriptHandle = 0;
-    if (attached.Object()) {
-        uiscriptHandle = kSaveLoadInterface->ops->GetID(kSaveLoadInterface, attached.Object());
-        ucloadedFromDisk = (attached.uiPtrAndFlagsStorage & 1) != 0;
-        ObjectTypeInfo* type = attached.Object()->type;
+    if (akObj.Object()) {
+        uiscriptHandle = kSaveLoadInterface->ops->GetID(kSaveLoadInterface, akObj.Object());
+        ucloadedFromDisk = (akObj.uiPtrAndFlagsStorage & 1) != 0;
+        ObjectTypeInfo* type = akObj.Object()->type;
         if (type) {
             _InterlockedIncrement(&type->references);
             typeName = type->name;

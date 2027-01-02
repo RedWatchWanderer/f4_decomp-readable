@@ -1481,10 +1481,10 @@ bool MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed(char* follow
 // src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable, a secondary base at +0x20); the function's name is
 // not known. When the full follower does not accept the point (MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed), clears the point's low two flag bits
 // (+0x3B) and sets its distance (+0x40) to the largest float.
-void MovementAgentPathFollowerStandard_AddRestrictionsForRepath(char* base, layout::BSTSmartPointer_BSPathingRequest* point)
+void MovementAgentPathFollowerStandard_AddRestrictionsForRepath(char* base, layout::BSTSmartPointer_BSPathingRequest* aspRequest)
 {
-    if (point->pPtr && !MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed(base - 0x20, point->pPtr)) {
-        char* target = reinterpret_cast<char*>(point->pPtr);
+    if (aspRequest->pPtr && !MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed(base - 0x20, aspRequest->pPtr)) {
+        char* target = reinterpret_cast<char*>(aspRequest->pPtr);
         target[0x3B] &= ~3;
         *reinterpret_cast<float*>(target + 0x40) = 3.402823466e+38f;
     }
@@ -2489,14 +2489,14 @@ public:
     virtual void QLastGoalReached() const;
     virtual void QLastPathInterrupted() const;
     virtual void QCurrentPathParameter() const;
-    virtual bool IsFollowing() const = 0;
+    virtual bool IsPathing() const = 0;
     virtual PATH_FOLLOWER_TURN_IN_PLACE_RESULT IsPathFollowerTurningInPlace() const = 0;
 };
 
 class MovementAgentPathFollowerStandard : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryPathFollowing
 {
 public:
-    virtual bool IsFollowing() const;
+    virtual bool IsPathing() const;
     virtual PATH_FOLLOWER_TURN_IN_PLACE_RESULT IsPathFollowerTurningInPlace() const;
     char pad30[0x198 - 0x30];
     IMovementControllerRegisterInterface* pRegisterInterface;
@@ -2507,7 +2507,7 @@ public:
 // src: PC_PDB_2019 0x142506e80
 IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT MovementAgentPathFollowerStandard::IsPathFollowerTurningInPlace() const
 {
-    if (IsFollowing())
+    if (IsPathing())
     {
         switch (eState)
         {
@@ -4079,12 +4079,12 @@ struct Node {
 };
 
 // Returns the index of the first path node after `index` that has a marker (+0x30), or -1.
-int MovementAgentPathFollowerStandard_GetNextNodeWithAction(const char* follower, uint32_t index)
+int MovementAgentPathFollowerStandard_GetNextNodeWithAction(const char* follower, uint32_t uipreviousNodeWithAction)
 {
     const char* path = *reinterpret_cast<const char* const*>(follower + 0x1B8);
     uint32_t count = *reinterpret_cast<const uint32_t*>(path + 0xA0);
     int found = -1;
-    for (uint32_t i = index + 1; i < count && found == -1; ++i) {
+    for (uint32_t i = uipreviousNodeWithAction + 1; i < count && found == -1; ++i) {
         if ((*reinterpret_cast<const Node* const*>(path + 0x90))[i].marker) {
             found = i;
         }
@@ -4172,15 +4172,15 @@ bool MovementAgentPathFollowerStandard::GetDistanceToParameterImpl(float afParam
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToParameterImpl
 
 // @f4 0x14250afe0  bscore/bstarrayalg.h:197
-int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<ICheckEndReachedFunctor const*,ICheckEndReachedFunctor const*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -4215,16 +4215,16 @@ int Find_ICheckEndReachedFunctor_BSScrapArrayAllocator_BSTArray(BSTArray_ICheckE
 namespace ns_BSPathingStreamRead_Read_NiPoint3A {
 struct BSPathingStreamRead {
     virtual void Unused0();
-    virtual void Transfer(void* value);
+    virtual void DoRead(void* value);
     bool Read(uint32_t* point);
 };
 
 // Passes the three 32-bit values of the point through the stream's second virtual function; answers true.
 bool BSPathingStreamRead::Read(uint32_t* arRetVal)
 {
-    Transfer(arRetVal);
-    Transfer(arRetVal + 1);
-    Transfer(arRetVal + 2);
+    DoRead(arRetVal);
+    DoRead(arRetVal + 1);
+    DoRead(arRetVal + 2);
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_Read_NiPoint3A

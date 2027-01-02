@@ -1501,17 +1501,17 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_ea6bc415(Holder* holder, void* value, bool skip) {
+void TESObjectREFR_ForEachInventoryItem_lambda_ea6bc415(Holder* holder, void* arFunctor, bool abSkipIfOriginalContainer) {
     Owner* owner = holder->pInventoryList;
     if (owner) {
         LockHold hold(&owner->RWLock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(&owner->inner, value);
-    } else if (!skip) {
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(&owner->inner, arFunctor);
+    } else if (!abSkipIfOriginalContainer) {
         Manager* pcontainer = TESObjectREFR_HasContainer();
         if (pcontainer) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
-            pair.arFunctor = value;
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_34c92a66(pcontainer, &pair);
         }
     }
@@ -1532,7 +1532,7 @@ struct Allocator
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* Allocate(int size, int align) throw();
+    virtual void* Alloc(int size, int align) throw();  // original: void * Alloc(unsigned __int64, const Scaleform::AllocInfo *)
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
@@ -1565,13 +1565,13 @@ struct TLSGuard
     ~TLSGuard() throw() { etMemContextS = old; }
 };
 
-Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* apArg1)
+Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* arMessage)
 {
     TLSGuard guard(0x42);
-    Object2* result = (Object2*)Scaleform_Memory_pGlobalHeap->Allocate(0x108, 0);
+    Object2* result = (Object2*)Scaleform_Memory_pGlobalHeap->Alloc(0x108, 0);
     if (result != 0)
     {
-        HolotapeMenu_ctor(result, apArg1);
+        HolotapeMenu_ctor(result, arMessage);
         result->m0 = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
         result->m10 = TerminalHolotapeMenu_vftable_BSInputEventUser;
         result->me0 = TerminalHolotapeMenu_vftable;

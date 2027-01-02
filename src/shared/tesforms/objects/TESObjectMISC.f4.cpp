@@ -31,8 +31,8 @@ public:
   virtual void InitializeDataComponent();
   virtual void ClearDataComponent();
   virtual void InitComponent(TESForm*);
-  virtual void CopyComponent(BaseFormComponent*, TESForm*);
   virtual void CopyComponent(BaseFormComponent*);
+  virtual void CopyComponent(BaseFormComponent*, TESForm*);
   virtual void InitializeData();
   virtual void ClearData();
 };

@@ -34,6 +34,8 @@
 #include "types/BGSAction.h"
 #include "types/EVENT_COLLECT_FILTER.h"
 #include "enums/DEFAULT_OBJECT.h"
+#include "shared/NiQuaternion.h"
+#include "shared/SubgraphIdentifier.h"
 
 
 class BSPathingSpace : public BSIntrusiveRefCounted
@@ -168,6 +170,9 @@ public:
     {
         if (QBuffer())
         {
+            T0* pItem = static_cast<T0*>(QBuffer());
+            for (uint32_t i = 0; i < size; ++i, ++pItem)
+                pItem->~T0();
             if (abFreeMemory)
                 Deallocate();
             size = 0;
@@ -285,24 +290,41 @@ inline float FlightACos(float fValue)
     return 3.1415927f;
 }
 
-struct MeasuredObject;
-struct Vec3;
-namespace BGSAnimationSubGraphDataSingleton { enum Role { SGR_MT = 0 }; }
-namespace AnimationSystemUtils { struct UtilsClipData { uint64_t unk[4]; ~UtilsClipData(); }; }
+class BGSAnimationSubGraphDataSingleton
+{
+  public:
+    enum Role { SGR_MT = 0 };
+};
+
+namespace AnimationSystemUtils
+{
+    struct UtilsClipData
+    {
+        ~UtilsClipData();
+
+        const void* pClipData;          // 0x00, a ClipGeneratorData
+        const void* pAnimData;          // 0x08, a BoundAnimationData
+        float fPlaybackSpeed;           // 0x10
+        float fMotionWeight;            // 0x14
+        float fCurrentTime;             // 0x18
+    };
+
+    bool GetAnimationEndpoint(float afScale, const BSScrapArray<UtilsClipData>& arClipData, NiPoint3& arTranslation, NiQuaternion& arRotation, float& arDuration);
+}
+
 namespace InteractionUtils
 {
     struct InteractionData
     {
-        BSScrapArray<AnimationSystemUtils::UtilsClipData> clips;
-        BSFixedString unk20;
-        const BGSAction* pAction;
-        uint64_t unk30;
+        BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipData;   // 0x00
+        SubgraphIdentifier Identifier;              // 0x20
+        const BSFixedString DynamicAnimationFilename;   // 0x28
+        const TESIdleForm& rIdleToPlay;             // 0x30
     };
-    bool CollectInteractionData(const TESRace&, SEX, bool, BGSAnimationSubGraphDataSingleton::Role, unsigned int, const TESObjectREFR*, const TESObjectREFR&, const EVENT_COLLECT_FILTER*, BSScrapArray<InteractionData>&);
-    bool CollectInteractionData(const TESRace&, SEX, bool, BGSAnimationSubGraphDataSingleton::Role, unsigned int, const TESObjectREFR*, const IKeywordFormBase*, const EVENT_COLLECT_FILTER*, BSScrapArray<InteractionData>&);
+
+    bool CollectInteractionData(const TESRace& arRace, SEX aeSex, bool abFlag, BGSAnimationSubGraphDataSingleton::Role aeRole, unsigned int auiAction, const TESObjectREFR* apRef, const TESObjectREFR& arTarget, const EVENT_COLLECT_FILTER* apFilter, BSScrapArray<InteractionData>& arDataA);
+    bool CollectInteractionData(const TESRace& arRace, SEX aeSex, bool abFlag, BGSAnimationSubGraphDataSingleton::Role aeRole, unsigned int auiAction, const TESObjectREFR* apRef, const IKeywordFormBase* apKeywords, const EVENT_COLLECT_FILTER* apFilter, BSScrapArray<InteractionData>& arDataA);
 }
-bool ScaleByMeasurement(float, MeasuredObject*, Vec3*, void*, float*);
-SEX HitData_scalar_deleting_dtor_part(const Actor* apActor);
 
 // src: PC_PDB_2019 BSPathingSolution
 class BSPathingSolution : public BSIntrusiveRefCounted
@@ -392,8 +414,8 @@ public:
     uint64_t unk130;
     uint64_t unk138;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
-    const BGSAction* pAction;
-    unsigned int uiActionData;
+    const TESIdleForm* pIdle;
+    float fIdleTargetSpeed;
     float fHeightOffsetMin;
     float fHeightOffsetMax;
     bool bUseHeightOffset;
@@ -413,12 +435,13 @@ namespace PathBuilderFlight
     class ActionInfo
     {
     public:
-        const BGSAction* pAction;
-        NiPoint3 Offset;
-        NiPoint3 unk14;
-        float unk20;
-        float unk24;
-        unsigned int uiData;
+        ActionInfo() : pIdle(0), Translation(NiPoint3::ZERO), fDuration(0), fAverageSpeed(0) {}
+
+        const TESIdleForm* pIdle;   // 0x00
+        NiPoint3 Translation;       // 0x08
+        NiQuaternion Rotation;      // 0x14
+        float fDuration;            // 0x24
+        float fAverageSpeed;        // 0x28
     };
 
     void CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TESObjectREFR>& arspRef, BSScrapArray<ActionInfo>& arActionInfo, TESObjectREFR* apTarget);
@@ -681,33 +704,28 @@ unsigned int PathBuilderFlight_GetFlightPositions(const BSTSmartPointer<PathingR
 }
 
 // @f4-second-body 0x14079fe60
-void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TESObjectREFR>& arspRef, BSScrapArray<ActionInfo>& arActionInfo, TESObjectREFR* apTarget)
+void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TESObjectREFR>& arspRef,
+                                          BSScrapArray<ActionInfo>& arActionInfo, TESObjectREFR* apTarget)
 {
     if (!arspRef)
         return;
-    BSScrapArray<InteractionUtils::InteractionData> interactionsA(8);
+    BSScrapArray<InteractionUtils::InteractionData> actionIdlesA(8);
     TESObjectREFR* pRef = arspRef;
     Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
     if (pActor)
     {
-        const TESRace* pRace = pActor->pRace;
-        SEX eSex = HitData_scalar_deleting_dtor_part(pActor);
         if (apTarget)
-            InteractionUtils::CollectInteractionData(*pRace, eSex, false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, *apTarget, 0, interactionsA);
+            InteractionUtils::CollectInteractionData(*pActor->pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, *apTarget, 0, actionIdlesA);
         else
-            InteractionUtils::CollectInteractionData(*pRace, eSex, false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, 0, 0, interactionsA);
+            InteractionUtils::CollectInteractionData(*pActor->pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, (const IKeywordFormBase*)0, 0, actionIdlesA);
     }
-    for (uint32_t i = 0; i < interactionsA.QSize(); ++i)
+    for (unsigned int i = 0; i < actionIdlesA.QSize(); ++i)
     {
         ActionInfo info;
-        info.pAction = interactionsA[i].pAction;
-        info.Offset = NiPoint3::ZERO;
-        info.unk24 = 0.0f;
-        info.uiData = 0;
-        float fTime = 0.0f;
-        ScaleByMeasurement(1.0f, reinterpret_cast<MeasuredObject*>(&interactionsA[i]), reinterpret_cast<Vec3*>(&info.Offset), &info.unk14, &fTime);
-        if (fTime > 0.0f)
-            info.unk24 = sqrtf(info.Offset.x * info.Offset.x + info.Offset.y * info.Offset.y) / fTime;
+        info.pIdle = &actionIdlesA[i].rIdleToPlay;
+        AnimationSystemUtils::GetAnimationEndpoint(arspRef->GetScale(), actionIdlesA[i].ClipData, info.Translation, info.Rotation, info.fDuration);
+        if (info.fDuration > 0.0f)
+            info.fAverageSpeed = sqrtf(info.Translation.x * info.Translation.x + info.Translation.y * info.Translation.y) / info.fDuration;
         arActionInfo.Add(info);
     }
 }
@@ -761,7 +779,7 @@ bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingReques
             {
                 NiPoint3 hoverLocation = desiredHoverLocation;
                 bool bmustSucceed = j == actionInfoA.QSize() - 1 && !bHasGoals;
-                NiPoint3 kOffset = rot * static_cast<ActionInfo*>(actionInfoA.data)[j].Offset;
+                NiPoint3 kOffset = rot * static_cast<ActionInfo*>(actionInfoA.data)[j].Translation;
                 NiPoint3 offsetHoverLocation = desiredHoverLocation - kOffset;
                 float fOffsetZ = offsetHoverLocation.z;
                 if (!bmustSucceed)
@@ -821,8 +839,8 @@ bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingReques
                 aspRequest->HoverLocation = hoverLocation;
                 float fGoalAngle = rGoal.GetZAngle(rGoal.Location.Location, FLT_MAX);
                 aspRequest->SetGoalAngle(fGoalAngle);
-                aspRequest->pAction = static_cast<ActionInfo*>(actionInfoA.data)[j].pAction;
-                aspRequest->uiActionData = static_cast<ActionInfo*>(actionInfoA.data)[j].uiData;
+                aspRequest->pIdle = static_cast<ActionInfo*>(actionInfoA.data)[j].pIdle;
+                aspRequest->fIdleTargetSpeed = static_cast<ActionInfo*>(actionInfoA.data)[j].fAverageSpeed;
 
                 aspSolution->VirtualPathingNodes.SetAllocSize(2);
                 aspSolution->VirtualPathingNodes.Add(aspRequest->Start.Location);

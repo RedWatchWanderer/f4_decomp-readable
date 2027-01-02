@@ -763,7 +763,7 @@ public:
     virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
-    virtual const char* GetEditorName();
+    virtual const char* GetFormEditorID();
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
@@ -895,13 +895,13 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
                     if (pform->cFormType == 0x4f) {
                         pQuest = ((TopicInfo*)pform)->GetQuest();
                         if (pQuest) {
-                            CopyName(snameBuffer, pQuest->GetEditorName());
+                            CopyName(snameBuffer, pQuest->GetFormEditorID());
                             FormatTextBuffer(sbuffer, 0x104, "topic info %08X on quest %s (%08X)", pform->iFormID, snameBuffer, pQuest->iFormID);
                         } else {
                             FormatTextBuffer(sbuffer, 0x104, "topic info %08X on <nullptr quest>", pform->iFormID);
                         }
                     } else {
-                        CopyName(snameBuffer, pform->GetEditorName());
+                        CopyName(snameBuffer, pform->GetFormEditorID());
                         FormatTextBuffer(sbuffer, 0x104, "%s (%08X)", snameBuffer, pform->iFormID);
                     }
                     goto done;
@@ -912,7 +912,7 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
                     CopyName(snameBuffer, pAlias->sName.QString());
                     if (pAlias->pQuest) {
                         char squestNameBuffer[0x50];
-                        CopyName(squestNameBuffer, pAlias->pQuest->GetEditorName());
+                        CopyName(squestNameBuffer, pAlias->pQuest->GetFormEditorID());
                         FormatTextBuffer(sbuffer, 0x104, "alias %s on quest %s (%08X)", snameBuffer, squestNameBuffer, pAlias->pQuest->iFormID);
                     } else {
                         FormatTextBuffer(sbuffer, 0x104, "alias %s on <nullptr quest> (%08X)", snameBuffer, (uint32_t)auiHandle);
@@ -924,7 +924,7 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
             if (usAlias != 0xffff) {
                 pQuest = TESForm::GetFormByNumericID((uint32_t)auiHandle);
                 if (pQuest) {
-                    const char* pName = pQuest->GetEditorName();
+                    const char* pName = pQuest->GetFormEditorID();
                     FormatTextBuffer(sbuffer, 0x104, "<nullptr alias> (%hu) on %squest %s (%08X)", usAlias, pQuest->cFormType == 0x50 ? "" : "NON-", pName, (uint32_t)auiHandle);
                 } else {
                     FormatTextBuffer(sbuffer, 0x104, "<nullptr alias> (%hu) on <nullptr quest> (%08X)", usAlias, (uint32_t)auiHandle);
@@ -936,7 +936,7 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
             uint16_t usItem = (uint16_t)(auiHandle >> 32);
             pQuest = TESForm::GetFormByNumericID((uint32_t)auiHandle);
             if (pQuest) {
-                CopyName(snameBuffer, pQuest->GetEditorName());
+                CopyName(snameBuffer, pQuest->GetFormEditorID());
                 FormatTextBuffer(sbuffer, 0x104, "Item %hu in container %s (%08X)", usItem, snameBuffer, pQuest->iFormID);
             } else {
                 FormatTextBuffer(sbuffer, 0x104, "Item %hu in <nullptr container> (%08X)", usItem, (uint32_t)auiHandle);
@@ -945,7 +945,7 @@ void GameScript::HandlePolicy::ConvertHandleToString(uint64_t auiHandle, BSFixed
             uint16_t usEffect = (uint16_t)(auiHandle >> 32);
             pQuest = TESForm::GetFormByNumericID((uint32_t)auiHandle);
             if (pQuest) {
-                CopyName(snameBuffer, pQuest->GetEditorName());
+                CopyName(snameBuffer, pQuest->GetFormEditorID());
                 FormatTextBuffer(sbuffer, 0x104, "Active effect %hu on %s (%08X)", usEffect, snameBuffer, pQuest->iFormID);
             } else {
                 FormatTextBuffer(sbuffer, 0x104, "Active effect %hu on <nullptr actor> (%08X)", usEffect, (uint32_t)auiHandle);
@@ -2242,11 +2242,11 @@ extern "C" uint32_t Find_BSInputEnableLayer(BSTArray* arArray, uint32_t* arValue
 
 // @f4 0x1412e5bf0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FindActiveEffectFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_FindActiveEffectFunctor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor();
 
@@ -2254,7 +2254,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor()
 {
     unk18++;
     BSTArray_ForEach_FindActiveEffectFunctor(this);
@@ -2785,7 +2785,7 @@ struct BGSInventoryItem {
     template <class F>
     BSContainer::ForEachResult ForEachStack(F& functor);
     template <class F>
-    BSContainer::ForEachResult ForEachExtraList(F& functor);
+    BSContainer::ForEachResult ForEachExtraList(F& arFunctor);
 
     TESBoundObject* pObject;
     Stack* spStackData;
@@ -2816,12 +2816,12 @@ struct FindBaseObjVisitor {
 
 // Calls the functor on the extra data of each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindBaseObjVisitor>(GameScript::FindBaseObjVisitor& functor)
+BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindBaseObjVisitor>(GameScript::FindBaseObjVisitor& arFunctor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     Stack* pstack = spStackData;
     while (eresult == BSContainer::Continue && pstack) {
-        eresult = functor(pstack->spExtra);
+        eresult = arFunctor(pstack->spExtra);
         pstack = pstack->spNextStack;
     }
     return eresult;
@@ -4019,12 +4019,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptHandlePolicy()
 
 // @f4 0x142bf6f30
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptHandlePolicy {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

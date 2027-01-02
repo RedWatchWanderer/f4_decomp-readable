@@ -16,7 +16,7 @@ history under their own names.
   had no name), and original arrays in place of numbered members.
 - Named enumerators in place of bare numbers.
 - Virtual functions called by name, in place of calls through a table or with only a number (reading and writing files is now `stream->Read(...)`),
-  and about 15,000 declarations of virtual functions with their original names.
+  and about 15,000 declarations of virtual functions with their original names. About 2,800 wrong or made-up names of virtual functions are corrected.
 - Simpler flow without `goto` in about 260 functions. In a blind comparison of 56 of them, the new version read better 53 times.
   Several hundred loops are now one plain `for` loop.
 - Original types for about 1,100 local variables.
@@ -24,10 +24,13 @@ history under their own names.
 - Original names in about 9,600 comments that said the name was unknown, or gave a wrong one.
 - The original class name for more than 2,500 stand-in structs that had a made-up name, where the size and the members agree with the original class.
 - All original parameters for about 3,400 more functions, with their original types, and the original result type for about 4,900 (most of them return nothing).
+  The parameters of about 7,850 functions have their original names.
 - Shared classes: about 25,000 member functions of template classes (`BSTArray`, `BSTHashMap`, `BSTObjectArena`, `hkArray`, `BSTEventSource`, the script thunks of
   Scaleform) now come from one definition each, and about 3,800 local copies of plain classes (`BSFixedString`, `NiPoint3`, `NiPointer`, `TESForm`, `Actor` and others) are gone. That is about
   650,000 lines less. About 11,700 more copies, of classes that a file only points at, are gone too or are just declared (another 70,000 lines less).
   The classes and templates of the combat code are among them: 6,833 of its functions are now one line each (about 236,000 lines less).
+- Five files that read like normal source, without any private copy of a class: `DamageEffect.cpp`, for example, went from 483 to 77 lines. They show where the rest should go.
+- The procedures of AI packages (`BGSProcedureWait` and the others): 1,085 functions now come from one shared definition.
 - Twelve important classes complete, with all their original members and functions, among them `TESObjectREFR`, `BGSInventoryList`, `ExtraDataList` and `BSNavmesh`.
 - Microsoft's own C++ headers in 54 files, in place of copied or imitated text.
 - Text and number constants written out, in place of compiler labels.
@@ -81,7 +84,7 @@ The project was run on [f4decomp.com](https://f4decomp.com), after the same work
 
 - Functions matched: 273,058 of 273,101.
 - Bytes matched: 39,782,651 of 39,784,765.
-- Listed in this repository: 269,826 functions in 15,421 files. The others in the count are small pieces the compiler makes from their parent
+- Listed in this repository: 269,826 functions in 15,451 files. The others in the count are small pieces the compiler makes from their parent
   function (cleanup code and thunks) and have no source of their own.
 
 The 43 functions still missing are pieces nobody has been able to write as normal source, mostly linker stubs and code from Microsoft's runtime library.

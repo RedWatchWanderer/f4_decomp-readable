@@ -145,9 +145,9 @@ class ActionInput
 
   public:
     virtual ~ActionInput();
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     TESObjectREFR* spRef;
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
@@ -179,9 +179,9 @@ class BGSActionData : public ActionInput, public ActionOutput
 class TESActionData : public BGSActionData
 {
   public:
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
     TESActionData(ACTIONPRIORITY priority, Actor* source, BGSAction* action, TESObjectREFR* target, Data data)

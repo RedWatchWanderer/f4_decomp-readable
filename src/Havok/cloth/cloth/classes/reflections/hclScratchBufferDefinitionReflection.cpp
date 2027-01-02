@@ -10,13 +10,13 @@
 namespace ns_hclScratchBufferDefinition_staticClass {
 extern char hclScratchBufferDefinitionClass;
 
-class BGSProcedureRangeExecState
+class hclScratchBufferDefinition
 {
 public:
     const void* hclScratchBufferDefinition_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclScratchBufferDefinition_staticClass() const
+const void* hclScratchBufferDefinition::hclScratchBufferDefinition_staticClass() const
 {
     return &hclScratchBufferDefinitionClass;
 }

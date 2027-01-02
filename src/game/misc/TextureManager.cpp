@@ -212,10 +212,10 @@ struct NodeWrapper {
 
 // Publishes a value to the node (when there is one) and clears the flag.
 // src: reasoned name
-void NodeWrapper_SetValue(NodeWrapper* self, void* value)
+void NodeWrapper_SetValue(NodeWrapper* self, void* apObject)
 {
     if (self->pProcess)
-        self->pProcess->pRoot = value;
+        self->pProcess->pRoot = apObject;
     self->bRunning = false;
 }
 
@@ -947,10 +947,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TextureManager_lambda_5c1e66f3_ctor(PairB220* self, void* first, void* second)
+PairB220* TextureManager_lambda_5c1e66f3_ctor(PairB220* self, void* _Eres, void* _This)
 {
-    self->eres = first;
-    self->__this = second;
+    self->eres = _Eres;
+    self->__this = _This;
     return self;
 }
 
@@ -1227,11 +1227,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSResource_CacheEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BSResource_CacheEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent>*,BSTEventSink<BSResource::CacheEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2560,14 +2560,14 @@ class CellDetachWatcher
 {
 public:
     virtual ~CellDetachWatcher();
-    virtual int ProcessEvent(const CellAttachDetachEvent& event, void* source);   // slot 1
+    virtual int ProcessEvent(const CellAttachDetachEvent& arEvt, void* source);   // slot 1
 };
 
-int CellDetachWatcher::ProcessEvent(const CellAttachDetachEvent& event, void* source)
+int CellDetachWatcher::ProcessEvent(const CellAttachDetachEvent& arEvt, void* source)
 {
-    if (event.eType == ::CellAttachDetachEvent::POST_CELL_DETACH && event.rCell->TESObjectCELL_Get3D()) {
-        uint32_t formID = event.rCell->formID;
-        DetachedCellIDA[!event.rCell->TESObjectCELL_Get3D()->IsBit43Set()].AddUnique_unsigned_int_BSTArrayHeapAllocator(formID);
+    if (arEvt.eType == ::CellAttachDetachEvent::POST_CELL_DETACH && arEvt.rCell->TESObjectCELL_Get3D()) {
+        uint32_t formID = arEvt.rCell->formID;
+        DetachedCellIDA[!arEvt.rCell->TESObjectCELL_Get3D()->IsBit43Set()].AddUnique_unsigned_int_BSTArrayHeapAllocator(formID);
     }
     return Continue;
 }
@@ -3407,7 +3407,7 @@ public:
     virtual void Set3D();
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
-    virtual void* GetTarget(bool secondary);
+    virtual void* Get3D(bool secondary);
 };
 
 extern PlayerCharacter* pPlayer;
@@ -3429,8 +3429,8 @@ public:
 // Captures the player's two targets; outside state 1, advances the shared counter, wrapping it at the limit.
 bool ProcessObjects_Update(ProcessObjects* tracker) {
     tracker->uiWantState = 0;
-    tracker->pPlayer3d = pPlayer->GetTarget(false);
-    tracker->pPlayer3d1stPerson = pPlayer->GetTarget(true);
+    tracker->pPlayer3d = pPlayer->Get3D(false);
+    tracker->pPlayer3d1stPerson = pPlayer->Get3D(true);
     bool btimeout = tracker->Run() == 1;
     if (!btimeout) {
         uint32_t counter = ++TextureUpdateStage_uiUpdateStageS;
@@ -4076,12 +4076,12 @@ void init_bhkConvert_vHk2BSScaleSC_TextureManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TextureManager
 
 // @f4 0x142bdcb20
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -4151,11 +4151,11 @@ namespace ns_atexit_TextureUpdateStage_bUseTextureUpgrade {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4180,7 +4180,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4213,7 +4212,7 @@ namespace ns_atexit_DetachedCellIDA {
 // `anonymous namespace'::`dynamic atexit destructor for 'DetachedCellIDA''
 // Game/Misc/TextureManager.cpp: releases the static list of detached cell ids.
 
-extern "C" char TextureUpdateInProgress[];
+extern "C" char DetachedCellIDA[0x30];
 extern "C" void BSTArrayBase_dtor(void* self);   // BSTArrayBase::~BSTArrayBase
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);   // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
 
@@ -4228,15 +4227,15 @@ private:
     friend void atexit_DetachedCellIDA();
 };
 
-typedef BSTArray<unsigned int, BSTArrayHeapAllocator> DetachedCellIDA;
+typedef BSTArray<unsigned int, BSTArrayHeapAllocator> CellIDArray;
 
 void atexit_DetachedCellIDA()
 {
-    DetachedCellIDA* p = reinterpret_cast<DetachedCellIDA*>(TextureUpdateInProgress);
+    CellIDArray* p = reinterpret_cast<CellIDArray*>(DetachedCellIDA + sizeof(DetachedCellIDA));
     int i = 1;
     do {
         --p;
-        DetachedCellIDA& ids = *p;
+        CellIDArray& ids = *p;
         if (ids.data) {
             ids.DestructItems(0, ids.base.size);
             ids.Deallocate();
@@ -4381,11 +4380,11 @@ namespace ns_atexit_bDegradeDetachedTextures {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4410,7 +4409,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4429,11 +4427,11 @@ namespace ns_atexit_bForceUpdateDiffuseOnly {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4458,7 +4456,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4477,11 +4474,11 @@ namespace ns_atexit_fTextureUpgradeDisabledMinSpeed {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4506,7 +4503,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4525,11 +4521,11 @@ namespace ns_atexit_fUpdateTextureTime {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4554,7 +4550,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4573,11 +4568,11 @@ namespace ns_atexit_iTextureDegradeDistance0 {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4602,7 +4597,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4621,11 +4615,11 @@ namespace ns_atexit_iTextureDegradeDistance1 {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4650,7 +4644,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4669,11 +4662,11 @@ namespace ns_atexit_iTextureUpgradeDistance0 {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4698,7 +4691,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4717,11 +4709,11 @@ namespace ns_atexit_iTextureUpgradeDistance1 {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4746,7 +4738,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

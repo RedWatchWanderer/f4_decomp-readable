@@ -341,7 +341,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -452,7 +452,7 @@ bool TESClass::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -535,31 +535,31 @@ void TESClass_Revert(void)
 }
 
 // @f4 0x1405a35b0  shared/tesforms/character/TESClass.cpp:48
-extern "C" void* GetComponentsTESClass(void* self, uint32_t type)
+extern "C" void* GetComponentsTESClass(void* apForm, uint32_t auiType)
 {
-    if (type == 0x4E4C4643) {
-        if (self == nullptr) {
+    if (auiType == 0x4E4C4643) {
+        if (apForm == nullptr) {
             return nullptr;
         }
-        return reinterpret_cast<uint8_t*>(self) + 0x20;
+        return reinterpret_cast<uint8_t*>(apForm) + 0x20;
     }
-    if (type == 0x43534443) {
-        if (self == nullptr) {
+    if (auiType == 0x43534443) {
+        if (apForm == nullptr) {
             return nullptr;
         }
-        return reinterpret_cast<uint8_t*>(self) + 0x30;
+        return reinterpret_cast<uint8_t*>(apForm) + 0x30;
     }
-    if (type == 0x53525043) {
-        if (self == nullptr) {
+    if (auiType == 0x53525043) {
+        if (apForm == nullptr) {
             return nullptr;
         }
-        return reinterpret_cast<uint8_t*>(self) + 0x58;
+        return reinterpret_cast<uint8_t*>(apForm) + 0x58;
     }
     return nullptr;
 }
 
 // @f4 0x1405a35f0  shared/tesforms/character/TESClass.cpp:98
-void* TESClass_lambda_3a4ecca3_ctor(void** self, void* value) { *self = value; return self; }
+void* TESClass_lambda_3a4ecca3_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x1405a3600  shared/tesforms/character/TESClass.cpp:95
 namespace ns_TESClass_lambda_3a4ecca3_operator_call {

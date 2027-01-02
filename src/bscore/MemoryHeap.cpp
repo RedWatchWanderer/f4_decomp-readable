@@ -129,9 +129,9 @@ void MemoryHeap::MemoryHeap_Deallocate(void* apPointer, uint32_t)
 }   // namespace ns_MemoryHeap_Deallocate
 
 // @f4 0x141b1a2e0  bscore/MemoryHeap.cpp:193
-extern "C" uint64_t MemoryHeap_Size(void* unk_rcx, uint64_t* unk_rdx_minus_0x20)
+extern "C" uint64_t MemoryHeap_Size(void* unk_rcx, uint64_t* apPointer)
 {
-    uint64_t value = unk_rdx_minus_0x20[-4];
+    uint64_t value = apPointer[-4];
     uint64_t mask = 0x1fffffffffffffff;
 
     return value & mask;
@@ -221,9 +221,9 @@ void* MemoryHeap_DoHeapAllocation(MemoryHeap* alloc, size_t aiSize, size_t aiIni
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long long size, unsigned long freeType);
 
 // src: Windows import (VirtualFree with MEM_RELEASE); releases the whole reservation. Name unknown.
-void MemoryHeap_DoHeapFree(void* unused, void* address)
+void MemoryHeap_DoHeapFree(void* unused, void* apPtr)
 {
-    VirtualFree(address, 0, 0x8000);
+    VirtualFree(apPtr, 0, 0x8000);
 }
 
 // @f4 0x141b1a420  bscore/MemoryHeap.cpp:122
@@ -234,7 +234,7 @@ class AbstractHeap {
 public:
   virtual void VSlot0(); virtual void VSlot1(); virtual void VSlot2(); virtual void VSlot3();
   virtual void VSlot4(); virtual void VSlot5(); virtual void VSlot6();
-  virtual void Lock();
+  virtual void GetName();
   char pad[0x38];
   unsigned int uiPageSize;
 };
@@ -245,7 +245,7 @@ public:
 unsigned long long MemoryHeap::CreateMorePages(void* apMem, unsigned long long aiCurrentSize, unsigned long long aiRequestedBytes)
 {
   unsigned long long size = (aiRequestedBytes - 1 + uiPageSize) & ~(uiPageSize - 1);
-  Lock();
+  GetName();
   if (!VirtualAlloc((char*)apMem + aiCurrentSize, size, 0x1000, 4))
     size = 0;
   return size;
@@ -515,9 +515,9 @@ struct Heap_141b1a7a0 {
 };
 
 // src: reasoned; the bin for the size (AbstractHeap_GetLargeFreeTreeForSize gives the bin index). Name unknown.
-void* UnitTestMemoryHeap_QLargeBlockTree(const Heap_141b1a7a0* heap, unsigned int size)
+void* UnitTestMemoryHeap_QLargeBlockTree(const Heap_141b1a7a0* heap, unsigned int auiSize)
 {
-    return heap->bins[AbstractHeap_GetLargeFreeTreeForSize(size)];
+    return heap->bins[AbstractHeap_GetLargeFreeTreeForSize(auiSize)];
 }
 
 // @f4 0x141b1a820
@@ -580,9 +580,9 @@ struct AbstractHeap {
 };
 
 // src: reasoned; true when the address lies inside the block. Name unknown.
-bool AbstractHeap_PointerInHeap(const AbstractHeap* heap, const char* address)
+bool AbstractHeap_PointerInHeap(const AbstractHeap* heap, const char* apPointer)
 {
-    return address >= heap->pMemHeap && address < heap->pMemHeap + heap->MemHeapSize;
+    return apPointer >= heap->pMemHeap && apPointer < heap->pMemHeap + heap->MemHeapSize;
 }
 
 // @f4 0x141b1a9e0  bscore/HeapBlocks.h:95

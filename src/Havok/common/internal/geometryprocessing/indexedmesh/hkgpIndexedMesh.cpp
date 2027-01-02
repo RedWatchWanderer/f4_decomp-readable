@@ -177,10 +177,10 @@ struct hkgpIndexedMesh
 };
 
 extern void hkgpIndexedMesh_appendTriangle_int(void* owner, Info* info, void* arg3, uint64_t arg4, uint32_t arg5) throw();
-void hkgpIndexedMesh_appendFromMesh(void* __restrict owner, hkgpIndexedMesh* __restrict source)
+void hkgpIndexedMesh_appendFromMesh(void* __restrict owner, hkgpIndexedMesh* __restrict mesh)
 {
     uint8_t marker;
-    Triangle* __restrict node = (&source->m_triangles_m_used)[0];
+    Triangle* __restrict node = (&mesh->m_triangles_m_used)[0];
     void* active = node ? &marker : 0;
     while (active)
     {
@@ -245,7 +245,7 @@ namespace hkGeometry
 
 struct hkgpIndexedMesh
 {
-    struct hkgpIndexedMeshDefinitions::Triangle* appendTriangle(uint64_t const* const indices, uint64_t material, int indexA, int indexB);
+    struct hkgpIndexedMeshDefinitions::Triangle* appendTriangle(uint64_t const* const indices, uint64_t index, int material, int flags);
 };
 
 struct hkgpIndexedMeshDefinitions::Triangle* hkgpIndexedMesh_appendTriangle_hkGeometry(hkgpIndexedMesh* object, const hkGeometry::Triangle& triangle, uint64_t index)
@@ -1930,14 +1930,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkgpIndexedMesh_operator_delete(GameObject* object, uint64_t index)
+void hkgpIndexedMesh_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14197b960  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.cpp:37
@@ -2118,7 +2118,7 @@ template void hkArrayBase<ns_hkArrayBase_hkgpIndexedMeshDefinitions_Triangle_app
 
 // @f4 0x14197bc40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Triangle_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x14197bc40
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -2967,12 +2967,12 @@ struct FieldHolder
     int32_t m_index;
 };
 
-bool hkgpTopology_Edge_canBind(FieldHolder* left, FieldHolder* right)
+bool hkgpTopology_Edge_canBind(FieldHolder* left, FieldHolder* edge)
 {
-    FieldTable* rightTable = right->m_triangle;
+    FieldTable* rightTable = edge->m_triangle;
     if (rightTable != 0)
     {
-        int rightIndex = right->m_index;
+        int rightIndex = edge->m_index;
         int leftIndex = left->m_index;
         FieldTable* leftTable = left->m_triangle;
         int64_t mask = 9;
@@ -3900,14 +3900,14 @@ struct BucketTable {
     hkArray<hkArray<Elem16>> m_buckets;
     int m_numItems;
 
-    void hkGeometryProcessing_HashTable_setBucketsCount_hkgpIndexedMesh(int numBuckets);
+    void hkGeometryProcessing_HashTable_setBucketsCount_hkgpIndexedMesh(int size);
 };
 
-void BucketTable::hkGeometryProcessing_HashTable_setBucketsCount_hkgpIndexedMesh(int numBuckets) {
+void BucketTable::hkGeometryProcessing_HashTable_setBucketsCount_hkgpIndexedMesh(int size) {
     m_buckets.clear();
     m_numItems = 0;
-    m_buckets.setSize(numBuckets);
-    for (int i = 0; i < numBuckets; ++i) {
+    m_buckets.setSize(size);
+    for (int i = 0; i < size; ++i) {
         m_buckets[i].clear();
     }
 }

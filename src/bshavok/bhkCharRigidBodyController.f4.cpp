@@ -221,10 +221,10 @@ public:
     virtual void SetSceneGraphObject(); virtual void UpdateWorldData(); virtual void Initialize(); virtual void Convert(); virtual void LockMotionImpl();
     virtual void CreateInstance(); virtual void AddToWorld(); virtual void RemoveFromWorld(); virtual void SetCollisionFilterInfo(); virtual void GetKeepDistanceImpl();
     virtual void InitPhysicsSystemImpl(); virtual void GetPositionImpl(); virtual void SetPositionImpl(); virtual void GetPredictedPositionImpl(); virtual void ClearPreviousStepCachedDataImpl();
-    virtual void GetTransform(hkTransformf& arTransf) const throw();
+    virtual void GetTransformImpl(hkTransformf& arTransf) const throw();
     virtual void SetTransformImpl(); virtual void GetLinearVelocityImpl(); virtual void SetLinearVelocityImpl(); virtual void CheckPenetrationImpl(); virtual void IntegrateStepImpl();
     virtual void FinishMoveImpl(); virtual void CheckSupportImpl(); virtual void SetWorldImpl();
-    virtual bhkWorld* GetbhkWorld() const throw();
+    virtual bhkWorld* GetWorldImpl() const throw();
 
     void SetTransform(const hkTransformf& arTransformC) throw();
 
@@ -245,12 +245,12 @@ public:
 // src: PC_PDB_2019 0x141dcbb40
 void bhkCharRigidBodyController::RotateImpl(const hkTransformf& arTransf, bool abForceWarp)
 {
-    WorldLock lock(GetbhkWorld());
+    WorldLock lock(GetWorldImpl());
     const float fstepTime = bhkWorld_fPhysicsUpdateTimeS;
-    bhkWorld* pworld = GetbhkWorld();
+    bhkWorld* pworld = GetWorldImpl();
     if (fstepTime > 0.0f && pworld && !IsWarping() && !abForceWarp) {
         hkTransformf prevTransf;
-        GetTransform(prevTransf);
+        GetTransformImpl(prevTransf);
         hkQuaternionf oldRotation;
         oldRotation.set(prevTransf.getRotation());
         hkQuaternionf newRotation;
@@ -477,11 +477,11 @@ public:
     virtual void SetTransformImpl(); virtual void GetLinearVelocityImpl(); virtual void SetLinearVelocityImpl(); virtual void CheckPenetrationImpl();
     virtual void IntegrateStepImpl(); virtual void FinishMoveImpl(); virtual void CheckSupportImpl(); virtual void SetWorldImpl();
     virtual void GetWorldImpl();
-    virtual hknpBodyId GetBodyId() const;
+    virtual hknpBodyId GetBodyIdImpl() const;
 
     bhkCharacterControllerState m_state;
 
-    hknpBodyId GetBodyIdVirtual() const { return GetBodyId(); }
+    hknpBodyId GetBodyIdVirtual() const { return GetBodyIdImpl(); }
 };
 
 class bhkWorld

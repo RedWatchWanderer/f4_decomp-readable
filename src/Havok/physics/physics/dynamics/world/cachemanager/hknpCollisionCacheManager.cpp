@@ -329,25 +329,25 @@ struct hknpCollisionCacheManager
     unsigned char ma00; // +0xa00
     uint8_t pada01[0xff];
     unsigned char mb00; // +0xb00
-    void clear(hkThreadLocalBlockStreamAllocator* apArg2);
+    void clear(hkThreadLocalBlockStreamAllocator* tlAllocator);
 };
 
 void hkBlockStreamBase_Stream_clear(void*, void*);
 
-void hknpCollisionCacheManager::clear(hkThreadLocalBlockStreamAllocator* apArg2)
+void hknpCollisionCacheManager::clear(hkThreadLocalBlockStreamAllocator* tlAllocator)
 {
-    hkBlockStreamBase_Stream_clear(this, apArg2);
-    hkBlockStreamBase_Stream_clear(&m400, apArg2);
-    hkBlockStreamBase_Stream_clear(&m200, apArg2);
-    hkBlockStreamBase_Stream_clear(&m800, apArg2);
-    hkBlockStreamBase_Stream_clear(&m600, apArg2);
-    hkBlockStreamBase_Stream_clear(&ma00, apArg2);
-    hkBlockStreamBase_Stream_clear(&m100, apArg2);
-    hkBlockStreamBase_Stream_clear(&m500, apArg2);
-    hkBlockStreamBase_Stream_clear(&m300, apArg2);
-    hkBlockStreamBase_Stream_clear(&m900, apArg2);
-    hkBlockStreamBase_Stream_clear(&m700, apArg2);
-    hkBlockStreamBase_Stream_clear(&mb00, apArg2);
+    hkBlockStreamBase_Stream_clear(this, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&m400, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&m200, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&m800, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&m600, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&ma00, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&m100, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&m500, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&m300, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&m900, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&m700, tlAllocator);
+    hkBlockStreamBase_Stream_clear(&mb00, tlAllocator);
 }
 
 // @f4 0x14176ee40  Havok/physics/physics/dynamics/world/cachemanager/hknpCollisionCacheManager.cpp:65
@@ -601,8 +601,8 @@ struct Elem16 {
     Elem16() : m_c(0) {}
 };
 
-void hknpGrid_hkBlockStreamBase_Range_setSize(hkArray<Elem16>* arr, int n) {
-    arr->setSize(n);
+void hknpGrid_hkBlockStreamBase_Range_setSize(hkArray<Elem16>* arr, int size) {
+    arr->setSize(size);
     for (int i = 0; i < arr->getSize(); ++i) {
         Elem16& e = (*arr)[i];
         e.m_ptr = 0;

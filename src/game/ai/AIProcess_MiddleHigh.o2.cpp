@@ -109,15 +109,15 @@ struct SegmentedPointerArray {
 };
 
 // description (ours): (true when an element equal to *value is in the array)
-bool IsInObjectArena_SubgraphIdentifier_ArrayEqualFunctor_SubgraphIdentifier(SegmentedPointerArray* array, void* const* value,
+bool IsInObjectArena_SubgraphIdentifier_ArrayEqualFunctor_SubgraphIdentifier(SegmentedPointerArray* arObjectArena, void* const* arValue,
     const ArrayEqualFunctor<SubgraphIdentifier,SubgraphIdentifier>& arFunctor)
 {
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return true;
         ++current;
         if (current >= block->items + 32) {
@@ -153,16 +153,16 @@ struct TraversalVisitor;
 int AIProcess_MiddleHigh_lambda_6edc2712_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = AIProcess_MiddleHigh_lambda_6edc2712_operator_call(visitor, node);
+    if (apAVObject) {
+        result = AIProcess_MiddleHigh_lambda_6edc2712_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->IsNode();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; index < icount && result != 1; ++index) {
@@ -176,13 +176,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, Tra
 }
 
 // @f4 0x140e8b180  bsmain/bsnodevisitation.h:431
-
-
-
-
-
-
-
 
 // src: PC_PDB_2019 Reserve declaration and BSTObjectArena Add symbols
 
@@ -278,24 +271,24 @@ struct Node {
 int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
-    if (node) {
-        Node* pcolObj = node->child;
+    if (apAVObject) {
+        Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            econtrol = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(context, pcolObj);
+            econtrol = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = node->vtable->IsNode(node);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(item, context);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(item, visitor);
                 }
             }
         }
@@ -584,7 +577,6 @@ namespace ns_AIPerkData_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
 
-
 extern "C" AIPerkData* AIPerkData_ctor(AIPerkData* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -629,15 +621,14 @@ struct CommandedActorData {
     void* pActiveEffect;
 };
 
-CommandedActorData::CommandedActorData(TESObjectREFR* ref, void* data) : pActiveEffect(data) {
-    hCommandedActor = ref ? RefHandle(ref->GetHandle()) : BSUntypedPointerHandle_21_5_hNull;
+CommandedActorData::CommandedActorData(TESObjectREFR* apCommandedActor, void* apActiveEffect) : pActiveEffect(apActiveEffect) {
+    hCommandedActor = apCommandedActor ? RefHandle(apCommandedActor->GetHandle()) : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_CommandedActorData_ctor
 
 // @f4 0x140e8b800  game/ai/AIProcess_MiddleHigh.cpp:10059
 namespace ns_EditorDeadClothCacheExtraData_ctor {
 namespace BSStringPool { struct Entry; }
-
 
 class NiExtraData : public NiObject {
 public:
@@ -742,9 +733,9 @@ struct SubGraphIdleRootData {
     uint8_t bForFirstPerson;
 };
 
-SubGraphIdleRootData::SubGraphIdleRootData(void* const& object, const BSFixedString_ctor_2_& name,
-                                       uint8_t flags) throw()
-    : SubGraphID(object), IdleRootName(name), cCount(0), cActiveCount(0), bForFirstPerson(flags)
+SubGraphIdleRootData::SubGraphIdleRootData(void* const& arSubGraphID, const BSFixedString_ctor_2_& arIdleRoot,
+                                       uint8_t abForFirstPerson) throw()
+    : SubGraphID(arSubGraphID), IdleRootName(arIdleRoot), cCount(0), cActiveCount(0), bForFirstPerson(abForFirstPerson)
 {
 }
 }   // namespace ns_SubGraphIdleRootData_ctor
@@ -883,7 +874,6 @@ public:
     const char* data;
 };
 
-
 struct SubGraphIdleRootData {
     SubgraphIdentifier subgraph;
     BSFixedString idleRoot;
@@ -952,7 +942,6 @@ struct TBO_InstanceData
     virtual void vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(BSTArray_EquippedItem*);
@@ -1308,7 +1297,6 @@ struct IAnimationStanceData : public BSIntrusiveRefCounted
 template const BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>&
     BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator=(IAnimationStanceData*);
 
-
 // @f4 0x140e8c260  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh {
 // A reference-counted object; slot 0 is its deleting destructor.
@@ -1323,19 +1311,15 @@ template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_bhkRagdollPene
 // @f4 0x140e8c2a0  gamebryo/corelibs/nimain/nismartpointer.h:155
 template NiPointer<BSCloneReserver>& NiPointer<BSCloneReserver>::operator=(BSCloneReserver*);
 
-
 // @f4 0x140e8c2e0  gamebryo/corelibs/nimain/nismartpointer.h:155
 template NiPointer<EquippedWeaponData>& NiPointer<EquippedWeaponData>::operator=(EquippedWeaponData*);
-
 
 // @f4 0x140e8c320  gamebryo/corelibs/nimain/nismartpointer.h:143
 template NiPointer<bhkCharacterController>&
     NiPointer<bhkCharacterController>::operator=(const NiPointer<bhkCharacterController>&);
 
-
 // @f4 0x140e8c360  gamebryo/corelibs/nimain/nismartpointer.h:155
 template NiPointer<bhkCharacterController>& NiPointer<bhkCharacterController>::operator=(bhkCharacterController*);
-
 
 // @f4 0x140e8c3a0  game/ai/combat/HitData.h:59
 void HitData_Copy(void* apThis);
@@ -1565,7 +1549,6 @@ struct NiRefObject
     int m_uiRefCount; // +0x8
 };
 
-
 void* DeferredHideLimb_scalar_deleting_dtor(DeferredHideLimb* apArg1, int apArg2)
 {
     if (apArg1->spReplacementLimb_m_pObject != 0)
@@ -1687,7 +1670,6 @@ struct QueuedFile
     uint8_t pad8[0x28];
     int iRefCount; // +0x30
 };
-
 
 void* QueuedItem_scalar_deleting_dtor(QueuedItem* apArg1, int apArg2)
 {
@@ -2558,18 +2540,18 @@ struct ActorInventoryEvent;
 template void BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140e8e440  bscore/BSTArray.inl:1146
-void BSTArray_CommandedActorData_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_CommandedActorData_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 16);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x140e8e4a0  bscore/BSTArray.inl:1121
@@ -2993,34 +2975,6 @@ void InitializeCcedFixedString()
 }
 }   // namespace ns_init_EditorDeadClothCacheExtraData_ExtraDataStr
 
-// @f4 0x142aa89c0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh
-
-// @f4 0x142aa89e0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh
-
 // @f4 0x142aa8a00  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_AIProcess_MiddleHigh {
 extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
@@ -3266,7 +3220,6 @@ void init_WeaponCullBooleanNumBits()
 // @f4 0x142aa8c30  game/ai/AIProcess_MiddleHigh.cpp:199
 namespace ns_init_bAllowShadowcasterNPCLights {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting bAllowShadowcasterNPCLights;   // INIPrefSetting "bAllowShadowcasterNPCLights:Display"
@@ -3425,12 +3378,12 @@ void atexit_EditorDeadClothCacheExtraData_ExtraDataStr() { BSFixedString_dtor(&E
 }   // namespace ns_atexit_EditorDeadClothCacheExtraData_ExtraDataStr
 
 // @f4 0x142bdfa00
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3439,26 +3392,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-
-// @f4 0x142bdfac0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_MiddleHigh
-
-// @f4 0x142bdfad0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_MiddleHigh
 
 // @f4 0x142bdfae0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_AIProcess_MiddleHigh {
@@ -3570,7 +3503,6 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_Mid
 
 // @f4 0x142bdfb90
 namespace ns_atexit_bAllowShadowcasterNPCLights {
-
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* bAllowShadowcasterNPCLights;

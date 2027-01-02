@@ -30,7 +30,7 @@ public:
     virtual void v02();
     virtual void v03();
     virtual void v04();
-    virtual void Save(BSPathingStreamWrite* stream);
+    virtual void Write(BSPathingStreamWrite* stream);
 };
 
 struct BSPathingActorAttributes {
@@ -55,7 +55,7 @@ void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWri
     if (spLockData) {
         uint32_t type = spLockData->GetType();
         arStream.WriteUInt32(type);
-        spLockData->Save(&arStream);
+        spLockData->Write(&arStream);
     } else {
         arStream.WriteUInt32(0);
     }

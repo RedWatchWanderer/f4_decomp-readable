@@ -7,10 +7,10 @@
 
 void hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbDampingModifier(void* apThis)
+void finishLoadedObjecthkbDampingModifier(void* p)
 {
-	if (apThis)
-		hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de16d0  Havok/behavior/behavior/classes/reflections/hkbDampingModifierReflection.cpp:279

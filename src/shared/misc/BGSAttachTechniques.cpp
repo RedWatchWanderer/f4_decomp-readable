@@ -449,11 +449,11 @@ struct BSAttachTechniques_AttachTechniqueInput {
 
 extern void BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(void*, BGSParticleArrayAttach::ClearEmitterPolicy**);
 
-bool BGSParticleArrayAttach_Detach(BGSParticleArrayAttach*, BSAttachTechniques_AttachTechniqueInput* context)
+bool BGSParticleArrayAttach_Detach(BGSParticleArrayAttach*, BSAttachTechniques_AttachTechniqueInput* arData)
 {
     BGSParticleArrayAttach::ClearEmitterPolicy clearPolicy;
     BGSParticleArrayAttach::ClearEmitterPolicy* active = &clearPolicy;
-    BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(context->spAttaching, &active);
+    BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(arData->spAttaching, &active);
     active->Reset();
     return true;
 }
@@ -653,7 +653,7 @@ public:
     };
 
     virtual void Unk_00();
-    virtual bool Attach(AttachTechniqueInput* a_args);
+    virtual bool Attach(AttachTechniqueInput* arData);
 
     void* unk08;
     struct TechniqueList
@@ -669,9 +669,9 @@ bool BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_NoOpPreviousValue
                    void** a_source, void** a_result, bool* a_found);
 void BSTScatterTableBase_Rehash_NiAVObject_BSTArray(BGSMultiTechniqueAttach::TechniqueList* a_list);
 
-bool BGSMultiTechniqueAttach::Attach(AttachTechniqueInput* a_args)
+bool BGSMultiTechniqueAttach::Attach(AttachTechniqueInput* arData)
 {
-    AttachTechniqueInput* args = a_args;
+    AttachTechniqueInput* args = arData;
     AttachPolicy policy;
     void* pattachObjsA = 0;
     BGSMultiTechniqueAttach_Attach_data(&policy, &pattachObjsA, args);
@@ -1214,16 +1214,16 @@ struct EmitterVisitor;
 int BGSParticleArrayAttach_EmitterVisitor_operator_call(BGSParticleArrayAttach::EmitterVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, BGSParticleArrayAttach::EmitterVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* apAVObject, BGSParticleArrayAttach::EmitterVisitor* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
-    if (node) {
-        econtrol = BGSParticleArrayAttach_EmitterVisitor_operator_call(visitor, node);
+    if (apAVObject) {
+        econtrol = BGSParticleArrayAttach_EmitterVisitor_operator_call(visitor, apAVObject);
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->IsNode();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -3341,11 +3341,11 @@ namespace ns_atexit_BGSParticleArrayAttach_sParticleArrayAttachExcludeList {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -3370,7 +3370,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

@@ -111,10 +111,10 @@ class BGSLoadFormBuffer;
 void BGSWorldLocation_LoadGame(void*, void*);
 void AITimeStamp_LoadGame(void*, void*);
 
-void UnreachableLocation::LoadGame(BGSLoadFormBuffer* apArg2)
+void UnreachableLocation::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    BGSWorldLocation_LoadGame(this, apArg2);
-    AITimeStamp_LoadGame((uint8_t*)this + 0x18, apArg2);
+    BGSWorldLocation_LoadGame(this, apLoadGameBuffer);
+    AITimeStamp_LoadGame((uint8_t*)this + 0x18, apLoadGameBuffer);
 }
 
 
@@ -2835,11 +2835,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NiPointer_CombatThreat(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_NiPointer_CombatThreat(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<NiPointer<CombatThreat>,NiPointer<CombatThreat> >& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2867,17 +2867,17 @@ struct SearchContainer
     uint32_t count;
 };
 
-int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, uint32_t startIndex)
+int Find_lambda_2306ea0c(SearchContainer* arArray, const KeyTarget* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = container->count;
+    uint32_t isize = arArray->count;
     unsigned int iretIndex = 0xFFFFFFFF;
-    uint32_t i = startIndex;
+    uint32_t i = aiStartIndex;
 
     while (i < isize) {
         if (iretIndex != 0xFFFFFFFF)
             break;
-        uint32_t key = target->key;
-        if (container->items[i]->unk10() == key)
+        uint32_t key = arValue->key;
+        if (arArray->items[i]->unk10() == key)
             iretIndex = i;
         ++i;
     }
@@ -2975,15 +2975,15 @@ struct VisitedArray90170
 	VisitedItem90170** begin() { return empty() ? 0 : pBuffer; }
 	VisitedItem90170** end() { return empty() ? 0 : pBuffer + iSize; }
 
-	int BSTArray_ForEach_lambda_821059b4(void* a_visitor);
+	int BSTArray_ForEach_lambda_821059b4(void* functor);
 };
 
 // Hands every element to the visitor in order; stops and returns the visitor's result as soon as it is not 1.
-int VisitedArray90170::BSTArray_ForEach_lambda_821059b4(void* a_visitor)
+int VisitedArray90170::BSTArray_ForEach_lambda_821059b4(void* functor)
 {
 	int result = 1;
 	for (VisitedItem90170*& item : *this) {
-		result = CombatState_lambda_821059b4_operator_call(a_visitor, &item);
+		result = CombatState_lambda_821059b4_operator_call(functor, &item);
 		if (result != 1) {
 			break;
 		}
@@ -3382,7 +3382,7 @@ struct RefCountedArray {
 
 void BSScrapArrayAllocator_Deallocate(void*);
 
-void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool freeMemory)
+void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
 {
     if (array->allocator.data) {
         uint32_t count = array->base.size;
@@ -3397,7 +3397,7 @@ void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Clear(RefCountedArray
                 ++entry;
             } while (--remaining != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(array);
         }
         array->base.size = 0;
@@ -3638,7 +3638,7 @@ struct UnreachableLocation {
 template void BSTArray<ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_MoveItems::UnreachableLocation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141091890  bscore/BSTArray.inl:1040
-void BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -3646,13 +3646,13 @@ void BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove(void* storage
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 40);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 40);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -3693,18 +3693,18 @@ void PointerArray::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveF
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x141091990  bscore/BSTArray.inl:1146
-void BSTArray_UnreachableLocation_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_UnreachableLocation_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 32);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x141091a00  bscore/BSTArray.inl:451

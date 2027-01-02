@@ -1123,9 +1123,9 @@ struct Holder {
 };
 
 // Reports entry 14 as "Faction".  src: STRING "Faction"
-void GameScript_BindTESFactionTypeToScript(Holder* holder)
+void GameScript_BindTESFactionTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(14, "Faction");
+    apVM->pPtr->RegisterObjectType(14, "Faction");
 }
 
 // @f4 0x1413ea7b0  game/script/bindings/BGSTESFactionBindings.cpp:389
@@ -3480,14 +3480,14 @@ bool GameScript_SendPlayerToJailFunctor_IsLatent()
 }
 
 // @f4 0x1413ed4a0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESFaction_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESFaction_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESFaction_IsValid()
 {
     return vtable != 0;
 }
@@ -4511,7 +4511,7 @@ struct Slot {
 };
 
 // Slots are laid out backwards from this one-past-the-end address.
-extern Slot BSTSingletonSDMBase_pinstanceS_Pathing[1];
+extern Slot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 } // namespace
 
@@ -4520,7 +4520,7 @@ extern Slot BSTSingletonSDMBase_pinstanceS_Pathing[1];
 void ReleaseSlotLocks()
 {
     int index = 0x1fffff;
-    Slot* cursor = BSTSingletonSDMBase_pinstanceS_Pathing;
+    Slot* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; index >= 0; --index) {
         Slot* slot = cursor - 1;
         SlotObject* object = slot->object;

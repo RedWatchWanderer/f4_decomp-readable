@@ -155,7 +155,7 @@ public:
     bool HasMember(const char* name) const;
     // Makes a T from the named member if the movie has it.  src: PC_PDB_2019 (bound name)
     template <class T>
-    std::unique_ptr<T> AcquireOptionalMember(const char* name);
+    std::unique_ptr<T> AcquireOptionalMember(const char* apMemberName);
     // BSGFxObject::GetMemberFloat  // src: PC_PDB_2019 0x1420f1020
     float GetMemberFloat(const char* name) const;
     // BSGFxObject::GetParentMovie  // src: PC_PDB_2019 (bound name)
@@ -249,11 +249,11 @@ public:
 
 // src: PC_PDB_2019 0x140a4e9b0
 template <>
-std::unique_ptr<BSGFxShaderFXTarget> BSGFxObject::AcquireOptionalMember<BSGFxShaderFXTarget>(const char* name)
+std::unique_ptr<BSGFxShaderFXTarget> BSGFxObject::AcquireOptionalMember<BSGFxShaderFXTarget>(const char* apMemberName)
 {
     std::unique_ptr<BSGFxShaderFXTarget> member;
-    if (name && *name && HasMember(name)) {
-        member = std::unique_ptr<BSGFxShaderFXTarget>(new BSGFxShaderFXTarget(*GetChildElement(this, GFxValue(), name)));
+    if (apMemberName && *apMemberName && HasMember(apMemberName)) {
+        member = std::unique_ptr<BSGFxShaderFXTarget>(new BSGFxShaderFXTarget(*GetChildElement(this, GFxValue(), apMemberName)));
     }
     return member;
 }

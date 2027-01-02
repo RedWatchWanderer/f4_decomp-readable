@@ -625,6 +625,7 @@ public:
         index = cellIndex;
     }
 
+    virtual ~BSPathingLOSGridCell();
     virtual void Read(BSPathingStreamRead& stream);
     virtual void Write(BSPathingStreamWrite& stream) const;
 
@@ -897,16 +898,16 @@ public:
     virtual ~BSPathingLOSGrid();
 
     // src: PC_PDB_2019 0x14251c580
-    bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& losMap);
+    bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap);
 
     BSTArray<BSPathingLOSGridCell*> LOSGridCells;  // 08
 };
 
 // src: PC_PDB_2019 0x14251c580
-bool BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& losMap)
+bool BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap)
 {
     for (uint32_t i = 0; i < LOSGridCells.size; ++i) {
-        LOSGridCells[i]->SetSeenTrianglesFromLOSMap(losMap);
+        LOSGridCells[i]->SetSeenTrianglesFromLOSMap(aspLOSMap);
     }
     return true;
 }
@@ -1254,7 +1255,7 @@ public:
     virtual void Write(BSPathingStreamWrite& stream) const;
 
     bool bAllSeen;
-    SeenTriangleArray seenTriangles;
+    SeenTriangleArray SeenTriangleList;
     BSNavmeshInfo* pNavMeshInfo;
     uint32_t iNavMeshGridCellIndex;
 };
@@ -1290,7 +1291,7 @@ struct LOSGridCellCopy
 int BSPathingLOSGridMap_lambda_cf1976af_operator_call(const LOSGridCellCopy* copier, BSPathingLOSGridCell* apLOSGridCell)
 {
     BSPathingLOSGridCell* cell = new BSPathingLOSGridCell;
-    BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(&apLOSGridCell->seenTriangles, &cell->seenTriangles);
+    BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(&apLOSGridCell->SeenTriangleList, &cell->SeenTriangleList);
     cell->bAllSeen = apLOSGridCell->bAllSeen;
     cell->pNavMeshInfo = apLOSGridCell->pNavMeshInfo;
     cell->iNavMeshGridCellIndex = apLOSGridCell->iNavMeshGridCellIndex;

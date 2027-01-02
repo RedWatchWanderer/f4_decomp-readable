@@ -703,12 +703,12 @@ HashsetCachedNodeEntry<StringStringNoCaseNode, StringStringNoCaseNode::NodeHashF
 // @f4 0x1422e84c0  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_GFx_Resource_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_FontLib(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_FontLib(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_GFx_Resource_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -1895,11 +1895,11 @@ struct StackObj20
 
 void Scaleform_HashSetBase_Set_String_AllocatorGH(void*, void*, void*);
 
-void Scaleform_Hash_Set_String(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_Hash_Set_String(void* apArg1, void* key, void* value)
 {
     StackObj20 tmp;
-    tmp.pSecond = apArg3;
-    tmp.pFirst = apArg2;
+    tmp.pSecond = value;
+    tmp.pFirst = key;
     Scaleform_HashSetBase_Set_String_AllocatorGH(apArg1, apArg1, &tmp);
 }
 

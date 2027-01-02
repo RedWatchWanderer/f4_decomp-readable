@@ -260,8 +260,8 @@ public:
 
 class BSShaderManager {
 public:
-    static void GetTexture(const char* apName, bool abBackground, NiPointer<NiTexture>& arTexture, bool abNormalMap,
-                           bool abCubeMap, bool abAllowDegrade);
+    static void GetTexture(const char* apFilename, bool abCheckHardDrive, NiPointer<NiTexture>& aspTexture, bool abCubeMap,
+                           bool abSRGB, bool abAllowDegrade);
 };
 
 

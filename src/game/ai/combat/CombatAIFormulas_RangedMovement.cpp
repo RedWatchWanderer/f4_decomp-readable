@@ -36,10 +36,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatAIFormulas_RangedMovement_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatAIFormulas_RangedMovement_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -157,9 +157,9 @@ extern float fCombatStrafeDelayTimeMin_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xA8 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatStrafeDelayTimeMax_uValue_str and fCombatStrafeDelayTimeMin_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcStrafeDelayTime(void* object)
+float CombatAIFormulas_CalcStrafeDelayTime(void* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->LongRangeData.fStrafeMult, fCombatStrafeDelayTimeMax_uValue_str, fCombatStrafeDelayTimeMin_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->LongRangeData.fStrafeMult, fCombatStrafeDelayTimeMax_uValue_str, fCombatStrafeDelayTimeMin_uValue_str);
 }
 
 // @f4 0x141241460  game/ai/combat/CombatAIFormulas_RangedMovement.cpp:123
@@ -172,9 +172,9 @@ extern float fCombatAdjustRangeChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0xAC of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatAdjustRangeChanceMin_uValue_str and fCombatAdjustRangeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcAdjustRangeChance(Actor* object)
+float CombatAIFormulas::CalcAdjustRangeChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->LongRangeData.fAdjustRangeMult, fCombatAdjustRangeChanceMin_uValue_str, fCombatAdjustRangeChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->LongRangeData.fAdjustRangeMult, fCombatAdjustRangeChanceMin_uValue_str, fCombatAdjustRangeChanceMax_uValue_str);
 }
 
 
@@ -186,9 +186,9 @@ extern float fCombatAdjustRangeDelayTimeMin_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xAC of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatAdjustRangeDelayTimeMax_uValue_str and fCombatAdjustRangeDelayTimeMin_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcAdjustRangeDelayTime(void* object)
+float CombatAIFormulas_CalcAdjustRangeDelayTime(void* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->LongRangeData.fAdjustRangeMult, fCombatAdjustRangeDelayTimeMax_uValue_str, fCombatAdjustRangeDelayTimeMin_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->LongRangeData.fAdjustRangeMult, fCombatAdjustRangeDelayTimeMax_uValue_str, fCombatAdjustRangeDelayTimeMin_uValue_str);
 }
 
 // @f4 0x1412414c0  game/ai/combat/CombatAIFormulas_RangedMovement.cpp:144
@@ -273,10 +273,10 @@ void CombatAIFormulas_CalcFindAttackLocationSearchDistance()
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_RangedMovement_lambda_5395fde5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool CombatAIFormulas_RangedMovement_lambda_5395fde5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -298,9 +298,9 @@ bool CombatAIFormulas_RangedMovement_lambda_d4dae276_operator_call(unsigned int*
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatAIFormulas_RangedMovement_lambda_81ede71d_operator_call(void*, void** handle)
+bool CombatAIFormulas_RangedMovement_lambda_81ede71d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -531,12 +531,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_RangedMovement()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_RangedMovement
 
 // @f4 0x142bee3c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -712,7 +712,7 @@ public:
 class MovementArbiter {
 public:
     virtual ~MovementArbiter();
-    virtual const BSFixedString& GetArbiterType() const;
+    virtual const BSFixedString& GetPipelineStage() const;
 
 private:
     std::aligned_storage<16, 8>::type arbiterData;
@@ -759,7 +759,7 @@ bool MovementTweenerArbiter::AddAgent(
 {
     bool bret = false;
     if (aspAgent) {
-        IMovementTweenerAgent* tweener = aspAgent->GetAgentInterface(GetArbiterType());
+        IMovementTweenerAgent* tweener = aspAgent->GetAgentInterface(GetPipelineStage());
         bret = tweener != nullptr;
         if (bret) {
             pAgentsA.PushBack(tweener);
@@ -799,7 +799,7 @@ public:
     virtual ~MovementAgent();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual void* QInterface(void* apType);   // 18
+    virtual void* GetPipelineStageInterface(void* apType);   // 18
     uint32_t uiRefCount;
 };
 
@@ -818,7 +818,7 @@ class MovementArbiter
 {
 public:
     virtual ~MovementArbiter();
-    virtual void* QInterfaceType();   // 08
+    virtual void* GetPipelineStage();   // 08
     virtual bool RemoveAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent);
     uint64_t unk08;
     uint64_t pMovementState;
@@ -841,7 +841,7 @@ bool MovementTweenerArbiter::RemoveAgent(const BSTSmartPointer<MovementAgent, BS
 {
     if (aspAgent)
     {
-        IMovementTweenerAgent* pAgent = (IMovementTweenerAgent*)aspAgent->QInterface(QInterfaceType());
+        IMovementTweenerAgent* pAgent = (IMovementTweenerAgent*)aspAgent->GetPipelineStageInterface(GetPipelineStage());
         bool bret = pAgent != 0;
         if (bret)
             pAgentsA.RemoveFast(pAgentsA.GetIndex(pAgent));
@@ -1223,7 +1223,7 @@ class IMovementTweenerAgent
 public:
     virtual ~IMovementTweenerAgent();
     virtual void GetTweenerAgentType();
-    virtual void ProcessUpdate(const MovementHandlerOutputDataSmallDelta& arUpdateData, MovementTweenerAgentOutputData& arOutputData);
+    virtual void Update(const MovementHandlerOutputDataSmallDelta& arUpdateData, MovementTweenerAgentOutputData& arOutputData);
 };
 
 template <class Agent, class OutputData>
@@ -1276,7 +1276,7 @@ void MovementTweenerArbiter::Update(const MovementHandlerOutputDataSmallDelta& a
             if (pagent)
             {
                 MovementTweenerAgentOutputData agentOutputData;
-                pagent->ProcessUpdate(arUpdateData, agentOutputData);
+                pagent->Update(arUpdateData, agentOutputData);
                 pDataTracker->TrackAgentData(pagent, agentOutputData);
                 linearAccum += agentOutputData.Velocity;
                 sumRotationDeltaEuler += agentOutputData.RotationSpeed;
@@ -1411,11 +1411,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_IMovementTweenerAgent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_IMovementTweenerAgent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<IMovementTweenerAgent*,IMovementTweenerAgent*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }

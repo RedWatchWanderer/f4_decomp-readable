@@ -134,11 +134,11 @@ public:
     };
 
     bool addRigid(
-        TESObjectCELL* apCell,
-        const NiPoint3& arPosition,
-        const NiPoint3& arVelocity,
+        TESObjectCELL* cell,
+        const NiPoint3& pos,
+        const NiPoint3& vel,
         const NiPoint3&,
-        DebrisTemplate* apDebris);
+        DebrisTemplate* debris);
 
 private:
     void* solver;
@@ -183,14 +183,14 @@ bool Simulation::addRigid(
     const NiPoint3& pos,
     const NiPoint3& vel,
     const NiPoint3&,
-    DebrisTemplate* apDebris)
+    DebrisTemplate* debris)
 {
     NiPoint3 kToPlayer = pos - pPlayer->GetLastKnownGoodPosition();
     if (kToPlayer.Dot(kToPlayer) > killRadius * killRadius) {
         return false;
     }
 
-    if (numActive + apDebris->asset->mNumParticles < maxParticles) {
+    if (numActive + debris->asset->mNumParticles < maxParticles) {
         Instance inst;
         inst.particleOffset = numActive;
         inst.group = groupCounter++;
@@ -201,10 +201,10 @@ bool Simulation::addRigid(
             BSRandom::FloatNeg1To1(),
             BSRandom::FloatNeg1To1()) * 100.0f;
 
-        for (int i = 0; i < apDebris->asset->mNumParticles; ++i) {
-            float fX = apDebris->asset->mParticles[i * 4 + 0];
-            float fY = apDebris->asset->mParticles[i * 4 + 1];
-            float fZ = apDebris->asset->mParticles[i * 4 + 2];
+        for (int i = 0; i < debris->asset->mNumParticles; ++i) {
+            float fX = debris->asset->mParticles[i * 4 + 0];
+            float fY = debris->asset->mParticles[i * 4 + 1];
+            float fZ = debris->asset->mParticles[i * 4 + 2];
             NiPoint3 rotatedPos = Rotate(randomRot, NiPoint3(fX, fY, fZ));
             NiPoint3 worldVel = vel + kOmega.Cross(rotatedPos);
             NiPoint3 worldPos = pos + rotatedPos;
@@ -225,18 +225,18 @@ bool Simulation::addRigid(
         }
 
         inst.translation = pos;
-        inst.lifetime = apDebris->lifetime;
+        inst.lifetime = debris->lifetime;
         inst.rotation = randomRot;
-        numActive += apDebris->asset->mNumParticles;
+        numActive += debris->asset->mNumParticles;
         inst.sleepCounter = 0;
-        inst.debris = apDebris;
+        inst.debris = debris;
 
         NiQuaternion rot(randomRot.w, randomRot.x, randomRot.y, randomRot.z);
         inst.node = renderer->AddDebris(
             cell,
             pos,
             rot,
-            *apDebris);
+            *debris);
 
         instances.Add(inst);
         return true;

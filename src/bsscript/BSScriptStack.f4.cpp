@@ -379,16 +379,16 @@ void BSScript_Variable_PreSave(void* a);
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* a, void* b);
 void BSScript_StackFrame_PreSave(Node* n, Visitor* v, void* c);
 
-void BSScript_Stack_PreSave(BSScript::Stack* self, Visitor* v, void* c)
+void BSScript_Stack_PreSave(BSScript::Stack* self, Visitor* akSaveLoadInterface, void* akVM)
 {
     BSScript_Variable_PreSave(self->lock);
     if (self->kObjToUnbind)
     {
         Ref p(self->kObjToUnbind->pType);
-        BSScript_Internal_WritableStringTable_AddToStringTable(v->GetWritableStringTable(), p.ptr->data);
+        BSScript_Internal_WritableStringTable_AddToStringTable(akSaveLoadInterface->GetWritableStringTable(), p.ptr->data);
     }
     for (Node* pcurFrame = self->pTop; pcurFrame; pcurFrame = pcurFrame->pPreviousFrame)
-        BSScript_StackFrame_PreSave(pcurFrame, v, c);
+        BSScript_StackFrame_PreSave(pcurFrame, akSaveLoadInterface, akVM);
 }
 
 // @f4 0x142704a50  bsscript/BSScriptStack.cpp:1032
@@ -399,7 +399,7 @@ struct BSStorage {
   virtual size_t getPosition() const = 0;
   virtual int seek(size_t, int) const = 0;
   virtual int read(size_t, unsigned char *) const = 0;
-  virtual int write(size_t, const unsigned char *) = 0;
+  virtual int Write(size_t, const unsigned char *) = 0;
   struct Buffer {
     size_t Capacity;
     char *start;
@@ -412,7 +412,7 @@ struct BSStorage {
   int PrepareStreamBuffer(size_t);
   template <class T> int writeValue(T value) {
     if (!UseStreamBuffer || !upStreamBuffer)
-      return write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
+      return Write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
     int result = PrepareStreamBuffer(sizeof(T));
     if (result)
       return result;

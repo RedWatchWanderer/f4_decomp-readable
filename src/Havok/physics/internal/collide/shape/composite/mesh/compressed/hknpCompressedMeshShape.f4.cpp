@@ -6834,8 +6834,8 @@ class hknpCompressedMeshShapeCinfo
 {
 public:
     virtual ~hknpCompressedMeshShapeCinfo();
-    virtual int getNumTriangles() const = 0;
     virtual int getNumVertices() const = 0;
+    virtual int getNumTriangles() const = 0;
 };
 
 namespace hknpCompressedMeshShapeInternals
@@ -6881,13 +6881,13 @@ CmsMeshTree::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryPro
     const hknpCompressedMeshShapeInternals::GeometryProvider& provider)
     : m_geometry(&provider)
 {
-    const int numTriangles = provider.m_geometry->getNumTriangles();
+    const int numTriangles = provider.m_geometry->getNumVertices();
     m_triangleRemap.setSize(numTriangles);
     for (int i = 0; i < m_triangleRemap.getSize(); i++)
     {
         m_triangleRemap[i] = i;
     }
-    m_usedVertices.setSizeAndFill(provider.m_geometry->getNumVertices(), 1);
+    m_usedVertices.setSizeAndFill(provider.m_geometry->getNumTriangles(), 1);
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

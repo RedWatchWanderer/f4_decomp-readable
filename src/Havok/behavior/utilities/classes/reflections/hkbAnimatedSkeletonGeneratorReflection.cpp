@@ -11,10 +11,10 @@
 
 void hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbAnimatedSkeletonGenerator(void* apThis)
+void finishLoadedObjecthkbAnimatedSkeletonGenerator(void* p)
 {
-	if (apThis)
-		hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141dedc60  Havok/behavior/utilities/classes/reflections/hkbAnimatedSkeletonGeneratorReflection.cpp:75

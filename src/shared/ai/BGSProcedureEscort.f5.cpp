@@ -292,7 +292,7 @@ public:
   virtual void Validate();
   virtual void ValidateExecState();
   virtual void CreateExecState();
-  virtual void InitState(BGSProcessContext &arContext) const;
+  virtual void InitExecState(BGSProcessContext &arContext) const;
   ParameterArray Parameters;
 };
 
@@ -320,7 +320,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
   TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
   BGSProcedureEscortExecState *state = arContext.rExecState;
   if (!state->bInitialized)
-    InitState(arContext);
+    InitExecState(arContext);
   if (!state->pDestination || !state->pDestination->IsValid() || !state->EscortedActorsA.size) {
     arContext.SetNodeFailed();
     if (!Actor_IsPathingComplete(pleader))

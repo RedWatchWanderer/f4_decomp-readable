@@ -1670,8 +1670,8 @@ uint32_t PipboyObject_lambda_80efccc5_operator_call(char* self, char* parameter0
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyObject_lambda_80efccc5_helper_func_cdecl(char* parameter0, char* apMember)
 {
-    uint8_t value1 = *((apMember + 0xC));
-    if (value1 != 0) {
+    uint8_t isDirtyToGame = *((apMember + 0xC));
+    if (isDirtyToGame != 0) {
         (*reinterpret_cast<void (***)(char*)>(apMember))[1](apMember);
     }
     return 1;
@@ -2168,13 +2168,13 @@ template unsigned int BSTDefaultScatterTable<BSFixedString, PipboyValue*>::Table
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyValue {
 extern char BSTScatterTableKernel_deadbeef_PipboyValue;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_PipboyValue() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_PipboyValue() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_PipboyValue() const
 {
     return &BSTScatterTableKernel_deadbeef_PipboyValue;
 }

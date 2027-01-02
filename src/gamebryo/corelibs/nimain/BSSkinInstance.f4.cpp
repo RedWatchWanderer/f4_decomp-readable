@@ -45,6 +45,7 @@
 #include "types/NiUpdateData.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/BSFlattenedBoneSmartRef.h"
+#include "types/MemoryManager.h"
 
 // @f4 0x141bb2e20  gamebryo/corelibs/nimain/BSSkinInstance.cpp:748
 namespace ns_BSSkin_Instance_CreateObject {
@@ -56,15 +57,6 @@ struct MemoryContextScope {
 };
 
 struct MemAccess;
-class MemoryManager {
-public:
-    friend struct MemAccess;
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* mgr, unsigned int* state);
-    friend class BSSkin;
-    friend class NiObject;
-};
 
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;

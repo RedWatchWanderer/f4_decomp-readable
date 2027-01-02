@@ -52,14 +52,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbEventPayloadList_operator_delete(GameObject* object, uint64_t index)
+void hkbEventPayloadList_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418722b0
@@ -94,7 +94,7 @@ void* hkbEventPayloadList_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 }   // namespace ns_hkbEventPayloadList_scalar_deleting_dtor
 
 // @f4 0x141872310  Havok/common/base/container/array/hkarray.inl:169
-// addr: 0x141505ed0
+// addr: 0x141872310
 // src: reasoned name
 
 class Allocator {
@@ -106,14 +106,14 @@ public:
     virtual void bufFree(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbEventPayload_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbEventPayload_clearAndDeallocate(ValueBuffer* buffer, Allocator* alloc)
 {
     int32_t count = buffer->m_capacityAndFlags;
     buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->bufFree(buffer->m_data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
     buffer->m_data = 0;
     buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

@@ -574,8 +574,8 @@ public:
     uint64_t unk158;
     uint64_t unk160;
     uint64_t unk168;
-    BSProceduralGeometry::Lightning::GenerationParams generationParams;  // src: reasoned name
-    BSProceduralGeometry::Lightning::ProcessParams processParams;        // src: reasoned name
+    BSProceduralGeometry::Lightning::GenerationParams GenParams;  // src: reasoned name
+    BSProceduralGeometry::Lightning::ProcessParams ProcParams;        // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x141cf5510
@@ -593,8 +593,8 @@ bool BSProceduralLightningController::IsEqual(NiObject* apObject)
     bequal &= unk158 == other->unk158;
     bequal &= unk160 == other->unk160;
     bequal &= unk168 == other->unk168;
-    bequal &= generationParams == other->generationParams;
-    bequal &= processParams == other->processParams;
+    bequal &= GenParams == other->GenParams;
+    bequal &= ProcParams == other->ProcParams;
     return bequal & ((spShaderProperty_m_pObject && spShaderProperty_m_pObject->IsEqual(other->spShaderProperty_m_pObject)) || (!spShaderProperty_m_pObject && !other->spShaderProperty_m_pObject));
 }
 }   // namespace ns_BSProceduralLightningController_IsEqual

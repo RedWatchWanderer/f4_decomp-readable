@@ -691,11 +691,11 @@ bool CombatAimController::IsTargetObstructed() const  // src: PC_PDB_2019 0x140f
 namespace ns_CombatAimController_GetTargetLastVisibleLocation {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long m_uiRefCount;
   void release() {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 struct AITimeStamp {
@@ -845,7 +845,7 @@ public:
     virtual void Slot10() = 0;
     virtual void CheckExactAim() = 0;
     virtual void GetTargetLocation() = 0;
-    virtual void OnFlagsCleared() = 0;
+    virtual void Update() = 0;
 
     uint8_t pad8[0x1c];
     int32_t hTarget;
@@ -866,7 +866,7 @@ void CombatAimController::TargetChanged()
 
     uint32_t& flagsRef = Flags;
     flagsRef = value & 0xffffffdf;
-    OnFlagsCleared();
+    Update();
 }
 }   // namespace ns_CombatAimController_TargetChanged
 
@@ -2037,7 +2037,7 @@ public:
     virtual void Slot10();
     virtual void CheckExactAim();
     virtual void GetTargetLocation();
-    virtual void UpdateAim();               // 0x68
+    virtual void Update();               // 0x68
 
     char pad08[8];
     CombatActor* pActor;                    // 0x10
@@ -2074,7 +2074,7 @@ public:
 bool CombatProjectileAimController::CheckRange()
 {
     if (fTimeToUpdate < AITimer_fTimer)
-        UpdateAim();
+        Update();
     float factorExtents = pActor->pData->fActorExtents;
     float maxDist = factorExtents + Range.fMaxRange;
     float minDist = factorExtents + Range.fMinRange;
@@ -2118,7 +2118,7 @@ public:
     virtual void Unk_0A();
     virtual void CheckExactAim();
     virtual void GetTargetLocation();
-    virtual void Refresh();
+    virtual void Update();
 
     void CombatProjectileAimController_CheckFiringArc(float a_delta);
 
@@ -2135,7 +2135,7 @@ public:
 void CombatProjectileAimController::CombatProjectileAimController_CheckFiringArc(float afMaxAngle)
 {
     if (AITimer_fTimer > UpdateTimer_fStartTime) {
-        Refresh();
+        Update();
     }
     float fanticipatedHeading = range.ActorUtils_GetActorAimHeading(AnticipatedAimAngles);
     value.CombatUtilities_CheckFiringArc(target, fanticipatedHeading, DEG_1_CombatAimController * afMaxAngle);
@@ -2166,7 +2166,7 @@ struct CombatProjectileAimController
     virtual void unk08();
     virtual void unk09();
     virtual void unk0A();
-    virtual void Handle(void* a, void* b, Point* point, void* data); // slot 11
+    virtual void CheckExactAim(void* a, void* b, Point* point, void* data); // slot 11
 
     void CombatProjectileAimController_CheckAim(void* a, void* b);
 
@@ -2180,7 +2180,7 @@ void CombatProjectileAimController::CombatProjectileAimController_CheckAim(void*
     point.x = 0.0f;
     point.y = 0.0f;
     point.z = FLT_MAX;
-    Handle(arStance, arLocation, &point, data);
+    CheckExactAim(arStance, arLocation, &point, data);
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController
 
@@ -3771,15 +3771,15 @@ struct RecordArray {
 
 void BSTArray_ForEach_CombatProjectileDebugData(RecordArray* array, DestroyFunctor* functor);
 
-void ClearArray_CombatProjectileDebugData(RecordArray* array, bool abFreeMemory)
+void ClearArray_CombatProjectileDebugData(RecordArray* arArray, bool abFreeMemory)
 {
     DestroyFunctor functor;
-    BSTArray_ForEach_CombatProjectileDebugData(array, &functor);
-    if (array->heap.data) {
+    BSTArray_ForEach_CombatProjectileDebugData(arArray, &functor);
+    if (arArray->heap.data) {
         if (abFreeMemory) {
-            array->heap.Deallocate();
+            arArray->heap.Deallocate();
         }
-        array->base.size = 0;
+        arArray->base.size = 0;
     }
 }
 }   // namespace ns_ClearArray_CombatProjectileDebugData
@@ -7533,12 +7533,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAimController()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAimController
 
 // @f4 0x142be9ce0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

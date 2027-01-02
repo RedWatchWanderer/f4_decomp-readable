@@ -749,7 +749,7 @@ void BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor()
 }   // namespace ns_BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor
 
 // @f4 0x14018cb50  game/ai/AIProcess.h:1380
-void* BGSDynamicPersistenceManager_lambda_8f7f5810_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSDynamicPersistenceManager_lambda_8f7f5810_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x14018cb60  game/ai/AIProcess.h:1380
 namespace ns_BGSDynamicPersistenceManager_lambda_8f7f5810_operator_call {
@@ -2241,9 +2241,9 @@ struct Buf {
 };
 
 // src: reasoned name (copy 4-byte value and update stream pointer)
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTScrapSet_Entry(Stream* dst, Buf* buf, uint32_t idx) {
-    imp_memcpy_s(dst, 4, &buf->Entries[idx], 4);
-    dst->pNode = buf->ptrs[idx + 1];
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTScrapSet_Entry(Stream* dst, Buf* apNode, uint32_t auiIndex) {
+    imp_memcpy_s(dst, 4, &apNode->Entries[auiIndex], 4);
+    dst->pNode = apNode->ptrs[auiIndex + 1];
 }
 
 // @f4 0x14018e980  bscore/BSTObjectArena.h:554
@@ -2517,10 +2517,10 @@ struct RefArray
     RefCountedObject** items;
 };
 
-void BSTArray_DestructItems_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(RefArray* array, uint32_t startIndex, uint32_t count)
+void BSTArray_DestructItems_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(RefArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefCountedObject** slot = &array->items[startIndex];
-    for (uint32_t i = 0; i < count; ++i)
+    RefCountedObject** slot = &array->items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         RefCountedObject* object = *slot;
         if (object != 0 && _InterlockedDecrement(&object->iRefCount) == 0)
@@ -2663,19 +2663,19 @@ struct EntryArray
 void BSTArrayBase_MoveItems(uint32_t* count, ArrayEntry* entries, uint32_t destination,
                   uint32_t source, uint32_t tailCount, uint32_t elementSize);
 
-void BSTArray_QueuedDemote_BSTArrayHeapAllocator_Remove(EntryArray* array, uint32_t index, uint32_t removeCount)
+void BSTArray_QueuedDemote_BSTArrayHeapAllocator_Remove(EntryArray* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint32_t& count = array->count;
-    if (removeCount == count)
+    if (aiHowMany == count)
     {
         if (array->entries)
             count = 0;
         return;
     }
 
-    BSTArrayBase_MoveItems(&count, array->entries, index, index + removeCount,
-                  count - index - removeCount, 0x10);
-    count -= removeCount;
+    BSTArrayBase_MoveItems(&count, array->entries, aiIndex, aiIndex + aiHowMany,
+                  count - aiIndex - aiHowMany, 0x10);
+    count -= aiHowMany;
 }
 
 // @f4 0x14018f1d0  bscore/BSTArray.inl:1146

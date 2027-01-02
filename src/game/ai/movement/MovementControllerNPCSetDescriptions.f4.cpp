@@ -645,7 +645,7 @@ public:
     virtual bool WriteFloat(float afValue) = 0;
     virtual bool WriteSlot2() = 0;
     virtual bool WriteSlot3() = 0;
-    virtual bool WriteUInt32(uint32_t auiValue) = 0;
+    virtual bool DoWrite(uint32_t auiValue) = 0;
 
     template <class T>
     bool Write(const T& arValue);
@@ -660,7 +660,7 @@ struct Trait<BSTSmallArray<T, N> > {
     static bool Write(BSPathingStreamWrite& arStream, const BSTSmallArray<T, N>& arArray)
     {
         uint32_t uiCount = arArray.size;
-        arStream.WriteUInt32(uiCount);
+        arStream.DoWrite(uiCount);
         for (uint32_t i = 0; i < uiCount; ++i)
             arStream.WriteString(arArray[i]);
         return true;
@@ -682,7 +682,7 @@ public:
     virtual bool WriteFloat(float afValue);
     virtual bool WriteSlot2();
     virtual bool WriteSlot3();
-    virtual bool WriteUInt32(uint32_t auiValue);
+    virtual bool DoWrite(uint32_t auiValue);
 
     char* pBuffer;
     char* pPointer;

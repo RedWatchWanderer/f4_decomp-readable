@@ -292,7 +292,7 @@ public:
     virtual void DecRef();
     virtual void LoadGraphics();
     virtual void CreateInstanceData();
-    virtual TBO_InstanceData* GetDefaultInstanceDataStandIn();   // +0x2b8
+    virtual TBO_InstanceData* GetBaseInstanceData();   // +0x2b8
 };
 struct CompareLambda { const BGSInventoryItem*& target; unsigned& index; CompareLambda(const BGSInventoryItem*& t, unsigned& i) : target(t), index(i) {} };
 struct CachedInstance { Instance AlignedBuffer; bool hasValue; CompareLambda Functor; CachedInstance(const CompareLambda& f) : hasValue(false), Functor(f) {} };
@@ -353,7 +353,7 @@ struct MagicItem {
     virtual bool Has(TESForm*,void*);
 };
 inline InstanceData* DefaultData(TESForm* form) {
-    return static_cast<TESBoundObject*>(form)->GetDefaultInstanceDataStandIn();
+    return static_cast<TESBoundObject*>(form)->GetBaseInstanceData();
 }
 inline void Number(MovieValue& value,double number) {
     value.Release(); value.Type=MovieValue::Number; value.mValue.number=number;

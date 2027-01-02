@@ -136,21 +136,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(BSTScat
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -216,7 +216,7 @@ struct REntryCache
     CtrlValue Ctrl;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData(REntryCache* cache, BSSafeSleep& sleep)
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData(REntryCache* cache, BSSafeSleep& arSleeper)
 {
     CtrlValue writeCtrl = { LONG_MIN };
     CtrlValue soleReaderCtrl = { 1 };
@@ -225,9 +225,9 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData(REntryC
     if (!acquired)
     {
         _InterlockedDecrement(&cache->Ctrl.Value);
-        if (sleep.uiCounter < 10000)
+        if (arSleeper.uiCounter < 10000)
         {
-            ++sleep.uiCounter;
+            ++arSleeper.uiCounter;
             Sleep(0);
         }
         else

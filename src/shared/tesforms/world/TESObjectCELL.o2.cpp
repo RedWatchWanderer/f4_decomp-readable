@@ -547,7 +547,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<TESObjectREFR*,BSTScatterTableDefaultHashPolicy,BSTSca  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_27a055d1(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_27a055d1(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -567,7 +567,7 @@ struct Visibility27a055d1 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_27a055d1<Visibility27a055d1>(Visibility27a055d1& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_27a055d1<Visibility27a055d1>(Visibility27a055d1& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -586,7 +586,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_27a055d1<Visibi
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Item);
+        result = aFunctor(entry->Item);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -644,7 +644,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<TESObjectREFR*,BSTScatterTableDefaultHashPolicy,BSTSca  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_2f03e60b(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_2f03e60b(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -666,7 +666,7 @@ struct AddToCells2f03e60b {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_2f03e60b<AddToCells2f03e60b>(AddToCells2f03e60b& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_2f03e60b<AddToCells2f03e60b>(AddToCells2f03e60b& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -685,7 +685,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_2f03e60b<AddToC
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Item);
+        result = aFunctor(entry->Item);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -859,7 +859,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<TESObjectREFR*,BSTScatterTableDefaultHashPolicy,BSTSca  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_bb39035f(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_bb39035f(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -879,7 +879,7 @@ struct Visibilitybb39035f {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_bb39035f<Visibilitybb39035f>(Visibilitybb39035f& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_bb39035f<Visibilitybb39035f>(Visibilitybb39035f& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -898,7 +898,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_bb39035f<Visibi
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Item);
+        result = aFunctor(entry->Item);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -956,7 +956,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<TESObjectREFR*,BSTScatterTableDefaultHashPolicy,BSTSca  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_e6907606(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_e6907606(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -990,7 +990,7 @@ struct SetForEachConstShimFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e6907606<SetForEachConstShimFunctor<InitReferences>>(SetForEachConstShimFunctor<InitReferences>& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e6907606<SetForEachConstShimFunctor<InitReferences>>(SetForEachConstShimFunctor<InitReferences>& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1009,7 +1009,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e6907606<SetFor
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Item);
+        result = aFunctor(entry->Item);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -1019,7 +1019,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e6907606<SetFor
 
 // @f4 0x1403cfe40  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_lambda_9d229b4f {
-// addr: 0x140cf5760
+// addr: 0x1403cfe40
 
 namespace BSContainer
 {
@@ -2126,20 +2126,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -2156,11 +2156,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_T
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiNode_TESObjectREFR(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiNode_TESObjectREFR(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -2201,20 +2201,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_bhkPhysicsSystem_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_bhkPhysicsSystem_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -2231,11 +2231,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_bhkPhysicsSystem_BSTScatterTab
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkPhysicsSystem_BSTScatterTableScrapAllocator(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkPhysicsSystem_BSTScatterTableScrapAllocator(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -5778,9 +5778,9 @@ bool TESObjectDOOR_RandomlyTeleportsTo(TESObjectDOOR* form, void* arg);
 void* TESObjectREFR_GetTeleport(TESObjectREFR* obj);
 void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREFR(void* list, TESObjectREFR** obj);
 
-int PickRandomTeleportDoorInSpaceFunctor_operator_call(Context* ctx, TESObjectREFR** item)
+int PickRandomTeleportDoorInSpaceFunctor_operator_call(Context* ctx, TESObjectREFR** aspRef)
 {
-    TESObjectREFR* obj = *item;
+    TESObjectREFR* obj = *aspRef;
     if (obj) {
         if (obj->data_pObjectReference->cFormType == DOOR_ID &&
             !obj->GetFlag5() &&
@@ -5791,9 +5791,9 @@ int PickRandomTeleportDoorInSpaceFunctor_operator_call(Context* ctx, TESObjectRE
             if (pdoor &&
                 TESObjectDOOR_IsRandomDoor(pdoor) &&
                 TESObjectDOOR_RandomlyTeleportsTo(pdoor, ctx->pTargetSpace) &&
-                !TESObjectREFR_GetTeleport(*item))
+                !TESObjectREFR_GetTeleport(*aspRef))
             {
-                TESObjectREFR* raw = *item;
+                TESObjectREFR* raw = *aspRef;
                 if (raw) {
                     _InterlockedIncrement(&raw->m_uiRefCount);
                 }
@@ -7858,7 +7858,7 @@ namespace ns_BSTArray_GetIndex_TESObjectCELL {
 typedef uint8_t Entry[16];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count10ByteEntriesFrom8To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[1];
 }
 }   // namespace ns_BSTArray_GetIndex_TESObjectCELL
@@ -7868,7 +7868,7 @@ namespace ns_BSTArray_GetIndex_BSPointerHandle {
 typedef uint8_t Entry[4];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count4ByteEntriesFrom0To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[0];
 }
 }   // namespace ns_BSTArray_GetIndex_BSPointerHandle
@@ -8508,17 +8508,17 @@ struct AnimatedRefObject {
 template void BSTArray<ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Remove::AnimatedRefObject, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1403dc620  bscore/BSTArray.inl:1040
-void BSTArray_Remove_TESObjectCELL(void* self, uint32_t index, uint32_t count)
+void BSTArray_Remove_TESObjectCELL(void* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    if (count == base->size) {
+    if (aiHowMany == base->size) {
         if (*reinterpret_cast<void**>(raw + 8) != nullptr) {
             base->size = 0;
         }
     } else {
-        base->MoveItems(*reinterpret_cast<void**>(raw + 8), index, index + count, base->size - index - count, 0x10);
-        base->size -= count;
+        base->MoveItems(*reinterpret_cast<void**>(raw + 8), aiIndex, aiIndex + aiHowMany, base->size - aiIndex - aiHowMany, 0x10);
+        base->size -= aiHowMany;
     }
 }
 
@@ -8958,7 +8958,7 @@ ReferenceHandleIterator ReferenceHandleArray::RemoveFast(ReferenceHandleIterator
 
 // @f4 0x1403dcd50  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-// addr: 0x140fdee10
+// addr: 0x1403dcd50
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

@@ -1241,9 +1241,9 @@ struct CombatBehaviorThread
 void CombatBehaviorParallel_Abort(void* behavior);
 
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel> slot 5: runs CombatBehaviorParallel_Abort on the current frame's behavior.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Abort(void* node, CombatBehaviorThread* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Abort(void* node, CombatBehaviorThread* apThread)
 {
-    CombatBehaviorParallel_Abort(stack->Stack_pBuffer + stack->uiStackPosition);
+    CombatBehaviorParallel_Abort(apThread->Stack_pBuffer + apThread->uiStackPosition);
 }
 
 // @f4 0x1410cae20  bscore/BSTScatterTable.h:1665
@@ -1290,11 +1290,11 @@ extern "C" {
     void CombatBehaviorParallel_dtor(void* param1);
 }
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Exit(void* param_self, layout::CombatBehaviorThread* param_arg1) {
-    layout::CombatBehaviorThread* arg1_uint32 = param_arg1;
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Exit(void* param_self, layout::CombatBehaviorThread* apThread) {
+    layout::CombatBehaviorThread* arg1_uint32 = apThread;
     uint32_t val = arg1_uint32->Stack.uiSize;
 
-    layout::CombatBehaviorThread* base_ptr = param_arg1;
+    layout::CombatBehaviorThread* base_ptr = apThread;
     void* target_ptr = (void*)(reinterpret_cast<uint64_t>(base_ptr->Stack.pBuffer) + (val - 0x20));
 
     CombatBehaviorParallel_dtor(target_ptr);
@@ -1433,9 +1433,9 @@ struct LookupSource
 void CombatBehaviorParallel_SaveGame(void* element, void* arg);
 
 // Resolves the source's element and forwards it.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_SaveGame(void* unused, LookupSource* source, void* arg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_SaveGame(void* unused, LookupSource* apThread, void* apSaveGameBuffer)
 {
-    CombatBehaviorParallel_SaveGame(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition, arg);
+    CombatBehaviorParallel_SaveGame(static_cast<char*>(apThread->Stack_pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x1410cb5b0  bscore/bsthashmap.h:182
@@ -1455,7 +1455,7 @@ struct Ptr {
 };
 
 extern "C" void CombatBehaviorParallel_Update(unsigned __int64, Ptr*);
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Update(int, Ptr* p) { CombatBehaviorParallel_Update(p->uiStackPosition + p->Stack_pBuffer, p); }
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Update(int, Ptr* apThread) { CombatBehaviorParallel_Update(apThread->uiStackPosition + apThread->Stack_pBuffer, apThread); }
 
 // @f4 0x1410cb7e0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Validate {
@@ -1667,12 +1667,10 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTreeManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTreeManager
 
 // @f4 0x142beb630
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

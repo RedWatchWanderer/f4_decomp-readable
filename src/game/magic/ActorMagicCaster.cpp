@@ -81,10 +81,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* ActorMagicCaster_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* ActorMagicCaster_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -98,25 +98,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool ActorMagicCaster_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool ActorMagicCaster_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::ActorMagicCaster_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::ActorMagicCaster_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140c52370  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ActorMagicCaster_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ActorMagicCaster_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -542,9 +542,9 @@ public:
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot10();
-    virtual bool Start(Target* target, bool flag, void* data, uint32_t* result, bool force);
+    virtual bool CheckCast(Target* target, bool flag, void* data, uint32_t* result, bool force);
     virtual void Slot12();
-    virtual Subject* GetSubject();
+    virtual Subject* GetCasterAsActor();
     virtual void Slot14();
     virtual void Slot15();
     virtual void Slot16();
@@ -554,7 +554,7 @@ public:
     virtual void Slot20();
     virtual void Slot21();
     virtual void Slot22();
-    virtual bool GetStartFlag();
+    virtual bool GetIsDualCasting();
 
     void MagicCaster_FinishCast();
     void MagicCaster_InterruptCast(bool started);
@@ -577,15 +577,15 @@ void ActorMagicCaster::ActorMagicCaster_StartCastImpl()
         return;
     }
     uint32_t ereason = MagicSystem::NOCAST_OK;
-    bool started = Start(pcurrentSpell, GetStartFlag(), 0, &ereason, false);
+    bool started = CheckCast(pcurrentSpell, GetIsDualCasting(), 0, &ereason, false);
     int32_t currentState = eCastingSource;
     if (started) {
-        Subject* subject = GetSubject();
+        Subject* subject = GetCasterAsActor();
         if (currentState == 3 || currentState == 4 || gSourceActionMap[currentState].startId == 0x18a ||
             !SourceActionMap_DoAction(subject, gSourceActionMap[currentState].startId))
             MagicCaster_InterruptCast(true);
     } else {
-        Subject* subject = GetSubject();
+        Subject* subject = GetCasterAsActor();
         if (currentState != 3 && currentState != 4 && gSourceActionMap[currentState].stopId != 0x18a)
             SourceActionMap_DoAction(subject, gSourceActionMap[currentState].stopId);
         MagicCaster_SetCurrentSpell(false);
@@ -652,7 +652,7 @@ public:
     virtual void d1() {}
     virtual void d2() {}
     virtual void d3() {}
-    virtual NiNode* GetNode();
+    virtual NiNode* IsNode();
 };
 
 class TESObjectREFR
@@ -797,8 +797,8 @@ public:
     virtual void d136() {}
     virtual void d137() {}
     virtual void d138() {}
+    virtual NiNode* Get3D();
     virtual void* Get3D(bool flag);
-    virtual NiNode* Get460();
     virtual bool Get468();
     virtual bool Is3rdPersonVisible();
 };
@@ -824,7 +824,7 @@ NiNode* ActorMagicCaster::GetMagicNode()
 {
     if (pMagicNode)
         return pMagicNode;
-    if (!pCasterActor->Get460())
+    if (!pCasterActor->Get3D())
         return 0;
     bool bfirstPerson;
     if (pCasterActor == TESObjectREFR_pPlayerRefr)
@@ -834,7 +834,7 @@ NiNode* ActorMagicCaster::GetMagicNode()
     const BSFixedString& name = GetMagicCastingNodeName(eCastingSource);
     bool create = true;
     NiNode* found = BSUtilities_GetObjectByName(pCasterActor->Get3D(bfirstPerson), name, create, create);
-    pMagicNode = found ? found->GetNode() : 0;
+    pMagicNode = found ? found->IsNode() : 0;
     return pMagicNode;
 }
 }   // namespace ns_ActorMagicCaster_GetMagicNode
@@ -1053,7 +1053,7 @@ public:
     virtual void CheckCast(); virtual void GetCasterStatsObject(); virtual void GetCasterAsActor(); virtual void GetCasterObjectReference(); virtual void GetMagicNode();
     virtual void ClearMagicNode(); virtual void SetCurrentSpellImpl(); virtual void SelectSpellImpl(); virtual void DeselectSpellImpl(); virtual void SetSkipCheckCast();
     virtual void SetCastingTimerForCharge(); virtual void GetCastingSource();
-    virtual bool IsDualCasting() const;
+    virtual bool GetIsDualCasting() const;
 
     char pad08[0x20];
     MagicItem* currentSpell;
@@ -1086,7 +1086,7 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
                 && !(type == 6 && apSpell->GetDelivery() == 1 && auiTargetCount == 0)
                 && MagicUtilities::UsesResourceOnRelease(apSpell, eCastingSource)) {
                 float fcost = apSpell->GetCost(pCasterActor);
-                if (IsDualCasting()) {
+                if (GetIsDualCasting()) {
                     fcost = MagicFormulas::CalcDualCastCost(pCasterActor, fcost);
                 }
                 const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(apSpell, eCastingSource);
@@ -2289,10 +2289,10 @@ class BGSSaveLoadGame
 {
 public:
     // src: reasoned name (flag bit 2 of the save/load manager)
-    bool GetSaveAnimationGraphs() const { return (m_flags >> 2) & 1; }
+    bool GetSaveAnimationGraphs() const { return (iGlobalFlags >> 2) & 1; }
 
     uint8_t pad000[0x360];
-    uint32_t m_flags;       // 360
+    uint32_t iGlobalFlags;       // 360
 };
 
 extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
@@ -2665,7 +2665,7 @@ public:
     virtual void Slot10();
     virtual void Slot11();
     virtual void Slot12();
-    virtual ModeTarget* GetTarget();
+    virtual ModeTarget* GetCasterAsActor();
 
     uint8_t data08[0xec];
     int eCastingSource;  // 0xf4
@@ -2673,13 +2673,13 @@ public:
     void InterruptCastingAnimation();
 };
 
-void SourceActionMap_DoAction(ModeTarget* target, uint32_t actionId);
+void SourceActionMap_DoAction(ModeTarget* apCaster, uint32_t aeAction);
 
 // Applies the current mode's action to the target, except for modes 3 and 4 and the 0x18a action.
 void ActorMagicCaster::InterruptCastingAnimation()
 {
     int mode = this->eCastingSource;
-    ModeTarget* target = GetTarget();
+    ModeTarget* target = GetCasterAsActor();
     if (mode != 3 && mode != 4)
     {
         uint32_t actionId = gSourceActionMap_0_eInterruptAction[mode].actionId;

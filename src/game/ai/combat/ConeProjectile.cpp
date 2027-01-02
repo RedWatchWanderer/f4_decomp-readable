@@ -501,14 +501,14 @@ void Projectile_LoadGame(ConeProjectileLoadView* projectile, BGSLoadFormBuffer* 
 
 // src: RTTI (slot 18 of ConeProjectile's vtable). Loads the base projectile, then
 // four 4-byte fields (+0x270, +0x278, +0x27C, +0x274) and the 12-byte block at +0x280.
-void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, BGSLoadFormBuffer* buffer)
+void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile_LoadGame(projectile, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->eImpactResult, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->fConeAngleTangent, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->fInitialCollisionSphereRadius, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->fEnvironmentTimer, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, projectile->Origin, sizeof(projectile->Origin), 4);
+    Projectile_LoadGame(projectile, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &projectile->eImpactResult, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &projectile->fConeAngleTangent, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &projectile->fInitialCollisionSphereRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &projectile->fEnvironmentTimer, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, projectile->Origin, sizeof(projectile->Origin), 4);
 }
 
 // @f4 0x140fa7eb0  game/ai/combat/ConeProjectile.cpp:615
@@ -1075,12 +1075,12 @@ int UInt32Array_Find(UInt32Array* arArray, const uint32_t& arValue, uint32_t aiS
 
 // @f4 0x140fa98c0  bscore/bstarrayalg.h:215
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const layout::hknpBodyId* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* arArray, const layout::hknpBodyId* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == key->m_value) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == arValue->m_value) {
             result = i;
         }
     }

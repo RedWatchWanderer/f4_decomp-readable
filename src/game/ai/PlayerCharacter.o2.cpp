@@ -1356,20 +1356,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_TESQuest_QuestTargetArray_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESQuest_QuestTargetArray_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -1386,11 +1386,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESQuest_QuestTargetArray_NoOp
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QuestTargetArray(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QuestTargetArray(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -2225,7 +2225,7 @@ class BSAnimationGraphChannel : public BSAnimationGraphChannelData {
 public:
     BSAnimationGraphChannel(const BSFixedString& name) : ChannelName(name), iValue(0) {}
     virtual void ChannelVirtual();
-    virtual void SmoothedVirtual();
+    virtual void SmoothedVirtual() = 0;
 
     BSFixedString ChannelName;
     uint32_t iValue;
@@ -2700,9 +2700,9 @@ void* BSTSmallArray_MagicItem_4_ctor(void* apArg1)
 
 // @f4 0x140ed8380  bscore/BSTValueEvent.h:332
 namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_ctor {
-// addr: 0x140ed8400
-// src: public symbol PC_PDB_2019 0x140ed8400
-// BSTValueEventSource<PlayerCommandTypeEvent>::BSTValueEventSource<PlayerCommandTypeEvent>(arValue)
+// addr: 0x140ed8380
+// src: public symbol PC_PDB_2019 0x140ed8380
+// BSTValueEventSource<PlayerAutoAimActorEvent>::BSTValueEventSource<PlayerAutoAimActorEvent>(arValue)
 
 struct LocalEventSource;
 
@@ -4111,11 +4111,11 @@ uint64_t BSTArray_Add_BSTransformDeltaEvent(uint64_t, uint64_t);
 
 uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTransformDeltaEvent(uint64_t self, uint64_t aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
-    if (value1 == 0) {
+    const uint64_t graph = *reinterpret_cast<const uint64_t*>(aspGraph);
+    if (graph == 0) {
         return BSContainer::Continue;
     }
-    BSTArray_Add_BSTransformDeltaEvent(*reinterpret_cast<const uint64_t*>(self), value1);
+    BSTArray_Add_BSTransformDeltaEvent(*reinterpret_cast<const uint64_t*>(self), graph);
     *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
     return BSContainer::Continue;
 }
@@ -4167,13 +4167,13 @@ struct Cls {
     void* rFunctor;
 };
 
-extern "C" int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ResetGraphJigglerModifiersFunctor(Cls* self, layout::BSTSmartPointer_BShkbAnimationGraph* other)
+extern "C" int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ResetGraphJigglerModifiersFunctor(Cls* self, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
-    void* p = other->pPtr;
+    void* p = aspGraph->pPtr;
     if (p != nullptr) {
         void* r = BShkbAnimationGraph_GetGraphTypeImpl(p);
         if (*static_cast<void**>(r) == BShkbAnimationGraph_GraphTypeName) {
-            void* a = other->pPtr;
+            void* a = aspGraph->pPtr;
             void* b = self->rFunctor;
             struct {
                 void* vtable;
@@ -4635,7 +4635,7 @@ extern uint32_t hPlayer;
 extern uint64_t pPlayer;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arg2)
+uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arItem)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -4645,11 +4645,11 @@ uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arg
     };
     LocalHelperState1 localState1;
     uint32_t localState2;
-    const uint64_t value2 = reinterpret_cast<uint64_t>(arg2->pObject);
+    const uint64_t value2 = reinterpret_cast<uint64_t>(arItem->pObject);
     uint32_t localState3 = hPlayer;
     InventoryInterface_Handle_ctor_TESBoundObject(reinterpret_cast<uintptr_t>(&localState2), reinterpret_cast<uintptr_t>(&localState3), value2);
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(pPlayer + 0x14);
-    const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arg2);
+    const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arItem);
     localState1.value2 = localState2;
     const uint64_t inventoryInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
     localState1.value1 = value6;

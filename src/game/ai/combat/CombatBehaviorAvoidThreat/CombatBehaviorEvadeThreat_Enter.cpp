@@ -176,10 +176,10 @@ public:
   virtual void v14();
   virtual void SetAccelerationDecelerationMult(float, float);
   virtual void GetPathRequest();
-  virtual CombatPathData *GetData();
+  virtual CombatPathData *GetRequest();
   static float CalculateSpeed(Actor *apActor, SPEED aeSpeed, DIRECTION aeDirection);
   static float GetNormalizedSpeed(SPEED aeSpeed);
-  void SetSpeed(float f) { GetData()->fSpeed = f; }
+  void SetSpeed(float f) { GetRequest()->fSpeed = f; }
 };
 class CombatPathUtilities {
 public:

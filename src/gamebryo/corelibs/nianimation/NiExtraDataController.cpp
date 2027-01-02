@@ -95,10 +95,10 @@ public:
     BSFixedString m_kExtraDataName;
 };
 
-void NiExtraDataController::LoadBinary(NiStream& stream)
+void NiExtraDataController::LoadBinary(NiStream& kStream)
 {
-    NiSingleInterpController::LoadBinary(stream);
-    stream.LoadFixedString(m_kExtraDataName);
+    NiSingleInterpController::LoadBinary(kStream);
+    kStream.LoadFixedString(m_kExtraDataName);
 }
 
 // @f4 0x141c54f80  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:127

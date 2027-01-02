@@ -2998,11 +2998,11 @@ void CombatBehaviorAttackFromCover::ProcessEvent(const CombatActorHitEvent&)
 namespace ns_CombatBehaviorWaitBehindCover_Update {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long count;
   void release() {
     if (!(_InterlockedDecrement(&count) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 struct Actor {

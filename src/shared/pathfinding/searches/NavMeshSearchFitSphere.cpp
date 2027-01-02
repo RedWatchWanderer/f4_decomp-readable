@@ -112,14 +112,14 @@ class BSNavmesh
 {
 public:
     virtual void     Unk00();
-    virtual uint32_t GetHigh(); // 0x08
+    virtual uint32_t QNavmeshID(); // 0x08
 
     uint32_t MakeUniqueID(uint16_t low);
 };
 
 uint32_t BSNavmesh::MakeUniqueID(uint16_t ausTriangle)
 {
-    return (GetHigh() << 16) | ausTriangle;
+    return (QNavmeshID() << 16) | ausTriangle;
 }
 }   // namespace ns_MakeUniqueID
 
@@ -1563,7 +1563,6 @@ void* NavMeshSearchFitSphere_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_NavMeshSearchFitSphere_scalar_deleting_dtor
 
 // @f4 0x140787b70  bscore/BSTArray.inl:584
-struct BSFastNavmeshTriLocation;
 template unsigned int BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::Add(AStarNode<BSFastNavmeshTriLocation, void*>* const&);
 
 // @f4 0x140787bf0  bscore/BSTArray.inl:584
@@ -1600,7 +1599,6 @@ uint32_t BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add(Array* arra
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add
 
 // @f4 0x140787f80  bscore/BSTArray.inl:731
-struct BSFastNavmeshTriLocation;
 template unsigned int BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::AddUninitialized();
 
 // @f4 0x140787fc0  bscore/BSTArray.inl:731
@@ -1651,7 +1649,6 @@ AStarNode_BSFastNavmeshTriLocation_void_ptr* BSTObjectArena_Allocate_NavMeshSear
 }   // namespace ns_BSTObjectArena_Allocate_NavMeshSearchFitSphere_2
 
 // @f4 0x140788460  bscore/BSTArray.inl:1188
-struct BSFastNavmeshTriLocation;
 template void BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::Clear(bool);
 
 // @f4 0x1407884a0  bscore/BSTArray.inl:1188
@@ -1940,10 +1937,10 @@ struct RefObjectPtrArray
     NiRefObject** pBuffer;  // 00
 };
 
-void BSTArray_DestructItems_NavMeshSearchFitSphere(RefObjectPtrArray* a_array, uint32_t a_start, uint32_t a_count)
+void BSTArray_DestructItems_NavMeshSearchFitSphere(RefObjectPtrArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** iter = a_array->pBuffer + a_start;
-    for (uint32_t i = 0; i < a_count; ++i) {
+    NiRefObject** iter = a_array->pBuffer + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
             object->DecRefCount();
@@ -2243,7 +2240,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshS
 // @f4 0x140789080  bscore/bstbtree.h:883
 // Opens a gap at index first in two parallel arrays by shifting [first, last) up one slot.
 
-void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(void* owner, unsigned int first, unsigned int last)
+void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(void* apNode, unsigned int auiStart, unsigned int auiEnd)
 {
     struct SlotEntry
     {
@@ -2257,11 +2254,11 @@ void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(void* owner, unsigned 
         void* refs[84];
     };
 
-    SlotTable* table = static_cast<SlotTable*>(owner);
-    unsigned int count = last - first;
+    SlotTable* table = static_cast<SlotTable*>(apNode);
+    unsigned int count = auiEnd - auiStart;
     if (count != 0) {
-        memmove_s(table->entries + first + 1, count * sizeof(SlotEntry), table->entries + first, count * sizeof(SlotEntry));
-        memmove_s(table->refs + first + 1, count * sizeof(void*), table->refs + first, count * sizeof(void*));
+        memmove_s(table->entries + auiStart + 1, count * sizeof(SlotEntry), table->entries + auiStart, count * sizeof(SlotEntry));
+        memmove_s(table->refs + auiStart + 1, count * sizeof(void*), table->refs + auiStart, count * sizeof(void*));
     }
 }
 

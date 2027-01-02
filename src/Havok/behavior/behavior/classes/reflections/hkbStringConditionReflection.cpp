@@ -150,14 +150,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbStringCondition_operator_delete(GameObject* object, uint64_t index)
+void hkbStringCondition_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141de77f0
@@ -215,10 +215,10 @@ extern "C" uint8_t hkbConditionClass[];
 // Fills in a behaviour-graph class description: name, parent and size, then the
 // optional default, member and interface tables with their counts.
 // src: reasoned name
-extern "C" void hkClass_ctor(void* info, const char* name, void* parent, uint32_t size,
-                              void* reserved, uint32_t parentId, void* defaults, uint32_t flags,
-                              void* members, uint32_t memberCount, void* interfaces,
-                              void* attributes, uint32_t interfaceCount, uint32_t version);
+extern "C" void hkClass_ctor(void* info, const char* className, void* parentClass, uint32_t objectSizeInBytes,
+                              void* implementedInterfaces, uint32_t numImplementedInterfaces, void* declaredEnums, uint32_t numDeclaredEnums,
+                              void* members, uint32_t numMembers, void* defaults,
+                              void* attrs, uint32_t flags, uint32_t version);
 
 // Initialises the class description of hkbStringCondition, which has one
 // member, "conditionString".  src: STRING "hkbStringCondition"

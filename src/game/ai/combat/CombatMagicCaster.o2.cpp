@@ -76,10 +76,10 @@ extern float AITimer_fTimer;
 extern char MagicReanimateRestrictionTimerKey[];
 void CombatBlackboard_Set_AITimer(unsigned __int64, void*, void*);
 
-void CombatMagicCasterReanimate_NotifyStopCast(void*, CombatController* apArg1)
+void CombatMagicCasterReanimate_NotifyStopCast(void*, CombatController* apCombatController)
 {
 	AITimer kLocal10;
-	unsigned __int64 u582 = apArg1->pCombatBlackboard;
+	unsigned __int64 u582 = apCombatController->pCombatBlackboard;
 	kLocal10.fStartTime = AITimer_fTimer;
 	kLocal10.fTargetTime = 30.0f;
 	CombatBlackboard_Set_AITimer(u582, MagicReanimateRestrictionTimerKey, &kLocal10);
@@ -435,12 +435,12 @@ extern float fCombatMagicParalyzeRestrictTime_uValue_str;
 extern char MagicParalyzeRestrictionTimerKey;
 void CombatBlackboard_Set_AITimer(void* target, void* key, AITimer* p);
 
-void CombatMagicCasterParalyze_NotifyStopCast(CombatMagicCasterParalyze* self, const CombatController* ctx)
+void CombatMagicCasterParalyze_NotifyStopCast(CombatMagicCasterParalyze* self, const CombatController* apCombatController)
 {
     AITimer p;
     p.fStartTime = AITimer_fTimer;
     p.fTargetTime = fCombatMagicParalyzeRestrictTime_uValue_str;
-    CombatBlackboard_Set_AITimer(ctx->pCombatBlackboard, &MagicParalyzeRestrictionTimerKey, &p);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicParalyzeRestrictionTimerKey, &p);
 }
 }   // namespace ns_CombatMagicCasterParalyze_NotifyStopCast
 
@@ -997,9 +997,9 @@ float GetEffectScoreDamageStaminaMagicka(CombatMagicItemData* apMagicItem, void*
 struct Data_141059eb0 { unsigned char unknown[0x164]; float value; };
 struct Record_141059eb0 { unsigned char unknown[0x10]; Data_141059eb0* data; };
 
-float GetEffectScoreScript(void*, const Record_141059eb0* self)
+float GetEffectScoreScript(void*, const Record_141059eb0* apEffect)
 {
-    return self->data->value;
+    return apEffect->data->value;
 }
 
 // @f4 0x141059fb0  game/ai/combat/CombatMagicCaster.cpp:999
@@ -2669,9 +2669,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_07fe3788 {
 int AIProcess_ForEachEquippedItem_lambda_766a347b(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_07fe3788(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_07fe3788(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_766a347b(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_07fe3788
@@ -6889,7 +6889,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBo
 
 // @f4 0x1410654c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem[];
 
 struct CombatInventoryItem {
@@ -6900,7 +6900,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -6975,7 +6975,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCh
 
 // @f4 0x1410655c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon[];
 
 struct CombatInventoryItem {
@@ -6986,7 +6986,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -7060,7 +7060,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCl
 
 // @f4 0x1410656c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak[];
 
 struct CombatInventoryItem {
@@ -7071,7 +7071,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -7145,7 +7145,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDi
 
 // @f4 0x1410657c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm[];
 
 struct CombatInventoryItem {
@@ -7156,7 +7156,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -7230,7 +7230,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterIn
 
 // @f4 0x1410658c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility[];
 
 struct CombatInventoryItem {
@@ -7241,7 +7241,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility_TESForm(
     TESForm* apItem, float afScore)
 {
@@ -7315,7 +7315,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLi
 
 // @f4 0x1410659c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterLight[];
 
 struct CombatInventoryItem {
@@ -7326,7 +7326,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -7400,7 +7400,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOf
 
 // @f4 0x141065ac0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive[];
 
 struct CombatInventoryItem {
@@ -7411,7 +7411,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -7485,7 +7485,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterPa
 
 // @f4 0x141065bc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze[];
 
 struct CombatInventoryItem {
@@ -7496,7 +7496,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -7570,7 +7570,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRe
 
 // @f4 0x141065cc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate[];
 
 struct CombatInventoryItem {
@@ -7581,7 +7581,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -7655,7 +7655,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRe
 
 // @f4 0x141065dc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore[];
 
 struct CombatInventoryItem {
@@ -7666,7 +7666,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -7911,7 +7911,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSu
 
 // @f4 0x1410660c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon[];
 
 struct CombatInventoryItem {
@@ -7922,7 +7922,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -8068,7 +8068,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWa
 
 // @f4 0x1410662c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard[];
 
 struct CombatInventoryItem {
@@ -8079,7 +8079,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -8199,7 +8199,7 @@ CombatInventoryItemMagic* CombatInventoryItemMagicT_ctor_CombatInventoryItemPoti
 
 // @f4 0x1410663c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor[];
 
 struct CombatInventoryItem {
@@ -8210,7 +8210,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -8290,7 +8290,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterB
 
 // @f4 0x1410664c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem[];
 
 struct CombatInventoryItem {
@@ -8301,7 +8301,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -8381,7 +8381,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterC
 
 // @f4 0x1410665c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon[];
 
 struct CombatInventoryItem {
@@ -8392,7 +8392,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -8472,7 +8472,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterC
 
 // @f4 0x1410666c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak[];
 
 struct CombatInventoryItem {
@@ -8483,7 +8483,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -8563,7 +8563,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterD
 
 // @f4 0x1410667c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm[];
 
 struct CombatInventoryItem {
@@ -8574,7 +8574,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -8654,7 +8654,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterI
 
 // @f4 0x1410668c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility[];
 
 struct CombatInventoryItem {
@@ -8665,7 +8665,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility_TESForm(
     TESForm* apItem, float afScore)
 {
@@ -8745,7 +8745,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterL
 
 // @f4 0x1410669c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterLight[];
 
 struct CombatInventoryItem {
@@ -8756,7 +8756,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -8836,7 +8836,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterO
 
 // @f4 0x141066ac0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive[];
 
 struct CombatInventoryItem {
@@ -8847,7 +8847,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -8927,7 +8927,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterP
 
 // @f4 0x141066bc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze[];
 
 struct CombatInventoryItem {
@@ -8938,7 +8938,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -9018,7 +9018,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterR
 
 // @f4 0x141066cc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate[];
 
 struct CombatInventoryItem {
@@ -9029,7 +9029,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -9109,7 +9109,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterR
 
 // @f4 0x141066dc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore[];
 
 struct CombatInventoryItem {
@@ -9120,7 +9120,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -9200,7 +9200,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterS
 
 // @f4 0x141066ec0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript[];
 
 struct CombatInventoryItem {
@@ -9211,7 +9211,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -9335,7 +9335,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterS
 
 // @f4 0x141066fc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger[];
 
 struct CombatInventoryItem {
@@ -9346,7 +9346,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -9514,7 +9514,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterT
 
 // @f4 0x1410671c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect[];
 
 struct CombatInventoryItem {
@@ -9525,7 +9525,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect_TESForm(
     TESForm* apItem, float afScore)
 {
@@ -9605,7 +9605,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterW
 
 // @f4 0x1410672c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterWard[];
 
 struct CombatInventoryItem {
@@ -9616,7 +9616,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -9842,7 +9842,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterB
 
 // @f4 0x1410674c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem[];
 
 struct CombatInventoryItem {
@@ -9853,7 +9853,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -10021,7 +10021,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterC
 
 // @f4 0x1410676c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak[];
 
 struct CombatInventoryItem {
@@ -10032,7 +10032,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -10171,7 +10171,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterD
 
 // @f4 0x1410677c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm[];
 
 struct CombatInventoryItem {
@@ -10182,7 +10182,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_TESForm(TESForm* apItem,
     float afScore)
 {
@@ -10262,7 +10262,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterI
 
 // @f4 0x1410678c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility_TESForm {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility[];
 
 struct CombatInventoryItem {
@@ -10273,7 +10273,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item, TESForm*, float);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility_TESForm(
     TESForm* apItem, float afScore)
 {

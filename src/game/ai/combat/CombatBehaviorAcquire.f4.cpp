@@ -1226,14 +1226,14 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
+    virtual void DeleteThis();  // name is a guess
 
     void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
     long DecRefCount()
     {
         long lCount = _InterlockedDecrement((long*)&uiRefCount);
         if (lCount == 0)
-            DeleteSelf();
+            DeleteThis();
         return lCount;
     }
 
@@ -1246,7 +1246,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -1736,7 +1736,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -1747,7 +1747,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -2111,14 +2111,14 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
+    virtual void DeleteThis();  // name is a guess
 
     void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
     long DecRefCount()
     {
         long lCount = _InterlockedDecrement((long*)&uiRefCount);
         if (lCount == 0)
-            DeleteSelf();
+            DeleteThis();
         return lCount;
     }
 
@@ -2131,7 +2131,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -2745,8 +2745,8 @@ CombatBehaviorFindObject::SearchData::SearchData(
 
 // @f4 0x1410d28f0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_CombatBehaviorAcquire_lambda_e7075648_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x1410d28f0
+// src: reasoned; PC_PDB_2019 0x1410d28f0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();
@@ -4601,7 +4601,7 @@ public:
 // src: PC_PDB_2019 0x1410d8860
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::LoadGame(
-    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     uint32_t uiBBSize = (GetSingletonArray()->uiMemberSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
@@ -4610,7 +4610,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::Lo
     uint32_t uiOff = apThread->Stack.uiSize;
     apThread->Stack.uiSize = uiNewSize;
     new (apThread->Stack.pBuffer + uiOff) CombatBehaviorContextAcquireObject();
-    reinterpret_cast<CombatBehaviorContextAcquireObject*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apBuffer);
+    reinterpret_cast<CombatBehaviorContextAcquireObject*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apLoadGameBuffer);
     uint32_t uiFrameNew = apThread->Stack.uiSize + static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
     apThread->Stack.CheckBuffer(uiFrameNew);
     uint32_t uiFrameOff = apThread->Stack.uiSize;

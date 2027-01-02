@@ -2117,9 +2117,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add(UInt32Array* array, const layout::hknpBodyId* value)
+uint32_t BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add(UInt32Array* array, const layout::hknpBodyId* aValue)
 {
-	return array->PushBack(value->m_value);
+	return array->PushBack(aValue->m_value);
 }
 
 // @f4 0x14026fbc0  bscore/BSTArray.inl:731
@@ -2249,7 +2249,7 @@ class NiAVObject
 {
 public:
     virtual void FirstVirtual() {}
-    virtual void Release() {}
+    virtual void DeleteThis() {}
     long m_uiRefCount; // 0x08
 };
 
@@ -2298,7 +2298,7 @@ void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Clear(BSTArray_NV
                 {
                     long oldCount = _InterlockedDecrement(&pObject->m_uiRefCount);
                     if (oldCount == 0)
-                        pObject->Release();
+                        pObject->DeleteThis();
                 }
                 ++pBuffer;
             } while (--i != 0);
@@ -2717,7 +2717,7 @@ void Object::NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* apObject)
 }   // namespace ns_NiPointer_NVFlex_DebrisRenderer_Release
 
 // @f4 0x140270480  bscore/BSTArray.inl:1040
-void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -2725,13 +2725,13 @@ void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* sto
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 36);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 36);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -2823,8 +2823,8 @@ template bool BSTArray<float, NVFlex::PinnedArrayAllocator>::SetSize(uint32_t);
 
 // @f4 0x1402708c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize {
-// addr: 0x14025cae0
-// src: public symbol name, PC_PDB_2019 0x14025cae0
+// addr: 0x1402708c0
+// src: public symbol name, PC_PDB_2019 0x1402708c0
 
 inline void* operator new(size_t, void* apPlace) throw() { return apPlace; }
 inline void operator delete(void*, void*) throw() {}

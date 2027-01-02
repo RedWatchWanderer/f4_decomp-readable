@@ -188,19 +188,19 @@ FanFgResidualS* std_Allocate_FanFgResidualS(size_t _Count)
 }   // namespace ns_std_Allocate_FanFgResidualS
 
 // @f4 0x1429322e0  VC/xutility:2485
-uint16_t* std_Move_short_short_FanFgFile(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
+uint16_t* std_Move_short_short_FanFgFile(uint16_t* _First, uint16_t* _Last, uint16_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    memmove(destination, sourceBegin, count * sizeof(uint16_t));
-    return destination + count;
+    size_t count = _Last - _First;
+    memmove(_Dest, _First, count * sizeof(uint16_t));
+    return _Dest + count;
 }
 
 // @f4 0x142932320  VC/xutility:2474
-uint16_t* std_Move_short_short_Scalar_ptr_iterator_tag(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
+uint16_t* std_Move_short_short_Scalar_ptr_iterator_tag(uint16_t* _First, uint16_t* _Last, uint16_t* _Dest)
 {
-    size_t _Count = sourceEnd - sourceBegin;
-    memmove(destination, sourceBegin, _Count * sizeof(uint16_t));
-    return destination + _Count;
+    size_t _Count = _Last - _First;
+    memmove(_Dest, _First, _Count * sizeof(uint16_t));
+    return _Dest + _Count;
 }
 
 // @f4 0x142932370  VC/xutility:2464
@@ -246,18 +246,18 @@ template FanFgResidualS* std::_Move(ns_std_Move_FanFgResidualS_FanFgResidualS::F
 
 // @f4 0x142932470  VC/vector:1557
 // Moves [first, last) to destination and returns the end of the moved range.
-char* std_vector_unsigned_char_std_allocator_unsigned_char_Umove_unsigned_char(void* unused, const char* first, const char* last, char* destination)
+char* std_vector_unsigned_char_std_allocator_unsigned_char_Umove_unsigned_char(void* unused, const char* _First, const char* _Last, char* _Ptr)
 {
-    size_t count = last - first;
-    return static_cast<char*>(memmove(destination, first, count)) + count;
+    size_t count = _Last - _First;
+    return static_cast<char*>(memmove(_Ptr, _First, count)) + count;
 }
 
 // @f4 0x142932590  VC/xmemory:659
 // Zero-fills count 16-bit elements.
-void std_Uninit_def_fill_n_short_unsigned_int64_short(int16_t* dst, size_t count)
+void std_Uninit_def_fill_n_short_unsigned_int64_short(int16_t* _First, size_t _Count)
 {
-    for (size_t i = 0; i < count; ++i) {
-        dst[i] = 0;
+    for (size_t i = 0; i < _Count; ++i) {
+        _First[i] = 0;
     }
 }
 
@@ -292,28 +292,28 @@ void std_Uninit_def_fill_n_FanFgResidualS(FanFgResidualS* _First, unsigned __int
 }   // namespace ns_std_Uninit_def_fill_n_FanFgResidualS
 
 // @f4 0x142932640  VC/xmemory:458
-char* std_Uninit_move_unsigned_char_unsigned_char_unsigned_char(const char* begin, const char* end, char* destination) {
-    size_t _Count = end - begin;
-    return (char*)memmove(destination, begin, _Count) + _Count;
+char* std_Uninit_move_unsigned_char_unsigned_char_unsigned_char(const char* _First, const char* _Last, char* _Dest) {
+    size_t _Count = _Last - _First;
+    return (char*)memmove(_Dest, _First, _Count) + _Count;
 }
 
 // @f4 0x142932670  VC/xmemory:458
 extern void* (*imp_memmove)(void*, const void*, size_t);
 
-uint16_t* std_Uninit_move_short_short_short(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
+uint16_t* std_Uninit_move_short_short_short(uint16_t* _First, uint16_t* _Last, uint16_t* _Dest)
 {
-    size_t _Count = sourceEnd - sourceBegin;
+    size_t _Count = _Last - _First;
     size_t byteCount = _Count + _Count;
-    uint16_t* result = (uint16_t*)imp_memmove(destination, sourceBegin, byteCount);
+    uint16_t* result = (uint16_t*)imp_memmove(_Dest, _First, byteCount);
     return result + _Count;
 }
 
 // @f4 0x142932760  VC/xmemory:668
 // Zero-fills count 16-bit elements.
-void std_Uninitialized_default_fill_n_short(int16_t* dst, size_t count)
+void std_Uninitialized_default_fill_n_short(int16_t* _First, size_t _Count)
 {
-    for (size_t i = 0; i < count; ++i) {
-        dst[i] = 0;
+    for (size_t i = 0; i < _Count; ++i) {
+        _First[i] = 0;
     }
 }
 
@@ -332,19 +332,19 @@ void std_Uninitialized_default_fill_n_FanFgResidualS(void* _First, void* _Count,
 }   // namespace ns_std_Uninitialized_default_fill_n_FanFgResidualS
 
 // @f4 0x1429327b0  VC/xmemory:471
-char* std_Uninitialized_move_uchar(const char* begin, const char* end, char* destination) {
-    size_t count = end - begin;
-    return (char*)memmove(destination, begin, count) + count;
+char* std_Uninitialized_move_uchar(const char* _First, const char* _Last, char* _Dest) {
+    size_t count = _Last - _First;
+    return (char*)memmove(_Dest, _First, count) + count;
 }
 
 // @f4 0x1429327e0  VC/xmemory:471
 extern void* (*imp_memmove)(void*, const void*, size_t);
 
-uint16_t* std_Uninitialized_move_short_short_std_Wrap_alloc_std_allocator_short(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
+uint16_t* std_Uninitialized_move_short_short_std_Wrap_alloc_std_allocator_short(uint16_t* _First, uint16_t* _Last, uint16_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
+    size_t count = _Last - _First;
     size_t byteCount = count + count;
-    uint16_t* result = (uint16_t*)imp_memmove(destination, sourceBegin, byteCount);
+    uint16_t* result = (uint16_t*)imp_memmove(_Dest, _First, byteCount);
     return result + count;
 }
 
@@ -701,7 +701,7 @@ uint64_t std_Fill_n_uchar(uint64_t _Dest, uint64_t _Count, uint64_t _Val)
 }
 
 // @f4 0x1429332c0  VC/vector:1484
-size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(const uint8_t* const* vec, size_t count)
+size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(const uint8_t* const* vec, size_t _Count)
 {
     size_t _Capacity = static_cast<size_t>((vec[2] - vec[0]) / 136);
     const size_t maxSize = 0x1e1e1e1e1e1e1e1ULL;
@@ -710,8 +710,8 @@ size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(const uint
     } else {
         _Capacity += _Capacity / 2;
     }
-    if (_Capacity < count) {
-        _Capacity = count;
+    if (_Capacity < _Count) {
+        _Capacity = _Count;
     }
     return _Capacity;
 }
@@ -721,7 +721,7 @@ struct Obj {
     unsigned __int64 _Myfirst;
     unsigned __int64 _Mylast;
 };
-bool std_vector_char_std_allocator_char_Inside(Obj* self, unsigned __int64 v) { bool a = v < self->_Mylast; bool b = self->_Myfirst <= v; return a && b; }
+bool std_vector_char_std_allocator_char_Inside(Obj* self, unsigned __int64 _Ptr) { bool a = _Ptr < self->_Mylast; bool b = self->_Myfirst <= _Ptr; return a && b; }
 
 // @f4 0x142933340  VC/vector:1001
 namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter {
@@ -1129,9 +1129,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 
-void std_Wrap_alloc_std_allocator_short_deallocate(void*, void* block, unsigned __int64 _Count)
+void std_Wrap_alloc_std_allocator_short_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    operator delete(block);
+    operator delete(_Ptr);
 }
 
 // @f4 0x142933e00  VC/xmemory0:585
@@ -1142,9 +1142,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 
-void std_allocator_short_deallocate(void*, void* block, unsigned __int64)
+void std_allocator_short_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    operator delete(block);
+    operator delete(_Ptr);
 }
 
 // @f4 0x142933fa0  VC/vector:1381
@@ -1195,7 +1195,7 @@ Iterator std_vector_FanFgResidualS::std_vector_FanFgResidualS_std_allocator_FanF
 
 struct CharVector
 {
-    void std_vector_char_std_allocator_char_push_back_FanFgFile(const char& a_value);
+    void std_vector_char_std_allocator_char_push_back_FanFgFile(const char& _Val);
     void std_vector_char_std_allocator_char_Reserve_BSFaceGenBinaryFile(size_t a_count);
 
     char* _Myfirst;
@@ -1203,10 +1203,10 @@ struct CharVector
     char* _Myend;
 };
 
-void CharVector::std_vector_char_std_allocator_char_push_back_FanFgFile(const char& a_value)
+void CharVector::std_vector_char_std_allocator_char_push_back_FanFgFile(const char& _Val)
 {
-    if (&a_value < _Mylast && _Myfirst <= &a_value) {
-        size_t _Idx = &a_value - _Myfirst;
+    if (&_Val < _Mylast && _Myfirst <= &_Val) {
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend) {
             std_vector_char_std_allocator_char_Reserve_BSFaceGenBinaryFile(1);
         }
@@ -1219,7 +1219,7 @@ void CharVector::std_vector_char_std_allocator_char_push_back_FanFgFile(const ch
             std_vector_char_std_allocator_char_Reserve_BSFaceGenBinaryFile(1);
         }
         if (_Mylast) {
-            *_Mylast = a_value;
+            *_Mylast = _Val;
         }
         ++_Mylast;
     }

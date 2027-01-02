@@ -3338,7 +3338,7 @@ public:
 
 class Value;
 
-// src: PDB 1.10.155 (class, ThrowUninitializedError (the map's name for the call the PDB names ThrowTypeError)); the members are gaps
+// src: PDB 1.10.155 (class, ThrowTypeError (the map's name for the call the PDB names ThrowTypeError)); the members are gaps
 class VM
 {
 public:
@@ -3358,7 +3358,7 @@ public:
         ASString Message;
     };
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 
 private:
     unsigned char unknown000[0x2d0];
@@ -3427,7 +3427,7 @@ void Matrix3D::pointAt(const Value& result, Vector3D* pos, Vector3D* at, Vector3
 {
     if (!pos)
     {
-        return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+        return GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
     }
 
     Render::Point3<double> posd(pos->x, pos->y, pos->z);
@@ -3720,7 +3720,7 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                void ThrowUninitializedError(const Error& error);   // the source calls ThrowTypeError here; the map gives this address the name ThrowUninitializedError
+                void ThrowTypeError(const Error& error);   // the source calls ThrowTypeError here; the map gives this address the name ThrowTypeError
             };
 
             // src: PDB 1.10.155 (member, GetVM)
@@ -3773,7 +3773,7 @@ namespace Scaleform
                     {
                         if (!rhs)
                         {
-                            return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+                            return GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
                         }
 
                         // fold the other matrix in, then hand the new one to a display object bound to us
@@ -4400,7 +4400,7 @@ namespace Scaleform
                 bool Result;
             };
 
-            // src: PDB 1.10.155 (class, ThrowUninitializedError, ConstructBuiltinObject, constructBuiltinObject); the members are gaps
+            // src: PDB 1.10.155 (class, ThrowTypeError, ConstructBuiltinObject, constructBuiltinObject); the members are gaps
             class VM
             {
             public:
@@ -4420,7 +4420,7 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                void ThrowUninitializedError(const Error& e);
+                void ThrowTypeError(const Error& e);
 
                 template <class ObjT>
                 CheckResult ConstructBuiltinObject(SPtr<ObjT>& pobj, const char* gname, unsigned argc = 0, const Value* argv = 0)
@@ -4494,7 +4494,7 @@ namespace Scaleform
                     {
                         if (!toUnion)
                         {
-                            return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+                            return GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
                         }
                         bool res;
                         toUnion->isEmpty(res);

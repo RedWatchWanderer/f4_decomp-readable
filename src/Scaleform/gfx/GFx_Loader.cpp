@@ -14,24 +14,24 @@
 // @f4 0x1420409b0  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_FileOpenerBase_ctor(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_FileOpenerBase_ctor(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
 // @f4 0x142040a00  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_Loader(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_Loader(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -500,9 +500,9 @@ StateBag *Scaleform_GFx_StateBag_scalar_deleting_dtor(StateBag *object, unsigned
 // @f4 0x142041040  Scaleform/gfx/GFx_Loader.cpp:49
 void Scaleform_GFx_URLBuilder_DefaultBuildURL(void*, void*, void*);
 
-void Scaleform_GFx_URLBuilder_BuildURL(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_GFx_URLBuilder_BuildURL(void* apArg1, void* ppath, void* loc)
 {
-    Scaleform_GFx_URLBuilder_DefaultBuildURL(apArg2, apArg3, apArg3);
+    Scaleform_GFx_URLBuilder_DefaultBuildURL(ppath, loc, loc);
 }
 
 // @f4 0x142041050  Scaleform/gfx/GFx_Loader.cpp:417
@@ -552,13 +552,13 @@ public:
 class Loader {
     Ptr<LoaderImpl> pImpl;
 protected:
-    virtual bool CheckTagLoader(int tag) const;
+    virtual bool CheckTagLoader(int tagType) const;
 };
 
 // src: PC_PDB_2019 0x142041060
-bool Loader::CheckTagLoader(int tag) const
+bool Loader::CheckTagLoader(int tagType) const
 {
-    return pImpl != 0 ? pImpl->CheckTagLoader(tag) : 0;
+    return pImpl != 0 ? pImpl->CheckTagLoader(tagType) : 0;
 }
 }}
 }   // namespace ns_Scaleform_GFx_Loader_CheckTagLoader
@@ -898,12 +898,12 @@ struct ReceiverProvider {
     virtual EventReceiver* GetStateBagImpl();
 };
 
-void Scaleform_GFx_StateBag_GetStatesAddRef(ReceiverProvider* provider, const EventSource* source,
-    const EventData* event, uint32_t flags)
+void Scaleform_GFx_StateBag_GetStatesAddRef(ReceiverProvider* provider, const EventSource* pstateList,
+    const EventData* pstates, uint32_t count)
 {
     EventReceiver* receiver = provider->GetStateBagImpl();
     if (receiver)
-        receiver->dispatch->GetStatesAddRef(receiver, source, event, flags);
+        receiver->dispatch->GetStatesAddRef(receiver, pstateList, pstates, count);
 }
 
 // @f4 0x1420414b0  Scaleform/gfx/GFx_Loader.cpp:449
@@ -1238,11 +1238,11 @@ extern "C" void* Scaleform_GFx_StateBag_GetLog(void* self, void* out);
 extern "C" void* Scaleform_GFx_StateBag_OpenFileEx(void* self, void* arg, void* val);
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 
-extern "C" void* Scaleform_GFx_StateBag_OpenFile(void* self, void* arg)
+extern "C" void* Scaleform_GFx_StateBag_OpenFile(void* self, void* pfilename)
 {
     void* local;
     void** result = static_cast<void**>(Scaleform_GFx_StateBag_GetLog(self, &local));
-    void* ret = Scaleform_GFx_StateBag_OpenFileEx(self, arg, *result);
+    void* ret = Scaleform_GFx_StateBag_OpenFileEx(self, pfilename, *result);
     if (local != nullptr) {
         Scaleform_RefCountImpl_Release(local);
     }
@@ -1362,14 +1362,14 @@ public:
 class StateBag
 {
 public:
-    virtual Target* GetTarget();
+    virtual Target* GetStateBagImpl();
 
     void Scaleform_GFx_StateBag_SetState(uint32_t arg1, void* arg2);
 };
 
 void StateBag::Scaleform_GFx_StateBag_SetState(uint32_t state, void* pstate)
 {
-    Target* target = GetTarget();
+    Target* target = GetStateBagImpl();
     if (target)
         target->SetState(state, pstate);
 }

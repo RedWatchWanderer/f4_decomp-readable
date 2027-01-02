@@ -161,11 +161,11 @@ uint64_t Scaleform_Render_Matrix4x4Ref_float_ctor(uint64_t self)
 // @f4 0x1421cc650  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_UserDataState_Data_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_UserDataState_Data_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -1470,7 +1470,7 @@ TreeNode* Scaleform_Render_TreeContainer_NodeData_CloneCreate(const NodeData* se
 }   // namespace ns_Scaleform_Render_TreeContainer_NodeData_CloneCreate
 
 // @f4 0x1421cd5b0  Scaleform/render/Render_TreeNode.cpp:166
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int Scaleform_Render_TreeNode_NodeData_CloneCreate();
@@ -1971,7 +1971,7 @@ struct MemoryHeap {
     virtual void v4()=0; virtual void v5()=0; virtual void v6()=0; virtual void v7()=0;
     virtual void v8()=0; virtual void v9()=0; virtual void DestroyArena()=0; virtual void v11()=0;
     virtual void v12()=0; virtual void v13()=0;
-    virtual Obj_t* create(void*, uint32_t, int*) = 0;
+    virtual Obj_t* AllocAutoHeap(void*, uint32_t, int*) = 0;
 };
 
 struct Spill {
@@ -2016,7 +2016,7 @@ void Scaleform_Render_TreeNode_DisableBatching(void* source, bool flag)
     } else {
         MemoryHeap* alloc = Scaleform_Memory_pGlobalHeap;
         int state = 2;
-        object = alloc->create(source, 0x28, &state);
+        object = alloc->AllocAutoHeap(source, 0x28, &state);
         if (object != 0) {
             object->vptr = &Scaleform_RefCountImplCore_vftable;
             object->RefCount = 1;
@@ -2468,10 +2468,10 @@ int Scaleform_Render_ProjectionMatrix3DState_GetType_Static()
 // @f4 0x1421ce1c0  Scaleform/render/Render_States.h:99
 namespace ns_Scaleform_Render_Scale9State_GetType_Static {
 namespace Scaleform { namespace Render {
-enum StateType { ViewMatrix3D = 2 };
-class ViewMatrix3DState { public: static StateType GetType_Static(); };
+enum StateType { State_Scale9 = 2 };
+class Scale9State { public: static StateType GetType_Static(); };
 // src: PC_PDB_2019 0x1421ce1c0
-StateType ViewMatrix3DState::GetType_Static() { return ViewMatrix3D; }
+StateType Scale9State::GetType_Static() { return State_Scale9; }
 } }
 }   // namespace ns_Scaleform_Render_Scale9State_GetType_Static
 

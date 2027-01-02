@@ -1249,11 +1249,11 @@ uint64_t BSTArray_Add_BSAnimationGraphEvent(uint64_t, uint64_t);
 
 uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSAnimationGraphEvent(uint64_t self, uint64_t aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
-    if (value1 == 0) {
+    const uint64_t graph = *reinterpret_cast<const uint64_t*>(aspGraph);
+    if (graph == 0) {
         return BSContainer::Continue;
     }
-    BSTArray_Add_BSAnimationGraphEvent(*reinterpret_cast<const uint64_t*>(self), value1);
+    BSTArray_Add_BSAnimationGraphEvent(*reinterpret_cast<const uint64_t*>(self), graph);
     *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
     return BSContainer::Continue;
 }
@@ -4692,7 +4692,7 @@ uint32_t BGSInventoryItem_SumStackCounts(void* source);
 class InventoryScoringFunctor {
 public:
     virtual void EvaluateObject();
-    virtual bool Accept(const RangeCandidate* candidate);
+    virtual bool ItemQualifies(const RangeCandidate* candidate);
 
     uint32_t InventoryScoringFunctor_EvaluateObject(void* source, const RangeCandidate* candidate);
 
@@ -4703,7 +4703,7 @@ public:
 };
 
 uint32_t InventoryScoringFunctor::InventoryScoringFunctor_EvaluateObject(void* arItem, const RangeCandidate* arObject) {
-    if (Accept(arObject)) {
+    if (ItemQualifies(arObject)) {
         float fcandidateScore = arObject->pObject->GetDesirability(arObject->spInstanceData, pUser);
         if (fcandidateScore > fBestScore) {
             BGSObjectInstance_operator_assign(&BestCandidate, arObject);
@@ -6729,7 +6729,7 @@ struct IAnimationGraphManagerHolder
     virtual void unk00();
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
-    virtual void Call(uint32_t flags); // slot 3
+    virtual void ModifyInitialAnimationStateImpl(uint32_t flags); // slot 3; original: void ModifyInitialAnimationStateImpl(const bool)
 
     void IAnimationGraphManagerHolder_ModifyInitialAnimationState();
 };
@@ -6737,7 +6737,7 @@ struct IAnimationGraphManagerHolder
 // Calls virtual function 3 with 0.
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ModifyInitialAnimationState()
 {
-    Call(0);
+    ModifyInitialAnimationStateImpl(0);
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ModifyInitialAnimationState
 
@@ -8696,8 +8696,8 @@ void MenuTopicManager::SetDialogueMenuSlow(bool abflag) { bMenuSlow = abflag; }
 
 // @f4 0x14042edf0  game/ai/Actor.h:1864
 // src: PDB 1.10.155 name Actor::SetDisableQueued; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetDisableQueued(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetDisableQueued(uint32_t* fields, bool abValue) {
+    if (abValue) {
         reinterpret_cast<Actor*>(fields)->uiMoreFlags |= 0x400;
     } else {
         reinterpret_cast<Actor*>(fields)->uiMoreFlags &= ~0x400;
@@ -9356,13 +9356,13 @@ struct BSTArray_CALCED_OBJECT_BSScrapArrayAllocator { char pad00[0x8]; void* pBu
 
 uint64_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end(BSTArray_CALCED_OBJECT_BSScrapArrayAllocator* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->iSize;
-    if (value1 == 0) {
+    const uint32_t size = arg1->iSize;
+    if (size == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
     const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x58) + buffer);
+    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(size) * 0x58) + buffer);
     return arg2;
 }
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end
@@ -9403,13 +9403,13 @@ struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int 
 
 uint64_t BSTArray_end_BipedAnim(BSTArray* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->iSize;
-    if (value1 == 0) {
+    const uint32_t size = arg1->iSize;
+    if (size == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
     const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = buffer + (static_cast<uint64_t>(value1) * 8);
+    *reinterpret_cast<uint64_t*>(arg2) = buffer + (static_cast<uint64_t>(size) * 8);
     return arg2;
 }
 }   // namespace ns_BSTArray_end_BipedAnim

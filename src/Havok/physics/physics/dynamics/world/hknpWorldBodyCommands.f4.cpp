@@ -1865,7 +1865,7 @@ public:
     unsigned char m_padding00_690[0x690];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 
-    void computeHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetPosition, const hkQuaternionf& targetOrientation, float deltaTime, hkVector4f& angularVelocity, hkVector4f& linearVelocity) const;
+    void computeHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetPosition, const hkQuaternionf& targetOrientation, float deltaTime, hkVector4f& linearVelocity, hkVector4f& angularVelocity) const;
     void setBodyVelocity(hknpBodyId bodyId, const hkVector4f& linearVelocity, const hkVector4f& angularVelocity);
     void applyHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetPosition, const hkQuaternionf& targetOrientation, float deltaTime);
 };
@@ -3394,7 +3394,7 @@ public:
     virtual ~hknpBroadPhase();
     virtual void op1();
     virtual void op2();
-    virtual void fire(hknpBodyId* bodyId, int value);
+    virtual void markBodiesDirty(hknpBodyId* bodyId, int value);
 };
 
 class hknpWorld
@@ -3429,7 +3429,7 @@ void hknpWorld::enableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags enabledFla
     if ((oldFlags & enabled) != enabled)
     {
         body.m_flags = oldFlags | enabled;
-        m_broadPhase->fire(&bodyId, 1);
+        m_broadPhase->markBodiesDirty(&bodyId, 1);
         if (cacheBehavior == REBUILD_COLLISION_CACHES)
             rebuildBodyCollisionCaches(bodyId);
         m_bodySpuFlagsChangedSignal.fire(this, bodyId);
@@ -3496,7 +3496,7 @@ public:
     virtual ~hknpBroadPhase();
     virtual void op1();
     virtual void op2();
-    virtual void fire(hknpBodyId* bodyId, int value);
+    virtual void markBodiesDirty(hknpBodyId* bodyId, int value);
 };
 
 class hknpWorld
@@ -3531,7 +3531,7 @@ void hknpWorld::disableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags disabledF
     if (oldFlags & disabled)
     {
         body.m_flags = oldFlags & ~disabled;
-        m_broadPhase->fire(&bodyId, 1);
+        m_broadPhase->markBodiesDirty(&bodyId, 1);
         if (cacheBehavior == REBUILD_COLLISION_CACHES)
             rebuildBodyCollisionCaches(bodyId);
         m_bodySpuFlagsChangedSignal.fire(this, bodyId);

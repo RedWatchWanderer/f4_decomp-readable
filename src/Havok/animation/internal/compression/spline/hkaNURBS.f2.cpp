@@ -391,12 +391,12 @@ bool* hkaNURBS_IsUnique(bool* out, int index, const Knots* knots, int count)
 }
 
 // @f4 0x141fc6eb0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1264
-int hkaNURBS_MinIndex(float** arr, int n) {
-    if (n <= 0) return -1;
+int hkaNURBS_MinIndex(float** arr, int len) {
+    if (len <= 0) return -1;
     float* a = *arr;
     float minVal = a[0];
     int minIdx = 0;
-    for (int i = 1; i < n; ++i) {
+    for (int i = 1; i < len; ++i) {
         if (a[i] < minVal) {
             minVal = a[i];
             minIdx = i;

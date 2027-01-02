@@ -458,8 +458,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -576,7 +576,7 @@ bool BGSSoundKeywordMapping::Load(TESFile* apFile)
             }
             break;
         case 'DNBO':
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 'MAND':
             {
@@ -614,7 +614,7 @@ bool BGSSoundKeywordMapping::Load(TESFile* apFile)
             }
             break;
         case 'NRTP':
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 'PCTS':
             TESForm_LoadSoundTagComponent(apFile);
@@ -929,8 +929,8 @@ uint32_t BSTArray_Add_uint_BGSKeyword(ScrapArray* array, uint32_t aP0, const BGS
 
 // @f4 0x1402dbfb0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_838ded05 {
-// addr: 0x140830ab0
-// src: public PC_PDB_2019 0x140830ab0 symbol name
+// addr: 0x1402dbfb0
+// src: public PC_PDB_2019 0x1402dbfb0 symbol name
 // ArrayPartitionRecursive<BSTTuple<unsigned int,BGSKeyword const *>,<lambda>,BSScrapArrayAllocator>
 // The sort functor is inlined: it compares the tuple keys as a signed difference.
 
@@ -1498,11 +1498,11 @@ inline BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* Find(BSTSca
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -1513,11 +1513,11 @@ bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_NoOpPreviousValueFunctor
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* pentry = BSTScatterTableKernel_GetNewEntry_uint_BGSSoundDescriptorForm(table, entries);
+                BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* pentry = BSTScatterTableKernel_GetNewEntry_uint_BGSSoundDescriptorForm(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_unsigned_int_BGSSoundDescriptorForm_ptr* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
@@ -1559,14 +1559,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* unusedVal);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue);
 };
 
 // src: PC_PDB_2019 0x1402dca30
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
@@ -1581,11 +1581,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundKeywordMapping(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundKeywordMapping(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
                         phead->pNext = freeEntry;

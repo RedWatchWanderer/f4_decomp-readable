@@ -869,12 +869,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {

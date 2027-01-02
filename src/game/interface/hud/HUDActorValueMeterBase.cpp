@@ -86,7 +86,7 @@ public:
     virtual void Unk0B();
     virtual void Unk0C();
     virtual void Unk0D();
-    virtual ProvidedObject* Provide();  // slot 0xe
+    virtual ProvidedObject* GetValueInfo();  // slot 0xe
 
     void* HUDActorValueMeterBase_CalculatePercent();
 };
@@ -94,7 +94,7 @@ public:
 // Forwards the provided object.
 void* ProviderObject::HUDActorValueMeterBase_CalculatePercent()
 {
-    return HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(Provide());
+    return HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(GetValueInfo());
 }
 
 // @f4 0x140a0dd10  game/interface/hud/HUDActorValueMeterBase.cpp:66
@@ -226,7 +226,7 @@ public:
     virtual void OnBeginFlashingMeter();
     virtual void OnFinishedFlashingMeter();
     virtual void GetValueInfo();
-    virtual bool IsEnabled();
+    virtual bool CanPlaySoundEffects();
 
     void HUDActorValueMeterBase_onBarFlashedBright();
 
@@ -236,7 +236,7 @@ public:
 
 void HUDActorValueMeterBase::HUDActorValueMeterBase_onBarFlashedBright()
 {
-    if (IsEnabled() && BSFixedString_QLength(name))
+    if (CanPlaySoundEffects() && BSFixedString_QLength(name))
         UIUtils_PlayMenuSound_char(BSFixedString_QString(name));
 }
 }   // namespace ns_HUDActorValueMeterBase_onBarFlashedBright
@@ -280,7 +280,7 @@ class HUDMeter
 public:
     virtual void v00(); virtual void AppendShaderFXInfos(); virtual void v02(); virtual void Reinitialize(); virtual void UpdateDisplayObject();
     virtual void UpdateHUDMode(); virtual void SetColor(); virtual void CanBeVisible(); virtual void IsValidHUDMode();
-    virtual void SetFlag(bool b);
+    virtual void SetPercent(bool b);
     virtual void SetForceVisible(); virtual void CalculatePercent(); virtual void OnBeginFlashingMeter(); virtual void OnFinishedFlashingMeter();
     virtual FormLike* GetForm();
 protected:
@@ -316,7 +316,7 @@ bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
             }
             else if (arHUDDataBase.MessageType == HUDCRC32_HDT_REFRESH_METERS)
             {
-                SetFlag(true);
+                SetPercent(true);
                 bretVal = false;
             }
         }
@@ -362,15 +362,15 @@ bool HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
 // @f4 0x140a0df60  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& other);
+    Handle32& HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& other)
+Handle32& Handle32::HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -403,9 +403,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActorValueMeterBase_lambda_c0e7150d_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActorValueMeterBase_lambda_c0e7150d_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -527,7 +527,7 @@ struct FunctionBase {
     uint8_t unk08[0x18];
 };
 
-void BSGFxFunctionBase_ctor(void* function, MeterCallbackTarget* target, void* arg1, void* arg2);
+void BSGFxFunctionBase_ctor(void* function, MeterCallbackTarget* arOwner, void* arFuncName, void* arFlashTarget);
 
 // A member function of an object, called back later.  src: RTTI (class key)
 template <class T>
@@ -856,12 +856,12 @@ void init_bhkConvert_vHk2BSScaleSC_HUDActorValueMeterBase()
 }
 
 // @f4 0x142bc7fa0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

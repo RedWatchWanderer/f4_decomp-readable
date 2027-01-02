@@ -8,7 +8,7 @@ namespace BSAudioEffects
 struct BSIAudioEffectParameters
 {
 	virtual int GetType() const = 0;
-	virtual int GetParameterId() const = 0;
+	virtual int GetKey() const = 0;
 };
 
 struct BSOverdriveParams : BSIAudioEffectParameters
@@ -25,8 +25,8 @@ struct BSOverdriveParams : BSIAudioEffectParameters
 // src: PC_PDB_2019 0x141aebc30
 bool BSAudioEffects::BSOverdriveParams::IsEqual(const BSIAudioEffectParameters& arOther) const
 {
-	const int otherId = arOther.GetParameterId();
-	const int ownId = GetParameterId();
+	const int otherId = arOther.GetKey();
+	const int ownId = GetKey();
 	const BSOverdriveParams& other = static_cast<const BSOverdriveParams&>(arOther);
 	bool bequal = otherId == ownId;
 	if (bequal)
@@ -43,7 +43,7 @@ class BSIAudioEffectParameters
 {
 public:
     virtual ~BSIAudioEffectParameters();
-    virtual int32_t GetType() const;
+    virtual int32_t GetKey() const;
 };
 
 namespace BSAudioEffects
@@ -69,7 +69,7 @@ namespace BSAudioEffects
 bool BSAudioEffects::BSStateVariableFilterParams::IsEqual(const BSIAudioEffectParameters& arOther) const
 {
     const BSStateVariableFilterParams& other = static_cast<const BSStateVariableFilterParams&>(arOther);
-    bool bequal = arOther.GetType() == GetType();
+    bool bequal = arOther.GetKey() == GetKey();
     if (bequal)
     {
         bequal = fCenterFreq == other.fCenterFreq

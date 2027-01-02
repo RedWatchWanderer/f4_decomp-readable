@@ -789,7 +789,7 @@ public:
     virtual ~BGSSceneAction();
     virtual void Load(); virtual void InitItem(); virtual void OnDelete(); virtual void ClearData();
     virtual void Copy(); virtual void QIsLooping();
-    virtual bool AllowFaceTarget(BGSScene* apScene);    // 07
+    virtual bool QFaceHeadTrackTarget(BGSScene* apScene);    // 07
 
     unsigned int iActorID;          // 08
     unsigned short iStartPhase;     // 0c
@@ -838,7 +838,7 @@ struct FaceTargetCheck
                 LookupRefByHandle(pScene->pParentQuest->GetAliasedRef(apAction->iActorID)));
             // The action is played by this reference: it decides.
             if (spref == pRef)
-                bAllow = apAction->AllowFaceTarget(pScene);
+                bAllow = apAction->QFaceHeadTrackTarget(pScene);
         }
         return BSContainer::Continue;
     }
@@ -881,7 +881,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -892,7 +892,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -1818,7 +1818,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -1829,7 +1829,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -1931,7 +1931,7 @@ public:
     virtual void Unused250(), Unused258(), Unused260(), Unused268(), Unused270(), Unused278();
     virtual void Unused280(), Unused288(), Unused290(), Unused298(), Unused2A0(), Unused2A8();
     virtual void Unused2B0(), Unused2B8(), Unused2C0(), Unused2C8(), Unused2D0(), Unused2D8();
-    virtual BGSScene* UnknownVirtual2E0() const;   // returns the reference's current scene
+    virtual BGSScene* GetCurrentScene() const;   // returns the reference's current scene
 
     // Inline here; the game keeps an out-of-line copy (0x140411410).
     BSPointerHandle<TESObjectREFR> GetHandle()
@@ -2425,7 +2425,7 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (!bFlag6) {
             NiPointer<TESObjectREFR> spspeaker;
             RefManager::GetSmartPointer(BSPointerHandle<TESObjectREFR>(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker), spspeaker);
-            if (spspeaker && spspeaker->UnknownVirtual2E0() == this)
+            if (spspeaker && spspeaker->GetCurrentScene() == this)
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShutMenu = true;
             pPlayer->ucUnknownE00 &= ~0x40;
         }
@@ -2810,7 +2810,7 @@ public:
     virtual void ActionSlot03();
     virtual void ActionSlot04();
     virtual void Copy(BGSSceneAction* action);
-    virtual bool AllowsMissingActor() const;
+    virtual bool QIsLooping() const;
     virtual void ActionSlot07();
     virtual void ActionSlot08();
     virtual void ActionSlot09();
@@ -2864,7 +2864,7 @@ inline BSContainer::ForEachResult BGSScene::StopAllActionsFunctor::operator()(BG
         Actor* actor = nullptr;
         if (TESObjectREFR* actorRef = reference.get())
             actor = actorRef->AsActor();
-        if (!actor && !action->AllowsMissingActor())
+        if (!actor && !action->QIsLooping())
             action->SetComplete();
         action->EndAction(scene);
     }

@@ -12,11 +12,11 @@
 // @f4 0x1422651d0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -3499,13 +3499,13 @@ void ArrayDataBase<unsigned char, AllocatorDH<unsigned char, 2>, ArrayDefaultPol
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_unsigned_char_AllocatorDH_unsigned_char_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_unsigned_char_AllocatorDH_unsigned_char_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

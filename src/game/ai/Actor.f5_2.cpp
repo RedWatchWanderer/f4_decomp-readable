@@ -207,9 +207,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -238,9 +238,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *source,
@@ -2455,7 +2455,7 @@ public:
   virtual void OwnerMethod0();
   virtual void OwnerMethod1();
   virtual void OwnerMethod2();
-  virtual float GetActorValue(const ActorValueInfo &arInfo) const;
+  virtual float GetBaseActorValue(const ActorValueInfo &arInfo) const;
 };
 
 class TESObjectREFR : public TESForm,
@@ -2784,7 +2784,7 @@ bool Actor::MovetoHigh() {
         pExtraList->ExtraDataList_RemoveBadPositionExtra();
         const ActorValueInfo *pHealth =
             BSTSingletonImplicit<ActorValue>::QInstance().health;
-        if (GetActorValue(*pHealth) > 0.0f)
+        if (GetBaseActorValue(*pHealth) > 0.0f)
           bForce = bMove;
       } else if (NiPoint3::ZERO == Location) {
         bMove = true;
@@ -3200,7 +3200,7 @@ public:
     virtual void HandleHealthDamage();
     virtual void QSpeakingDone();
     virtual void SetSpeakingDone();
-    virtual NiPoint3 GetPoint(unsigned);
+    virtual NiPoint3 CalculateLOSLocation(unsigned);
     char form[0x18];
     NiRefObject refCount;
     char referenceFields[0x88];
@@ -3227,7 +3227,7 @@ struct hkReferencedObject {
     virtual void Destroy();
     virtual void Visit();
     virtual void* Type();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
     union {
         volatile long count;
         struct { unsigned short references, allocated; };
@@ -3242,7 +3242,7 @@ struct hkReferencedObject {
             after = before ^ static_cast<long>(diff & 0xffffu);
         } while (_InterlockedCompareExchange(&count, after, before) != before);
         if ((static_cast<unsigned>(after) & 0xffffu) == 0)
-            DeleteThis();
+            deleteThisReferencedObject();
     }
 };
 struct Collector : hkBaseObject {
@@ -3397,7 +3397,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
         }
         pickRes.npCastQuery_m_filterData_m_collisionFilterInfo = (static_cast<unsigned>(filter->group) << 16) | 41;
         __m128 hkorigin;
-        SetPhysicsPoint(hkorigin, this->GetPoint(1));
+        SetPhysicsPoint(hkorigin, this->CalculateLOSLocation(1));
         unsigned elocationArray[3] = {3, 2, 4};
         unsigned uinumPicks = 3;
         NiPointer<Actor> spcurrentCombatTarget;
@@ -3407,7 +3407,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
         if (apTarget != pPlayer && apTarget != retained && this != TESObjectREFR_pPlayerRefr) {
             uinumPicks = 1;
             elocationArray[0] = 2;
-            SetPhysicsPoint(hkdestinations[0], apTarget->GetPoint(2));
+            SetPhysicsPoint(hkdestinations[0], apTarget->CalculateLOSLocation(2));
         } else {
             if (Actor_IsMidRangedAttack(this, BGSEquipIndex_INVALID)) {
                 CombatTarget* tracked = this->pCurrentProcess ? AIProcess_GetActorKnowledge(this->pCurrentProcess, apTarget) : 0;
@@ -3418,7 +3418,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
                 }
             }
             for (unsigned i = 0; i < uinumPicks; ++i) {
-                SetPhysicsPoint(hkdestinations[i], apTarget->GetPoint(elocationArray[i]));
+                SetPhysicsPoint(hkdestinations[i], apTarget->CalculateLOSLocation(elocationArray[i]));
             }
         }
         for (unsigned i = 0; i < uinumPicks; ++i) {

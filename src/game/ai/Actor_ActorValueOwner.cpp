@@ -718,7 +718,7 @@ class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(const ActorValueInfo& info) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo& info) const;
+    virtual float GetPermanentActorValue(const ActorValueInfo& arInfo) const;
     virtual float GetBaseActorValue(const ActorValueInfo& info) const;
 };
 
@@ -761,25 +761,25 @@ private:
 };
 
 // src: PC_PDB_2019 0x140df6dd0
-float Actor::GetPermanentActorValue(const ActorValueInfo& info) const
+float Actor::GetPermanentActorValue(const ActorValueInfo& arInfo) const
 {
-    const bool buseCache = info.CanCache() ? pCurrentProcess && pCurrentProcess->pCachedValues : false;
+    const bool buseCache = arInfo.CanCache() ? pCurrentProcess && pCurrentProcess->pCachedValues : false;
     float value = 0.0f;
     float fcachedValue = 0.0f;
     bool foundInCache = false;
     if (buseCache) {
         CachedValues* cache = pCurrentProcess->pCachedValues;
-        foundInCache = cache->GetCachedPermanentActorValue(info, fcachedValue);
+        foundInCache = cache->GetCachedPermanentActorValue(arInfo, fcachedValue);
     }
     if (!foundInCache) {
-        const float baseValue = ReadBaseActorValue(info);
-        value = GetPermanentModifier(info, value) + baseValue;
+        const float baseValue = ReadBaseActorValue(arInfo);
+        value = GetPermanentModifier(arInfo, value) + baseValue;
         if (buseCache)
-            pCurrentProcess->pCachedValues->SetCachedPermanentActorValue(info, value);
+            pCurrentProcess->pCachedValues->SetCachedPermanentActorValue(arInfo, value);
     } else {
         value = fcachedValue;
     }
-    return info.IsClamped() ? info.ClampActorValue(value) : value;
+    return arInfo.IsClamped() ? arInfo.ClampActorValue(value) : value;
 }
 }   // namespace ns_Actor_GetPermanentActorValue
 
@@ -819,7 +819,7 @@ public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(const ActorValueInfo& info) const;
     virtual float GetPermanentActorValue(const ActorValueInfo& info) const;
-    virtual float GetBaseActorValue(const ActorValueInfo& info) const;
+    virtual float GetBaseActorValue(const ActorValueInfo& arInfo) const;
 };
 
 
@@ -860,23 +860,23 @@ extern "C" BGSSaveLoadGame* pSaveLoadGame;
 extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 // src: PC_PDB_2019 0x140df6ef0
-float Actor::GetBaseActorValue(const ActorValueInfo& info) const
+float Actor::GetBaseActorValue(const ActorValueInfo& arInfo) const
 {
     float fresult = 0.0f;
     float factorBaseClassRaceValue = 0.0f;
-    if (!AVStorage.GetBaseValueAt(info, fresult)) {
+    if (!AVStorage.GetBaseValueAt(arInfo, fresult)) {
         if (GetActorBase())
-            factorBaseClassRaceValue = GetActorBase()->GetActorValue(info);
+            factorBaseClassRaceValue = GetActorBase()->GetActorValue(arInfo);
         float fbaseValue = 0.0f;
-        if (!info.HasImplicitBaseValue(fbaseValue) && (info.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
-            ActorValueInfo_GetDerivedActorValue(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &fbaseValue);
+        if (!arInfo.HasImplicitBaseValue(fbaseValue) && (arInfo.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
+            ActorValueInfo_GetDerivedActorValue(const_cast<ActorValueInfo*>(&arInfo), const_cast<Actor*>(this), &fbaseValue);
         }
         fresult = fbaseValue + factorBaseClassRaceValue;
         if (!pSaveLoadGame->IsLoading())
-            AVStorage.SetBaseActorValue(info, fresult);
+            AVStorage.SetBaseActorValue(arInfo, fresult);
     }
-    if (info.IsClamped())
-        fresult = info.ClampActorValue(fresult);
+    if (arInfo.IsClamped())
+        fresult = arInfo.ClampActorValue(fresult);
     return fresult;
 }
 }   // namespace ns_Actor_GetBaseActorValue
@@ -2192,7 +2192,7 @@ public:
     virtual float GetFloat(const ActorValueInfo& arInfo) const;
     virtual int GetInt(const ActorValueInfo& arInfo) const;
     virtual bool GetBool(const ActorValueInfo& arInfo) const;
-    virtual float GetCacheValue(const ActorValueInfo& arInfo) const;
+    virtual float GetBaseActorValue(const ActorValueInfo& arInfo) const;
 };
 
 // BSPointerHandleOwner: the handle a reference owns in the reference table.
@@ -2326,7 +2326,7 @@ private:
 extern Modifiers* Actor_GetLocalModifiers(const Actor* pActor, const ActorValueInfo& arInfo);
 
 float Actor::GetUncachedPermanentActorValue(const ActorValueInfo& arInfo) const {
-    float fbaseValue = GetCacheValue(arInfo);
+    float fbaseValue = GetBaseActorValue(arInfo);
     const Modifiers* pModifiers = Actor_GetLocalModifiers(this, arInfo);
     if (pModifiers == NULL) {
         pModifiers = AVStorage.GetModifiers(arInfo);
@@ -2527,10 +2527,10 @@ extern char FixedStrings_strReloadSpeedMult[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_ActorValueOwner_lambda_c2498440_operator_call(char* self, char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(aspGraph);
-    if (value1 != 0) {
-        float value3 = *reinterpret_cast<float*>(*reinterpret_cast<char**>(self));
-        BShkbAnimationGraph_SetVariableImpl_float(value1, FixedStrings_strReloadSpeedMult, value3);
+    char* graph = *reinterpret_cast<char**>(aspGraph);
+    if (graph != 0) {
+        float reloadSpeed = *reinterpret_cast<float*>(*reinterpret_cast<char**>(self));
+        BShkbAnimationGraph_SetVariableImpl_float(graph, FixedStrings_strReloadSpeedMult, reloadSpeed);
     }
     return 1;
 }
@@ -3421,10 +3421,10 @@ uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(lambda_2af2606a* se
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_ActorValueOwner_lambda_af428bcd_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool Actor_ActorValueOwner_lambda_af428bcd_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -3790,11 +3790,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<DragonSoulGained::Event>*,BSTEventSink<DragonSoulGained::Event>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -4005,11 +4005,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 
 // @f4 0x140dfb100  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(TESObjectREFR* refr);
+void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor();
 
@@ -4017,7 +4017,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor()
+void ActiveEffectList::ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor()
 {
     unk18++;
     BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(this);
@@ -4043,7 +4043,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(HoldWardSpellsActiveEffectVisitor* arg);
 };
 
@@ -4052,7 +4052,7 @@ void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(ActiveEffectList* node, 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(HoldWardSpellsActiveEffectVisitor* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(plist, arFunc);
         --plist->ucIterating;
@@ -4141,8 +4141,8 @@ void ActorValue_ForEachActorValue_lambda_14b1c3db(Owner* arFunctor, int aeType)
 
 // @f4 0x140dfb2a0  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_2af2606a {
-// addr: 0x140bb2c10
-// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// addr: 0x140dfb2a0
+// src: public symbol name, PC_PDB_2019 0x140dfb2a0
 // ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
 
 struct ActorValueInfo
@@ -4847,7 +4847,7 @@ struct CrippledVisitor
 
 // Visits each body part until the visitor asks to stop.
 // BGSBodyPartData::ForEachPart<Actor::IsCrippled::lambda>  src: PDB 1.10.155
-void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BGSBodyPartData* self, CrippledVisitor* visitor)
+void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BGSBodyPartData* self, CrippledVisitor* arFunctor)
 {
     bool bcontinue = true;
     unsigned int i = 0;
@@ -4860,10 +4860,10 @@ void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BGSBodyPartData* self, Crippled
         {
             void* actorValue = (*part)->actorValue;
             int crippled = actorValue != nullptr &&
-                !(((float (*)(ValueOwner*, void*))visitor->__this->valueOwner.vtable[1])(
-                    &visitor->__this->valueOwner, actorValue) > 0.0f);
-            *visitor->bresult = static_cast<uint8_t>(crippled);
-            bcontinue = !*visitor->bresult;
+                !(((float (*)(ValueOwner*, void*))arFunctor->__this->valueOwner.vtable[1])(
+                    &arFunctor->__this->valueOwner, actorValue) > 0.0f);
+            *arFunctor->bresult = static_cast<uint8_t>(crippled);
+            bcontinue = !*arFunctor->bresult;
         }
         ++i;
         ++part;
@@ -5930,12 +5930,12 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_ActorValueOwner()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Actor_ActorValueOwner
 
 // @f4 0x142bde7c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

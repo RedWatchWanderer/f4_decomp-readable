@@ -10,13 +10,13 @@
 namespace ns_hknpShape_staticClass {
 extern char hknpShapeClass;
 
-class BGSProcedureRangeExecState
+class hknpShape
 {
 public:
     const void* hknpShape_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hknpShape_staticClass() const
+const void* hknpShape::hknpShape_staticClass() const
 {
     return &hknpShapeClass;
 }
@@ -32,10 +32,10 @@ char *hknpShapeMassProperties_staticClass() { return &hknpShapeMassPropertiesCla
 // @f4 0x1414d8440  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:127
 void hknpShape_ctor(void* apThis);
 
-void finishLoadedObjecthknpShape(void* apThis)
+void finishLoadedObjecthknpShape(void* p)
 {
-	if (apThis)
-		hknpShape_ctor(apThis);
+	if (p)
+		hknpShape_ctor(p);
 }
 
 // @f4 0x1414d8460  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:133

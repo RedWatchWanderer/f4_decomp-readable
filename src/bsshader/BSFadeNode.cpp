@@ -326,7 +326,7 @@ class BSFadeNode
 public:
     virtual void v00();
     virtual void v01();
-    virtual void* GetType();             // 0x10
+    virtual void* GetRTTI();             // 0x10
 
     char pad08[0xb4];
     float level;                         // 0xbc
@@ -344,7 +344,7 @@ void BSFadeNode::BSFadeNode_GetMeshLODFadeDistances(float* afL1Dist, float* afL2
     if ((uint8_t)(m_uFlags >> 32) & 1)
         fscale = powf(BSFadeNode_fMeshLODFadePercent, logf(level / BSFadeNode_fMeshLODFadeBound) * fInvLog2);
     uint32_t index;
-    if (eMultType == 4 && GetType() == &BSTreeNode_ms_RTTI)
+    if (eMultType == 4 && GetRTTI() == &BSTreeNode_ms_RTTI)
         index = 4;
     else
         index = 1;
@@ -516,7 +516,7 @@ public:
     virtual void Unk02F();
     virtual void Unk030();
     virtual void Unk031();
-    virtual void Unk032();    virtual void Update(); // 0x198
+    virtual void Unk032();    virtual void UpdateWorldBound(); // 0x198
 
     void BSFadeNode_UpdateUpwardPass();
     bool HasFlag() const { return flag ? true : false; }
@@ -530,7 +530,7 @@ public:
 void BSFadeNode_UpdateUpwardPass_Object::BSFadeNode_UpdateUpwardPass()
 {
     if (HasFlag())
-        Update();
+        UpdateWorldBound();
     else
         NiNode_UpdateUpwardPass(this);
 }
@@ -1287,17 +1287,17 @@ struct DoBuildGeomArray {
     DoBuildGeomArray(Node* node, BSTArray_BSFadeNode_FlattenedGeometryData* entries);
 };
 
-DoBuildGeomArray::DoBuildGeomArray(Node* node, BSTArray_BSFadeNode_FlattenedGeometryData* entries)
-    : pTopFadeNode(node), pGeomArray(entries), uiSize(0), bOpenGroupedAlpha(false), bFirstGroupedAlpha(false), bNoSortGrouped(false)
+DoBuildGeomArray::DoBuildGeomArray(Node* apFadeNode, BSTArray_BSFadeNode_FlattenedGeometryData* apGeomArray)
+    : pTopFadeNode(apFadeNode), pGeomArray(apGeomArray), uiSize(0), bOpenGroupedAlpha(false), bFirstGroupedAlpha(false), bNoSortGrouped(false)
 {
-    node->m_uFlags |= 0x4000;
-    DoBuildGeomArray_Recurse(this, node, 0);
+    apFadeNode->m_uFlags |= 0x4000;
+    DoBuildGeomArray_Recurse(this, apFadeNode, 0);
     if (bOpenGroupedAlpha) {
         BSTArray_BSFadeNode_FlattenedGeometryData* list = this->pGeomArray;
         BSFadeNode_FlattenedGeometryData* last = list->pBuffer + (list->iSize - 1);
         last->uiFlags |= 8;
     }
-    node->m_uFlags &= ~0x20000000ull;
+    apFadeNode->m_uFlags &= ~0x20000000ull;
 }
 }   // namespace ns_DoBuildGeomArray_ctor
 
@@ -1582,9 +1582,9 @@ template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(void* array, bool releaseStorage) {
+void BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);

@@ -376,7 +376,7 @@ public:
   virtual void SetDelete();
   virtual void SetAltered();
   virtual void SaveObjectBound();
-  virtual void LoadBoundObjectData(TESFile *);
+  virtual void LoadObjectBound(TESFile *);
   virtual void SavePreviewTransform();
   virtual void LoadPreviewTransform(TESFile *);
   virtual void IsBoundObject();
@@ -456,7 +456,7 @@ void TESObjectACTI::LoadActivatorData(TESFile *apFile) {
     LoadVMData(apFile);
     break;
   case CHUNK_OBND:
-    LoadBoundObjectData(apFile);
+    LoadObjectBound(apFile);
     break;
   case CHUNK_EDID: {
     MemoryContext context(0x62);
@@ -592,14 +592,14 @@ struct VersionedBuffer
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void TESObjectACTIDefs_RadioReceiverData_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
-bool TESFile_GetChunkDataStructStream_TESObjectACTIDefs_RadioReceiverData(SaveSource* a_source, void* a_target)
+bool TESFile_GetChunkDataStructStream_TESObjectACTIDefs_RadioReceiverData(SaveSource* a_source, void* aStruct)
 {
     VersionedBuffer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
     const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
-        TESObjectACTIDefs_RadioReceiverData_LoadFrom(a_target, &buffer);
+        TESObjectACTIDefs_RadioReceiverData_LoadFrom(aStruct, &buffer);
     }
     return bres;
 }

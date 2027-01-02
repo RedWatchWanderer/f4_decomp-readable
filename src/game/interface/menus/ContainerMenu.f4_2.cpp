@@ -438,9 +438,9 @@ public:
     virtual void GetInventoryItemByListIndex();
     virtual void PopulateMenuObj();
     virtual void SetMenuSuppressed();
-    virtual void UpdateList(bool abPlayer, bool abReset);
+    virtual void UpdateEncumbranceAndCaps(bool abPlayer, bool abReset);  // original: void UpdateEncumbranceAndCaps(bool, int)
     virtual void UpdateItemPickpocketInfo();
-    virtual void UpdateEncumbrance(bool abPlayer);
+    virtual void UpdateList(bool abPlayer);
 
     char pad08[0x18];
     Scaleform::GFx::Value menuObj;
@@ -478,12 +478,12 @@ void ContainerMenu::StoreAllMiscItems()
         }
     }
     InventoryUpdateData_bSuppressInventoryUpdateMessages = false;
-    UpdateEncumbrance(false);
-    UpdateEncumbrance(true);
+    UpdateList(false);
+    UpdateList(true);
     menuObj.SetMember("PlayerHasJunk", Scaleform::GFx::Value(false));
     menuObj.Invoke("InvalidateLists");
-    UpdateList(false, false);
-    UpdateList(true, false);
+    UpdateEncumbranceAndCaps(false, false);
+    UpdateEncumbranceAndCaps(true, false);
 }
 }   // namespace ns_ContainerMenu_StoreAllMiscItems
 

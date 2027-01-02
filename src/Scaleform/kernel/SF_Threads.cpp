@@ -1083,7 +1083,7 @@ public:
     virtual ~AcquireInterface();
     virtual void Slot1();
     virtual bool TryAcquire();      // 0x10
-    virtual void Acquire();         // 0x18
+    virtual void TryAcquireCommit();         // 0x18
     virtual void CancelAcquire();   // 0x20
 };
 
@@ -1099,7 +1099,7 @@ bool AcquireInterface_TryAcquireAll(AcquireInterface** pacquireList, unsigned in
     if (i == waitCount)
     {
         for (i = 0; i < waitCount; i++)
-            pacquireList[i]->Acquire();
+            pacquireList[i]->TryAcquireCommit();
         return true;
     }
     while (i > 0)
@@ -1602,9 +1602,9 @@ namespace Scaleform
 // @f4 0x14203d500  Scaleform/kernel/sf_allocator.h:372
 void memmove_2(void* dest, const void* src, size_t count);
 
-void Scaleform_ConstructorMov_CopyArrayForward_Waitable(void* dest, const void* src, size_t count)
+void Scaleform_ConstructorMov_CopyArrayForward_Waitable(void* dst, const void* src, size_t count)
 {
-    memmove_2(dest, src, count << 4);
+    memmove_2(dst, src, count << 4);
 }
 
 // @f4 0x14203d510  Scaleform/kernel/SF_Threads.cpp:927
@@ -2504,13 +2504,13 @@ void Scaleform_ArrayData_Resize_Waitable(Scaleform_ArrayData* array, uint64_t ne
 extern "C" void Scaleform_ArrayDataBase_Reserve_Waitable(ArrData* self, void* heap, uint64_t newCap);
 
 // src: PC_PDB_2019 0x14203df80
-void Scaleform_ArrayDataBase_HandlerStruct_AllocatorGH_HandlerStruct_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_HandlerStruct_AllocatorGH_HandlerStruct_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Waitable(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_Waitable(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_Waitable(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Waitable(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -2520,9 +2520,9 @@ void Scaleform_ArrayDataBase_HandlerStruct_AllocatorGH_HandlerStruct_ResizeNoCon
 
 void Scaleform_Waitable_HandlerArray_CallWaitHandlers(void* apObject);
 
-void Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler(char* apThis)
+void Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler(char* hdata)
 {
-	void* pObject = *reinterpret_cast<void**>(apThis + 0x10);
+	void* pObject = *reinterpret_cast<void**>(hdata + 0x10);
 	if (pObject)
 		Scaleform_Waitable_HandlerArray_CallWaitHandlers(pObject);
 }
@@ -2810,10 +2810,10 @@ struct Outer
 
 void Scaleform_Event_PulseEvent(void* other);
 
-void Scaleform_Waitable_SingleWaitHandler(Outer* self)
+void Scaleform_Waitable_SingleWaitHandler(Outer* hdata)
 {
-    if (self->inner->unk08())
-        Scaleform_Event_PulseEvent(self->other);
+    if (hdata->inner->unk08())
+        Scaleform_Event_PulseEvent(hdata->other);
 }
 
 // @f4 0x142c00ac0

@@ -37,14 +37,14 @@ struct NiAVObject
 	void* BSUtilities_GetObjectByName(const BSFixedString& a_name, bool a_recursive, bool a_exact);
 };
 
-void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* apPartData, NiAVObject& arRoot, const int32_t* a_index, bool abTarget)
+void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* apPartData, NiAVObject& arRoot, const int32_t* arePart, bool abTarget)
 {
 	void* preturnVal = 0;
-	if (*a_index < 0x1A) {
+	if (*arePart < 0x1A) {
 		BSFixedString nameToFind;
 		nameToFind.BSFixedString_ctor();
 		if (apPartData) {
-			BGSBodyPart* ppart = apPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(*a_index);
+			BGSBodyPart* ppart = apPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(*arePart);
 			if (ppart)
 				nameToFind.BSFixedString_operator_assign(abTarget ? ppart->TargetName : ppart->NodeName);
 		}

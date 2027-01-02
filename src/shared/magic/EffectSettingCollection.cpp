@@ -285,9 +285,9 @@ void EffectSettingCollection_DisableEffect(const char* apEffectID)
 class EffectSetting;
 extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
 
-void EffectSettingCollection_EnableEffect(const char* name)
+void EffectSettingCollection_EnableEffect(const char* apEffectID)
 {
-    EffectSetting* peffect = EffectSettingCollection_GetEffectSetting(name);
+    EffectSetting* peffect = EffectSettingCollection_GetEffectSetting(apEffectID);
     if (peffect)
         reinterpret_cast<layout::EffectSetting*>(peffect)->data.iFlags &= ~0x1000000u;
 }
@@ -302,9 +302,9 @@ inline const char *QueryComparableText(const void *owner) {
 }
 
 // src: reasoned comparison of the text supplied by two embedded interfaces.
-int EffectSettingCollection_SortByName(const void *first, const void *second) {
-  const char *right = QueryComparableText(second);
-  const char *left = QueryComparableText(first);
+int EffectSettingCollection_SortByName(const void *apEffect1, const void *apEffect2) {
+  const char *right = QueryComparableText(apEffect2);
+  const char *left = QueryComparableText(apEffect1);
   return strcmp(left, right);
 }
 
@@ -588,10 +588,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectSettingCollection_lambda_9d2ea231_operator_call(const uint32_t& key, void* const& item)
+bool EffectSettingCollection_lambda_9d2ea231_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }

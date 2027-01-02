@@ -181,7 +181,7 @@ class BGSSceneAction
 public:
     virtual ~BGSSceneAction();
     virtual void Load(); virtual void InitItem(); virtual void OnDelete(); virtual void ClearData(); virtual void Copy();
-    virtual bool QKeepsRunning();
+    virtual bool QIsLooping();
 
     unsigned int iActorID;          // 08
     unsigned short iStartPhase;     // 0c
@@ -233,7 +233,7 @@ void BGSSceneActionRadio::EndAction(BGSScene* apParentScene)
     }
     // Reset the action for its next run.
     fFailTimer = 0.0f;
-    if (!QKeepsRunning())
+    if (!QIsLooping())
         bActionComplete = true;
     bActive = false;
     iFlags &= ~0x4000;

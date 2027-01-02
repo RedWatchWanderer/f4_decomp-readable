@@ -90,7 +90,7 @@ struct hkReferencedObject // src: RTTI
     virtual void vfn00() {}
     virtual void vfn08() {}
     virtual void vfn10() {}
-    virtual void vfn18() {}
+    virtual void deleteThisReferencedObject() {}
 
     union
     {
@@ -116,7 +116,7 @@ struct hkReferencedObject // src: RTTI
             while ( _InterlockedCompareExchange( &m_raw, next, cur ) != cur );
             if ( static_cast<uint16_t>( next ) == 0 )
             {
-                vfn18();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -436,7 +436,7 @@ void hknpDefaultExternMeshShapeGeometry_getTriangleVertices(const hknpDefaultExt
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_getTriangleVertices
 
 // @f4 0x141e05e70  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpExternMeshShape.h:50
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool hknpExternMeshShapeGeometry_isMutable()
 {
     return false;

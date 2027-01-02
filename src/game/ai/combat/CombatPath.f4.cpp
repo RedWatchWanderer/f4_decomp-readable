@@ -498,7 +498,7 @@ public:
     virtual void UnknownVirtual70();  // placeholder, not used here
     virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
     virtual void UnknownVirtual80();  // placeholder, not used here
-    virtual CombatPathingRequest* UnknownVirtual88();  // returns the path's pathing request
+    virtual CombatPathingRequest* GetRequest();  // returns the path's pathing request
 
     void SetPath(const BSTSmartPointer<BSPathingSolution>& arspPath);
 
@@ -556,7 +556,7 @@ extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;  // 
 // src: PC_PDB_2019 0x1411d9a10
 void CombatPath::SetPath(const BSTSmartPointer<BSPathingSolution>& arspPath)
 {
-    CombatPathingRequest* pRequest = UnknownVirtual88();
+    CombatPathingRequest* pRequest = GetRequest();
     BSTSmartPointer<CombatPathingRequest> spRequest(pRequest);
     pRequest->FinishedPath(arspPath);
     pRequest->FinishedBuilding(0);
@@ -1212,7 +1212,7 @@ public:
     virtual void SetAccelerationDecelerationMult();
     virtual void Unk10();
     virtual void GetRequest();
-    virtual BSPathingRequest* GetPathRequest() const;  // 90
+    virtual BSPathingRequest* GetPathingRequest() const;  // 90
 
     BSPointerHandle<Actor> hActor;  // 10
     uint32_t eState;                // 14
@@ -1229,7 +1229,7 @@ bool CombatPath::CheckFinalPathSegment() const
 {
     bool result = false;
     CombatHandlePtrProxy<Actor> spactor(hActor);
-    CountedPtr<BSPathingRequest> sprequest(GetPathRequest());
+    CountedPtr<BSPathingRequest> sprequest(GetPathingRequest());
     Actor* pActor = spactor;
     if (pActor) {
         IMovementQueryPathingState* pManager =
@@ -3223,7 +3223,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -3234,7 +3234,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -3511,7 +3511,7 @@ public:
     virtual bool WriteSigned8(char);
     virtual bool WriteBool(bool);
     virtual bool WriteFormID(unsigned int);
-    virtual bool WritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& request);
     virtual bool WritePathingSolution(const BSTSmartPointer<BSPathingSolution>&);
     virtual bool WriteMovementPlayIdleResult(const BSTSmartPointer<IMovementPlayIdleResult>&);
     virtual ~BSPathingStreamWrite();
@@ -3553,7 +3553,7 @@ void CombatPathRequestWeightedMultiGoal::SaveGame(BGSSaveGameBuffer* apSaveGameB
     {
         PathingStreamSaveGame stream(apSaveGameBuffer);
         BSPathingStreamWrite& writer = stream;
-        writer.WritePathingRequest(BSTSmartPointer<BSPathingRequest>(spRequest.get()));
+        writer.DoWritePathingRequest(BSTSmartPointer<BSPathingRequest>(spRequest.get()));
     }
     const BSTArray<float>* costs = &CostArray;
     const unsigned int saveGameArrayCount = costs ? CostArray.size : 0;
@@ -3586,7 +3586,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -3597,7 +3597,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -4330,7 +4330,7 @@ public:
 class CombatPathDestination
 {
 public:
-    virtual void UpdateLocation(Actor* apActor, TESObjectREFR* apRef, BGSWorldLocation& arLocation);   // slot 0
+    virtual void CalculateRefLocation(Actor* apActor, TESObjectREFR* apRef, BGSWorldLocation& arLocation);   // slot 0
 };
 
 // src: PC_PDB_2019 (CombatPathDestinationLocation: the location it leads to, then its own data)
@@ -4367,7 +4367,7 @@ void CombatPathDestinationRef::SetupRequest(CombatPath* apPath)
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spref);
         if (spactor && spref)
         {
-            UpdateLocation(spactor, spref, Location);
+            CalculateRefLocation(spactor, spref, Location);
             TESObjectREFR* pRef = spref;
             Actor* pRefActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
             if (pRefActor)
@@ -4508,7 +4508,7 @@ class CombatPathDestinationRef : public CombatPathDestinationLocation
 public:
     virtual ~CombatPathDestinationRef();
     // src: reasoned name (virtual slot 1: moves the destination to the reference; true when it changed)
-    virtual bool UpdateDestination(CombatPath* apPath, TESObjectREFR* apRef);
+    virtual bool UpdateRef(CombatPath* apPath, TESObjectREFR* apRef);
 
     CombatPathDestination::UPDATE_RESULT Update(CombatPath* apPath);
 
@@ -4544,7 +4544,7 @@ CombatPathDestination::UPDATE_RESULT CombatPathDestinationRef::Update(CombatPath
                 BSScopedHandleRef<TESObjectREFR> spref(spfound);
                 // When the update timer has run out, move the destination to the reference.
                 if (AITimer_fTimer - UpdateRefTimer.fStartTime >= UpdateRefTimer.fTargetTime) {
-                    if (UpdateDestination(apPath, spref))
+                    if (UpdateRef(apPath, spref))
                         eResult = CombatPathDestination::UPDATED;
                 }
             }
@@ -4581,7 +4581,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     long uiRefCount;   // +0x08
 };
@@ -4594,7 +4594,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -5638,14 +5638,14 @@ struct LockedHashTable {
     }
 };
 
-bool CombatEventSource_IsRegistered_CombatPathStateChangeEvent(LockedHashTable* table, void* argument)
+bool CombatEventSource_IsRegistered_CombatPathStateChangeEvent(LockedHashTable* table, void* arDelegate)
 {
     ScopedSpinLock guard(&table->Lock);
     uint32_t key = CombatEventT_CombatPathStateChangeEvent_uiEventID;
     bool result = false;
     void* value;
     if (table->GetAt(key, value)) {
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     }
     return result;
 }

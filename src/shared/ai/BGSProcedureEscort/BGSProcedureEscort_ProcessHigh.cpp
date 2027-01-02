@@ -21,6 +21,10 @@
 // One high-process update of the escort procedure: keeps the escorted actors following, waits for them when they fall
 // behind, completes the package at the goal, otherwise builds a path request to the goal, then sets the move mode.
 
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 class Actor;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -88,7 +92,7 @@ class BSPathingRequest
 {
 public:
     virtual void DeleteThis(unsigned int auiFlags);
-    virtual int GetClassType() const;
+    virtual int GetType() const;
     void IncRef() { _InterlockedIncrement((long*)&uiRefCount); }
     void DecRef()
     {
@@ -224,7 +228,7 @@ public:
     virtual void S010(); virtual void S011(); virtual void S012(); virtual void S013(); virtual void S014(); virtual void S015(); virtual void S016(); virtual void S017(); virtual void S018(); virtual void S019();
     virtual void S020(); virtual void S021(); virtual void S022(); virtual void S023(); virtual void S024(); virtual void S025(); virtual void S026(); virtual void S027(); virtual void S028(); virtual void S029();
     virtual void S030(); virtual void S031(); virtual void S032(); virtual void S033(); virtual void S034(); virtual void S035();
-    virtual int GetLifeState();
+    virtual int DoGetSitSleepState();
     uint32_t uiFlags;   // 0x130 in the actor
     uint32_t unk0c;
 
@@ -472,7 +476,7 @@ public:
         ProcedureParam* GetParam(int aiIndex, void* apKey) const { return BGSProcedureBase_ParameterArray_GetParam_2(this, aiIndex, apKey); }
     };
     virtual void B000(); virtual void B001(); virtual void B002(); virtual void B003(); virtual void B004(); virtual void B005(); virtual void B006(); virtual void B007(); virtual void B008();
-    virtual void Reset(BGSProcessContext& arContext) const;
+    virtual void InitExecState(BGSProcessContext& arContext) const;
     static bool MountOrDismountHorse(BGSProcessContext& arContext, bool abRide);
     ParameterArray parameters;   // 0x8
 };
@@ -499,6 +503,9 @@ public:
         };
     };
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
 public:
@@ -526,6 +533,8 @@ class BGSActionData : public ActionInput, public ActionOutput
 public:
     BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData) : ActionInput(aePriority, apSource, apAction, apTarget, aData), uiFlags(0) {}
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
     unsigned int uiFlags;
 };
 
@@ -533,6 +542,10 @@ class TESActionData : public BGSActionData
 {
 public:
     TESActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData) : BGSActionData(aePriority, apSource, apAction, apTarget, aData) {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 
@@ -683,7 +696,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
 {
     Actor* ractor = arContext.rParams.pActor;
     BGSProcedureEscortExecState& state = arContext.rExecState;
-    int furnState = ractor->actorState.GetLifeState();
+    int furnState = ractor->actorState.DoGetSitSleepState();
     if (ractor->IsInSittingSleepingState(false))
         ractor->InitiateGetUpPackage();
     else if (furnState != 0)
@@ -709,7 +722,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             return;
         TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
         if (!state.bInitialized)
-            Reset(arContext);
+            InitExecState(arContext);
         if (state.pDestination && state.pDestination->IsReady() && state.bInitialized && state.escorted.size != 0)
         {
             bool bmovementBlocked = false;
@@ -799,7 +812,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
 
             if (!state.bEscorterArrived)
             {
-                int uirequestType = spcurrentRequest ? spcurrentRequest->GetClassType() : PathingRequestStopMoving_GetClassType();
+                int uirequestType = spcurrentRequest ? spcurrentRequest->GetType() : PathingRequestStopMoving_GetClassType();
                 bool bstopping = uirequestType == PathingRequestStopMoving_GetClassType() || uirequestType == PathingRequestRotate_GetClassType();
                 if (brequestIsCurrent)
                 {
@@ -843,7 +856,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                 {
                     if (Actor_IsPathing(ractor))
                     {
-                        int type = state.spRequest->GetClassType();
+                        int type = state.spRequest->GetType();
                         if (type != PathingRequestStopMoving_GetClassType() && type != PathingRequestRotate_GetClassType())
                             ractor->StopMoving(1.0f);
                     }

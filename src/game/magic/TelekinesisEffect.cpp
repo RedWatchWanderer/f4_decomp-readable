@@ -108,10 +108,10 @@ bool TelekinesisEffect_lambda_64621e2c_operator_call(unsigned int* apValue, layo
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool TelekinesisEffect_lambda_71b33351_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
+bool TelekinesisEffect_lambda_71b33351_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -432,7 +432,7 @@ public:
     char pad00[0x84];
     unsigned int uiFlags;    // +0x84
     char pad88[0x9c - 0x88];
-    float fForce;            // +0x9c
+    float fThrowVelocity;            // +0x9c
     char padA0[0xa8 - 0xa0];
     bool bThrow;             // +0xa8
 };
@@ -452,7 +452,7 @@ BSContainer::ForEachResult TelekinesisEffect::RemoveSpringFunctor::operator()(co
                     TESHavokUtilities::PushTemporaryMass(pcolObj, bhkCharacterController_fMinHurtfulMass);
                 NiMatrix3 rot;
                 rot.FromEulerAnglesZXY(pPlayer->kAngle.z, pPlayer->kAngle.x, pPlayer->kAngle.y);
-                const float fScale = fMagicTelekinesisThrow_uValue_str + rEffect.fForce;
+                const float fScale = fMagicTelekinesisThrow_uValue_str + rEffect.fThrowVelocity;
                 float afDir[3];
                 for (int i = 0; i < 3; ++i)
                     afDir[i] = rot.m_pEntry[1][i] * fScale;

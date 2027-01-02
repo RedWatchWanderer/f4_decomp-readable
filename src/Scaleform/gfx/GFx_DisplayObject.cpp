@@ -2001,7 +2001,7 @@ bool DisplayObjectBase::GetCacheAsBitmap() const
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetCacheAsBitmap
 
 // @f4 0x1421e5990  Scaleform/gfx/GFx_DisplayObject.h:371
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_DisplayObjectBase_GetContinueAnimationFlag()
 {
     return false;
@@ -2181,7 +2181,7 @@ struct DisplayObjectBase
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void* unk10();
+    virtual void* GetMatrix();
     void GetLevelMatrix(Transform* out);
 };
 
@@ -2195,7 +2195,7 @@ void DisplayObjectBase::GetLevelMatrix(Transform* pmat)
     {
         ((DisplayObjectBase*)child)->GetLevelMatrix(pmat);
 
-        void* result = unk10();
+        void* result = GetMatrix();
         Scaleform_Render_Matrix2x4_float_Prepend(pmat, result);
         return;
     }
@@ -2348,7 +2348,7 @@ struct DisplayObject
     virtual void vf75();
     virtual void vf76();
     virtual void vf77();
-    virtual unsigned char vf78();
+    virtual unsigned char IsUsedAsMask();
     uint8_t pad8[0x70];
     void* m78; // +0x78
     void* GetMask();
@@ -2359,7 +2359,7 @@ void* DisplayObject::GetMask()
 {
     if (m78 != 0)
     {
-        if (vf78() == 0)
+        if (IsUsedAsMask() == 0)
         {
             return m78;
         }
@@ -2452,7 +2452,7 @@ struct DisplayObject
     virtual void vf75();
     virtual void vf76();
     virtual void vf77();
-    virtual unsigned char vf78();
+    virtual unsigned char IsUsedAsMask();
     uint8_t pad8[0x70];
     void* m78; // +0x78
     void* GetMaskOwner();
@@ -2463,7 +2463,7 @@ void* DisplayObject::GetMaskOwner()
 {
     if (m78 != 0)
     {
-        if (vf78() != 0)
+        if (IsUsedAsMask() != 0)
         {
             return m78;
         }
@@ -5965,18 +5965,18 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, 322>
     float LastHitTestX, LastHitTestY;
     Ptr<Render::TreeNode> pRenNode;
 public:
-    bool Is3D(bool inherit) const;
+    bool Is3D(bool bInherit) const;
 };
 
 // src: PC_PDB_2019 0x1421e71c0
-bool DisplayObjectBase::Is3D(bool inherit) const
+bool DisplayObjectBase::Is3D(bool bInherit) const
 {
     bool is3D = pRenNode.GetPtr() && pRenNode.GetPtr()->Is3D();
-    if (inherit) {
+    if (bInherit) {
         if (is3D)
             return true;
         if (pParentChar)
-            return pParentChar->Is3D(inherit);
+            return pParentChar->Is3D(bInherit);
     }
     return is3D;
 }
@@ -6051,7 +6051,7 @@ bool Scaleform_GFx_DisplayObjectBase_IsBatchingDisabled()
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsBatchingDisabled
 
 // @f4 0x1421e7300  Scaleform/gfx/GFx_DisplayObject.h:643
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_DisplayObjectBase_IsUsedAsMask()
 {
     return false;
@@ -6282,7 +6282,7 @@ bool Scaleform::GFx::DisplayObject::OnEvent(const EventId& id)
 }   // namespace ns_Scaleform_GFx_DisplayObject_OnEvent
 
 // @f4 0x1421e7a10  Scaleform/gfx/GFx_DisplayObject.h:567
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_DisplayObjectBase_OnEvent()
 {
     return false;
@@ -7490,12 +7490,12 @@ void DisplayObjectBase::SetFOV(double fovdeg)
 void* Scaleform_Render_TreeNode_SetFilters(void*, void*);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(void*);
 
-void Scaleform_GFx_DisplayObjectBase_SetFilters(void* apArg1, void* apArg2)
+void Scaleform_GFx_DisplayObjectBase_SetFilters(void* apArg1, void* filters)
 {
     void* result = Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1);
     if (result != 0)
     {
-        Scaleform_Render_TreeNode_SetFilters(Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1), apArg2);
+        Scaleform_Render_TreeNode_SetFilters(Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1), filters);
     }
 }
 
@@ -7993,7 +7993,7 @@ struct DisplayObject
     virtual void unk258();
     virtual void unk260();
     virtual void unk268();
-    virtual bool unk270();
+    virtual bool IsUsedAsMask();
 
     uint8_t unk08_pad[0x70];
     void*   unk78_field;
@@ -8008,7 +8008,7 @@ void DisplayObject::SetMaskOwner(void* pmaskOwner)
 {
     if (unk78_field != 0)
     {
-        if (!unk270())
+        if (!IsUsedAsMask())
         {
             if (unk78_field != 0)
                 Scaleform_GFx_DisplayObject_SetMask(this, 0);
@@ -9161,7 +9161,7 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void UpdateViewAndPerspective();
+    virtual void UpdateTransform3D();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -9254,7 +9254,7 @@ void DisplayObjectBase::SetZ(double z) {
         SetAcceptAnimMoves(false);
     }
     pGeomData->Z = z;
-    UpdateViewAndPerspective();
+    UpdateTransform3D();
 }
 
 } // namespace GFx
@@ -9369,7 +9369,7 @@ public:
     virtual void Dummy10();
     virtual void Dummy11();
     virtual void Dummy12();
-    virtual void OnTransformChanged();
+    virtual void UpdateTransform3D();
     virtual void Dummy14();
     virtual void Dummy15();
     virtual void Dummy16();
@@ -9409,7 +9409,7 @@ public:
     virtual void Dummy50();
     virtual void Dummy51();
     virtual void Dummy52();
-    virtual void SetPerspectiveEnabled(bool enabled);
+    virtual void SetAcceptAnimMoves(bool enabled);
     virtual void Dummy54();
     virtual void Dummy55();
     virtual void Dummy56();
@@ -9452,9 +9452,9 @@ void DisplayObjectBase::SetZScale(double zscale)
     if (pASRoot && pASRoot->pMovieImpl->AcceptAnimMovesWith3D())
         EnsureGeomDataCreated();
     else
-        SetPerspectiveEnabled(false);
+        SetAcceptAnimMoves(false);
     pGeomData->ZScale = zscale;
-    OnTransformChanged();
+    UpdateTransform3D();
 }
 
 }}

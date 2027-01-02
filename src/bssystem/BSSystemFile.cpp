@@ -18,15 +18,15 @@ struct Packed
 {
     uint32_t uiFlags;         // 0x00
 
-    Packed* BSSystemFile_ctor_char(void* a, uint32_t b, uint32_t c, uint8_t hi, void* d, uint8_t lo);
+    Packed* BSSystemFile_ctor_char(void* apName, uint32_t aeAccessMode, uint32_t aeOpenMode, uint8_t abAllowAsync, void* aInitialSizeHint, uint8_t abAllowNoSystemCache);
 };
 
 uint32_t BSSystemFile_DoOpen(Packed* self, void* a, uint32_t b, uint32_t c, void* d);
 
-Packed* Packed::BSSystemFile_ctor_char(void* a, uint32_t b, uint32_t c, uint8_t hi, void* d, uint8_t lo)
+Packed* Packed::BSSystemFile_ctor_char(void* apName, uint32_t aeAccessMode, uint32_t aeOpenMode, uint8_t abAllowAsync, void* aInitialSizeHint, uint8_t abAllowNoSystemCache)
 {
-    uiFlags = ((hi << 1) | lo) << 30;
-    uint32_t value = BSSystemFile_DoOpen(this, a, b, c, d);
+    uiFlags = ((abAllowAsync << 1) | abAllowNoSystemCache) << 30;
+    uint32_t value = BSSystemFile_DoOpen(this, apName, aeAccessMode, aeOpenMode, aInitialSizeHint);
     uiFlags = (uiFlags & 0x80000000) | value;
     return this;
 }

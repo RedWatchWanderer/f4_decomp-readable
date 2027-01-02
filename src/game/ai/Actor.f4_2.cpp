@@ -1013,7 +1013,7 @@ public:
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
     virtual void Unk16();
-    virtual bool GetGraphVariableCacheBool(int aiIndex, bool& abValue) const;
+    virtual bool GetGraphVariableImpl(int aiIndex, bool& abValue) const;
 };
 
 namespace AnimationSystemUtils {
@@ -1366,15 +1366,15 @@ void Actor::UpdateMotionDrivenState()
     if (GetAnimationGraphManagerImpl(spanimGraph)) {
         bool bwantAnimationDriven = false;
         bool bwantAnimationSynced = false;
-        if (GetGraphVariableCacheBool(1, bwantAnimationDriven)) {
-            GetGraphVariableCacheBool(7, bwantAnimationSynced);
+        if (GetGraphVariableImpl(1, bwantAnimationDriven)) {
+            GetGraphVariableImpl(7, bwantAnimationSynced);
             bwantMotionDriven = !bwantAnimationDriven && !bwantAnimationSynced;
         }
-        if (GetGraphVariableCacheBool(0, bwantAllowRotation))
+        if (GetGraphVariableImpl(0, bwantAllowRotation))
             bwantMotionDriven = !bwantAnimationDriven && !bwantAnimationSynced && !bwantAllowRotation;
     }
     bool bpathingInterruptibleIdle = false;
-    GetGraphVariableCacheBool(8, bpathingInterruptibleIdle);
+    GetGraphVariableImpl(8, bpathingInterruptibleIdle);
     bool bisMovementControllerPlayingIdle = spMovementController && spMovementController->GetInterface(IMovementQueryTweenerState_TypeString) && bwantMotionDriven;
 
     if (bisGraphDriven != bwantGraphDriven || bisMotionDriven != bwantMotionDriven || bisAllowingRotation != bwantAllowRotation || bpathingInterruptibleIdle != bisMovementControllerPlayingIdle) {
@@ -1505,8 +1505,8 @@ class MovementControllerAI {
 public:
     virtual ~MovementControllerAI();
     virtual bool RegisterInterface(const BSFixedString&, IMovementInterface*);
-    virtual const IMovementInterface* GetInterface(const BSFixedString&) const;
     virtual IMovementInterface* GetInterface(const BSFixedString&);
+    virtual const IMovementInterface* GetInterface(const BSFixedString&) const;
     virtual void UnregisterInterface(const BSFixedString&);
     virtual void Update();
     virtual void UpdateController();
@@ -2974,14 +2974,14 @@ public:
     bool UnequipObject(
         Actor* apActor,
         const BGSObjectInstance& arObject,
-        unsigned int auiCount,
+        unsigned int auiNumber,
         const BGSEquipSlot* apSlot,
-        unsigned int auiQueueEquip,
+        unsigned int auiStackID,
+        bool abQueueEquip,
         bool abForceEquip,
         bool abPlaySounds,
         bool abApplyNow,
-        bool abLocked,
-        const BGSEquipSlot* apSlotToReplace);
+        const BGSEquipSlot* apSlotBeingReplaced);
 };
 
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -3369,12 +3369,12 @@ struct NiMatrix3 {
 };
 struct BSHandleRefObject {
   virtual void destroy();
-  virtual void deleteThis();
+  virtual void DeleteThis();
   volatile long m_uiRefCount;
   void release() {
     long refs = _InterlockedDecrement(&m_uiRefCount);
     if (!(refs & 0x3ff))
-      deleteThis();
+      DeleteThis();
   }
 };
 struct Actor;
@@ -3581,7 +3581,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    virtual GrenadeProjectile* AsGrenadeProjectile(); // B6
+    virtual GrenadeProjectile* IsProjectile(); // B6
 
     static TESObjectREFR* FindReferenceFor3D(NiAVObject* apObject);
 };
@@ -3702,7 +3702,7 @@ BSContainer::ForEachResult ProcessDamageImpactsVisitor::operator()(bhkNPCollisio
             spRef = TESObjectREFR::FindReferenceFor3D(pav);
             if (spRef && spRef != spgrab)
             {
-                GrenadeProjectile* pGrenade = spRef->AsGrenadeProjectile();
+                GrenadeProjectile* pGrenade = spRef->IsProjectile();
                 if (pGrenade)
                 {
                     if (pGrenade->IsGrenadeProjectile())

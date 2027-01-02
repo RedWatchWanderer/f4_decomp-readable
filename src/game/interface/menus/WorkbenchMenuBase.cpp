@@ -526,7 +526,7 @@ struct WorkbenchMenuBase_QueueCraftingComponent_Owner {
     BSTArrayBase base;               // 0x320
 };
 
-void WorkbenchMenuBase_QueueCraftingComponent(WorkbenchMenuBase_QueueCraftingComponent_Owner* owner, void* value) {
+void WorkbenchMenuBase_QueueCraftingComponent(WorkbenchMenuBase_QueueCraftingComponent_Owner* owner, void* apComponent) {
     BSTArrayHeapAllocator* allocator = &owner->allocator;
     BSTArrayBase* base = (BSTArrayBase*)(allocator + 1);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(allocator);
@@ -535,7 +535,7 @@ void WorkbenchMenuBase_QueueCraftingComponent(WorkbenchMenuBase_QueueCraftingCom
         void** data = (void**)allocator->data;
         void** slot = data + index;
         if (slot) {
-            *slot = value;
+            *slot = apComponent;
         }
     }
 }

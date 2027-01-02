@@ -34,9 +34,9 @@ Pair* BSNavmeshCoverEdge_ctor(Pair* self, uint16_t ausLeftVertex, uint16_t ausRi
 extern volatile const float real_477fff00;
 
 // src: reasoned - scales input by real_477fff00 and truncates to int64
-long long BSNavmeshCoverEdge_GetVertexPositionIndex(float value)
+long long BSNavmeshCoverEdge_GetVertexPositionIndex(float afPosition)
 {
-    return (long long)(value * real_477fff00);
+    return (long long)(afPosition * real_477fff00);
 }
 
 // @f4 0x1424f9e90  bspathfinding/BSNavmeshCoverEdge.cpp:164
@@ -154,11 +154,11 @@ struct PackedRange {
     uint32_t uiData;
 };
 
-void BSNavmeshCoverEdge_SetLOSDistance(PackedRange* self, float minValue, float maxValue)
+void BSNavmeshCoverEdge_SetLOSDistance(PackedRange* self, float afLOSDistanceLeft, float afLOSDistanceRight)
 {
-    int64_t highRaw = (int64_t)maxValue;
+    int64_t highRaw = (int64_t)afLOSDistanceRight;
     uint32_t uioffset = (1u << BSNavmeshCoverEdgeBase_LOS_MASK_0_uiGranularity) - 1;
-    int64_t lowRaw = (int64_t)minValue;
+    int64_t lowRaw = (int64_t)afLOSDistanceLeft;
     uint32_t uilosDistanceRight = (uint32_t)(highRaw + uioffset) >> BSNavmeshCoverEdgeBase_LOS_MASK_1_uiGranularity;
     uint32_t lowPacked = (uint32_t)(lowRaw + uioffset) >> BSNavmeshCoverEdgeBase_LOS_MASK_0_uiGranularity;
     uint32_t merged = (self->uiData & ~BSNavmeshCoverEdgeBase_LOS_MASK) | (lowPacked << BSNavmeshCoverEdgeBase_LOS_MASK_0_uiPosition);
@@ -216,9 +216,9 @@ struct MaskedData {
 };
 
 // Clear the caller's bits of the data word and store the shifted value there.
-void BSNavmeshCoverEdge_SetData(MaskedData* self, uint32_t data, const DataMask* mask)
+void BSNavmeshCoverEdge_SetData(MaskedData* self, uint32_t auiData, const DataMask* arBitMask)
 {
-    self->uiData = (self->uiData & ~mask->uiMask) | (data << mask->uiPosition);
+    self->uiData = (self->uiData & ~arBitMask->uiMask) | (auiData << arBitMask->uiPosition);
 }
 
 // @f4 0x1424fa130  bspathfinding/BSNavmeshCoverEdge.cpp:197

@@ -952,9 +952,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenAnimationData_lambda_1000518a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool BSFaceGenAnimationData_lambda_1000518a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1357,12 +1357,12 @@ void init_bhkConvert_vHk2BSScaleSC_BSFaceGenAnimationData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSFaceGenAnimationData
 
 // @f4 0x142bb61b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1377,11 +1377,11 @@ namespace ns_atexit_bAllowBlinksDuringSpeech {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1406,7 +1406,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1425,11 +1424,11 @@ namespace ns_atexit_fAllowedBlendLipMorphOutSpeedPerSecond {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1454,7 +1453,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1473,11 +1471,11 @@ namespace ns_atexit_fBlendInTimeAtStartOfLine {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1502,7 +1500,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1554,11 +1551,11 @@ namespace ns_atexit_fBlendInTimeAtStartOfLineGeneratedLips {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1583,7 +1580,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1602,11 +1598,11 @@ namespace ns_atexit_fBlendOutTimeAtEndOfLine {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1631,7 +1627,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1650,11 +1645,11 @@ namespace ns_atexit_fBlinkDelayMax {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1679,7 +1674,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1698,11 +1692,11 @@ namespace ns_atexit_fBlinkDelayMin {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1727,7 +1721,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1746,11 +1739,11 @@ namespace ns_atexit_fBlinkDownTime {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1775,7 +1768,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1794,11 +1786,11 @@ namespace ns_atexit_fBlinkUpTime {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1823,7 +1815,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1842,11 +1833,11 @@ namespace ns_atexit_fDefaultDialogueEmotionTransitionTime {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1871,7 +1862,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1890,11 +1880,11 @@ namespace ns_atexit_fDefaultEmotionTransitionTime {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1919,7 +1909,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1938,11 +1927,11 @@ namespace ns_atexit_fFGBlinkClosedValue {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1967,7 +1956,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1986,11 +1974,11 @@ namespace ns_atexit_fLidsFollowingEyesScale {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2015,7 +2003,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2034,11 +2021,11 @@ namespace ns_atexit_fMaxUpDownEyeMovementPerSecondTexCoords {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2063,7 +2050,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2082,11 +2068,11 @@ namespace ns_atexit_fSpeechDelay {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2111,7 +2097,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2130,11 +2115,11 @@ namespace ns_atexit_fTimeBetweenHeadtrackSelectAndEyeMove {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2159,7 +2144,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2178,11 +2162,11 @@ namespace ns_atexit_fVATSEmotionTransitionTime {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2207,7 +2191,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2226,11 +2209,11 @@ namespace ns_atexit_sNeutralEmotionalState {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2255,7 +2238,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2282,11 +2264,11 @@ namespace ns_atexit_uFGBlinkLeftEyeMorphIndex {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2311,7 +2293,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2330,11 +2311,11 @@ namespace ns_atexit_uFGBlinkRightEyeMorphIndex {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2359,7 +2340,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

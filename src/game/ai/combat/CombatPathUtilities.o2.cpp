@@ -88,12 +88,12 @@
 // @f4 0x14120dca0  bspathfinding/BSPathingStart.h:50
 extern "C" void BSPathingLocation_ctor_2(void* self);
 
-extern "C" void* BSPathingStart_ctor_BSPathingLocation(void* self, void* unused, uint32_t flags, float value)
+extern "C" void* BSPathingStart_ctor_BSPathingLocation(void* self, void* arLocation, uint32_t aeType, float aTangent)
 {
     BSPathingLocation_ctor_2(self);
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<float*>(p + 0x30) = value;
-    p[0x2B] = static_cast<uint8_t>((p[0x2B] & 0xFC) | (flags & 0xFF));
+    *reinterpret_cast<float*>(p + 0x30) = aTangent;
+    p[0x2B] = static_cast<uint8_t>((p[0x2B] & 0xFC) | (aeType & 0xFF));
     return self;
 }
 
@@ -10325,7 +10325,7 @@ inline MemoryManager* GetMemoryManager()
 template <class T>
 struct IBSTCreator {
     virtual ~IBSTCreator() {}
-    virtual T* Create() const;
+    virtual T* Create() const = 0;
 };
 
 // Deleting destructor of a combat-object creator: destroys it and frees it when asked to.

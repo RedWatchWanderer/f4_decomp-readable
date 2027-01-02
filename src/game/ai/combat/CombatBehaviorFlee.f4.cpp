@@ -2447,7 +2447,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess (slot 1, called when the count reaches zero)
+    virtual void DeleteThis();  // name is a guess (slot 1, called when the count reaches zero)
 
     unsigned int uiRefCount;  // +08
 };
@@ -2459,7 +2459,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -3314,8 +3314,8 @@ void CombatBehaviorContextHide::Update()
 
 // @f4 0x14113f080  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_CombatBehaviorFlee_lambda_6f261b38_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x14113f080
+// src: reasoned; PC_PDB_2019 0x14113f080 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct NiRefObject {
     virtual void V00();
@@ -3624,7 +3624,7 @@ public:
     void CombatBehaviorStack_CheckBuffer(uint32_t needed);
 
     template <class T, class A1>
-    ObjectPtr Allocate(A1& a1);
+    ObjectPtr Allocate(A1& arData1);
 
     char* pBuffer;
     uint32_t uiBufferSize;
@@ -3647,13 +3647,13 @@ public:
 // Makes room for a CombatBehaviorEnableBlackboardFlag on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
-CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorEnableBlackboardFlag, CombatBlackboardFlag*>(CombatBlackboardFlag*& a1)
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorEnableBlackboardFlag, CombatBlackboardFlag*>(CombatBlackboardFlag*& arData1)
 {
     uint32_t newSize = uiSize + ((sizeof(CombatBehaviorEnableBlackboardFlag) + 3) & ~3u);
     CombatBehaviorStack_CheckBuffer(newSize);
     ObjectPtr object = { this, uiSize };
     uiSize = newSize;
-    new (pBuffer + object.offset) CombatBehaviorEnableBlackboardFlag(a1);
+    new (pBuffer + object.offset) CombatBehaviorEnableBlackboardFlag(arData1);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorEnableBlackboardFlag_CombatBlackboardFlag
@@ -3675,7 +3675,7 @@ public:
     void CombatBehaviorStack_CheckBuffer(uint32_t needed);
 
     template <class T, class A1, class A2>
-    ObjectPtr Allocate(A1& a1, A2& a2);
+    ObjectPtr Allocate(A1& arData1, A2& arData2);
 
     char* pBuffer;
     uint32_t uiBufferSize;
@@ -3696,13 +3696,13 @@ public:
 // Makes room for a CombatBehaviorFaceAngle on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
-CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFaceAngle, float, bool>(float& a1, bool& a2)
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFaceAngle, float, bool>(float& arData1, bool& arData2)
 {
     uint32_t newSize = uiSize + ((sizeof(CombatBehaviorFaceAngle) + 3) & ~3u);
     CombatBehaviorStack_CheckBuffer(newSize);
     ObjectPtr object = { this, uiSize };
     uiSize = newSize;
-    new (pBuffer + object.offset) CombatBehaviorFaceAngle(a1, a2);
+    new (pBuffer + object.offset) CombatBehaviorFaceAngle(arData1, arData2);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFaceAngle_float_bool

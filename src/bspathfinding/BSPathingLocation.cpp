@@ -565,17 +565,17 @@ struct CopyableRecord {
     uint8_t uiClientData;
 };
 
-CopyableRecord* BSPathingLocation_operator_assign(CopyableRecord* dest, const CopyableRecord* src)
+CopyableRecord* BSPathingLocation_operator_assign(CopyableRecord* dest, const CopyableRecord* arLoc)
 {
-    dest->Location_x = src->Location_x;
-    dest->Location_y = src->Location_y;
-    dest->Location_z = src->Location_z;
-    dest->pNavMesh = src->pNavMesh;
-    dest->pNavMeshes = src->pNavMeshes;
-    dest->usTriangle = src->usTriangle;
-    dest->uiFlags = src->uiFlags;
+    dest->Location_x = arLoc->Location_x;
+    dest->Location_y = arLoc->Location_y;
+    dest->Location_z = arLoc->Location_z;
+    dest->pNavMesh = arLoc->pNavMesh;
+    dest->pNavMeshes = arLoc->pNavMeshes;
+    dest->usTriangle = arLoc->usTriangle;
+    dest->uiFlags = arLoc->uiFlags;
 
-    Object* incoming = src->spCell;
+    Object* incoming = arLoc->spCell;
     Object* previous = dest->spCell;
     if (incoming != previous) {
         if (incoming != 0)
@@ -585,7 +585,7 @@ CopyableRecord* BSPathingLocation_operator_assign(CopyableRecord* dest, const Co
             delete previous;
     }
 
-    dest->uiClientData = src->uiClientData;
+    dest->uiClientData = arLoc->uiClientData;
     return dest;
 }
 
@@ -1576,19 +1576,19 @@ bool BSPathingLocation::BSPathingLocation_IsTraversable(uint8_t aActorTraversalF
 namespace ns_BSPathingLocation_Read {
 class BSPathingStreamRead {
 public:
-    virtual void Unk00();
-    virtual bool ReadFloat(float& value);
-    virtual bool ReadDouble(double& value);
-    virtual bool ReadInt64(__int64& value);
-    virtual bool ReadUInt(unsigned int& value);
-    virtual bool ReadInt(int& value);
+    virtual bool DoRead(bool& value);
+    virtual bool DoRead(char& value);
+    virtual bool DoRead(unsigned char& value);
+    virtual bool DoRead(short& value);
     virtual bool DoRead(unsigned short& value);
-    virtual bool ReadShort(short& value);
-    virtual bool ReadByte(unsigned char& value);
-    virtual bool ReadChar(char& value);
-    virtual bool ReadBool(bool& value);
+    virtual bool DoRead(int& value);
+    virtual bool DoRead(unsigned int& value);
+    virtual bool DoRead(__int64& value);
+    virtual bool DoRead(double& value);
+    virtual bool DoRead(float& value);
+    virtual bool DoRead(BSFixedString &) = 0;
+    virtual bool DoReadNumericID(unsigned int& value);
     virtual bool DoReadNumericID(unsigned int& value, bool& resolved);
-    virtual bool ReadNumericID(unsigned int& value);
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1678,22 +1678,22 @@ private:
 // src: PC_PDB_2019 0x14248b130
 void BSPathingLocation::Read(BSPathingStreamRead& aStream)
 {
-    aStream.ReadFloat(Location.x);
-    aStream.ReadFloat(Location.y);
-    aStream.ReadFloat(Location.z);
+    aStream.DoRead(Location.x);
+    aStream.DoRead(Location.y);
+    aStream.DoRead(Location.z);
     BSTPathingFactoryManager<BSPathingCell, BSTSmartPointerIntrusiveRefCount, 64>::Read(aStream, spCell);
     if (spCell.get() && !spCell->QValid())
         spCell.reset();
 
     unsigned int formID = 0;
-    aStream.ReadNumericID(formID);
+    aStream.DoReadNumericID(formID);
     if (formID)
         pNavMesh = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfo(formID);
     else
         pNavMesh = 0;
     aStream.DoRead(usTriangle);
-    aStream.ReadByte(uiFlags);
-    aStream.ReadByte(uiClientData);
+    aStream.DoRead(uiFlags);
+    aStream.DoRead(uiClientData);
 
     if (pNavMesh) {
         pNavMeshes = 0;
@@ -1912,38 +1912,38 @@ public:
         return Unknown_Iterator<void*>(last);
     }
 
-    bool CopyTo(Unknown_ScrapArray& other) const;
+    bool CopyTo(Unknown_ScrapArray& arDestArray) const;
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
 // Copies this array into the other one, growing the other one when it is shorter.
-bool Unknown_Array::CopyTo(Unknown_ScrapArray& other) const
+bool Unknown_Array::CopyTo(Unknown_ScrapArray& arDestArray) const
 {
-    if (other.base.size >= base.size) {
+    if (arDestArray.base.size >= base.size) {
         uint32_t i = 0;
         for (auto& item : *this) {
-            other.Data()[i++] = item;
+            arDestArray.Data()[i++] = item;
         }
-        BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetSize(&other, base.size);
+        BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetSize(&arDestArray, base.size);
         return true;
     }
-    if (other.allocator.uiAllocSize < base.size) {
+    if (arDestArray.allocator.uiAllocSize < base.size) {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = &other.allocator;
-        if (!BSTArrayBase_SetAllocSize(&other.base, functor, other.allocator.uiAllocSize, base.size, 8)) {
+        functor.allocator = &arDestArray.allocator;
+        if (!BSTArrayBase_SetAllocSize(&arDestArray.base, functor, arDestArray.allocator.uiAllocSize, base.size, 8)) {
             return false;
         }
     }
     uint32_t i = 0;
-    uint32_t originalSize = other.base.size;
+    uint32_t originalSize = arDestArray.base.size;
     for (auto& item : *this) {
         if (i < originalSize) {
-            other.Data()[i++] = item;
+            arDestArray.Data()[i++] = item;
         } else {
-            other.Push(item);
+            arDestArray.Push(item);
         }
     }
     return true;
@@ -1966,17 +1966,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSPathingCell(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSPathingCell(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
 		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->Key == *key)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
@@ -1987,7 +1987,7 @@ bool BSTScatterTableKernel_GetAt_BSPathingCell(TableHeader* table, TableEntry* e
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->Value;
+		*aValue = found->Value;
 	return ok;
 }
 
@@ -2018,7 +2018,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void v11();
-    virtual bool GetId(uint32_t* id);       // 0x60
+    virtual bool DoReadNumericID(uint32_t* id);       // 0x60
 
     bool BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocation(void** out);
 };
@@ -2026,7 +2026,7 @@ public:
 bool BSPathingStreamRead::BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocation(void** arRetVal)
 {
     uint32_t id = 0;
-    bool result = GetId(&id);
+    bool result = DoReadNumericID(&id);
     if (id != 0)
         *arRetVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Lookup(id);
     else
@@ -2040,17 +2040,17 @@ bool BSPathingStreamRead::BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocati
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_BSPathingLocation(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BSPathingLocation(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSPathingLocation(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSPathingLocation(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }
@@ -2065,10 +2065,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSPathingCell();
 FactoryCreator* BSTFactoryManager_GetFactory_BSPathingCell(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingCell(BSTSingletonImplicit_QInstance_BSPathingCell(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingCell(BSTSingletonImplicit_QInstance_BSPathingCell(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -2090,14 +2090,14 @@ struct HashSetHeader {
 };
 
 // description (ours): (BSTScatterTable-style lookup of a 32-bit key in its hash bucket chain)
-HashSetEntry* BSTScatterTableKernel_unsigned_int_IBSTCreator_ptr_BSPathingCell_GetAt(HashSetHeader* table, HashSetEntry* entries, uint32_t hash, const uint32_t* key)
+HashSetEntry* BSTScatterTableKernel_unsigned_int_IBSTCreator_ptr_BSPathingCell_GetAt(HashSetHeader* table, HashSetEntry* apTable, uint32_t aHashValue, const uint32_t* aKey)
 {
     HashSetEntry* presult = 0;
-    if (entries) {
-        HashSetEntry* pentry = &entries[hash & (table->uiSize - 1)];
+    if (apTable) {
+        HashSetEntry* pentry = &apTable[aHashValue & (table->uiSize - 1)];
         if (pentry && pentry->pNext) {
             do {
-                if (pentry->Key == *key) {
+                if (pentry->Key == *aKey) {
                     presult = pentry;
                     break;
                 }
@@ -2111,10 +2111,10 @@ HashSetEntry* BSTScatterTableKernel_unsigned_int_IBSTCreator_ptr_BSPathingCell_G
 // @f4 0x14248bdd0  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BSPathingCell(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BSPathingCell(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell* base = table;
     layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell* entries = base->pTable;
@@ -2125,7 +2125,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingCell(const layout::BSTScatterTableBa
         const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2136,7 +2136,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingCell(const layout::BSTScatterTableBa
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint64_t*>(found + 0x8);
+        *aValue = *reinterpret_cast<const uint64_t*>(found + 0x8);
     }
     return ok;
 }
@@ -2281,9 +2281,9 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x14248bfb0
-bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingCell& aspRetObject) {
+bool LocalRead(BSStream* arStream, BSTSmartPointer_BSPathingCell& aspRetObject) {
     uint32_t typeId;
-    stream->ReadU32(typeId);
+    arStream->ReadU32(typeId);
     if (typeId != 0) {
         BSPathingCell* created = 0;
         FactoryManager& mgr = BSTSingletonImplicit_QInstance_BSPathingCell();
@@ -2294,7 +2294,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingCell& aspRetObject) {
             created = e->creator->Create();
         }
         aspRetObject.Assign(created);
-        aspRetObject.pPtr->Read(stream);
+        aspRetObject.pPtr->Read(arStream);
     } else {
         aspRetObject.Clear();
     }
@@ -2330,10 +2330,10 @@ struct BSNavmeshInfoMap
 
 extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(BSPathingStreamRead* object, void** arpVal)
+uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(BSPathingStreamRead* arStream, void** arpVal)
 {
     uint32_t infoID = 0;
-    uint8_t bret = object->DoReadNumericID(&infoID);
+    uint8_t bret = arStream->DoReadNumericID(&infoID);
     if (infoID != 0)
     {
         *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(infoID);
@@ -2366,7 +2366,7 @@ struct Connection {
     virtual void Enable();
     virtual void Disable();
     virtual uint32_t GetFlags();
-    virtual void SetFlags(uint32_t);
+    virtual void DoWrite(uint32_t);
 
     bool BSTPathingFactoryManager_Write_BSPathingCell(ConnectionSource* const& source);
 };
@@ -2375,10 +2375,10 @@ bool Connection::BSTPathingFactoryManager_Write_BSPathingCell(ConnectionSource* 
 {
     if (source) {
         const uint32_t flags = source->GetType();
-        SetFlags(flags);
+        DoWrite(flags);
         source->Write(this);
     } else {
-        SetFlags(0);
+        DoWrite(0);
     }
     return true;
 }

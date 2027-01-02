@@ -3003,8 +3003,8 @@ public:
 struct NiRefObject
 {
     virtual void unk00() {}
-    virtual void Release() {}
-    void DecRef() { if (!(_InterlockedDecrement(&refCount) & 0x3ff)) Release(); }
+    virtual void DeleteThis() {}
+    void DecRef() { if (!(_InterlockedDecrement(&refCount) & 0x3ff)) DeleteThis(); }
     long refCount;
 };
 

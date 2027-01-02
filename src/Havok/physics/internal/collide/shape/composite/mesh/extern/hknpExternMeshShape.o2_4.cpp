@@ -196,7 +196,7 @@ public:
 	virtual void pad3();
 	virtual void pad4();
 	virtual void pad5();
-	virtual hkUint16 getShapeTag(hkUint32 leafKey) const;
+	virtual hkUint16 getTriangleShapeTag(hkUint32 leafKey) const;
 };
 
 class hknpExternMeshShape
@@ -328,7 +328,7 @@ namespace hknpExternMeshShapeInternals
 			if (m_queryContext->m_shapeTagCodec != 0)
 			{
 				hknpQueryFilterData filterData = *m_targetShapeFilterData;
-				hkUint16 shapeTag = m_targetShape->m_geometry->getShapeTag(leafKey);
+				hkUint16 shapeTag = m_targetShape->m_geometry->getTriangleShapeTag(leafKey);
 				m_shapeTagCodec->decode(
 					shapeTag,
 					hknpCollisionQueryType::AABB_QUERY,
@@ -450,39 +450,39 @@ namespace hkcdSimdTreeUtils
 
 	template <typename COMPACT, bool B0, bool B1, bool HAS_FLUSH, typename QUERY>
 	void aabbOverlaps_Internal(
-		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::TransposedAabb& aabbT,
 		const hkcdSimdTree::Node* nodes,
 		QUERY& query,
-		const unsigned int* stack,
-		unsigned int* __restrict top);
+		const unsigned int* stackBase,
+		unsigned int* __restrict stack);
 
 	template <>
 	void aabbOverlaps_Internal<CompactAndCount_GenericSimd, true, false, false, hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator> >>(
-		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::TransposedAabb& aabbT,
 		const hkcdSimdTree::Node* nodes,
 		hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator> >& query,
-		const unsigned int* stack,
-		unsigned int* __restrict top)
+		const unsigned int* stackBase,
+		unsigned int* __restrict stack)
 	{
-		size_t stackSize = (size_t)(top - stack);
+		size_t stackSize = (size_t)(stack - stackBase);
 		if (stackSize != 0)
 		{
 			do
 			{
 				if (stackSize >= 2)
 				{
-					const hkcdSimdTree::Node* node0 = &nodes[top[-2]];
-					const hkcdSimdTree::Node* node1 = &nodes[top[-1]];
-					top -= 2;
-					processA_leaves<CompactAndCount_GenericSimd>::process(aabb, nodes, node0, query, top);
-					processA_leaves<CompactAndCount_GenericSimd>::process(aabb, nodes, node1, query, top);
+					const hkcdSimdTree::Node* node0 = &nodes[stack[-2]];
+					const hkcdSimdTree::Node* node1 = &nodes[stack[-1]];
+					stack -= 2;
+					processA_leaves<CompactAndCount_GenericSimd>::process(aabbT, nodes, node0, query, stack);
+					processA_leaves<CompactAndCount_GenericSimd>::process(aabbT, nodes, node1, query, stack);
 				}
 				else
 				{
-					--top;
-					processA_leaves<CompactAndCount_GenericSimd>::process(aabb, nodes, &nodes[*top], query, top);
+					--stack;
+					processA_leaves<CompactAndCount_GenericSimd>::process(aabbT, nodes, &nodes[*stack], query, stack);
 				}
-				stackSize = (size_t)(top - stack);
+				stackSize = (size_t)(stack - stackBase);
 			}
 			while (stackSize != 0);
 		}
@@ -694,7 +694,7 @@ public:
 	virtual void pad3();
 	virtual void pad4();
 	virtual void pad5();
-	virtual hkUint16 getShapeTag(hkUint32 leafKey) const;
+	virtual hkUint16 getTriangleShapeTag(hkUint32 leafKey) const;
 };
 
 class hknpExternMeshShape
@@ -828,7 +828,7 @@ namespace hknpExternMeshShapeInternals
 			if (m_queryContext->m_shapeTagCodec != 0)
 			{
 				hknpQueryFilterData filterData = *m_targetShapeFilterData;
-				hkUint16 shapeTag = m_shape->m_geometry->getShapeTag(leafKey);
+				hkUint16 shapeTag = m_shape->m_geometry->getTriangleShapeTag(leafKey);
 				m_shapeTagCodec->decode(
 					shapeTag,
 					hknpCollisionQueryType::AABB_QUERY,

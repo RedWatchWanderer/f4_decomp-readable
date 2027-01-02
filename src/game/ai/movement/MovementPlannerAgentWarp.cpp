@@ -33,10 +33,10 @@
 #include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f3c9d0  bsmain/BSModelDB.h:365
-TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -50,16 +50,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -68,8 +68,8 @@ bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::
 // MovementPlannerAgentWarp_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
-Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* other) {
-    self->value = other->value;
+Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* _AeNewPriority) {
+    self->value = _AeNewPriority->value;
     return self;
 }
 
@@ -486,17 +486,17 @@ void MovementPlannerAgentWarp_OnCommandModeTravel(void* self)
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 and 11 a 32-bit value)
 class BSPathingStreamWrite {
 public:
-    virtual void v00();
-    virtual void WriteFloat(float value);
-    virtual void v02();
-    virtual void v03();
-    virtual void WriteUInt32(uint32_t value);
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
+    virtual bool DoWrite(bool) = 0;
+    virtual bool DoWrite(char) = 0;
+    virtual bool DoWrite(unsigned char) = 0;
+    virtual bool DoWrite(short) = 0;
+    virtual bool DoWrite(unsigned short) = 0;
+    virtual bool DoWrite(int) = 0;
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0;
     virtual void DoWriteNumericID(uint32_t value);
 };
 
@@ -527,10 +527,10 @@ void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, BSPa
 {
     BSPathingLocation_Write(agent->unk28, arStream);
     BSPathingLocation_Write(agent->WarpLocation, arStream);
-    arStream->WriteFloat(agent->fWarpTimer);
+    arStream->DoWrite(agent->fWarpTimer);
     arStream->DoWriteNumericID(agent->pActor ? agent->pActor->iFormID : 0);
-    arStream->WriteUInt32(agent->eState);
-    arStream->WriteUInt32(agent->uiPathFailureCount);
+    arStream->DoWrite(agent->eState);
+    arStream->DoWrite(agent->uiPathFailureCount);
 }
 
 // @f4 0x140f3dc20  game/ai/movement/MovementPlannerAgentWarp.cpp:634
@@ -594,22 +594,22 @@ struct MovementPlannerAgentWarp
     }
 };
 
-void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathingStreamRead& buffer)
+void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathingStreamRead& arStream)
 {
-    state->LoadBase(&buffer);
-    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x28), &buffer);
-    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x58), &buffer);
-    buffer.ReadFloat(state->FieldAt<float>(0x88));
+    state->LoadBase(&arStream);
+    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x28), &arStream);
+    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x58), &arStream);
+    arStream.ReadFloat(state->FieldAt<float>(0x88));
 
     uint32_t myID;
-    buffer.ReadFormId(myID);
+    arStream.ReadFormId(myID);
     Form* pactorForm = TESForm_GetFormByNumericID(myID);
     state->FieldAt<Form*>(0x90) = pactorForm ? (pactorForm->cFormType == 0x41 ? pactorForm : 0) : 0;
 
     uint32_t mode;
-    buffer.ReadWord(mode);
+    arStream.ReadWord(mode);
     state->FieldAt<uint32_t>(0xb0) = mode;
-    buffer.ReadWord(state->FieldAt<uint32_t>(0xb4));
+    arStream.ReadWord(state->FieldAt<uint32_t>(0xb4));
 
     Form* owner = state->FieldAt<Form*>(0x90);
     if (owner)
@@ -1648,12 +1648,12 @@ void init_bhkConvert_vHk2BSScaleSC_MovementPlannerAgentWarp()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementPlannerAgentWarp
 
 // @f4 0x142be54e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -268,7 +268,7 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<bool>(hkbSyncVaria
 }   // namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_bool
 
 // @f4 0x1418d2620  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:85
-bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_float(const float* value)
+bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_float(const float* member)
 {
-    return 0.0f != *value;
+    return 0.0f != *member;
 }

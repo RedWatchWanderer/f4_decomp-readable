@@ -8,10 +8,10 @@
 
 void hkSkinBinding_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkSkinBinding(void* apThis)
+void finishLoadedObjecthkSkinBinding(void* p)
 {
-	if (apThis)
-		hkSkinBinding_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkSkinBinding_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df0e30  Havok/common/geometryutilities/classes/reflections/hkSkinBindingReflection.cpp:79

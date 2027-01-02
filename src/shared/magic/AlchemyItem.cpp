@@ -1851,12 +1851,12 @@ bool MagicItem_Data_IsFlagSet(MagicItem::Data* self, uint32_t aiFlag)
 
 // @f4 0x14006af90  shared/magic/MagicItem.h:172
 // src: PDB 1.10.155 name MagicItem::IsFlagSet; description (ours): bounds-checked lookup of one of 32 virtual property flags.
-bool MagicItem_IsFlagSet(void *object, uint32_t index) {
+bool MagicItem_IsFlagSet(void *object, uint32_t aiFlag) {
   typedef const uint8_t *(*Query)(void *);
   const uint8_t *property = reinterpret_cast<Query>(
       (*static_cast<void ***>(object))[128])(object);
-  if (index < 32 &&
-      (*reinterpret_cast<const uint32_t *>(property + 4) & (1u << index)))
+  if (aiFlag < 32 &&
+      (*reinterpret_cast<const uint32_t *>(property + 4) & (1u << aiFlag)))
     return true;
   return false;
 }
@@ -2578,9 +2578,9 @@ bool TESForm_SetFormEditorID()
 
 // @f4 0x14006b430  shared/formcomponents/TESForm.h:474
 // Stores a byte flag in the object's field at offset 0x1A.
-void TESForm_SetFormType(TESForm* object, uint8_t value)
+void TESForm_SetFormType(TESForm* object, uint8_t aType)
 {
-    object->cFormType = value;
+    object->cFormType = aType;
 }
 
 // @f4 0x14006b440  shared/formcomponents/BGSModelMaterialSwap.h:61

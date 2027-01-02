@@ -221,7 +221,7 @@ public:
 	int getIndex(const Vertex* vertex) const;
 	int getPlaneIndex(const Triangle* triangle) const;
 
-	hkSimdFloat32 getMaxWidth() const;
+	hkSimdFloat32 getMinWidth() const;
 	void getWidthBounds(hkSimdFloat32& minWidth, hkSimdFloat32& maxWidth) const;
 
 	hkgpConvexHullImpl* m_data;
@@ -585,7 +585,7 @@ float hkgpConvexHull::collapseEdges(const float tolerance, int maxNumVertices)
 		return 0.0f;
 	}
 
-	hkSimdFloat32 maxError = getMaxWidth() * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
+	hkSimdFloat32 maxError = getMinWidth() * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
 	maxError.setMin(hkSimdFloat32::fromFloat(tolerance), maxError);
 
 	const int numVertices = getNumVertices();
@@ -868,7 +868,7 @@ hkgpConvexHull::Vertex* hkgpConvexHull::getVertex(const Triangle* triangle, int 
 }
 
 // @f4-second-body 0x141819940
-hkSimdFloat32 hkgpConvexHull::getMaxWidth() const
+hkSimdFloat32 hkgpConvexHull::getMinWidth() const
 {
 	hkSimdFloat32 minWidth;
 	hkSimdFloat32 maxWidth;

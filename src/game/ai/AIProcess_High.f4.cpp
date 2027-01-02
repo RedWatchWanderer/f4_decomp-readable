@@ -605,9 +605,9 @@ public:
     virtual void HolderSlot09(); virtual void HolderSlot10(); virtual void HolderSlot11(); virtual void HolderSlot12();
     virtual void HolderSlot13(); virtual void HolderSlot14(); virtual void HolderSlot15(); virtual void HolderSlot16();
     virtual void HolderSlot17(); virtual void HolderSlot18(); virtual void HolderSlot19();
-    virtual bool GetGraphVariableImplInt(const BSFixedString& arName, int& ariValue) const; // slot 20
+    virtual bool GetGraphVariableImpl(const BSFixedString& arName, int& ariValue) const; // slot 20
 
-    bool GetGraphVariableInt(const BSFixedString& arName, int& ariValue) const { return GetGraphVariableImplInt(arName, ariValue); }
+    bool GetGraphVariableInt(const BSFixedString& arName, int& ariValue) const { return GetGraphVariableImpl(arName, ariValue); }
 };
 
 class TESObjectREFR : public TESForm,
@@ -730,7 +730,7 @@ public:
     }
     virtual ~BGSActionData() {}
     virtual BGSActionData* CreateCopy() const;
-    virtual bool DoIt() = 0;
+    virtual bool DoIt();
 };
 
 class TESActionData : public BGSActionData
@@ -1324,9 +1324,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -1355,9 +1355,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, Actor *source, BGSAction *action,
@@ -3446,7 +3446,7 @@ public:
     virtual void vs33();
     virtual void vs34();
     virtual void vs35();
-    virtual int GetSitSleepState() const;
+    virtual int DoGetSitSleepState() const;
     uint32_t uiFlags1;          // 08
     uint32_t uiReanimating : 1; // 0c
     uint32_t nWeaponState : 3;
@@ -3628,7 +3628,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             bool bweaponDrawn = pactor->GetWeaponState() >= kDrawn;
             WeaponDrawnFunctor kFunctor(pactor, bweaponDrawn);
             ForEachEquippedWeapon(kFunctor);
-            int estate = pactor->GetSitSleepState();
+            int estate = pactor->DoGetSitSleepState();
             if ((unsigned int)(estate - 1) <= 3 || (unsigned int)(estate - 5) <= 3) {
                 NiPointer<TESObjectREFR> spInteraction;
                 GetSmartPointer(pactor->GetInteractionHandle(), spInteraction);
@@ -5801,9 +5801,9 @@ protected:
 
 public:
     virtual ~ActionInput() throw();
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     TESObjectREFR* spRef;
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
@@ -5832,9 +5832,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
     TESActionData(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target,
@@ -6904,7 +6904,7 @@ public:
     virtual void GetPathingOrientAtEndTolerance();
     virtual void GetWorldLocation();
     virtual void IsSpherical();
-    virtual ObjectRefHandle GetRef() const;
+    virtual ObjectRefHandle GetAsRef() const;
 };
 
 // src: PC_PDB_2019 (PackageLocation)
@@ -7025,7 +7025,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
             IAIWorldLocation* pLoc = pPackage->pPackLoc->AllocateLocation(locContext);
 
 
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetRef());
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetAsRef());
             if (spref) {
                 BSPathingLocation searchStart = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(spref.m_pObject);
                 if (searchStart.spCell && searchStart.spCell->QLoaded()) {
@@ -7093,7 +7093,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
                     IAIWorldLocation* pLoc = pPackage->pPackLoc->AllocateLocation(locContext);
 
 
-                    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetRef());
+                    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(pLoc->GetAsRef());
                     if (spref) {
                         if (spref->pBaseObject != pXMarker)
                             spRequest->SetGoalRadius(spref->fMarkerRadius);
@@ -8595,8 +8595,8 @@ extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class BGSSaveLoadGame {
 public:
   char pad00[0x360];
-  unsigned int uiFlags;
-  bool TestFlag(unsigned int auiBit) const { return (uiFlags >> auiBit) & 1; }
+  unsigned int iGlobalFlags;
+  bool TestFlag(unsigned int auiBit) const { return (iGlobalFlags >> auiBit) & 1; }
 };
 extern BGSSaveLoadGame *pSaveLoadGame;
 
@@ -9174,22 +9174,22 @@ inline void FindActorEyeObject(Actor *actor, NiPointer<NiAVObject> &eye) {
 
 namespace {
 // src: PC_PDB_2019 0x140e62b60
-void OnNewHeadTrackTarget(HighProcessData &data,
+void OnNewHeadTrackTarget(HighProcessData &arData,
                                  MiddleHighProcessData &arMHData,
                                  Actor *apActor,
                                  BSFaceGenAnimationData *apFaceAnimData) {
   RefHandle hnewTarget = BSUntypedPointerHandle_21_5_hNull;
   for (int i = 5; i >= 0 && hnewTarget.value == BSUntypedPointerHandle_21_5_hNull.value; --i) {
-    if (data.HeadTrackingTargetFlags[i])
-      hnewTarget = data.HeadTrackingTargets[i];
+    if (arData.HeadTrackingTargetFlags[i])
+      hnewTarget = arData.HeadTrackingTargets[i];
   }
   if (apActor == TESObjectREFR_pPlayerRefr && !pPlayer->IsThirdPerson() &&
       hnewTarget.value != BSTSingletonSDMBase_pinstanceS_MenuTopicManager->target.value)
     hnewTarget = BSUntypedPointerHandle_21_5_hNull;
-  if (data.hLastTarget.value == hnewTarget.value)
+  if (arData.hLastTarget.value == hnewTarget.value)
     return;
-  data.bForceRotate = false;
-  data.hLastTarget = hnewTarget;
+  arData.bForceRotate = false;
+  arData.hLastTarget = hnewTarget;
   NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(hnewTarget,
@@ -9197,7 +9197,7 @@ void OnNewHeadTrackTarget(HighProcessData &data,
   NiPointer<NiAVObject> speyeTarget;
   if (spref.ptr) {
     NiPoint3 position;
-    data.HeadTrackTargetOffset = spref.ptr->GetLookingAtLocation(position);
+    arData.HeadTrackTargetOffset = spref.ptr->GetLookingAtLocation(position);
     Actor *actor =
         spref.ptr->formType == 65 ? static_cast<Actor *>(spref.ptr) : 0;
     if (actor == pPlayer && !pPlayer->IsThirdPerson())
@@ -9205,12 +9205,12 @@ void OnNewHeadTrackTarget(HighProcessData &data,
     else
       FindActorEyeObject(actor, speyeTarget);
   }
-  data.fHeadTrackTargetOffsetTimer = 0;
-  data.fHeadTrackHoldOffsetHoldTimer = fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
+  arData.fHeadTrackTargetOffsetTimer = 0;
+  arData.fHeadTrackHoldOffsetHoldTimer = fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
   if (apActor->TestFlag(31))
-    UpdateEyeTrackingTarget(data, apActor, speyeTarget.ptr, apFaceAnimData);
+    UpdateEyeTrackingTarget(arData, apActor, speyeTarget.ptr, apFaceAnimData);
   else
-    UpdateEyeTrackingTarget(data, apActor, 0, apFaceAnimData);
+    UpdateEyeTrackingTarget(arData, apActor, 0, apFaceAnimData);
   PendingHeadTrackQueue_AddPending(0.4f, apActor, &arMHData, NiPoint3_ZERO);
 }
 }
@@ -9633,8 +9633,8 @@ namespace
 
 // @f4 0x140e657f0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_AIProcess_High_lambda_6e130bc2_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140e657f0
+// src: reasoned; PC_PDB_2019 0x140e657f0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();

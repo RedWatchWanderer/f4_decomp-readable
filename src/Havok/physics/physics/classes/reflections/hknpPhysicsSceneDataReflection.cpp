@@ -16,10 +16,10 @@
 
 void hknpPhysicsSceneData_ctor(void* apThis);
 
-void finishLoadedObjecthknpPhysicsSceneData(void* apThis)
+void finishLoadedObjecthknpPhysicsSceneData(void* p)
 {
-	if (apThis)
-		hknpPhysicsSceneData_ctor(apThis);
+	if (p)
+		hknpPhysicsSceneData_ctor(p);
 }
 
 // @f4 0x141e06e90  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:79
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthknpPhysicsSceneData(hknpPhysicsSceneData* p)
 
 // @f4 0x141e06ea0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:83
 namespace ns_getVtablehknpPhysicsSceneData {
-// addr: 0x141de5db0
+// addr: 0x141e06ea0
 // src: reasoned from disassembly of hkGeometry construction
 
 
@@ -141,14 +141,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpRefWorldCinfo_operator_delete(GameObject* object, uint64_t index)
+void hknpRefWorldCinfo_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141e07000

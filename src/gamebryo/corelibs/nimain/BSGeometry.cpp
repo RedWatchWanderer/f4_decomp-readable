@@ -230,7 +230,7 @@ public:
     virtual void IsNiControllerManager();
     virtual void UpdateControllers();
     virtual void PerformOp();
-    virtual void SetProperty(NiObject* apProperty);
+    virtual void AttachProperty(NiObject* apProperty);
 };
 
 // src: PC_PDB_2019 0x141bb09f0
@@ -253,7 +253,7 @@ void BSGeometry::LinkObject(NiStream& kStream)
                 old->DeleteThis();
         }
     }
-    SetProperty(kStream.GetObjectFromLinkID());
+    AttachProperty(kStream.GetObjectFromLinkID());
 }
 }   // namespace ns_BSGeometry_LinkObject
 
@@ -649,17 +649,17 @@ public:
 
 extern void NiAVObject_UpdateDownwardPass(ParticleObject*, ParticleTraversal*);
 
-void BSGeometry_UpdateDownwardPass(ParticleObject* object, ParticleTraversal* traversal)
+void BSGeometry_UpdateDownwardPass(ParticleObject* object, ParticleTraversal* UpdateData)
 {
-    ++traversal->count;
-    NiAVObject_UpdateDownwardPass(object, traversal);
+    ++UpdateData->count;
+    NiAVObject_UpdateDownwardPass(object, UpdateData);
 
-    if (traversal->flags & 1)
-        object->UpdatePropertyControllers(traversal);
+    if (UpdateData->flags & 1)
+        object->UpdatePropertyControllers(UpdateData);
 
     ParticleProperty* property = object->property;
     if (property && (property->flags & (UINT64_C(1) << 62)) > 0)
-        traversal->flags |= 0x200000;
+        UpdateData->flags |= 0x200000;
 }
 
 // @f4 0x141bb0df0  gamebryo/corelibs/nimain/BSGeometry.cpp:133
@@ -1356,12 +1356,12 @@ struct HandleHolder {
 };
 
 // Stores the handle and, when present, the pointer it carries.  src: reasoned name
-void BSGeometry_SetRendererData(HandleHolder* self, void* handle)
+void BSGeometry_SetRendererData(HandleHolder* self, void* apRendererData)
 {
-    self->pRendererData = handle;
+    self->pRendererData = apRendererData;
 
-    if (handle != NULL)
-        self->uiVertexDesc = *reinterpret_cast<void**>(handle);
+    if (apRendererData != NULL)
+        self->uiVertexDesc = *reinterpret_cast<void**>(apRendererData);
 }
 
 // @f4 0x141bb1600  gamebryo/corelibs/nimain/BSGeometry.cpp:460
@@ -1536,7 +1536,7 @@ public:
     virtual void   Unk02();
     virtual void   Unk03();
     virtual void   Unk04();
-    virtual size_t Write(const void* a_data, uint32_t a_size);  // 28
+    virtual size_t DoRead(const void* a_data, uint32_t a_size);  // 28
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -1665,7 +1665,7 @@ struct Object {
 void Object::NiStreamLoadBinary_unsigned_int64(const void* value)
 {
     Stream* s = m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->Write(value, 8);
+    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 8);
 }
 
 // @f4 0x141bb17b0  gamebryo/corelibs/nimain/NiStream.inl:48

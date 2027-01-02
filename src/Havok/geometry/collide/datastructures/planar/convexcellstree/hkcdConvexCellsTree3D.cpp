@@ -1165,14 +1165,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkcdConvexCellsTree3D_operator_delete(GameObject* object, uint64_t index)
+void hkcdConvexCellsTree3D_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141fdbac0
@@ -1199,7 +1199,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
     self->size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->Free(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
+        reinterpret_cast<HeapAlloc*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(4)));
     }
     self->data = nullptr;
     self->capAndFlags = 0x80000000u;

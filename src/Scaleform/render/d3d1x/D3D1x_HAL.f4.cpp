@@ -1011,7 +1011,7 @@ namespace Scaleform
             class RenderTargetData : public RenderBuffer::RenderTargetData
             {
             public:
-                static void UpdateData(RenderBuffer* prt, ID3D11View* prtView, DepthStencilBuffer* pdsb, ID3D11View* pdsView);
+                static void UpdateData(RenderBuffer* buffer, ID3D11View* prt, DepthStencilBuffer* pdsb, ID3D11View* pdss);
 
                 ID3D11View* pRenderSurface;                 // +0x20
                 ID3D11View* pDSSurface;                     // +0x28
@@ -1612,7 +1612,7 @@ namespace Scaleform
         virtual void unknown048() = 0;
         virtual void unknown050() = 0;
         virtual void* unknown058(void* p, size_t newSize) = 0;
-        virtual void unknown060(void* p) = 0;
+        virtual void Free(void* p) = 0;
     };
 
     // The library's global heap pointer has no name in the shared map.
@@ -1631,7 +1631,7 @@ namespace Scaleform
             void Release()
             {
                 if (_InterlockedDecrement(&RefCount) == 0)
-                    Scaleform_Memory_pGlobalHeap->unknown060(this);
+                    Scaleform_Memory_pGlobalHeap->Free(this);
             }
         };
 
@@ -3256,7 +3256,7 @@ namespace Scaleform
         virtual void unknown048() = 0;
         virtual void unknown050() = 0;
         virtual void* unknown058(void* p, size_t newSize) = 0;
-        virtual void unknown060(void* p) = 0;
+        virtual void Free(void* p) = 0;
     };
 
     // The library's global heap pointer has no name in the shared map.
@@ -3324,7 +3324,7 @@ namespace Scaleform
             void Release()
             {
                 if ((AtomicOps<long>::ExchangeAdd_NoSync(&RefCount, -1) - 1) == 0)
-                    Scaleform_Memory_pGlobalHeap->unknown060(this);
+                    Scaleform_Memory_pGlobalHeap->Free(this);
             }
         };
 
@@ -3452,7 +3452,7 @@ namespace Scaleform
             void Release()
             {
                 if ((RefCount.ExchangeAdd_NoSync(-1) - 1) == 0)
-                    Scaleform_Memory_pGlobalHeap->unknown060(this);
+                    Scaleform_Memory_pGlobalHeap->Free(this);
             }
 
             AtomicInt<int> RefCount;
@@ -4245,7 +4245,7 @@ class IFace
 public:
     virtual void Method00() = 0;
     virtual void Method08() = 0;
-    virtual void Method10() = 0;
+    virtual void Release() = 0;
 };
 
 class IFacePtr
@@ -4254,7 +4254,7 @@ public:
     ~IFacePtr()
     {
         if (m_ptr)
-            m_ptr->Method10();
+            m_ptr->Release();
     }
 
 private:

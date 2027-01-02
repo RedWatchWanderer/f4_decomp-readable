@@ -1948,7 +1948,7 @@ public:
 
 class Actor : public LocalActor {
 public:
-    bool Mount(Actor* mount, bool instant);
+    bool Mount(Actor* apMount, bool abQuick);
 
     bool SeatAvailableOnMount(const Actor*) const;
     void CreateAndAssignInteraction(Actor&, BSTSmartPointer<RefrInteraction>&);
@@ -1963,13 +1963,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e0f4a0
-bool Actor::Mount(Actor* mount, bool abQuick)
+bool Actor::Mount(Actor* apMount, bool abQuick)
 {
     bool bmounted = false;
     bool seatUnavailable = false;
-    if (mount) {
+    if (apMount) {
         BSTSmartPointer<RefrInteraction> spinteraction;
-        if (!abQuick && !SeatAvailableOnMount(mount)) {
+        if (!abQuick && !SeatAvailableOnMount(apMount)) {
             bmounted = true;
             seatUnavailable = true;
         } else {
@@ -1977,11 +1977,11 @@ bool Actor::Mount(Actor* mount, bool abQuick)
             if (pCurrentProcess)
                 pCurrentProcess->SetSitSleepState(this, kWantToSit);
             if (!abQuick)
-                CreateAndAssignInteraction(*mount, spinteraction);
+                CreateAndAssignInteraction(*apMount, spinteraction);
             else
                 GetInteraction(spinteraction);
             bmounted = RefrInteraction::BeginInteraction(this, spinteraction, abQuick);
-            if (abQuick && mount->HasFlyingState()) {
+            if (abQuick && apMount->HasFlyingState()) {
                 TESWorldSpace* pworld = GetWorldspace();
                 if (pworld)
                     pworld->AddToSky(this);
@@ -1990,7 +1990,7 @@ bool Actor::Mount(Actor* mount, bool abQuick)
     }
     if (!bmounted || seatUnavailable) {
         SetFlag8(false);
-        mount->SetFlag8(false);
+        apMount->SetFlag8(false);
     }
     return bmounted;
 }
@@ -2126,7 +2126,7 @@ public:
     virtual ~RefrInteraction() {}
     virtual void QSlot1() = 0;
     virtual void QSlot2() = 0;
-    virtual int QInteractionKind() const = 0;
+    virtual int QInteractMethod() const = 0;
     virtual void QSlot4() = 0;
     virtual void QSlot5() = 0;
 
@@ -2165,7 +2165,7 @@ bool Actor::GetControllingActor(NiPointer<Actor>& arspActor)
     BSTSmartPointerRefrInteraction spInteraction;
     if (!TESObjectREFR_GetInteraction::QGetInteraction(this, spInteraction))
         arspActor = this;
-    else if (!spInteraction || spInteraction->QInteractionKind() == 1)
+    else if (!spInteraction || spInteraction->QInteractMethod() == 1)
         arspActor = this;
     else
         spInteraction->GetTargetAsActor(arspActor);
@@ -2751,7 +2751,7 @@ public:
     };
 
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetTargetActorHandle() const;   // +0x10
-    virtual INTERACT_METHOD GetInteractMethod() const;                                               // +0x18
+    virtual INTERACT_METHOD QInteractMethod() const;                                               // +0x18
 };
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount: the reference policy of the smart pointer below; only its
@@ -2796,7 +2796,7 @@ struct lambda_7d2858143696d6319ecb06ce2ba626af
     {
         BSContainer::ForEachResult result = BSContainer::Continue;
         if (spInteraction) {
-            if (spInteraction->GetInteractMethod() == RefrInteraction::kPassenger)
+            if (spInteraction->QInteractMethod() == RefrInteraction::kPassenger)
                 result = Actor_Interaction_lambda_1947092a_operator_call(pCheck, spInteraction.pObject);
         }
         return result;

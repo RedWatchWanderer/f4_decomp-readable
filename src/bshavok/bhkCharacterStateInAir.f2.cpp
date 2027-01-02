@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/bhkWorld.h"
+#include "types/hknpCharacterState.h"
+#include "types/hknpCharacterSurfaceInfo.h"
 extern "C"
 {
     extern __declspec(align(16)) const int HK_MASKTOCMP_F[64];
@@ -21,11 +24,6 @@ extern "C"
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterStateInAir
 
 
-class bhkWorld
-{
-  public:
-    const hkVector4f& GetGravity() const;
-};
 class hknpCharacterMovementUtil
 {
   public:
@@ -46,35 +44,6 @@ class hknpCharacterMovementUtil
 
 class bhkCharacterController;
 class hknpCharacterContext;
-struct hknpCharacterInput;
-struct hknpCharacterOutput;
-class hknpCharacterState : public hkReferencedObject
-{
-  public:
-    enum hknpCharacterStateType
-    {
-        HK_CHARACTER_ON_GROUND,
-        HK_CHARACTER_JUMPING,
-        HK_CHARACTER_IN_AIR,
-        HK_CHARACTER_CLIMBING,
-        HK_CHARACTER_FLYING,
-        HK_CHARACTER_USER_STATE_0,
-        HK_CHARACTER_USER_STATE_1,
-        HK_CHARACTER_USER_STATE_2,
-        HK_CHARACTER_USER_STATE_3,
-        HK_CHARACTER_USER_STATE_4,
-        HK_CHARACTER_USER_STATE_5,
-        HK_CHARACTER_MAX_STATE_ID
-    };
-    // Only slot 9 is called here. The preceding virtuals reserve the inherited slots.
-    virtual hknpCharacterStateType getType() const;
-    virtual void update(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&);
-    virtual void change(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&);
-    virtual void leaveState(hknpCharacterContext&, hknpCharacterStateType, const hknpCharacterInput&,
-                            hknpCharacterOutput&);
-    virtual void enterState(hknpCharacterContext&, hknpCharacterStateType, const hknpCharacterInput&,
-                            hknpCharacterOutput&);
-};
 class bhkCharacterState : public hknpCharacterState
 {
   public:
@@ -102,16 +71,6 @@ class hknpCharacterContext : public hkReferencedObject
     int m_numUpdatesInCurrentState;
 };
 
-struct hknpCharacterSurfaceInfo
-{
-    hkBool m_isSurfaceDynamic;
-    enum SupportedState
-    {
-    };
-    hkEnum<SupportedState, unsigned char> m_supportedState;
-    float m_surfaceDistanceExcess;
-    hkVector4f m_surfaceNormal, m_surfaceVelocity;
-};
 class hkStepInfo
 {
   public:

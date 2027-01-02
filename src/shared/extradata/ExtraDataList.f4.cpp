@@ -5819,21 +5819,21 @@ struct ExtraDataList {
     BSExtraData* GetByType(unsigned char type);
     void ExtraDataList_AddExtra(BSExtraData* extra);
     void ExtraDataList_RemoveExtra_uchar(unsigned char type);
-    void ExtraDataList_SetCell3D(NiRefObject* object);
+    void ExtraDataList_SetCell3D(NiRefObject* apObjectRoot);
 };
 
 // Sets the cell's 3D on its ExtraCell3D, adding one when missing; a null object removes it.
-void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
+void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* apObjectRoot)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x5e;
-    if (object) {
+    if (apObjectRoot) {
         ExtraCell3D* extra = static_cast<ExtraCell3D*>(GetByType(EXTRA_CELL3D));
         if (extra) {
             NiRefObject* old = extra->object;
-            if (old != object) {
-                _InterlockedIncrement(&object->m_uiRefCount);
-                extra->object = object;
+            if (old != apObjectRoot) {
+                _InterlockedIncrement(&apObjectRoot->m_uiRefCount);
+                extra->object = apObjectRoot;
                 if (old) {
                     long count = _InterlockedDecrement(&old->m_uiRefCount);
                     if (count == 0)
@@ -5841,7 +5841,7 @@ void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
                 }
             }
         } else {
-            ExtraCell3D* created = new ExtraCell3D(object);
+            ExtraCell3D* created = new ExtraCell3D(apObjectRoot);
             ExtraDataList_AddExtra(created);
         }
     } else {
@@ -8369,7 +8369,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -8380,7 +8380,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -9795,9 +9795,9 @@ public:
 extern void ExtraPoison_SetPoison(ExtraPoison *extra, void *poison);
 
 // src: RTTI ExtraPoison and the extra-data type tag.
-ExtraPoison::ExtraPoison(void *poison, uint32_t count)
-    : BSExtraData(0x3E), uiCount(count), pPoison(0) {
-  ExtraPoison_SetPoison(this, poison);
+ExtraPoison::ExtraPoison(void *apPoison, uint32_t auiCount)
+    : BSExtraData(0x3E), uiCount(auiCount), pPoison(0) {
+  ExtraPoison_SetPoison(this, apPoison);
 }
 }   // namespace ns_ExtraPoison_ctor
 

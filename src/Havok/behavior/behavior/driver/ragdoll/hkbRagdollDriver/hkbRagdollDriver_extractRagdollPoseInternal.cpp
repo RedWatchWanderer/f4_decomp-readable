@@ -87,7 +87,7 @@ public:
     virtual void isInWorld() = 0;
     virtual void clone() = 0;
     virtual void scaleBy() = 0;
-    virtual void* getRigidBody(int idx) const = 0;       // +0x38
+    virtual void* getRigidBodyOfBone(int idx) const = 0;       // +0x38
     virtual void getConstraintOfBone() = 0;
     virtual void updateConstraints() = 0;
     virtual const hkaSkeleton* getSkeleton() const = 0;  // +0x50
@@ -98,11 +98,11 @@ public:
     virtual void removeFromWorld() = 0;
     virtual void setRigidBodyDisabled() = 0;
     virtual void isRigidBodyDisabled() = 0;
-    virtual bool hasKeyframedBones() const = 0;          // +0x90
-    virtual bool isBoneKeyframed(int idx) const = 0;     // +0x98
+    virtual bool isAnyRigidBodyDisabled() const = 0;          // +0x90
+    virtual bool isBoneDisabled(int idx) const = 0;     // +0x98
     virtual void addRagdollToWorld() = 0;
     virtual void setDisabledRigidBodiesSize() = 0;
-    virtual int getNumBones() const = 0;                 // +0xb0
+    virtual int getDisabledRigidBodySize() const = 0;                 // +0xb0
 };
 
 class hkaPoseMatchingUtility
@@ -338,7 +338,7 @@ void hkbRagdollDriver::extractRagdollPoseInternal(
         hkReal scale0 = getWorldFromModel(inOut).m_scale.m_quad.m128_f32[0];
         hkQsTransformf rootTransform;
         rootTransform.setIdentity();
-        if (m_ragdollInterface->getRigidBody(0) && hkbContext_getPhysicsInterface(&context))
+        if (m_ragdollInterface->getRigidBodyOfBone(0) && hkbContext_getPhysicsInterface(&context))
         {
             m_ragdollPoseWasUsed = true;
             rootTransform = m_ragdollPoseWS[0];
@@ -366,15 +366,15 @@ void hkbRagdollDriver::extractRagdollPoseInternal(
     }
 
     hkQsTransformf* ragdollPoseMS = hkAllocateStack<hkQsTransformf>(numRagdollBones);
-    if (m_ragdollInterface && m_ragdollInterface->hasKeyframedBones() &&
+    if (m_ragdollInterface && m_ragdollInterface->isAnyRigidBodyDisabled() &&
         m_ragdollInterface->getSkeleton() && m_ragdollInterface->getSkeleton()->m_referencePose.getSize() >= numRagdollBones)
     {
         hkQsTransformf* ragdollPoseLS = hkAllocateStack<hkQsTransformf>(numRagdollBones);
         hkaSkeletonUtils::transformWorldPoseToLocalPose(numRagdollBones, m_ragdollInterface->getSkeleton()->m_parentIndices.begin(), getWorldFromModel(inOut), ragdollPoseWS, ragdollPoseLS);
-        int numBones = hkMath::min2(numRagdollBones, m_ragdollInterface->getNumBones());
+        int numBones = hkMath::min2(numRagdollBones, m_ragdollInterface->getDisabledRigidBodySize());
         for (int i = 0; i < numBones; ++i)
         {
-            if (m_ragdollInterface->isBoneKeyframed(i))
+            if (m_ragdollInterface->isBoneDisabled(i))
             {
                 ragdollPoseLS[i] = m_ragdollInterface->getSkeleton()->m_referencePose[i];
             }

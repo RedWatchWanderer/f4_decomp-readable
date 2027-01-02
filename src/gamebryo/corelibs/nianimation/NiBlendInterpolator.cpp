@@ -1339,7 +1339,7 @@ void MemoryManager_Deallocate(void*, void*, int);
 
 struct NiInterpolator {
     virtual void slot0() = 0;
-    virtual void release() = 0;
+    virtual void DeleteThis() = 0;
     volatile long m_uiRefCount;
 };
 
@@ -1376,7 +1376,7 @@ void* NiBlendInterpolator_InterpArrayItem_vector_deleting_dtor(InterpArrayItem* 
             {
                 long n = _InterlockedDecrement(&sp->m_uiRefCount);
                 if (n == 0)
-                    sp->release();
+                    sp->DeleteThis();
             }
         }
         if ((flags & 1) != 0)
@@ -1388,7 +1388,7 @@ void* NiBlendInterpolator_InterpArrayItem_vector_deleting_dtor(InterpArrayItem* 
     {
         long n = _InterlockedDecrement(&sp->m_uiRefCount);
         if (n == 0)
-            sp->release();
+            sp->DeleteThis();
     }
     if ((flags & 1) != 0)
         FreeBlock(self);

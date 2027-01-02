@@ -778,14 +778,14 @@ public:
     virtual void Unk000();
     virtual void Unk001();
     virtual void Unk002();
-    virtual void Unk003();    virtual int32_t GetValue();
+    virtual void Unk003();    virtual int32_t Tell();
 
     int64_t Scaleform_GFx_ZLibFile_LTell();
 };
 
 int64_t Scaleform_GFx_ZLibFile_LTell_Object::Scaleform_GFx_ZLibFile_LTell()
 {
-    return GetValue();
+    return Tell();
 }
 
 // @f4 0x142400350  Scaleform/gfx/GFx_ZLibFile.cpp:480

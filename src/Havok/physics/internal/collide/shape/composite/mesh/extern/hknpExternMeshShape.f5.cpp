@@ -62,7 +62,7 @@ struct hkcdSimdTree : hkBaseObject
 	hkArray<Node, hkContainerHeapAllocator> m_nodes;
 
 	template <typename QUERY>
-	void aabbCast(const hkcdRay& ray, const hkVector4f& aabbHalfExtents, QUERY& query, bool stopAtFirstHit, unsigned int root) const;
+	void aabbCast(const hkcdRay& ray, const hkVector4f& halfExtents, QUERY& query, bool stopAtFirstHit, unsigned int root) const;
 };
 
 namespace hkcdSimdTreeUtils
@@ -430,8 +430,8 @@ public:
 	virtual void pad2();
 	virtual void pad3();
 	virtual void pad4();
-	virtual void getTriangle(hkUint32 key, hkVector4f* vertsOut) const;
-	virtual hkUint16 getShapeTag(hkUint32 key) const;
+	virtual void getTriangleVertices(hkUint32 key, hkVector4f* vertsOut) const;
+	virtual hkUint16 getTriangleShapeTag(hkUint32 key) const;
 };
 
 class hknpExternMeshShape : public hknpShape
@@ -472,7 +472,7 @@ namespace hknpExternMeshShapeInternals
 		{
 			hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.append(leafKey, m_targetShape->getNumShapeKeyBits());
 			hkVector4f verts[3];
-			m_targetShape->m_geometry->getTriangle(leafKey, verts);
+			m_targetShape->m_geometry->getTriangleVertices(leafKey, verts);
 			verts[0].setInt24W(0);
 			verts[2].setInt24W(2);
 			verts[1].setInt24W(1);
@@ -488,7 +488,7 @@ namespace hknpExternMeshShapeInternals
 			hknpQueryFilterData filterData = *m_targetShapeFilterData;
 			if (m_queryContext->m_shapeTagCodec != 0)
 			{
-				hkUint16 shapeTag = m_targetShape->m_geometry->getShapeTag(leafKey);
+				hkUint16 shapeTag = m_targetShape->m_geometry->getTriangleShapeTag(leafKey);
 				m_targetShapeTagCodec->decode(
 					shapeTag,
 					hknpCollisionQueryType::SHAPE_CAST,
@@ -542,13 +542,13 @@ namespace hknpExternMeshShapeInternals
 template <>
 void hkcdSimdTree::aabbCast<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled>(
 	const hkcdRay& ray,
-	const hkVector4f& aabbHalfExtents,
+	const hkVector4f& halfExtents,
 	hknpExternMeshShapeInternals::ShapeCastQueryUnscaled& query,
 	bool stopAtFirstHit,
 	unsigned int root) const
 {
 	const hkVector4f maxFloat = hkVector4f::getConstant<HK_QUADREAL_MAX>();
-	TransposedPoint halfExtentsT(aabbHalfExtents);
+	TransposedPoint halfExtentsT(halfExtents);
 	TransposedPoint orgT(ray.m_origin);
 	TransposedPoint invDirT(ray.m_invDirection);
 	hkUint32 buffer[UNARY_STACK_SIZE];

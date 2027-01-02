@@ -147,7 +147,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -219,7 +219,7 @@ bool BGSReferenceEffect::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -423,9 +423,9 @@ void BGSReferenceEffect::Data::LoadFrom(const BSStreamer::ScrapStreamer& arStrea
 
 // @f4 0x14038dae0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSReferenceEffect_lambda_4a57735c_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSReferenceEffect_lambda_4a57735c_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

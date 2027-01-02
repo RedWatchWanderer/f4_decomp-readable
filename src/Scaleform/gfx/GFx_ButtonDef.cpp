@@ -11,23 +11,23 @@
 // @f4 0x14231e1d0  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
 // @f4 0x14231e210  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef_2(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef_2(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 

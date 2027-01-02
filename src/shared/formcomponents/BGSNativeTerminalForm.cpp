@@ -101,7 +101,7 @@ void BGSNativeTerminalForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
 namespace ns_BGSNativeTerminalForm_CopyComponent_TESForm {
 struct BaseFormComponent {
     virtual void Initialize();
-    virtual uint32_t GetComponentType() const;
+    virtual uint32_t GetFormComponentType() const;
 };
 
 class BGSTerminal;
@@ -113,8 +113,8 @@ struct BGSNativeTerminalForm : BaseFormComponent {
 void BGSNativeTerminalForm::BGSNativeTerminalForm_CopyComponent_TESForm(const BaseFormComponent* apCopyFC)
 {
     if (apCopyFC) {
-        const uint32_t sourceType = apCopyFC->GetComponentType();
-        if (sourceType == GetComponentType())
+        const uint32_t sourceType = apCopyFC->GetFormComponentType();
+        if (sourceType == GetFormComponentType())
             pTerminal = static_cast<const BGSNativeTerminalForm*>(apCopyFC)->pTerminal;
     }
 }

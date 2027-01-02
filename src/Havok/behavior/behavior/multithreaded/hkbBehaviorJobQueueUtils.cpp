@@ -115,4 +115,4 @@ hkJobQueue::JobPopFuncResult hkbBehaviorJobQueueUtils::popBehaviorJob(hkJobQueue
 
 // @f4 0x141e1a940  Havok/behavior/behavior/multithreaded/hkbBehaviorJobQueueUtils.cpp:33
 // Same code as 0x142302720 (matched). Original: hkbBehaviorJobQueueUtils::finishBehaviorJob
-int hkbBehaviorJobQueueUtils_finishBehaviorJob(void* self) { return hkJobQueue_JobCreationStatus::NO_JOB_CREATED; }
+int hkbBehaviorJobQueueUtils_finishBehaviorJob(void* jobQueue) { return hkJobQueue_JobCreationStatus::NO_JOB_CREATED; }

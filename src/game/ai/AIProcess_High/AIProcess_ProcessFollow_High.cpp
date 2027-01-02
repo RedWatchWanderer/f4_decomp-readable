@@ -395,12 +395,12 @@ extern void* operator_new(unsigned __int64 aSize);
 class IMovementParameters : public PathingRefCounted {
 public:
     virtual ~IMovementParameters();
-    virtual void unresolved_vfunc_1();
-    virtual void unresolved_vfunc_2();
-    virtual void unresolved_vfunc_3();
-    virtual void unresolved_vfunc_4();
+    virtual void GetMaxSpeed();
+    virtual void GetAcceleration();
+    virtual void GetDeceleration();
+    virtual void GetAngleAcceleration();
     virtual void unresolved_vfunc_5();
-    virtual unsigned int GetClassTypeV() const;
+    virtual unsigned int GetType() const;
 
     void* operator new(size_t aSize) { return operator_new(aSize); }
     void operator delete(void*);
@@ -419,7 +419,7 @@ public:
         fAngleAcceleration = afAngleAcceleration;
     }
     virtual ~MovementParameters();
-    virtual unsigned int GetClassTypeV() const;
+    virtual unsigned int GetType() const;
 
     void Set(float afSpeed, float afAcceleration, float afDeceleration, const NiPoint3& aAngular, float afAngleAcceleration)
     {
@@ -932,7 +932,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
         float fnormalSpeed = IMovementState_NormalizeSpeed(apActor, fspeed);
         if (sppathRequest) {
             BSTSmartPointer<IMovementParameters> spparameters(sppathRequest->spDefaultParameters);
-            if (spparameters && spparameters->GetClassTypeV() == MovementParameters_GetClassType()) {
+            if (spparameters && spparameters->GetType() == MovementParameters_GetClassType()) {
                 static_cast<MovementParameters*>(spparameters.pObject)->Set(fnormalSpeed, Actor_GetNormalizedAcceleration(apActor), Actor_GetNormalizedDeceleration(apActor), DefaultRotationSpeedMultS_AIProcess_High, Actor_GetNormalizedAngleAcceleration(apActor));
             } else {
                 BSTSmartPointer<MovementParameters> spnewParameters(

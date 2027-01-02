@@ -43,7 +43,7 @@ struct PointerPair {
 };
 
 // src: reasoned name (two-pointer pair constructor)
-PointerPair::PointerPair(void* a_first, void* a_second) : first(a_first), second(a_second)
+PointerPair::PointerPair(void* _ArHandle, void* _Pres) : first(_ArHandle), second(_Pres)
 {
 }
 
@@ -162,23 +162,23 @@ static inline void SetAtAndGrow2(NiTObjectArray_NiPointer_NiAVObject* arr, unsig
     NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(arr, idx, (void*)&val);
 }
 
-void BSParticleSystemManager_AttachChild(BSParticleSystemManager* apArg1, Object* apArg2)
+void BSParticleSystemManager_AttachChild(BSParticleSystemManager* apArg1, Object* apChild)
 {
     BSReadWriteLock_LockForWrite(ParticleSystemManagerLock);
-    if (apArg2 != 0)
+    if (apChild != 0)
     {
-        if (apArg2->GetRTTI() == BSMasterParticleSystem_ms_RTTI)
+        if (apChild->GetRTTI() == BSMasterParticleSystem_ms_RTTI)
         {
-            unsigned int uimasterPSysIndex = apArg2->m170;
+            unsigned int uimasterPSysIndex = apChild->m170;
             if (uimasterPSysIndex != (unsigned int)-1)
             {
-                NiAVObject_AttachParent(apArg2, apArg1);
-                void* tmp = apArg2;
-                _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
+                NiAVObject_AttachParent(apChild, apArg1);
+                void* tmp = apChild;
+                _InterlockedIncrement((long*)&apChild->m_uiRefCount);
                 SetAtAndGrow2(&apArg1->m_kChildren, uimasterPSysIndex, tmp);
-                if (_InterlockedDecrement((long*)&apArg2->m_uiRefCount) == 0)
+                if (_InterlockedDecrement((long*)&apChild->m_uiRefCount) == 0)
                 {
-                    apArg2->DeleteThis();
+                    apChild->DeleteThis();
                 }
             }
         }
@@ -1213,7 +1213,7 @@ extern unsigned char ParticleSystemManagerLock[];
 void BSReadWriteLock_LockForRead(__int64);
 void BSReadWriteLock_UnlockRead(__int64);
 
-void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsigned int value)
+void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsigned int auiIndex)
 {
     __int64 ptr;
     __int64 value4;
@@ -1223,8 +1223,8 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsign
     BSReadWriteLock_LockForRead((__int64)ParticleSystemManagerLock);
     unsigned int kChildren_m_usMaxSize = *&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_usMaxSize;
     __int64 value3 = 0;
-    if ((unsigned int)(__int64)value < kChildren_m_usMaxSize) {
-        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_pBase + (__int64)value * 8);
+    if ((unsigned int)(__int64)auiIndex < kChildren_m_usMaxSize) {
+        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_pBase + (__int64)auiIndex * 8);
     }
     BSReadWriteLock_UnlockRead((__int64)ParticleSystemManagerLock);
     if (value3 != 0) {
@@ -2009,12 +2009,12 @@ void BSParticleSystemManager_QueuedMPSPtrArray::BSTArray_BSParticleSystemManager
 // @f4 0x141cd7150  bscore/bstarrayalg.h:114
 void BSParticleSystemManager_QueuedMPS_dtor(void*, void*);
 
-int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* apArg1, void* apArg2)
+int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* apArg1, void* apThing)
 {
-    if (apArg2 != 0)
+    if (apThing != 0)
     {
-        BSParticleSystemManager_QueuedMPS_dtor(apArg2, apArg2);
-        operator delete(apArg2);
+        BSParticleSystemManager_QueuedMPS_dtor(apThing, apThing);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -2334,18 +2334,18 @@ namespace ns_BSTArray_MoveItems_BSParticleSystemManager { struct QueuedMPS; }   
 template void BSTArray<ns_BSTArray_MoveItems_BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141cd75a0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSParticleSystemManager(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSParticleSystemManager(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x141cd7600  bsmain/BSParticleSystemManager.h:81

@@ -91,11 +91,11 @@ struct Cls_1401421a0 {
     void* pMenuDispObject;
 };
 
-extern "C" void BGSMenuDisplayObject_InitComponent(Cls_1401421a0* self, void* form)
+extern "C" void BGSMenuDisplayObject_InitComponent(Cls_1401421a0* self, void* apOwner)
 {
     uint32_t uitempint = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
     if (uitempint != 0) {
-        void* file = TESForm_GetFile(form, -1);
+        void* file = TESForm_GetFile(apOwner, -1);
         TESForm_AddCompileIndex(&uitempint, file);
         void* pform = TESForm_GetFormByNumericID(uitempint);
         if (pform != nullptr) {
@@ -205,10 +205,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMenuDisplayObject_lambda_3864a182_operator_call(const uint32_t& key, void* const& item)
+bool BGSMenuDisplayObject_lambda_3864a182_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }

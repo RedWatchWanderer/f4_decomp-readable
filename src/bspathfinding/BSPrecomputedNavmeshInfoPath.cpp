@@ -546,15 +546,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 void BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(Array* array, uint32_t* scratch);
 
 // Empties the array: runs BSTArray_ForEach_BSPrecomputedNavmeshInfoPath on it, then frees the block when asked and sets the size to 0.
-void ClearArray_BSNavmeshInfo(Array* array, bool abFreeMemory)
+void ClearArray_BSNavmeshInfo(Array* arArray, bool abFreeMemory)
 {
     uint32_t scratch;
-    BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(array, &scratch);
-    if (array->data) {
+    BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(arArray, &scratch);
+    if (arArray->data) {
         if (abFreeMemory) {
-            array->Deallocate();
+            arArray->Deallocate();
         }
-        array->size = 0;
+        arArray->size = 0;
     }
 }
 }   // namespace ns_ClearArray_BSNavmeshInfo
@@ -1676,14 +1676,14 @@ public:
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void WriteCount(uint32_t count);
+    virtual void DoWrite(uint32_t count);
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
     virtual void Unknown09();
     virtual void Unknown10();
-    virtual void WriteId(uint32_t id);
+    virtual void DoWriteNumericID(uint32_t id);
 
     bool BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath_2(const ItemArray& items);
 };
@@ -1692,14 +1692,14 @@ public:
 bool BSPathingStreamWrite::BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath_2(const ItemArray& arVal)
 {
     uint32_t isize = arVal.size;
-    WriteCount(isize);
+    DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i) {
         IdentifiedItem* item = arVal[i];
         uint32_t id = 0;
         if (item) {
             id = item->id;
         }
-        WriteId(id);
+        DoWriteNumericID(id);
     }
     return true;
 }

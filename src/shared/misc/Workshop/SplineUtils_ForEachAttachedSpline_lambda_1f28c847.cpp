@@ -199,7 +199,7 @@ extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   
 class ExtraDataList : public BSIntrusiveRefCounted
 {
 public:
-    BaseExtraList list;
+    BaseExtraList ExtraData;
     BSReadWriteLock lock;
     // src: PC_PDB_2019 0x140227430, 0x140227500: visits the links of the power links extra data
     template <class Functor>
@@ -281,7 +281,7 @@ inline void ExtraDataList::ForEachPowerLink(SplineUtils::FindOtherEndpointFunc& 
 {
     BSReadWriteLock* guard = &lock;
     guard->LockForRead();
-    ExtraPowerLinks* extra = static_cast<ExtraPowerLinks*>(list.GetExtraData(0xd0));
+    ExtraPowerLinks* extra = static_cast<ExtraPowerLinks*>(ExtraData.GetExtraData(0xd0));
     if (guard)
         guard->UnlockRead();
     if (!extra)

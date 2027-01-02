@@ -2595,7 +2595,7 @@ public:
     BGSWorldLocation WorldLoc;    // 0x00
     ActorHandle hActor;           // 0x18
     TYPE eType;                   // 0x1c
-    AITimeStamp Time;             // 0x20
+    AITimeStamp fTimeStamp;             // 0x20
     float fRadius;                // 0x24
     unsigned int Flags;         // 0x28
 };
@@ -2660,7 +2660,7 @@ void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLo
     BSScrapArray<unsigned int> removeLocationArray;
     for (unsigned int i = 0; i < SearchLocations.size; ++i) {
         CombatSearchLocation& searchLoc = SearchLocations[i];
-        if (!(searchLoc.Time.fTimeStamp > -FLT_MAX) || searchLoc.Time.fTimeStamp >= real_7f7fffff)
+        if (!(searchLoc.fTimeStamp.fTimeStamp > -FLT_MAX) || searchLoc.fTimeStamp.fTimeStamp >= real_7f7fffff)
             continue;
         if (searchLoc.eType == aeType && searchLoc.hActor.iBits == hactor.iBits) {
             removeLocationArray.Add(i);
@@ -2669,10 +2669,10 @@ void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLo
             if (searchLoc.WorldLoc.GetModifiedDistanceSquared(arLocation, NiPoint3(1.0f, 1.0f, 0.25f)) >= fMaxDistance * fMaxDistance)
                 continue;
             float fScore;
-            if (!(searchLoc.Time.fTimeStamp > -FLT_MAX) || searchLoc.Time.fTimeStamp >= real_7f7fffff)
+            if (!(searchLoc.fTimeStamp.fTimeStamp > -FLT_MAX) || searchLoc.fTimeStamp.fTimeStamp >= real_7f7fffff)
                 fScore = -1.0f;
             else
-                fScore = pCombatSearchLocationScoreArray[searchLoc.eType]->uValue.f - (AITimer_fTimer - searchLoc.Time.fTimeStamp);
+                fScore = pCombatSearchLocationScoreArray[searchLoc.eType]->uValue.f - (AITimer_fTimer - searchLoc.fTimeStamp.fTimeStamp);
             if (fScore >= pCombatSearchLocationScoreArray[aeType]->uValue.f)
                 return;
             removeLocationArray.Add(i);
@@ -2686,7 +2686,7 @@ void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLo
     CombatSearchLocation kLocation;
     kLocation.hActor = apActor->GetActorHandle();
     kLocation.WorldLoc = arLocation;
-    kLocation.Time = kTime;
+    kLocation.fTimeStamp = kTime;
     kLocation.fRadius = afRadius;
     kLocation.eType = aeType;
     kLocation.Flags = 0;
@@ -2696,7 +2696,7 @@ void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLo
     for (unsigned int i = 0; i < removeLocationArray.size; ++i) {
         AITimeStamp kInvalid;
         kInvalid.fTimeStamp = -FLT_MAX;
-        SearchLocations[removeLocationArray[i]].Time = kInvalid;
+        SearchLocations[removeLocationArray[i]].fTimeStamp = kInvalid;
     }
 }
 }   // namespace ns_CombatGroup_AddSearchLocation
@@ -2964,7 +2964,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name guessed: frees the object when the count reaches zero
+    virtual void DeleteThis();  // name guessed: frees the object when the count reaches zero
 
     unsigned int uiRefCount;  // +08
 };
@@ -2976,7 +2976,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -3187,7 +3187,7 @@ public:
     {
         unsigned int uiCount = _InterlockedDecrement((long*)&uiRefCount);
         if (!uiCount)
-            DeleteSelf();
+            DeleteThis();
         return uiCount;
     }
 };
@@ -4619,7 +4619,7 @@ class CombatBlackboard
 {
 public:
     template <class T, class U>
-    bool HasData(const CombatBlackboardKey<BSTSet<T> >& key, const U& data);
+    bool HasData(const CombatBlackboardKey<BSTSet<T> >& arKey, const U& arData);
 
     // Get (src: PDB 1.10.155)
     ActorHandleSet* Get(const CombatBlackboardKey<ActorHandleSet>& key) const;
@@ -4630,11 +4630,11 @@ public:
 
 template <>
 bool CombatBlackboard::HasData<BSPointerHandle<Actor>, BSPointerHandle<Actor> >(
-    const CombatBlackboardKey<ActorHandleSet>& key, const BSPointerHandle<Actor>& data)
+    const CombatBlackboardKey<ActorHandleSet>& arKey, const BSPointerHandle<Actor>& arData)
 {
     BSAutoReadLock lock(&Lock);
-    ActorHandleSet* set = Get(key);
-    bool found = set && set->BSTSetBase_GetIsElement_Actor(data);
+    ActorHandleSet* set = Get(arKey);
+    bool found = set && set->BSTSetBase_GetIsElement_Actor(arData);
     return found;
 }
 }   // namespace ns_CombatBlackboard_HasData_Actor

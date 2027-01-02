@@ -172,7 +172,7 @@ class hknpVehicleInstance;
 class hknpVehicleDefaultAerodynamics : public hknpVehicleAerodynamics
 {
 public:
-    virtual float calcAerodynamicDrag(float forwardSpeed) const;
+    virtual float calcAerodynamicDrag(float forwardVelocity) const;
 
 private:
     float m_airDensity;
@@ -182,9 +182,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x141f959f0
-float hknpVehicleDefaultAerodynamics::calcAerodynamicDrag(float forwardSpeed) const
+float hknpVehicleDefaultAerodynamics::calcAerodynamicDrag(float forwardVelocity) const
 {
-    return (-0.5f * m_airDensity * m_dragCoefficient * m_frontalArea) * hkMath::fabs(forwardSpeed) * forwardSpeed;
+    return (-0.5f * m_airDensity * m_dragCoefficient * m_frontalArea) * hkMath::fabs(forwardVelocity) * forwardVelocity;
 }
 
 // @f4 0x141f95a30  Havok/physics/physics/extensions/vehicle/aerodynamics/default/hknpVehicleDefaultAerodynamics.cpp:31
@@ -199,9 +199,9 @@ struct RatioSource
     float m_liftCoefficient;
 };
 
-float hknpVehicleDefaultAerodynamics_calcAerodynamicLift(const RatioSource* self, float x)
+float hknpVehicleDefaultAerodynamics_calcAerodynamicLift(const RatioSource* self, float forwardVelocity)
 {
-    return self->m_airDensity * 0.5f * self->m_liftCoefficient * self->m_frontalArea * x * x;
+    return self->m_airDensity * 0.5f * self->m_liftCoefficient * self->m_frontalArea * forwardVelocity * forwardVelocity;
 }
 
 // @f4 0x141f95a50  Havok/physics/physics/extensions/vehicle/aerodynamics/hknpVehicleAerodynamics.h:48

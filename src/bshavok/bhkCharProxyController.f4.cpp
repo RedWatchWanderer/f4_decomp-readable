@@ -69,9 +69,9 @@ class bhkCharacterController {
 public:
   virtual ~bhkCharacterController();
   virtual void DeleteThis(); virtual void GetRTTI(); virtual void Unk03(); virtual void Unk04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void SetSceneGraphObject(); virtual void UpdateWorldData(); virtual void Initialize(); virtual void Convert(); virtual void LockMotionImpl(); virtual void CreateInstance(); virtual void AddToWorld(); virtual void RemoveFromWorld(); virtual void SetCollisionFilterInfo(); virtual void GetKeepDistanceImpl(); virtual void InitPhysicsSystemImpl(); virtual void GetPositionImpl(); virtual void SetPositionImpl(); virtual void GetPredictedPositionImpl(); virtual void ClearPreviousStepCachedDataImpl(); virtual void GetTransformImpl(); virtual void SetTransformImpl(); virtual void GetLinearVelocityImpl(); virtual void SetLinearVelocityImpl(); virtual void CheckPenetrationImpl(); virtual void IntegrateStepImpl(); virtual void FinishMoveImpl(); virtual void CheckSupportImpl(); virtual void SetWorldImpl();
-  virtual bhkWorld *GetbhkWorldImpl() const;
+  virtual bhkWorld *GetWorldImpl() const;
   virtual hknpBodyId GetBodyIdImpl() const;
-  bhkWorld *GetbhkWorld() const { return GetbhkWorldImpl(); }
+  bhkWorld *GetbhkWorld() const { return GetWorldImpl(); }
   hknpBodyId GetBodyId() const { return GetBodyIdImpl(); }
   char pad08[0x448];
 };
@@ -904,7 +904,7 @@ public:
     virtual void GetTransformImpl();
     virtual void SetTransformImpl();
     virtual void Unk1c8();
-    virtual void GetLinearVelocityImpl(hkVector4f& arVelocity) const;
+    virtual void SetLinearVelocityImpl(hkVector4f& arVelocity) const;
     virtual bool IntegrateStepImpl(Unknown_ReleaseArray* apDeferredReleaseColObjs);
 
     uint64_t unk008;
@@ -1066,7 +1066,7 @@ public:
 // defers them.  src: PC_PDB_2019 0x141dc5ca0
 bool bhkCharProxyController::IntegrateStepImpl(Unknown_ReleaseArray* apDeferredReleaseColObjs)
 {
-    GetLinearVelocityImpl(OutVelocity);
+    SetLinearVelocityImpl(OutVelocity);
     hknpCharacterProxy* proxy = Proxy.spProxyNP;
     __m128 squared = _mm_mul_ps(OutVelocity.m_quad, OutVelocity.m_quad);
     __m128 xySum = _mm_add_ps(_mm_shuffle_ps(squared, squared, _MM_SHUFFLE(1, 1, 1, 1)), _mm_shuffle_ps(squared, squared, _MM_SHUFFLE(0, 0, 0, 0)));

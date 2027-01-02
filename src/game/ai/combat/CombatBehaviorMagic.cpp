@@ -48,10 +48,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorMagic_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorMagic_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -65,25 +65,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorMagic_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorMagic_lambda_3763db3e_operator_call(void **arEntry);
 };
 
-bool HolderStub::CombatBehaviorMagic_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatBehaviorMagic_lambda_3763db3e_operator_call(void **arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = arEntry;
 
     return *this->slot == 0;
 }
 
 // @f4 0x14115e720  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorMagic_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorMagic_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -524,7 +524,7 @@ public:
     virtual void CheckStopCast();
     virtual void CalcCastMagicChance();
     virtual void CalcMagicHoldTime();
-    virtual CombatTargetPtrProxy GetTarget(CombatController* apController) const;   // slot 10
+    virtual CombatTargetPtrProxy GetMagicTarget(CombatController* apController) const;   // slot 10
 };
 
 // src: PC_PDB_2019 (CombatBehaviorContextMagic, 32 bytes: spCaster at 0x10)
@@ -542,7 +542,7 @@ public:
 bool CombatBehaviorContextMagic::CheckDetection() const
 {
     bool bDetected = true;
-    const CombatTargetPtrProxy kTarget = spCaster->GetTarget(CombatBehaviorController_pCurrentThread->pContext->pCombatController);
+    const CombatTargetPtrProxy kTarget = spCaster->GetMagicTarget(CombatBehaviorController_pCurrentThread->pContext->pCombatController);
     CombatTargetPtr sptarget(kTarget);
     CombatController* pcombatController = CombatBehaviorController_pCurrentThread->pContext->pCombatController;
     if (sptarget.pActor)
@@ -713,7 +713,7 @@ public:
     virtual void unkVirtual05();
     virtual void unkVirtual06();
     virtual void unkVirtual07();
-    virtual bool CheckCast(CombatController* controller);       // slot 8
+    virtual bool CalcCastMagicChance(CombatController* controller);       // slot 8; original: float CalcCastMagicChance(const CombatController *) const
 };
 struct CombatBehaviorController
 {
@@ -745,7 +745,7 @@ public:
 bool CombatBehaviorContextMagic::CalcCastMagicChance() const
 {
     CombatController* controller = CombatBehaviorController_pCurrentThread->behavior->pCombatController;
-    return spCaster->CheckCast(controller);
+    return spCaster->CalcCastMagicChance(controller);
 }
 }   // namespace ns_CombatBehaviorContextMagic_CalcCastMagicChance
 
@@ -2892,10 +2892,10 @@ void CombatBehaviorStack::Deallocate()
 int BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -3365,7 +3365,7 @@ public:
     virtual void Unk00();
     virtual void GetObjectSize();
     virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
+    virtual void CreateObject(void* part);  // 03 (reasoned name)
 
     char unk08[8];
     uint32_t uiOffset;  // 10
@@ -3398,7 +3398,7 @@ LayoutData20* CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(LayoutData2
         memset(object->block, 0, memberArray->uiMemberSize);
         for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
             CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->uiOffset);
+            pmember->CreateObject(reinterpret_cast<char*>(object) + pmember->uiOffset);
         }
     }
     return object;
@@ -3500,7 +3500,7 @@ struct CombatStaticBlackboardMemberBase {
     virtual void GetObjectSize();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void Visit(void* target);
+    virtual void DestroyObject(void* target);
 
     uint64_t reserved;
     uint32_t uiOffset;
@@ -3521,7 +3521,7 @@ void CombatStaticBlackboard_dtor_CombatBehaviorContextMagic(CombatStaticBlackboa
     if (list->size) {
         for (uint32_t i = 0; i < list->size; ++i) {
             CombatStaticBlackboardMemberBase* pmember = list->data[i];
-            pmember->Visit((char*)owner + pmember->uiOffset);
+            pmember->DestroyObject((char*)owner + pmember->uiOffset);
         }
     }
 }
@@ -3875,15 +3875,15 @@ void Worker::CombatBehaviorContext_CombatBehaviorContextMagic_Abort()
 
 // @f4 0x1411633b0  game/ai/combat/CombatBehaviorTreeNode.inl:287
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Abort {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextMagic) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMagic_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Abort(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Abort(BehaviorThread* apThread)
 {
@@ -5274,7 +5274,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_LoadGame(voi
 
 // @f4 0x141164230  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextMagic {
-// addr: 0x140886780
+// addr: 0x141164230
 // src: reasoned name
 
 extern "C" {
@@ -5573,15 +5573,15 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(Owner* owner, BG
 
 // @f4 0x141164620  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCastConcentrationSpell {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorCastConcentrationSpell) in the given frame.
 void CombatBehaviorCastConcentrationSpell_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCastConcentrationSpell(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCastConcentrationSpell(BehaviorThread* apThread)
 {
@@ -5591,15 +5591,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCas
 
 // @f4 0x141164630  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorCastImmediateSpell) in the given frame.
 void CombatBehaviorCastImmediateSpell_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Update(BehaviorThread* apThread)
 {
@@ -5609,15 +5609,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmedi
 
 // @f4 0x141164640  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorPrepareDualCast) in the given frame.
 void CombatBehaviorPrepareDualCast_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_Update(BehaviorThread* apThread)
 {
@@ -5948,12 +5948,12 @@ struct NiRefObject {
     long m_uiRefCount;
 };
 
-extern char BSTSingletonSDMBase_pinstanceS_Pathing;
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x2000000];
 
 // Walks the registration table backwards, releasing every live entry.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMagic() {
-    int i = 0x1fffff;
-    TableEntry* cursor = reinterpret_cast<TableEntry*>(&BSTSingletonSDMBase_pinstanceS_Pathing);
+    int i = (1 << 21) - 1;
+    TableEntry* cursor = reinterpret_cast<TableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + sizeof(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject));
     for (; i >= 0; --i) {
         TableEntry* entry = --cursor;
         NiRefObject* object = reinterpret_cast<NiRefObject*>(entry->obj);

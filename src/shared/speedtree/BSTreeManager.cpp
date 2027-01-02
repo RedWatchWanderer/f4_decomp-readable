@@ -279,7 +279,7 @@ int CompareHeight(const NiAVObject* apOp1, const NiAVObject* apOp2)
 // @f4 0x140696110  shared/speedtree/BSTreeManager.cpp:402
 
 // Stores the incoming value into the object's field.
-void BSTreeManager::SetTreesEnabled(bool value) { bTreesEnabled = value; }
+void BSTreeManager::SetTreesEnabled(bool abEnableTrees) { bTreesEnabled = abEnableTrees; }
 
 // @f4 0x140696120  shared/speedtree/BSTreeManager.cpp:762
 namespace ns_BSTreeManager_UpdateBranchAnimations {
@@ -615,17 +615,17 @@ void ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(Sorted
 // @f4 0x1406975f0  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_NiAVObject_int(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int pivotPosition = ArrayPartitionRecursive_NiAVObject_int(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int pivotPosition = ArrayPartitionRecursive_NiAVObject_int(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivotPosition != 0) {
-            ArrayQuickSortRecursive_NiAVObject_int(range, items, low, pivotPosition - 1);
+            ArrayQuickSortRecursive_NiAVObject_int(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivotPosition >= range->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        low = pivotPosition + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 
@@ -1641,11 +1641,11 @@ namespace ns_atexit_BSTreeManager_bEnableTreeAnimations {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1670,7 +1670,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1689,11 +1688,11 @@ namespace ns_atexit_BSTreeManager_bEnableTrees {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1718,7 +1717,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1737,11 +1735,11 @@ namespace ns_atexit_BSTreeManager_bForceFullDetail {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1766,7 +1764,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1785,11 +1782,11 @@ namespace ns_atexit_BSTreeManager_bPickSkinnedTrees {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1814,7 +1811,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

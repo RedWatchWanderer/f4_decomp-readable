@@ -102,7 +102,7 @@ void hkBaseObject::finishLoadedObjecthkcdStaticTreeDefaultTreeStorage5() {}
 
 // @f4 0x141a5f890  Havok/geometry/internal/classes/reflections/InternalhkcdStaticTreeReflection.cpp:183
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage5 {
-// addr: 0x1415d7160
+// addr: 0x141a5f890
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -302,7 +302,7 @@ void finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage5()
 
 // @f4 0x141a5fa90  Havok/geometry/internal/classes/reflections/InternalhkcdStaticTreeReflection.cpp:392
 namespace ns_cleanupLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage5 {
-// addr: 0x1415d7160
+// addr: 0x141a5fa90
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -555,7 +555,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141a5fe40
 namespace ns_hkcdStaticTree_DefaultTreeStorage5_dtor {
-// addr: 0x1415d7160
+// addr: 0x141a5fe40
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -630,7 +630,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141a5ffc0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:316
 namespace ns_hkcdStaticTree_DefaultTreeStorage32_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141a5ffc0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;

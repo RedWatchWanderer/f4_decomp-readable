@@ -59,12 +59,14 @@ public:
 class NiObject {
 public:
   virtual ~NiObject();
+  virtual void DeleteThis();
   virtual const NiRTTI *GetRTTI() const;
   unsigned int uiRefCount;
 };
 
 class BSOcclusionShape : public NiObject {
 public:
+    virtual const NiRTTI* GetRTTI() const;
   BSOcclusionShape();
   NiPoint3 kCenter;
   unsigned int pad_001c;

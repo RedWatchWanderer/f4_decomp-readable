@@ -23,7 +23,7 @@ struct Container
     TaggedLink head;
 };
 
-void hkSignal_unsubscribeAll(Container* obj, uintptr_t key)
+void hkSignal_unsubscribeAll(Container* obj, uintptr_t object)
 {
     TaggedLink* incoming = &obj->head;
     Node* node = (Node*)(obj->head.m_slots & ~(uintptr_t)3);
@@ -34,7 +34,7 @@ void hkSignal_unsubscribeAll(Container* obj, uintptr_t key)
     {
         uintptr_t link = node->link.m_slots;
         Node* next = (Node*)(link & ~(uintptr_t)3);
-        if (node->key == key)
+        if (node->key == object)
         {
             if ((obj->head.m_slots & 3) != 0)
             {
@@ -138,12 +138,12 @@ struct hkSignal {
     uintptr_t m_slots;
 };
 
-TaggedNode* hkSignal_find(hkSignal* list, void* key, void* context, uint32_t flags)
+TaggedNode* hkSignal_find(hkSignal* list, void* object, void* method, uint32_t length)
 {
     TaggedNode* node = (TaggedNode*)(list->m_slots & ~(uintptr_t)3);
     while (node != nullptr) {
-        if (node->m_object == key && (node->m_next & 3) == 0) {
-            if (node->vtable->unk08(node, context, flags) != 0) {
+        if (node->m_object == object && (node->m_next & 3) == 0) {
+            if (node->vtable->unk08(node, method, length) != 0) {
                 return node;
             }
         }

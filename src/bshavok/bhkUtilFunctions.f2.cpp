@@ -288,22 +288,22 @@ public:
     virtual Node* GetObjectByName(Str_BSFixedString_dtor* name) throw();   // slot 46
 };
 
-bool GetDirectionUp_lambda_bbfe5385(void* aFunc, NiAVObject* obj, const char* apName)
+bool GetDirectionUp_lambda_bbfe5385(void* aFunc, NiAVObject* apRoot, const char* apName)
 {
     bool result = false;
-    if (obj)
+    if (apRoot)
     {
         Node* node;
         if (apName)
         {
             Str_BSFixedString_dtor tmp;
-            node = obj->GetObjectByName(BSFixedString_ctor_char(&tmp, apName));
+            node = apRoot->GetObjectByName(BSFixedString_ctor_char(&tmp, apName));
             BSFixedString_dtor(&tmp);
             if (!node)
-                node = (Node*)obj;
+                node = (Node*)apRoot;
         }
         else
-            node = (Node*)obj;
+            node = (Node*)apRoot;
         result = 0.0f < node->value;
     }
     return result;

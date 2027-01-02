@@ -544,7 +544,7 @@ extern "C" BGSKeyword* CanBePowered_pForm;
 extern "C" ActorValueInfo* CanBePoweredAV_pForm;
 extern "C" BGSKeyword* Workshop_WorkshopItemKeyword_pForm;
 
-void* ResolveType41FormFromExtraData(const void*);
+void* ExtraDataList_GetOwnerAsRef(const void*);
 
 namespace Workshop {
 class ExtraData {
@@ -561,7 +561,7 @@ bool CanProduce(TESObjectREFR& arRefr)
     bool canSupplyResources;
     bool canProduce = !ItemNeedsRepair(&arRefr);
     if (canProduce && arRefr.keywords.HasKeyword(WorkShopObject_DO_pForm, nullptr)) {
-        const TESObjectREFR* actor = static_cast<const TESObjectREFR*>(ResolveType41FormFromExtraData(arRefr.spExtraList));
+        const TESObjectREFR* actor = static_cast<const TESObjectREFR*>(ExtraDataList_GetOwnerAsRef(arRefr.spExtraList));
         canProduce = actor && !actor->IsDead(false);
     }
 
@@ -1408,7 +1408,7 @@ bool Workshop_CheckSplineIntersections(Workshop::ContextData* linker, TESObjectR
 bool Workshop_IsSplineValid(TESObjectREFR* reference);
 
 // Centres the reference between the two path points, scales it by the span length and links it.
-bool SplineUtils_UpdateSpline(Workshop::ContextData* linker, TESObjectREFR& arSpline, Path* arEndpoint0, uint32_t aLinkType0, Path* arEndpoint1,
+bool SplineUtils_UpdateSpline(Workshop::ContextData* apContext, TESObjectREFR& arSpline, Path* arEndpoint0, uint32_t aLinkType0, Path* arEndpoint1,
                    uint32_t aLinkType1)
 {
     NiPoint3 endPos0;
@@ -1430,7 +1430,7 @@ bool SplineUtils_UpdateSpline(Workshop::ContextData* linker, TESObjectREFR& arSp
     ExtraDataList_SetBendableSplineInfo(arSpline.spExtraList, 0, &fslack, &halfExtents3, 0);
     TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, &arSpline, true, 0);
     arSpline.AddChange(0x80000000);
-    return !(linker && Workshop_CheckSplineIntersections(linker, &arSpline, arEndpoint0, arEndpoint1)) && Workshop_IsSplineValid(&arSpline);
+    return !(apContext && Workshop_CheckSplineIntersections(apContext, &arSpline, arEndpoint0, arEndpoint1)) && Workshop_IsSplineValid(&arSpline);
 }
 }   // namespace ns_SplineUtils_UpdateSpline_uint
 
@@ -1476,12 +1476,12 @@ extern void* PowerUtils_PowerConnectionKeyword_pForm;
 
 struct Stage0Probe {
     virtual void Slot0();
-    virtual float GetFormComponentType(void* a);
+    virtual float GetActorValue(void* a);
 };
 
 struct Stage1Probe {
     virtual void Slot0();
-    virtual bool GetFormComponentType(void* a, void* b);
+    virtual bool HasKeyword(void* a, void* b);
 };
 
 struct ActorValue {
@@ -1503,8 +1503,8 @@ public:
 bool TESObjectREFR::PowerUtils_ItemIsPowerConnection()
 {
     ActorValue* owner = BSTSingletonImplicit_ActorValue_QInstance();
-    float v = probe_58.GetFormComponentType(owner->pWORKSHOP_POWER_CONNECTION);
-    if (v != 0.0f || probe_50.GetFormComponentType(PowerUtils_PowerConnectionKeyword_pForm, nullptr)) {
+    float v = probe_58.GetActorValue(owner->pWORKSHOP_POWER_CONNECTION);
+    if (v != 0.0f || probe_50.HasKeyword(PowerUtils_PowerConnectionKeyword_pForm, nullptr)) {
         return true;
     }
     return false;

@@ -1003,10 +1003,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BSModelDB_lambda_cd7f0ba8_ctor(PairB220* self, void* first, void* second)
+PairB220* BSModelDB_lambda_cd7f0ba8_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -1182,10 +1182,10 @@ bool BSModelDB_lambda_01b159ed_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSModelDB_lambda_3089cd02_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
+bool BSModelDB_lambda_3089cd02_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -1973,7 +1973,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
 
 // @f4 0x141c8fa40  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948 {
-// addr: 0x141c9e280
+// addr: 0x141c8fa40
 // src: reasoned name
 
 extern "C" {

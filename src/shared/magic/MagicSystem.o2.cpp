@@ -54,11 +54,11 @@ struct SharedMagicDefaults;
 extern SharedMagicDefaults* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 // description (ours): selects a default form by category and validates its form type.
-TESForm* MagicSystem_GetMagicFailureSound(uint32_t category)
+TESForm* MagicSystem_GetMagicFailureSound(uint32_t aeSpellType)
 {
     SharedMagicDefaults* defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     TESForm* const* choices = reinterpret_cast<TESForm* const*>(reinterpret_cast<const uint8_t*>(defaults) + 0x590);
-    TESForm* psoundform = choices[category == 11];
+    TESForm* psoundform = choices[aeSpellType == 11];
     if (psoundform && psoundform->cFormType == SNDR_ID)
         return psoundform;
     return 0;
@@ -84,15 +84,15 @@ float MagicSystem_GetInvisibilityMinRefraction()
 extern "C" float fMagicBallOptimalDistance_uValue_str, fMagicBallMaximumDistance_uValue_str, fMagicBoltOptimalDistance_uValue_str, fMagicBoltMaximumDistance_uValue_str;
 extern "C" float fMagicSprayOptimalDistance_uValue_str, fMagicSprayMaximumDistance_uValue_str, fMagicFogOptimalDistance_uValue_str, fMagicFogMaximumDistance_uValue_str;
 
-void MagicSystem_GetProjectileDistance(int aeProjectileType, float* a, float* afMaximumDistance)
+void MagicSystem_GetProjectileDistance(int aeProjectileType, float* afOptimalDistance, float* afMaximumDistance)
 {
-    *a = 1000.0f;
+    *afOptimalDistance = 1000.0f;
     *afMaximumDistance = 2000.0f;
     switch (aeProjectileType) {
-    case MagicSystem::BOLT: *a = fMagicBoltOptimalDistance_uValue_str; *afMaximumDistance = fMagicBoltMaximumDistance_uValue_str; break;
-    case MagicSystem::SPRAY: *a = fMagicSprayOptimalDistance_uValue_str; *afMaximumDistance = fMagicSprayMaximumDistance_uValue_str; break;
-    case MagicSystem::FOG: *a = fMagicFogOptimalDistance_uValue_str; *afMaximumDistance = fMagicFogMaximumDistance_uValue_str; break;
-    default: *a = fMagicBallOptimalDistance_uValue_str; *afMaximumDistance = fMagicBallMaximumDistance_uValue_str; break;
+    case MagicSystem::BOLT: *afOptimalDistance = fMagicBoltOptimalDistance_uValue_str; *afMaximumDistance = fMagicBoltMaximumDistance_uValue_str; break;
+    case MagicSystem::SPRAY: *afOptimalDistance = fMagicSprayOptimalDistance_uValue_str; *afMaximumDistance = fMagicSprayMaximumDistance_uValue_str; break;
+    case MagicSystem::FOG: *afOptimalDistance = fMagicFogOptimalDistance_uValue_str; *afMaximumDistance = fMagicFogMaximumDistance_uValue_str; break;
+    default: *afOptimalDistance = fMagicBallOptimalDistance_uValue_str; *afMaximumDistance = fMagicBallMaximumDistance_uValue_str; break;
     }
 }
 
@@ -143,9 +143,9 @@ const char* GetWardStateName(int aeState)
 struct Inner7040 { char pad[0x70]; unsigned int data_iFlags; };
 struct EffectItem { char pad[0x10]; Inner7040* pEffectSetting; };
 __inline bool bit18(unsigned int f) { unsigned int s = f >> 18; return (s & 1) != 0; }
-bool MagicSystem_CheckBoundItemEffects(EffectItem* a, EffectItem* b)
+bool MagicSystem_CheckBoundItemEffects(EffectItem* apEffectToAdd, EffectItem* apEffectToCheck)
 {
-    return a && b && bit18(a->pEffectSetting->data_iFlags) && bit18(b->pEffectSetting->data_iFlags);
+    return apEffectToAdd && apEffectToCheck && bit18(apEffectToAdd->pEffectSetting->data_iFlags) && bit18(apEffectToCheck->pEffectSetting->data_iFlags);
 }
 
 // @f4 0x14007ba80  shared/magic/MagicSystem.cpp:502
@@ -195,14 +195,14 @@ extern BSTArrayHeapAllocator EffectNoCastReasonsA;
 extern BSTArrayBase EffectNoCastReasonsA_iSize;
 }
 
-uint32_t MagicSystem_RegisterNoCastReason(void* value)
+uint32_t MagicSystem_RegisterNoCastReason(void* apNoCastStringFunction)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&EffectNoCastReasonsA);
     uint32_t index = EffectNoCastReasonsA_iSize.AddUninitialized(
         allocator, EffectNoCastReasonsA.capacity, sizeof(void*));
     if (index != UINT32_MAX) {
         void** slot = static_cast<void**>(EffectNoCastReasonsA.data) + index;
-        new (slot) void*(value);
+        new (slot) void*(apNoCastStringFunction);
     }
     return index + 100;
 }
@@ -342,7 +342,7 @@ uint32_t MagicSystem_CheckEffectTriggersFlare(const EffectSetting*)
 }
 
 // @f4 0x14007bdd0  shared/tesforms/character/BGSEquipSlot.h:67
-void* MagicSystem_lambda_37dac662_ctor(void** self, void* value) { *self = value; return self; }
+void* MagicSystem_lambda_37dac662_ctor(void** self, void* _ApCondition) { *self = _ApCondition; return self; }
 
 // @f4 0x14007bde0  shared/tesforms/character/BGSEquipSlot.h:67
 // Compares a doubly-dereferenced pointer with a field of another object. // src: reasoned name
@@ -356,9 +356,9 @@ int CompareNested(void* self, void* other)
 
 // @f4 0x14007be00  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* MagicSystem_lambda_ad1cfdba_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* MagicSystem_lambda_ad1cfdba_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -719,14 +719,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_char_cdecl_void_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_char_cdecl_void_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[iindex];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return iindex;

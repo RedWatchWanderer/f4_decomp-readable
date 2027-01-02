@@ -2669,15 +2669,15 @@ struct PathHolder
     void* pFormIDBitArray;
     char m_Filename[0x104];
 
-    bool TESFile_SetFilename(const char* newPath);
+    bool TESFile_SetFilename(const char* newfilename);
 };
 
 // Copies the path into the fixed buffer; fails for null or too-long input.
-bool PathHolder::TESFile_SetFilename(const char* newPath)
+bool PathHolder::TESFile_SetFilename(const char* newfilename)
 {
-    if (newPath && strlen(newPath) < sizeof(m_Filename))
+    if (newfilename && strlen(newfilename) < sizeof(m_Filename))
     {
-        strcpy_s(m_Filename, sizeof(m_Filename), newPath);
+        strcpy_s(m_Filename, sizeof(m_Filename), newfilename);
         return true;
     }
     return false;
@@ -3249,19 +3249,19 @@ uint32_t TESFile::TESFile_GetSmallFile() const
 }   // namespace ns_TESFile_GetSmallFile
 
 // @f4 0x140131fa0  shared/fileio/TESFile.cpp:1727
-extern "C" void TESFile_AdjustFormIDFileIndex(const layout::TESFile* self, uint32_t* out)
+extern "C" void TESFile_AdjustFormIDFileIndex(const layout::TESFile* self, uint32_t* aruiFormID)
 {
-    *(reinterpret_cast<uint8_t*>(out) + 3) = 0;
+    *(reinterpret_cast<uint8_t*>(aruiFormID) + 3) = 0;
     uint32_t flags = self->m_Flags;
     flags >>= 9;
     uint8_t bit = static_cast<uint8_t>(flags);
     if ((bit & 1) != 0) {
-        *out = (*out & 0xFFF) | 0xFE000000U;
+        *aruiFormID = (*aruiFormID & 0xFFF) | 0xFE000000U;
         uint32_t value = self->sSmallFileCompileIndex;
-        *out |= value << 12;
+        *aruiFormID |= value << 12;
     } else {
         uint32_t value = self->cCompileIndex;
-        *out |= value << 24;
+        *aruiFormID |= value << 24;
     }
 }
 
@@ -3352,8 +3352,8 @@ bool TESFile::GetAltered() const
 
 // @f4 0x1401320a0  shared/fileio/TESFile.cpp:1811
 // src: PDB 1.10.155 name TESFile::SetActive; description (ours): sets or clears one field bit according to the requested state.
-void TESFile_SetActive(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void TESFile_SetActive(uint32_t* fields, bool active) {
+    if (active) {
         reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x8;
     } else {
         reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x8;
@@ -4322,8 +4322,8 @@ bool TESFile_AddAuxBuffer()
 
 // @f4 0x140132f50  shared/fileio/TESFile.cpp:3894
 // src: PDB 1.10.155 name TESFile::SetTempIDOwner; description (ours): sets or clears one field bit according to the requested state.
-void TESFile_SetTempIDOwner(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void TESFile_SetTempIDOwner(uint32_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x20;
     } else {
         reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x20;

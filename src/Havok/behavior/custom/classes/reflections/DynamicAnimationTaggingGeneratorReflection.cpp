@@ -7,10 +7,10 @@
 
 void DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectDynamicAnimationTaggingGenerator(void* apThis)
+void finishLoadedObjectDynamicAnimationTaggingGenerator(void* p)
 {
-	if (apThis)
-		DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df30f0  Havok/behavior/custom/classes/reflections/DynamicAnimationTaggingGeneratorReflection.cpp:105

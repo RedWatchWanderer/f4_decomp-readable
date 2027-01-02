@@ -93,9 +93,9 @@ int Obj::hkpPulleyConstraintData_getType()
 // @f4 0x141930e50  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.cpp:24
 void hkpConstraintData_getConstraintInfoUtil(void* dest, uint32_t size, const void* src);
 
-void hkpPulleyConstraintData_getConstraintInfo(char* object, const void* src)
+void hkpPulleyConstraintData_getConstraintInfo(char* object, const void* infoOut)
 {
-    hkpConstraintData_getConstraintInfoUtil(object + 0x20, 0x70, src);
+    hkpConstraintData_getConstraintInfoUtil(object + 0x20, 0x70, infoOut);
 }
 
 // @f4 0x141930e70  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.cpp:29

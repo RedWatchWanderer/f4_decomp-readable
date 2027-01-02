@@ -67,12 +67,12 @@ public:
 //
 // A request that names no owner has no answer to give. The caller's own identity, which arrives
 // ahead of the request, does not enter into the answer.
-bool AnimationGraph::ProcessEvent(BGSActionData& request)
+bool AnimationGraph::ProcessEvent(BGSActionData& arData)
 {
-    TESObjectREFR* owner = request.spRef;
+    TESObjectREFR* owner = arData.spRef;
 
     if (owner != 0) {
-        return owner->entry.NotifyAnimationGraphImpl(&request.AnimEvent);
+        return owner->entry.NotifyAnimationGraphImpl(&arData.AnimEvent);
     }
 
     return false;
@@ -81,9 +81,9 @@ bool AnimationGraph::ProcessEvent(BGSActionData& request)
 
 // @f4 0x140f8c3e0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* AnimationGraph_lambda_eccae576_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* AnimationGraph_lambda_eccae576_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -97,9 +97,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool AnimationGraph_lambda_eccae576_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* handle)
+bool AnimationGraph_lambda_eccae576_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);

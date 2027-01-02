@@ -123,9 +123,9 @@ struct TargetObject {
     uint64_t unk_field_42;
 };
 
-void BSLightingShaderPropertyUShortController_CopyMembers(TargetObject* self, TargetObject* target) {
+void BSLightingShaderPropertyUShortController_CopyMembers(TargetObject* self, TargetObject* pkDest) {
     NiFloatInterpController_CopyMembers(self);
-    target->unk_field_50 = self->unk_field_50;
+    pkDest->unk_field_50 = self->unk_field_50;
 }
 
 // @f4 0x1428c5000  bsshader/BSLightingShaderPropertyUShortController.cpp:44
@@ -369,9 +369,9 @@ void CreateNS_BSLightingShaderPropertyUShortController_Create(void)
 
 // @f4 0x1428c52c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSLightingShaderPropertyUShortController_lambda_37ed298a_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSLightingShaderPropertyUShortController_lambda_37ed298a_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -379,10 +379,10 @@ unsigned int* BSLightingShaderPropertyUShortController_lambda_37ed298a_ctor(unsi
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSLightingShaderPropertyUShortController_lambda_37ed298a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
+bool BSLightingShaderPropertyUShortController_lambda_37ed298a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

@@ -106,7 +106,7 @@ struct FindTriangleForLocationFilter
 
 struct FindTriangleForLocationWaterFilter : public FindTriangleForLocationFilter
 {
-    FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aucTraversalType, float afMinZ, float afMaxZ);
+    FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
     virtual bool IsValidTri();
 
     uint64_t unk08[2];
@@ -297,7 +297,7 @@ public:
     virtual ~CombatPathBuilder();
     virtual void BuildPath();
     virtual void CheckSearchFinished();
-    virtual float GetCloseEdgeRadius();
+    virtual float GetGoalRadius();
 
     bool FindCloseEdges(BSPathingLocation& arLocation, float afRadius, BSScrapArray<BSNavmeshEdgeLocation>& arEdges) const;
     bool CheckPathingDistance(const NiPoint3& arStart, const NiPoint3& arGoal, float afDistance) const;
@@ -347,7 +347,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath()
                     bfound = true;
                 } else {
                     BSScrapArray<BSNavmeshEdgeLocation> edgeArray;
-                    float fradius = GetCloseEdgeRadius();
+                    float fradius = GetGoalRadius();
                     if (FindCloseEdges(GoalLocation, fradius, edgeArray)) {
                         for (uint32_t i = 0; i < edgeArray.size; ++i) {
                             if (CheckPathingDistance(edgeArray[i].Location, GoalLocation.Location, fradius)) {

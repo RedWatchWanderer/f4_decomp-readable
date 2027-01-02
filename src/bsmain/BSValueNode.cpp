@@ -586,7 +586,7 @@ struct NiAVObject {
     virtual void IsParticlesGeom();
     virtual void IsParticleSystem();
     virtual void IsLinesGeom();
-    virtual void* GetObject();
+    virtual void* IsLight();
     virtual void IsBhkNiCollisionObject();
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
@@ -611,7 +611,7 @@ struct NiAVObject {
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetFlag(bool flag);
+    virtual void SetAppCulled(bool flag);
 };
 
 struct Manager;
@@ -643,8 +643,8 @@ void BSValueNode::BSValueNode_SetAppCulled(bool bAppCulled)
             done = true;
         } else {
             NiAVObject* child = m_kChildren_m_pBase[i];
-            if (child && child->GetObject())
-                child->SetFlag(bAppCulled);
+            if (child && child->IsLight())
+                child->SetAppCulled(bAppCulled);
             i++;
         }
     }

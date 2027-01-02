@@ -651,16 +651,16 @@ public:
     virtual void IsInSameSpaceAs() throw();
     virtual void GetRefDistanceSqFrom() throw();
     virtual void IsRefAt() throw();
-    virtual float GetHeading() const throw();                  // slot 6
-    virtual const NiPoint3& GetLocation() const throw();       // slot 7
-    virtual TESObjectCELL* GetCell() const throw();            // slot 8
+    virtual float GetOrientation() const throw();                  // slot 6
+    virtual const NiPoint3& GetLocationCoord() const throw();       // slot 7
+    virtual TESObjectCELL* GetParentCell() const throw();            // slot 8
     virtual TESWorldSpace* GetWorldSpace() const throw();      // slot 9
     virtual void GetOuterBoundRadius() throw();
     virtual void GetRadius() throw();
     virtual void IsMobile() throw();
-    virtual bool HasHeading() const throw();                   // slot 13
-    virtual bool IsPathThrough() const throw();                // slot 14
-    virtual float GetHeadingTolerance() const throw();         // slot 15
+    virtual bool GetPathingShouldOrientAtEnd() const throw();                   // slot 13
+    virtual bool GetPreferSoftPathing() const throw();                // slot 14
+    virtual float GetPathingOrientAtEndTolerance() const throw();         // slot 15
 };
 
 extern int TESPackage_QMaxSpeed(const TESPackage*) throw();   // TESPackage::QMaxSpeed: the enum comes back as int (mov edx, eax feeds the unsigned char parameter)
@@ -717,7 +717,7 @@ public:
     BSPathingLocation MakePathingLocation(const BGSWorldLocation&) throw();
     BSPathingLocation MakePathingLocation(const NiPoint3&, TESObjectCELL*, TESWorldSpace*) throw();
     BSPathingLocation MakePathingLocation(const IAIWorldLocation& arLocation) throw() {
-        return MakePathingLocation(arLocation.GetLocation(), arLocation.GetCell(), arLocation.GetWorldSpace());
+        return MakePathingLocation(arLocation.GetLocationCoord(), arLocation.GetParentCell(), arLocation.GetWorldSpace());
     }
 };
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -871,10 +871,10 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
         } else {
             // Named local: the listing loads the pathing singleton before the three virtual calls and keeps it in r15.
             Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
-            sprequest->Goal.SetLocation(pPathing->MakePathingLocation(pLocation->GetLocation(), pLocation->GetCell(), pLocation->GetWorldSpace()));
-            if (pLocation->HasHeading())
-                sprequest->Goal.SetHeading(pLocation->GetHeading(), pLocation->GetHeadingTolerance());
-            if (pLocation->IsPathThrough())
+            sprequest->Goal.SetLocation(pPathing->MakePathingLocation(pLocation->GetLocationCoord(), pLocation->GetParentCell(), pLocation->GetWorldSpace()));
+            if (pLocation->GetPathingShouldOrientAtEnd())
+                sprequest->Goal.SetHeading(pLocation->GetOrientation(), pLocation->GetPathingOrientAtEndTolerance());
+            if (pLocation->GetPreferSoftPathing())
                 sprequest->Goal.SetPathThroughGoal();
         }
         sprequest->SetActorAvoidanceParametersAllActors();

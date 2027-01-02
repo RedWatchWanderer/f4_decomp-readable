@@ -572,7 +572,7 @@ public:
     virtual void TransferCachedShaderFXQuadsForRenderer();
     virtual void SetViewportRect();
     virtual void AppendShaderFXInfos();
-    virtual void Close() throw();
+    virtual void ProcessCancel() throw();
     char pad0[0x18];
     Scaleform::GFx::Value MenuObj;
     char pad1[0x101 - 0x40];
@@ -602,7 +602,7 @@ bool HolotapeMenu::OnButtonEventRelease(const BSFixedString& arEventName) throw(
                 MenuObj.Invoke("HandleCancelPress", &result, 0, 0);
             }
             if (!((result.Type & Scaleform::GFx::Value::VT_TypeMask) == Scaleform::GFx::Value::VT_Boolean && result.GetBool())) {
-                Close();
+                ProcessCancel();
                 bhandledVal = true;
             }
         }
@@ -694,10 +694,10 @@ extern "C" bool HolotapeMenu_CanHandleWhenDisabled(HolotapeMenu* unused, const B
 // @f4 0x140b833d0  game/interface/menus/HolotapeMenu.cpp:515
 extern "C" bool IMenu_ShouldHandleEvent(void* self, void* param);
 
-extern "C" bool HolotapeMenu_ShouldHandleEvent(uint8_t* self, uint8_t* param)
+extern "C" bool HolotapeMenu_ShouldHandleEvent(uint8_t* self, uint8_t* apEvent)
 {
-    if (self[0xF1] == 0 || self[0xF0] == 0 || *reinterpret_cast<uint32_t*>(param + 0x10) != 4) {
-        if (!IMenu_ShouldHandleEvent(self, param)) {
+    if (self[0xF1] == 0 || self[0xF0] == 0 || *reinterpret_cast<uint32_t*>(apEvent + 0x10) != 4) {
+        if (!IMenu_ShouldHandleEvent(self, apEvent)) {
             return false;
         }
     }
@@ -2520,12 +2520,10 @@ void init_bhkConvert_vHk2BSScaleSC_HolotapeMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HolotapeMenu
 
 // @f4 0x142bce530
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

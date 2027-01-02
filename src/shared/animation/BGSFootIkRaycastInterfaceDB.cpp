@@ -245,23 +245,23 @@ struct BGSFootIkRaycastInterfaceDB
         return reinterpret_cast<TargetList*>(reinterpret_cast<char*>(this) + targetsOffset);
     }
 
-    void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR& request);
+    void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR& arRefr);
 };
 
 extern BSSpinLock CachedCharacterMapLockS;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount) throw();
 void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(BSAnimationGraphManager* object, VisitContext* const& context) throw();
 
-void BGSFootIkRaycastInterfaceDB::BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR& request)
+void BGSFootIkRaycastInterfaceDB::BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR& arRefr)
 {
     BSSpinLock_Lock(&CachedCharacterMapLockS, 0);
-    Provider& provider = request.GetProvider();
+    Provider& provider = arRefr.GetProvider();
     const void* const* operations = provider.operations;
     ObjectPtr resolved;
     if (reinterpret_cast<Provider::GetObject>(operations[4])(&provider, resolved))
     {
         BSAnimationGraphManager* object = resolved.object;
-        VisitContext footIKRegisterFunctor = { Targets(), &request };
+        VisitContext footIKRegisterFunctor = { Targets(), &arRefr };
         VisitContext* hkbgraphVisitor = &footIKRegisterFunctor;
         BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(object, hkbgraphVisitor);
     }
@@ -281,17 +281,17 @@ struct Pair {
     void* rCachedRaycastA;
 };
 
-void BGSFootIkRaycastInterfaceDB_ReleaseFootIKData(uint8_t* target, layout::BSTSmartPointer_BSAnimationGraphManager* source)
+void BGSFootIkRaycastInterfaceDB_ReleaseFootIKData(uint8_t* target, layout::BSTSmartPointer_BSAnimationGraphManager* arspAnimGraphMgr)
 {
     CachedCharacterMapLockS.Lock(0);
 
-    if (source->pPtr != 0)
+    if (arspAnimGraphMgr->pPtr != 0)
     {
         Pair footIKReleaseFunctor;
         footIKReleaseFunctor.rCharacterCastM = target + 0x10;
         footIKReleaseFunctor.rCachedRaycastA = target + 0x40;
         void* context = &footIKReleaseFunctor;
-        BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(source->pPtr, &context);
+        BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(arspAnimGraphMgr->pPtr, &context);
     }
 
     CachedCharacterMapLockS.Unlock();
@@ -352,17 +352,17 @@ extern "C" uint32_t CachedCharacterMapLockS;
 extern "C" volatile long CachedCharacterMapLockS_uiLockCount;
 
 
-extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(BGSFootIkRaycastInterfaceDB* self, TESObjectREFR& holder)
+extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(BGSFootIkRaycastInterfaceDB* self, TESObjectREFR& arRefr)
 {
     BSSpinLock_Lock(&CachedCharacterMapLockS, 0);
 
     void* result = nullptr;
-    bool ok = reinterpret_cast<IAnimationGraphManagerHolder*>(reinterpret_cast<uint8_t*>(&holder) + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&result));
+    bool ok = reinterpret_cast<IAnimationGraphManagerHolder*>(reinterpret_cast<uint8_t*>(&arRefr) + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&result));
     if (ok) {
         uint8_t* ctx = reinterpret_cast<uint8_t*>(self) + 0x10;
         void* p1 = ctx;
         void* p2 = reinterpret_cast<uint8_t*>(self) + 0x40;
-        void* p3 = &holder;
+        void* p3 = &arRefr;
         void* extractFootIKGraphVarFunctor[3];
         extractFootIKGraphVarFunctor[0] = p1;
         extractFootIKGraphVarFunctor[1] = p2;
@@ -2661,10 +2661,10 @@ struct FootIKState
 };
 
 // src: PC_PDB_2019 0x140809f00
-int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
+int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* arhkbGraph)
 {
     BSTHashMap* manager = self->rCharacterCastM;
-    uint64_t key = (uint64_t)&graph->hashKey;
+    uint64_t key = (uint64_t)&arhkbGraph->hashKey;
     uint32_t crc;
     BSCRC32_GenerateCRC_uint64((&(crc)), key, 0);
 

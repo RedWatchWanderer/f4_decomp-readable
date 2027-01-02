@@ -296,8 +296,6 @@ public:
 	hkRefPtr<VertexStorage> m_vertices;
 };
 
-class hkcdPlanarSolid;
-
 template<> class hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkcdConvexCellsCollection::CellId, hkcdConvexCellsCollection> : public hkcdPlanarEntity
 {
 public:

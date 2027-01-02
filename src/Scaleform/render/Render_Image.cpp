@@ -19,9 +19,9 @@
 #include "layout/Render_Size_unsigned_long.h"
 
 // @f4 0x142137430  Scaleform/kernel/sf_alg.h:43
-int Scaleform_Alg_Max_unsigned_long(int apArg1, int apArg2)
+int Scaleform_Alg_Max_unsigned_long(int a, int b)
 {
-    return ((unsigned int)apArg2 < (unsigned int)apArg1 ? apArg1 : apArg2);
+    return ((unsigned int)b < (unsigned int)a ? a : b);
 }
 
 // @f4 0x142137440  Scaleform/kernel/sf_array.h:430
@@ -759,12 +759,12 @@ struct RefHolder {
     RefTarget* pObject;
 };
 
-RefHolder* Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_Image(RefHolder* holder, RefTarget* value)
+RefHolder* Scaleform_Ptr_Scaleform_Render_RawImage_operator_assign_Render_Image(RefHolder* holder, RefTarget* src)
 {
     RefTarget* current = holder->pObject;
     if (current)
         current->Release();
-    holder->pObject = value;
+    holder->pObject = src;
     return holder;
 }
 
@@ -2036,7 +2036,7 @@ class Texture
 public:
     enum CreateState { State_Lost = 3 };
     virtual void V0();
-    virtual void V1();
+    virtual void Initialize();
     virtual void ApplyTexture(unsigned int stage, const ImageFillMode& fillMode);
     char pad[0x18];
     TextureManagerLocks* pManagerLocks;
@@ -2050,7 +2050,7 @@ public:
 void Texture::ApplyTexture(unsigned int stage, const ImageFillMode& fillMode)
 {
     if (State == State_Lost)
-        V1();
+        Initialize();
     TextureManagerPart* part = GetManager()->pTextureCache;
     if (part)
         part->TextureReference(this);
@@ -2843,9 +2843,9 @@ void Scaleform_Render_TextureManager_EndFrame(Scaleform::Render::TextureManager*
 
 // @f4 0x142139f60  Scaleform/kernel/SF_Atomic.h:828
 // Atomically adds 'value' to the location pointed to by 'target' and returns its previous contents.
-long Scaleform_AtomicInt_int_ExchangeAdd_Sync(volatile long *target, long value)
+long Scaleform_AtomicInt_int_ExchangeAdd_Sync(volatile long *target, long val)
 {
-    return _InterlockedExchangeAdd(target, value);
+    return _InterlockedExchangeAdd(target, val);
 }
 
 // @f4 0x142139f70  Scaleform/kernel/SF_Atomic.h:712
@@ -3542,13 +3542,13 @@ public:
     virtual ImageBase::ImageType GetImageType() const = 0;
 };
 
-class TextureImage : public Image {
+class RawImage : public Image {
 public:
     virtual ImageBase::ImageType GetImageType() const;
 };
 
 // src: PC_PDB_2019 0x14213a590
-Scaleform::Render::ImageBase::ImageType Scaleform::Render::TextureImage::GetImageType() const {
+Scaleform::Render::ImageBase::ImageType Scaleform::Render::RawImage::GetImageType() const {
     return Type_RawImage;
 }
 
@@ -4292,11 +4292,11 @@ unsigned int TextureImage::GetMipmapCount() const {
 // @f4 0x14213ab40  Scaleform/render/Render_Image.cpp:369
 extern void Scaleform_Render_ImageData_GetPixelInScanline(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint32_t * Scaleform_Render_ImageData_GetPixel(layout::Render_ImageData* argument1,uint32_t *argument2,uint32_t argument3,uint32_t argument4)
+uint32_t * Scaleform_Render_ImageData_GetPixel(layout::Render_ImageData* argument1,uint32_t *argument2,uint32_t x,uint32_t y)
 {
   layout::Render_ImagePlane* planes = argument1->pPlanes;
-  if ((argument3 < static_cast<uint32_t>(planes->Width)) && (argument4 < static_cast<uint32_t>(planes->Height))) {
-    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), planes->Pitch * (uint64_t)argument4 + reinterpret_cast<int64_t>(planes->pData), argument3);
+  if ((x < static_cast<uint32_t>(planes->Width)) && (y < static_cast<uint32_t>(planes->Height))) {
+    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), planes->Pitch * (uint64_t)y + reinterpret_cast<int64_t>(planes->pData), x);
     return argument2;
   }
   *argument2 = 0;
@@ -5641,9 +5641,9 @@ bool TextureManager::IsDrawableImageFormat(ImageFormat format) const
 
 // @f4 0x14213b710  Scaleform/render/Render_Image.h:695
 // src: REASONED (no name in the shared symbol map; range-checks a 12-bit field)
-bool Scaleform_Render_ImageData_IsFormatCompressed(unsigned int value)
+bool Scaleform_Render_ImageData_IsFormatCompressed(unsigned int format)
 {
-    const unsigned int field = value & 0xfff;
+    const unsigned int field = format & 0xfff;
     return field >= 50 && field <= 65;
 }
 
@@ -5761,7 +5761,7 @@ namespace Scaleform { namespace Render
 }   // namespace ns_Scaleform_Render_RawImage_Map
 
 // @f4 0x14213b8c0  Scaleform/render/Render_Image.h:1779
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_SubImage_Map()
 {
     return false;
@@ -5951,7 +5951,7 @@ uint8_t Scaleform_Render_ImagePlane_MatchSizes(layout::Render_ImagePlane* self,l
 }
 
 // @f4 0x14213b9f0  Scaleform/kernel/sf_array.h:66
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_ArrayConstPolicy_4_4_0_NeverShrinking()
 {
     return false;
@@ -5973,7 +5973,7 @@ struct File
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10(void*, int);
+    virtual void Read(void*, int);
     int PRead16();
 };
 
@@ -5981,7 +5981,7 @@ struct File
 int File::PRead16()
 {
     unsigned short v = 0;
-    vf10(&v, 2);
+    Read(&v, 2);
     return v;
 }
 }   // namespace ns_Scaleform_File_PRead16
@@ -6916,13 +6916,13 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_72_4(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_unsigned_int64_AllocatorLH_unsigned_int64_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_unsigned_int64_AllocatorLH_unsigned_int64_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_72_4(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_72_4(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_72_4(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_72_4(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -7320,16 +7320,16 @@ void Scaleform::Render::Size<unsigned long>::SetSize(unsigned long val)
 
 // @f4 0x14213c8f0  Scaleform/kernel/SF_Atomic.h:721
 // Writes a 32-bit value through the given pointer.
-void Scaleform_AtomicOps_int_Store_Release(int* target, int value)
+void Scaleform_AtomicOps_int_Store_Release(int* target, int val)
 {
-    *target = value;
+    *target = val;
 }
 
 // @f4 0x14213c900  Scaleform/kernel/SF_Atomic.h:754
 // Writes a 32-bit value through the given pointer.
-void Scaleform_AtomicValueBase_int_Store_Release(int* target, int value)
+void Scaleform_AtomicValueBase_int_Store_Release(int* target, int val)
 {
-    *target = value;
+    *target = val;
 }
 
 // @f4 0x14213c910  Scaleform/kernel/SF_Atomic.h:754
@@ -7608,7 +7608,7 @@ bool Scaleform_Render_RawImage_Unmap(ScaleformRawImage* apImage)
 }
 
 // @f4 0x14213c9d0  Scaleform/render/Render_Image.h:1780
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_SubImage_Unmap()
 {
     return false;
@@ -8209,7 +8209,7 @@ struct Scaleform_Render_TextureManager {
     uint64_t TextureFormats_Data_Size;
 };
 
-Item* Scaleform_Render_TextureManager_getTextureFormat(Scaleform_Render_TextureManager* list, int id)
+Item* Scaleform_Render_TextureManager_getTextureFormat(Scaleform_Render_TextureManager* list, int format)
 {
     uint32_t index = 0;
     if (list->TextureFormats_Data_Size > index)
@@ -8217,7 +8217,7 @@ Item* Scaleform_Render_TextureManager_getTextureFormat(Scaleform_Render_TextureM
         do
         {
             Item* item = list->TextureFormats_Data_Data[index];
-            if (item != 0 && item->GetImageFormat() == id)
+            if (item != 0 && item->GetImageFormat() == format)
                 return list->TextureFormats_Data_Data[index];
             ++index;
         } while (index < list->TextureFormats_Data_Size);

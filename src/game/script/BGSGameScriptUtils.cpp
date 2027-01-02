@@ -53,10 +53,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSGameScriptUtils_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSGameScriptUtils_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -70,10 +70,10 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSGameScriptUtils_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSGameScriptUtils_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
@@ -89,9 +89,9 @@ __m128 hkMath_quadReciprocal_BGSGameScriptUtils(const __m128* values)
 
 // @f4 0x141358c30  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSGameScriptUtils_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSGameScriptUtils_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -2496,18 +2496,18 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {
@@ -2640,15 +2640,15 @@ public:
 	virtual ObjectBindPolicy* GetObjectBindPolicy();
 };
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(BSTSmartPointer_BSScript_Object& a_object, const void* akCObj, IObjectHandlePolicy& akHandlePolicy,
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils(BSTSmartPointer_BSScript_Object& apScriptObj, const void* akCObj, IObjectHandlePolicy& akHandlePolicy,
 	IVirtualMachine& arVM)
 {
 	uint32_t typeID = 0;
-	BSTSmartPointer_BSScript_ObjectTypeInfo type(a_object.pPtr->pType);
+	BSTSmartPointer_BSScript_ObjectTypeInfo type(apScriptObj.pPtr->pType);
 	if (arVM.GetTypeIDForScriptObject(type.pPtr->sName, typeID)) {
 		uint64_t handle = akHandlePolicy.GetHandleForObject(0, akCObj);
 		if (akHandlePolicy.HandleIsType(typeID, handle) || handle == akHandlePolicy.EmptyHandle()) {
-			arVM.GetObjectBindPolicy()->BSScript_ObjectBindPolicy_BindObject(a_object, handle);
+			arVM.GetObjectBindPolicy()->BSScript_ObjectBindPolicy_BindObject(apScriptObj, handle);
 		}
 	}
 	type.Release();
@@ -10149,7 +10149,7 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 
 // @f4 0x14136bab0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -10159,7 +10159,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSScrapArray;
@@ -10209,7 +10209,7 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 
 // @f4 0x14136bba0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -10219,7 +10219,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSScrapArray;
@@ -10788,15 +10788,15 @@ struct BSString {
     uint16_t sMaxLen;
 
     // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
-    int VSPrintF(char* fmt, va_list args);
+    int VSPrintF(char* apFormat, va_list aList);
 };
 
-int BSString::VSPrintF(char* fmt, va_list args) {
+int BSString::VSPrintF(char* apFormat, va_list aList) {
     char buf[0x1000];
-    if (strlen(fmt) > 0x1000) {
-        fmt[0xfff] = '\0';
+    if (strlen(apFormat) > 0x1000) {
+        apFormat[0xfff] = '\0';
     }
-    int r = vsprintf_s(buf, 0x1000, fmt, args);
+    int r = vsprintf_s(buf, 0x1000, apFormat, aList);
     size_t slen = strlen(buf);
     size_t needed = slen + 1;
     if (needed > sMaxLen) {
@@ -11347,15 +11347,15 @@ struct RefUIntStoryEventFuncImpl {
     RefUIntStoryEventArguments callable;
     StoryEventScrapAllocator allocator;
 
-    RefUIntStoryEventFuncImpl* _Copy(void* where) const;
+    RefUIntStoryEventFuncImpl* _Copy(void* _Where) const;
 };
 
 // src: RTTI (std::_Func_impl<_Callable_obj<GameScript::StoryEventArguments<...>>, ...>::_Copy): clones the callable
 // into the given storage or a new block from the thread's scrap heap
-RefUIntStoryEventFuncImpl* RefUIntStoryEventFuncImpl::_Copy(void* where) const
+RefUIntStoryEventFuncImpl* RefUIntStoryEventFuncImpl::_Copy(void* _Where) const
 {
     StoryEventScrapAllocator allocator;
-    RefUIntStoryEventFuncImpl* copy = static_cast<RefUIntStoryEventFuncImpl*>(where);
+    RefUIntStoryEventFuncImpl* copy = static_cast<RefUIntStoryEventFuncImpl*>(_Where);
     if (!copy) {
         copy = static_cast<RefUIntStoryEventFuncImpl*>(allocator.allocate(sizeof(RefUIntStoryEventFuncImpl)));
     }

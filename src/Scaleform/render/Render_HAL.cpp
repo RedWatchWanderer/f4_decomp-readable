@@ -1115,15 +1115,15 @@ void* Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new(void
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_operator_assign(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_operator_assign(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -1875,18 +1875,18 @@ class HAL {
 public:
     virtual ~HAL();
     VPAD10(a); VPAD10(b); VPAD10(c); VPAD10(d);
-    virtual void v_148(bool); // +0x148 (41)
+    virtual void applyBlendModeEnable(bool); // +0x148 (41)
     VPAD10(e);
     virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
     virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
     virtual RenderEvent* GetEvent(int id); // +0x1e0 (60)
-    virtual Events* GetEvents();           // +0x1e8 (61)
+    virtual Events* GetTextureManager();           // +0x1e8 (61)
     VPAD10(f);
     virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
     virtual void v76(); virtual void v77();
     virtual void v_270(int, bool);         // +0x270 (78)
     virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83();
-    virtual void v_2a0(int);               // +0x2a0 (84)
+    virtual void applyRasterModeImpl(int);               // +0x2a0 (84)
 
     uint64_t f08;                          // +0x08
     unsigned int HALState;                 // +0x10
@@ -1914,13 +1914,13 @@ bool HAL::BeginScene()
         return false;
     }
     GetEvent(2)->Begin(String("Scaleform::Render::HAL::BeginScene"));
-    if (GetEvents()) {
-        GetEvents()->BeginScene();
+    if (GetTextureManager()) {
+        GetTextureManager()->BeginScene();
     }
     f220 = 0x14;
     f226 = 0;
     applyBlendMode(static_cast<BlendMode>(::Scaleform::Render::Blend_None), false, false);
-    v_148(true);
+    applyBlendModeEnable(true);
     f228 = 0;
     f22c = -1;
     v_270(1, false);
@@ -1928,7 +1928,7 @@ bool HAL::BeginScene()
     CurrentSceneRasterMode = mode;
     AppliedSceneRasterMode = 3;
     if (mode != 3) {
-        v_2a0(mode);
+        applyRasterModeImpl(mode);
         AppliedSceneRasterMode = mode;
     }
     HALState |= 4;
@@ -2054,10 +2054,10 @@ void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Rend
 
 // @f4 0x142331bb0  Scaleform/kernel/sf_allocator.h:326
 // Reasoned: constructs a pointer in place (the storage may be NULL).
-void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL_2(void** storage, void* const* value)
+void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL_2(void** storage, void* const* source)
 {
     if (storage)
-        *storage = *value;
+        *storage = *source;
 }
 
 // @f4 0x142331bc0  Scaleform/kernel/sf_allocator.h:321
@@ -2193,9 +2193,9 @@ struct Matrix34
 	float m[3][4];  // 00
 };
 
-void Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_ConstructArray(Matrix34* a_matrices, size_t a_count)
+void Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_ConstructArray(Matrix34* a_matrices, size_t count)
 {
-	for (; a_count; --a_count, ++a_matrices) {
+	for (; count; --count, ++a_matrices) {
 		if (a_matrices) {
 			memset(a_matrices, 0, sizeof(Matrix34));
 			a_matrices->m[0][0] = 1.0f;
@@ -2698,7 +2698,7 @@ public:
     virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
     virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
     virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
-    virtual RenderQueueProcessor& v64();
+    virtual RenderQueueProcessor& GetRQProcessor();
     virtual void Draw(RenderQueueItem const& item);
 
     char pad08[8];
@@ -2712,7 +2712,7 @@ void HAL::Draw(RenderQueueItem const& item)
 {
     if (item.pImpl == &Scaleform_Render_HALBeginDisplayItem_Instance || (HALState & 8))
     {
-        RenderQueueProcessor& processor = v64();
+        RenderQueueProcessor& processor = GetRQProcessor();
         RenderQueueItem* queueItem = Queue.ReserveHead();
         if (!queueItem)
         {
@@ -3431,14 +3431,14 @@ struct Scaleform_Render_HAL_GetStats_Struct {
     uint32_t unk5c;
 };
 
-extern "C" void Scaleform_Render_HAL_GetStats(Scaleform_Render_HAL_GetStats_Struct* self, uint32_t* out, uint8_t clear)
+extern "C" void Scaleform_Render_HAL_GetStats(Scaleform_Render_HAL_GetStats_Struct* self, uint32_t* pstats, uint8_t clear)
 {
-    out[0] = self->Profiler_HighlightBatch;
-    out[1] = self->Profiler_CurrentDrawMode;
-    out[2] = self->unk50;
-    out[3] = self->unk54;
-    out[4] = self->Profiler_PMOverdraw_FillFlags;
-    out[5] = self->unk5c;
+    pstats[0] = self->Profiler_HighlightBatch;
+    pstats[1] = self->Profiler_CurrentDrawMode;
+    pstats[2] = self->unk50;
+    pstats[3] = self->unk54;
+    pstats[4] = self->Profiler_PMOverdraw_FillFlags;
+    pstats[5] = self->unk5c;
     if (clear != 0) {
         *reinterpret_cast<uint64_t*>(&self->Profiler_PMOverdraw_FillFlags) = 0;
         *reinterpret_cast<uint64_t*>(&self->unk50) = 0;
@@ -3513,7 +3513,7 @@ public:
 	virtual void V6();
 	virtual void V7();
 	virtual void V8();
-	virtual void V9();
+	virtual void recalculateUVPOC();
 	char pad08[0x1f8];
 	Member200_Object k200;
 public:
@@ -3522,7 +3522,7 @@ public:
 
 void* MatrixState::GetUVP()
 {
-	V9();
+	recalculateUVPOC();
 	return &k200;
 }
 }   // namespace ns_Scaleform_Render_MatrixState_GetUVP_Render_HAL
@@ -4455,7 +4455,7 @@ struct HAL
     PtrBuffer items;  // 0x2d8
 };
 
-void Scaleform_Render_HAL_PushUserData(HAL* self, void* value)
+void Scaleform_Render_HAL_PushUserData(HAL* self, void* data)
 {
     PtrBuffer* buffer = &self->items;
     uint64_t newSize = buffer->size + 1;
@@ -4463,7 +4463,7 @@ void Scaleform_Render_HAL_PushUserData(HAL* self, void* value)
     buffer->size = newSize;
     void** slot = buffer->data + (newSize - 1);
     if (slot)
-        *slot = value;
+        *slot = data;
 }
 }   // namespace ns_Scaleform_Render_HAL_PushUserData
 
@@ -5809,15 +5809,15 @@ struct ResizableBuffer {
     size_t Policy;
 
     void Scaleform_ArrayDataBase_Reserve_Matrix4x4(BufferAllocator* allocator, size_t newCapacity);
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* allocator, size_t newSize);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* pheapAddr, size_t newSize);
 };
 
-void ResizableBuffer::Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* allocator, size_t newSize) {
+void ResizableBuffer::Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* pheapAddr, size_t newSize) {
     if (newSize < size) {
         if (newSize < Policy / 2)
-            Scaleform_ArrayDataBase_Reserve_Matrix4x4(allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_Matrix4x4(pheapAddr, newSize);
     } else if (newSize > Policy) {
-        Scaleform_ArrayDataBase_Reserve_Matrix4x4(allocator, newSize + newSize / 4);
+        Scaleform_ArrayDataBase_Reserve_Matrix4x4(pheapAddr, newSize + newSize / 4);
     }
     size = newSize;
 }
@@ -6695,7 +6695,7 @@ public:
     virtual void Realloc();
     virtual void Free();
     virtual void v13();
-    virtual void* Alloc(void* poolId, uint32_t size, int* tag);
+    virtual void* AllocAutoHeap(void* poolId, uint32_t size, int* tag);
 };
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -6728,7 +6728,7 @@ void* Scaleform_ListAllocBase_allocate_BeginDisplayData(Scaleform_ListAllocBase*
         return self->LastPage->data + ((uint64_t)self->NumElementsInPage++ << 6);
     }
     int tag = 2;
-    Block* blk = (Block*)Scaleform_Memory_pGlobalHeap->Alloc(self->pHeapOrPtr, 0x1FC8, &tag);
+    Block* blk = (Block*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(self->pHeapOrPtr, 0x1FC8, &tag);
     blk->next = 0;
     if (self->LastPage) {
         self->LastPage->next = blk;
@@ -6909,14 +6909,14 @@ struct Scaleform_Render_HAL_applyBlendModeEnable_Struct {
     uint8_t QueueProcessor_PrepareItemBufferBytes_62;
 };
 
-extern "C" void Scaleform_Render_HAL_applyBlendModeEnable(Scaleform_Render_HAL_applyBlendModeEnable_Struct* self, uint8_t value)
+extern "C" void Scaleform_Render_HAL_applyBlendModeEnable(Scaleform_Render_HAL_applyBlendModeEnable_Struct* self, uint8_t enabled)
 {
-    if (self->QueueProcessor_PrepareItemBufferBytes_62 != value) {
+    if (self->QueueProcessor_PrepareItemBufferBytes_62 != enabled) {
         void** vtable = *reinterpret_cast<void***>(self);
         typedef void (*VFunc)(Scaleform_Render_HAL_applyBlendModeEnable_Struct*);
         VFunc func = reinterpret_cast<VFunc>(vtable[0x158 / 8]);
         func(self);
-        self->QueueProcessor_PrepareItemBufferBytes_62 = value;
+        self->QueueProcessor_PrepareItemBufferBytes_62 = enabled;
     }
 }
 
@@ -6927,14 +6927,14 @@ struct Scaleform_Render_HAL_applyRasterMode_Struct {
     uint32_t unk23c;
 };
 
-extern "C" void Scaleform_Render_HAL_applyRasterMode(Scaleform_Render_HAL_applyRasterMode_Struct* self, uint32_t value)
+extern "C" void Scaleform_Render_HAL_applyRasterMode(Scaleform_Render_HAL_applyRasterMode_Struct* self, uint32_t mode)
 {
-    if (value != self->unk23c) {
+    if (mode != self->unk23c) {
         void** vtable = *reinterpret_cast<void***>(self);
         typedef void (*VFunc)(Scaleform_Render_HAL_applyRasterMode_Struct*, uint32_t);
         VFunc func = reinterpret_cast<VFunc>(vtable[0x2a0 / 8]);
-        func(self, value);
-        self->unk23c = value;
+        func(self, mode);
+        self->unk23c = mode;
     }
 }
 

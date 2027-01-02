@@ -601,8 +601,8 @@ public:
 class hknpScaledConvexShapeBase : public hknpShape
 {
 public:
-    virtual void queryPointImpl(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                const hknpQueryFilterData& filterData, const hknpShapeQueryInfo& queryInfo,
+    virtual void queryPointImpl(hknpCollisionQueryContext* queryContext, const hknpPointQuery& query,
+                                const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
                                 hknpCollisionQueryCollector* collector) const;
 };
 
@@ -1319,14 +1319,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpScaledConvexShapeBase_operator_delete(GameObject* object, uint64_t index)
+void hknpScaledConvexShapeBase_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1416e2ff0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:32
@@ -1842,7 +1842,7 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual Body* GetBody();
+    virtual Body* getMutationSignals();
 
     void* unk08;
     uint32_t unk10;
@@ -1856,7 +1856,7 @@ public:
     void* unk50;
     void* unk58;
 
-    void hknpScaledConvexShapeBase_setScale(const __m128& newScale, uint32_t mode);
+    void hknpScaledConvexShapeBase_setScale(const __m128& scale, uint32_t mode);
 };
 
 static inline bool AllEqualXYZ(const __m128& v)
@@ -1866,10 +1866,10 @@ static inline bool AllEqualXYZ(const __m128& v)
 }
 
 // Sets the shape's scale, recomputes its radius and bounds, and marks a uniform scale in the scale's w.
-void ScaledShape::hknpScaledConvexShapeBase_setScale(const __m128& newScale, uint32_t mode)
+void ScaledShape::hknpScaledConvexShapeBase_setScale(const __m128& scale, uint32_t mode)
 {
     ShapeData* source = m_coreShape;
-    m_scale = newScale;
+    m_scale = scale;
     radius = source->m_convexRadius;
     __m128* scaleOut = &m_scale;
     float* radiusOut = &radius;
@@ -1878,6 +1878,6 @@ void ScaledShape::hknpScaledConvexShapeBase_setScale(const __m128& newScale, uin
     hknpShapeUtil_calcScalingParameters(source->getType(), items, count, mode, scaleOut, radiusOut, &unk50);
     uint32_t uniform = AllEqualXYZ(m_scale) ? 1 : 0;
     reinterpret_cast<uint32_t*>(&m_scale)[3] = uniform | 0x3f000000;
-    if (GetBody())
-        hkSignal1_unsigned_char_fire(GetBody(), 3);
+    if (getMutationSignals())
+        hkSignal1_unsigned_char_fire(getMutationSignals(), 3);
 }

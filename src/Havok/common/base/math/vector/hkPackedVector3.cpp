@@ -160,11 +160,11 @@ struct DoubleQuad
     double w;
 };
 
-void hkVector4UtilImpl_double_convertVector(const DoubleQuad* src, __m128* dst)
+void hkVector4UtilImpl_double_convertVector(const DoubleQuad* vin, __m128* vout)
 {
-    __m128 hi = _mm_cvtpd_ps(*(const __m128d*)&src->z);
-    __m128 lo = _mm_cvtpd_ps(*(const __m128d*)&src->x);
-    *dst = _mm_movelh_ps(lo, hi);
+    __m128 hi = _mm_cvtpd_ps(*(const __m128d*)&vin->z);
+    __m128 lo = _mm_cvtpd_ps(*(const __m128d*)&vin->x);
+    *vout = _mm_movelh_ps(lo, hi);
 }
 
 // @f4 0x14175afb0  Havok/common/base/math/vector/sse/hksseintvector.inl:49

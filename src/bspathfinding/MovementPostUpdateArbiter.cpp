@@ -292,7 +292,7 @@ struct IMovementState {
     virtual void DoGetNumericID() = 0;
     virtual void DoGetPathingLocation() = 0;
     virtual void DoGetLocation(void* out) = 0;
-    virtual void finish(void* out) = 0;
+    virtual void DoGetEulerAngles(void* out) = 0;
 };
 
 struct MovementPostUpdateArbiter {
@@ -305,7 +305,7 @@ struct MovementPostUpdateArbiter {
 
 void MovementPostUpdateArbiter_Init(MovementPostUpdateArbiter* self) {
     self->helper->DoGetLocation(&self->collected);
-    return self->helper->finish(&self->finished);
+    return self->helper->DoGetEulerAngles(&self->finished);
 }
 }   // namespace ns_MovementPostUpdateArbiter_Init
 
@@ -514,12 +514,18 @@ struct NiPoint3 {
 };
 class BSPathingStreamRead {
 public:
-    virtual void Unk00();
-    virtual void Read(float&);
-    virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5();
-    virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9();
     virtual void DoRead(bool&);
-    void ReadPoint(NiPoint3& p) { Read(p.x); Read(p.y); Read(p.z); }
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
+    virtual bool DoRead(unsigned int &) = 0;
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual void DoRead(float&);
+    virtual bool DoRead(BSFixedString &) = 0;
+    void ReadPoint(NiPoint3& p) { DoRead(p.x); DoRead(p.y); DoRead(p.z); }
 };
 struct __declspec(align(16)) MovementVector { NiPoint3 value; };
 // The interface portion ends at 0x30 before the aligned state.
@@ -548,10 +554,10 @@ void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
     static_assert(offsetof(MovementPostUpdateArbiter, State) == 0x30, "state");
     static_assert(offsetof(MovementPostUpdateArbiter, bLastDeltaRequestedStored) == 0x9c, "flag");
     arStream.ReadPoint(State.LastOutputData_MovementRotation.value);
-    arStream.Read(State.LastOutputData_fMovementSpeed);
+    arStream.DoRead(State.LastOutputData_fMovementSpeed);
     arStream.ReadPoint(State.LastOutputData_RotationSpeed.value);
     arStream.ReadPoint(State.LastLocation);
-    arStream.Read(State.LastOrientation_x);
+    arStream.DoRead(State.LastOrientation_x);
     arStream.ReadPoint(State.previousAngle);
     LastDeltaRequested = NiPoint3_ZERO;
     arStream.DoRead(bLastDeltaRequestedStored);
@@ -719,13 +725,16 @@ class MovementPostUpdateArbiter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -790,13 +799,16 @@ class MovementPostUpdateArbiter;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.

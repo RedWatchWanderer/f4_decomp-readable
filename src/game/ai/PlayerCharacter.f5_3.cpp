@@ -344,7 +344,7 @@ public:
     virtual void pAb();
     virtual void pAc();
     virtual NiAVObject* Get3D1(bool abFirstPerson) const; // slot 139: Get3D(bool)
-    virtual NiAVObject* Get3D2() const;                   // slot 140: Get3D()
+    virtual NiAVObject* Get3D() const;                   // slot 140: Get3D()
     V16(pB)
     V16(pC)
     V16(pD)
@@ -367,7 +367,7 @@ public:
     virtual void pQa();
     virtual void pQb();
     virtual void pQc();
-    virtual void Update3DPosition();                      // slot 298
+    virtual void UpdateActor3DPosition();                      // slot 298
 
 protected:
     void PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngle, TESObjectCELL* apCell, bool abResetWeather);
@@ -468,8 +468,8 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
         rot.MakeXRotation(fAngleX - fAngleY);
     else
         rot.MakeXRotation(fAngleY + fAngleX);
-    if (Get3D2())
-        Get3D2()->m_kLocal_m_Rotate = rot;
+    if (Get3D())
+        Get3D()->m_kLocal_m_Rotate = rot;
 
     float fwaterHeight = -FLT_MAX;
     float fOldWaterHeight = TESObjectREFR_GetRelevantWaterHeight(pPlayer_2);
@@ -506,7 +506,7 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
             if (!Actor_SettleActorAtLocation(this))
                 SetPosition(startpos, true);
         }
-        Update3DPosition();
+        UpdateActor3DPosition();
         NiAVObject* pThirdPerson = Get3D1(false);
         NiAVObject* pFirstPerson = Get3D1(true);
         if (pThirdPerson)

@@ -665,7 +665,7 @@ protected:
     virtual void ReservedProcedureSlot6() = 0;
     virtual void ReservedProcedureSlot7() = 0;
     virtual void ReservedProcedureSlot8() = 0;
-    virtual void UpdateExecState(BGSProcessContext& context) const = 0;
+    virtual void InitExecState(BGSProcessContext& context) const = 0;
 
     ParameterArray params;
 };
@@ -698,7 +698,7 @@ void BGSProcedureHover::ProcessLow(BGSProcessContext& arContext) const {
     if (!ractor->pCurrentProcess) {
         return;
     }
-    UpdateExecState(arContext);
+    InitExecState(arContext);
     if (!ractor->CanFly()) {
         return;
     }
@@ -866,53 +866,3 @@ void BGSProcedureHoverExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffe
         pSubState->InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_BGSProcedureHoverExecState_InitLoadGame
-
-// @f4 0x1406e6cc0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureHover_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureHover : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureHover();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureHover_IProcedure_Create()
-{
-    return new BGSProcedureHover();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureHover_IProcedure_Create

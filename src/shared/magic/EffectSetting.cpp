@@ -265,8 +265,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -452,7 +452,7 @@ bool EffectSetting::Load(TESFile* apFile)
             }
             break;
         case 'DNBO':
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 'ECSE':
             {
@@ -504,7 +504,7 @@ bool EffectSetting::Load(TESFile* apFile)
             TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 'NRTP':
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 'PCTS':
             LoadSoundTagComponent(apFile);
@@ -1982,18 +1982,18 @@ struct Dest {
 
 union U32 { uint32_t v; uint8_t b[4]; };
 
-void EffectSetting_SoundPair_LoadFrom(Dest* dst, Reader* r)
+void EffectSetting_SoundPair_LoadFrom(Dest* dst, Reader* arStreamer)
 {
-    dst->b0 = *r->pLoc++;
-    dst->b1 = *r->pLoc++;
-    dst->b2 = *r->pLoc++;
-    dst->b3 = *r->pLoc++;
+    dst->b0 = *arStreamer->pLoc++;
+    dst->b1 = *arStreamer->pLoc++;
+    dst->b2 = *arStreamer->pLoc++;
+    dst->b3 = *arStreamer->pLoc++;
     U32 tmp;
     tmp.v = 0;
-    tmp.b[0] = *r->pLoc++;
-    tmp.b[1] = *r->pLoc++;
-    tmp.b[2] = *r->pLoc++;
-    tmp.b[3] = *r->pLoc++;
+    tmp.b[0] = *arStreamer->pLoc++;
+    tmp.b[1] = *arStreamer->pLoc++;
+    tmp.b[2] = *arStreamer->pLoc++;
+    tmp.b[3] = *arStreamer->pLoc++;
     dst->q8 = tmp.v;
 }
 
@@ -2227,9 +2227,9 @@ void EffectSettingDataSaveStruct_CopyTo(EffectSettingDataSaveStruct* self,layout
 
 // @f4 0x1400706d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* EffectSetting_lambda_eec18c97_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* EffectSetting_lambda_eec18c97_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

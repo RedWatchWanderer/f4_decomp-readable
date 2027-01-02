@@ -1152,7 +1152,7 @@ public:
     virtual void vfunc00();
     virtual void vfunc01();
     virtual void vfunc02();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
     union
     {
       unsigned int uiRefCount;
@@ -1172,7 +1172,7 @@ public:
         uiNew = (((uiOld - 1) ^ uiOld) & 0xffff) ^ uiOld;
       } while (static_cast<unsigned int>(_InterlockedCompareExchange(reinterpret_cast<long*>(&uiRefCount), uiNew, uiOld)) != uiOld);
       if ((uiNew & 0xffff) == 0)
-        Destroy();
+        deleteThisReferencedObject();
     }
   };
   bhkPickData()
@@ -1273,7 +1273,7 @@ public:
   virtual void caster_vfunc_0b();
   virtual void caster_vfunc_0c();
   virtual Actor* GetCasterAsActor() const;
-  virtual TESObjectREFR* GetCasterStatsObject(Actor** appCasterActor) const;
+  virtual TESObjectREFR* GetCasterObjectReference(Actor** appCasterActor) const;
   virtual NiNode* GetMagicNode();
   virtual void caster_vfunc_10();
   virtual void caster_vfunc_11();
@@ -1322,12 +1322,12 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
   }
   bool bresult = true;
   Actor* pcasterActor = 0;
-  TESObjectREFR* pcasterRef = GetCasterStatsObject(&pcasterActor);
+  TESObjectREFR* pcasterRef = GetCasterObjectReference(&pcasterActor);
   NiPoint3 explosionLocation;
   TESObjectCELL* pexplosionCell = 0;
   TESObjectREFR* plocationRef = pcasterRef;
   if (!plocationRef)
-    plocationRef = GetCasterStatsObject(0);
+    plocationRef = GetCasterObjectReference(0);
   NiNode* pmagicNode = GetMagicNode();
   if (pmagicNode)
     explosionLocation = pmagicNode->kWorldTranslate;

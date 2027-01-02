@@ -2744,9 +2744,9 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
-        bool swapped, void* collector);
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+        const void* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget,
+        bool queryAndTargetSwapped, void* collector);
 };
 
 struct hknpCollisionQueryContext {
@@ -2802,12 +2802,12 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* queryContext, 
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_hknpHeightFieldShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_hknpHeightFieldShape(void* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 
 // @f4 0x1414f69a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
@@ -3920,7 +3920,7 @@ struct hknpMinMaxQuadTree
     float m_multiplier;
     float m_invMultiplier;
 
-    void updateRegion(int minX, int minY, int maxX, int maxY, float* newMinOut, float* newMaxOut);
+    void updateRegion(int x0, int z0, int x1, int z1, float* newMinOut, float* newMaxOut);
     void buildTree(float* newMinOut, float* newMaxOut);
 };
 

@@ -88,7 +88,6 @@ struct hknpClosestHitCollector
     unsigned char m_hasHit; // +0x80
 };
 
-
 bool hknpClosestHitCollector_hasHit(const hknpClosestHitCollector* apArg1)
 {
     return (apArg1->m_hasHit != 0);
@@ -97,7 +96,6 @@ bool hknpClosestHitCollector_hasHit(const hknpClosestHitCollector* apArg1)
 
 // @f4 0x140027270  Havok/common/base/memory/router/hkMemoryRouter.h:96
 namespace ns_hkMemoryRouter_heap {
-
 
 class hkMemoryRouter {
 public:
@@ -121,7 +119,6 @@ hkMemoryAllocator& hkMemoryRouter::heap() {
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdRay_setDirection {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-
 
 // src: PC_PDB_2019 0x140027280
 void hkcdRay_setDirection(const hkVector4f& direction, const hkSimdFloat32& fraction, hkcdRay* __restrict ray)
@@ -233,7 +230,6 @@ struct hknpClosestHitCollector
     unsigned char m_hasHit; // +0x80
 };
 
-
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 
 void hknpClosestHitCollector_reset(hknpClosestHitCollector* apArg1)
@@ -262,7 +258,6 @@ void hknpClosestHitCollector_reset(hknpClosestHitCollector* apArg1)
 #pragma push_macro("hkSse_floatTwo")
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
-
 
 static __forceinline void hkcdRay_setDirection(hkVector4fParameter direction, hkSimdFloat32Parameter fraction, hkcdRay* ray)
 {
@@ -384,36 +379,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange
-
-// @f4 0x1429a0b20  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureRange {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureRange();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureRange() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureRange);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureRange
-
-// @f4 0x1429a0b40  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSProcedureRange {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSProcedureRange();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSProcedureRange() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSProcedureRange);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSProcedureRange
 
 // @f4 0x1429a0b60  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureRange {
@@ -628,7 +593,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureRange()
 
 // @f4 0x1429a0d30  shared/ai/BGSProcedureRange.cpp:156
 namespace ns_init_bRangingDebugDraw {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1513,12 +1477,12 @@ struct CountedEntry {
     uint64_t field_8;
 };
 
-extern CountedEntry BSTSingletonSDMBase_pinstanceS_Pathing;
+extern CountedEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Walks the table backwards from its end, releasing each object reference.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureRange() {
     int index = 0x1fffff;
-    CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    CountedEntry* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; index >= 0; --index) {
         --cursor;
         NiRefObject* object = cursor->object;
@@ -1584,26 +1548,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange()
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureRange
-
-// @f4 0x142b51c80
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureRange {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureRange() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureRange
-
-// @f4 0x142b51c90
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSProcedureRange {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSProcedureRange() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSProcedureRange
 
 // @f4 0x142b51ca0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureRange {
@@ -1736,27 +1680,16 @@ void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt()
 }
 }   // namespace ns_atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt
 
-// @f4 0x142b51d70
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureRange::InitSDM::autoRegBGSProcedureRange'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureRange;
-
-void atexit_BGSProcedureRange_InitSDM_autoRegBGSProcedureRange()
-{
-    autoRegBGSProcedureRange = &IBSTCreator_IProcedure_vftable;
-}
-
 // @f4 0x142b51d80
 namespace ns_atexit_bRangingDebugDraw {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1781,7 +1714,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1800,11 +1732,11 @@ namespace ns_atexit_fMinDistToJogC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1829,7 +1761,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1848,11 +1779,11 @@ namespace ns_atexit_fMinDistToRunC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1877,7 +1808,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1896,11 +1826,11 @@ namespace ns_atexit_fMinDistToWalkFastC {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1925,7 +1855,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1944,11 +1873,11 @@ namespace ns_atexit_fRangingComfortZoneEndSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1973,7 +1902,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1992,11 +1920,11 @@ namespace ns_atexit_fRangingComfortZoneFalloffDistanceSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2021,7 +1949,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2040,11 +1967,11 @@ namespace ns_atexit_fRangingComfortZoneFarHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2069,7 +1996,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2088,11 +2014,11 @@ namespace ns_atexit_fRangingComfortZoneNearHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2117,7 +2043,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2136,11 +2061,11 @@ namespace ns_atexit_fRangingComfortZoneStartSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2165,7 +2090,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2184,11 +2108,11 @@ namespace ns_atexit_fRangingCompanionFailsAtDistanceRatio {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2213,7 +2137,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2232,11 +2155,11 @@ namespace ns_atexit_fRangingGoalRadiusSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2261,7 +2184,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2280,11 +2202,11 @@ namespace ns_atexit_fRangingLeaderLOSHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2309,7 +2231,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2367,11 +2288,11 @@ namespace ns_atexit_fRangingSearchDistanceSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2396,7 +2317,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2415,11 +2335,11 @@ namespace ns_atexit_fRangingStickyHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2444,7 +2364,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2463,11 +2382,11 @@ namespace ns_atexit_fRangingTargetDirDoesNotCrossLeaderHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2492,7 +2411,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2511,11 +2429,11 @@ namespace ns_atexit_fRangingTargetInCameraFrustumHScaleSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2540,7 +2458,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2559,11 +2476,11 @@ namespace ns_atexit_fRangingearchHeightSC {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2588,7 +2505,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2607,11 +2523,11 @@ namespace ns_atexit_uRangingCompanionFailsBeforeWarpAttempt {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2636,7 +2552,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

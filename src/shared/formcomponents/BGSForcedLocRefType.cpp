@@ -119,7 +119,7 @@ class BaseFormComponent
 {
 public:
     virtual ~BaseFormComponent() {}
-    virtual void InitializeData();
+    virtual void GetFormComponentType();
     virtual void ClearData();
     virtual void CopyFrom(const BaseFormComponent* source);
 };

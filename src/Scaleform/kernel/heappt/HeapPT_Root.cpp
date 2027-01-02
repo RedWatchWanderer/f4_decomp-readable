@@ -188,9 +188,9 @@ struct Listener
     virtual void Alloc();
 };
 
-void Scaleform_HeapPT_SysAllocWrapper_Alloc(Scaleform::HeapPT::SysAllocWrapper* self, uint64_t amount)
+void Scaleform_HeapPT_SysAllocWrapper_Alloc(Scaleform::HeapPT::SysAllocWrapper* self, uint64_t size)
 {
-    self->counter += amount;
+    self->counter += size;
     Listener* listener = (Listener*)self->listener;
     listener->Alloc();
 }

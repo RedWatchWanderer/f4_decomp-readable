@@ -11,7 +11,7 @@ class BaseFormComponent
 {
 public:
     virtual void v00();
-    virtual int GetComponentType();
+    virtual int GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent();
@@ -107,7 +107,7 @@ void BGSMod::Template::Items::CopyComponent(BaseFormComponent* apCopyFC, TESForm
         return;
 
     Items* pCopy = static_cast<Items*>(apCopyFC);
-    if (pCopy->GetComponentType() != GetComponentType())
+    if (pCopy->GetFormComponentType() != GetFormComponentType())
         return;
 
     ClearDataComponent();

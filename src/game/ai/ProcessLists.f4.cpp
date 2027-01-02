@@ -10275,13 +10275,13 @@ class BSHandleRefObject
 {
 public:
     virtual ~BSHandleRefObject();
-    virtual void DeleteSelf();
+    virtual void DeleteThis();
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 
     long uiRefCount;
@@ -10939,7 +10939,7 @@ public:
     virtual void Detach();
     virtual void Update();
     virtual void Get3D();
-    virtual bool GetLoaded();
+    virtual bool GetManagerHandlesSaveLoad();
     virtual void GetClearWhenCellIsUnloaded();
     virtual void GetType();
     virtual void SaveGame();
@@ -10965,7 +10965,7 @@ struct FinishLoadFunctor
     __forceinline FinishLoadFunctor(TempEffectArrayT::iterator& arIter) : rIter(arIter) {}
     __forceinline void operator()(BGSLoadGameBuffer* apLoadGameBuffer) const
     {
-        if ((*rIter)->GetLoaded())
+        if ((*rIter)->GetManagerHandlesSaveLoad())
             (*rIter)->FinishLoadGame(apLoadGameBuffer);
     }
     TempEffectArrayT::iterator& rIter;
@@ -12925,8 +12925,8 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
 
 // @f4 0x140f14380  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_ProcessLists_lambda_f4f4805a_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140f14380
+// src: reasoned; PC_PDB_2019 0x140f14380 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();
@@ -12974,8 +12974,8 @@ int ProcessLists_lambda_f4f4805a_operator_call(Closure* apThis, int, const uint3
 
 // @f4 0x140f14410  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_ProcessLists_lambda_d8eb4181_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140f14410
+// src: reasoned; PC_PDB_2019 0x140f14410 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();

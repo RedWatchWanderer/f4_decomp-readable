@@ -60,10 +60,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESScript_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESScript_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -77,25 +77,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESScript_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESScript_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESScript_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESScript_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1404e0640  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESScript_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESScript_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1187,8 +1187,8 @@ public:
     virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void Slot190();
     virtual void Slot198(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
     virtual void CreateGroupData();
-    virtual int HasName();             // 0x1c8
-    virtual const char* GetName();     // 0x1d0
+    virtual int GetFormEditorIDLength();             // 0x1c8
+    virtual const char* GetFormEditorID();     // 0x1d0
 
     char unk08[0x1c];
     uint32_t m_header_refObjectCount;            // 0x24
@@ -1205,9 +1205,9 @@ public:
 // Returns true when the description differs from the record.
 bool Script::NeedsUpdate(ScriptCompileData* apCompileData)
 {
-    if (HasName() && apCompileData->cScriptName.GetLength()) {
+    if (GetFormEditorIDLength() && apCompileData->cScriptName.GetLength()) {
         const char* name = apCompileData->cScriptName.c_str();
-        if (_stricmp(GetName(), name) != 0)
+        if (_stricmp(GetFormEditorID(), name) != 0)
             return true;
     }
     if (m_header_dataSize != apCompileData->header_dataSize)
@@ -1404,8 +1404,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -1450,7 +1450,7 @@ bool Script::Load(TESFile* pFile)
         {
             switch (chunkid) {
             case 'DNBO':
-                LoadBounds(pFile);
+                LoadObjectBound(pFile);
                 break;
             case 'DIDE':
                 {
@@ -1531,7 +1531,7 @@ bool Script::Load(TESFile* pFile)
                 }
                 break;
             case 'NRTP':
-                LoadPattern(pFile);
+                LoadPreviewTransform(pFile);
                 break;
             case 'ORCS':
             case 'VRCS':
@@ -1977,7 +1977,7 @@ struct LookupList
     LookupLink listVariables;
 };
 
-char Script_FindVariable(LookupList* list, const char* name, uint32_t* outId)
+char Script_FindVariable(LookupList* list, const char* varName, uint32_t* auiID)
 {
     LookupLink* link = &list->listVariables;
     while (link != 0)
@@ -1989,15 +1989,15 @@ char Script_FindVariable(LookupList* list, const char* name, uint32_t* outId)
         }
 
         LookupLink* next = link->m_pkNext;
-        if (_stricmp(pVar->cName_pString != 0 ? pVar->cName_pString : "", name) == 0)
+        if (_stricmp(pVar->cName_pString != 0 ? pVar->cName_pString : "", varName) == 0)
         {
-            *outId = pVar->data_uiID;
+            *auiID = pVar->data_uiID;
             return pVar->data_bIsInteger != 0 ? 0x73 : 0x66;
         }
         link = next;
     }
 
-    *outId = 0;
+    *auiID = 0;
     return 0;
 }
 
@@ -3964,9 +3964,9 @@ int ClearProfilerTimersFunctor(Object* apForm)
 
 // @f4 0x1404e55d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESScript_lambda_7d0d8eff_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESScript_lambda_7d0d8eff_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -4449,8 +4449,8 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_operator_assign(uint64_t self, layout::BSStringT_char_DynamicMemoryManagementPol* arString)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arString->pString);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t string = reinterpret_cast<uint64_t>(arString->pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (string != 0) ? string : reinterpret_cast<uintptr_t>(""), 0);
     return self;
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_assign_TESScript
@@ -6107,12 +6107,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESScript()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESScript
 
 // @f4 0x142b6c480
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

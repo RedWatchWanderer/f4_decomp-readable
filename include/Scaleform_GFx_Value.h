@@ -55,10 +55,78 @@ namespace Scaleform
                 void* pData;
             };
 
+#if defined(SCALEFORM_GFX_VALUE_SPECIAL_MEMBERS)
+            // Opt-in: the value's own functions, inline as in the game, which pass everything on to the movie.
+            // src: PDB 1.10.155 (names and signatures); the bodies of the destructor, ReleaseManagedValue and ChangeType are
+            // those of the game's copies 0x140a01a60, 0x140a01cd0 and 0x140af7b70
+            Value() : pObjectInterface(nullptr), Type(VT_Undefined) {}
+            Value(unsigned long aValue) : pObjectInterface(nullptr), Type(VT_UInt) { mValue.UIValue = aValue; }
+            Value(double aValue) : pObjectInterface(nullptr), Type(VT_Number) { mValue.NValue = aValue; }
+            ~Value();
+
+            bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
+            ValueType GetType() const { return static_cast<ValueType>(Type & VTC_TypeMask); }
+            bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
+            bool GetMember(const char* apName, Value* apValue) const;
+            bool SetMember(const char* apName, const Value& arValue);
+            bool PushBack(const Value& arValue);
+            bool RemoveElements(unsigned int auiIndex, int aiCount);
+            bool ClearElements() { return RemoveElements(0, -1); }
+            Movie* GetMovie() const;
+            void ReleaseManagedValue();
+            void ChangeType(ValueType aeType);
+#endif
+
             ObjectInterface* pObjectInterface;   // 0x0
             ValueType Type;   // 0x8
             ValueUnion mValue;   // 0x10
             unsigned __int64 DataAux;   // 0x18
         };
+
+#if defined(SCALEFORM_GFX_VALUE_SPECIAL_MEMBERS)
+        // Only the functions that the source calls; the bases and members are left out, so no object of it can be made here.
+        class Movie
+        {
+        public:
+            void CreateObject(Value* apValue, const char* apClassName, const Value* apArgs, unsigned int auiArgs);   // 0x1420ff480
+            void CreateArray(Value* apValue);   // 0x1420ff050
+
+        private:
+            Movie();
+        };
+
+        class Value::ObjectInterface
+        {
+        public:
+            virtual ~ObjectInterface();
+
+            void ObjectRelease(Value* apValue, void* apData);
+            bool GetMember(void* apData, const char* apName, Value* apValue, bool abIsDisplayObject) const;
+            bool SetMember(void* apData, const char* apName, const Value& arValue, bool abIsDisplayObject);
+            bool PushBack(void* apData, const Value& arValue);
+            bool RemoveElements(void* apData, unsigned int auiIndex, int aiCount);
+
+            MovieImpl* pMovieRoot;   // 0x8
+        };
+
+        inline void Value::ReleaseManagedValue()
+        {
+            pObjectInterface->ObjectRelease(this, mValue.pData);
+            pObjectInterface = nullptr;
+        }
+        inline void Value::ChangeType(ValueType aeType)
+        {
+            if (IsManagedValue())
+                ReleaseManagedValue();
+            Type = aeType;
+        }
+        inline Value::~Value() { ChangeType(VT_Undefined); }
+        inline bool Value::GetMember(const char* apName, Value* apValue) const { return pObjectInterface->GetMember(mValue.pData, apName, apValue, IsDisplayObject()); }
+        inline bool Value::SetMember(const char* apName, const Value& arValue) { return pObjectInterface->SetMember(mValue.pData, apName, arValue, IsDisplayObject()); }
+        inline bool Value::PushBack(const Value& arValue) { return pObjectInterface->PushBack(mValue.pData, arValue); }
+        inline bool Value::RemoveElements(unsigned int auiIndex, int aiCount) { return pObjectInterface->RemoveElements(mValue.pData, auiIndex, aiCount); }
+        // MovieImpl begins with its base Movie; its class is not in the shared headers
+        inline Movie* Value::GetMovie() const { return reinterpret_cast<Movie*>(pObjectInterface->pMovieRoot); }
+#endif
     }
 }

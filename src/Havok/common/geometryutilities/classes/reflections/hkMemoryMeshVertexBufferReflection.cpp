@@ -8,10 +8,10 @@
 
 void hkMemoryMeshVertexBuffer_ctor(void* apThis);
 
-void finishLoadedObjecthkMemoryMeshVertexBuffer(void* apThis)
+void finishLoadedObjecthkMemoryMeshVertexBuffer(void* p)
 {
-	if (apThis)
-		hkMemoryMeshVertexBuffer_ctor(apThis);
+	if (p)
+		hkMemoryMeshVertexBuffer_ctor(p);
 }
 
 // @f4 0x141df0a50  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshVertexBufferReflection.cpp:83

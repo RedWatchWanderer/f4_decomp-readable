@@ -140,14 +140,14 @@ void hclBufferUsageTracker_flagTrianglesRead(unsigned __int64, unsigned int);
 void hclBufferUsageTracker_flagAllVerticesRead(unsigned __int64, unsigned int, unsigned int);
 void hclObjectSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned int, unsigned int);
 
-void hclObjectSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
+void hclObjectSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsigned __int64 tracker)
 {
-	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->m_inputBufferIdx);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->m_inputBufferIdx, 0);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->m_outputBufferIdx, 0);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->m_outputBufferIdx, 1);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->m_outputBufferIdx, 2);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->m_outputBufferIdx, 3);
+	hclBufferUsageTracker_flagTrianglesRead(tracker, apThis->m_inputBufferIdx);
+	hclBufferUsageTracker_flagAllVerticesRead(tracker, apThis->m_inputBufferIdx, 0);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, tracker, apThis->m_outputBufferIdx, 0);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, tracker, apThis->m_outputBufferIdx, 1);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, tracker, apThis->m_outputBufferIdx, 2);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, tracker, apThis->m_outputBufferIdx, 3);
 }
 
 // @f4 0x141eba930  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTBOperatorCpu.cpp:46

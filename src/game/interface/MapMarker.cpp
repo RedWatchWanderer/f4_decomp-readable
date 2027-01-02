@@ -77,16 +77,16 @@ void MapMarker_DeletePlayerMarker(void) {
 }   // namespace ns_MapMarker_DeletePlayerMarker
 
 // @f4 0x140af92f0  game/interface/MapMarker.cpp:81
-void* MapMarker_lambda_4960f988_ctor(void** self, void* value) { *self = value; return self; }
+void* MapMarker_lambda_4960f988_ctor(void** self, void* _MatchingParents) { *self = _MatchingParents; return self; }
 
 // @f4 0x140af93e0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool MapMarker_lambda_1e5c69da_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
+bool MapMarker_lambda_1e5c69da_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -385,12 +385,12 @@ void init_bhkConvert_vHk2BSScaleSC_MapMarker()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MapMarker
 
 // @f4 0x142bcb860
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -155,7 +155,6 @@ struct FormTypeScope
 
 class TESObjectCELL;
 
-
 // src: symbol map (PTYPE)
 enum PTYPE
 {
@@ -458,8 +457,8 @@ struct TESPackage
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void MarkChanged(uint32_t changeMask);
-    virtual void ClearChanged(uint32_t changeMask);
+    virtual void AddChange(uint32_t changeMask);
+    virtual void RemoveChange(uint32_t changeMask);
 
     uintptr_t SourceFiles;
     uint32_t iFormFlags;
@@ -476,13 +475,13 @@ void TESPackage::TESPackage_SetWaiting(bool abVal)
     {
         PackData_iPackFlags |= 0x10000;
         if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
-            MarkChanged(0x40000000);
+            AddChange(0x40000000);
     }
     else
     {
         PackData_iPackFlags &= ~0x10000u;
         if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
-            ClearChanged(0x40000000);
+            RemoveChange(0x40000000);
     }
 }
 }   // namespace ns_TESPackage_SetWaiting
@@ -528,33 +527,33 @@ inline void SetInvertedPackageFlag(unsigned int& flags, unsigned int bit, bool e
         flags &= ~(1u << bit);
 }
 
-void TESPackage_CopyAllFlags(PackageOptions& destination, const PackageOptions& source)
+void TESPackage_CopyAllFlags(PackageOptions& destination, const PackageOptions& apCopy)
 {
-    SetPackageFlag(destination.interruptFlags, 0, PackageFlag(source.interruptFlags, 0));
-    SetPackageFlag(destination.interruptFlags, 1, PackageFlag(source.interruptFlags, 1));
-    SetPackageFlag(destination.interruptFlags, 2, PackageFlag(source.interruptFlags, 2));
-    SetPackageFlag(destination.interruptFlags, 3, PackageFlag(source.interruptFlags, 3));
-    SetPackageFlag(destination.interruptFlags, 4, PackageFlag(source.interruptFlags, 4));
-    SetPackageFlag(destination.interruptFlags, 5, PackageFlag(source.interruptFlags, 5));
-    SetPackageFlag(destination.interruptFlags, 6, PackageFlag(source.interruptFlags, 6));
-    SetPackageFlag(destination.interruptFlags, 7, PackageFlag(source.interruptFlags, 7));
-    SetPackageFlag(destination.interruptFlags, 8, PackageFlag(source.interruptFlags, 8));
-    SetPackageFlag(destination.interruptFlags, 9, PackageFlag(source.interruptFlags, 9));
-    SetPackageFlag(destination.interruptFlags, 10, PackageFlag(source.interruptFlags, 10));
-    SetPackageFlag(destination.flags, 23, PackageFlag(source.flags, 23));
-    SetPackageFlag(destination.flags, 20, PackageFlag(source.flags, 20));
-    SetPackageFlag(destination.flags, 21, PackageFlag(source.flags, 21));
-    SetPackageFlag(destination.flags, 13, PackageFlag(source.flags, 13));
-    SetPackageFlag(destination.flags, 17, PackageFlag(source.flags, 17));
-    SetInvertedPackageFlag(destination.flags, 27, PackageFlagCleared(source.flags, 27));
-    destination.relatedPackage = source.relatedPackage;
-    SetPackageFlag(destination.flags, 26, PackageFlag(source.flags, 26));
-    SetPackageFlag(destination.flags, 22, PackageFlag(source.flags, 22));
-    SetPackageFlag(destination.flags, 19, PackageFlag(source.flags, 19));
-    SetPackageFlag(destination.flags, 18, PackageFlag(source.flags, 18));
-    SetInvertedPackageFlag(destination.flags, 28, PackageFlagCleared(source.flags, 28));
-    SetPackageFlag(destination.flags, 29, PackageFlag(source.flags, 29));
-    destination.preferredSpeed = source.preferredSpeed;
+    SetPackageFlag(destination.interruptFlags, 0, PackageFlag(apCopy.interruptFlags, 0));
+    SetPackageFlag(destination.interruptFlags, 1, PackageFlag(apCopy.interruptFlags, 1));
+    SetPackageFlag(destination.interruptFlags, 2, PackageFlag(apCopy.interruptFlags, 2));
+    SetPackageFlag(destination.interruptFlags, 3, PackageFlag(apCopy.interruptFlags, 3));
+    SetPackageFlag(destination.interruptFlags, 4, PackageFlag(apCopy.interruptFlags, 4));
+    SetPackageFlag(destination.interruptFlags, 5, PackageFlag(apCopy.interruptFlags, 5));
+    SetPackageFlag(destination.interruptFlags, 6, PackageFlag(apCopy.interruptFlags, 6));
+    SetPackageFlag(destination.interruptFlags, 7, PackageFlag(apCopy.interruptFlags, 7));
+    SetPackageFlag(destination.interruptFlags, 8, PackageFlag(apCopy.interruptFlags, 8));
+    SetPackageFlag(destination.interruptFlags, 9, PackageFlag(apCopy.interruptFlags, 9));
+    SetPackageFlag(destination.interruptFlags, 10, PackageFlag(apCopy.interruptFlags, 10));
+    SetPackageFlag(destination.flags, 23, PackageFlag(apCopy.flags, 23));
+    SetPackageFlag(destination.flags, 20, PackageFlag(apCopy.flags, 20));
+    SetPackageFlag(destination.flags, 21, PackageFlag(apCopy.flags, 21));
+    SetPackageFlag(destination.flags, 13, PackageFlag(apCopy.flags, 13));
+    SetPackageFlag(destination.flags, 17, PackageFlag(apCopy.flags, 17));
+    SetInvertedPackageFlag(destination.flags, 27, PackageFlagCleared(apCopy.flags, 27));
+    destination.relatedPackage = apCopy.relatedPackage;
+    SetPackageFlag(destination.flags, 26, PackageFlag(apCopy.flags, 26));
+    SetPackageFlag(destination.flags, 22, PackageFlag(apCopy.flags, 22));
+    SetPackageFlag(destination.flags, 19, PackageFlag(apCopy.flags, 19));
+    SetPackageFlag(destination.flags, 18, PackageFlag(apCopy.flags, 18));
+    SetInvertedPackageFlag(destination.flags, 28, PackageFlagCleared(apCopy.flags, 28));
+    SetPackageFlag(destination.flags, 29, PackageFlag(apCopy.flags, 29));
+    destination.preferredSpeed = apCopy.preferredSpeed;
 }
 
 // @f4 0x140717c60  shared/ai/Package.cpp:649
@@ -905,7 +904,6 @@ public:
     PACK_LOC_TYPE GetLocType() const;
 };
 
-
 class TESPackage : public TESForm
 {
 public:
@@ -958,7 +956,6 @@ struct PACKAGE_DATA
     uint16_t iFOBehaviorFlags;         // 8
     uint16_t iPackageSpecificFlags;    // A
 };
-
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
 class TESTopic;
@@ -1047,7 +1044,6 @@ struct PACKAGE_DATA
     uint16_t iFOBehaviorFlags;         // 8
     uint16_t iPackageSpecificFlags;    // A
 };
-
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
 class TESTopic;
@@ -1366,7 +1362,6 @@ void TESPackage::SetPackageLocation(void* apPackLoc)
 namespace ns_TESPackage_SetPackageSecondLocation {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
-
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -1721,7 +1716,6 @@ namespace ns_TESPackage_SetDialogueTopic {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
 {
@@ -1779,9 +1773,6 @@ namespace ns_TESPackage_SetDialogueNoHeadTrack {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-
-
-
 // src: symbol map (TESDialoguePackageData)
 class TESDialoguePackageData : public TESPackageData
 {
@@ -1826,7 +1817,6 @@ void TESPackage::SetDialogueNoHeadTrack(bool abHead)
 namespace ns_TESPackage_SetDialogueFOV {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
-
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -2112,9 +2102,9 @@ unsigned int TESPackage::QMaxSpeed() {
 // @f4 0x140718fd0  shared/ai/Package.cpp:8766
 // Stores a byte at offset 0x26 of the object.
 // src: reasoned name from the stored field offset
-void TESPackage_SetMaxSpeed(layout::TESPackage* object, char value)
+void TESPackage_SetMaxSpeed(layout::TESPackage* object, char aeSpeed)
 {
-    object->PackData.ucMaxSpeed = value;
+    object->PackData.ucMaxSpeed = aeSpeed;
 }
 
 // @f4 0x140718fe0  shared/ai/Package.cpp:539
@@ -2124,7 +2114,6 @@ void* AllocateDefaultAlignedBytes(size_t size);
 
 // src: reasoned name (thread flag read by InitializeData)
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
-
 
 // src: symbol map (TESDataHandler)
 class TESDataHandler
@@ -2345,7 +2334,6 @@ class TESCombatStyle : public TESForm
 {
 };
 
-
 // src: PC_PDB_2019 (PackageLocation)
 class PackageLocation
 {
@@ -2385,7 +2373,7 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     // src: reasoned name (slot 4, resolves the idle form IDs for the owner)
-    virtual void InitItem(TESForm* owner);
+    virtual void InitComponent(TESForm* owner);
 };
 
 // src: PC_PDB_2019 (TESPackageData)
@@ -2494,7 +2482,7 @@ void TESPackage::InitItemImpl()
     if (GetConditions())
         GetConditions()->InitItem(this);
     if (pIdleCollection)
-        pIdleCollection->InitItem(this);
+        pIdleCollection->InitComponent(this);
     if (pPackData)
         pPackData->InitItem(this);
     uitempInt = (uint32_t)(uintptr_t)pCombatStyle;
@@ -2595,7 +2583,6 @@ bool TESPackage::IsReadyToRun(Reference* apActor)
 namespace ns_TESPackage_GetOrCreateUseWeaponPackageData {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
-
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -2706,7 +2693,6 @@ namespace ns_TESPackage_GetCustomPackageData {
 // The package's own data, for package types 0x12 and 0x13 only; null for the others.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: CommonLibF4 TESPackages.h
@@ -2719,7 +2705,6 @@ struct PACKAGE_DATA
     uint16_t iFOBehaviorFlags;         // 8
     uint16_t iPackageSpecificFlags;    // A
 };
-
 
 // src: RTTI (TESPackageData)
 
@@ -2780,7 +2765,6 @@ public:
 
 class TESFile;
 
-
 class BGSKeyword;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2802,7 +2786,6 @@ public:
 
     T* m_pObject;
 };
-
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>)
 template <class T, class Manager>
@@ -2908,7 +2891,6 @@ public:
 };
 
 class TESFile;
-
 
 class BGSKeyword;
 class TESPackage;
@@ -3088,7 +3070,6 @@ class BSPointerHandle
 public:
     Handle m_handle;
 };
-
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members)
@@ -3564,7 +3545,6 @@ public:
     Handle m_handle;
 };
 
-
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members)
 class TESFileArray;
@@ -4008,7 +3988,6 @@ public:
 };
 
 class TESFile;
-
 
 class TESPackage;
 
@@ -4767,7 +4746,6 @@ struct PACKAGE_DATA
     uint16_t iPackageSpecificFlags;    // A
 };
 
-
 // src: RTTI (TESEscortPackageData)
 class TESEscortPackageData : public TESPackageData
 {
@@ -5378,7 +5356,6 @@ public:
     PACK_SCHED_DATA SchedData;  // 00
 };
 
-
 class TESPackage : public TESForm
 {
 public:
@@ -5461,7 +5438,6 @@ public:
 
 // src: symbol map (TESDataHandler::pinstanceS)
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -5783,7 +5759,6 @@ public:
 
 class TESFile;
 
-
 class BGSKeyword;
 class TESPackage;
 class Actor;
@@ -6012,7 +5987,6 @@ unsigned TESPackage_GetObjectTypeFromForm(InventoryForm *form) {
 namespace ns_TESPackage_GetObjectTypeName {
 // The name of the package's type, from the table of package type names.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 // Private stand-ins until include/ has the types.
 
@@ -6723,9 +6697,9 @@ int Package_lambda_7c768cf6_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x14071ec80  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* Package_lambda_9ca21981_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* Package_lambda_9ca21981_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -7987,11 +7961,11 @@ void TESPackage::TESPackage_SetFOEnableGreetCorpseBehavior(bool abVal)
 }   // namespace ns_TESPackage_SetFOEnableGreetCorpseBehavior
 
 // @f4 0x14071f890  shared/ai/Package.h:175
-void TESPackage_SetFOEnableHellosToPlayer(layout::TESPackage* alphaProperty, bool enabled)
+void TESPackage_SetFOEnableHellosToPlayer(layout::TESPackage* alphaProperty, bool abVal)
 {
     layout::TESPackage* property = alphaProperty;
     uint16_t& flags = property->PackData.iFOBehaviorFlags;
-    if (enabled)
+    if (abVal)
         flags |= 1;
     else
         flags &= ~1;
@@ -8028,8 +8002,8 @@ struct Obj_TESPackage_SetFOEnableIdleChatterOffforScene {
     uint16_t PackData_iFOBehaviorFlags;
 };
 
-void TESPackage_SetFOEnableIdleChatterOffforScene(Obj_TESPackage_SetFOEnableIdleChatterOffforScene* self, bool set) {
-    if (set)
+void TESPackage_SetFOEnableIdleChatterOffforScene(Obj_TESPackage_SetFOEnableIdleChatterOffforScene* self, bool abVal) {
+    if (abVal)
         self->PackData_iFOBehaviorFlags |= 0x400;
     else
         self->PackData_iFOBehaviorFlags &= ~0x400;
@@ -8363,38 +8337,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package
 
-// @f4 0x142a62770  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package
-
-// @f4 0x142a62790  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package
-
 // @f4 0x142a627b0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package {
 struct GlobalObject;
@@ -8704,12 +8646,12 @@ void init_bhkConvert_vHk2BSScaleSC_Package()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Package
 
 // @f4 0x142bbc7b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -8770,26 +8712,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package()
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package()
 {
 }
-
-// @f4 0x142bbc870
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package
-
-// @f4 0x142bbc880
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureHoldPositionParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package
 
 // @f4 0x142bbc890
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package {

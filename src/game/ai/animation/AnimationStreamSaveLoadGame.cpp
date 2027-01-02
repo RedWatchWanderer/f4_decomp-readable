@@ -137,7 +137,7 @@ struct AnimationStreamLoadGame {
     bool AnimationStreamLoadGame_ReadImpl_uchar(void* buffer);
 };
 
-// src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
+// Read one byte from the save.
 bool AnimationStreamLoadGame::AnimationStreamLoadGame_ReadImpl_uchar(void* arByte)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arByte, 1, 1);
@@ -159,7 +159,7 @@ struct AnimationStreamLoadGame {
     bool AnimationStreamLoadGame_ReadImpl_bool(void* buffer);
 };
 
-// src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
+// Read one byte from the save.
 bool AnimationStreamLoadGame::AnimationStreamLoadGame_ReadImpl_bool(void* arbBool)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arbBool, 1, 1);
@@ -203,7 +203,7 @@ struct AnimationStreamLoadGame {
     BGSLoadGameBuffer* apLoadGameBuffer;
 };
 
-bool AnimationStreamLoadGame_ReadImpl_BSResource(AnimationStreamLoadGame* self, BSResource::ID* out) {
+bool AnimationStreamLoadGame_ReadImpl_BSResource(AnimationStreamLoadGame* self, BSResource::ID* arResourceID) {
     uint32_t dir;
     uint32_t uifile;
     uint32_t uiext;
@@ -212,9 +212,9 @@ bool AnimationStreamLoadGame_ReadImpl_BSResource(AnimationStreamLoadGame* self, 
     self->apLoadGameBuffer->LoadDataEndian(&uiext, 4, 4);
     BSResource::ID id(uifile, uiext, dir);
     uint64_t packed = (static_cast<uint64_t>(id.ext) << 32) | id.file;
-    out->uiDir = id.uiDir;
-    out->file = static_cast<uint32_t>(packed);
-    out->ext = static_cast<uint32_t>(packed >> 32);
+    arResourceID->uiDir = id.uiDir;
+    arResourceID->file = static_cast<uint32_t>(packed);
+    arResourceID->ext = static_cast<uint32_t>(packed >> 32);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_BSResource
@@ -263,7 +263,7 @@ public:
     virtual void vfn1() = 0;
     virtual void vfn2() = 0;
     virtual void vfn3() = 0;
-    virtual void vfn4(void* p) = 0;
+    virtual void ReadImpl(void* p) = 0;
 
     BGSLoadGameBuffer* apLoadGameBuffer;
 
@@ -274,7 +274,7 @@ bool AnimationStreamLoadGame::LoadGame(void* arTransform)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arTransform, 16, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (char*)arTransform + 0x20, 16, 4);
-    vfn4((char*)arTransform + 0x10);
+    ReadImpl((char*)arTransform + 0x10);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_hkQsTransformf

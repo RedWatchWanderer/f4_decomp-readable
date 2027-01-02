@@ -11,10 +11,10 @@
 
 void hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbAlignBoneModifier(void* apThis)
+void finishLoadedObjecthkbAlignBoneModifier(void* p)
 {
-	if (apThis)
-		hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141dedbf0  Havok/behavior/utilities/classes/reflections/hkbAlignBoneModifierReflection.cpp:119

@@ -295,7 +295,7 @@ public:
     virtual void VirtualSlot70();
     virtual void VirtualSlot71();
     virtual void VirtualSlot72();
-    virtual void SetTransformImpl(const hkTransformf& arTransform, bool abForceWarp);
+    virtual void RotateImpl(const hkTransformf& arTransform, bool abForceWarp);
 
     void ApplyRotation(const hkQuaternionf& arRotZ, bool abForceWarp);
 
@@ -331,7 +331,7 @@ void bhkCharacterController::ApplyRotation(const hkQuaternionf& arRotZ, bool abF
             hkRotationf_setAxisAngle_float(&kRoll, kAxis, fRollAngle);
             hkt.getRotation().mul(kRoll);
         }
-        SetTransformImpl(hkt, abForceWarp);
+        RotateImpl(hkt, abForceWarp);
     }
 }
 }   // namespace ns_bhkCharacterController_ApplyRotation

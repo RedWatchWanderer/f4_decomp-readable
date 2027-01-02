@@ -139,14 +139,14 @@ struct BGSPackageDataObjectList_SortedInsert_Out {
 
 extern "C" void SortedInsert_ObjectListItem_BSTArrayHeapAllocator(BGSPackageDataObjectList_SortedInsert_Struct* self, BGSPackageDataObjectList_SortedInsert_Out* out);
 
-extern "C" void BGSPackageDataObjectList_SortedInsert(BGSPackageDataObjectList_SortedInsert_Struct* self, BGSPackageDataObjectList_SortedInsert_Out* out)
+extern "C" void BGSPackageDataObjectList_SortedInsert(BGSPackageDataObjectList_SortedInsert_Struct* self, BGSPackageDataObjectList_SortedInsert_Out* arItem)
 {
     float v = self->val;
     if (v == 0.0f) {
         v = fAIDistanceRadiusMinLocation_uValue_str;
     }
-    out->fRadius = v;
-    SortedInsert_ObjectListItem_BSTArrayHeapAllocator((BGSPackageDataObjectList_SortedInsert_Struct*)((uint8_t*)self + 0x20), out);
+    arItem->fRadius = v;
+    SortedInsert_ObjectListItem_BSTArrayHeapAllocator((BGSPackageDataObjectList_SortedInsert_Struct*)((uint8_t*)self + 0x20), arItem);
 }
 
 // @f4 0x1406b0140  bscore/bstarrayalg.inl:210

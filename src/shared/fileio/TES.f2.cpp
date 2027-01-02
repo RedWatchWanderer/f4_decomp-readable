@@ -729,14 +729,14 @@ struct TES {
   }
 };
 bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
-                   const NiPoint3 &astop, NiPoint3 &acollisionPoint, float stepSize) {
+                   const NiPoint3 &astop, NiPoint3 &acollisionPoint, float afStep) {
   NiPoint3 delta = astop - astart;
   float length = delta.normalize();
   acollisionPoint.x = astart.x;
   acollisionPoint.y = astart.y;
   acollisionPoint.z = astart.z;
-  int icount = int(length / stepSize);
-  delta *= stepSize;
+  int icount = int(length / afStep);
+  delta *= afStep;
   float fheight;
   for (int n = 0; n < icount; ++n) {
     int x = TES::coordinate(acollisionPoint.x);

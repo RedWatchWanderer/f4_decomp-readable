@@ -1867,7 +1867,7 @@ public:
 class Actor : public TESObjectREFR, public MagicTarget
 {
 public:
-    virtual void StopCombatAlarmAndMusic();
+    virtual void StopCombat();
 
     BSPointerHandle<TESObjectREFR> QCommandingActor() const
     {
@@ -1897,7 +1897,7 @@ void Actor::TransferCommandedActor(Actor* apNewCommander)
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCommander, spoldCommander);
         if (spoldCommander && spoldCommander != apNewCommander)
         {
-            StopCombatAlarmAndMusic();
+            StopCombat();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->StopCombatandAlarmonActor(this, false);
             ActiveEffect* psummonEffect = CheckSummonedActor(false);
             if (psummonEffect)

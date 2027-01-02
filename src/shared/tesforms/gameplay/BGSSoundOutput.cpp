@@ -202,7 +202,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -349,7 +349,7 @@ bool BGSSoundOutput::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -1777,20 +1777,20 @@ void* BSTObjectArena_PageEndT_BSISoundOutputModel(void* apPage)
 }
 
 // @f4 0x1404c1730  shared/tesforms/gameplay/BGSSoundOutput.h:128
-uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t type, int index)
+uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t auiSrcChannels, int auiChannel)
 {
     int slot = 0;
-    if (type == 2)
-        slot = index + 1;
+    if (auiSrcChannels == 2)
+        slot = auiChannel + 1;
     return base + slot;
 }
 
 // @f4 0x1404c1750  shared/tesforms/gameplay/BGSSoundOutput.h:112
 // src: PDB 1.10.155 name BGSSoundOutput::SpeakerArrays::QArrayIndexForChannel; description (ours): returns the incremented value for selector two, otherwise zero.
-unsigned int BGSSoundOutput_SpeakerArrays_QArrayIndexForChannel(const void*, unsigned int selector, unsigned int value)
+unsigned int BGSSoundOutput_SpeakerArrays_QArrayIndexForChannel(const void*, unsigned int auiSrcChannels, unsigned int auiChannel)
 {
-    if (selector == 2)
-        return value + 1;
+    if (auiSrcChannels == 2)
+        return auiChannel + 1;
     return BGSSoundOutput_SpeakerArrays_SOURCE::MONO;
 }
 

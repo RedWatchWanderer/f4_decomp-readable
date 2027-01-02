@@ -63,9 +63,9 @@ struct Elem {
 };
 
 // Allocates an array of 16-byte elements initialized to -1.0f using MemoryManager.
-Elem* NiLinPosKey_CreateArray(uint32_t count)
+Elem* NiLinPosKey_CreateArray(uint32_t uiNumKeys)
 {
-    return new Elem[count];
+    return new Elem[uiNumKeys];
 }
 
 // @f4 0x141c4f3d0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:95

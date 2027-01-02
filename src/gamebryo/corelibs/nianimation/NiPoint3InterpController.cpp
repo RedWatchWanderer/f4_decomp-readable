@@ -136,14 +136,14 @@ public:
     virtual void GuaranteeTimeRange();
     virtual void InterpolatorIsCorrectType();
     virtual void InterpTargetIsCorrectType();
-    virtual NiPoint3 GetPosition() const;
+    virtual NiPoint3 GetTargetPoint3Value() const;  // original: void GetTargetPoint3Value(NiPoint3 &)
 
     NiInterpolator* NiPoint3InterpController_CreatePoseInterpolator() const;
 };
 
 // Creates an object at this source's position.
 NiInterpolator* NiPoint3InterpController::NiPoint3InterpController_CreatePoseInterpolator() const {
-    NiPoint3 kValue = GetPosition();
+    NiPoint3 kValue = GetTargetPoint3Value();
     return NewPositionedObject(kValue);
 }
 }   // namespace ns_NiPoint3InterpController_CreatePoseInterpolator
@@ -399,12 +399,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    bool NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiPoint3InterpController_InterpolatorIsCorrectType(Inner* pkInterpolator);
 };
 
-bool Object::NiPoint3InterpController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiPoint3InterpController_InterpolatorIsCorrectType(Inner* pkInterpolator)
 {
-    return a_object->IsPoint3ValueSupported();
+    return pkInterpolator->IsPoint3ValueSupported();
 }
 
 // @f4 0x141c56390

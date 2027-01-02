@@ -3322,8 +3322,8 @@ bool CheckIntersectionDispatcher2<SweptShape<Cone>, Sphere>::CheckIntersection(
 
 // @f4 0x14099f9d0  game/ai/combat/CombatMathUtilities.cpp:2078
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere_2 {
-// addr: 0x14099ec60
-// src: public PC_PDB_2019 0x14099ec60 CombatMathUtilities::CheckIntersectionDispatcher2<SweptShape<SweptShape<Point> >,Sphere>::CheckIntersection
+// addr: 0x14099f9d0
+// src: public PC_PDB_2019 0x14099f9d0 CombatMathUtilities::CheckIntersectionDispatcher2<SweptShape<SweptShape<Point> >,Sphere>::CheckIntersection
 
 extern const unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 

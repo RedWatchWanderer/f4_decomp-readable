@@ -137,7 +137,7 @@ public:
   virtual void SetDelete();
   virtual void SetAltered();
   virtual void SaveObjectBound();
-  virtual void LoadBoundObjectData(TESFile *);
+  virtual void LoadObjectBound(TESFile *);
   virtual void SavePreviewTransform();
   virtual void LoadPreviewTransform(TESFile *);
   virtual void IsBoundObject();
@@ -290,7 +290,7 @@ bool TESObjectARMO::Load(TESFile *apFile) {
       break;
     }
     case 'DNBO':
-      LoadBoundObjectData(apFile);
+      LoadObjectBound(apFile);
       break;
     case 'DAMV':
       TESForm_LoadVMData(this, apFile);

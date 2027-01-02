@@ -1536,8 +1536,8 @@ public:
     virtual void Update();
     virtual void Queue();
     virtual void Start();
+    virtual bool GetPathDestination(BSPathingLocation* destination);
     virtual void* GetPathDestination(unsigned int index);
-    virtual bool GetPathDestination_2(BSPathingLocation* destination);
     virtual bool GetPathDistance(float* distance);
     virtual bool CheckFinalPathSegment();
     virtual bool CalculatePathLocation(float t, NiPoint3* location);
@@ -1603,7 +1603,7 @@ void CombatPositionTracker::ProcessEvent(const CombatPathStateChangeEvent& arEve
     BSPathingLocation destination;
     CombatPath* ppath = arEvent.pPath;
 
-    if (arEvent.uiNewState == 2 && ppath->GetPathDestination_2(&destination))
+    if (arEvent.uiNewState == 2 && ppath->GetPathDestination(&destination))
     {
         CombatPositionMap::POSITION position;
         unsigned int requestFlags;
@@ -1693,15 +1693,15 @@ struct Table
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* sentinel;
 
-    bool SetAt(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entries, uint32_t hash, const Key& key, const CombatPosition& value);
+    bool SetAt(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apTable, uint32_t auiHashValue, const Key& aKey, const CombatPosition& aValue);
 };
 
-bool Table::SetAt(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entries, uint32_t auiHashValue, const Key& aKey, const CombatPosition& aValue)
+bool Table::SetAt(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apTable, uint32_t auiHashValue, const Key& aKey, const CombatPosition& aValue)
 {
     bool result = false;
-    if (entries)
+    if (apTable)
     {
-        BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* phead = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)auiHashValue) << 5));
+        BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* phead = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)((uint8_t*)apTable + (((uint64_t)(capacity - 1) & (uint64_t)auiHashValue) << 5));
         if (!phead->pNext)
         {
             new (phead) BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition(aKey, aValue, sentinel);
@@ -1724,12 +1724,12 @@ bool Table::SetAt(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* ent
 
             if (!result)
             {
-                BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatPositionMap(this, entries);
+                BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatPositionMap(this, apTable);
                 if (freeEntry)
                 {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, *(uint64_t*)&phead->key, 0);
-                    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pcoll = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)existingHash) << 5));
+                    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pcoll = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)((uint8_t*)apTable + (((uint64_t)(capacity - 1) & (uint64_t)existingHash) << 5));
                     if (phead == pcoll)
                     {
                         new (freeEntry) BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition(aKey, aValue, phead->pNext);

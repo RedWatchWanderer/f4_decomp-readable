@@ -107,11 +107,11 @@ void NiLinFloatKey_Copy(unsigned* pkNewKey, const unsigned* pkOrigKey)
 
 // @f4 0x141c4ed80  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:77
 
-void NiLinFloatKey_DeleteArray(void* apArg1)
+void NiLinFloatKey_DeleteArray(void* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         operator delete[](rbx);
     }
 }

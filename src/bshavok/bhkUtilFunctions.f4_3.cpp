@@ -507,13 +507,13 @@ namespace
 }
 
 // `anonymous namespace'::TGenerateCombinedShape<BSTObjectArena<hknpBodyCinfo,BSTObjectArenaScrapAlignAlloc<16>,32>>  // src: PC_PDB_2019 0x141d91480
-hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCinfo, BSTObjectArenaScrapAlignAlloc<16>, 32>& bodies, hkVector4f& arCombinedBodyPosOUT)
+hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCinfo, BSTObjectArenaScrapAlignAlloc<16>, 32>& arCombinedBodies, hkVector4f& arCombinedBodyPosOUT)
 {
     hknpCompressedMeshShape* pcombinedMesh = 0;
 
     hkAabb combinedBodyAabb;
     combinedBodyAabb.setEmpty();
-    for (const hknpBodyCinfo& info : bodies)
+    for (const hknpBodyCinfo& info : arCombinedBodies)
     {
         hkTransformf bodyTransf(info.m_orientation, info.m_position);
         hkAabb bodyAabb;
@@ -524,7 +524,7 @@ hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCin
     combinedBodyAabb.getCenter(arCombinedBodyPosOUT);
 
     CombinedData combinedData;
-    for (const hknpBodyCinfo& info : bodies)
+    for (const hknpBodyCinfo& info : arCombinedBodies)
     {
         hkVector4f pos;
         pos.setSub(info.m_position, arCombinedBodyPosOUT);
@@ -978,13 +978,13 @@ namespace
 }
 
 // `anonymous namespace'::TGenerateCombinedShape<hkLocalArray<hknpBodyCinfo>>  // src: PC_PDB_2019 0x141d91a30
-hknpCompressedMeshShape* TGenerateCombinedShape(const hkLocalArray<hknpBodyCinfo>& bodies, hkVector4f& arCombinedBodyPosOUT)
+hknpCompressedMeshShape* TGenerateCombinedShape(const hkLocalArray<hknpBodyCinfo>& arCombinedBodies, hkVector4f& arCombinedBodyPosOUT)
 {
     hknpCompressedMeshShape* pcombinedMesh = 0;
 
     hkAabb combinedBodyAabb;
     combinedBodyAabb.setEmpty();
-    for (const hknpBodyCinfo& info : bodies)
+    for (const hknpBodyCinfo& info : arCombinedBodies)
     {
         hkTransformf bodyTransf(info.m_orientation, info.m_position);
         hkAabb bodyAabb;
@@ -995,7 +995,7 @@ hknpCompressedMeshShape* TGenerateCombinedShape(const hkLocalArray<hknpBodyCinfo
     combinedBodyAabb.getCenter(arCombinedBodyPosOUT);
 
     CombinedData combinedData;
-    for (const hknpBodyCinfo& info : bodies)
+    for (const hknpBodyCinfo& info : arCombinedBodies)
     {
         hkVector4f pos;
         pos.setSub(info.m_position, arCombinedBodyPosOUT);

@@ -303,7 +303,7 @@ struct hkcdTreeQueriesStacks_Dynamic {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
@@ -414,7 +414,7 @@ struct hkcdTreeQueriesStacks_Dynamic {
         hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
         m_stack_m_size = 0;
         if (m_stack_m_capacityAndFlags >= 0) {
-            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+            containerAllocator().bufFree(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };

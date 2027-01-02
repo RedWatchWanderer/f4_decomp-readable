@@ -600,9 +600,9 @@ void PipboyStatsMenu::StopPerkSound()
 
 // @f4 0x140b9fa90  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* PipboyStatsMenu_lambda_4fde7147_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* PipboyStatsMenu_lambda_4fde7147_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

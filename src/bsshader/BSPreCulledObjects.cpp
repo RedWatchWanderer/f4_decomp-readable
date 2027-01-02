@@ -647,13 +647,13 @@ void BSPreCulledObjects_ClearPreCulledData(bool abFreeMemory)
 namespace ns_BSPreCulledObjects_QPreCulledIDs {
 extern char BSPreCulledObjects_PreCulledIDA;
 
-class BGSProcedureRangeExecState
+class BSPreCulledObjects
 {
 public:
     const void* BSPreCulledObjects_QPreCulledIDs() const;
 };
 
-const void* BGSProcedureRangeExecState::BSPreCulledObjects_QPreCulledIDs() const
+const void* BSPreCulledObjects::BSPreCulledObjects_QPreCulledIDs() const
 {
     return &BSPreCulledObjects_PreCulledIDA;
 }
@@ -675,13 +675,13 @@ void* BSPreCulledObjects_QPreCulledObjects()
 namespace ns_BSPreCulledObjects_QPreCulledShadowIDs {
 extern char BSPreCulledObjects_PreCulledShadowIDA;
 
-class BGSProcedureRangeExecState
+class BSPreCulledObjects
 {
 public:
     const void* BSPreCulledObjects_QPreCulledShadowIDs() const;
 };
 
-const void* BGSProcedureRangeExecState::BSPreCulledObjects_QPreCulledShadowIDs() const
+const void* BSPreCulledObjects::BSPreCulledObjects_QPreCulledShadowIDs() const
 {
     return &BSPreCulledObjects_PreCulledShadowIDA;
 }
@@ -701,13 +701,13 @@ void* BSPreCulledObjects_QPreCulledShadowObjects()
 namespace ns_BSPreCulledObjects_QPreCulledRainIDs {
 extern char BSPreCulledObjects_PreCulledRainIDA;
 
-class BGSProcedureRangeExecState
+class BSPreCulledObjects
 {
 public:
     const void* BSPreCulledObjects_QPreCulledRainIDs() const;
 };
 
-const void* BGSProcedureRangeExecState::BSPreCulledObjects_QPreCulledRainIDs() const
+const void* BSPreCulledObjects::BSPreCulledObjects_QPreCulledRainIDs() const
 {
     return &BSPreCulledObjects_PreCulledRainIDA;
 }

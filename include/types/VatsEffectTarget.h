@@ -11,6 +11,7 @@ class BSGeometrySegmentFlagData;
 class VatsEffectTarget : public BSIntrusiveRefCounted
 {
 public:
+    ~VatsEffectTarget();
     void HighlightPart(const unsigned int, const unsigned int);
     void HighlightPart(unsigned int);
     void AddTargetObject(const NiPointer<NiAVObject> &);

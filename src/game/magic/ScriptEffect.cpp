@@ -724,7 +724,7 @@ struct FirstBase {
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
 struct NiRefObject {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
 
     long volatile refCount;    // 0x08
 
@@ -732,7 +732,7 @@ struct NiRefObject {
     {
         if ((_InterlockedDecrement(&this->refCount) & 0x3ff) != 0)
             return;
-        release();
+        DeleteThis();
     }
 };
 
@@ -1122,12 +1122,12 @@ void init_bhkConvert_vHk2BSScaleSC_ScriptEffect()
 }
 
 // @f4 0x142bd5e80
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

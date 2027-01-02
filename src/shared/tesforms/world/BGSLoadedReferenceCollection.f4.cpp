@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "BSTScatterTable.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140379a70  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:46
 namespace ns_LoadedReferenceMap_AddReference {
@@ -218,19 +219,10 @@ void LoadedReferenceMap::AddReference(TESObjectREFR* apRef)
 
 // @f4 0x140379b50  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:56
 namespace ns_LoadedReferenceMap_RemoveReference {
-class TESObjectREFR;
 void BSReadWriteLock_LockForWrite(void*);
 void BSCRC32_GenerateCRC_2(void*, int, int);
 void BSReadWriteLock_UnlockWrite(void*);
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void*, size_t, const void*, size_t);
-
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-    void LockForWrite() { BSReadWriteLock_LockForWrite(this); }
-    void UnlockWrite() { BSReadWriteLock_UnlockWrite(this); }
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy
@@ -609,14 +601,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class TESForm;
 
-// Instance data of an object, reference counted at 0x08.  src: PC_PDB_2019 (TBO_InstanceData)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    uint32_t uiRefCount;
-};
-
 // An object and its instance data.  src: PC_PDB_2019 (BGSObjectInstance), f4decomp_symbols.json (copy constructor)
 class BGSObjectInstance {
 public:
@@ -745,13 +729,13 @@ struct WeightedSlotArray {
 };
 
 // Constructs count slots from start onwards, each holding id, object and weight.
-void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32_t start, uint32_t count, const layout::BSPointerHandle_TESObjectREFR* id, ObjectRecord object, float weight) {
-    WeightedSlot* ploc = array->pBuffer + start;
-    if (count) {
-        size_t remaining = count;
+void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount, const layout::BSPointerHandle_TESObjectREFR* aP0, ObjectRecord object, float weight) {
+    WeightedSlot* ploc = array->pBuffer + aiStartIndex;
+    if (aiCount) {
+        size_t remaining = aiCount;
         do {
             if (ploc) {
-                new (ploc) WeightedSlot(id->iBits, object, weight);
+                new (ploc) WeightedSlot(aP0->iBits, object, weight);
             }
             ++ploc;
         } while (--remaining);
@@ -761,10 +745,6 @@ void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32
 // @f4 0x14037bb10  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator {
 struct Manager;
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 struct Inner {
     char pad_00[0x20];
 };

@@ -1202,13 +1202,13 @@ struct Array {
     Element* m_data;
     int m_size;
     int m_capacityAndFlags;
-    void hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& alloc);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& alloc) {
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }

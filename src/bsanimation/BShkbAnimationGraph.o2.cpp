@@ -2503,7 +2503,7 @@ BSTSmartPointer_hkbBehaviorGraph_BSTSmartPointerHavokRefCount& BSTSmartPointer_h
 namespace ns_hkArray_short_hkContainerHeapAllocator_operator_assign {
 // Independently reviewed target: two-byte loads/stores, signed division by 2 and shared allocator bindings; source family task-0842.
 // Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target unsigned-short stride 2 and global allocator.
-struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* bufAlloc(int*);virtual void bufFree(void*,int);template<class T>void FreeArray(T* data,int count){bufFree(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)bufAlloc(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct Array {unsigned short* data;int count,capacity;Array& hkArray_short_hkContainerHeapAllocator_operator_assign(const Array&);};
 Array& Array::hkArray_short_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<unsigned short>(n);capacity=n;}int n=a.count;count=n;unsigned short* d=data;const unsigned short* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArray_short_hkContainerHeapAllocator_operator_assign
@@ -4317,7 +4317,7 @@ public:
 	virtual void v0();
 	virtual void v1();
 	virtual void v2();
-	virtual void Destroy();
+	virtual void deleteThisReferencedObject();
 
 	union
 	{
@@ -4340,7 +4340,7 @@ public:
 				desired = old ^ (((old - 1) ^ old) & 0xffff);
 			} while (_InterlockedCompareExchange(&state, desired, old) != old);
 			if ((uint16_t)desired == 0)
-				Destroy();
+				deleteThisReferencedObject();
 		}
 	}
 };
@@ -4457,7 +4457,7 @@ void* BShkbAnimationGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14163b8c0
 namespace ns_BShkbAnimationGraphLoadScrapper_scalar_deleting_dtor {
-// src: RTTI (BSAnimationGraphLoadScrapper, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BShkbAnimationGraphLoadScrapper, vtable slot 0 is its scalar deleting destructor)
 class BSAnimationGraphLoadScrapper
 {
 public:
@@ -8843,14 +8843,14 @@ struct WideScatterLookupTable {
 
 // description (ours): from looking up a wide scatter-table bucket by its hashed key.
 const WideScatterLookupEntry* BSTScatterTableKernel_BSFixedString_SavedStateMachineData_GetAt(const WideScatterLookupTable* table,
-                                                    const WideScatterLookupEntry* entries,
-                                                    uint32_t hash, const uintptr_t& key)
+                                                    const WideScatterLookupEntry* apTable,
+                                                    uint32_t aHashValue, const uintptr_t& aKey)
 {
     const WideScatterLookupEntry* presult = nullptr;
-    if (entries) {
-        const WideScatterLookupEntry* pentry = &entries[hash & (table->uiSize - 1)];
+    if (apTable) {
+        const WideScatterLookupEntry* pentry = &apTable[aHashValue & (table->uiSize - 1)];
         if (pentry && pentry->pNext) {
-            const uintptr_t searchKey = key;
+            const uintptr_t searchKey = aKey;
             do {
                 if (pentry->Key == searchKey) {
                     presult = pentry;
@@ -10227,9 +10227,9 @@ unsigned char PushedSpeedContourInfo::QIsValid()
 // @f4 0x141643850  bssystem/bstfactory.h:100
 void BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(uint64_t* next, uint64_t value, uint64_t* count);
 
-bool BSTFactoryManager_RegisterFactory_BSAnimationGraphLoadScrapper(uint64_t* object, uint64_t source, uint64_t count)
+bool BSTFactoryManager_RegisterFactory_BSAnimationGraphLoadScrapper(uint64_t* object, uint64_t arName, uint64_t apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(object + 1, source, &count);
+    BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(object + 1, arName, &apFactory);
     return true;
 }
 

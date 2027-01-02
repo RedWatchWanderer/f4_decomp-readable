@@ -20,7 +20,7 @@ struct Object
     virtual void unk02();
     virtual void unk03();
     virtual void unk04();
-    virtual void Refresh(); // slot 5
+    virtual void DetectionFinished(); // slot 5
 
     void DetectionCollector_Start();
 
@@ -37,7 +37,7 @@ void Object::DetectionCollector_Start()
     if (KnowledgeArray_iSize == uiCount || (f = uiFlags, ((uint8_t)(f >> 2) & 1) && ((uint8_t)(f >> 3) & 1)))
     {
         uiFlags |= 2;
-        Refresh();
+        DetectionFinished();
     }
     uiFlags |= 1;
 }
@@ -243,13 +243,13 @@ public:
     volatile long refCount;
 };
 
-extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
 // dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries' // src: PDB 1.10.155
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionListener()
 {
     int count = 0x1FFFFF;
-    unsigned char* entry = BSTSingletonSDMBase_pinstanceS_Pathing;
+    unsigned char* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 16 * (1 << 21);
     do
     {
         entry -= 0x10;

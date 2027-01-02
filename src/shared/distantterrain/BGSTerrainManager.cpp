@@ -919,9 +919,9 @@ void BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
     const uint8_t oldCullActive = *reinterpret_cast<const uint8_t*>(self + 0x3a);
     if (oldCullActive != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x35) = *reinterpret_cast<const uint32_t*>(arCullState);
-        const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
+        const uint8_t cullInstanced = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
         *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;
-        *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
+        *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(cullInstanced));
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(self + 0x35);
@@ -1657,9 +1657,9 @@ bool BGSTerrainManager_lambda_a79d7a53_operator_call(uint32_t* key, layout::BSRe
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTerrainManager_lambda_7dd96f9e_operator_call(void*, void** handle)
+bool BGSTerrainManager_lambda_7dd96f9e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1723,11 +1723,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSTerrainNode(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BGSTerrainNode(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BGSTerrainNode*,BGSTerrainNode*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2569,12 +2569,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTerrainManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTerrainManager
 
 // @f4 0x142bbeb70
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2807,11 +2807,11 @@ namespace ns_atexit_bDisplayCloudLOD {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2836,7 +2836,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

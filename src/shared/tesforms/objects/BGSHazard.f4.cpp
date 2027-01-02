@@ -40,14 +40,14 @@ struct VersionedBuffer
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void BGSHazardData_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
-bool TESFile_GetChunkDataStructStream_BGSHazardData(SaveSource* a_source, void* a_target)
+bool TESFile_GetChunkDataStructStream_BGSHazardData(SaveSource* a_source, void* aStruct)
 {
     VersionedBuffer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
     const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
-        BGSHazardData_LoadFrom(a_target, &buffer);
+        BGSHazardData_LoadFrom(aStruct, &buffer);
     }
     return bres;
 }

@@ -1541,22 +1541,22 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const NiPoint3* key, const uint32_t* value);
+    bool SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const NiPoint3* aKey, const uint32_t* aValue);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPoint3* key, const uint32_t* value) {
+bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const NiPoint3* aKey, const uint32_t* aValue) {
     bool result = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
-            new (phead) ScatterEntry(*key, *value, sentinel);
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = phead;
             do {
-                if (cur->Key.x == key->x && cur->Key.y == key->y && cur->Key.z == key->z) {
-                    cur->Value = *value;
+                if (cur->Key.x == aKey->x && cur->Key.y == aKey->y && cur->Key.z == aKey->z) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
@@ -1564,13 +1564,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPoint3* k
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPoint3_uint(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPoint3_uint(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC(&existingHash, phead, 0xc, 0);
-                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
-                        new (freeEntry) ScatterEntry(*key, *value, phead->pNext);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
                     } else {
                         while (pcoll->pNext != phead) {
@@ -1578,7 +1578,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPoint3* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         pcoll->pNext = freeEntry;
-                        new (phead) ScatterEntry(*key, *value, sentinel);
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

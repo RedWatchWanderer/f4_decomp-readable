@@ -1907,15 +1907,15 @@ struct BSXAudio2GameSound_OnBufferEnd_Outer
 
 struct BSXAudio2GameSound_OnBufferEnd_Inner
 {
-    void BSXAudio2GameSound_OnBufferEnd(BSXAudio2GameSound_OnBufferEnd_Object* object);
+    void BSXAudio2GameSound_OnBufferEnd(BSXAudio2GameSound_OnBufferEnd_Object* apContext);
 };
 
 // Adds a reference to the object when the record's data has bit 25 set.
-void BSXAudio2GameSound_OnBufferEnd_Inner::BSXAudio2GameSound_OnBufferEnd(BSXAudio2GameSound_OnBufferEnd_Object* object)
+void BSXAudio2GameSound_OnBufferEnd_Inner::BSXAudio2GameSound_OnBufferEnd(BSXAudio2GameSound_OnBufferEnd_Object* apContext)
 {
     const BSXAudio2GameSound_OnBufferEnd_Outer* outer = reinterpret_cast<const BSXAudio2GameSound_OnBufferEnd_Outer*>(reinterpret_cast<const char*>(this) - 0x60);
-    if (outer->data->IsBit25() && object)
-        _InterlockedIncrement(&object->refCount);
+    if (outer->data->IsBit25() && apContext)
+        _InterlockedIncrement(&apContext->refCount);
 }
 
 // @f4 0x141afdb90  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1461
@@ -2355,15 +2355,15 @@ struct BSCXAPOWrapper {
     void** vtable;
 };
 
-extern "C" void BSCXAPOWrapper_ApplyParams(BSCXAPOWrapper* self, void* arg)
+extern "C" void BSCXAPOWrapper_ApplyParams(BSCXAPOWrapper* self, void* arParams)
 {
-    uint32_t eax = reinterpret_cast<BSIAudioEffectParameters*>(arg)->GetKey();
+    uint32_t eax = reinterpret_cast<BSIAudioEffectParameters*>(arParams)->GetKey();
     void** selfVtable = self->vtable;
     uint32_t ebx = eax;
     uint32_t eax2 = reinterpret_cast<uint32_t(*)(void*)>(selfVtable[0x78 / 8])(self);
     if (eax2 == ebx) {
         void** selfVtable2 = self->vtable;
-        reinterpret_cast<void(*)(void*, void*)>(selfVtable2[0x90 / 8])(self, arg);
+        reinterpret_cast<void(*)(void*, void*)>(selfVtable2[0x90 / 8])(self, arParams);
     }
 }
 

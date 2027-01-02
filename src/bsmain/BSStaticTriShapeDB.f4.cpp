@@ -1833,10 +1833,10 @@ public:
     bool bReadOnly;                                                      // 0x89
 };
 
-Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool abLockRenderer)
+Builder::Builder(const BSResource::ID& aOutFileID, BSSystemFile&& amSourceFile, bool abLockRenderer)
     : OutputDataA()
     , kTree()
-    , OutFileID(arID)
+    , OutFileID(aOutFileID)
     , TotalBytes(0)
     , UniqueBytes(0)
     , TotalShapes(0)

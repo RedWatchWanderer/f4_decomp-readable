@@ -684,7 +684,6 @@ class hkcdGskBase
 {
 public:
     class ShapeInterface;
-    class ShapeInterface;
     hkVector4f m_checkTriangleDots;   // 0x0
     hkPadSpu<int> m_lastDimB;   // 0x10
     hkcdVertex m_verticesA[4];   // 0x20

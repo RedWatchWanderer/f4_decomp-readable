@@ -309,9 +309,9 @@ struct hkMemoryRouter {
 
 struct hkReferencedObject {
     virtual void VFunc00();
-    virtual void VFunc08() {}
+    virtual void __first_virtual_table_function__() {}
     virtual void getClassType();
-    virtual void DeleteThisAndDeallocate();
+    virtual void deleteThisReferencedObject();
 
     union {
         struct {
@@ -342,7 +342,7 @@ struct hkReferencedObject {
                 --nextVal.refCount;
             } while (_InterlockedCompareExchange(&refCountAndFlags, nextVal.raw, oldVal) != oldVal);
             if (nextVal.refCount == 0) {
-                DeleteThisAndDeallocate();
+                deleteThisReferencedObject();
             }
         }
     }

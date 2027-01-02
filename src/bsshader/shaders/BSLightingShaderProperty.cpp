@@ -472,9 +472,9 @@ struct Vtbl2 {
     void* (__fastcall* fnE8)(void* self, void* arg);
 };
 
-extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* arg)
+extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* kStream)
 {
-    if (!BSShaderProperty_RegisterStreamables(self, arg)) {
+    if (!BSShaderProperty_RegisterStreamables(self, kStream)) {
         return false;
     }
     void* p = self->pMaterial;
@@ -482,11 +482,11 @@ extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* ar
         void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x78);
         if (q != nullptr) {
             Vtbl2* vtbl = *reinterpret_cast<Vtbl2**>(q);
-            vtbl->fnE8(q, arg);
+            vtbl->fnE8(q, kStream);
         }
     }
-    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
-    vtbl->RegisterFixedString(arg, &self->rootName);
+    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(kStream);
+    vtbl->RegisterFixedString(kStream, &self->rootName);
     return true;
 }
 
@@ -673,11 +673,11 @@ struct NiStream;
 extern __declspec(thread) unsigned int etMemContextS;
 void BSShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* stream) throw();
 
-void BSLightingShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* stream) {
+void BSLightingShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* kStream) {
     const unsigned int kShaderPropertyContext = 0x1C;
     const unsigned int previousContext = etMemContextS;
     etMemContextS = kShaderPropertyContext;
-    BSShaderProperty_PostLinkObject(property, stream);
+    BSShaderProperty_PostLinkObject(property, kStream);
     etMemContextS = previousContext;
 }
 
@@ -1140,9 +1140,9 @@ BSLightingShaderProperty* BSLightingShaderProperty_GetRootName(const BSLightingS
 namespace ns_BSLightingShaderProperty_SetRefractionRecurse {
 struct Type;extern Type BSLightingShaderProperty_ms_RTTI;struct Node;struct Object;
 struct Property{virtual void v0();virtual void DeleteThis();virtual Type* GetRTTI();void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* p28;unsigned __int64 flags:32;void BSShaderProperty_SetFlag(unsigned,bool);void BSShaderProperty_MakeUnique();void BSLightingShaderProperty_SetRefractionPower(float);unsigned __int64 GetFlags(){return flags;}};
-struct Object{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* AsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual Object* AsGeometry();void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* p118;void* p120;void* p128;void* p130;Property* property;};
+struct Object{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* IsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual Object* IsTriShape();void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* p118;void* p120;void* p128;void* p130;Property* property;};
 struct Node{void* p0;void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* p118;void* p120;Object** m_kChildren_m_pBase;unsigned short m_kChildren_m_usMaxSize,m_kChildren_m_usSize;};
-void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->AsGeometry()){Property*pproperty=apObject->AsGeometry()->property;if(pproperty){pproperty->BSShaderProperty_SetFlag(2,abEnable);if(pproperty->GetRTTI()==&BSLightingShaderProperty_ms_RTTI&&(pproperty->GetFlags()&0x8000ui64)<=0){pproperty->BSShaderProperty_MakeUnique();pproperty->BSShaderProperty_SetFlag(13,abEnable);pproperty->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*pnode=apObject->AsNode();if(pnode){unsigned ucount=pnode->m_kChildren_m_usSize;for(unsigned i=0;i<ucount;++i){Object*pchild=pnode->m_kChildren_m_pBase[i];if(pchild)BSLightingShaderProperty_SetRefractionRecurse(pchild,abEnable,afRefractionPower,abTinted);}}}}
+void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->IsTriShape()){Property*pproperty=apObject->IsTriShape()->property;if(pproperty){pproperty->BSShaderProperty_SetFlag(2,abEnable);if(pproperty->GetRTTI()==&BSLightingShaderProperty_ms_RTTI&&(pproperty->GetFlags()&0x8000ui64)<=0){pproperty->BSShaderProperty_MakeUnique();pproperty->BSShaderProperty_SetFlag(13,abEnable);pproperty->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*pnode=apObject->IsNode();if(pnode){unsigned ucount=pnode->m_kChildren_m_usSize;for(unsigned i=0;i<ucount;++i){Object*pchild=pnode->m_kChildren_m_pBase[i];if(pchild)BSLightingShaderProperty_SetRefractionRecurse(pchild,abEnable,afRefractionPower,abTinted);}}}}
 }   // namespace ns_BSLightingShaderProperty_SetRefractionRecurse
 
 // @f4 0x1427cd520  bsshader/shaders/BSLightingShaderProperty.cpp:1117
@@ -1425,14 +1425,14 @@ struct LightingShaderProperty
 };
 
 // Visits the material's textures and then the extra ones; stops at the first result <= 0 and returns it.
-int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, TextureVisitor* visitor)
+int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, TextureVisitor* arVisitor)
 {
     int ires = 1;
     ShaderTexture* ptex[20];
     uint32_t uicount = property->pMaterial->GetTextures(ptex, 20);
     for (uint32_t i = 0; i < uicount; ++i)
     {
-        ires = visitor->Visit(ptex[i]);
+        ires = arVisitor->Visit(ptex[i]);
         if (ires <= 0)
             return ires;
     }
@@ -1442,19 +1442,19 @@ int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, Te
     {
         if (pesd->spBaseTexture)
         {
-            ires = visitor->Visit(pesd->spBaseTexture);
+            ires = arVisitor->Visit(pesd->spBaseTexture);
             if (ires <= 0)
                 return ires;
         }
         if (pesd->spPaletteTexture)
         {
-            ires = visitor->Visit(pesd->spPaletteTexture);
+            ires = arVisitor->Visit(pesd->spPaletteTexture);
             if (ires <= 0)
                 return ires;
         }
         if (pesd->spBlockOutTexture)
         {
-            ires = visitor->Visit(pesd->spBlockOutTexture);
+            ires = arVisitor->Visit(pesd->spBlockOutTexture);
             if (ires <= 0)
                 return ires;
         }
@@ -1643,9 +1643,9 @@ bool BSLightingShaderProperty_lambda_f7a9a51f_operator_call(unsigned int* apValu
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSLightingShaderProperty_lambda_a8c97048_operator_call(void*, void** handle)
+bool BSLightingShaderProperty_lambda_a8c97048_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

@@ -384,18 +384,18 @@ bool NiKeyBasedInterpolator_IsEqual(TransformInterpolatorEqualView* interpolator
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiTransformInterpolator) and RTTI. Equal when the
 // base part, the stored transform and the data (both or neither, and then equal) agree.
-bool IsEqual(TransformInterpolatorEqualView* interpolator, TransformInterpolatorEqualView* other)
+bool IsEqual(TransformInterpolatorEqualView* interpolator, TransformInterpolatorEqualView* pkObject)
 {
-    if (!NiKeyBasedInterpolator_IsEqual(interpolator, other)) {
+    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject)) {
         return false;
     }
-    if (NiQuatTransform_operator_ne(&interpolator->m_kTransformValue, &other->m_kTransformValue)) {
+    if (NiQuatTransform_operator_ne(&interpolator->m_kTransformValue, &pkObject->m_kTransformValue)) {
         return false;
     }
-    if ((interpolator->m_spData && !other->m_spData) || (!interpolator->m_spData && other->m_spData)) {
+    if ((interpolator->m_spData && !pkObject->m_spData) || (!interpolator->m_spData && pkObject->m_spData)) {
         return false;
     }
-    if (interpolator->m_spData && !interpolator->m_spData->IsEqual(other->m_spData)) {
+    if (interpolator->m_spData && !interpolator->m_spData->IsEqual(pkObject->m_spData)) {
         return false;
     }
     return true;
@@ -979,19 +979,19 @@ unsigned __int64 NiTransformData::GetScaleAnim(Arg1* uiNumKeys, Arg2* eType, Arg
 // @f4 0x141c20f70  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:134
 uint64_t NiTransformInterpolator_GetScaleData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (value1 != 0) {
-        const uint16_t numScaleKeys = *reinterpret_cast<const uint16_t*>(value1 + 0x14);
+    const uint64_t transformData = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    if (transformData != 0) {
+        const uint16_t numScaleKeys = *reinterpret_cast<const uint16_t*>(transformData + 0x14);
         *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(numScaleKeys);
-        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        const uint8_t scaleSize = *reinterpret_cast<const uint8_t*>(value1 + 0x26);
+        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(transformData + 0x20);
+        const uint8_t scaleSize = *reinterpret_cast<const uint8_t*>(transformData + 0x26);
         *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(scaleSize));
-        return *reinterpret_cast<const uint64_t*>(value1 + 0x38);
+        return *reinterpret_cast<const uint64_t*>(transformData + 0x38);
     }
-    *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(value1);
-    return value1;
+    *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(transformData);
+    *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(transformData);
+    *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(transformData);
+    return transformData;
 }
 
 // @f4 0x141c20fc0  gamebryo/corelibs/nimain/nismartpointer.h:82

@@ -605,15 +605,15 @@ void hkaSkeletonMapper::setMulWithScaling(hkaSkeletonMapperData::MappingType typ
 // @f4 0x141876ef0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:47
 // src: PC_PDB_2019 0x141876ef0
 // Normalizes two vectors (xyz) with one inverse square root.
-void normalize3TwoAtOnce(hkVector4f& a, hkVector4f& b)
+void normalize3TwoAtOnce(hkVector4f& A, hkVector4f& B)
 {
 	hkVector4f lenSq;
-	lenSq.setAll(a.lengthSquared<3>());
-	lenSq.setXYZ_W(lenSq, b.lengthSquared<3>());
+	lenSq.setAll(A.lengthSquared<3>());
+	lenSq.setXYZ_W(lenSq, B.lengthSquared<3>());
 	hkVector4f invLen;
 	invLen.setSqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>(lenSq);
-	a.mul(invLen.getComponent<0>());
-	b.mul(invLen.getComponent<3>());
+	A.mul(invLen.getComponent<0>());
+	B.mul(invLen.getComponent<3>());
 }
 
 // @f4 0x141876f90  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:64
@@ -923,14 +923,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkaSkeletonMapper_operator_delete(GameObject* object, uint64_t index)
+void hkaSkeletonMapper_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418773e0  Havok/common/base/container/array/hkarray.inl:583

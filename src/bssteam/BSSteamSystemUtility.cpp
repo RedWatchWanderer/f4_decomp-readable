@@ -291,7 +291,7 @@ public:
     uint8_t unkB0[0x78];
     bool bSteamInitialized;
     uint8_t unk129[7];
-    CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t authResult;
+    CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t UserAuthenticatedCallback;
 };
 
 void BSSteamSystemUtility::DoAuthenticateUser()
@@ -302,7 +302,7 @@ void BSSteamSystemUtility::DoAuthenticateUser()
         typedef uint64_t (*RequestTicketFn)(void*, uint32_t*, int);
         uint64_t apiCall = (*(RequestTicketFn**)user)[20](user, &includedData, 4);
 
-        CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t* result = &authResult;
+        CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t* result = &UserAuthenticatedCallback;
         if (result->m_hAPICall)
             SteamAPI_UnregisterCallResult(result, result->m_hAPICall);
         result->m_hAPICall = apiCall;

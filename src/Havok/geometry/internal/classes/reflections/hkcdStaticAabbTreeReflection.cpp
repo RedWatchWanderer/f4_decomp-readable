@@ -10,10 +10,10 @@
 
 void hkcdStaticAabbTree_ctor(void* apThis);
 
-void finishLoadedObjecthkcdStaticAabbTree(void* apThis)
+void finishLoadedObjecthkcdStaticAabbTree(void* p)
 {
-	if (apThis)
-		hkcdStaticAabbTree_ctor(apThis);
+	if (p)
+		hkcdStaticAabbTree_ctor(p);
 }
 
 // @f4 0x141dea160  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:74

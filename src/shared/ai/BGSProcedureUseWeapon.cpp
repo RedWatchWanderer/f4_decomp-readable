@@ -22,7 +22,6 @@
 #include "shared/BSIntToType.h"
 #include "shared/Collector.h"
 #include "shared/EntryManager.h"
-#include "shared/FixedString.h"
 #include "shared/IPackageData.h"
 #include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
@@ -34,7 +33,6 @@
 #include "NiPointer.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
-#include "shared/BGSProcedureParamInfo.h"
 #include "shared/BGSPackageDataList.h"
 #include "BSTArray_inst.h"
 #include "BSTEventSource.h"
@@ -83,10 +81,10 @@
 #include "BSTCreateFactory.h"
 
 // @f4 0x14070ecc0  bsmain/BSModelDB.h:365
-uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t first,
-                        uint64_t second) {
-  destination[0] = first;
-  destination[1] = second;
+uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t _ArHandle,
+                        uint64_t _Pres) {
+  destination[0] = _ArHandle;
+  destination[1] = _Pres;
   return destination;
 }
 
@@ -100,25 +98,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureUseWeapon_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureUseWeapon_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureUseWeapon_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureUseWeapon_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14070ed20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureUseWeapon_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureUseWeapon_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -165,22 +163,6 @@ bool BGSProcedureUseWeapon_lambda_4b841932_operator_call(void* context, Entry** 
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_4b841932_operator_call
 
-// @f4 0x14070edd0  shared/ai/BGSProcedureUseWeapon.cpp:215
-namespace ns_BGSProcedureUseWeapon_GetNumParamsExpected {
-// src: RTTI .?AVBGSProcedureUseWeapon@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureUseWeapon {
-public:
-    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 20 for this class.
-uint32_t BGSProcedureUseWeapon::GetNumParamsExpected()
-{
-    return 20;
-}
-}   // namespace ns_BGSProcedureUseWeapon_GetNumParamsExpected
-
 // @f4 0x14070f110  shared/ai/BGSProcedureUseWeapon.cpp:388
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* self, void* ptr);
 
@@ -215,9 +197,9 @@ extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void BGSProcedureUseWeapon_ProcessLow(void* self, void* arg);
 extern "C" void BGSProcedureUseWeapon_ProcessHigh(void* self, void* arg);
 
-extern "C" void BGSProcedureUseWeapon_Process(void* self, layout::BGSProcessContext* arg)
+extern "C" void BGSProcedureUseWeapon_Process(void* self, layout::BGSProcessContext* arContext)
 {
-    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(arg->rParams);
+    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
     Actor* ractor = vtable->rProcessingActor;
     if (ractor->pCurrentProcess == nullptr) {
         return;
@@ -230,120 +212,11 @@ extern "C" void BGSProcedureUseWeapon_Process(void* self, layout::BGSProcessCont
         if (result > 3) {
             return;
         }
-        BGSProcedureUseWeapon_ProcessLow(self, arg);
+        BGSProcedureUseWeapon_ProcessLow(self, arContext);
         return;
     }
-    BGSProcedureUseWeapon_ProcessHigh(self, arg);
+    BGSProcedureUseWeapon_ProcessHigh(self, arContext);
 }
-
-// @f4 0x14070f1d0  shared/ai/BGSProcedureUseWeapon.cpp:222
-namespace ns_BGSProcedureUseWeapon_InitSDM {
-template <class Derived, class Base> struct BSTDerivedCreator {};
-class BGSProcedureUseWeapon; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure>    ProcedureUseWeaponCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureUseWeapon;
-extern "C" uint32_t      S14_BGSProcedureUseWeapon;
-extern "C" void          atexit_BGSProcedureUseWeapon_InitSDM_autoRegBGSProcedureUseWeapon();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureUseWeaponFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes.Assign( "UseWeapon" );
-
-    if ( ( S14_BGSProcedureUseWeapon & 1 ) == 0 )
-    {
-        S14_BGSProcedureUseWeapon |= 1;
-        void* self = new ( &autoRegBGSProcedureUseWeapon )
-            AutoRegisterFactory<ProcedureUseWeaponCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureUseWeapon )
-            AutoRegisterCreator<BGSProcedureUseWeapon, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureUseWeapon_InitSDM_autoRegBGSProcedureUseWeapon );
-    }
-}
-}   // namespace ns_BGSProcedureUseWeapon_InitSDM
 
 // @f4 0x140711460  shared/ai/BGSProcedureUseWeapon.cpp:1326
 namespace ns_BGSProcedureUseWeapon_ProcessLow {
@@ -633,7 +506,6 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer*);
 };
 
-
 // the travel exec state's type name (BGSTypedItem<BGSProcedureTravelExecState, IProcedureTreeExecState>::TypeName, src: PDB 1.10.155), read through its placeholder
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureTravelExecState;
 
@@ -907,8 +779,6 @@ void BGSProcedureUseWeapon::ProcessLow(BGSProcessContext& arContext) const
 }   // namespace ns_BGSProcedureUseWeapon_ProcessLow
 
 // @f4 0x1407115c0  shared/ai/BGSProcedureUseWeapon.cpp:1415
-
-
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -1277,8 +1147,6 @@ public:
     Handle m_handle;
 };
 
-
-
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {
@@ -1306,8 +1174,6 @@ class IPackageDataAIWorldLocationHandleBase
 public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
-
-
 
 class CustomActorPackageData;
 
@@ -1343,7 +1209,6 @@ public:
     // src: reasoned name (slot 25, reads the location back)
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
-
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1404,7 +1269,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -1427,7 +1291,6 @@ struct BSTSmartPointer
 
     T* m_pointer;
 };
-
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -2323,7 +2186,6 @@ struct BGSInventoryItem {
 
 class TESBoundObject;
 
-
 struct Holder {
     BGSInventoryItem* target;
     void* owner;
@@ -2360,8 +2222,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_186ccedc(TESContainer* list,
 
 // @f4 0x140712f00  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_3d582481 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140712f00
+// src: public symbol name, PC_PDB_2019 0x140712f00
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -2448,9 +2310,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c90f35d1 {
 int AIProcess_ForEachEquippedItem_lambda_3d582481(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_c90f35d1(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_c90f35d1(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_3d582481(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c90f35d1
@@ -2477,151 +2339,6 @@ void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t key)
         BSReadWriteLock_UnlockRead(lock);
     }
 }
-
-// @f4 0x140713140  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseWeapon {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_BGSProcedureUseWeapon[];
-extern const void* const AutoRegisterCreator_vftable_BGSProcedureUseWeapon[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BGSProcedureUseWeapon(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BGSProcedureUseWeapon(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_BGSProcedureUseWeapon;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSTSingletonImplicit_QInstance_IProcedure()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_BGSProcedureUseWeapon;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseWeapon
-
-// @f4 0x140713190  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseWeapon {
-class BGSProcedureUseWeapon;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSFixedString& key, IBSTCreator<IProcedure>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<IProcedure>* creator = this;
-    BSTSingletonImplicit_QInstance_IProcedure()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseWeapon
-
-// @f4 0x1407131e0
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseWeaponParamTypes_ctor {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureUseWeaponParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureUseWeaponParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParameterArray {
-    ParameterArray() { bPointerMode = false; }
-
-    ParamArray ParametersA;  // 00
-    bool                 bPointerMode;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureUseWeaponParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseWeaponParamTypes_ctor
 
 // @f4 0x140713240  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_NiPointer_BGSAttackData_float_ctor {
@@ -2686,58 +2403,6 @@ ScrapArray::ScrapArray(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_ctor_BGSAttackData
 
-// @f4 0x140713370  shared/ai/BGSProcedureUseWeapon.h:54
-namespace ns_BGSProcedureUseWeapon_ctor {
-// src: RTTI (vtable names BGSProcedureBase and BGSProcedureUseWeapon)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct ParameterArray
-{
-    ParameterArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BGSProcedureBaseUnknown28
-{
-    BGSProcedureBaseUnknown28() : count(0), data(0) {}
-
-    uint32_t count;
-    void* data;
-};
-
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : Parameters_bPointerMode(false)
-    {
-    }
-    virtual ~BGSProcedureBase();
-
-    ParameterArray unknown08;
-    bool Parameters_bPointerMode;
-    BGSProcedureBaseUnknown28 unknown28;
-};
-
-// src: RTTI
-class BGSProcedureUseWeapon : public BGSProcedureBase
-{
-public:
-    BGSProcedureUseWeapon();
-};
-
-BGSProcedureUseWeapon::BGSProcedureUseWeapon()
-{
-}
-}   // namespace ns_BGSProcedureUseWeapon_ctor
-
 // @f4 0x1407133c0  game/ai/AIProcess.h:288
 namespace ns_EquippedItem_ctor_BGSProcedureUseWeapon {
 // EquippedWeapon layout: two counted-pointer words at +0/+8, a qword at +0x10,
@@ -2799,7 +2464,6 @@ inline long AtomicDecrement(volatile long* value)
     long count = _InterlockedDecrement(value);
     return count;
 }
-
 
 struct NiRefObject {
     virtual void v0();
@@ -2882,11 +2546,8 @@ void EquippedWeapon_dtor(layout::EquippedWeapon* self)
 // @f4 0x140713580  gamebryo/corelibs/nimain/nismartpointer.h:143
 template NiPointer<EquippedItemData>& NiPointer<EquippedItemData>::operator=(const NiPointer<EquippedItemData>&);
 
-
 // @f4 0x1407135c0
 namespace ns_EquippedItem_operator_assign {
-
-
 
 class BGSObjectInstance
 {
@@ -2910,7 +2571,6 @@ public:
     NiPointer<EquippedItemData> spData;
 };
 
-
 // src: PC_PDB_2019 0x1407135c0 (function name)
 // src: PDB 1.10.155 (class names, member names, member types)
 EquippedItem& EquippedItem::operator=(const EquippedItem& rhs)
@@ -2925,8 +2585,6 @@ EquippedItem& EquippedItem::operator=(const EquippedItem& rhs)
 
 // @f4 0x140713620
 namespace ns_EquippedWeapon_operator_assign {
-
-
 
 class BGSObjectInstance
 {
@@ -2950,7 +2608,6 @@ public:
     NiPointer<EquippedItemData> spData;
 };
 
-
 // src: PC_PDB_2019 0x140713620 (function name)
 // src: PDB 1.10.155 (class names, member names, member types)
 EquippedWeapon& EquippedWeapon::operator=(const EquippedWeapon& rhs)
@@ -2962,57 +2619,6 @@ EquippedWeapon& EquippedWeapon::operator=(const EquippedWeapon& rhs)
     return *this;
 }
 }   // namespace ns_EquippedWeapon_operator_assign
-
-// @f4 0x1407136c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon
-
-// @f4 0x140713710
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon
-
-// @f4 0x140713760
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseWeaponParamTypes {
-void BGSProcedureBase_dtor(void*, int);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseWeaponParamTypes(void* apArg1, int apArg2)
-{
-    BGSProcedureBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        operator delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseWeaponParamTypes
 
 // @f4 0x1407137c0
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState {
@@ -3031,35 +2637,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(Polymorph
     return object;
 }
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState
-
-// @f4 0x140713810
-namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_scalar_deleting_dtor {
-
-inline void ReleaseMemory(void* memory)
-{
-    operator delete(memory);
-}
-
-// Creator base for procedure factories.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-
-    IBSTCreator* BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_scalar_deleting_dtor(uint8_t deleteFlags)
-    {
-        this->IBSTCreator::~IBSTCreator();
-        if (deleteFlags & 1)
-        {
-            ReleaseMemory(this);
-        }
-        return this;
-    }
-};
-
-template class IBSTCreator<IProcedure>;
-}   // namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_scalar_deleting_dtor
 
 // @f4 0x140713860
 namespace ns_BSTEventSink_WeaponFiredEvent_scalar_deleting_dtor {
@@ -3108,30 +2685,6 @@ BSTTuple_NiPointer_BGSAttackData_float* BSTTuple_NiPointer_BGSAttackData_float_s
 }
 }   // namespace ns_BSTTuple_NiPointer_BGSAttackData_float_scalar_deleting_dtor
 
-// @f4 0x140713920
-namespace ns_BGSProcedureUseWeapon_scalar_deleting_dtor {
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureUseWeapon, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureUseWeapon
-{
-public:
-	virtual ~BGSProcedureUseWeapon() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureUseWeapon_scalar_deleting_dtor(unsigned int flags);
-};
-
-void* BGSProcedureUseWeapon::BGSProcedureUseWeapon_scalar_deleting_dtor(unsigned int flags)
-{
-	this->BGSProcedureUseWeapon::~BGSProcedureUseWeapon();
-	if (flags & 1) {
-		operator delete(this);
-	}
-	return this;
-}
-}   // namespace ns_BGSProcedureUseWeapon_scalar_deleting_dtor
-
 // @f4 0x140713980
 namespace ns_BGSProcedureUseWeaponExecState_scalar_deleting_dtor {
 struct BGSProcedureUseWeaponExecState;
@@ -3171,8 +2724,6 @@ template unsigned int BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrap
 // @f4 0x140713a60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSAttackData {
 
-
-
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
 struct BSTTuple
@@ -3180,7 +2731,6 @@ struct BSTTuple
     T1 first;
     T2 second;
 };
-
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>
@@ -3210,10 +2760,6 @@ void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
 
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::Clear(bool);
 }   // namespace ns_BSTArray_Clear_BGSAttackData
-
-// @f4 0x140713b80  bssystem/bstcreatefactory.h:111
-class BGSProcedureUseWeapon;
-template void BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x140713ba0  bscore/BSTArray.inl:1452
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
@@ -3268,7 +2814,6 @@ public:
     TESForm* pObject;                   // 00
     TBO_InstanceData* spInstanceData;   // 08
 };
-
 
 // src: PC_PDB_2019 (BGSEquipIndex)
 class BGSEquipIndex
@@ -3360,74 +2905,11 @@ bool AIProcess::GetEquippedWeapon(BGSEquipIndex aEquipIndex, EquippedWeapon& arW
 }
 }   // namespace ns_AIProcess_GetEquippedWeapon
 
-// @f4 0x140713ce0  shared/ai/BGSProcedure.h:354
-struct Entry18b
-{
-	unsigned char ucValue;
-	char acPad[23];
-};
-extern Entry18b kProcedureUseWeaponParamTypes_0_bRequired[];
-
-unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseWeaponParamTypes(void* apThis, unsigned int auiIndex)
-{
-	return kProcedureUseWeaponParamTypes_0_bRequired[auiIndex].ucValue;
-}
-
 // @f4 0x140713d00  bscore/BSTArray.inl:1486
 template bool BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140713d40  bscore/BSTArray.inl:1478
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-
-// @f4 0x140713d70  shared/ai/BGSProcedure.h:342
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes {
-
-extern const BGSProcedureParamInfo kProcedureUseWeaponParamTypes[];
-
-// src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
-// Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes(const void* object, uint32_t iparamIndex)
-{
-    return kProcedureUseWeaponParamTypes[iparamIndex].name;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes
-
-// @f4 0x140713d90  shared/ai/BGSProcedure.h:336
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureUseWeaponParamTypes {
-extern "C" char kProcedureUseWeaponParamTypes_0_pTypeCheck[];
-
-void* BGSProcedureTyped_QExpectedParamType_kProcedureUseWeaponParamTypes(void* self, unsigned iparamIndex) { return *(void**)(kProcedureUseWeaponParamTypes_0_pTypeCheck + (unsigned __int64)iparamIndex * 24); }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureUseWeaponParamTypes
-
-// @f4 0x140713db0  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureUseWeaponParamTypes_0_pTypeCheck.
-// src: reasoned (name unknown)
-class IPackageDataTypeCheck {
-public:
-    virtual void Unk00();
-    virtual void GetTypeName();  // 08
-};
-
-struct Entry {
-    IPackageDataTypeCheck* object;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-extern Entry kProcedureUseWeaponParamTypes_0_pTypeCheck[];
-
-struct Object {
-    uint64_t unk00;  // 00
-
-    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes(uint32_t a_index);
-};
-
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes(uint32_t iparamIndex)
-{
-    kProcedureUseWeaponParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes
 
 // @f4 0x140713dd0  game/ai/ActorState.h:141
 bool ActorState_QGunLowered(uint64_t self)
@@ -3435,30 +2917,6 @@ bool ActorState_QGunLowered(uint64_t self)
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xc);
     return (((value1 >> 14) & 15) - 1) <= 2;
 }
-
-// @f4 0x140713df0  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseWeaponParamTypes_QType {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureUseWeaponParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureUseWeaponParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureUseWeaponParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseWeaponParamTypes_QType
 
 // @f4 0x140713e00  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_QType_BGSProcedureUseWeaponExecState {
@@ -3483,23 +2941,9 @@ const BSFixedString& BGSTypedItem<BGSProcedureUseWeaponExecState, IProcedureTree
 }
 }   // namespace ns_BGSTypedItem_QType_BGSProcedureUseWeaponExecState
 
-// @f4 0x140713e10  shared/ai/BGSProcedure.h:314
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseWeaponParamTypes_QTypeS {
-// src: reasoned name
-
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes[];
-
-void* BGSProcedureTyped_BGSProcedureBase_kProcedureUseWeaponParamTypes_QTypeS()
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseWeaponParamTypes_QTypeS
-
 // @f4 0x140713e20  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSAttackData {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
-
 
 template <class First, class Second> struct BSTTuple {
     First first;
@@ -3600,54 +3044,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseWeapon(
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseWeapon);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseWeapon
-
-// @f4 0x142a612a0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon
-
-// @f4 0x142a612c0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon
-
-// @f4 0x142a612e0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon
 
 // @f4 0x142a61300  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseWeapon {
@@ -4206,12 +3602,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon
 
 // @f4 0x142bbc210
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -4254,36 +3650,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseWeapo
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseWeapon
-
-// @f4 0x142bbc2b0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon
-
-// @f4 0x142bbc2c0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon
-
-// @f4 0x142bbc2d0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUseWeaponParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon
 
 // @f4 0x142bbc2e0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseWeapon {
@@ -4404,16 +3770,3 @@ void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUseWeapon() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState); }
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUseWeapon
-
-// @f4 0x142bbc3a0
-namespace ns_atexit_BGSProcedureUseWeapon_InitSDM_autoRegBGSProcedureUseWeapon {
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureUseWeapon::InitSDM::autoRegBGSProcedureUseWeapon'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureUseWeapon;
-
-void atexit_BGSProcedureUseWeapon_InitSDM_autoRegBGSProcedureUseWeapon()
-{
-    autoRegBGSProcedureUseWeapon = &IBSTCreator_IProcedure_vftable;
-}
-}   // namespace ns_atexit_BGSProcedureUseWeapon_InitSDM_autoRegBGSProcedureUseWeapon

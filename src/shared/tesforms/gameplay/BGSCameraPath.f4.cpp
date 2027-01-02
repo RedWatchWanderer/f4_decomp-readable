@@ -274,7 +274,7 @@ public:
     virtual void GetRevertFile();
     virtual void GetDescriptionOwnerFile();
     virtual void GetSavedFormType();
-    virtual void GetDebugName(char *text, unsigned size);
+    virtual void GetFormDetailedString(char *text, unsigned size);
     char formState[0x18];
 };
 class NiFormArray {
@@ -330,7 +330,7 @@ void BGSCameraPath::FixNextPaths(NiFormArray *apArray) {
                 nextIndex = i;
             } else {
                 char tempstring[512];
-                GetDebugName(tempstring, sizeof(tempstring));
+                GetFormDetailedString(tempstring, sizeof(tempstring));
             }
         }
         } else {

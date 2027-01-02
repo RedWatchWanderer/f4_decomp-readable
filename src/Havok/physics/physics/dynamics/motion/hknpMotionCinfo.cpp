@@ -200,14 +200,14 @@ void hkCompressedMassProperties_unpack_hkMassProperties(Object2* location, void*
 void hkDiagonalizedMassProperties_unpack(Object2* result, void* arg);
 }
 
-void getOrBuildMassProperties(Object* object, void* arg)
+void getOrBuildMassProperties(Object* shape, void* massPropertiesOut)
 {
-    hkRefCountedProperties* holder = object->m_properties;
+    hkRefCountedProperties* holder = shape->m_properties;
     Found* found;
     if (holder != 0) {
         found = hkRefCountedProperties_accessProperty(holder, 0xf100);
         if (found != 0) {
-            return hkCompressedMassProperties_unpack_hkMassProperties(&found->location, arg);
+            return hkCompressedMassProperties_unpack_hkMassProperties(&found->location, massPropertiesOut);
         }
     }
     {
@@ -217,8 +217,8 @@ void getOrBuildMassProperties(Object* object, void* arg)
         input.unk00 = 0;
 
         Object2 result;
-        object->buildMassProperties(&input, &result);
-        hkDiagonalizedMassProperties_unpack(&result, arg);
+        shape->buildMassProperties(&input, &result);
+        hkDiagonalizedMassProperties_unpack(&result, massPropertiesOut);
     }
 }
 
@@ -233,7 +233,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkMassElement_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkMassElement_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -241,7 +241,7 @@ HashSlot* hkArrayBase_hkMassElement_reserve(HashTable* table, HashSlot* slot, vo
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x90);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 0x90);
     }
     else
     {

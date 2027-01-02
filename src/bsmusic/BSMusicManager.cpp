@@ -116,16 +116,16 @@ struct TrackPriorityCompareFunctor_operator_call_Item
 // Reasoned: orders items by priority (higher first; a missing item first, a missing other last).
 struct TrackPriorityCompareFunctor_operator_call_Compare
 {
-    bool TrackPriorityCompareFunctor_operator_call(const TrackPriorityCompareFunctor_operator_call_Item* a, const TrackPriorityCompareFunctor_operator_call_Item* b) const;
+    bool TrackPriorityCompareFunctor_operator_call(const TrackPriorityCompareFunctor_operator_call_Item* arElement1, const TrackPriorityCompareFunctor_operator_call_Item* arElement2) const;
 };
 
-bool TrackPriorityCompareFunctor_operator_call_Compare::TrackPriorityCompareFunctor_operator_call(const TrackPriorityCompareFunctor_operator_call_Item* a, const TrackPriorityCompareFunctor_operator_call_Item* b) const
+bool TrackPriorityCompareFunctor_operator_call_Compare::TrackPriorityCompareFunctor_operator_call(const TrackPriorityCompareFunctor_operator_call_Item* arElement1, const TrackPriorityCompareFunctor_operator_call_Item* arElement2) const
 {
-    if (!a)
+    if (!arElement1)
         return true;
-    if (!b)
+    if (!arElement2)
         return false;
-    return a->ucPriority > b->ucPriority ? true : false;
+    return arElement1->ucPriority > arElement2->ucPriority ? true : false;
 }
 
 // @f4 0x1424875a0  bscore/bstarrayalg.h:197
@@ -134,11 +134,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSMusicEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BSMusicEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<BSMusicEvent>*,BSTEventSink<BSMusicEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -285,13 +285,13 @@ struct PointerArray {
 };
 
 // Index of the element equal to the pointer held in *key, or -1 when it is absent.
-int BSTBinaryHeap_FindInHeap(PointerArray* list, void* const* const* key)
+int BSTBinaryHeap_FindInHeap(PointerArray* list, void* const* const* arFunctor)
 {
     int index = -1;
     for (uint32_t i = 0; i < list->HeapArray_iSize; ++i) {
         if (index != -1)
             break;
-        if (**key == ((void**)list->alloc.data)[i])
+        if (**arFunctor == ((void**)list->alloc.data)[i])
             index = (int)i;
     }
     return index;
@@ -907,9 +907,9 @@ void BSTPriorityQueue_Clear_BSIMusicType(BGSKeywordPtrArray* array, bool abFreeM
 
 // @f4 0x142488140  bscore/bstbinaryheap.inl:304
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTBinaryHeap_ClearImpl_BSIMusicType(void* array, bool releaseStorage) {
+void BSTBinaryHeap_ClearImpl_BSIMusicType(void* array, bool abFreeMemory) {
     if (static_cast<BSTArrayHeapAllocator*>(array)->data) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             static_cast<BSTArrayHeapAllocator*>(array)->Deallocate();
         }
         auto bytes = static_cast<unsigned char*>(array);

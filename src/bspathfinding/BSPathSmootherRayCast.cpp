@@ -223,7 +223,7 @@ extern void BSTScatterTableBase_Rehash_BSNavmeshTriangle(TriangleMap<unsigned> *
 struct NavLocation;
 class PathSmootherRayCastUseTrianglePath {
   virtual ~PathSmootherRayCastUseTrianglePath();
-  virtual bool PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh(const NavLocation &, const NavPoint &,
+  virtual bool CheckSegmentAgainstNavMesh(const NavLocation &, const NavPoint &,
                              NavLocation &, float &);
   TrianglePath *rTrianglePath;
   void *indexOwner;
@@ -235,8 +235,8 @@ public:
 };
 // src: RTTI PathSmootherRayCastUseTrianglePath and its triangle index.
 PathSmootherRayCastUseTrianglePath::PathSmootherRayCastUseTrianglePath(
-    TrianglePath *source, const BSPathSmootherRayCastParams &arParams)
-    : rTrianglePath(source), table(source->count * 2), Params(arParams) {
+    TrianglePath *arTrianglePath, const BSPathSmootherRayCastParams &arParams)
+    : rTrianglePath(arTrianglePath), table(arTrianglePath->count * 2), Params(arParams) {
   for (unsigned value = 0; value < rTrianglePath->count; ++value) {
     NavTriangle *key =
         rTrianglePath->steps[value].mesh->Triangles_pBuffer + rTrianglePath->steps[value].index;

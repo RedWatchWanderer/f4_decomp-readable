@@ -977,7 +977,7 @@ public:
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
-    virtual Data* GetData();    // slot 145 (+0x488)
+    virtual Data* GetVisualsRace();    // slot 145 (+0x488)
 
     void* BGSAnimationSystemUtils_GetProjectForActor();
 };
@@ -986,7 +986,7 @@ int Actor_GetAnimationSex(Actor* self);
 
 void* Actor::BGSAnimationSystemUtils_GetProjectForActor()
 {
-    Data* praceC = GetData();
+    Data* praceC = GetVisualsRace();
     if (praceC)
         return praceC->slots[Actor_GetAnimationSex(this)].Apply();
     return 0;
@@ -1627,10 +1627,10 @@ void BSFixedString_operator_assign(void* target, ActionString* str);
 void BSFixedString_dtor(ActionString* str);
 void ActionInput_dtor(ActionData* action);
 
-bool GetAnimationEventForAction(void* apRef, int32_t* indexPtr, void* arEvent)
+bool GetAnimationEventForAction(void* apRef, int32_t* aeDefaultObject, void* arEvent)
 {
-    int32_t index = *indexPtr;
-    ActionTable* table = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(apRef, indexPtr, arEvent);
+    int32_t index = *aeDefaultObject;
+    ActionTable* table = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(apRef, aeDefaultObject, arEvent);
     void* element = (&table->firstItem)[index];
 
     DelayBits delay;
@@ -2692,16 +2692,16 @@ struct SearchValue
     uint8_t key;
 };
 
-int Find_BGSBehaviorRootData_lambda_ed189eb0_BSScrapArrayAllocator_bool(SearchObject* object, SearchValue* target, uint32_t startIndex)
+int Find_BGSBehaviorRootData_lambda_ed189eb0_BSScrapArrayAllocator_bool(SearchObject* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    for (; startIndex < isize; ++startIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (object->entries[startIndex].key == target->key)
-            result = (int)startIndex;
+        if (arArray->entries[aiStartIndex].key == arValue->key)
+            result = (int)aiStartIndex;
     }
     return result;
 }
@@ -3291,8 +3291,8 @@ class BSAnimationGraphManager;
 
 namespace BGSAnimationSystemUtils {
     template <class Handles>
-    bool RequestAnimationSubGraph(const Actor& actor, const BSAnimationGraphManager& manager,
-        const SubgraphDataArena& subgraphs, const IO_TASK_PRIORITY& priority, Handles& handles);
+    bool RequestAnimationSubGraph(const Actor& arActorC, const BSAnimationGraphManager& arAnimationGraphManagerC,
+        const SubgraphDataArena& arSubgraphAC, const IO_TASK_PRIORITY& arePriorityC, Handles& arSubGraphHandleA);
 }
 
 struct SubgraphRequest {
@@ -3312,16 +3312,16 @@ extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(con
 
 // src: PC_PDB_2019 0x140f96350
 template <>
-bool BGSAnimationSystemUtils::RequestAnimationSubGraph<SubgraphHandleArena>(const Actor& actor,
-    const BSAnimationGraphManager& manager, const SubgraphDataArena& subgraphs,
-    const IO_TASK_PRIORITY& priority, SubgraphHandleArena& handles)
+bool BGSAnimationSystemUtils::RequestAnimationSubGraph<SubgraphHandleArena>(const Actor& arActorC,
+    const BSAnimationGraphManager& arAnimationGraphManagerC, const SubgraphDataArena& arSubgraphAC,
+    const IO_TASK_PRIORITY& arePriorityC, SubgraphHandleArena& arSubGraphHandleA)
 {
-    if (!actor.GetRace() || subgraphs.empty())
+    if (!arActorC.GetRace() || arSubgraphAC.empty())
         return false;
 
-    SubgraphRequest request = { subgraphs, actor.GetCurrentProcess(), handles, priority, false, false };
+    SubgraphRequest request = { arSubgraphAC, arActorC.GetCurrentProcess(), arSubGraphHandleA, arePriorityC, false, false };
     const SubgraphGraphVisitor visitor = { request };
-    BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(&manager, visitor);
+    BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(&arAnimationGraphManagerC, visitor);
     return request.attachedSubgraph;
 }
 }   // namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BSTObjectArenaScrapAlloc_SubGraphData
@@ -3623,8 +3623,8 @@ uint64_t BSFixedString_ctor_2();
 uint64_t BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2(uint64_t self, uint64_t arOtherPair)
 {
     BSFixedString_ctor_2();
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+    const uint8_t second = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(second));
     return self;
 }
 
@@ -4370,8 +4370,8 @@ uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(u
 
 uint64_t BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils(uint64_t self, BSStaticStringT* arString)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arString->pString);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""));
+    const uint64_t string = reinterpret_cast<uint64_t>(arString->pString);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (string != 0) ? string : reinterpret_cast<uintptr_t>(""));
     return self;
 }
 }   // namespace ns_BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils

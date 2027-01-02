@@ -119,15 +119,15 @@ struct Cls {
     uint32_t m_numUpdatesInCurrentState;
 };
 
-extern "C" void hknpCharacterContext_setState(Cls* self, uint32_t a, void* b, void* c)
+extern "C" void hknpCharacterContext_setState(Cls* self, uint32_t state, void* input, void* output)
 {
     uint32_t edi = self->m_currentState;
     void* rax = hknpCharacterStateManager_getState(self->m_stateManager, edi);
-    reinterpret_cast<hknpCharacterState*>(rax)->leaveState(*reinterpret_cast<hknpCharacterContext*>(self), a, *reinterpret_cast<const hknpCharacterInput*>(b), *reinterpret_cast<hknpCharacterOutput*>(c));
-    self->m_currentState = a;
+    reinterpret_cast<hknpCharacterState*>(rax)->leaveState(*reinterpret_cast<hknpCharacterContext*>(self), state, *reinterpret_cast<const hknpCharacterInput*>(input), *reinterpret_cast<hknpCharacterOutput*>(output));
+    self->m_currentState = state;
     self->m_numUpdatesInCurrentState = 0;
-    void* rax2 = hknpCharacterStateManager_getState(self->m_stateManager, a);
-    reinterpret_cast<hknpCharacterState*>(rax2)->enterState(*reinterpret_cast<hknpCharacterContext*>(self), edi, *reinterpret_cast<const hknpCharacterInput*>(b), *reinterpret_cast<hknpCharacterOutput*>(c));
+    void* rax2 = hknpCharacterStateManager_getState(self->m_stateManager, state);
+    reinterpret_cast<hknpCharacterState*>(rax2)->enterState(*reinterpret_cast<hknpCharacterContext*>(self), edi, *reinterpret_cast<const hknpCharacterInput*>(input), *reinterpret_cast<hknpCharacterOutput*>(output));
 }
 
 // @f4 0x1416a6180  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.cpp:60
@@ -301,7 +301,7 @@ class hkMemoryAllocator
 public:
     virtual void Method0();
     virtual void blockAlloc();
-    virtual void *Process(Object *object, uint32_t index);
+    virtual void *blockFree(Object *object, uint32_t index);
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -311,7 +311,7 @@ void *hknpCharacterContext_operator_delete(Object *p, uint64_t nbytes)
     uint64_t index = p->index == 0xffff ? nbytes : p->index;
     void *context = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator *handler = *reinterpret_cast<hkMemoryAllocator **>(static_cast<char *>(context) + 0x58);
-    return handler->Process(p, static_cast<uint32_t>(index));
+    return handler->blockFree(p, static_cast<uint32_t>(index));
 }
 }   // namespace ns_hknpCharacterContext_operator_delete
 

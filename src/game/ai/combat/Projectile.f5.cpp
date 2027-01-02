@@ -905,7 +905,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     long uiRefCount;  // +08
 };
@@ -918,7 +918,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -1783,7 +1783,7 @@ public:
              
              
              
-        virtual bool IsGrenadeProjectile(); VF1(199) VF1(200) VF1(201) VF1(202) VF1(203)
+        virtual bool IsMissileProjectile(); VF1(199) VF1(200) VF1(201) VF1(202) VF1(203)
     VF1(204) VF1(205) VF1(206) VF1(207) virtual bool ProcessImpacts(); VF1(209) virtual bool IsMine();
 #undef VF1
     BSTArray_Projectile_ImpactData ImpactsA;
@@ -1838,7 +1838,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                                 fBlinkTimer = (fMinesBlinkSlow.Float() - fMinesBlinkFast.Float()) * (time / limit) + fMinesBlinkFast.Float();
                             Projectile_StartCountdownSound(this);
                         }
-                        if (!IsGrenadeProjectile() || !pExplosion->Data_pSpawnProjectile || !ImpactsA.iSize)
+                        if (!IsMissileProjectile() || !pExplosion->Data_pSpawnProjectile || !ImpactsA.iSize)
                             bExplode = false;
                     }
                 }
@@ -1904,7 +1904,7 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                 NiPointer<TESObjectREFR> sptarget(resolved);
                 BGSTriggerMineExplosionEvent mineEvent(sptarget.p, this);
                 BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSTriggerMineExplosionEvent_uiIndex, &mineEvent);
-                if (ImpactsA.iSize && IsGrenadeProjectile()) {
+                if (ImpactsA.iSize && IsMissileProjectile()) {
                     __declspec(align(16)) NiPoint3A n;
                     n.x = ImpactsA.pBuffer[0].kNormal.x;
                     n.y = ImpactsA.pBuffer[0].kNormal.y;

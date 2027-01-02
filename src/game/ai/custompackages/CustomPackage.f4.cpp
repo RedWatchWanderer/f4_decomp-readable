@@ -119,20 +119,20 @@ struct CustomActorPackageData
 {
     virtual void Unk00(); virtual void GetPackageType(); virtual void GetProcedureExecState(); virtual void SetProcedureExecState(); virtual void ClearProcedureExecState();
     virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
-    virtual void Detach(TESPackage* reference);   // 0x40
+    virtual void ResetPackData(TESPackage* reference);   // 0x40
 
     char PackageData[0x18];                         // 0x08
     IProcedureTreeExecState* pProcedureExecState;              // 0x20
 
-    void CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* args);
+    void CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* apCustomLoadGameBuffer);
 };
 
 // Loads the handler from the save: reads the owner id and the handler's type name, creates it through the registry
 // and lets it load; when the reference is an actor that no longer owns it, the handler is discarded.
-void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* args)
+void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    TESPackage* ppack = args->pPackage;
-    BGSLoadFormBuffer* apLoadGameBuffer = args->pBuffer;
+    TESPackage* ppack = apCustomLoadGameBuffer->pPackage;
+    BGSLoadFormBuffer* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
     Actor* actor = 0;
     if (ppack)
         actor = TESPackage_GetCustomPackageData(ppack);
@@ -158,6 +158,6 @@ void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFor
         SaveGameWarning_char("Resetting out-of-date exec state data from savegame for package '%s' (%08X).", ppack->GetFormEditorID(), formID);
         BGSProcedureTreeExecStateFactory_DestroySafe(pProcedureExecState);
         pProcedureExecState = 0;
-        Detach(ppack);
+        ResetPackData(ppack);
     }
 }

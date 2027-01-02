@@ -1599,7 +1599,7 @@ void PathingStreamSaveGame_dtor(__int64);
 void CombatPathingRequest_SaveGame();
 void BSPathingLocation_Write(__int64, __int64);
 
-void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
+void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 apSaveGameBuffer)
 {
     struct Locals {
         __int64 first;
@@ -1616,7 +1616,7 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     __int64 ptr3;
     __int64 buffer;
     CombatPathingRequest_SaveGame();
-    PathingStreamSaveGame_ctor((__int64)&locals, obj2);
+    PathingStreamSaveGame_ctor((__int64)&locals, apSaveGameBuffer);
     __int64 ptr = obj + 360;
     __int64 index = 0;
     if (ptr != 0) {
@@ -1624,42 +1624,42 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     } else {
         value = (unsigned int)index;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue(obj2, value);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, value);
     if (value != 0) {
         count = value;
         do {
             ptr2 = *(__int64*)ptr + index;
             BSPathingLocation_Write(ptr2, (__int64)&locals);
-            value4 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
+            value4 = *(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferPosition;
             f = *(float*)(ptr2 + 0x30);
             value5 = value4 + 4;
-            if (value5 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
-                BGSSaveGameBuffer_ExpandBuffer(obj2, value5);
+            if (value5 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferSize) {
+                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, value5);
             }
-            *(float*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer) = f;
-            *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value5;
+            *(float*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->Buffer_pBuffer) = f;
+            *(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferPosition = value5;
             value6 = value5 + 4;
             f2 = *(float*)(ptr2 + 0x38);
-            if (value6 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
-                BGSSaveGameBuffer_ExpandBuffer(obj2, value6);
+            if (value6 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferSize) {
+                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, value6);
             }
-            ptr3 = (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
-            buffer = *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer;
+            ptr3 = (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferPosition;
+            buffer = *(__int64 *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->Buffer_pBuffer;
             index += 64;
             *(float*)(ptr3 + buffer) = f2;
-            *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value6;
+            *(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferPosition = value6;
             --count;
         } while (count != 0);
     }
-    unsigned int value8 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
+    unsigned int value8 = *(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferPosition;
     unsigned int chosenGoal = *(int *)&((fields::CombatPathingRequestMultiGoal *)obj)->uiChosenGoal;
     unsigned int value10 = value8 + 4;
-    if (value10 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(obj2, value10);
+    if (value10 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, value10);
     }
-    *(int*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer) = chosenGoal;
+    *(int*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->Buffer_pBuffer) = chosenGoal;
     __int64 value11 = (__int64)&locals;
-    *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value10;
+    *(int *)&((fields::BGSSaveGameBuffer *)apSaveGameBuffer)->iBufferPosition = value10;
     PathingStreamSaveGame_dtor(value11);
 }
 
@@ -1720,9 +1720,9 @@ static inline void ReleaseReference(RefObject* object)
         delete object;
 }
 
-bool CombatPathingRequestBuilder_BuildPath(const CombatPathingRequestBuilder* unused, RefObject** slot, BSTSmartPointer_BSPathingSolution* arspSolution)
+bool CombatPathingRequestBuilder_BuildPath(const CombatPathingRequestBuilder* unused, RefObject** arspRequest, BSTSmartPointer_BSPathingSolution* arspSolution)
 {
-    RefObject* object = *slot;
+    RefObject* object = *arspRequest;
     if (object != 0)
         _InterlockedIncrement(&object->refCount);
 
@@ -1733,9 +1733,9 @@ bool CombatPathingRequestBuilder_BuildPath(const CombatPathingRequestBuilder* un
 
     if (ppathBuilder == 0)
     {
-        ppathBuilder = (*slot)->CreateBuilder(arspSolution);
+        ppathBuilder = (*arspRequest)->CreateBuilder(arspSolution);
 
-        RefObject* stored = *slot;
+        RefObject* stored = *arspRequest;
         if (stored != 0)
             _InterlockedIncrement(&stored->refCount);
 
@@ -1850,17 +1850,17 @@ struct BSTSmartPointer_BSPathingRequest {
 };
 
 struct BSPathingStreamWrite {
-    virtual bool DoWriteString(const BSFixedString&) = 0;
-    virtual bool DoWriteFloat(float) = 0;
-    virtual bool DoWriteUInt64(uint64_t) = 0;
-    virtual bool DoWriteInt64(int64_t) = 0;
-    virtual bool DoWriteUInt32(uint32_t) = 0;
-    virtual bool DoWriteInt32(int) = 0;
-    virtual bool DoWriteUInt16(uint16_t) = 0;
-    virtual bool DoWriteInt16(int16_t) = 0;
-    virtual bool DoWriteUInt8(uint8_t) = 0;
-    virtual bool DoWriteChar(char) = 0;
-    virtual bool DoWriteBool(bool) = 0;
+    virtual bool DoWrite(bool) = 0;
+    virtual bool DoWrite(char) = 0;
+    virtual bool DoWrite(uint8_t) = 0;
+    virtual bool DoWrite(int16_t) = 0;
+    virtual bool DoWrite(uint16_t) = 0;
+    virtual bool DoWrite(int) = 0;
+    virtual bool DoWrite(uint32_t) = 0;
+    virtual bool DoWrite(int64_t) = 0;
+    virtual bool DoWrite(uint64_t) = 0;
+    virtual bool DoWrite(float) = 0;
+    virtual bool DoWrite(const BSFixedString&) = 0;
     virtual bool DoWriteNumericID(uint32_t) = 0;
     virtual bool DoWritePathingRequest(const BSTSmartPointer_BSPathingRequest&) = 0;
     virtual bool DoWritePathingSolution(BSPathingSolution* const&) = 0;
@@ -1912,7 +1912,7 @@ struct BSNavmeshTriHandle {
         if (pNavMeshInfo)
             id = pNavMeshInfo->NavMeshID;
         stream.DoWriteNumericID(id);
-        stream.DoWriteUInt16(usTriangle);
+        stream.DoWrite(usTriangle);
     }
 };
 
@@ -1921,9 +1921,9 @@ struct BSNavmeshTriLocation : BSNavmeshTriHandle {
 
     void Write(BSPathingStreamWrite& stream) const {
         BSNavmeshTriHandle::Write(stream);
-        stream.DoWriteFloat(Location.x);
-        stream.DoWriteFloat(Location.y);
-        stream.DoWriteFloat(Location.z);
+        stream.DoWrite(Location.x);
+        stream.DoWrite(Location.y);
+        stream.DoWrite(Location.z);
     }
 };
 
@@ -1932,7 +1932,7 @@ struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
 
     void Write(BSPathingStreamWrite& stream) const {
         BSNavmeshTriHandle::Write(stream);
-        stream.DoWriteInt32(iEdgeIndex);
+        stream.DoWrite(iEdgeIndex);
     }
 };
 
@@ -1953,8 +1953,8 @@ struct DebugGoal {
 
     void Write(BSPathingStreamWrite& stream) const {
         triangles.Write(stream);
-        stream.DoWriteUInt8(firstFlag);
-        stream.DoWriteUInt8(secondFlag);
+        stream.DoWrite(firstFlag);
+        stream.DoWrite(secondFlag);
     }
 };
 
@@ -3072,13 +3072,16 @@ class CombatPathingDebugData;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3142,13 +3145,16 @@ class CombatPathingSearchArea;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3212,13 +3218,16 @@ class CombatPathingDebugData;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3264,13 +3273,16 @@ class CombatPathingSearchArea;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -5582,14 +5594,14 @@ struct BSNavmeshInfoMap {
 
 extern __int64 BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 obj, BSNavmeshTriLocation* arVal)
+unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 arStream, BSNavmeshTriLocation* arVal)
 {
     int value2;
     __int64 ptr;
-    *(__int64*)obj;
+    *(__int64*)arStream;
     __int64 value = (__int64)&value2;
     value2 = 0;
-    ((BSPathingStreamRead*)obj)->DoReadNumericID(value);
+    ((BSPathingStreamRead*)arStream)->DoReadNumericID(value);
     unsigned int value3 = value2;
     if (value3 != 0) {
         ptr = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -5599,10 +5611,10 @@ unsigned char BSPathingStream_Trait_BSNavmeshTriLocation_Read(__int64 obj, BSNav
         *(int*)arVal = 0;
         *(int*)(reinterpret_cast<__int64>(arVal) + 4) = 0;
     }
-    ((::BSPathingStreamRead *)obj)->DoRead(arVal->usTriangle);
-    ((::BSPathingStreamRead *)obj)->DoRead(arVal->Location.x);
-    ((::BSPathingStreamRead *)obj)->DoRead(arVal->Location.y);
-    ((::BSPathingStreamRead *)obj)->DoRead(arVal->Location.z);
+    ((::BSPathingStreamRead *)arStream)->DoRead(arVal->usTriangle);
+    ((::BSPathingStreamRead *)arStream)->DoRead(arVal->Location.x);
+    ((::BSPathingStreamRead *)arStream)->DoRead(arVal->Location.y);
+    ((::BSPathingStreamRead *)arStream)->DoRead(arVal->Location.z);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriLocation_Read
@@ -6113,12 +6125,10 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathingRequest()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatPathingRequest
 
 // @f4 0x142bed9a0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

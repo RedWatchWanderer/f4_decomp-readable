@@ -529,7 +529,7 @@ class NiBoxBV
 public:
     NiBoxBV(const NiBoxBV& arOther);
 
-    virtual void Unused();
+    virtual void LoadBinary();  // original: LoadBinary(NiStream &)
 
 private:
     NiBox m_kBox;

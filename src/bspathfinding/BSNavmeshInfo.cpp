@@ -211,21 +211,21 @@ struct Counted {
 
 // Hands out the reference-counted object held at +0x40 through *out (a reference taken, the old one released);
 // answers whether there is one.
-bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const BSNavmeshInfo* object, Counted** out)
+bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const BSNavmeshInfo* object, Counted** aReturnNavMeshPtr)
 {
     Counted* held = reinterpret_cast<Counted*>(object->pNavMesh);
     if (held) {
         _InterlockedIncrement(&held->uiRefCount);
     }
-    Counted* old = *out;
+    Counted* old = *aReturnNavMeshPtr;
     if (old != held) {
-        *out = held;
+        *aReturnNavMeshPtr = held;
         held = old;
     }
     if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
         delete held;
     }
-    return *out != 0;
+    return *aReturnNavMeshPtr != 0;
 }
 
 // @f4 0x14250ee00  bspathfinding/BSNavmeshInfo.cpp:109
@@ -334,10 +334,10 @@ int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
 struct FormEntry { uint32_t NavMeshID; };
 
-void BSNavmeshInfo_PrintDebugText(FormEntry* form, char* out, uint32_t size) {
+void BSNavmeshInfo_PrintDebugText(FormEntry* form, char* apBuffer, uint32_t auiMaxSize) {
     char cellNameBuffer[0x104];
     FormatTextBuffer(cellNameBuffer, sizeof(cellNameBuffer), "<Unknown Cell>");
-    FormatTextBuffer(out, size, "0x%08x (%s)", form->NavMeshID, cellNameBuffer);
+    FormatTextBuffer(apBuffer, auiMaxSize, "0x%08x (%s)", form->NavMeshID, cellNameBuffer);
 }
 
 // @f4 0x14250f0d0  bspathfinding/BSNavmeshInfo.cpp:314
@@ -462,10 +462,10 @@ public:
     virtual void FixupNumericID(void* context);
 };
 
-void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSTSmartPointer(void* context, ArrayItem** items, uint16_t count)
+void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSTSmartPointer(void* arVisitor, ArrayItem** aInOutArray, uint16_t ausSize)
 {
-    for (uint32_t i = 0; i < count; ++i)
-        items[i]->FixupNumericID(context);
+    for (uint32_t i = 0; i < ausSize; ++i)
+        aInOutArray[i]->FixupNumericID(arVisitor);
 }
 
 // @f4 0x14250f230  bscore/BSTScatterTable.h:342
@@ -528,7 +528,7 @@ struct BSPathingStreamRead
     virtual void slot08();
     virtual void slot10();
     virtual void slot18();
-    virtual void getCount(uint32_t* count);
+    virtual void DoRead(uint32_t* count);
     bool Read(BSTArray* dest);
 };
 
@@ -539,7 +539,7 @@ extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead*
 bool BSPathingStreamRead::Read(BSTArray* arRetVal)
 {
     uint32_t count;
-    getCount(&count);
+    DoRead(&count);
 
     BSTArray_SetSize_BSPathingDoor(arRetVal, count);
 
@@ -601,13 +601,13 @@ struct BSPathingStreamWrite {
     virtual bool DoWriteNumericID(uint32_t value);
 };
 
-bool BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator(BSPathingStreamWrite* stream, Source_140250f390* source)
+bool BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator(BSPathingStreamWrite* stream, Source_140250f390* arArray)
 {
-    uint32_t isize = source->iSize;
+    uint32_t isize = arArray->iSize;
     stream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; i++)
     {
-        stream->DoWriteNumericID(source->pBuffer[i]);
+        stream->DoWriteNumericID(arArray->pBuffer[i]);
     }
     return true;
 }
@@ -979,9 +979,9 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x14250f7f0
-bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingDoor& aspRetObject) {
+bool LocalRead(BSStream* arStream, BSTSmartPointer_BSPathingDoor& aspRetObject) {
     uint32_t typeId;
-    stream->ReadU32(typeId);
+    arStream->ReadU32(typeId);
     if (typeId != 0) {
         BSPathingDoor* created = 0;
         FactoryManager& mgr = BSTSingletonImplicit_QInstance_BSPathingDoor();
@@ -992,7 +992,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingDoor& aspRetObject) {
             created = e->creator->Create();
         }
         aspRetObject.Assign(created);
-        aspRetObject.pPtr->Read(stream);
+        aspRetObject.pPtr->Read(arStream);
     } else {
         aspRetObject.Clear();
     }
@@ -1011,14 +1011,14 @@ struct BSTArray {
     void** pBuffer;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(BSPathingStreamRead* self, BSTArray* arRetVal)
+extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(BSPathingStreamRead* arStream, BSTArray* arRetVal)
 {
     uint32_t isize;
-    self->DoRead(isize);
+    arStream->DoRead(isize);
     BSTArray_SetSize_BSPathingDoor(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i) {
         void** data = arRetVal->pBuffer;
-        BSTPathingFactoryManager_Read_BSPathingDoor(self, &data[i]);
+        BSTPathingFactoryManager_Read_BSPathingDoor(arStream, &data[i]);
     }
     return true;
 }
@@ -1151,17 +1151,17 @@ public:
     virtual void Write(SaveStream& stream);   // writes the object
 };
 
-bool BSTPathingFactoryManager_Write_BSPathingDoor(SaveStream& stream, SavedObject* const& object)
+bool BSTPathingFactoryManager_Write_BSPathingDoor(SaveStream& arStream, SavedObject* const& aspObject)
 {
-    if (object)
+    if (aspObject)
     {
-        uint32_t type = object->GetType();
-        stream.DoWrite(type);
-        object->Write(stream);
+        uint32_t type = aspObject->GetType();
+        arStream.DoWrite(type);
+        aspObject->Write(arStream);
     }
     else
     {
-        stream.DoWrite(0);
+        arStream.DoWrite(0);
     }
     return true;
 }
@@ -1194,18 +1194,18 @@ struct ItemList_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator 
     uint32_t iSize;              // +0x18
 };
 
-bool BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator(Saver_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator* saver, ItemList_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator* list)
+bool BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator(Saver_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator* arStream, ItemList_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator* arVal)
 {
-    uint32_t isize = list->iSize;
-    saver->DoWrite(isize);
+    uint32_t isize = arVal->iSize;
+    arStream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i) {
-        Item_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator** items = list->pBuffer;
+        Item_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator** items = arVal->pBuffer;
         if (items[i]) {
             uint32_t id = items[i]->GetTypeID();
-            saver->DoWrite(id);
-            items[i]->Save(saver);
+            arStream->DoWrite(id);
+            items[i]->Save(arStream);
         } else {
-            saver->DoWrite(0);
+            arStream->DoWrite(0);
         }
     }
     return true;
@@ -1229,17 +1229,17 @@ struct SerializableRecord
     virtual void Write(RecordWriter* stream);
 };
 
-bool BSPathingStream_Trait_Write_BSTSmartPointer_BSPathingDoor(RecordWriter* stream, SerializableRecord* const& record)
+bool BSPathingStream_Trait_Write_BSTSmartPointer_BSPathingDoor(RecordWriter* arStream, SerializableRecord* const& aspVal)
 {
-    if (record)
+    if (aspVal)
     {
-        const uint32_t type = record->Type();
-        stream->DoWrite(type);
-        record->Write(stream);
+        const uint32_t type = aspVal->Type();
+        arStream->DoWrite(type);
+        aspVal->Write(arStream);
     }
     else
     {
-        stream->DoWrite(0);
+        arStream->DoWrite(0);
     }
     return true;
 }

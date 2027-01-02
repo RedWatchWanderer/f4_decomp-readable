@@ -641,16 +641,16 @@ public:
     char pad00[0x20];
     AvoidNodeMap kAvoidNodes; // +0x20
     BSSpinLock Lock;                   // +0x48
-    template <class F> BSContainer::ForEachResult ForEachAvoidNode(F& aFunctor);
+    template <class F> BSContainer::ForEachResult ForEachAvoidNode(F& arFunctor);
 };
 
-template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& aFunctor)
+template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& arFunctor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     if (kAvoidNodes.size())
     {
         BSAutoLock<BSSpinLock> kLocker(Lock);
-        MapVisitor<F> kVisitor = { &eresult, &aFunctor };
+        MapVisitor<F> kVisitor = { &eresult, &arFunctor };
         kAvoidNodes.BSTScatterTableBase_ForEachImpl_lambda_e605f7e8(kVisitor);
     }
     return eresult;
@@ -1094,16 +1094,16 @@ struct Record : public Base_BSPathingLocation_ctor
 
 struct RecordStorage
 {
-    void BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t start, uint32_t count);
+    void BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t aiStartIndex, uint32_t aiCount);
 
     Record* records;
 };
 
 // Default-constructs count records in place, starting at index start.
-void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t start, uint32_t count)
+void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Record* ploc = records + start;
-    for (uint32_t i = 0; i < count; ++i, ++ploc)
+    Record* ploc = records + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
         new (ploc) Record();
 }
 

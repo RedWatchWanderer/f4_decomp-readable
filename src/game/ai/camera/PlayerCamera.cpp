@@ -1216,11 +1216,11 @@ struct Dispatcher {
     void* slots[5];
 };
 
-void PlayerCamera_Init3rdPersonCamera3D(Dispatcher* self, void* arg)
+void PlayerCamera_Init3rdPersonCamera3D(Dispatcher* self, void* ar3DRoot)
 {
     for (int i = 0; i < 5; ++i)
-        ThirdPersonState_Init3D(self->slots[i], arg);
-    ThirdPersonState_Init3D(self->primary, arg);
+        ThirdPersonState_Init3D(self->slots[i], ar3DRoot);
+    ThirdPersonState_Init3D(self->primary, ar3DRoot);
 }
 
 // @f4 0x14124a670  game/ai/camera/PlayerCamera.cpp:580
@@ -4025,12 +4025,12 @@ class PlayerCamera;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* out);
 
-extern "C" void PlayerCamera_SetCameraTarget(PlayerCamera* self, Actor* arg)
+extern "C" void PlayerCamera_SetCameraTarget(PlayerCamera* self, Actor* apNewTarget)
 {
-    if (arg == nullptr) {
+    if (apNewTarget == nullptr) {
         return;
     }
-    if ((arg->m_uiRefCount & 0x3FF) == 0) {
+    if ((apNewTarget->m_uiRefCount & 0x3FF) == 0) {
         self->hCameraTarget = BSUntypedPointerHandle_21_5_hNull;
         return;
     }
@@ -4443,9 +4443,9 @@ extern "C" uint32_t CameraCaster_GetCollisionGroup();
 extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void* a, void* b, uint32_t c, uint32_t d);
 extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
-extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* self)
+extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* arReference)
 {
-    NiAVObject* preference3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
+    NiAVObject* preference3D = reinterpret_cast<TESObjectREFR*>(arReference)->Get3D();
     uint32_t refLayer = 0;
     uint32_t uirefGroup = 0xFFFFFFFFU;
     if (preference3D != nullptr) {
@@ -4475,9 +4475,9 @@ struct TESObjectREFR {
     void** vtable;
 };
 
-extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR& self, uint32_t auiCollisionGroup)
+extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR& arReference, uint32_t auiCollisionGroup)
 {
-    void* preference3D = reinterpret_cast<void*(*)(TESObjectREFR*)>(self.vtable[0x8c])(&self);
+    void* preference3D = reinterpret_cast<void*(*)(TESObjectREFR*)>(arReference.vtable[0x8c])(&arReference);
     void* rdi = preference3D;
     uint32_t referenceLayer = 0;
     void* pcol = bhkUtilFunctions_FindFirstCollisionObject(preference3D);
@@ -5031,9 +5031,9 @@ bool PlayerCamera_lambda_738ab4e1_helper_func_cdecl(ManagedObject* const& aHandl
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PlayerCamera_lambda_e272b9fc_operator_call(void*, void** handle)
+bool PlayerCamera_lambda_e272b9fc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -5138,16 +5138,16 @@ uint32_t BSTArray_Add_PlayerCamera(void* pThis, void* aP0) {
 }   // namespace ns_BSTArray_Add_PlayerCamera
 
 // @f4 0x14124efb0  bscore/bstarrayalg.h:197
-uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t start,
+uint32_t Find_BleedoutCameraState(uint8_t* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,BleedoutCameraState*>& arFunctor)
 {
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arArray + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
+        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arArray) & 0x80000000)
+            ? reinterpret_cast<const uint64_t*>(arArray + 8)
+            : *reinterpret_cast<const uint64_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }
@@ -5155,16 +5155,16 @@ uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t st
 }
 
 // @f4 0x14124f010  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start,
+uint32_t Find_PlayerCamera(uint8_t* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,FurnitureCameraState*>& arFunctor)
 {
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arArray + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
+        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arArray) & 0x80000000)
+            ? reinterpret_cast<const uint64_t*>(arArray + 8)
+            : *reinterpret_cast<const uint64_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }
@@ -5172,16 +5172,16 @@ uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start,
 }
 
 // @f4 0x14124f070  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start,
+uint32_t Find_PlayerCamera_2(uint8_t* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,FurnitureCameraState const*>& arFunctor)
 {
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arArray + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
+        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arArray) & 0x80000000)
+            ? reinterpret_cast<const uint64_t*>(arArray + 8)
+            : *reinterpret_cast<const uint64_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }

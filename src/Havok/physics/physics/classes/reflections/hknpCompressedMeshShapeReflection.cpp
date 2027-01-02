@@ -6,10 +6,10 @@
 
 void hknpCompressedMeshShape_ctor(void* apThis);
 
-void finishLoadedObjecthknpCompressedMeshShape(void* apThis)
+void finishLoadedObjecthknpCompressedMeshShape(void* p)
 {
-	if (apThis)
-		hknpCompressedMeshShape_ctor(apThis);
+	if (p)
+		hknpCompressedMeshShape_ctor(p);
 }
 
 // @f4 0x141e04090  Havok/physics/physics/classes/reflections/hknpCompressedMeshShapeReflection.cpp:81

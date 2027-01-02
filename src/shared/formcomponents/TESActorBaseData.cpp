@@ -933,11 +933,11 @@ struct AttachmentSet
 };
 
 // True when the primary (for an all-slots mask) or any slot selected by mask holds a type 0x2e object.
-bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
+bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t aCheckFlags)
 {
     if (set->actorData_sTemplateUseFlags)
     {
-        if (mask == 0xffffffff && set->pBaseTemplateForm && set->pBaseTemplateForm->cFormType == 0x2e)
+        if (aCheckFlags == 0xffffffff && set->pBaseTemplateForm && set->pBaseTemplateForm->cFormType == 0x2e)
             return true;
 
         AttachedObject** slots = set->ppTemplateFormA;
@@ -950,7 +950,7 @@ bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
             {
                 if (blev)
                     break;
-                blev = (mask & bit) > 0 && *slots && (*slots)->cFormType == 0x2e;
+                blev = (aCheckFlags & bit) > 0 && *slots && (*slots)->cFormType == 0x2e;
                 bit = _rotl(bit, 1);
                 ++slots;
             }
@@ -1296,9 +1296,9 @@ struct TESActorBaseData_SetFlags_Part
     uint32_t actorData_iActorBaseFlags; // 0x08
 };
 
-void TESActorBaseData_SetFlags(TESActorBaseData_SetFlags_Part* part, uint32_t value)
+void TESActorBaseData_SetFlags(TESActorBaseData_SetFlags_Part* part, uint32_t aiNewFlags)
 {
-    part->actorData_iActorBaseFlags = value;
+    part->actorData_iActorBaseFlags = aiNewFlags;
     TESActorBaseData_SetFlags_Outer* outer = reinterpret_cast<TESActorBaseData_SetFlags_Outer*>(reinterpret_cast<char*>(part) - 0x68);
     if (outer)
         outer->Notify(2);
@@ -1444,9 +1444,9 @@ unsigned short TESActorBaseData::GetLevel() const
 // @f4 0x140149870  shared/formcomponents/TESActorBaseData.cpp:1186
 // src: PDB 1.10.155 name TESActorBaseData::SetLevel; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetLevel(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetLevel(layout::TESActorBaseData* component, uint16_t asValue) {
   layout::TESActorBaseData* data = component;
-  data->actorData.sLevel = value;
+  data->actorData.sLevel = asValue;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -1458,9 +1458,9 @@ void TESActorBaseData_SetLevel(layout::TESActorBaseData* component, uint16_t val
 // @f4 0x140149890  shared/formcomponents/TESActorBaseData.cpp:1123
 // src: PDB 1.10.155 name TESActorBaseData::SetCalcLevelMin; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetCalcLevelMin(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetCalcLevelMin(layout::TESActorBaseData* component, uint16_t asVal) {
   layout::TESActorBaseData* data = component;
-  data->actorData.usCalcLevelMin = value;
+  data->actorData.usCalcLevelMin = asVal;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -1472,9 +1472,9 @@ void TESActorBaseData_SetCalcLevelMin(layout::TESActorBaseData* component, uint1
 // @f4 0x1401498b0  shared/formcomponents/TESActorBaseData.cpp:1132
 // src: PDB 1.10.155 name TESActorBaseData::SetCalcLevelMax; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetCalcLevelMax(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetCalcLevelMax(layout::TESActorBaseData* component, uint16_t asVal) {
   layout::TESActorBaseData* data = component;
-  data->actorData.usCalcLevelMax = value;
+  data->actorData.usCalcLevelMax = asVal;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -1486,9 +1486,9 @@ void TESActorBaseData_SetCalcLevelMax(layout::TESActorBaseData* component, uint1
 // @f4 0x1401498d0  shared/formcomponents/TESActorBaseData.cpp:1141
 // src: PDB 1.10.155 name TESActorBaseData::SetBaseDisposition; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetBaseDisposition(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetBaseDisposition(layout::TESActorBaseData* component, uint16_t asVal) {
   layout::TESActorBaseData* data = component;
-  data->actorData.usBaseDisposition = value;
+  data->actorData.usBaseDisposition = asVal;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -1500,9 +1500,9 @@ void TESActorBaseData_SetBaseDisposition(layout::TESActorBaseData* component, ui
 // @f4 0x1401498f0  shared/formcomponents/TESActorBaseData.cpp:1197
 // src: PDB 1.10.155 name TESActorBaseData::SetXPValueOffset; description (ours): — updates a component word and marks its containing form
 // changed.
-void TESActorBaseData_SetXPValueOffset(layout::TESActorBaseData* component, uint16_t value) {
+void TESActorBaseData_SetXPValueOffset(layout::TESActorBaseData* component, uint16_t asXPValue) {
   layout::TESActorBaseData* data = component;
-  data->actorData.sXPValueOffset = value;
+  data->actorData.sXPValueOffset = asXPValue;
   void *form = reinterpret_cast<uint8_t*>(data) - 0x68;
   if (form) {
     typedef void (*AddChange)(void *form, uint32_t flags);
@@ -3966,11 +3966,11 @@ namespace ns_atexit_TESActorBaseData_fAlignEvilMaxKarma {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -3995,7 +3995,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4045,11 +4044,11 @@ namespace ns_atexit_TESActorBaseData_fAlignVeryEvilMaxKarma {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4074,7 +4073,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4093,11 +4091,11 @@ namespace ns_atexit_TESActorBaseData_fAlignVeryGoodMinKarma {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4122,7 +4120,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -4141,11 +4138,11 @@ namespace ns_atexit_TESActorBaseData_iBaseDisposition {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4170,7 +4167,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

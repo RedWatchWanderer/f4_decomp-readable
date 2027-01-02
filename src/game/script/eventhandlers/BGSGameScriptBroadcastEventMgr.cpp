@@ -646,10 +646,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -663,11 +663,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t iSize;
 };
-int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_BSTArray(PointerArray* array, void* const& item)
+int32_t Find_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_BSTArray(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->iSize && index == -1; ++i) {
-        if (array->pBuffer[i] == item) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1479,7 +1479,7 @@ void BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call(void* owner, S
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg(MessageObject* object, void* destination)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1489,7 +1489,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg(Messag
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptBroadcastEventMgr_lambda_c45d90f3_operator_call(object->owner, &object->name);
     }
-    BSFixedString_operator_assign(destination, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 
 // @f4 0x1412ea200  bscore/BSTArray.inl:1478

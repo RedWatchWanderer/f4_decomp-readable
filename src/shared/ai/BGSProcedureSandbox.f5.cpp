@@ -702,7 +702,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void RegisterInterface();
     virtual void unknown010();
-    virtual IMovementSetGoal* QueryInterface(const BSFixedString& arType);
+    virtual IMovementSetGoal* GetInterface(const BSFixedString& arType);
 };
 
 class Actor : public TESObjectREFR, public MagicTargetStandIn, public ActorState
@@ -938,8 +938,8 @@ namespace InteractionUtils
         const void* pIdle;
         SubgraphIdentifier SubGraphID;
         float fRotation;
-        float fOffsetY;
-        float fOffsetZ;
+        float fLeftFootAnimTime;
+        float fRightFootAnimTime;
     };
 
     struct MarkerData
@@ -1534,7 +1534,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                                     else
                                     {
                                         spPathRequest = pathMessage.spRequest;
-                                        IMovementSetGoal* psetGoal = pActor->QMovementControllerNPC()->QueryInterface(IMovementSetGoal::TypeString);
+                                        IMovementSetGoal* psetGoal = pActor->QMovementControllerNPC()->GetInterface(IMovementSetGoal::TypeString);
                                         if (psetGoal)
                                             psetGoal->SetPathingSolution(pathMessage.spSolution, pathMessage.spRequest);
                                         static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState)->SetPathRequest(spPathRequest);
@@ -1589,7 +1589,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                             for (unsigned int uiEntry = 0; uiEntry < markersA[uiMarker].EntryPointsA.QSize() && !bFound; ++uiEntry)
                             {
                                 InteractionUtils::MarkerData& rMarker = markersA[uiMarker];
-                                if (rMarker.EntryPointsA[uiEntry].fOffsetY == 3.402823466e+38f && rMarker.EntryPointsA[uiEntry].fOffsetZ == 3.402823466e+38f)
+                                if (rMarker.EntryPointsA[uiEntry].fLeftFootAnimTime == 3.402823466e+38f && rMarker.EntryPointsA[uiEntry].fRightFootAnimTime == 3.402823466e+38f)
                                 {
                                     bFound = true;
                                     SandboxFurnitureInfo& rFurniture = PotentialFurnitures[PotentialTargets[uiTarget].uiFurnitureIndex];

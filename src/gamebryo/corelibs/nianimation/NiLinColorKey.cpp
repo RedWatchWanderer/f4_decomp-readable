@@ -68,15 +68,15 @@ extern void* NiAnimationKey_ms_inserts[];
 void NiLinColorKey_Interpolate();
 void NiLinColorKey_Insert();
 
-void NiLinColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
+void NiLinColorKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinColorKey_Interpolate;
-	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinColorKey_Equal_address;
-	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinColorKey_Insert;
+	NiAnimationKey_ms_interps[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinColorKey_Interpolate;
+	NiAnimationKey_ms_curves[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_equals[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinColorKey_Equal_address;
+	NiAnimationKey_ms_interpd1s[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interpd2s[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_fillderived[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_inserts[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinColorKey_Insert;
 }
 
 // @f4 0x141c4e590  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:127
@@ -101,11 +101,11 @@ void NiLinColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 
 // @f4 0x141c4e6e0  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:51
 
-void NiLinColorKey_DeleteArray(void* apArg1)
+void NiLinColorKey_DeleteArray(void* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         operator delete[](rbx);
     }
 }

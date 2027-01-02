@@ -10551,15 +10551,15 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void BSStorage_dtor(uint64_t *self)
 {
   *self = reinterpret_cast<uint64_t>(BSStorage_vftable);
-  int64_t value1 = self[2];
-  if (value1 == 0) {
+  int64_t streamBuffer = self[2];
+  if (streamBuffer == 0) {
     return;
   }
-  MemoryManager_AutoScrapBuffer_dtor((uint64_t)(value1 + 8));
+  MemoryManager_AutoScrapBuffer_dtor((uint64_t)(streamBuffer + 8));
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
+  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(streamBuffer), (uint64_t)(0));
 }
 
 // @f4 0x141b58f10  bssystem/BSMemStorage.cpp:21

@@ -379,7 +379,7 @@ bool Scaleform_GFx_Value_ObjectInterface_AttachMovie(uint8_t*, uint8_t*, uint8_t
 bool Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(uint8_t*, uint8_t*, uint8_t*);
 uint8_t* BSFixedStringCS_QString(uint8_t*);
 
-uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, uint8_t* a2)
+uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* arParentObject, uint8_t* arObjectInit)
 {
     uint16_t v0;
     uint64_t t3;
@@ -387,14 +387,14 @@ uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, u
     bool setDisplayInfo;
     reinterpret_cast<Scaleform::GFx::Value*>(a0)->pObjectInterface = (uint64_t)0;
     *(uint32_t*)(a0 + 0x8) = 0;
-    uint8_t* string = BSFixedStringCS_QString((a2 + 0xe8));
-    uint8_t* string2 = BSFixedStringCS_QString((a2 + 0xe0));
-    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)reinterpret_cast<Scaleform::GFx::Value*>(a1)->pObjectInterface, (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, string, (int32_t)*(uint32_t*)(a2 + 0xf0), a2 + 0xf8);
-    uint16_t t2 = *(uint16_t*)(a2 + 0xd4);
+    uint8_t* string = BSFixedStringCS_QString((arObjectInit + 0xe8));
+    uint8_t* string2 = BSFixedStringCS_QString((arObjectInit + 0xe0));
+    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)reinterpret_cast<Scaleform::GFx::Value*>(arParentObject)->pObjectInterface, (uint8_t*)*(uint64_t*)(arParentObject + 0x10), a0, string2, string, (int32_t)*(uint32_t*)(arObjectInit + 0xf0), arObjectInit + 0xf8);
+    uint16_t t2 = *(uint16_t*)(arObjectInit + 0xd4);
     if ((uint16_t)0x0 != (uint16_t)(t2 & (uint16_t)0xfff)) {
         t3 = *(uint64_t*)(a0 + 0x10);
         t4 = *(uint64_t*)(a0);
-        setDisplayInfo = Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo((uint8_t*)t4, (uint8_t*)t3, a2);
+        setDisplayInfo = Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo((uint8_t*)t4, (uint8_t*)t3, arObjectInit);
         v0 = (uint16_t)setDisplayInfo;
     } else {
         v0 = (uint16_t)(t2 & (uint16_t)0xfff);
@@ -844,12 +844,12 @@ struct BSGFxDisplayObjectScopedUpdate_SetVisible_Target
     uint8_t DisplayInfoUpdate_Visible;
 };
 
-extern "C" void BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScopedUpdate_SetVisible_Target* self, uint8_t val)
+extern "C" void BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScopedUpdate_SetVisible_Target* self, uint8_t visible)
 {
-    if (val != self->unk00[0xe6])
+    if (visible != self->unk00[0xe6])
     {
         self->DisplayInfoUpdate_VarsSet |= 0x40;
-        self->DisplayInfoUpdate_Visible = val;
+        self->DisplayInfoUpdate_Visible = visible;
     }
 }
 

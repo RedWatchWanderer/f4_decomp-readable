@@ -578,11 +578,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSCon
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 // (constructor): registers the creator under its key with the InitActionI factory manager.
-const void** AutoRegisterFactory_BGSMotorActionFanMotor(const void** creator, const unsigned int& key)
+const void** AutoRegisterFactory_BGSMotorActionFanMotor(const void** creator, const unsigned int& aIdentifier)
 {
     *creator = &AutoRegisterFactory_vftable_BGSMotorAction;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, aIdentifier, &self);
     return creator;
 }
 

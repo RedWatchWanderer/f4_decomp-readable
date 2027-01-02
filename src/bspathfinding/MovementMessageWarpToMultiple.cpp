@@ -251,11 +251,11 @@ void BSTArray_ConstructItems_MovementMessageWarpToLocation(BSTArray_MovementMess
 namespace ns_BSPathingStreamWrite_Write_MovementMessageWarpToLocation {
 // src: PDB 1.10.155  BSPathingStreamWrite_vtbl (first five slots)
 struct BSPathingStreamWrite {
+    virtual void DoWrite(uint32_t count) = 0;
+    virtual void DoWrite(int64_t value) = 0;
+    virtual void DoWrite(uint64_t value) = 0;
+    virtual void DoWrite(float value) = 0;
     virtual void DoWrite(const void* value) = 0;
-    virtual void DoWrite_2(float value) = 0;
-    virtual void DoWrite_3(uint64_t value) = 0;
-    virtual void DoWrite_4(int64_t value) = 0;
-    virtual void DoWrite_5(uint32_t count) = 0;
 };
 
 // src: PDB 1.10.155  MovementMessageWarpToLocation_vtbl (first four slots)
@@ -273,7 +273,7 @@ struct MovementMessageWarpToLocationArray : BSTArrayHeapAllocator, BSTArrayBase 
 // src: PDB 1.10.155
 char BSPathingStreamWrite_Write_MovementMessageWarpToLocation(BSPathingStreamWrite* self, const MovementMessageWarpToLocationArray* arVal) {
     uint64_t iSize = arVal->size;
-    self->DoWrite_5((uint32_t)iSize);
+    self->DoWrite((uint32_t)iSize);
     if ((uint32_t)iSize != 0) {
         uint64_t offset = 0;
         do {
@@ -553,13 +553,13 @@ public:
 
 struct ElementArray50
 {
-	void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear(bool a_freeMemory);
+	void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear(bool abFreeMemory);
 
 	BSTArrayHeapAllocator allocator;  // 00
 	BSTArrayBase base;                // 10
 };
 
-void ElementArray50::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear(bool a_freeMemory)
+void ElementArray50::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
 {
 	ArrayElement50* element = static_cast<ArrayElement50*>(allocator.data);
 	if (!element)
@@ -569,7 +569,7 @@ void ElementArray50::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocato
 		element->~ArrayElement50();
 		++element;
 	}
-	if (a_freeMemory)
+	if (abFreeMemory)
 		allocator.Deallocate();
 	base.size = 0;
 }

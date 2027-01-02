@@ -72,7 +72,7 @@ struct hknpVehicleDefaultTransmission : hknpVehicleTransmission
 	virtual float calcTransmissionRPM(hknpVehicleInstance const* vehicle, TransmissionOutput& transmissionOut) const;
 	virtual signed char calcIsReversing(hknpVehicleInstance const* vehicle, TransmissionOutput& transmissionOut) const { return 0; }
 	virtual void updateCurrentGear(hknpVehicleInstance const* vehicle, TransmissionOutput& transmissionOut) {}
-	virtual float calcGearRatio(hknpVehicleInstance const* vehicle, TransmissionOutput& transmissionOut) const { return 1.0f; }
+	virtual float getCurrentRatio(hknpVehicleInstance const* vehicle, TransmissionOutput& transmissionOut) const { return 1.0f; }
 };
 
 // src: PC_PDB_2019 0x141f96c10
@@ -88,7 +88,7 @@ float hknpVehicleDefaultTransmission::calcTransmissionRPM(hknpVehicleInstance co
 		rpm += vehicle->m_wheelsInfo_m_data[i].m_noSlipIdealSpinVelocity * sec_min * rev_rad * m_wheelsTorqueRatio.m_data[i];
 	}
 
-	float gearRatio = calcGearRatio(vehicle, transmissionOut);
+	float gearRatio = getCurrentRatio(vehicle, transmissionOut);
 	float result = gearRatio * rpm;
 	float val = result;
 	float zero = 0.0f;

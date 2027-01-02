@@ -2041,15 +2041,15 @@ struct Scaleform_Render_Tessellator_GetMeshTriangleCount_Entry
 // Reasoned: the value of entry i (32-byte entries at 0x388).
 struct Scaleform_Render_Tessellator_GetMeshTriangleCount_Table
 {
-    uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount(uint32_t index) const;
+    uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount(uint32_t meshIdx) const;
 
     uint8_t              unk000[0x388];
     Scaleform_Render_Tessellator_GetMeshTriangleCount_Entry* MeshTriangles_Arrays; // 0x388
 };
 
-uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount_Table::Scaleform_Render_Tessellator_GetMeshTriangleCount(uint32_t index) const
+uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount_Table::Scaleform_Render_Tessellator_GetMeshTriangleCount(uint32_t meshIdx) const
 {
-    return MeshTriangles_Arrays[index].value;
+    return MeshTriangles_Arrays[meshIdx].value;
 }
 
 // @f4 0x1423731f0  Scaleform/render/Render_Tessellator.h:285
@@ -2810,16 +2810,16 @@ struct PagedQueue
     QueuedItem*** Pages;   // 0x20
 
     void Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_8(size_t page);
-    void Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_8(QueuedItem* const* item);
+    void Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_8(QueuedItem* const* val);
 };
 
 // Appends the item, adding a page when the last one is full.
-void PagedQueue::Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_8(QueuedItem* const* item)
+void PagedQueue::Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_8(QueuedItem* const* val)
 {
     size_t page = Size >> 4;
     if (page >= NumPages)
         Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_8(page);
-    Pages[page][Size & 15] = *item;
+    Pages[page][Size & 15] = *val;
     ++Size;
 }
 
@@ -3148,10 +3148,10 @@ struct ScriptStack {
     ScriptStackEntry** Pages;
 
     void Scaleform_Render_ArrayPaged_allocPage_PendingEndType(size_t blockIndex);
-    void Scaleform_Render_ArrayPaged_PushBack_PendingEndType(const ScriptStackEntry& entry);
+    void Scaleform_Render_ArrayPaged_PushBack_PendingEndType(const ScriptStackEntry& val);
 };
 
-void ScriptStack::Scaleform_Render_ArrayPaged_PushBack_PendingEndType(const ScriptStackEntry& entry)
+void ScriptStack::Scaleform_Render_ArrayPaged_PushBack_PendingEndType(const ScriptStackEntry& val)
 {
     const size_t blockIndex = Size / 16;
     if (blockIndex >= NumPages) {
@@ -3160,7 +3160,7 @@ void ScriptStack::Scaleform_Render_ArrayPaged_PushBack_PendingEndType(const Scri
 
     ScriptStackEntry* block = Pages[blockIndex];
     const size_t slot = Size % 16;
-    block[slot] = entry;
+    block[slot] = val;
     ++Size;
 }
 
@@ -3557,7 +3557,7 @@ extern "C" void Scaleform_Render_Tessellator_SetEdgeAAWidth(Tessellator* self, f
 // Reasoned: sets the mode (0x18); mode 2 is stored as 0 with the special flag (0x21) set.
 struct Scaleform_Render_Tessellator_SetFillRule_Object
 {
-    void Scaleform_Render_Tessellator_SetFillRule(int32_t mode);
+    void Scaleform_Render_Tessellator_SetFillRule(int32_t f);
 
     uint8_t unk00[0x18];
     int32_t FillRule;    // 0x18
@@ -3565,16 +3565,16 @@ struct Scaleform_Render_Tessellator_SetFillRule_Object
     bool    StrokerMode; // 0x21
 };
 
-void Scaleform_Render_Tessellator_SetFillRule_Object::Scaleform_Render_Tessellator_SetFillRule(int32_t m)
+void Scaleform_Render_Tessellator_SetFillRule_Object::Scaleform_Render_Tessellator_SetFillRule(int32_t f)
 {
-    if (m == 2)
+    if (f == 2)
     {
         FillRule = 0;
         StrokerMode = true;
     }
     else
     {
-        FillRule = m;
+        FillRule = f;
         StrokerMode = false;
     }
 }
@@ -3638,12 +3638,12 @@ namespace Scaleform
     }
 }
 
-void Scaleform_Render_Tessellator_SetToleranceParam(void* target, const void* source)
+void Scaleform_Render_Tessellator_SetToleranceParam(void* target, const void* param)
 {
-    float value = *(const float*)source;
+    float value = *(const float*)param;
     *(float*)((char*)target + 0x1c) = value;
     ((Scaleform::Render::Tessellator*)target)->HasEpsilon = value > 0.0f;
-    ((Scaleform::Render::Tessellator*)target)->IntersectionEpsilon = ((Scaleform::Render::ToleranceParams*)source)->IntersectionEpsilon;
+    ((Scaleform::Render::Tessellator*)target)->IntersectionEpsilon = ((Scaleform::Render::ToleranceParams*)param)->IntersectionEpsilon;
 }
 
 // @f4 0x142374790  Scaleform/render/Render_Tessellator.cpp:2180
@@ -5807,7 +5807,7 @@ private:
 };
 
 //-----------------------------------------------------------------------
-void Tessellator::addTriangleAA(MonoVertexType* self,
+void Tessellator::addTriangleAA(MonoVertexType* v1,
                                 MonoVertexType* v2,
                                 MonoVertexType* v3,
                                 CoordType cp)
@@ -5818,10 +5818,10 @@ void Tessellator::addTriangleAA(MonoVertexType* self,
     TriangleType tri;
     if (EdgeAAFlag)
     {
-        const TessVertex& refV1 = MeshVertices[verIdx(self->srcVer)];
+        const TessVertex& refV1 = MeshVertices[verIdx(v1->srcVer)];
         const TessVertex& refV2 = MeshVertices[verIdx(v2->srcVer)];
         const TessVertex& refV3 = MeshVertices[verIdx(v3->srcVer)];
-        TessVertex* aaV1 = &MeshVertices[verIdx(self->aaVer)];
+        TessVertex* aaV1 = &MeshVertices[verIdx(v1->aaVer)];
         TessVertex* aaV2 = &MeshVertices[verIdx(v2->aaVer)];
         TessVertex* aaV3 = &MeshVertices[verIdx(v3->aaVer)];
 
@@ -5837,13 +5837,13 @@ void Tessellator::addTriangleAA(MonoVertexType* self,
         if (Math2D::CrossProduct(refV1, refV2, *aaV3) >= 0)
             moveVertexAA(refV3, aaV3, refV1, refV2);
 
-        tri.d.m.v1 = self;
+        tri.d.m.v1 = v1;
         tri.d.m.v2 = v2;
         tri.d.m.v3 = v3;
     }
     else
     {
-        tri.d.t.v1 = emitVertex(MeshIdx, verIdx(self->srcVer), MonoStyle, FactorOneFlag);
+        tri.d.t.v1 = emitVertex(MeshIdx, verIdx(v1->srcVer), MonoStyle, FactorOneFlag);
         tri.d.t.v2 = emitVertex(MeshIdx, verIdx(v2->srcVer), MonoStyle, FactorOneFlag);
         tri.d.t.v3 = emitVertex(MeshIdx, verIdx(v3->srcVer), MonoStyle, FactorOneFlag);
     }

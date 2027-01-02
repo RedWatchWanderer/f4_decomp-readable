@@ -417,19 +417,19 @@ uint32_t ArrayPartitionRecursive_AttenIndexPair(SortList* list, void* context, u
 void ArrayQuickSortRecursive_AttenIndexPair(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator(SortList* list, void* context)
+void QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator(SortList* arArray, void* arFunctor)
 {
-    uint32_t count = list->count;
+    uint32_t count = arArray->count;
     if (count > 1)
     {
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_AttenIndexPair(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_AttenIndexPair(arArray, arFunctor, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_AttenIndexPair(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_AttenIndexPair(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_AttenIndexPair(arArray, arFunctor, 0, pivot - 1);
+            if (pivot < arArray->count - 1)
+                ArrayQuickSortRecursive_AttenIndexPair(arArray, arFunctor, pivot + 1, last);
         }
     }
 }
@@ -491,11 +491,11 @@ void BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(void*, in
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_ctor(void* apArg1, int apArg2, int apArg3)
+void* BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_ctor(void* apArg1, int aiReserveSize, int aiInitialSize)
 {
     BSTArrayHeapAllocator_ctor(apArg1);
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
-    BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(apArg1, apArg2, apArg3);
+    BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(apArg1, aiReserveSize, aiInitialSize);
     return apArg1;
 }
 

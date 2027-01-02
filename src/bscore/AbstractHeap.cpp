@@ -504,16 +504,16 @@ void AbstractHeap_CleanEnd(__int64);
 void AbstractHeap_AddBlockToFreeList(__int64, __int64);
 void AbstractHeap_RemoveBlockFromFreeList(__int64, __int64);
 
-void AbstractHeap_TryAndDefragment(__int64 obj, __int64 obj2)
+void AbstractHeap_TryAndDefragment(__int64 obj, __int64 apNewFree)
 {
     __int64 ptr2;
     __int64 value;
     __int64 value2;
     __int64 ptr3;
     __int64 value3;
-    __int64 ptr = obj2;
-    if (obj2 != 0) {
-        ptr2 = *(__int64 *)&((fields::HeapBlock *)obj2)->pPrevious;
+    __int64 ptr = apNewFree;
+    if (apNewFree != 0) {
+        ptr2 = *(__int64 *)&((fields::HeapBlock *)apNewFree)->pPrevious;
         if (ptr2 != 0) {
             again:
             value = (unsigned __int64)*(__int64*)ptr2 >> 62;
@@ -774,10 +774,10 @@ extern "C" void AbstractHeap_RemoveBlockFromFreeList(AbstractHeap* self, HeapBlo
 
 // @f4 0x141b1f3e0  bscore/AbstractHeap.cpp:157
 // src: reasoned; the index of the highest set bit of the size in KB (rounded up), a size class. Name unknown.
-unsigned long AbstractHeap_GetLargeFreeTreeForSize(unsigned long long size)
+unsigned long AbstractHeap_GetLargeFreeTreeForSize(unsigned long long auiSize)
 {
     unsigned long index = 0;
-    _BitScanReverse64(&index, (size + 0x3ff) >> 10);
+    _BitScanReverse64(&index, (auiSize + 0x3ff) >> 10);
     return index;
 }
 

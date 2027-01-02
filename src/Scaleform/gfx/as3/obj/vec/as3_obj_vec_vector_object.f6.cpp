@@ -39,7 +39,7 @@ public:
   void *heap;
   char runtime[0x70];
   bool exception;
-  void ThrowUninitializedError(const Error &);
+  void ThrowTypeError(const Error &);
 };
 class Traits {
 public:
@@ -197,7 +197,7 @@ void VectorBase<long>::Filter<CurrentVector>(SPtr<CurrentVector> &result,
   int kind = callback.flags & 31;
   if (kind <= 4 || static_cast<unsigned>(kind - 8) <= 3) {
     VM &machine = *vm;
-    machine.ThrowUninitializedError(VM::Error(VM::NotCallable, machine));
+    machine.ThrowTypeError(VM::Error(VM::NotCallable, machine));
     return;
   }
   {
@@ -895,7 +895,7 @@ public:
   void *heap;
   char runtime[0x70];
   bool exception;
-  void ThrowUninitializedError(const Error &);
+  void ThrowTypeError(const Error &);
 };
 class Traits {
 public:
@@ -1054,7 +1054,7 @@ void VectorBase<unsigned long>::Filter<CurrentVector>(
   int kind = callback.flags & 31;
   if (kind <= 4 || static_cast<unsigned>(kind - 8) <= 3) {
     VM &machine = *vm;
-    machine.ThrowUninitializedError(VM::Error(VM::NotCallable, machine));
+    machine.ThrowTypeError(VM::Error(VM::NotCallable, machine));
     return;
   }
   {

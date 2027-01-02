@@ -22,7 +22,7 @@ extern "C" { extern const __declspec(align(16)) hkInt32 hkVector4fComparison_mas
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
 public:
-    virtual void sampleReferenceFrame(float time, hkQsTransformf& transform) const { }
+    virtual void getReferenceFrame(float time, hkQsTransformf& transform) const { }
     virtual void sampleReferenceFrameForward(float time, hkQsTransformf& transform) const { }
     virtual float getDuration() const { return 0.0f; }
 };
@@ -41,8 +41,8 @@ void hkaParameterizeAnimationUtil::computeMovementDisplacement(const hkaAnimated
 {
     hkQsTransformf transforms[2];
     const float duration = referenceFrame->getDuration();
-    referenceFrame->sampleReferenceFrame(0.0f, transforms[0]);
-    referenceFrame->sampleReferenceFrame(duration, transforms[1]);
+    referenceFrame->getReferenceFrame(0.0f, transforms[0]);
+    referenceFrame->getReferenceFrame(duration, transforms[1]);
     outDirection.setSub(transforms[1].m_translation, transforms[0].m_translation);
     outDirection.zeroComponent(rotationAxis.getIndexOfMaxAbsComponent<3>());
 }

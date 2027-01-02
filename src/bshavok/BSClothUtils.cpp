@@ -4382,13 +4382,13 @@ void hclTransformSet_getDebugDisplayTransform(const hclTransformSet* object, __m
 namespace ns_hkMatrix4f_getIdentity {
 extern char g_vectorfConstants_29_m128_f32_0;
 
-class BGSProcedureRangeExecState
+class hkMatrix4f
 {
 public:
     const void* hkMatrix4f_getIdentity() const;
 };
 
-const void* BGSProcedureRangeExecState::hkMatrix4f_getIdentity() const
+const void* hkMatrix4f::hkMatrix4f_getIdentity() const
 {
     return &g_vectorfConstants_29_m128_f32_0;
 }

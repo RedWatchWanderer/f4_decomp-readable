@@ -46,7 +46,7 @@ void cleanupLoadedObjecthkbProjectData(hkbProjectData* p)
 
 // @f4 0x14174c610  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:82
 namespace ns_getVtablehkbProjectData {
-// addr: 0x141de5db0
+// addr: 0x14174c610
 // src: reasoned from disassembly of hkGeometry construction
 
 

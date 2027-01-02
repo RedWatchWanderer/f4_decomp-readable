@@ -21,7 +21,7 @@ public:
     virtual void InitItem();
     virtual void Load();
     virtual void SetConditionParams() {}
-    virtual void Initialize(void* a_arg) {}
+    virtual void SetParent(void* a_arg) {}
     virtual ~BGSPerkEntry() {}
 
     uint16_t unk08;  // 0x08
@@ -79,6 +79,6 @@ BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t aePerkEntryType, BGSPe
         break;
     }
     if (pretVal)
-        pretVal->Initialize(apParent);
+        pretVal->SetParent(apParent);
     return pretVal;
 }

@@ -487,13 +487,13 @@ extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, void* arg);
 extern "C" void* Json_Value_operator_assign(void* self, void* arg);
 extern "C" void* DISPLAY_ONLY_JSON_NAME;
 
-extern "C" void* BGSJSONUtil_DisplayOnly(void* self)
+extern "C" void* BGSJSONUtil_DisplayOnly(void* arParent)
 {
     uint8_t buf[0x28];
     void* tmp = Json_Value_ctor_bool(buf, 1);
-    void* a = Json_Value_operator_index_char_jsoncpp(self, DISPLAY_ONLY_JSON_NAME);
+    void* a = Json_Value_operator_index_char_jsoncpp(arParent, DISPLAY_ONLY_JSON_NAME);
     Json_Value_operator_assign(a, tmp);
-    return self;
+    return arParent;
 }
 
 // @f4 0x14296f530  bsdiag/JSONMetaData.cpp:238
@@ -1705,7 +1705,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_Json(BSTBTreePolicy* pool, void* arKey, vo
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_Json
 
 // @f4 0x142970ed0  bscore/bstbtree.h:966
-// addr: 0x140063c60
+// addr: 0x142970ed0
 // src: reasoned from disassembly
 class TESObjectREFR;
 
@@ -1852,8 +1852,8 @@ BlockTree* BSTScrapSet_Json_Value_ctor(BlockTree* tree)
 
 // @f4 0x142971100  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_Json {
-// addr: 0x140065150
-// src: public symbol PC_PDB_2019 0x140065150
+// addr: 0x142971100
+// src: public symbol PC_PDB_2019 0x142971100
 
 struct Node {
     char pad[0x30];

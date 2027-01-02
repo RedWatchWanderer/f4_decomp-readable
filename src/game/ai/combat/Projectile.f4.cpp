@@ -151,7 +151,7 @@ class BGSSaveGameBuffer
 public:
     virtual ~BGSSaveGameBuffer();
     void SaveFormID(const TESForm* apForm, unsigned int auiVersion);
-    void SaveDataEndian(const void* apData, unsigned int auiLength, unsigned int auiSize, unsigned int auiVersion);
+    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
     template <class T>
     void SaveData(const T* apValues, unsigned int auiSize, unsigned int auiVersion)
     {
@@ -2251,7 +2251,7 @@ public:
     virtual void ProjMethod223();
     virtual void ProjMethod224();
     virtual void ProjMethod225();
-    virtual void ProjMethod226();
+    virtual void InitializeImpl();
     char projData1[0x1ac - 0x110];
     unsigned hDesiredTarget;
     char projData2[0x200 - 0x1b0];
@@ -2288,7 +2288,7 @@ void Projectile::Initialize()
         if (sp3D)
             sp3D->DecRefCount();
     }
-    ProjMethod226();
+    InitializeImpl();
     if (!flag(16)) {
         RequestArt();
         if (flag(0))
@@ -4727,7 +4727,7 @@ public:
     virtual void Virtual8d();
     // src: reasoned name (slot 8e answers a yes/no question about the reference; nothing bound to the slot names
     // it, and the player's position is added to the fire node only when it says no)
-    virtual bool Virtual8e() const;
+    virtual bool Is3rdPersonVisible() const;
     virtual void Virtual8f(); virtual void Virtual90(); virtual void Virtual91();
     virtual void Virtual92(); virtual void Virtual93(); virtual void Virtual94(); virtual void Virtual95();
     virtual void Virtual96(); virtual void Virtual97(); virtual void Virtual98(); virtual void Virtual99();
@@ -4885,7 +4885,7 @@ bool Projectile::GetFireNodePos(NiPoint3& arPos) const
     // Q14: the looked-up pointer is copied into a second holder that owns the release; a single holder with a
     // destructor compiles to different code. The handle is handed over as a copy from the getter.
     BSScopedHandleRef<TESObjectREFR> spshooter(LookupRefByHandle(GetShooterHandle()));
-    if (spshooter && spshooter == TESObjectREFR_pPlayerRefr && !pPlayer->Virtual8e())
+    if (spshooter && spshooter == TESObjectREFR_pPlayerRefr && !pPlayer->Is3rdPersonVisible())
         arPos += spshooter->location;
 
     return spfirenode != 0;
@@ -6941,7 +6941,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteObject();  // name is a guess (slot 1, called when the count reaches zero)
+    virtual void DeleteThis();  // name is a guess (slot 1, called when the count reaches zero)
 
     unsigned int uiRefCount;    // +08 name is a guess
 };
@@ -6954,7 +6954,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteObject();
+            DeleteThis();
     }
 };
 
@@ -7248,7 +7248,7 @@ void SendHit(const NiPointer<TESObjectREFR>& arspTarget, const NiPointer<TESObje
 class TESTrapListener
 {
 public:
-    static bool CheckTargetValid(TESObjectREFR* apTarget, TESObjectREFR* apTrap);
+    static bool CheckTargetValid(TESObjectREFR* apTrigger, TESObjectREFR* apTarget);
 };
 
 
@@ -7460,8 +7460,6 @@ public:
     NiCollisionObject* m_spCollisionObject;
     NiTFlags<uint64_t, NiAVObject> m_uFlags;
 };
-
-class NiTimeController;
 
 template <class T>
 class NiPointer
@@ -7876,7 +7874,7 @@ public:
     virtual void UnknownVirtual688();
     virtual void UnknownVirtual690();
     virtual void UnknownVirtual698();
-    virtual float GetPowerSpeedMult() const;  // src: reasoned
+    virtual float GetWeaponSpeedMult() const;  // src: reasoned
     virtual void UnknownVirtual6A8();
     virtual void UnknownVirtual6B0();
     virtual void UnknownVirtual6B8();
@@ -7952,7 +7950,7 @@ void Projectile::GetRotation(NiMatrix3& arRotation, NiAVObject* apFireNode)
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(hDesiredTarget), sptarget);
         BGSProjectile* pProjectile = static_cast<BGSProjectile*>(static_cast<void*>(data.pObjectReference));
         float fSpeed = pProjectile->data.fSpeed;
-        fSpeed = GetPowerSpeedMult() * fSpeed * fSpeedMult;
+        fSpeed = GetWeaponSpeedMult() * fSpeed * fSpeedMult;
         NiPoint3 angle = CombatUtilities::GetAngleToProjectedTarget(data.Location, sptarget, fSpeed, GetGravity(), LOS_LOCATION_FEET);
         arRotation.FromEulerAnglesZXY(angle.z, angle.x, angle.y);
     }

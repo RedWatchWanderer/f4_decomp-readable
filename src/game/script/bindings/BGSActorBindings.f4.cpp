@@ -1418,7 +1418,7 @@ public:
     virtual void UnknownVirtual0F8(), UnknownVirtual100(), UnknownVirtual108(), UnknownVirtual110(), UnknownVirtual118(), UnknownVirtual120();
     virtual void UnknownVirtual128(), UnknownVirtual130(), UnknownVirtual138(), UnknownVirtual140(), UnknownVirtual148(), UnknownVirtual150();
     virtual void UnknownVirtual158(), UnknownVirtual160(), UnknownVirtual168();
-    virtual bool UnknownVirtual170();   // true for forms that can be used as an ash pile directly (meaning unknown)
+    virtual bool IsBoundObject();   // true for forms that can be used as an ash pile directly (meaning unknown)
 
     TESFileContainer SourceFiles;     // +08
     unsigned int iFormFlags;          // +10
@@ -1596,7 +1596,7 @@ namespace GameScript
             TESForm* pAshPile = 0;
             if (!arg1) {
                 pAshPile = pAshPile1;
-            } else if (arg1->UnknownVirtual170()) {
+            } else if (arg1->IsBoundObject()) {
                 pAshPile = arg1;
                 if (!TESObjectREFR::IsAshPile(*arg1)) {
                     LogFormError(arg1, "Is not a valid ash pile - using default ash pile instead", apVM, auiStackID,
@@ -8480,7 +8480,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -8489,7 +8489,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_256
 
@@ -8589,7 +8589,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -8598,7 +8598,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_24_uint
 
@@ -8698,7 +8698,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -8707,7 +8707,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_25
 
@@ -8914,7 +8914,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -8923,7 +8923,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_27
 
@@ -9023,7 +9023,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -9032,7 +9032,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_28
 
@@ -9132,7 +9132,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -9141,7 +9141,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_29
 
@@ -9241,7 +9241,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -9250,7 +9250,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_30
 
@@ -9350,7 +9350,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -9359,7 +9359,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_33_uint
 
@@ -9459,7 +9459,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -9468,7 +9468,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_35
 
@@ -9568,7 +9568,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -9577,7 +9577,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_36_uint
 
@@ -9677,7 +9677,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -9686,7 +9686,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_37_uint
 
@@ -9786,7 +9786,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -9795,7 +9795,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_38
 
@@ -9895,7 +9895,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -9904,7 +9904,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_41_uint
 
@@ -10004,7 +10004,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -10013,7 +10013,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_42_uint
 
@@ -10113,7 +10113,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -10122,7 +10122,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_43_uint
 
@@ -10222,7 +10222,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -10231,7 +10231,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_44_uint
 
@@ -10331,7 +10331,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -10340,7 +10340,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_47
 
@@ -10440,7 +10440,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -10449,7 +10449,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_48_uint
 
@@ -10549,7 +10549,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -10558,7 +10558,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_53
 
@@ -10658,7 +10658,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -10667,7 +10667,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_61
 
@@ -10767,7 +10767,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -10776,7 +10776,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_1024_uint
 
@@ -10876,7 +10876,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -10885,7 +10885,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_74
 

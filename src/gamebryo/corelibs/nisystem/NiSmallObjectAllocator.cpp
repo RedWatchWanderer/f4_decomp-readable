@@ -426,9 +426,9 @@ extern "C" NiSmallObjectAllocator* NiSmallObjectAllocator_ctor(NiSmallObjectAllo
 // @f4 0x141b41980  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:461
 void NiFixedAllocator_Allocate(unsigned __int64, unsigned __int64);
 
-void NiSmallObjectAllocator_Allocate(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+void NiSmallObjectAllocator_Allocate(unsigned __int64 auiArg0, unsigned __int64 stNumBytes)
 {
-	NiFixedAllocator_Allocate((auiArg0 + 0xffffffffffffff98) + (auiArg1 * 0x68), auiArg1 * 0x68);
+	NiFixedAllocator_Allocate((auiArg0 + 0xffffffffffffff98) + (stNumBytes * 0x68), stNumBytes * 0x68);
 }
 
 // @f4 0x141b419a0  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:475

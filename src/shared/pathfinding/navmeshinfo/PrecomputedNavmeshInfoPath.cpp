@@ -70,9 +70,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PrecomputedNavmeshInfoPath_lambda_dbf33b2a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
+bool PrecomputedNavmeshInfoPath_lambda_dbf33b2a_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -181,15 +181,15 @@ uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshI
 }   // namespace ns_AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath
 
 // @f4 0x1407556b0  bscore/bstarrayalg.h:197
-int32_t Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSNavmeshInfo const*,BSNavmeshInfo const*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -204,15 +204,15 @@ struct PointerArray {
     uint32_t iSize;
 };
 
-int Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInfoPath(PointerArray* array, LookupKey* key)
+int Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInfoPath(PointerArray* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->iSize; ++index)
+    for (unsigned int index = 0; index < arArray->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->pBuffer + index;
-        if (*slot == key->object)
+        const void** slot = arArray->pBuffer + index;
+        if (*slot == arValue->object)
             found = index;
     }
     return found;
@@ -261,15 +261,15 @@ struct SegmentedPointerArray {
 };
 
 // description (ours): (index of the element equal to *value in read order, -1 when absent)
-int Find_TESObjectREFR_ptr_ArrayEqualFunctor_TESObjectREFR_ptr(SegmentedPointerArray* array, void* const* value)
+int Find_TESObjectREFR_ptr_ArrayEqualFunctor_TESObjectREFR_ptr(SegmentedPointerArray* arObjectArena, void* const* arValue)
 {
     unsigned int iretIndex = 0;
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return iretIndex;
         ++current;
         ++iretIndex;
@@ -953,9 +953,9 @@ struct Cls {
     void* pRoadMarker;
 };
 
-extern "C" Cls* FindRoadMarkersFunctor_ctor(Cls* self, void* arg)
+extern "C" Cls* FindRoadMarkersFunctor_ctor(Cls* self, void* arOutA)
 {
-    self->rOutArray = arg;
+    self->rOutArray = arOutA;
     self->pRoadMarker = nullptr;
     BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     void* rax = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();

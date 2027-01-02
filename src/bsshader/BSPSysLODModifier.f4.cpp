@@ -81,13 +81,13 @@ struct Object
 extern void* BSPSysLODModifier_vftable[];
 void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
 
-Object* BSPSysLODModifier_ctor_char(Object* apThis, const char* apArg1, float afArg2, float afArg3, float afArg4, float afArg5)
+Object* BSPSysLODModifier_ctor_char(Object* apThis, const char* pcName, float afBeginLODDist, float afEndLODDist, float afEndEmitScale, float afEndSizeScale)
 {
-	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 1);
-	apThis->fBeginLODDist = afArg2;
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(pcName), 1);
+	apThis->fBeginLODDist = afBeginLODDist;
 	apThis->pVtable = BSPSysLODModifier_vftable;
-	apThis->fEndLODDist = afArg3;
-	apThis->fEndEmitScale = afArg4;
-	apThis->fEndSizeScale = afArg5;
+	apThis->fEndLODDist = afEndLODDist;
+	apThis->fEndEmitScale = afEndEmitScale;
+	apThis->fEndSizeScale = afEndSizeScale;
 	return apThis;
 }

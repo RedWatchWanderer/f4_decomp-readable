@@ -35,7 +35,7 @@ public:
     virtual float GetAcceleration() const;
     virtual float GetDeceleration() const;
     virtual float GetAngleAcceleration() const;
-    virtual void GetRotationSpeedMultiplier(NiPoint3&) const;
+    virtual void GetRotationSpeedMult(NiPoint3&) const;
     virtual unsigned int GetType() const;
 
     void IncRef() { _InterlockedIncrement(&refCount); }
@@ -160,7 +160,7 @@ private:
     std::aligned_storage<0xf4, 1>::type pathingData;
 
 public:
-    BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> defaultParameters;
+    BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> spDefaultParameters;
 };
 
 // src: PDB 1.10.155 bStop, with the preceding process data opaque
@@ -243,7 +243,7 @@ void AIProcess::SetActorsAnimation(Actor* apActor, int emovemode, bool abCheckAl
     if (sppathRequest.get())
     {
         float speed = Actor_GetNormalizedSpeedFromMoveMode(spactor.get(), false, false);
-        BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> parameters = sppathRequest->defaultParameters;
+        BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> parameters = sppathRequest->spDefaultParameters;
         if (parameters.get() && parameters->GetType() == MovementParameters::GetClassType())
         {
             auto* movement = static_cast<MovementParameters*>(parameters.get());
@@ -263,7 +263,7 @@ void AIProcess::SetActorsAnimation(Actor* apActor, int emovemode, bool abCheckAl
             BSTSmartPointer<MovementParameters, BSTSmartPointerIntrusiveRefCount> movement(
                 new MovementParameters(speed, MovementAcceleration(spactor.get())));
             BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> replacementParameters(movement);
-            sppathRequest->defaultParameters = replacementParameters;
+            sppathRequest->spDefaultParameters = replacementParameters;
             replacementParameters.Release();
             movement.Release();
         }

@@ -835,7 +835,7 @@ struct ClonePool;
 struct NiAVObject
 {
     virtual void Destroy();
-    virtual void Delete();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 
@@ -843,7 +843,7 @@ struct NiAVObject
     {
         if (_InterlockedDecrement(&m_uiRefCount) == 0)
         {
-            Delete();
+            DeleteThis();
         }
     }
 };
@@ -1012,7 +1012,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_0c6397cbc4d2c12be73796856fea242b_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_BSClonePools(F& functor);
+    void BSTScatterTableBase_ForEachImpl_BSClonePools(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -1030,7 +1030,7 @@ struct Work0c6397cb {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSClonePools<Work0c6397cb>(Work0c6397cb& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSClonePools<Work0c6397cb>(Work0c6397cb& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1049,7 +1049,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSClonePools<Work0c639
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -1167,14 +1167,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const BSTSmartPointer_BSClonePools_ClonePool* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_BSClonePools_ClonePool* aValue);
 };
 
 // src: PC_PDB_2019 0x1401cb110
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_BSClonePools_ClonePool* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_BSClonePools_ClonePool* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -1190,11 +1190,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSClonePools(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSClonePools(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -1579,16 +1579,16 @@ struct ClonePool {
     void* spBaseObject;
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(ClonePool* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(ClonePool* apPtr)
 {
-    if (self == nullptr) {
+    if (apPtr == nullptr) {
         return;
     }
-    long old = _InterlockedDecrement(&self->uiRefCount);
+    long old = _InterlockedDecrement(&apPtr->uiRefCount);
     if (old != 0) {
         return;
     }
-    void* p = self->spBaseObject;
+    void* p = apPtr->spBaseObject;
     if (p != nullptr) {
         RefCounted* rc = static_cast<RefCounted*>(p);
         long o2 = _InterlockedDecrement(&rc->refCount);
@@ -1597,9 +1597,9 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->UsedClones);
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->AvailableClones);
-    operator delete(self);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apPtr->UsedClones);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apPtr->AvailableClones);
+    operator delete(apPtr);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release
 
@@ -1688,12 +1688,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSClonePools(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BSClonePools(map);
 }

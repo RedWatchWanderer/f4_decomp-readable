@@ -26,7 +26,6 @@
 #include "shared/SourceStruct.h"
 #include "BSFixedString.h"
 #include "shared/FactoryManager.h"
-#include "shared/FixedString.h"
 #include "fields/BGSProcedureTreeOneChildExecState.h"
 #include "types/BGSProcedureDoneExecState.h"
 #include "shared/ScatterEntry.h"
@@ -1488,7 +1487,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IProcedureTreeItem;
 
@@ -2573,7 +2571,6 @@ struct IBSTCreator_IProcedureTreeExecState {
     virtual void Destroy(const IProcedureTreeExecState* object) const;
 };
 
-
 extern FactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern IBSTCreator_IProcedureTreeExecState* BSTFactoryManager_GetFactory_IProcedureTreeExecState(FactoryManager* manager, const BSFixedString& key);
 
@@ -2833,20 +2830,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_4(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_4(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2871,20 +2868,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_5(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_5(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2909,20 +2906,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_6(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_6(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3235,563 +3232,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageProcedureSDM
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageProcedureSDM);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageProcedureSDM
-
-// @f4 0x142a56e70  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56e90  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56eb0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56ed0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56ef0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56f10  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56f30  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56f50  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56f70  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56f90  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56fb0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56fd0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a56ff0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57010  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57030  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57050  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57070  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSPackageProcedureSDM {
-
-extern FixedString BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-
-void BSFixedString_ctor(FixedString*);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSPackageProcedureSDM();
-int atexit_atonexit(void (*cleanup)());
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSPackageProcedureSDM()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57090  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSPackageProcedureSDM {
-
-extern FixedString BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
-
-FixedString* BSFixedString_ctor(FixedString* string);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSPackageProcedureSDM();
-int atexit_atonexit(void (*cleanup)());
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSPackageProcedureSDM()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a570b0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a570d0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a570f0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57110  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57130  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57150  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57170  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57190  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a571b0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a571d0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a571f0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57210  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57230  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57250  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57270  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a57290  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a572b0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a572d0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142a572f0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSPackageProcedureSDM {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSPackageProcedureSDM();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSPackageProcedureSDM() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSPackageProcedureSDM);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSPackageProcedureSDM
 
 // @f4 0x142a57310  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_BGSPackageProcedureSDM {
@@ -4584,12 +4024,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSPackageProcedureSDM()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSPackageProcedureSDM
 
 // @f4 0x142bb87f0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -4634,374 +4074,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageProcedureS
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageProcedureSDM
-
-// @f4 0x142bb8890
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureAcquireParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb88a0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureActivateParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureActivateParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb88b0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDialogueActivateParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb88c0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDialogueParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb88d0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb88e0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureEatParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEatParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb88f0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureEscortParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8900
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFindParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFindParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8910
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFleeParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFleeParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8920
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFlightGrabParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8930
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFollowParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8940
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFollowToParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8950
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureForceGreetParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes); }
-
-// @f4 0x142bb8960
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureGuardAreaParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8970
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureGuardParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8980
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureHeadtrackParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8990
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureHoldPositionParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb89a0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureHoverParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb89b0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureKeepAnEyeOnParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureKeepAnEyeOnParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb89c0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureLockParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureLockParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb89d0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureOrbitParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureOrbitParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb89e0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedurePatrolParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb89f0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedurePlayIdleParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePlayIdleParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a00
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedurePursueParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a10
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a20
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a30
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSayParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSayParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a40
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSitParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a50
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSleepParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a60
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureStayAwayParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a70
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a80
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUnlockParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUnlockParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8a90
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUseIdleMarkerParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8aa0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUseMagicParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8ab0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUseWeaponParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8ac0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureWaitParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSPackageProcedureSDM
-
-// @f4 0x142bb8ad0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSPackageProcedureSDM {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureWanderParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSPackageProcedureSDM
 
 // @f4 0x142bb8ae0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_BGSPackageProcedureSDM {

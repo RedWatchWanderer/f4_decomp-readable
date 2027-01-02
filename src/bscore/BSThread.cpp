@@ -75,7 +75,7 @@ inline void NotifyOperation(BSThread* operation, OperationPhase phase)
 struct BSThread
 {
     virtual ~BSThread();
-    virtual uint32_t Execute();
+    virtual uint32_t ThreadProc();
 
     uint32_t BSThread_CallThreadProc();
 };
@@ -83,7 +83,7 @@ struct BSThread
 uint32_t BSThread::BSThread_CallThreadProc()
 {
     NotifyOperation(this, kStarting);
-    uint32_t uires = Execute();
+    uint32_t uires = ThreadProc();
     NotifyOperation(this, kFinished);
     return uires;
 }
@@ -170,11 +170,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSThreadEvent_ThreadEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BSThreadEvent_ThreadEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<BSThreadEvent::ThreadEvent>*,BSTEventSink<BSThreadEvent::ThreadEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }

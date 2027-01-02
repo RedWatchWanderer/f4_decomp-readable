@@ -98,14 +98,14 @@ struct VersionedBuffer
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void EffectShaderData_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
-bool TESFile_GetChunkDataStructStream_EffectShaderData(SaveSource* a_source, void* a_target)
+bool TESFile_GetChunkDataStructStream_EffectShaderData(SaveSource* a_source, void* aStruct)
 {
     VersionedBuffer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
     const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
-        EffectShaderData_LoadFrom(a_target, &buffer);
+        EffectShaderData_LoadFrom(aStruct, &buffer);
     }
     return bres;
 }

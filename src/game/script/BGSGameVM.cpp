@@ -4288,7 +4288,7 @@ public:
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteBytes(uint64_t count, const void* data);
+    virtual int Write(uint64_t count, const void* data);
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(uint64_t count);
 public:
@@ -4305,7 +4305,7 @@ public:
                 stream->pHead += sizeof(T);
             }
         } else {
-            error = WriteBytes(sizeof(T), &code);
+            error = Write(sizeof(T), &code);
         }
         return error;
     }
@@ -4658,7 +4658,7 @@ struct BSStorage
     virtual void GetSize() = 0;
     virtual void GetPosition() = 0;
     virtual void Seek() = 0;
-    virtual uint32_t getValue(uint32_t kind, void* out) = 0;
+    virtual uint32_t Read(uint32_t kind, void* out) = 0;
 };
 
 extern Global* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -4679,14 +4679,14 @@ bool LatentCallback_LoadImpl(LatentCallback* object, BSStorage* accessor, Tag)
     }
 
     uint32_t firstValue;
-    uint32_t firstStatus = accessor->getValue(4, &firstValue);
+    uint32_t firstStatus = accessor->Read(4, &firstValue);
     if (firstStatus == 0)
         object->value = firstValue;
 
     uint8_t returnValueFlag = 0;
     uint8_t secondValue;
     bool result;
-    if (firstStatus == 0 && accessor->getValue(1, &secondValue) == 0)
+    if (firstStatus == 0 && accessor->Read(1, &secondValue) == 0)
     {
         returnValueFlag = secondValue;
         result = true;
@@ -5379,10 +5379,10 @@ void FormatLabel(void*** a, void* dst) {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSGameVM_lambda_be5b9ff7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool BGSGameVM_lambda_be5b9ff7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -5801,18 +5801,18 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(&shared->uiRefCount);
     }
     if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {
@@ -6452,8 +6452,8 @@ void BSTScatterTableBase_ForEachImpl_SaveUserLogFunctor(BSTScatterTableBase* tab
 
 // @f4 0x14137a1a0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_d9281a0a {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x14137a1a0
+// src: Fallout4 PC_PDB_2019 0x14137a1a0 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -6519,11 +6519,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_FragmentEventHandler[
 extern void* BSTSingletonSDMBase_pinstanceS_FragmentEventHandler;
 void* GameScript_FragmentEventHandler_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_FragmentEventHandler(void* apArg1)
+void BSTSingletonSDM_InitSDM_FragmentEventHandler(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_FragmentEventHandler == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_FragmentEventHandler = GameScript_FragmentEventHandler_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_FragmentEventHandler, apArg1);
+        BSTSingletonSDMBase_pinstanceS_FragmentEventHandler = GameScript_FragmentEventHandler_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_FragmentEventHandler, aArg1);
     }
 }
 
@@ -8153,15 +8153,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -8172,11 +8172,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogge
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(a_entries);
+				BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_ErrorLogger(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -12341,7 +12341,7 @@ void* EventRelayFunctor_scalar_deleting_dtor(EventRelayFunctor* apArg1, int apAr
 
 // @f4 0x1413807f0
 namespace ns_ExitToMainMenuCallback_scalar_deleting_dtor {
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (ExitToMainMenuCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
 public:
@@ -15160,7 +15160,7 @@ public:
 	virtual void TryPush();
 	virtual void Pop();
 	virtual void TryPop();
-	virtual bool PushInternal(const void* item);
+	virtual bool DoTryPush(const void* item);
 	bool BSTCommonMessageQueue_Push(const void* item);
 
 	long uiLock;		// 0x08
@@ -15173,7 +15173,7 @@ bool BSTCommonMessageQueue::BSTCommonMessageQueue_Push(const void* aMessage)
 		acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
 	} while (!acquired);
 	_mm_mfence();
-	bool bResult = PushInternal(aMessage);
+	bool bResult = DoTryPush(aMessage);
 	_mm_mfence();
 	_InterlockedCompareExchange(&uiLock, 0, 1);
 	return bResult;

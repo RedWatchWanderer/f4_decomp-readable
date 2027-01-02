@@ -6,9 +6,9 @@
 #include "havok_base.h"
 
 // @f4 0x1417f1070  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hkXmlTagfileWriter(int apArg1, int apArg2)
+int hkMath_max2_int_int_hkXmlTagfileWriter(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x1417f1c40  Havok/common/base/container/pointermap/hkMap.h:215
@@ -154,7 +154,7 @@ void Context_dtor(Context* buffer)
 
 // @f4 0x1417f1fc0
 namespace ns_Indenter_dtor_hkXmlTagfileWriter {
-// addr: 0x1416dd8e0
+// addr: 0x1417f1fc0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

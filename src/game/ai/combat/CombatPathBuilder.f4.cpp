@@ -310,7 +310,7 @@ class BSPathingNode
 public:
     ~BSPathingNode();                                    // drops the location's cell and the action
 
-    BSPathingLocation kLocation;                                                          // 0x00
+    BSPathingLocation Location;                                                          // 0x00
     BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> spActionAtNode;    // 0x30
     NiPoint3 Tangent;                                                                    // 0x38
 };
@@ -421,7 +421,7 @@ bool CombatRayCastPath::GetResult(BSPathingLocation& arLocation)
         nodeArray.CopyTo(PathNodeArray);
 
         if (eResult == RAYCASTPATH_RESULT_SUCCESS)
-            BSPathingLocation_operator_assign(arLocation, PathNodeArray[PathNodeArray.size - 1].kLocation);
+            BSPathingLocation_operator_assign(arLocation, PathNodeArray[PathNodeArray.size - 1].Location);
     }
     return eResult == RAYCASTPATH_RESULT_SUCCESS;
 
@@ -515,8 +515,8 @@ struct CombatRayCastPath {
 class CombatPathBuilder {
 public:
     virtual ~CombatPathBuilder();
-    virtual void Update();
-    virtual void Build();
+    virtual void BuildPath();
+    virtual void CheckSearchFinished();
     virtual float GetGoalRadius() const;
     float QueryGoalRadius() const { return GetGoalRadius(); }
     BSTSmartPointer<CombatPathingRequest> spRequest;
@@ -755,14 +755,14 @@ struct LockedHashTable {
     }
 };
 
-bool CombatEventSource_IsRegistered_CombatPathTeleportEvent(LockedHashTable* table, void* argument)
+bool CombatEventSource_IsRegistered_CombatPathTeleportEvent(LockedHashTable* table, void* arDelegate)
 {
     ScopedSpinLock guard(&table->Lock);
     uint32_t key = CombatEventT_CombatPathTeleportEvent_uiEventID;
     bool result = false;
     void* value;
     if (table->GetAt(key, value)) {
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     }
     return result;
 }

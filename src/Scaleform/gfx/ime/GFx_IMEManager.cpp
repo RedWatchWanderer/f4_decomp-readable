@@ -327,12 +327,12 @@ Scaleform_HashsetCachedNodeEntry* Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movi
 // @f4 0x1422e2630  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -1382,7 +1382,7 @@ struct IMEManagerBase
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void OnFinalize();
     uint8_t pad8[0x28];
     void* pTextField; // +0x30
     void DoFinalize();
@@ -1392,7 +1392,7 @@ void Scaleform_RefCountNTSImpl_Release(void*);
 
 void IMEManagerBase::DoFinalize()
 {
-    vf24();
+    OnFinalize();
     if (pTextField != 0)
     {
         Scaleform_RefCountNTSImpl_Release(pTextField);
@@ -1996,7 +1996,7 @@ const char* Scaleform_GFx_IMEManagerBase_GetConversionMode()
 }
 
 // @f4 0x1422e3390  Scaleform/gfx/ime/GFx_IMEManager.h:280
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_IMEManagerBase_GetEnabled()
 {
     return false;
@@ -2083,13 +2083,13 @@ void* Scaleform_GFx_IMEManagerBase_GetWindowsVersion(void* apArg1, void* apArg2)
 
 // @f4 0x1422e35f0  Scaleform/gfx/ime/GFx_IMEManager.cpp:284
 namespace ns_Scaleform_GFx_IMEManagerBase_HandleIMEEvent {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// IMEManagerBase virtual slot 2: returns zero.
+class IMEManagerBase {
 public:
     virtual int Scaleform_GFx_IMEManagerBase_HandleIMEEvent();
 };
 
-int BGSActionData::Scaleform_GFx_IMEManagerBase_HandleIMEEvent() {
+int IMEManagerBase::Scaleform_GFx_IMEManagerBase_HandleIMEEvent() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_HandleIMEEvent
@@ -2444,7 +2444,7 @@ struct IMEManagerBase
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void OnFinalize();
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
@@ -2466,7 +2466,7 @@ void IMEManagerBase::OnMouseDown(void* pmovie, void* buttonsState, void* pitemUn
         {
             if (pitemUnderMousePtr == pTextField)
             {
-                vf24();
+                OnFinalize();
                 if (pTextField != 0)
                 {
                     Scaleform_RefCountNTSImpl_Release(pTextField);
@@ -2807,7 +2807,7 @@ public:
     virtual void IMESlot02() = 0;
     virtual void IMESlot03() = 0;
     virtual void IMESlot04() = 0;
-    virtual void ResetMovieState() = 0;
+    virtual void ClearCandidateListPath() = 0;
     virtual void IMESlot06() = 0;
     virtual void IMESlot07() = 0;
     virtual void IMESlot08() = 0;
@@ -2876,7 +2876,7 @@ void IMEManagerBase::SetActiveMovie(Movie* pmovie)
         }
         else
         {
-            ResetMovieState();
+            ClearCandidateListPath();
             ASSupport* support = pmovie->pASMovieRoot->pASSupport;
             if (support)
             {
@@ -3016,7 +3016,7 @@ public:
     virtual void Scaleform_GFx_IMEManagerBase_GetCompositionString();                   // 0xb0 GetCompositionString
     virtual void Scaleform_GFx_IMEManagerBase_OnShutdown();                   // 0xb8 OnShutdown
     virtual void Scaleform_GFx_IMEManagerBase_OnFinalize();                   // 0xc0
-    virtual void OnCandidateListStyleRequest(const IMECandidateListStyle& style);   // 0xc8
+    virtual void OnCandidateListStyleChanged(const IMECandidateListStyle& style);   // 0xc8
 
 private:
     Ptr<ASIMEManager> pASIMEManager;    // 0x18
@@ -3036,7 +3036,7 @@ bool Scaleform::GFx::IMEManagerBase::SetCandidateListStyle(const Scaleform::GFx:
 
     if (pASIMEManager && pASIMEManager->IsCandidateListLoaded())
     {
-        OnCandidateListStyleRequest(st);
+        OnCandidateListStyleChanged(st);
         return true;
     }
 
@@ -3091,7 +3091,7 @@ void IMEManagerBase::SetCompositionPosition()
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionPosition
 
 // @f4 0x1422e3bf0  Scaleform/gfx/ime/GFx_IMEManager.h:382
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_IMEManagerBase_SetCompositionString()
 {
     return false;
@@ -3126,7 +3126,7 @@ void IMEManagerBase::SetCompositionText(wchar_t const* pstr, unsigned __int64 le
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionText
 
 // @f4 0x1422e3c10  Scaleform/gfx/ime/GFx_IMEManager.h:271
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_IMEManagerBase_SetConversionMode()
 {
     return false;
@@ -3151,7 +3151,7 @@ void IMEManagerBase::SetCursorInComposition()
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCursorInComposition
 
 // @f4 0x1422e3c30  Scaleform/gfx/ime/GFx_IMEManager.h:277
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_IMEManagerBase_SetEnabled()
 {
     return false;

@@ -491,11 +491,11 @@ void hknpShapeUtil_queryPointUsingSphereShape(hknpCollisionQueryContext* apQuery
                    HknpCollisionQueryCollector* apCollector);
 
 // src: PC_PDB_2019 0x1414d9540
-void hknpShape_queryPointImpl(const hknpShape* apShape, hknpCollisionQueryContext* apQueryContext, const hknpPointQuery& arQuery,
-                   const hknpQueryFilterData& arTargetShapeFilterData, const HknpShapeQueryInfo& arTargetShapeInfo,
-                   HknpCollisionQueryCollector* apCollector)
+void hknpShape_queryPointImpl(const hknpShape* apShape, hknpCollisionQueryContext* queryContext, const hknpPointQuery& query,
+                   const hknpQueryFilterData& targetShapeFilterData, const HknpShapeQueryInfo& targetShapeInfo,
+                   HknpCollisionQueryCollector* collector)
 {
-    hknpShapeUtil_queryPointUsingSphereShape(apQueryContext, arQuery, apShape, arTargetShapeFilterData, arTargetShapeInfo, apCollector);
+    hknpShapeUtil_queryPointUsingSphereShape(queryContext, query, apShape, targetShapeFilterData, targetShapeInfo, collector);
 }
 
 // @f4 0x1414d9560  Havok/physics/physics/collide/shape/hknpShape.cpp:141
@@ -837,14 +837,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpShapeMassProperties_operator_delete(GameObject* object, uint64_t index)
+void hknpShapeMassProperties_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1414d98e0

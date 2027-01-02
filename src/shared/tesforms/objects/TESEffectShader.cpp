@@ -48,16 +48,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESEffectShader_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESEffectShader_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESEffectShader_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESEffectShader_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -201,91 +201,91 @@ struct ScrapStreamer {
 };
 }
 
-void EffectShaderData_LoadFrom(ShaderData* shader, BSStreamer::ScrapStreamer& reader)
+void EffectShaderData_LoadFrom(ShaderData* shader, BSStreamer::ScrapStreamer& arStreamer)
 {
     uint32_t ambientSoundId = 0;
-    if (reader.usVersion >= 106) {
-        reader.Read(shader->eTextureBlendModeSource);
-        reader.Read(shader->eTextureBlendOperation);
-        reader.Read(shader->eTextureZTestFunction);
-        reader.Read(shader->fillColor1);
-        reader.Read(shader->fillFadeInTime);
-        reader.Read(shader->fillHoldTime);
-        reader.Read(shader->fillFadeOutTime);
-        reader.Read(shader->fillPersistentAlpha);
-        reader.Read(shader->fillPulseAmplitude);
-        reader.Read(shader->fillPulseFrequency);
-        reader.Read(shader->fillScrollU);
-        reader.Read(shader->fillScrollV);
-        reader.Read(shader->fEdgeExponentValue);
-        reader.Read(shader->uiEdgeColor);
-        reader.Read(shader->fEdgeAlphaFadeInTime);
-        reader.Read(shader->fEdgeAlphaFullTime);
-        reader.Read(shader->fEdgeAlphaFadeOutTime);
-        reader.Read(shader->fEdgeAlphaPersistentPercent);
-        reader.Read(shader->fEdgeAlphaPulseAmplitude);
-        reader.Read(shader->fEdgeAlphaPulseFrequency);
-        reader.Read(shader->fillFullAlpha);
-        reader.Read(shader->fEdgeAlphaFullPercent);
-        reader.Read(shader->eTextureBlendModeDest);
-        reader.Read(shader->fAlphaTestStartTime);
-        reader.Read(shader->fAlphaTestEndTime);
-        reader.Read(shader->fAlphaTestStartValue);
-        reader.Read(shader->fAlphaTestEndValue);
-        reader.Read(ambientSoundId);
-        reader.Read(shader->fillColor2);
-        reader.Read(shader->fillColor3);
-        reader.Read(shader->ucBoneDepth);
+    if (arStreamer.usVersion >= 106) {
+        arStreamer.Read(shader->eTextureBlendModeSource);
+        arStreamer.Read(shader->eTextureBlendOperation);
+        arStreamer.Read(shader->eTextureZTestFunction);
+        arStreamer.Read(shader->fillColor1);
+        arStreamer.Read(shader->fillFadeInTime);
+        arStreamer.Read(shader->fillHoldTime);
+        arStreamer.Read(shader->fillFadeOutTime);
+        arStreamer.Read(shader->fillPersistentAlpha);
+        arStreamer.Read(shader->fillPulseAmplitude);
+        arStreamer.Read(shader->fillPulseFrequency);
+        arStreamer.Read(shader->fillScrollU);
+        arStreamer.Read(shader->fillScrollV);
+        arStreamer.Read(shader->fEdgeExponentValue);
+        arStreamer.Read(shader->uiEdgeColor);
+        arStreamer.Read(shader->fEdgeAlphaFadeInTime);
+        arStreamer.Read(shader->fEdgeAlphaFullTime);
+        arStreamer.Read(shader->fEdgeAlphaFadeOutTime);
+        arStreamer.Read(shader->fEdgeAlphaPersistentPercent);
+        arStreamer.Read(shader->fEdgeAlphaPulseAmplitude);
+        arStreamer.Read(shader->fEdgeAlphaPulseFrequency);
+        arStreamer.Read(shader->fillFullAlpha);
+        arStreamer.Read(shader->fEdgeAlphaFullPercent);
+        arStreamer.Read(shader->eTextureBlendModeDest);
+        arStreamer.Read(shader->fAlphaTestStartTime);
+        arStreamer.Read(shader->fAlphaTestEndTime);
+        arStreamer.Read(shader->fAlphaTestStartValue);
+        arStreamer.Read(shader->fAlphaTestEndValue);
+        arStreamer.Read(ambientSoundId);
+        arStreamer.Read(shader->fillColor2);
+        arStreamer.Read(shader->fillColor3);
+        arStreamer.Read(shader->ucBoneDepth);
         for (size_t key = 0; key < 3; ++key)
-            reader.Read(shader->fillColorScales[key]);
+            arStreamer.Read(shader->fillColorScales[key]);
         for (size_t key = 0; key < 3; ++key)
-            reader.Read(shader->fillColorTimes[key]);
-        reader.Read(shader->uiFlags);
-        reader.Read(shader->fFillTextureUScale);
-        reader.Read(shader->fFillTextureVScale);
+            arStreamer.Read(shader->fillColorTimes[key]);
+        arStreamer.Read(shader->uiFlags);
+        arStreamer.Read(shader->fFillTextureUScale);
+        arStreamer.Read(shader->fFillTextureVScale);
     } else {
-        reader.Skip(1);
-        reader.Read(shader->eTextureBlendModeSource);
-        reader.Read(shader->eTextureBlendOperation);
-        reader.Read(shader->eTextureZTestFunction);
-        reader.Read(shader->fillColor1);
-        reader.Read(shader->fillFadeInTime);
-        reader.Read(shader->fillHoldTime);
-        reader.Read(shader->fillFadeOutTime);
-        reader.Read(shader->fillPersistentAlpha);
-        reader.Read(shader->fillPulseAmplitude);
-        reader.Read(shader->fillPulseFrequency);
-        reader.Read(shader->fillScrollU);
-        reader.Read(shader->fillScrollV);
-        reader.Read(shader->fEdgeExponentValue);
-        reader.Read(shader->uiEdgeColor);
-        reader.Read(shader->fEdgeAlphaFadeInTime);
-        reader.Read(shader->fEdgeAlphaFullTime);
-        reader.Read(shader->fEdgeAlphaFadeOutTime);
-        reader.Read(shader->fEdgeAlphaPersistentPercent);
-        reader.Read(shader->fEdgeAlphaPulseAmplitude);
-        reader.Read(shader->fEdgeAlphaPulseFrequency);
-        reader.Read(shader->fillFullAlpha);
-        reader.Read(shader->fEdgeAlphaFullPercent);
-        reader.Read(shader->eTextureBlendModeDest);
-        reader.Skip(152); // Legacy particle and add-on fields.
-        reader.Read(shader->fAlphaTestStartTime);
-        reader.Read(shader->fAlphaTestEndTime);
-        reader.Read(shader->fAlphaTestStartValue);
-        reader.Read(shader->fAlphaTestEndValue);
-        reader.Skip(44); // Legacy edge and add-on animation fields.
-        reader.Read(ambientSoundId);
-        reader.Read(shader->fillColor2);
-        reader.Read(shader->fillColor3);
+        arStreamer.Skip(1);
+        arStreamer.Read(shader->eTextureBlendModeSource);
+        arStreamer.Read(shader->eTextureBlendOperation);
+        arStreamer.Read(shader->eTextureZTestFunction);
+        arStreamer.Read(shader->fillColor1);
+        arStreamer.Read(shader->fillFadeInTime);
+        arStreamer.Read(shader->fillHoldTime);
+        arStreamer.Read(shader->fillFadeOutTime);
+        arStreamer.Read(shader->fillPersistentAlpha);
+        arStreamer.Read(shader->fillPulseAmplitude);
+        arStreamer.Read(shader->fillPulseFrequency);
+        arStreamer.Read(shader->fillScrollU);
+        arStreamer.Read(shader->fillScrollV);
+        arStreamer.Read(shader->fEdgeExponentValue);
+        arStreamer.Read(shader->uiEdgeColor);
+        arStreamer.Read(shader->fEdgeAlphaFadeInTime);
+        arStreamer.Read(shader->fEdgeAlphaFullTime);
+        arStreamer.Read(shader->fEdgeAlphaFadeOutTime);
+        arStreamer.Read(shader->fEdgeAlphaPersistentPercent);
+        arStreamer.Read(shader->fEdgeAlphaPulseAmplitude);
+        arStreamer.Read(shader->fEdgeAlphaPulseFrequency);
+        arStreamer.Read(shader->fillFullAlpha);
+        arStreamer.Read(shader->fEdgeAlphaFullPercent);
+        arStreamer.Read(shader->eTextureBlendModeDest);
+        arStreamer.Skip(152); // Legacy particle and add-on fields.
+        arStreamer.Read(shader->fAlphaTestStartTime);
+        arStreamer.Read(shader->fAlphaTestEndTime);
+        arStreamer.Read(shader->fAlphaTestStartValue);
+        arStreamer.Read(shader->fAlphaTestEndValue);
+        arStreamer.Skip(44); // Legacy edge and add-on animation fields.
+        arStreamer.Read(ambientSoundId);
+        arStreamer.Read(shader->fillColor2);
+        arStreamer.Read(shader->fillColor3);
         for (size_t key = 0; key < 3; ++key)
-            reader.Read(shader->fillColorScales[key]);
+            arStreamer.Read(shader->fillColorScales[key]);
         for (size_t key = 0; key < 3; ++key)
-            reader.Read(shader->fillColorTimes[key]);
-        reader.Skip(40); // Legacy particle color and frame settings.
-        reader.Read(shader->uiFlags);
-        reader.Read(shader->fFillTextureUScale);
-        reader.Read(shader->fFillTextureVScale);
-        reader.Skip(2); // Legacy emit depth.
+            arStreamer.Read(shader->fillColorTimes[key]);
+        arStreamer.Skip(40); // Legacy particle color and frame settings.
+        arStreamer.Read(shader->uiFlags);
+        arStreamer.Read(shader->fFillTextureUScale);
+        arStreamer.Read(shader->fFillTextureVScale);
+        arStreamer.Skip(2); // Legacy emit depth.
     }
     shader->pAmbientSound = reinterpret_cast<SoundDescriptor*>(static_cast<uintptr_t>(ambientSoundId));
 }
@@ -476,7 +476,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -598,7 +598,7 @@ bool TESEffectShader::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -1072,9 +1072,9 @@ void TESEffectShader_AnimateValue(ObjectState* state, float f1, float f2, float 
                    uint8_t flag, float v1, float v2, float v3, float v4,
                    float v5, float v6);
 
-void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState* state, float f1, float f2, float f3, uint8_t flag)
+void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState* state, float afCurrentAlpha, float afTimeDelta, float afTime, uint8_t abFade)
 {
-    TESEffectShader_AnimateValue(state, f1, f2, f3, flag,
+    TESEffectShader_AnimateValue(state, afCurrentAlpha, afTimeDelta, afTime, abFade,
                   state->Data_fEdgeAlphaFadeInTime, state->Data_fEdgeAlphaFadeOutTime, state->Data_fEdgeAlphaFullTime, state->Data_fEdgeAlphaFullPercent,
                   state->Data_fEdgeAlphaPersistentPercent, fEffectShaderFillEdgeMinFadeRate_uValue_str);
 }
@@ -1084,9 +1084,9 @@ void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState* state, float f1, float 
 extern float NI_TWO_PI_TESEffectShader;
 // src: reasoned — evaluates a sine wave from frequency and amplitude
 // parameters.
-float TESEffectShader_CalculateEdgeEffectPulse(const layout::TESEffectShader* object, float phase) {
+float TESEffectShader_CalculateEdgeEffectPulse(const layout::TESEffectShader* object, float afTime) {
   const layout::TESEffectShader* data = object;
-  return sinf(NI_TWO_PI_TESEffectShader * phase *
+  return sinf(NI_TWO_PI_TESEffectShader * afTime *
               data->Data.fEdgeAlphaPulseFrequency) *
          data->Data.fEdgeAlphaPulseAmplitude;
 }
@@ -1249,9 +1249,9 @@ extern "C" uint8_t CheckNodeFilter(CheckNodeFilter_Object* apData, void* arNodeN
 
 // @f4 0x1403126f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESEffectShader_lambda_af771232_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESEffectShader_lambda_af771232_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1261,10 +1261,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESEffectShader_lambda_af771232_operator_call(const uint32_t& key, void* const& item)
+bool TESEffectShader_lambda_af771232_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1329,9 +1329,9 @@ bool TESEffectShader_lambda_da7e51ac_helper_func_cdecl(ManagedObject* const& aHa
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESEffectShader_lambda_e833d366_operator_call(void*, void* entry)
+bool TESEffectShader_lambda_e833d366_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

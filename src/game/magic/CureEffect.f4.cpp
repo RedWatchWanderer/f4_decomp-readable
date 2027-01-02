@@ -106,7 +106,7 @@ public:
     // src: PC_PDB_2019 0x140c59080
     static ActiveEffect* InstantiateCureDisease(Actor* target, MagicItem* item, EffectItem* effect);
     // src: PC_PDB_2019 0x140c59160
-    static ActiveEffect* InstantiateCureParalysis(Actor* target, MagicItem* item, EffectItem* effect);
+    static ActiveEffect* InstantiateCureParalysis(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
     // src: PC_PDB_2019 0x140c59320
     static ActiveEffect* InstantiateCurePoison(Actor* target, MagicItem* item, EffectItem* effect);
 
@@ -178,7 +178,7 @@ public:
     // src: PC_PDB_2019 0x140c59160
     static ActiveEffect* InstantiateCureParalysis(Actor* target, MagicItem* item, EffectItem* effect);
     // src: PC_PDB_2019 0x140c59320
-    static ActiveEffect* InstantiateCurePoison(Actor* target, MagicItem* item, EffectItem* effect);
+    static ActiveEffect* InstantiateCurePoison(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 
     uint32_t eSpellType;
     uint32_t eArchetypeID;  // src: PDB 1.10.155 (name)

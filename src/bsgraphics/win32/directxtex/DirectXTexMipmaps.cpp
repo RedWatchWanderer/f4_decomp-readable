@@ -1925,9 +1925,9 @@ struct Range
     uint64_t _Mylast;
 };
 
-bool std_vector_DirectX_Image_std_allocator_DirectX_Image_Inside(const Range* range, uint64_t value)
+bool std_vector_DirectX_Image_std_allocator_DirectX_Image_Inside(const Range* range, uint64_t _Ptr)
 {
-    if (value < range->_Mylast && range->_Myfirst <= value)
+    if (_Ptr < range->_Mylast && range->_Myfirst <= _Ptr)
         return true;
     return false;
 }
@@ -2147,16 +2147,16 @@ Image* Allocator::std_allocator_DirectX_Image_allocate(size_t _Count)
 
 // @f4 0x141d54290  VC/xmemory0:886
 
-void std_Wrap_alloc_std_allocator_DirectX_Image_deallocate(void*, void* block, unsigned __int64 _Count)
+void std_Wrap_alloc_std_allocator_DirectX_Image_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    operator delete(block);
+    operator delete(_Ptr);
 }
 
 // @f4 0x141d542d0  VC/xmemory0:585
 
-void std_allocator_DirectX_Image_deallocate(void*, void* block, unsigned __int64)
+void std_allocator_DirectX_Image_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    operator delete(block);
+    operator delete(_Ptr);
 }
 
 // @f4 0x141d54350  VC/vector:1184

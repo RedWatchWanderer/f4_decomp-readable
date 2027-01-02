@@ -252,7 +252,7 @@ namespace ns_NiPSysMeshEmitter_AddGeometryEmitter {
 class BSTriShape {
 public:
     virtual ~BSTriShape();
-    virtual void Delete();
+    virtual void DeleteThis();
 
     void IncRefCount() {
         _InterlockedIncrement(&m_uiRefCount);
@@ -260,7 +260,7 @@ public:
 
     void DecRefCount() {
         if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            Delete();
+            DeleteThis();
     }
 
 private:
@@ -319,20 +319,20 @@ struct NiPSysMeshEmitter
 {
     uint8_t unk00[0xc8];
     void* listener;
-    void AddNiGeometryEmitter(NiGeometry* object);
+    void AddNiGeometryEmitter(NiGeometry* pkGeomEmitter);
 };
 
 void NiTArray_AddFirstEmpty_NiGeometry(void* self, NiGeometry** object);
 
-void NiPSysMeshEmitter::AddNiGeometryEmitter(NiGeometry* object)
+void NiPSysMeshEmitter::AddNiGeometryEmitter(NiGeometry* pkGeomEmitter)
 {
-    if (object != 0)
+    if (pkGeomEmitter != 0)
     {
-        NiGeometry* current = object;
-        _InterlockedIncrement(&object->m_uiRefCount);
+        NiGeometry* current = pkGeomEmitter;
+        _InterlockedIncrement(&pkGeomEmitter->m_uiRefCount);
         NiTArray_AddFirstEmpty_NiGeometry((uint8_t*)this + 0xc8, &current);
-        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
-            object->DeleteThis();
+        if (_InterlockedDecrement(&pkGeomEmitter->m_uiRefCount) == 0)
+            pkGeomEmitter->DeleteThis();
     }
 }
 }   // namespace ns_NiPSysMeshEmitter_AddNiGeometryEmitter
@@ -728,7 +728,7 @@ public:
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
-    virtual uint64_t ReadBytes(void* buffer, uint32_t size);
+    virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08
 
@@ -738,7 +738,7 @@ public:
 // Reads a 32-bit value and advances the position by the bytes read.
 void DataStream::NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(uint32_t* pValue)
 {
-    m_uiAbsoluteCurrentPos += ReadBytes(pValue, sizeof(*pValue));
+    m_uiAbsoluteCurrentPos += DoRead(pValue, sizeof(*pValue));
 }
 
 // @f4 0x141c5af00  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
@@ -1467,12 +1467,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {
@@ -1500,12 +1500,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {

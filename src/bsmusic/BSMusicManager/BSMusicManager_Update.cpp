@@ -23,7 +23,7 @@ public:
   virtual void DoPause();
   virtual void DoFinish(bool);
   virtual void DoApplyDuckingAttenuation(unsigned short);
-  virtual void ClearDucking();
+  virtual void DoClearDucking();
   virtual void DoPrepare();
   unsigned uiFlags;
   unsigned char ucPriority, ucPadding;
@@ -96,7 +96,7 @@ void Update() {
         pCurrent->DoPrepare();
         pCurrent->DoPlay();
       }
-      pCurrent->ClearDucking();
+      pCurrent->DoClearDucking();
       if (bwasPaused)
         pCurrent->DoPause();
     } else if (pCurrent->eTypeStatus == BSIMusicTrack::MS_FINISHED && pCurrent->IsFlagSet(4)) {

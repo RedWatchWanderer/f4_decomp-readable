@@ -10,15 +10,12 @@
 #include <stdint.h>
 #include <atomic>
 #include <intrin.h>
-#include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/ActorHandle.h"
-#include "shared/BGSProcedureParamInfo.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/Form.h"
-#include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
@@ -52,10 +49,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureDialogueActivate_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureDialogueActivate_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -69,25 +66,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureDialogueActivate_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureDialogueActivate_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureDialogueActivate_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureDialogueActivate_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406c94c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureDialogueActivate_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureDialogueActivate_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -134,22 +131,6 @@ bool BGSProcedureDialogueActivate_lambda_4b841932_operator_call(void* unused, Re
     return true;
 }
 }   // namespace ns_BGSProcedureDialogueActivate_lambda_4b841932_operator_call
-
-// @f4 0x1406c9570  shared/ai/BGSProcedureDialogueActivate.cpp:81
-namespace ns_BGSProcedureDialogueActivate_GetNumParamsExpected {
-// src: RTTI .?AVBGSProcedureDialogueActivate@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureDialogueActivate {
-public:
-    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 3 for this class.
-uint32_t BGSProcedureDialogueActivate::GetNumParamsExpected()
-{
-    return 3;
-}
-}   // namespace ns_BGSProcedureDialogueActivate_GetNumParamsExpected
 
 // @f4 0x1406c9580  shared/ai/BGSProcedureDialogueActivate.cpp:101
 namespace ns_BGSProcedureDialogueActivate_InitExecState {
@@ -424,115 +405,6 @@ extern "C" void BGSProcedureDialogueActivate_InitActorLocation(BGSProcedureDialo
 }
 }   // namespace ns_BGSProcedureDialogueActivate_InitActorLocation
 
-// @f4 0x1406c99d0  shared/ai/BGSProcedureDialogueActivate.cpp:88
-namespace ns_BGSProcedureDialogueActivate_InitSDM {
-template <class Derived, class Base> struct BSTDerivedCreator {};
-class BGSProcedureDialogueActivate; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256>     ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureDialogueActivate, IProcedure> ProcedureDialogueActivateCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureDialogueActivate;
-extern "C" uint32_t      S14_BGSProcedureDialogueActivate;
-extern "C" void          atexit_BGSProcedureDialogueActivate_InitSDM_autoRegBGSProcedureDialogueActivate();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureDialogueActivateFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes.Assign( "DialogueActivate" );
-
-    if ( ( S14_BGSProcedureDialogueActivate & 1 ) == 0 )
-    {
-        S14_BGSProcedureDialogueActivate |= 1;
-        void* self = new ( &autoRegBGSProcedureDialogueActivate )
-            AutoRegisterFactory<ProcedureDialogueActivateCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureDialogueActivate )
-            AutoRegisterCreator<BGSProcedureDialogueActivate, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureDialogueActivate_InitSDM_autoRegBGSProcedureDialogueActivate );
-    }
-}
-}   // namespace ns_BGSProcedureDialogueActivate_InitSDM
-
 // @f4 0x1406c9b00  shared/ai/BGSProcedureDialogueActivate.cpp:242
 namespace ns_BGSProcedureDialogueActivateExecState_ctor {
 extern uint8_t BGSProcedureDialogueActivateExecState_vftable[];
@@ -641,7 +513,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -730,7 +602,6 @@ public:
 
 class CustomActorPackageData;
 
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -738,7 +609,7 @@ struct BSTSmartPointer
     BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
     {
         if (pPtr)
-            _InterlockedIncrement(&pPtr->m_refCount);
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
 
     T* pPtr;
@@ -804,7 +675,7 @@ public:
     virtual void GetHeight();
     virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual const BSFixedString& QType() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
@@ -860,12 +731,12 @@ void BGSProcedureDialogueActivateExecState::SaveGame(BGSSaveFormBuffer* apSaveGa
     bool bhasDialogueExecState = pDialogueExecState != 0;
     apSaveGameBuffer->Write(bhasWaitLocation);
     if (bhasWaitLocation) {
-        apSaveGameBuffer->SaveString(pWaitLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pWaitLocation->QType().QString(), 0);
         pWaitLocation->SaveGame(apSaveGameBuffer);
     }
     apSaveGameBuffer->Write(bhasTargetTriggerLocation);
     if (bhasTargetTriggerLocation) {
-        apSaveGameBuffer->SaveString(pTargetTriggerLocation->GetSaveTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pTargetTriggerLocation->QType().QString(), 0);
         pTargetTriggerLocation->SaveGame(apSaveGameBuffer);
     }
     ActorPointer actor = LookupActor(hActorToSpeakTo);
@@ -882,7 +753,7 @@ void BGSProcedureDialogueActivateExecState::SaveGame(BGSSaveFormBuffer* apSaveGa
     BSTSmartPointer<BSPathingRequest> sprequest(spPathRequest);
     stream.Stream().DoWritePathingRequest(sprequest);
     BSPathingRequest* request = sprequest.pPtr;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
 }
@@ -1037,9 +908,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureDialogueActivate_lambda_2d5e5648_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
+bool BGSProcedureDialogueActivate_lambda_2d5e5648_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1173,264 +1044,6 @@ int BGSProcedureDialogueActivate_lambda_f2c7aff5_operator_call(TypeMatcher* matc
 }
 }   // namespace ns_BGSProcedureDialogueActivate_lambda_f2c7aff5_operator_call
 
-// @f4 0x1406cb360  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivate {
-class BGSProcedureDialogueActivate;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSFixedString& key, IBSTCreator<IProcedure>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueActivate, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public BSTDerivedCreator<BGSProcedureDialogueActivate, IProcedure > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<IProcedure>* creator = this;
-        BSTSingletonImplicit_QInstance_IProcedure()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<BGSProcedureDialogueActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueActivate, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<BGSProcedureDialogueActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueActivate, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivate
-
-// @f4 0x1406cb3b0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogueActivate {
-extern const unsigned char AutoRegisterFactory_vftable_BGSProcedureDialogueActivate[];
-
-struct AutoRegisterFactory // src: PDB 1.10.155
-{
-    const void* vftable; // src: PDB 1.10.155
-};
-
-struct BSTFactoryManager // src: PDB 1.10.155
-{
-    char padding[8];
-    void* factories; // src: PDB 1.10.155 (scatter table)
-};
-
-extern BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure(); // src: PDB 1.10.155 (QInstance)
-extern void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* aTable, const void* aIdentifier, const void** aCreator); // src: PDB 1.10.155 (SetAtImpl)
-
-// AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueActivate,IProcedure>,...>::AutoRegisterFactory  // src: PDB 1.10.155
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDialogueActivate(AutoRegisterFactory* aThis, const void* aIdentifier)
-{
-    aThis->vftable = AutoRegisterFactory_vftable_BGSProcedureDialogueActivate;
-    const void* registered = aThis;
-    BSTFactoryManager* manager = BSTSingletonImplicit_QInstance_IProcedure();
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&manager->factories, aIdentifier, &registered);
-    return aThis;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogueActivate
-
-// @f4 0x1406cb410
-namespace ns_BGSProcedureTyped_ctor_kProcedureDialogueActivateParamTypes {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureDialogueActivateParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureDialogueActivateParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParameterArray {
-    ParameterArray() { bPointerMode = false; }
-
-    ParamArray ParametersA;  // 00
-    bool                 bPointerMode;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureDialogueActivateParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_ctor_kProcedureDialogueActivateParamTypes
-
-// @f4 0x1406cb4a0  shared/ai/BGSProcedureDialogueActivate.h:54
-namespace ns_BGSProcedureDialogueActivate_ctor {
-struct ProcedureCondition;
-struct ConditionArrayStorage
-{
-    ProcedureCondition* entries;
-    uint32_t capacity;
-    uint32_t count;
-};
-
-ConditionArrayStorage* BSTArrayHeapAllocator_ctor(ConditionArrayStorage* storage);
-uint32_t* BSTArrayBase_ctor(uint32_t* count);
-
-struct ConditionArray
-{
-    ConditionArrayStorage storage;
-    uint32_t count;
-};
-
-struct ParameterArray
-{
-    ConditionArray array;
-    bool bPointerMode;
-
-    ParameterArray()
-    {
-        BSTArrayHeapAllocator_ctor(&array.storage);
-        BSTArrayBase_ctor(&array.count);
-        bPointerMode = false;
-    }
-};
-
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : procedureFlags(0), parent(0) {}
-
-    virtual void Execute();
-
-    ParameterArray conditions;
-    uint32_t procedureFlags;
-    BGSProcedureBase* parent;
-};
-
-class BGSProcedureDialogueActivate : public BGSProcedureBase
-{
-public:
-    BGSProcedureDialogueActivate() {}
-    BGSProcedureDialogueActivate* BGSProcedureDialogueActivate_ctor();
-};
-
-BGSProcedureDialogueActivate* BGSProcedureDialogueActivate::BGSProcedureDialogueActivate_ctor()
-{
-    this->BGSProcedureDialogueActivate::BGSProcedureDialogueActivate();
-    return this;
-}
-}   // namespace ns_BGSProcedureDialogueActivate_ctor
-
-// @f4 0x1406cb560
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureDialogueActivate {
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   AutoRegisterCreator<BGSProcedureDialogueActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureDialogueActivate_ScalarDeletingDestructor(IBSTCreator<IProcedure>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(creator);
-    }
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureDialogueActivate
-
-// @f4 0x1406cb5b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureDialogueActivate {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureDialogueActivate(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureDialogueActivate
-
 // @f4 0x1406cb600
 namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataLocation {
 extern char IPackageDataTypeCheck_vftable;
@@ -1449,21 +1062,6 @@ void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataLocation(Polymo
 }
 }   // namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataLocation
 
-// @f4 0x1406cb650
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureDialogueActivateParamTypes {
-void BGSProcedureBase_dtor(void*, int);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureDialogueActivateParamTypes(void* apArg1, int apArg2)
-{
-    BGSProcedureBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        operator delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureDialogueActivateParamTypes
-
 // @f4 0x1406cb6b0
 extern char IProcedureTreeExecState_vftable;
 
@@ -1479,53 +1077,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureDialogueActivateExecState(Po
 
     return object;
 }
-
-// @f4 0x1406cb700
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureDialogueActivate {
-
-template <class Product>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-
-    IBSTCreator* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureDialogueActivate(uint32_t deletionFlags)
-    {
-        this->IBSTCreator::~IBSTCreator();
-        if (deletionFlags & 1)
-        {
-            operator delete(this);
-        }
-        return this;
-    }
-};
-
-template class IBSTCreator<IProcedure>;
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureDialogueActivate
-
-// @f4 0x1406cb750
-namespace ns_BGSProcedureDialogueActivate_scalar_deleting_dtor {
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureDialogueActivate, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureDialogueActivate
-{
-public:
-	virtual ~BGSProcedureDialogueActivate() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureDialogueActivate_scalar_deleting_dtor(unsigned int flags);
-};
-
-void* BGSProcedureDialogueActivate::BGSProcedureDialogueActivate_scalar_deleting_dtor(unsigned int flags)
-{
-	this->BGSProcedureDialogueActivate::~BGSProcedureDialogueActivate();
-	if (flags & 1) {
-		operator delete(this);
-	}
-	return this;
-}
-}   // namespace ns_BGSProcedureDialogueActivate_scalar_deleting_dtor
 
 // @f4 0x1406cb7b0
 namespace ns_BGSProcedureDialogueActivateExecState_scalar_deleting_dtor {
@@ -1546,7 +1097,6 @@ struct BSPathingRequest
     virtual void* vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BGSProcedureDialogueActivateExecState_vftable[];
@@ -1574,10 +1124,6 @@ void* BGSProcedureDialogueActivateExecState_scalar_deleting_dtor(BGSProcedureDia
     return apArg1;
 }
 }   // namespace ns_BGSProcedureDialogueActivateExecState_scalar_deleting_dtor
-
-// @f4 0x1406cb8e0  bssystem/bstcreatefactory.h:111
-class BGSProcedureDialogueActivate;
-template void BSTDerivedCreator<BGSProcedureDialogueActivate, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406cb900  shared/ai/IPackageData.h:148
 // src: reasoned name
@@ -1621,16 +1167,6 @@ unsigned char TESPackage::GetDialogueWait() const
 }
 }   // namespace ns_TESPackage_GetDialogueWait
 
-// @f4 0x1406cb930  shared/ai/BGSProcedure.h:354
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureDialogueActivateParamTypes {
-extern const BGSProcedureParamInfo kProcedureDialogueActivateParamTypes[];
-
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureDialogueActivateParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureDialogueActivateParamTypes[iparamIndex].type;
-}
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureDialogueActivateParamTypes
-
 // @f4 0x1406cb950  shared/ai/IPackageData.h:143
 namespace ns_BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataLocation {
 extern int IAIWorldLocationHandle_QTypeS_local_static_guard;
@@ -1650,56 +1186,6 @@ void* BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataLocation()
     return IAIWorldLocationHandle_QTypeS_str;
 }
 }   // namespace ns_BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataLocation
-
-// @f4 0x1406cb9b0  shared/ai/BGSProcedure.h:342
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDialogueActivateParamTypes {
-extern const BGSProcedureParamInfo kProcedureDialogueActivateParamTypes[];
-
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureDialogueActivateParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureDialogueActivateParamTypes[iparamIndex].name;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDialogueActivateParamTypes
-
-// @f4 0x1406cb9d0  shared/ai/BGSProcedure.h:336
-extern "C" {
-    extern void* kProcedureDialogueActivateParamTypes_0_pTypeCheck[];
-}
-
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureDialogueActivateParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
-    return kProcedureDialogueActivateParamTypes_0_pTypeCheck[index];
-}
-
-// @f4 0x1406cb9f0  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueActivateParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueActivateParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureDialogueActivateParamTypes_0_pTypeCheck.
-// src: reasoned (name unknown)
-class IPackageDataTypeCheck {
-public:
-    virtual void Unk00();
-    virtual void GetTypeName();  // 08
-};
-
-struct Entry {
-    IPackageDataTypeCheck* object;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-extern Entry kProcedureDialogueActivateParamTypes_0_pTypeCheck[];
-
-struct Object {
-    uint64_t unk00;  // 00
-
-    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueActivateParamTypes(uint32_t a_index);
-};
-
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueActivateParamTypes(uint32_t iparamIndex)
-{
-    kProcedureDialogueActivateParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureDialogueActivateParamTypes
 
 // @f4 0x1406cba10  bscore/bstsingleton.h:200
 namespace ns_BSTSingletonSDM_QInstance_BGSAIOperationsMeter {
@@ -1739,30 +1225,6 @@ extern "C" void* BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataLocation()
 }
 }   // namespace ns_BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataLocation
 
-// @f4 0x1406cba70  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_QType_kProcedureDialogueActivateParamTypes {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureDialogueActivateParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureDialogueActivateParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureDialogueActivateParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_QType_kProcedureDialogueActivateParamTypes
-
 // @f4 0x1406cba80  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_QType_BGSProcedureDialogueActivateExecState {
 class BSFixedString;
@@ -1785,18 +1247,6 @@ const BSFixedString& BGSTypedItem<BGSProcedureDialogueActivateExecState, IProced
     return BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
 }
 }   // namespace ns_BGSTypedItem_QType_BGSProcedureDialogueActivateExecState
-
-// @f4 0x1406cba90  shared/ai/BGSProcedure.h:314
-namespace ns_BGSProcedureTyped_QTypeS_kProcedureDialogueActivateParamTypes {
-// src: reasoned name
-
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes[];
-
-void* BGSProcedureTyped_QTypeS_kProcedureDialogueActivateParamTypes()
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_QTypeS_kProcedureDialogueActivateParamTypes
 
 // @f4 0x1406cbaa0  shared/ai/IAIWorldLocation.h:136
 namespace ns_IAIWorldLocationHandle_QTypeS {
@@ -1883,51 +1333,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureDialogueAc
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureDialogueActivate);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureDialogueActivate
-
-// @f4 0x142a58c20  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureDialogueActivate {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureDialogueActivate();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureDialogueActivate() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureDialogueActivate);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureDialogueActivate
-
-// @f4 0x142a58c40  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSProcedureDialogueActivate {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSProcedureDialogueActivate();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSProcedureDialogueActivate() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSProcedureDialogueActivate);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSProcedureDialogueActivate
-
-// @f4 0x142a58c60  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureDialogueActivate {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureDialogueActivate();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureDialogueActivate() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureDialogueActivate);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureDialogueActivate
 
 // @f4 0x142a58c80  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureDialogueActivate {
@@ -2306,12 +1711,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureDialogueActivate()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureDialogueActivate
 
 // @f4 0x142bb96c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2354,36 +1759,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureDialogue
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureDialogueActivate
-
-// @f4 0x142bb9760
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureDialogueActivate {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDialogueActivateParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureDialogueActivate() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueActivateParamTypes_BGSProcedureDialogueActivate
-
-// @f4 0x142bb9770
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSProcedureDialogueActivate {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDialogueParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSProcedureDialogueActivate() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes_BGSProcedureDialogueActivate
-
-// @f4 0x142bb9780
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureDialogueActivate {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureDialogueActivate() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureDialogueActivate
 
 // @f4 0x142bb9790
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureDialogueActivate {
@@ -2523,19 +1898,6 @@ void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation()
     BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = &IPackageDataTypeCheck_vftable;
 }
 }   // namespace ns_atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation
-
-// @f4 0x142bb9870
-namespace ns_atexit_BGSProcedureDialogueActivate_InitSDM_autoRegBGSProcedureDialogueActivate {
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureDialogueActivate::InitSDM::autoRegBGSProcedureDialogueActivate'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureDialogueActivate;
-
-void atexit_BGSProcedureDialogueActivate_InitSDM_autoRegBGSProcedureDialogueActivate()
-{
-    autoRegBGSProcedureDialogueActivate = &IBSTCreator_IProcedure_vftable;
-}
-}   // namespace ns_atexit_BGSProcedureDialogueActivate_InitSDM_autoRegBGSProcedureDialogueActivate
 
 // @f4 0x142bb9880
 namespace ns_atexit_IAIWorldLocationHandle_QTypeS_str {

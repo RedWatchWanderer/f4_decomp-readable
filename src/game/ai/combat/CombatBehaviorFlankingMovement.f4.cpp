@@ -2144,7 +2144,7 @@ struct Flags {
 
 struct CombatFlankingSearchData {
     virtual void V0();
-    virtual void ReleaseThis();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2160,7 +2160,7 @@ struct NiPointer_CombatFlankingSearchData {
     ~NiPointer_CombatFlankingSearchData() {
         CombatFlankingSearchData* p = m_pObject;
         if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0) {
-            p->ReleaseThis();
+            p->DeleteThis();
         }
     }
 };
@@ -2171,7 +2171,7 @@ struct RawSmartPtr2 {
     ~RawSmartPtr2() {
         CombatFlankingSearchData* p = ptr;
         if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0) {
-            p->ReleaseThis();
+            p->DeleteThis();
         }
     }
 };

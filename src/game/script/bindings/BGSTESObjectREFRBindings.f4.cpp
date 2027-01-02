@@ -205,7 +205,7 @@ struct ActorValueInfo
 	virtual void IsMagicItem(); virtual void IsWater(); virtual void v32(); virtual void v33();
 	virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
 	virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
-	virtual const char* GetEditorName();
+	virtual const char* GetFormEditorID();
 
 	void GameScript_LogOPError(const char* a_problem, IVirtualMachine* a_machine, unsigned int a_stack);
 };
@@ -215,7 +215,7 @@ struct ActorValueInfo
 void ActorValueInfo::GameScript_LogOPError(const char* asError, IVirtualMachine* apVM, unsigned int auiStackID)
 {
 	char snameBuffer[80];
-	strncpy_s(snameBuffer, GetEditorName(), 79);
+	strncpy_s(snameBuffer, GetFormEditorID(), 79);
 	snameBuffer[79] = 0;
 	char serrorBuffer[80];
 	strncpy_s(serrorBuffer, asError, 79);
@@ -945,7 +945,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();
+    virtual void DeleteThis();
     long uiRefCount;
 };
 
@@ -956,7 +956,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -12749,20 +12749,20 @@ extern void ExtraDataList_RemoveScriptedAnimDependentRefr(ExtraDataList* self, T
 extern void BSScript_IVirtualMachine_PostErrorToLogger_char_48_uint(const IVirtualMachine* vm, const char* message, uint32_t stackId, uint32_t severity);
 extern void GameScript_LogFormError_TESForm(const TESObjectREFR* form, const char* message, IVirtualMachine* vm, uint32_t stackId, uint32_t severity);
 
-bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(IVirtualMachine* apVM, uint32_t auiStackID, TESObjectREFR* self, TESObjectREFR* arg1)
+bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(IVirtualMachine* apVM, uint32_t auiStackID, TESObjectREFR* apSelf, TESObjectREFR* arg1)
 {
     BSTSmartPointer_BSAnimationGraphManager spselfManager;
     DependentManagerPtr dependentManager;
     bool result = false;
 
-    if (self->graphHolder.GetAnimationGraphManagerImpl(&spselfManager))
+    if (apSelf->graphHolder.GetAnimationGraphManagerImpl(&spselfManager))
     {
         if (arg1 != nullptr)
         {
             if (arg1->graphHolder.GetAnimationGraphManagerImpl(&dependentManager))
             {
                 result = BSAnimationGraphManager_RemoveDependentManager(spselfManager.pPtr, dependentManager);
-                ExtraDataList_RemoveScriptedAnimDependentRefr(self->spExtraList, *arg1);
+                ExtraDataList_RemoveScriptedAnimDependentRefr(apSelf->spExtraList, *arg1);
             }
             else
             {
@@ -12776,7 +12776,7 @@ bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(IVirt
     }
     else
     {
-        GameScript_LogFormError_TESForm(self, "Cannot remove dependent object from an unanimated self.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+        GameScript_LogFormError_TESForm(apSelf, "Cannot remove dependent object from an unanimated self.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 
     return result;
@@ -14827,7 +14827,7 @@ class ExtraRefrPath : public BSExtraData
 {
 public:
     ExtraRefrPath();
-    void SetupSpline(const NiPoint3& arStartPos, const NiPoint3& arStartRot, const NiPoint3& arGoalPos, const NiPoint3& arGoalRot, float afSpeed, float afMaxRotSpeed, float afCurveFactor);
+    void SetupSpline(const NiPoint3& arStartPos, const NiPoint3& arStartEuler, const NiPoint3& arGoalPos, const NiPoint3& arGoalEuler, float afTangentMagnitude, float afSpeed, float afMaxRotSpeed);
 
     NiPoint3 StartPos;
     NiPoint3 StartTangent;
@@ -19950,7 +19950,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -19959,7 +19959,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_17
 
@@ -20059,7 +20059,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -20068,7 +20068,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_31
 
@@ -20168,7 +20168,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -20177,7 +20177,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_73
 
@@ -20277,7 +20277,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -20286,7 +20286,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_86
 
@@ -20386,7 +20386,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -20395,7 +20395,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_89
 
@@ -20495,7 +20495,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -20504,7 +20504,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_97_uint
 
@@ -20604,7 +20604,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -20613,7 +20613,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_100
 
@@ -20713,7 +20713,7 @@ public:
     virtual void UnregisterForLogEvent();
     virtual void RegisterForStatsEvent();
     virtual void UnregisterForStatsEvent();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 public:
     void PostErrorToLogger(const char* text, uint32_t severity, uint32_t flags);
 };
@@ -20722,7 +20722,7 @@ public:
 void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
     ErrorMessage message(aFunctorOrString);
-    Report(&message, aStackID, aSeverity);
+    PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7e875a23
 
@@ -20905,8 +20905,6 @@ public:
 
 class TESBoundObject;
 
-
-class TESBoundObject;
 
 class TESForm
 {
@@ -21352,8 +21350,6 @@ public:
 class TESBoundObject;
 
 
-class TESBoundObject;
-
 class TESForm
 {
 public:
@@ -21784,15 +21780,15 @@ public:
     Variable kArrayVar;
 
     template <class Allocator>
-    void ReplaceArray(const BSTArray<T, Allocator>& arArray, IVirtualMachine& arVM)
+    void ReplaceArray(const BSTArray<T, Allocator>& arsNewArray, IVirtualMachine& arVM)
     {
         kArrayVar = Variable(ArrayTypeHelper<float>::GetArrayType(arVM));
-        uint32_t uiCount = arArray.size;
+        uint32_t uiCount = arsNewArray.size;
         if (uiCount != 0) {
             BSTSmartPointer<Array> spArray;
             if (arVM.CreateArray(ArrayTypeHelper<float>::GetArrayType(arVM), uiCount, spArray) && spArray.get()) {
-                for (uint32_t i = 0; i < arArray.size; ++i) {
-                    spArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arArray[i], arVM);
+                for (uint32_t i = 0; i < arsNewArray.size; ++i) {
+                    spArray->ElementsA[i] = TypeTraits<T>::CreateVarFromValue(arsNewArray[i], arVM);
                 }
                 kArrayVar.FromArray(spArray);
             }
@@ -61340,18 +61336,18 @@ struct Object
     {
     }
 
-    Object* std_Func_impl_Copy_lambda_d82ec403(void* _Ptr) const;
+    Object* std_Func_impl_Copy_lambda_d82ec403(void* _Where) const;
 };
 
-Object* Object::std_Func_impl_Copy_lambda_d82ec403(void* _Ptr) const
+Object* Object::std_Func_impl_Copy_lambda_d82ec403(void* _Where) const
 {
     Scratch scratch;
     scratch.value = 0;
 
-    if (_Ptr != nullptr || (_Ptr = AllocateCopy()) != nullptr)
-        ::new (_Ptr) Object(*this);
+    if (_Where != nullptr || (_Where = AllocateCopy()) != nullptr)
+        ::new (_Where) Object(*this);
 
-    return static_cast<Object*>(_Ptr);
+    return static_cast<Object*>(_Where);
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_d82ec403
 
@@ -61410,17 +61406,17 @@ struct Object
     {
     }
 
-    Object* std_Func_impl_Move_ExtraDataList(void* _Ptr) const;
+    Object* std_Func_impl_Move_ExtraDataList(void* _Where) const;
 };
 
-Object* Object::std_Func_impl_Move_ExtraDataList(void* _Ptr) const
+Object* Object::std_Func_impl_Move_ExtraDataList(void* _Where) const
 {
     Scratch scratch;
     scratch.value = 0;
 
-    if (_Ptr != nullptr || (_Ptr = AllocateCopy()) != nullptr)
-        ::new (_Ptr) Object(*this);
+    if (_Where != nullptr || (_Where = AllocateCopy()) != nullptr)
+        ::new (_Where) Object(*this);
 
-    return static_cast<Object*>(_Ptr);
+    return static_cast<Object*>(_Where);
 }
 }   // namespace ns_std_Func_impl_Move_lambda_d82ec403

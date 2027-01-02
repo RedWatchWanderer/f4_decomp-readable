@@ -375,8 +375,8 @@ class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface(const BSFixedString& arInterfaceName, IMovementInterface* apInterface) = 0;
+    virtual IMovementInterface* GetInterface(const BSFixedString& arInterfaceName) = 0;
     virtual const IMovementInterface* GetInterface(const BSFixedString& arInterfaceName) const = 0;
-    virtual IMovementInterface* GetMutableInterface(const BSFixedString& arInterfaceName) = 0;
 };
 
 class MovementAgent {
@@ -454,7 +454,7 @@ void MovementStateFollowPath::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
     if (pRegister)
     {
         const IMovementQueryTweener* pqueryTweener = static_cast<const IMovementQueryTweener*>(
-            pRegister->GetMutableInterface(IMovementQueryTweener_TypeString));
+            pRegister->GetInterface(IMovementQueryTweener_TypeString));
         if (pqueryTweener)
         {
             NiMatrix3 actorRot;

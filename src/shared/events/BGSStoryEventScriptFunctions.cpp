@@ -20,7 +20,7 @@ void* BGSStoryEventScriptFunctions_QFunctionName(int32_t aeFunction)
 }
 
 // @f4 0x1407ee340  shared/events/BGSStoryEventScriptFunctions.cpp:42
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HAS_KEYWORD(const BGSKeyword*,unsigned) const=0; };
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword*,unsigned) const=0; };  // original: bool HasKeyword(const BGSKeyword *, const TBO_InstanceData *) const
 class BGSKeywordForm { public: virtual ~BGSKeywordForm(); IKeywordFormBase* Keywords() { return reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<char*>(this)+8); } static BGSKeywordForm* GetFormAsKeywordForm(TESForm*); };
 extern TESForm* BGSStoryEvent_QBaseForm(const BGSStoryEvent*,unsigned);
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager> { public: unsigned GetEventMemberIndex(unsigned,unsigned) const; };
@@ -42,7 +42,7 @@ unsigned BGSStoryEventScriptFunctions::GetEventData(const BGSStoryEvent* apEvent
         case GET_VALUE: uiresult=apEvent->QValue(uimemberIndex); break;
         case HAS_KEYWORD: {
             BGSKeywordForm* pkeywordForm=BGSKeywordForm::GetFormAsKeywordForm(BGSStoryEvent_QBaseForm(apEvent,uimemberIndex));
-            if (pkeywordForm && pkeywordForm->Keywords()->HAS_KEYWORD(static_cast<BGSKeyword*>(apData),0)) uiresult=1;
+            if (pkeywordForm && pkeywordForm->Keywords()->HasKeyword(static_cast<BGSKeyword*>(apData),0)) uiresult=1;
             break;
         }
         }

@@ -193,8 +193,8 @@ template <class UniformType, class ShaderPairType>
 class ShaderInterfaceBase
 {
 public:
-    void SetUniform(const ShaderPairType& shaders, unsigned index, const float* values,
-                    unsigned count, unsigned batch, unsigned arrayOffset);
+    void SetUniform(const ShaderPairType& sd, unsigned var, const float* v,
+                    unsigned n, unsigned index, unsigned batch);
 
 protected:
     // src: Reasoned names for the constant and resource state used by the shader interface.
@@ -2338,8 +2338,6 @@ struct ID3D11DeviceContext {
     virtual void GSSetSamplers() = 0;
     virtual void OMSetRenderTargets(uint32_t flags, void* data, void* extra) = 0;
 };
-
-struct RefCountImpl;
 
 struct MatrixState {
     uint8_t unk00[0x288];

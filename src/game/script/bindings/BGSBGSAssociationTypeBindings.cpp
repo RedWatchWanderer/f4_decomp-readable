@@ -15,9 +15,9 @@ struct Holder {
 };
 
 // Reports entry 127 as "AssociationType".  src: STRING "AssociationType"
-void GameScript_BindBGSAssociationTypeTypeToScript(Holder* holder)
+void GameScript_BindBGSAssociationTypeTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(127, "AssociationType");
+    apVM->pPtr->RegisterObjectType(127, "AssociationType");
 }
 
 // @f4 0x142ad64b0  bsscript/bsscriptconstants.h:46

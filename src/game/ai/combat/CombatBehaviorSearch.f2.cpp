@@ -247,9 +247,9 @@ public:
   virtual void Queue();
   virtual void Start();
   virtual void Slot8();
-  virtual bool GetDestination(BSPathingLocation &) const;
+  virtual bool GetPathDestination(BSPathingLocation &) const;
   virtual void GetPathDistance();
-  virtual bool HasDestination() const;
+  virtual bool CheckFinalPathSegment() const;
   virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
@@ -289,8 +289,8 @@ void CombatBehaviorSearch::Update() throw() {
                   (attacker->nGunState == 6 || attacker->nGunState == 8) &&
                   attacker->IsAttackReady();
     if (group->spPathingLOSGridMap &&
-        (aiming || spPath.ptr->HasDestination()) &&
-        spPath.ptr->GetDestination(destination)) {
+        (aiming || spPath.ptr->CheckFinalPathSegment()) &&
+        spPath.ptr->GetPathDestination(destination)) {
       float radius = aiming ? fCombatSearchCheckDestinationCoverDistance_uValue_str : fCombatSearchCheckDestinationDistanceMax_uValue_str;
       float fsquaredDistance = CombatUtilities::CalculateDistanceSquared(
           attacker, destination.Location);

@@ -252,10 +252,10 @@ extern void hclCharacterUtils_calculateWorldDelta(void*, void*, float, float, vo
 extern void hclCharacterUtils_transferMotion_hclSimClothInstance(void*, void*);
 
 // Address-taken staging local (Q5 debt-free: plain array).
-void hclCharacterUtils_transferMotion_hclSimClothInstance_float(void* simClothInstance, void* previousLocation, void* newLocation, float f4, float f5)
+void hclCharacterUtils_transferMotion_hclSimClothInstance_float(void* simClothInstance, void* previousLocation, void* newLocation, float blendAmountTranslation, float blendAmountRotation)
 {
     uint64_t local[6];
-    hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, f4, f5, local);
+    hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, blendAmountTranslation, blendAmountRotation, local);
     hclCharacterUtils_transferMotion_hclSimClothInstance(simClothInstance, local);
 }
 
@@ -530,9 +530,9 @@ struct Cursor
 
 hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothState(Element* a_element, void* a_first, void* a_second, void* a_third, void* a_fourth);
 
-hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance(Cursor* a_cursor, void* a_first, void* a_second, void* a_third, void* a_fourth)
+hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance(Cursor* clothInstance, void* transformSetIndex, void* transformsRead, void* invTransposesRead, void* transformsWritten)
 {
-	bool result = hclCharacterUtils_getTransformSetTransformUsage_hclClothState(a_cursor->m_clothData->m_clothStateDatas_m_data[a_cursor->m_currentState], a_first, a_second, a_third, a_fourth);
+	bool result = hclCharacterUtils_getTransformSetTransformUsage_hclClothState(clothInstance->m_clothData->m_clothStateDatas_m_data[clothInstance->m_currentState], transformSetIndex, transformsRead, invTransposesRead, transformsWritten);
 	return result;
 }
 

@@ -1173,16 +1173,16 @@ struct Terrain
     char terrainState[0x40];
     TerrainWeights* layerWeights;
 
-    float TESObjectLAND_GetDefaultTexturePercent(int32_t quadrant, int32_t vertex) const;
+    float TESObjectLAND_GetDefaultTexturePercent(int32_t aiBlock, int32_t aiVertIndex) const;
 };
 
-float Terrain::TESObjectLAND_GetDefaultTexturePercent(int32_t quadrant, int32_t vertex) const
+float Terrain::TESObjectLAND_GetDefaultTexturePercent(int32_t aiBlock, int32_t aiVertIndex) const
 {
     float fretval = 0.0f;
-    if (quadrant < 4 && vertex < 289 && layerWeights)
+    if (aiBlock < 4 && aiVertIndex < 289 && layerWeights)
     {
         const uint8_t* rows = layerWeights->pPercentArrays + 2;
-        const ptrdiff_t index = static_cast<ptrdiff_t>(quadrant) * 289 + vertex;
+        const ptrdiff_t index = static_cast<ptrdiff_t>(aiBlock) * 289 + aiVertIndex;
         // Each vertex stores twelve layer weights in two groups of six.
         const uint8_t* group = rows + index * 12;
         for (size_t remaining = 2; remaining; --remaining, group += 6)
@@ -1600,7 +1600,7 @@ struct TESObjectLAND {
     void* pLoadedData;
 };
 
-extern "C" void TESObjectLAND_GetWorldCellXY(const TESObjectLAND* self, float* outX, float* arY)
+extern "C" void TESObjectLAND_GetWorldCellXY(const TESObjectLAND* self, float* arX, float* arY)
 {
     void* r9 = self->pLoadedData;
     int eax;
@@ -1622,7 +1622,7 @@ extern "C" void TESObjectLAND_GetWorldCellXY(const TESObjectLAND* self, float* o
             ecx = eax;
         }
     }
-    *outX = CellToWorldCoord(eax);
+    *arX = CellToWorldCoord(eax);
     *arY = CellToWorldCoord(ecx);
 }
 }   // namespace ns_TESObjectLAND_GetWorldCellXY
@@ -1951,16 +1951,16 @@ class TESObjectLAND {
 public:
     void GetVertexLocation(unsigned int quadrant, unsigned int vertex, int* cellX, int* cellY,
                            NiPoint3& location) const;
-    bool GetCoordData(COORD_DATA* coords, int quadrant, int vertex, int* cellX, int* cellY) const;
+    bool GetCoordData(COORD_DATA* cdata, int aiBlock, int aiVertex, int* apCellX, int* apCellY) const;
 };
 
 // src: PC_PDB_2019 0x1403a28e0
-bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, int quadrant, int vertex, int* apCellX, int* apCellY) const {
+bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, int aiBlock, int aiVertex, int* apCellX, int* apCellY) const {
     const float cellSize = 4096.0f;
     const int quadrantSize = 2048;
 
     NiPoint3 vertLocation;
-    GetVertexLocation(quadrant, vertex, apCellX, apCellY, vertLocation);
+    GetVertexLocation(aiBlock, aiVertex, apCellX, apCellY, vertLocation);
 
     int ix, iy;
     GetCellCoordinates(ix, iy);
@@ -1968,9 +1968,9 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, int quadrant, int vertex, in
     const float xorig = static_cast<float>(apCellX ? *apCellX : ix) * cellSize;
     const float yorig = static_cast<float>(apCellY ? *apCellY : iy) * cellSize;
 
-    cdata->iBlock = quadrant;
-    cdata->iVertidx = vertex;
-    cdata->iShape = quadrant;
+    cdata->iBlock = aiBlock;
+    cdata->iVertidx = aiVertex;
+    cdata->iShape = aiBlock;
     cdata->Vertcoord = vertLocation;
 
     const float landX = vertLocation.x - xorig;
@@ -2839,8 +2839,8 @@ bool TESObjectLAND_IsLoaded(const Flags* apThis)
 
 // @f4 0x1403a5f40  shared/tesforms/world/TESLand.cpp:3373
 // src: PDB 1.10.155 name TESObjectLAND::MarkLoaded; description (ours): sets or clears one field bit according to the requested state.
-void TESObjectLAND_MarkLoaded(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void TESObjectLAND_MarkLoaded(uint32_t* fields, bool loaded) {
+    if (loaded) {
         fields[10] |= 0x8;
     } else {
         fields[10] &= ~0x8;
@@ -3857,9 +3857,9 @@ void lambda_b263f41a68e6cbde357721d9bf9f9d52::operator()(unsigned int auiLineIdx
 
 // @f4 0x1403a9460  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESLand_lambda_a0a545db_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESLand_lambda_a0a545db_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -4070,15 +4070,15 @@ uint32_t BSScrapArrayOfPointers::AddUnique(void* const& arValue)
 }   // namespace ns_AddUnique_TESGrass_BSScrapArrayAllocator
 
 // @f4 0x1403a9900  bscore/bstarrayalg.h:197
-int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BGSTextureSet*,BGSTextureSet*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -4110,14 +4110,14 @@ int Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet(BSTArray_BGSTextureSe
 }   // namespace ns_Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet
 
 // @f4 0x1403a99a0  bscore/bstarrayalg.h:197
-int32_t Find_TESGrass(const void* self, const uint64_t* val, uint32_t startIdx, const ArrayEqualFunctor<TESGrass*,TESGrass*>& arFunctor) {
+int32_t Find_TESGrass(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<TESGrass*,TESGrass*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -4990,11 +4990,11 @@ public:
 };
 // src: reasoned — releases an intrusive reference and deletes the last owner.
 void ReleaseSharedObjectReference(void *context,
-                                  BGSQueuedGrassModelHandles *object) {
+                                  BGSQueuedGrassModelHandles *apObject) {
   (void)context;
-  if (object && _InterlockedDecrement(reinterpret_cast<long *>(
-                    reinterpret_cast<uint8_t *>(object) + 0x30)) == 0) {
-    delete object;
+  if (apObject && _InterlockedDecrement(reinterpret_cast<long *>(
+                    reinterpret_cast<uint8_t *>(apObject) + 0x30)) == 0) {
+    delete apObject;
   }
 }
 
@@ -5076,8 +5076,8 @@ void BSGeometry::BSGeometry_SetProperty(NiShadeProperty* apProp)
 // @f4 0x1403aa960  shared/tesforms/world/TESLandTexture.h:87
 class BGSTextureSet;
 
-void TESLandTexture::SetTextureSet(BGSTextureSet* value) {
-    pTextureSet = value;
+void TESLandTexture::SetTextureSet(BGSTextureSet* apSet) {
+    pTextureSet = apSet;
 }
 
 // @f4 0x1403aa970  gamebryo/corelibs/nimain/NiPoint2.inl:143
@@ -5289,11 +5289,11 @@ namespace ns_atexit_TESObjectLAND_sDefaultLandDiffuseTexture {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5318,7 +5318,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5337,11 +5336,11 @@ namespace ns_atexit_TESObjectLAND_sDefaultLandNormalTexture {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5366,7 +5365,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -5385,11 +5383,11 @@ namespace ns_atexit_TESObjectLAND_sDefaultLandSpecularTexture {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5414,7 +5412,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

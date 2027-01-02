@@ -140,22 +140,22 @@ struct Src_141c3e1e0 {
     void* m_pkIstr;
 };
 
-extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1e0* src)
+extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1e0* kStream)
 {
     NiInterpolator_LoadBinary(self);
-    void* rbx = src->m_pkIstr;
+    void* rbx = kStream->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(rbx);
     void* rax = reinterpret_cast<void*(*)(void*, void*, uint32_t)>(vtbl[5])(rbx, &self->m_uFlags, 2);
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) =
         reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8)) + reinterpret_cast<uintptr_t>(rax));
-    void* r = NiStream_ResolveLinkID(src);
+    void* r = NiStream_ResolveLinkID(kStream);
     self->m_pkLookAt = r;
-    NiStream_LoadFixedString(src, &self->m_kLookAtName);
-    NiQuatTransform_LoadBinary(&self->m_kTransformValue, src);
+    NiStream_LoadFixedString(kStream, &self->m_kLookAtName);
+    NiQuatTransform_LoadBinary(&self->m_kTransformValue, kStream);
 
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x50;
     for (uint64_t count = 3; count != 0; --count) {
-        void* rax2 = NiStream_ResolveLinkID(src);
+        void* rax2 = NiStream_ResolveLinkID(kStream);
         void* rcx = *reinterpret_cast<void**>(p);
         if (rcx != rax2) {
             if (rax2 != nullptr) {
@@ -236,7 +236,7 @@ bool NiLookAtInterpolator::NiLookAtInterpolator_RegisterStreamables(NiStream& kS
 // @f4 0x141c3e340  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:402
 namespace ns_NiLookAtInterpolator_SaveBinary {
 // Reference: saved FNV nilookatinterpolator.cpp SaveToStream; binary stream and virtual link ABI independently checked, local helper family task0849.
-struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual unsigned __int64 Write(const void*,unsigned __int64);unsigned __int64 m_uiAbsoluteCurrentPos;void BinaryWrite(const void* p,unsigned __int64 bytes){m_uiAbsoluteCurrentPos+=Write(p,bytes);}};
+struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual unsigned __int64 DoWrite(const void*,unsigned __int64);unsigned __int64 m_uiAbsoluteCurrentPos;void BinaryWrite(const void* p,unsigned __int64 bytes){m_uiAbsoluteCurrentPos+=DoWrite(p,bytes);}};
 class NiSearchPath;
 class BSFixedString;
 struct NiStream {
@@ -768,8 +768,8 @@ void* field30;
 void* field38;
 void* field40;
 void* field48;
-NiPointer_NiInterpolator children[3];NiLookAtInterpolator* NiInterpolator_GetSequenceInterpolator(float,float);NiLookAtInterpolator* NiLookAtInterpolator_GetSequenceInterpolator(float,float);};
-NiLookAtInterpolator* NiLookAtInterpolator::NiLookAtInterpolator_GetSequenceInterpolator(float aStartTime,float aEndTime){NiLookAtInterpolator* pseqInterp=NiInterpolator_GetSequenceInterpolator(aStartTime,aEndTime);if(pseqInterp){for(int i=0;i<3;++i)if(children[i].m_pObject)pseqInterp->children[i]=children[i].m_pObject->GetInterval(aStartTime,aEndTime);}return pseqInterp;}
+NiPointer_NiInterpolator m_aspInterpolators[3];NiLookAtInterpolator* NiInterpolator_GetSequenceInterpolator(float,float);NiLookAtInterpolator* NiLookAtInterpolator_GetSequenceInterpolator(float,float);};
+NiLookAtInterpolator* NiLookAtInterpolator::NiLookAtInterpolator_GetSequenceInterpolator(float aStartTime,float aEndTime){NiLookAtInterpolator* pseqInterp=NiInterpolator_GetSequenceInterpolator(aStartTime,aEndTime);if(pseqInterp){for(int i=0;i<3;++i)if(m_aspInterpolators[i].m_pObject)pseqInterp->m_aspInterpolators[i]=m_aspInterpolators[i].m_pObject->GetInterval(aStartTime,aEndTime);}return pseqInterp;}
 }   // namespace ns_NiLookAtInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c3f380  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:304
@@ -840,13 +840,13 @@ class NiBinaryStream
 public:
     virtual void v00(); virtual void v01(); virtual void Seek();
     virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint64_t size);    // 0x30
+    virtual uint64_t DoWrite(const void* buffer, uint64_t size);    // 0x30
     void NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator(const void* buffer, uint32_t count);
     uint64_t m_uiAbsoluteCurrentPos;     // 0x08
 };
 void NiBinaryStream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator(const void* pValue, uint32_t uiNumEls)
 {
-    m_uiAbsoluteCurrentPos += Write(pValue, uiNumEls * 2);
+    m_uiAbsoluteCurrentPos += DoWrite(pValue, uiNumEls * 2);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator
 

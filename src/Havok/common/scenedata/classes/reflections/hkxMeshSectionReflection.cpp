@@ -36,9 +36,9 @@ struct Object
     virtual ~Object();
 };
 
-void cleanupLoadedObjecthkxMeshSection(Object* apArg1)
+void cleanupLoadedObjecthkxMeshSection(Object* p)
 {
-    apArg1->~Object();
+    p->~Object();
 }
 
 // @f4 0x141a86410  Havok/common/scenedata/classes/reflections/hkxMeshSectionReflection.cpp:90

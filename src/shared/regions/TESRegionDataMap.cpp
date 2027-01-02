@@ -113,12 +113,12 @@ public:
     BSTArrayBase entries;
 };
 
-TESRegionDataMap::TESRegionDataMap(const TESRegionDataMap& other)
-    : TESRegionData_ctor_2::Base(other)
+TESRegionDataMap::TESRegionDataMap(const TESRegionDataMap& aData)
+    : TESRegionData_ctor_2::Base(aData)
 {
     BGSLocalizedString_ctor(&entries);
-    if (other.GetID() == 4)
-        BSFixedStringCS_operator_assign(&entries, &other.entries);
+    if (aData.GetID() == 4)
+        BSFixedStringCS_operator_assign(&entries, &aData.entries);
 }
 
 // @f4 0x14028e740  shared/regions/TESRegionDataMap.cpp:47

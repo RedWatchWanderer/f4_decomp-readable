@@ -156,7 +156,7 @@ public:
     virtual void VCaster003();
     virtual void VCaster004();
     virtual void VCaster005();
-    virtual void SpellChargeComplete();
+    virtual void StartReadyImpl();
     virtual void Update(float afDelta);
 
     bool ReleaseCast(TESBoundObject* apSource, bool abFromLoop);
@@ -190,7 +190,7 @@ void MagicCaster::Update(float afDelta) {
             eState = STATE_READY;
             fCastingTimer = 0.0f;
             fNextTargetUpdate = 0.0f;
-            SpellChargeComplete();
+            StartReadyImpl();
             if (eState == STATE_READY)
                 PlaySound(MagicSystem::SOUND_READY);
         }

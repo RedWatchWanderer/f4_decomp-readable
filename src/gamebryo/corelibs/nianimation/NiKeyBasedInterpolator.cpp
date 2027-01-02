@@ -261,16 +261,16 @@ public:
     virtual void unknown1E8();
     virtual void unknown1F0();
     virtual void unknown1F8();
-    virtual uint8_t* unknown200(uint16_t channel) const;
-    virtual uint8_t unknown208(uint16_t channel) const;
+    virtual uint8_t* GetKeyArray(uint16_t channel) const;
+    virtual uint8_t GetKeyStride(uint16_t channel) const;
 
-    uint8_t* NiKeyBasedInterpolator_GetKeyAt(uint32_t index, uint16_t channel) const;
+    uint8_t* NiKeyBasedInterpolator_GetKeyAt(uint32_t uiWhichKey, uint16_t usChannel) const;
 };
 
-uint8_t* KeyOwner::NiKeyBasedInterpolator_GetKeyAt(uint32_t index, uint16_t channel) const
+uint8_t* KeyOwner::NiKeyBasedInterpolator_GetKeyAt(uint32_t uiWhichKey, uint16_t usChannel) const
 {
-    const uint8_t keySize = unknown208(channel);
-    return unknown200(channel) + index * keySize;
+    const uint8_t keySize = GetKeyStride(usChannel);
+    return GetKeyArray(usChannel) + uiWhichKey * keySize;
 }
 
 // @f4 0x141c2cb00  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:76
@@ -339,11 +339,11 @@ public:
     virtual void IsNiBoolInterpolator();
     virtual void GetActiveTimeRangeImpl();
     virtual void GetKeyChannelCount();
-    virtual int GetA(uint16_t k);   // 61
-    virtual int GetB(uint16_t k);   // 62
-    virtual int GetC(uint16_t k);   // 63
-    virtual void* GetPtr(uint16_t k);   // 64
-    virtual uint8_t GetFlag(uint16_t k);   // 65
+    virtual int GetKeyCount(uint16_t k);   // 61
+    virtual int GetKeyType(uint16_t k);   // 62
+    virtual int GetKeyContent(uint16_t k);   // 63
+    virtual void* GetKeyArray(uint16_t k);   // 64
+    virtual uint8_t GetKeyStride(uint16_t k);   // 65
 
     int NiKeyBasedInterpolator_FillDerivedValues(uint16_t k);
 };
@@ -352,11 +352,11 @@ extern int (*NiAnimationKey_ms_fillderived[])(void* p, int a, uint8_t flag);
 
 int NiKeyBasedInterpolator::NiKeyBasedInterpolator_FillDerivedValues(uint16_t usChannel)
 {
-    unsigned int uiNumKeys = GetA(usChannel);
-    int eType = GetB(usChannel);
-    uint8_t ucSize = GetFlag(usChannel);
-    void* pkKeys = GetPtr(usChannel);
-    int c = GetC(usChannel);
+    unsigned int uiNumKeys = GetKeyCount(usChannel);
+    int eType = GetKeyType(usChannel);
+    uint8_t ucSize = GetKeyStride(usChannel);
+    void* pkKeys = GetKeyArray(usChannel);
+    int c = GetKeyContent(usChannel);
     return NiAnimationKey_ms_fillderived[eType + (int64_t)c * 6](pkKeys, uiNumKeys, ucSize);
 }
 }   // namespace ns_NiKeyBasedInterpolator_FillDerivedValues
@@ -371,12 +371,12 @@ struct Iface {
     virtual uint8_t GetKeyStride(uint16_t id);
 };
 
-uint32_t NiKeyBasedInterpolator_GetAnim(Iface* self, uint32_t* a, uint32_t* b, uint8_t* c, uint16_t id)
+uint32_t NiKeyBasedInterpolator_GetAnim(Iface* self, uint32_t* uiNumKeys, uint32_t* eType, uint8_t* ucSize, uint16_t usChannel)
 {
-    *a = self->GetKeyCount(id);
-    *b = self->GetKeyType(id);
-    *c = self->GetKeyStride(id);
-    return self->GetKeyArray(id);
+    *uiNumKeys = self->GetKeyCount(usChannel);
+    *eType = self->GetKeyType(usChannel);
+    *ucSize = self->GetKeyStride(usChannel);
+    return self->GetKeyArray(usChannel);
 }
 
 // @f4 0x141c2cc50  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:26
@@ -467,44 +467,44 @@ public:
     virtual void Slot58();
     virtual void Slot59();
     virtual void Slot60();
-    virtual uint32_t GetVertexCount(uint16_t channel);
-    virtual uint32_t GetChannelFormat(uint16_t channel);
+    virtual uint32_t GetKeyCount(uint16_t channel);
+    virtual uint32_t GetKeyType(uint16_t channel);
     virtual void Slot63();
-    virtual const uint8_t* GetChannelData(uint16_t channel);
-    virtual uint8_t GetChannelStride(uint16_t channel);
+    virtual const uint8_t* GetKeyArray(uint16_t channel);
+    virtual uint8_t GetKeyStride(uint16_t channel);
 
     // Address of vertex index in channel.
     const uint8_t* GetElement(uint16_t channel, uint32_t index)
     {
-        uint8_t stride = GetChannelStride(channel);
-        return GetChannelData(channel) + index * stride;
+        uint8_t stride = GetKeyStride(channel);
+        return GetKeyArray(channel) + index * stride;
     }
 
-    void NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t channel, float* minValue, float* maxValue);
+    void NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t aChannel, float* arBegin, float* arEnd);
 };
 
 void NiEulerRotKey_GetActiveTimeRange(const uint8_t* first, float* minValue, float* maxValue);
 
 // Range of a channel: the first and last vertex values (format 4 is decoded separately); stays inverted when empty.
-void VertexSource::NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t channel, float* minValue, float* maxValue)
+void VertexSource::NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t aChannel, float* arBegin, float* arEnd)
 {
-    *minValue = 3.402823466e+38f;
-    *maxValue = -3.402823466e+38f;
-    uint32_t keyCount = GetVertexCount(channel);
+    *arBegin = 3.402823466e+38f;
+    *arEnd = -3.402823466e+38f;
+    uint32_t keyCount = GetKeyCount(aChannel);
     if (keyCount)
     {
-        const uint8_t* first = GetElement(channel, 0);
-        const uint8_t* last = GetElement(channel, keyCount - 1);
+        const uint8_t* first = GetElement(aChannel, 0);
+        const uint8_t* last = GetElement(aChannel, keyCount - 1);
         if (first && last)
         {
-            if (GetChannelFormat(channel) == 4)
+            if (GetKeyType(aChannel) == 4)
             {
-                NiEulerRotKey_GetActiveTimeRange(first, minValue, maxValue);
+                NiEulerRotKey_GetActiveTimeRange(first, arBegin, arEnd);
             }
             else
             {
-                *minValue = *reinterpret_cast<const float*>(first);
-                *maxValue = *reinterpret_cast<const float*>(last);
+                *arBegin = *reinterpret_cast<const float*>(first);
+                *arEnd = *reinterpret_cast<const float*>(last);
             }
         }
     }

@@ -62,8 +62,8 @@ class ReferenceEffect
 {
 public:
     virtual ~ReferenceEffect();
-    virtual void EffectVirtual01();
-    virtual void EffectVirtual02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Detach();
 
     char effectState[0x40];

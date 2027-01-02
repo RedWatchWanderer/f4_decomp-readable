@@ -227,9 +227,9 @@ struct Record
     unsigned int unk6c;
     float m_timeSinceLastModify;
 };
-void hkbMoveCharacterModifier_update(Record* record, unsigned int context, float value)
+void hkbMoveCharacterModifier_update(Record* record, unsigned int context, float timestep)
 {
-    record->m_timeSinceLastModify = value;
+    record->m_timeSinceLastModify = timestep;
 }
 
 // @f4 0x141ef1770  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:42
@@ -358,14 +358,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbMoveCharacterModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbMoveCharacterModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ef18c0

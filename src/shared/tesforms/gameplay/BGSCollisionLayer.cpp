@@ -281,7 +281,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -382,7 +382,7 @@ bool BGSCollisionLayer::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -1098,8 +1098,6 @@ template bool BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::InitialReserv
 void BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer()
 {
 }
-class BGSCollisionLayer;
-template void BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::NoOpFunctor(const unsigned int&, BGSCollisionLayer* const&);
 
 // @f4 0x1404a8350  bscore/BSTScatterTable.h:1615
 class BGSCollisionLayer;

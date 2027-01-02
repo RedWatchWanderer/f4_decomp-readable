@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSTEventSink.h"
+#include "OBJ_REFR.h"
+#include <math.h>
 #include "IAnimationGraphManagerHolder.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -18,6 +20,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/BGSKeyword.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "IKeywordFormBase.h"
 
 // src: PC_PDB_2019 0x140c02260 (function name, parameter and locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -29,10 +32,17 @@ public:
     TESWorldSpace* GetParentWorldSimple() const;
 };
 extern float fPotentialVassalDistance_uValue_str;
+class TESWorldSpace;
+
+// src: PC_PDB_2019 (the member this file uses)
+struct PlayerCharacter
+{
+    unsigned char unk000[0x8b0];
+    TESWorldSpace* pCachedWorldspace;   // 0x8b0
+};
+extern PlayerCharacter* pPlayer;
 class BGSLocation;
 class TESObjectREFR;
-class ActorValueInfo;
-class TBO_InstanceData;
 struct BSActiveGraphIfInactiveEvent;
 
 namespace BGSInventoryListEvent
@@ -178,15 +188,6 @@ public:
     BSTArray<TESForm*, BSTArrayHeapAllocator> ArrayOfForms;  // 20
 };
 
-// src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots); a private stand-in of
-// the shared IKeywordFormBase
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const = 0;
-};
-
 // src: PC_PDB_2019 0x14040eff0 (GetCurrentLocation); src: PDB 1.10.155 (class and its bases in their order; the
 // virtual lists are partial: only the slots this function reaches are declared)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -196,6 +197,10 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
 public:
     BGSLocation* GetCurrentLocation() const;
     TESWorldSpace* GetWorldspace();
+
+    unsigned char unk060[0x58];        // a BSTEventSource of ActorValueChangedEvent, a base in the original
+    class TESObjectCELL* pParentCell;  // 0xb8
+    OBJ_REFR data;                     // 0xc0
 };
 
 #include "BSTSingletonImplicit.h"
@@ -543,24 +548,28 @@ bool lambda_ab131299b07137ee5991641e2f4c3c34::operator()(
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > aOwnedWorkshop,
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > aCompareWorkshop) const
 {
-    if (!aOwnedWorkshop || !aCompareWorkshop) return false;
-    bool bSameWorld = false;
-    TESWorldSpace* pWS = aOwnedWorkshop->GetWorldspace();
-    while (pWS && !bSameWorld)
+    bool bMatchingParents = false;
+    TESWorldSpace* pTestWorld2 = aOwnedWorkshop->GetWorldspace();
+    if (!pTestWorld2)
+        pTestWorld2 = pPlayer->pCachedWorldspace;
+    while (aCompareWorkshop && !bMatchingParents && pTestWorld2)
     {
-        TESWorldSpace* pWS2 = aCompareWorkshop->GetWorldspace();
-        while (pWS2 && !bSameWorld)
+        TESWorldSpace* pTestWorld1 = aCompareWorkshop->GetWorldspace();
+        while (!bMatchingParents && pTestWorld1)
         {
-            bSameWorld = (pWS2 == pWS);
-            pWS2 = pWS2->GetParentWorldSimple();
+            bMatchingParents = pTestWorld1 == pTestWorld2;
+            pTestWorld1 = pTestWorld1->GetParentWorldSimple();
         }
-        pWS = pWS->GetParentWorldSimple();
+        pTestWorld2 = pTestWorld2->GetParentWorldSimple();
     }
-    if (!bSameWorld || aCompareWorkshop == aOwnedWorkshop) return false;
-    if (bcheckIsRaider)
-    {
-        if (!aCompareWorkshop->HasKeyword(raider, 0)) return false;
-        if (aCompareWorkshop->GetActorValue(ActorValue::QWORKSHOP_PLAYER_OWNED()) == 0.0f) return false;
-    }
-    return fPotentialVassalDistance_uValue_str != 0.0f;
+    if (!bMatchingParents || !aCompareWorkshop || aCompareWorkshop == aOwnedWorkshop)
+        return false;
+    if (bcheckIsRaider && (!aCompareWorkshop->HasKeyword(raider, 0) || aCompareWorkshop->GetActorValue(ActorValue::QWORKSHOP_PLAYER_OWNED()) == 0.0f))
+        return false;
+    const NiPoint3& rCompare = aCompareWorkshop->data.Location;
+    const NiPoint3& rOwned = aOwnedWorkshop->data.Location;
+    const float fX = rCompare.x - rOwned.x;
+    const float fY = rCompare.y - rOwned.y;
+    const float fZ = rCompare.z - rOwned.z;
+    return sqrtf(fX * fX + fY * fY + fZ * fZ) < fPotentialVassalDistance_uValue_str;
 }

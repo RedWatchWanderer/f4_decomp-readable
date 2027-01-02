@@ -31,6 +31,16 @@ extern void TESForm_LoadSoundTagComponent(TESForm *, TESFile *);
 class BSPathingStreamRead {
 public:
   virtual ~BSPathingStreamRead() {}
+  virtual bool DoRead(bool&) = 0;
+  virtual bool DoRead(char&) = 0;
+  virtual bool DoRead(unsigned char&) = 0;
+  virtual bool DoRead(short&) = 0;
+  virtual bool DoRead(unsigned short&) = 0;
+  virtual bool DoRead(int&) = 0;
+  virtual bool DoRead(unsigned int&) = 0;
+  virtual bool DoRead(__int64&) = 0;
+  virtual bool DoRead(unsigned __int64&) = 0;
+  virtual bool DoRead(float&) = 0;
   virtual bool DoReadNumericID(unsigned &, bool &);
 };
 
@@ -40,6 +50,16 @@ public:
   TESFile *pFile;
   PathingStreamMasterFileRead(char *p, TESFile *file)
       : pPointer(p), pFile(file) {}
+  virtual bool DoRead(bool&);
+  virtual bool DoRead(char&);
+  virtual bool DoRead(unsigned char&);
+  virtual bool DoRead(short&);
+  virtual bool DoRead(unsigned short&);
+  virtual bool DoRead(int&);
+  virtual bool DoRead(unsigned int&);
+  virtual bool DoRead(__int64&);
+  virtual bool DoRead(unsigned __int64&);
+  virtual bool DoRead(float&);
   virtual bool DoReadNumericID(unsigned &, bool &);
 };
 
@@ -71,7 +91,7 @@ class BSNavmeshInfoMap {
 public:
   virtual ~BSNavmeshInfoMap();
   virtual void Clear();
-  virtual BSNavmeshInfo *GetNavMeshInfo(unsigned);
+  virtual BSNavmeshInfo *GetNavmeshInfo(unsigned);
 };
 class NavMeshInfoMap : public TESForm, public BSNavmeshInfoMap {
 public:
@@ -253,7 +273,7 @@ bool NavMesh::Load(TESFile *apFile) {
       result = false;
       tes->GetNavMeshInfoMap()->OnNavmeshDeleted(deletedID);
     } else {
-      BSNavmeshInfo *info = map->GetNavMeshInfo(iFormID);
+      BSNavmeshInfo *info = map->GetNavmeshInfo(iFormID);
       if (!info)
         UpdateNavMeshInfo();
       else {

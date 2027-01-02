@@ -79,7 +79,7 @@ struct BSSystemUtility {
     virtual ~BSSystemUtility();
     virtual void Update();
     virtual void Shutdown();
-    virtual void InitializePlatform(const char* title, const char* defaultTitleID,
+    virtual void DoInitialize(const char* title, const char* defaultTitleID,
         unsigned int defaultParentalLevel, bool allowDiscEjectChange, bool clearCacheDrive);
     void Destroy();
     void Initialize(const char*, const char*, unsigned int, bool, bool, const void*, const void*);
@@ -110,7 +110,7 @@ void BSSystemUtility::Initialize(const char* apcTitle, const char* apcDefaultTit
     BSSaveDataSystemUtility_QInstance().Initialize();
     BSSystemUtilitiesStrings_QInstance().Initialize();
     BSCacheDriveSystemUtility_Initialize(&BSCacheDriveSystemUtility_QInstance(), abClearCacheDrive);
-    InitializePlatform(apcTitle, apcDefaultTitleID, auiDefaultParentalLevel, abAllowDiscEjectChange,
+    DoInitialize(apcTitle, apcDefaultTitleID, auiDefaultParentalLevel, abAllowDiscEjectChange,
         abClearCacheDrive);
 }
 }   // namespace ns_BSSystemUtility_Initialize
@@ -145,7 +145,7 @@ public:
     virtual void GetAuthenticationInfo();
     virtual void QHardwareDipSwitch();
     virtual void DoInitialize();
-    virtual void Clear();       // 0x20
+    virtual void DoDestroy();       // 0x20
     virtual void DoUpdate();
     virtual void DoGetUserSignedIn();
     virtual void DoGetUserName();
@@ -190,7 +190,7 @@ void BSSystemUtility::BSSystemUtility_Destroy()
     eRegion = SYSUTIL_REGION_UNKNOWN;
     pEventNotificationCallback = 0;
     pFocusNotificationCallback = 0;
-    Clear();
+    DoDestroy();
     iRequireMinimumProcessor = 0;
     Finish(0);
 }
@@ -337,13 +337,13 @@ private:
     virtual void DoGetUserIcon();
 
     // src: reasoned from the warning dialog wrapper
-    virtual void DisplayNoUserWarningDialogImpl();
+    virtual void DoDisplaySelectUserDialog();
 };
 
 // src: PC_PDB_2019 0x14292c710
 void BSSystemUtility::DisplaySelectUserDialog()
 {
-    DisplayNoUserWarningDialogImpl();
+    DoDisplaySelectUserDialog();
 }
 }   // namespace ns_BSSystemUtility_DisplaySelectUserDialog
 
@@ -502,13 +502,13 @@ private:
     virtual void DoDisplaySelectUserDialogAsync();
     virtual void DoDisplayMarketplaceDialog();
     virtual void DoGetAdditionalContentIsOwned();
-    virtual bool GetAdditionalContentIsInstalledImpl(unsigned int aDLCIndex) const;
+    virtual bool DoGetAdditionalContentIsInstalled(unsigned int aDLCIndex) const;
 };
 
 // src: PC_PDB_2019 0x14292c770
 bool BSSystemUtility::GetAdditionalContentIsInstalled(unsigned int aDLCIndex) const
 {
-    return GetAdditionalContentIsInstalledImpl(aDLCIndex);
+    return DoGetAdditionalContentIsInstalled(aDLCIndex);
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsInstalled
 
@@ -731,7 +731,7 @@ public:
     virtual void DoGetAdditionalContentIsDownloaded();
     virtual void DoDeleteAdditionalContent();
     virtual void DoGetAdditionalContentDataPrefix();
-    virtual void SetActive(bool active);  // slot 19
+    virtual void DoRequireMinimumProcessorResources(bool active);  // slot 19
     char pad08[0xd8];
     int32_t iRequireMinimumProcessor;  // E0
 public:
@@ -742,7 +742,7 @@ public:
 void BSSystemUtility::RequireMinimumProcessorResources(bool aRequire)
 {
     iRequireMinimumProcessor += aRequire ? 1 : -1;
-    SetActive(iRequireMinimumProcessor > 0);
+    DoRequireMinimumProcessorResources(iRequireMinimumProcessor > 0);
 }
 }   // namespace ns_BSSystemUtility_RequireMinimumProcessorResources
 

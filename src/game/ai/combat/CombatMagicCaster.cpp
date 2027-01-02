@@ -59,10 +59,10 @@ struct lambda_3917b636 { int aeNewPriority; };   // the members used here
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatMagicCaster_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
+bool CombatMagicCaster_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, apValue->aeNewPriority);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatMagicCaster_lambda_3917b636_operator_call
@@ -1695,11 +1695,11 @@ public:
     virtual void CheckStopCast();
     virtual void CalcCastMagicChance();
     virtual void CalcMagicHoldTime();
-    virtual CombatTargetRef GetTarget(void* context);
+    virtual CombatTargetRef GetMagicTarget(void* context);
 
     uint32_t m_uiRefCount;
     CombatInventoryItemMagic* spMagicItem_m_pObject;
-    Actor* actor;
+    Actor* pMagic;
 
     bool CheckAlreadyCast(void* context);
 };
@@ -1707,9 +1707,9 @@ public:
 // Resolves the current target (by handle when one is set) and tests it against the caster's actor.
 bool CombatMagicCaster::CheckAlreadyCast(void* apCombatController)
 {
-    CombatHandlePtr_Actor sptarget(GetTarget(apCombatController));
+    CombatHandlePtr_Actor sptarget(GetMagicTarget(apCombatController));
     TESObjectREFR* held = sptarget.spObject.m_pObject;
-    bool result = CombatMagicCaster_CheckAlreadyCast_Actor(sptarget.pObject, actor);
+    bool result = CombatMagicCaster_CheckAlreadyCast_Actor(sptarget.pObject, pMagic);
     if (held)
         held->DecRefCount();
     return result;
@@ -2630,7 +2630,7 @@ public:
     virtual void CalcCastMagicChance();                                                       // 40
     virtual void CalcMagicHoldTime();                                                       // 48
     // src: reasoned name (the actor the caster aims its spell at)
-    virtual CombatHandlePtr<Actor> GetTarget(const CombatController* apCombatController) const;   // 50
+    virtual CombatHandlePtr<Actor> GetMagicTarget(const CombatController* apCombatController) const;   // 50
 
 protected:
     bool CheckCost(const CombatController* apCombatController) const;          // src: PC_PDB_2019 0x141054cc0
@@ -2673,7 +2673,7 @@ bool CombatMagicCasterRestore::CheckStartCast(const CombatController* apCombatCo
     {
         // Q14: the target is read through a pointer to the returned value; read from a named copy, the handle
         // and the cached pointer are addressed through the stack and the code is 5 bytes longer.
-        const CombatHandlePtr<Actor>* pTargetPtr = AddressOf(GetTarget(apCombatController));
+        const CombatHandlePtr<Actor>* pTargetPtr = AddressOf(GetMagicTarget(apCombatController));
         // The target is looked up by its handle when it has one, else the cached pointer is used.
         // Q14: the looked-up pointer is also kept in a plain local that is released by hand; released through the
         // proxy's own pointer, that pointer is zeroed and reloaded through the stack.
@@ -2827,7 +2827,7 @@ struct CombatMagicCasterRestore
     virtual void Pad0();
     char pad08[8];
     CombatInventoryItemMagic* spMagicItem;       // 0x10
-    Actor* actor;         // 0x18
+    Actor* pMagic;         // 0x18
     uint32_t fCastStartTimeStamp;                 // 0x20
     float fTotalMagnitude;                  // 0x24
 
@@ -2841,7 +2841,7 @@ void CombatMagicCasterRestore::CombatMagicCasterRestore_NotifyStartCast(void* ap
     union { float f; uint32_t u; } start;
     start.f = AITimer_fTimer;
     fCastStartTimeStamp = start.u;
-    if (actor->GetCastingType() != 2)
+    if (pMagic->GetCastingType() != 2)
     {
         fTotalMagnitude = spMagicItem->fMagnitude + fTotalMagnitude;
         CombatMagicCasterRestore_CheckTotalMagnitude(this, apCombatController, 0.0f);
@@ -2862,7 +2862,7 @@ struct CombatInventoryItemMagic {
     EffectItem* pEffect;
 };
 
-extern "C" void CombatMagicCasterRestore_Unequip(const CombatController* self, const CombatInventoryItemMagic* apMagicItem)
+extern "C" void CombatMagicCasterRestore_Unequip(const CombatController* apCombatController, const CombatInventoryItemMagic* apMagicItem)
 {
     void* rax = apMagicItem->pEffect;
     void* rdx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rax) + 0x10);
@@ -2871,7 +2871,7 @@ extern "C" void CombatMagicCasterRestore_Unequip(const CombatController* self, c
     float buf[2];
     buf[0] = AITimer_fTimer;
     buf[1] = frestrictTime;
-    CombatBlackboard_Set_AITimer(self->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, buf);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, buf);
 }
 }   // namespace ns_CombatMagicCasterRestore_Unequip
 
@@ -3067,10 +3067,10 @@ extern float AITimer_fTimer;
 extern char MagicSummonRestrictionTimerKey[];
 void CombatBlackboard_Set_AITimer(unsigned __int64, void*, void*);
 
-void CombatMagicCasterSummon_NotifyStopCast(void*, CombatController* apArg1)
+void CombatMagicCasterSummon_NotifyStopCast(void*, CombatController* apCombatController)
 {
 	AITimer kLocal10;
-	unsigned __int64 u582 = apArg1->pCombatBlackboard;
+	unsigned __int64 u582 = apCombatController->pCombatBlackboard;
 	kLocal10.fStartTime = AITimer_fTimer;
 	kLocal10.fTargetTime = 30.0f;
 	CombatBlackboard_Set_AITimer(u582, MagicSummonRestrictionTimerKey, &kLocal10);
@@ -3347,14 +3347,14 @@ extern char MagicStaggerRestrictionTimerKey;
 // The stagger reaction of a combat magic caster.  src: RTTI
 class CombatMagicCasterStagger {
 public:
-    void NotifyStopCast(const CombatController* state);
+    void NotifyStopCast(const CombatController* apCombatController);
 };
 
 // Picks a random stagger strength and sends it with the fixed direction to the actor's graph.
-void CombatMagicCasterStagger::NotifyStopCast(const CombatController* state) {
+void CombatMagicCasterStagger::NotifyStopCast(const CombatController* apCombatController) {
     float strength = BSRandom_Float(fCombatMagicStaggerRestrictTimeMin_uValue_str, fCombatMagicStaggerRestrictTimeMax_uValue_str);
     float values[2] = { AITimer_fTimer, strength };
-    CombatBlackboard_Set_AITimer(state->pCombatBlackboard, &MagicStaggerRestrictionTimerKey, values);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicStaggerRestrictionTimerKey, values);
 }
 }   // namespace ns_CombatMagicCasterStagger_NotifyStopCast
 
@@ -3588,10 +3588,10 @@ struct CombatController { char pad[0x58]; void* pCombatBlackboard; };
 // Applies a disarm effect to the caster held by the source object.
 void CombatBlackboard_Set_AITimer(void* caster, const char* keyword, float* values);
 
-void CombatMagicCasterDisarm_NotifyStopCast(void* /*self*/, CombatController* source)
+void CombatMagicCasterDisarm_NotifyStopCast(void* /*self*/, CombatController* apCombatController)
 {
     float values[2] = { AITimer_fTimer, fCombatMagicDisarmRestrictTime_uValue_str };
-    CombatBlackboard_Set_AITimer(source->pCombatBlackboard, &MagicDisarmRestrictionTimerKey, values);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicDisarmRestrictionTimerKey, values);
 }
 }   // namespace ns_CombatMagicCasterDisarm_NotifyStopCast
 
@@ -3779,8 +3779,6 @@ struct MagicItemVtbl
     unsigned char pad00[0x358];                      // 0x00
     int(__fastcall *GetDelivery)(const MagicItem *);  // 0x358
 };
-
-class MagicItem;
 
 // src: reasoned
 struct InventoryItemMagicVtbl

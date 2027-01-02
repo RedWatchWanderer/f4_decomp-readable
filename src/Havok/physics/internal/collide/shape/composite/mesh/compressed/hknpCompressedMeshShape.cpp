@@ -50516,7 +50516,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415d7220  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:64
 namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_dtor {
-// addr: 0x1415d7160
+// addr: 0x1415d7220
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -50813,7 +50813,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415d74c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdStaticTree_Codec3Axis5_hkContainerHeapAllocator_dtor {
-// addr: 0x1415d7160
+// addr: 0x1415d74c0
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -50964,7 +50964,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415d7640  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_dtor {
-// addr: 0x1400603a0
+// addr: 0x1415d7640
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -51886,7 +51886,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415d84e0
 namespace ns_hkcdStaticTree_DynamicStorage5_dtor {
-// addr: 0x1415d7160
+// addr: 0x1415d84e0
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -52520,9 +52520,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete(void* p, uint64_t __formal)
+void hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete
 
@@ -53186,7 +53186,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 struct TlsAlloc {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -53210,7 +53210,7 @@ hkcdStaticMeshTreeBase_Section* target(hkcdStaticMeshTreeBase_Section* self, uin
     self->m_nodes_m_capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x60);
+        tls->alloc58->blockFree(self, 0x60);
     }
     return self;
 }
@@ -53865,7 +53865,7 @@ public:
 	virtual void blockAlloc();
 	virtual void blockFree();
 	virtual void bufAlloc();
-	virtual void Free(void* p, int numBytes);
+	virtual void bufFree(void* p, int numBytes);
 };
 
 class hkContainerHeapAllocator : public hkMemoryAllocator
@@ -53888,7 +53888,7 @@ public:
 		if (m_capacityAndFlags >= 0)
 		{
 			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+			alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 		}
 		m_data = 0;
 		m_capacityAndFlags = 0x80000000;
@@ -53915,7 +53915,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 		pData[i].~T();
 	m_size = 0;
 	if (m_capacityAndFlags >= 0)
-		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
 	m_data = 0;
 	m_capacityAndFlags = 0x80000000;
 }

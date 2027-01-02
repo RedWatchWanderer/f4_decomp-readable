@@ -1726,7 +1726,7 @@ struct Elem1_0
 	unsigned __int64 u8;
 };
 
-unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int aP0, unsigned __int64 aP1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -1736,8 +1736,8 @@ unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiA
 	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = auiArg1;
-	v1->u8 = auiArg2;
+	v1->u0 = aP0;
+	v1->u8 = aP1;
 	}
 	}
 	return iindex;
@@ -1854,7 +1854,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -1881,7 +1881,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x1410c7030
 template <>
-unsigned int FindFirstGreaterEqualSorted<KnowledgeTuple, KnowledgeFunctor, BSTArrayHeapAllocator, KnowledgeTuple>(const BSTArray<KnowledgeTuple, BSTArrayHeapAllocator>& arArray, const KnowledgeTuple& arKey, const KnowledgeFunctor& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted<KnowledgeTuple, KnowledgeFunctor, BSTArrayHeapAllocator, KnowledgeTuple>(const BSTArray<KnowledgeTuple, BSTArrayHeapAllocator>& arArray, const KnowledgeTuple& arValue, const KnowledgeFunctor& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iFound = -1;
@@ -1892,7 +1892,7 @@ unsigned int FindFirstGreaterEqualSorted<KnowledgeTuple, KnowledgeFunctor, BSTAr
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, iFound, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, iFound, arbFoundExact);
         if (iFound != -1)
             uiResult = iFound;
         else
@@ -2179,12 +2179,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorResource()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorResource
 
 // @f4 0x142beb480
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

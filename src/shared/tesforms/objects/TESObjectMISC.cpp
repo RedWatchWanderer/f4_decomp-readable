@@ -218,9 +218,9 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBounds(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file);
+    virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
     virtual void IsObject();
     virtual void IsMagicItem();
@@ -279,7 +279,7 @@ public:
     virtual void OnCopyReference();
     virtual void OnFinishScale();
     virtual void SaveImpl();
-    virtual void LoadUnknownChunk(TESFile* file, int32_t chunk);
+    virtual void LoadImpl(TESFile* file, int32_t chunk);
 
     uint64_t unk08[12];
 };
@@ -409,7 +409,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
             }
             break;
         case 0x444e424f:
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:
@@ -441,7 +441,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
             TESTexture_LoadTextureChunk(this, apFile);
             break;
         case 0x4e525450:
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 0x4f43494d:
             BGSMessageIcon_LoadMessageIcon(this, apFile);
@@ -472,7 +472,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
             BGSKeywordForm_Load(keywords, apFile);
             break;
         default:
-            LoadUnknownChunk(apFile, chunkid);
+            LoadImpl(apFile, chunkid);
             break;
         }
         if (!TESFile_NextChunk(apFile))
@@ -927,17 +927,17 @@ struct Owner {
     char unknown000[0xc8];
     Member member;
 
-    void TESObjectMISC_LoadGame(BGSLoadFormBuffer* arg);
+    void TESObjectMISC_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 void TESForm_LoadGame(Owner* owner, BGSLoadFormBuffer* arg);
 void TESValueForm_LoadGame(Member* member, BGSLoadFormBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::TESObjectMISC_LoadGame(BGSLoadFormBuffer* arg)
+void Owner::TESObjectMISC_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESForm_LoadGame(this, arg);
-    TESValueForm_LoadGame(&member, arg);
+    TESForm_LoadGame(this, apLoadGameBuffer);
+    TESValueForm_LoadGame(&member, apLoadGameBuffer);
 }
 
 // @f4 0x140344dd0  shared/tesforms/objects/TESObjectMISC.cpp:217
@@ -1263,7 +1263,7 @@ extern "C" void* GetComponentsMISC(TESForm* apForm, uint32_t auiType)
 }   // namespace ns_GetComponentsMISC
 
 // @f4 0x140344fe0  shared/tesforms/objects/TESObjectMISC.cpp:269
-void* TESObjectMISC_lambda_caf8147c_ctor(void** self, void* value) { *self = value; return self; }
+void* TESObjectMISC_lambda_caf8147c_ctor(void** self, void* _Ivalue) { *self = _Ivalue; return self; }
 
 // @f4 0x140344ff0  shared/tesforms/objects/TESObjectMISC.cpp:264
 uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t self, uint64_t apForm, uint64_t auiCount)
@@ -1283,9 +1283,9 @@ uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t self, uint64_t apF
 
 // @f4 0x140345020  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESObjectMISC_lambda_baf34b6d_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESObjectMISC_lambda_baf34b6d_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1373,9 +1373,9 @@ bool TESObjectMISC_lambda_7d4c0776_helper_func_cdecl(ManagedObject* const& aHand
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectMISC_lambda_d29d5df3_operator_call(void*, void* entry)
+bool TESObjectMISC_lambda_d29d5df3_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

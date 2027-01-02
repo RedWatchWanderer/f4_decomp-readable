@@ -2505,7 +2505,7 @@ struct TESObjectCELL_SetDataDirectionalFade_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataDirectionalFade(TESObjectCELL_SetDataDirectionalFade_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataDirectionalFade(TESObjectCELL_SetDataDirectionalFade_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -2515,7 +2515,7 @@ extern "C" void TESObjectCELL_SetDataDirectionalFade(TESObjectCELL_SetDataDirect
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x1c);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -2658,12 +2658,12 @@ public:
 		return 0;
 	}
 
-	float GetDataFogHighNearColorScale() const
+	float GetDataFogNearColorScale() const
 	{
 		if (IsInterior() && pCellDataInterior)
 		{
 			if ((pCellDataInterior->iInheritFlags & INHERIT_FOG_NEAR_COLOR) && pLightingTemplate)
-				return pLightingTemplate->GetDataFogHighNearColorScale();
+				return pLightingTemplate->GetDataFogNearColorScale();
 			return pCellDataInterior->fFogHighNearScale;
 		}
 		return 0.0f;
@@ -2686,7 +2686,7 @@ void TESObjectCELL::GetDataFogNearColor(NiColor& acolColor)
 	acolColor.g = (uint8_t)((uint16_t)iColor >> 8) * (1.0f / 255.0f);
 	acolColor.b = (uint8_t)(iColor >> 16) * (1.0f / 255.0f);
 
-	float fScale = GetDataFogHighNearColorScale();
+	float fScale = GetDataFogNearColorScale();
 	acolColor.r *= fScale;
 	acolColor.g *= fScale;
 	acolColor.b *= fScale;
@@ -2766,7 +2766,7 @@ struct TESObjectCELL_SetDataFogNear_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogNear(TESObjectCELL_SetDataFogNear_Target* self, uint32_t edx_val)
+extern "C" void TESObjectCELL_SetDataFogNear(TESObjectCELL_SetDataFogNear_Target* self, uint32_t aiVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -2776,7 +2776,7 @@ extern "C" void TESObjectCELL_SetDataFogNear(TESObjectCELL_SetDataFogNear_Target
             if (pdata != nullptr)
             {
                 uint32_t* target = (uint32_t*)pdata;
-                target[0x8 / 4] = edx_val;
+                target[0x8 / 4] = aiVal;
             }
         }
     }
@@ -2797,13 +2797,13 @@ struct ObjectBinding
     BindingTarget* target;
 };
 
-void TESObjectCELL_SetDataFogFar(ObjectBinding* binding, uint32_t value)
+void TESObjectCELL_SetDataFogFar(ObjectBinding* binding, uint32_t aiVal)
 {
     if ((binding->activationFlags & 1) && !(binding->updateFlags & 1))
     {
         BindingTarget* pdata = binding->target;
         if (pdata)
-            pdata->iFogColorFar = value;
+            pdata->iFogColorFar = aiVal;
     }
 }
 
@@ -3076,7 +3076,7 @@ struct TESObjectCELL_SetDataFogNearPlane_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogNearPlane(TESObjectCELL_SetDataFogNearPlane_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataFogNearPlane(TESObjectCELL_SetDataFogNearPlane_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3086,7 +3086,7 @@ extern "C" void TESObjectCELL_SetDataFogNearPlane(TESObjectCELL_SetDataFogNearPl
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(pdata);
-                target[0x0c / 4] = xmm1_val;
+                target[0x0c / 4] = afVal;
             }
         }
     }
@@ -3115,8 +3115,6 @@ struct Lookup50 {
     uint8_t unk14[0x44];
     uint8_t flags58;
 };
-
-class BGSLightingTemplate;
 
 float BGSLightingTemplate_GetDataFogFarPlane(BGSLightingTemplate* obj);
 
@@ -3150,7 +3148,7 @@ struct TESObjectCELL_SetDataFogFarPlane_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogFarPlane(TESObjectCELL_SetDataFogFarPlane_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataFogFarPlane(TESObjectCELL_SetDataFogFarPlane_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3160,7 +3158,7 @@ extern "C" void TESObjectCELL_SetDataFogFarPlane(TESObjectCELL_SetDataFogFarPlan
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(pdata);
-                target[0x10 / 4] = xmm1_val;
+                target[0x10 / 4] = afVal;
             }
         }
     }
@@ -3219,7 +3217,7 @@ struct TESObjectCELL_SetDataFogHeightMid_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogHeightMid(TESObjectCELL_SetDataFogHeightMid_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataFogHeightMid(TESObjectCELL_SetDataFogHeightMid_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3229,7 +3227,7 @@ extern "C" void TESObjectCELL_SetDataFogHeightMid(TESObjectCELL_SetDataFogHeight
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x5c);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -3285,7 +3283,7 @@ struct TESObjectCELL_SetDataFogHeightRange_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogHeightRange(TESObjectCELL_SetDataFogHeightRange_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataFogHeightRange(TESObjectCELL_SetDataFogHeightRange_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3295,7 +3293,7 @@ extern "C" void TESObjectCELL_SetDataFogHeightRange(TESObjectCELL_SetDataFogHeig
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x60);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -3331,7 +3329,7 @@ struct TESObjectCELL_SetDataFogFarHeightMid_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogFarHeightMid(TESObjectCELL_SetDataFogFarHeightMid_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataFogFarHeightMid(TESObjectCELL_SetDataFogFarHeightMid_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3341,7 +3339,7 @@ extern "C" void TESObjectCELL_SetDataFogFarHeightMid(TESObjectCELL_SetDataFogFar
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x80);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -3435,7 +3433,7 @@ struct TESObjectCELL_SetDataFogFarHeightRange_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogFarHeightRange(TESObjectCELL_SetDataFogFarHeightRange_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataFogFarHeightRange(TESObjectCELL_SetDataFogFarHeightRange_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3445,7 +3443,7 @@ extern "C" void TESObjectCELL_SetDataFogFarHeightRange(TESObjectCELL_SetDataFogF
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x84);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -3504,7 +3502,7 @@ struct TESObjectCELL_SetDataFogPower_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogPower(TESObjectCELL_SetDataFogPower_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataFogPower(TESObjectCELL_SetDataFogPower_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3514,7 +3512,7 @@ extern "C" void TESObjectCELL_SetDataFogPower(TESObjectCELL_SetDataFogPower_Targ
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x24);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -3570,7 +3568,7 @@ struct TESObjectCELL_SetDataFogClamp_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogClamp(TESObjectCELL_SetDataFogClamp_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataFogClamp(TESObjectCELL_SetDataFogClamp_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3580,7 +3578,7 @@ extern "C" void TESObjectCELL_SetDataFogClamp(TESObjectCELL_SetDataFogClamp_Targ
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x4c);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -3631,7 +3629,7 @@ struct TESObjectCELL_SetDataFogHighDensityScale_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataFogHighDensityScale(TESObjectCELL_SetDataFogHighDensityScale_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataFogHighDensityScale(TESObjectCELL_SetDataFogHighDensityScale_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3641,7 +3639,7 @@ extern "C" void TESObjectCELL_SetDataFogHighDensityScale(TESObjectCELL_SetDataFo
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x6c);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -3697,7 +3695,7 @@ struct TESObjectCELL_SetDataClipDist_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataClipDist(TESObjectCELL_SetDataClipDist_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataClipDist(TESObjectCELL_SetDataClipDist_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3707,7 +3705,7 @@ extern "C" void TESObjectCELL_SetDataClipDist(TESObjectCELL_SetDataClipDist_Targ
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x20);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -3762,7 +3760,7 @@ struct TESObjectCELL_SetDataLightFadeStart_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataLightFadeStart(TESObjectCELL_SetDataLightFadeStart_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataLightFadeStart(TESObjectCELL_SetDataLightFadeStart_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3772,7 +3770,7 @@ extern "C" void TESObjectCELL_SetDataLightFadeStart(TESObjectCELL_SetDataLightFa
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x50);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -3808,7 +3806,7 @@ struct TESObjectCELL_SetDataLightFadeEnd_Target
     void* ptr_50;
 };
 
-extern "C" void TESObjectCELL_SetDataLightFadeEnd(TESObjectCELL_SetDataLightFadeEnd_Target* self, float xmm1_val)
+extern "C" void TESObjectCELL_SetDataLightFadeEnd(TESObjectCELL_SetDataLightFadeEnd_Target* self, float afVal)
 {
     if ((self->flags_40 & 1) != 0)
     {
@@ -3818,7 +3816,7 @@ extern "C" void TESObjectCELL_SetDataLightFadeEnd(TESObjectCELL_SetDataLightFade
             if (pdata != nullptr)
             {
                 float* target = reinterpret_cast<float*>(static_cast<uint8_t*>(pdata) + 0x54);
-                *target = xmm1_val;
+                *target = afVal;
             }
         }
     }
@@ -4021,7 +4019,7 @@ void TESObjectCELL::SetDataCoord(int32_t aiX, int32_t aiY)
 // src: PDB 1.10.155 name TESObjectCELL::GetDataDirectionalAmbientColor.
 extern int32_t BGSLightingTemplate_GetDataDirectionalAmbientColor(const void *owner, int32_t index);
 // src: reasoned lookup of a captured value with an optional owner override.
-int32_t TESObjectCELL_GetDataDirectionalAmbientColor(const void *capture, int32_t index) {
+int32_t TESObjectCELL_GetDataDirectionalAmbientColor(const void *capture, int32_t aeAxis) {
   const uint8_t *data = static_cast<const uint8_t *>(capture);
   if (data[0x40] & 1) {
     const void *entry = *reinterpret_cast<void *const *>(data + 0x50);
@@ -4029,9 +4027,9 @@ int32_t TESObjectCELL_GetDataDirectionalAmbientColor(const void *capture, int32_
       if (*(static_cast<const uint8_t *>(entry) + 0x58) & 1) {
         const void *owner = *reinterpret_cast<void *const *>(data + 0xD8);
         if (owner)
-          return BGSLightingTemplate_GetDataDirectionalAmbientColor(owner, index);
+          return BGSLightingTemplate_GetDataDirectionalAmbientColor(owner, aeAxis);
       }
-      return *reinterpret_cast<const int32_t *>(static_cast<const uint8_t *>(entry) + 0x28 + static_cast<int64_t>(index) * 4);
+      return *reinterpret_cast<const int32_t *>(static_cast<const uint8_t *>(entry) + 0x28 + static_cast<int64_t>(aeAxis) * 4);
     }
   }
   return 0;
@@ -5363,8 +5361,8 @@ public:
     virtual void v0a();
     virtual void v0b();
     virtual void v0c();
-    virtual void SetFlags(uint32_t flags);
-    virtual void ClearFlags(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
+    virtual void RemoveChange(uint32_t flags);
 
     void TESObjectCELL_SetDetachTime_uint(uint32_t flags, bool force);
 
@@ -5384,20 +5382,20 @@ void TESObjectCELL::TESObjectCELL_SetDetachTime_uint(uint32_t aiTime, bool abFor
         ExtraDataList_SetDetachTime(spExtraList, aiTime);
     }
     if (aiTime) {
-        SetFlags(0x40000000);
+        AddChange(0x40000000);
         if (!(stateFlags & 1)) {
             EXTERIOR_DATA* point = pCellData;
             if (point) {
                 EXTERIOR_DATA copy(*point);
                 if (!FitsInByte(copy.x) || !FitsInByte(copy.y)) {
-                    SetFlags(0x10000000);
+                    AddChange(0x10000000);
                     return;
                 }
             }
-            SetFlags(0x20000000);
+            AddChange(0x20000000);
         }
     } else {
-        ClearFlags(0x70000000);
+        RemoveChange(0x70000000);
     }
 }
 }   // namespace ns_TESObjectCELL_SetDetachTime_uint
@@ -5423,7 +5421,7 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void AddChange(unsigned int);
 	char pad08[0x40];
 	unsigned __int64 spExtraList;
 public:
@@ -5435,7 +5433,7 @@ void ExtraDataList_SetOwnership(unsigned __int64, unsigned __int64, unsigned int
 void TESObjectCELL::SetCellOwnership(unsigned __int64 pform)
 {
 	ExtraDataList_SetOwnership(spExtraList, pform, 0);
-	V13(8);
+	AddChange(8);
 }
 }   // namespace ns_TESObjectCELL_SetCellOwnership
 
@@ -6000,7 +5998,7 @@ extern "C" {
     extern void BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode(void* rcx, void* rdx);
 }
 
-extern "C" void TESObjectCELL_AddAttachedTransitionCell(void* rcx, void* rdx)
+extern "C" void TESObjectCELL_AddAttachedTransitionCell(void* rcx, void* apNode)
 {
     struct TargetObject {
         uint8_t unk00[0xd0];
@@ -6010,10 +6008,10 @@ extern "C" void TESObjectCELL_AddAttachedTransitionCell(void* rcx, void* rdx)
     TargetObject* obj = (TargetObject*)rcx;
     void* rcx_ptr = obj->ptr;
 
-    if (rcx_ptr != nullptr && rdx != nullptr)
+    if (rcx_ptr != nullptr && apNode != nullptr)
     {
         void* adjusted_ptr = (uint8_t*)rcx_ptr + 0xd8;
-        BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode(adjusted_ptr, rdx);
+        BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode(adjusted_ptr, apNode);
     }
 }
 
@@ -7821,7 +7819,7 @@ struct TESForm
     virtual void unknown050();
     virtual void unknown058();
     virtual void unknown060();
-    virtual void unknown068(int value);
+    virtual void AddChange(int value);
 };
 
 struct TESObjectCELL : TESForm
@@ -7837,7 +7835,7 @@ void TESObjectCELL::SetPublic(bool abVal)
         sCellFlags |= 0x20;
     else
         sCellFlags &= 0xffdf;
-    unknown068(2);
+    AddChange(2);
 }
 }   // namespace ns_TESObjectCELL_SetPublic
 
@@ -7911,7 +7909,7 @@ public:
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68(int mode);
+    virtual void AddChange(int mode);
 
     uint8_t field08[56];
     uint16_t sCellFlags;
@@ -7925,7 +7923,7 @@ void TESObjectCELL::SetWarnToLeave(bool abVal)
         sCellFlags |= 0x200;
     else
         sCellFlags &= 0xfdff;
-    unk68(2);
+    AddChange(2);
 }
 }   // namespace ns_TESObjectCELL_SetWarnToLeave
 
@@ -7936,9 +7934,9 @@ struct TESObjectCELL_SetFullySeen_Obj {
     uint16_t sCellGameFlags;
 };
 
-extern "C" void TESObjectCELL_SetFullySeen(TESObjectCELL_SetFullySeen_Obj* self, uint8_t dl)
+extern "C" void TESObjectCELL_SetFullySeen(TESObjectCELL_SetFullySeen_Obj* self, uint8_t abVal)
 {
-    if (dl != 0)
+    if (abVal != 0)
     {
         self->sCellGameFlags |= 1;
     }
@@ -8011,7 +8009,7 @@ bool TESObjectCELL::GetCantWaitHere()
 }   // namespace ns_TESObjectCELL_GetCantWaitHere
 
 // @f4 0x1403b56c0  shared/tesforms/world/TESObjectCELL.cpp:2605
-extern "C" void TESObjectCELL_SetCantWaitHere(void* rcx, uint8_t r8)
+extern "C" void TESObjectCELL_SetCantWaitHere(void* rcx, uint8_t abVal)
 {
     struct TargetStruct {
         uint8_t unk00[0x10];
@@ -8024,7 +8022,7 @@ extern "C" void TESObjectCELL_SetCantWaitHere(void* rcx, uint8_t r8)
 
     if ((target->flags & 1) != 0)
     {
-        if (r8 != 0)
+        if (abVal != 0)
         {
             target->value |= 0x80000;
         }
@@ -8158,7 +8156,7 @@ public:
     RefState* state;
 };
 
-void TESObjectCELL_SetHideLand(RefOwner* owner, int index, int state)
+void TESObjectCELL_SetHideLand(RefOwner* owner, int aiQuad, int aeState)
 {
     if (owner->locked & 1)
         return;
@@ -8167,17 +8165,17 @@ void TESObjectCELL_SetHideLand(RefOwner* owner, int index, int state)
     if (!pdata)
         return;
 
-    switch (state) {
+    switch (aeState) {
     case 0: {
-        uint8_t mask = (uint8_t)((1 << (index + 4)) | (1 << index));
+        uint8_t mask = (uint8_t)((1 << (aiQuad + 4)) | (1 << aiQuad));
         pdata->cLandHideFlags &= (uint8_t)~mask;
         return;
     }
     case 1:
-        pdata->cLandHideFlags = (uint8_t)((pdata->cLandHideFlags & (uint8_t)~(1 << (index + 4))) | (uint8_t)(1 << index));
+        pdata->cLandHideFlags = (uint8_t)((pdata->cLandHideFlags & (uint8_t)~(1 << (aiQuad + 4))) | (uint8_t)(1 << aiQuad));
         return;
     case 2: {
-        uint8_t mask = (uint8_t)((1 << (index + 4)) | (1 << index));
+        uint8_t mask = (uint8_t)((1 << (aiQuad + 4)) | (1 << aiQuad));
         pdata->cLandHideFlags |= mask;
         return;
     }
@@ -9470,7 +9468,7 @@ void *TESObjectCELL_QAutoWater(const layout::TESObjectCELL* object) {
 // @f4 0x1403b8e10  shared/tesforms/world/TESObjectCELL.cpp:14164
 namespace ns_TESObjectCELL_SetWaterObjectsDisabled {
 struct ToggleableEntry;
-void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(ToggleableEntry* entry, bool enabled);
+void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(ToggleableEntry* entry, bool abDisabled);
 
 struct TableSlot
 {
@@ -9539,7 +9537,7 @@ struct TESObjectCELL
     void* owner;
     EntryTable entries;
 
-    void TESObjectCELL_SetWaterObjectsDisabled(bool enabled);
+    void TESObjectCELL_SetWaterObjectsDisabled(bool abDisabled);
 };
 
 void TESObjectCELL::TESObjectCELL_SetWaterObjectsDisabled(bool abDisabled)
@@ -10120,20 +10118,20 @@ struct DECAL_CREATION_DATA
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 void BGSDecalManager_AddDecal(unsigned __int64, DECAL_CREATION_DATA*, unsigned __int64, unsigned int);
 
-void TESObjectCELL_AddDecal(unsigned __int64 auiArg0, DECAL_CREATION_DATA& apArg1, unsigned __int64 auiArg2)
+void TESObjectCELL_AddDecal(unsigned __int64 auiArg0, DECAL_CREATION_DATA& arDecalData, unsigned __int64 abForceAdd)
 {
-	if (!apArg1.pParentCell)
+	if (!arDecalData.pParentCell)
 	{
-	apArg1.pParentCell = auiArg0;
+	arDecalData.pParentCell = auiArg0;
 	}
-	BGSDecalManager_AddDecal(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, &apArg1, auiArg2, 0);
+	BGSDecalManager_AddDecal(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, &arDecalData, abForceAdd, 0);
 }
 
 // @f4 0x1403bb640  shared/tesforms/world/TESObjectCELL.cpp:7635
 // Reasoned: sets the object at 0xc8 unless flag 1 (at 0x40) is set.
 struct TESObjectCELL_SetWorldSpace_Object
 {
-    void TESObjectCELL_SetWorldSpace(void* object);
+    void TESObjectCELL_SetWorldSpace(void* apWorld);
 
     uint8_t unk00[0x40];
     uint8_t flags;  // 0x40
@@ -10141,10 +10139,10 @@ struct TESObjectCELL_SetWorldSpace_Object
     void*   object; // 0xc8
 };
 
-void TESObjectCELL_SetWorldSpace_Object::TESObjectCELL_SetWorldSpace(void* value)
+void TESObjectCELL_SetWorldSpace_Object::TESObjectCELL_SetWorldSpace(void* apWorld)
 {
     if (!(flags & 1))
-        object = value;
+        object = apWorld;
 }
 
 // @f4 0x1403bb8f0  shared/tesforms/world/TESObjectCELL.cpp:7684
@@ -10321,7 +10319,7 @@ struct ValueTarget;
 struct ValueOwner
 {
 	ValueTarget* TESForm_GetFile(uint32_t a_index);  // owner
-	void TESObjectCELL_SetInteriorOffset(ValueTarget* a_target, uint32_t a_value);
+	void TESObjectCELL_SetInteriorOffset(ValueTarget* apFile, uint32_t auiOffset);
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
@@ -10345,17 +10343,17 @@ struct ValueTarget
 	void TESFile_SetInteriorOffsetForCell(ValueOwner* a_owner, uint32_t a_value);  // set value
 };
 
-void ValueOwner::TESObjectCELL_SetInteriorOffset(ValueTarget* a_target, uint32_t a_value)
+void ValueOwner::TESObjectCELL_SetInteriorOffset(ValueTarget* apFile, uint32_t auiOffset)
 {
 	if (!(flags & 1))
 		return;
-	ValueTarget* pthreadSafeParent = a_target->TESFile_GetThreadSafeParent();
+	ValueTarget* pthreadSafeParent = apFile->TESFile_GetThreadSafeParent();
 	ValueTarget* owner = TESForm_GetFile(0);
-	if ((pthreadSafeParent ? pthreadSafeParent : a_target) == owner) {
+	if ((pthreadSafeParent ? pthreadSafeParent : apFile) == owner) {
 		if ((flags & 1) && extra)
-			extra->value = a_value;
+			extra->value = auiOffset;
 	} else {
-		a_target->TESFile_SetInteriorOffsetForCell(this, a_value);
+		apFile->TESFile_SetInteriorOffsetForCell(this, auiOffset);
 	}
 }
 
@@ -10665,7 +10663,7 @@ struct RegionListHeader{void* header;};struct RegionList:RegionListHeader,Region
 struct RegionCell{unsigned char prefix[0x40];unsigned char flags;RegionList* TESObjectCELL_GetRegionList(bool);RegionList* GetRegionList(bool b){return TESObjectCELL_GetRegionList(b);}bool IsInterior(){return flags&1;}float TESObjectCELL_GetScaleBasedOnLocation(void*,int,RegionQuery*);};
 inline float MaximumWeight(float a,float b){return a>b?a:b;}
 inline float MinimumWeight(float a,float b){return a<b?a:b;}
-float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, RegionQuery* query)
+float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* apTest, int aID, RegionQuery* apObjectBase)
 {
     RegionNode* pcurrent = GetRegionList(true);
     if (IsInterior() || !pcurrent)
@@ -10687,7 +10685,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             continue;
         }
         fscaleRegion = 0.0f;
-        pdata = pcurrent->GetItem()->GetData()->TESRegionDataList_Find(kind);
+        pdata = pcurrent->GetItem()->GetData()->TESRegionDataList_Find(aID);
         if (!pdata || !pdata->Validate())
         {
             pcurrent = pcurrent->GetNext();
@@ -10710,7 +10708,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
         {
             if (fscaleRegion > 0.0)
                 break;
-            ftemp = pcurrentRPL->GetItem()->TESRegionPointList_GetScaleBasedOnLocation(point, (float)pcurrentRPL->GetItem()->GetNext());
+            ftemp = pcurrentRPL->GetItem()->TESRegionPointList_GetScaleBasedOnLocation(apTest, (float)pcurrentRPL->GetItem()->GetNext());
             if (ftemp > 1.0)
                 ftemp = 1.0f;
             fscaleRegion = MaximumWeight(fscaleRegion, ftemp);
@@ -10725,19 +10723,19 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             fcurrentScale = 3.402823466e+38F;
             icurrentOverride = pdata->GetPriority();
         }
-        if (pdata->GetID() == 2 && query && query->GetObjectA() && query->GetID() == 0)
+        if (pdata->GetID() == 2 && apObjectBase && apObjectBase->GetObjectA() && apObjectBase->GetID() == 0)
         {
             pdataObjects = (BSTSingletonSDMBase_pinstanceS_TESDataHandler)->GetRegionDataManager()->GetRecord2(pdata);
-            if (!pdataObjects->GetQueries()->TESRegionObjectList_IsInListTOL(query, true, false))
+            if (!pdataObjects->GetQueries()->TESRegionObjectList_IsInListTOL(apObjectBase, true, false))
             {
                 pcurrent = pcurrent->GetNext();
                 continue;
             }
         }
-        else if (pdata->GetID() == 6 && query && query->GetObjectA() && query->GetID() == 1)
+        else if (pdata->GetID() == 6 && apObjectBase && apObjectBase->GetObjectA() && apObjectBase->GetID() == 1)
         {
             pdataGrass = (BSTSingletonSDMBase_pinstanceS_TESDataHandler)->GetRegionDataManager()->GetRecord6(pdata);
-            q = query;
+            q = apObjectBase;
             if (!pdataGrass->GetPairs()->TESRegionGrassObjectList_Find(q->GetObjectA()->GetId(), q->GetSecondary() ? q->GetSecondary()->GetId() : -1))
             {
                 pcurrent = pcurrent->GetNext();
@@ -10746,7 +10744,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
         }
         while (pcurrentRPL && pcurrentRPL->GetItem())
         {
-            ftemp = pcurrentRPL->GetItem()->TESRegionPointList_GetScaleBasedOnLocation(point, (float)pcurrentRPL->GetItem()->GetNext());
+            ftemp = pcurrentRPL->GetItem()->TESRegionPointList_GetScaleBasedOnLocation(apTest, (float)pcurrentRPL->GetItem()->GetNext());
             if (ftemp > 1.0)
                 ftemp = 1.0f;
             fscaleRegion = MaximumWeight(fscaleRegion, ftemp);
@@ -12268,7 +12266,7 @@ public:
 
 class BSGeometryListCullingProcess;
 namespace DrawWorld {
-    BSGeometryListCullingProcess* QGeometryListCullingProcess();
+    BSGeometryListCullingProcess* QWorldAccum();
 }
 
 class BSShaderManager {
@@ -12334,7 +12332,7 @@ bool TESObjectCELL::RenderTestPosRot(TESObjectCELL* apCell, const NiPoint3& aTes
 
     unsigned __int64 istarttime = GetTickCount64();
     appMain->Swap();
-    DrawWorld::QGeometryListCullingProcess();
+    DrawWorld::QWorldAccum();
     BSShaderManager::UpdateTimers(true);
 
     RENDER_FAILURE_DATA faildata;
@@ -12461,25 +12459,25 @@ struct MemoryContext {
   MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
   void restore() const { etMemContextS = previous; }
 };
-void TESObjectCELL_SaveRenderFailureData(RENDER_FAILURE_DATA *report) {
+void TESObjectCELL_SaveRenderFailureData(RENDER_FAILURE_DATA *apFailureData) {
   MemoryContext context(103);
-  if (!report) {
+  if (!apFailureData) {
     pLastFailedCell = 0;
   } else {
     BSSystemDir_MakeDir("RTF");
     char pfilename[260], ptext[260];
-    if (report->pTestCell->interior())
+    if (apFailureData->pTestCell->interior())
       FormatTextBuffer(pfilename, sizeof(pfilename), "%sINT-%s.txt", ".\\RTF\\",
-                       report->pTestCell->name());
+                       apFailureData->pTestCell->name());
     else {
-      TESWorldSpace *world = report->pTestCell->worldspace();
-      int y = report->pTestCell->gridY();
-      int x = report->pTestCell->gridX();
+      TESWorldSpace *world = apFailureData->pTestCell->worldspace();
+      int y = apFailureData->pTestCell->gridY();
+      int x = apFailureData->pTestCell->gridX();
       FormatTextBuffer(pfilename, sizeof(pfilename), "%sEXT-%s-(%i, %i).txt", ".\\RTF\\",
                        world->name(), x, y);
     }
     ReportFile *file;
-    if (pLastFailedCell != report->pTestCell) {
+    if (pLastFailedCell != apFailureData->pTestCell) {
       BSSystemFile_DeleteFileA(pfilename);
       file = openReport(pfilename, 1);
       file->methods->seek(file, 0, 0);
@@ -12488,20 +12486,20 @@ void TESObjectCELL_SaveRenderFailureData(RENDER_FAILURE_DATA *report) {
                        "cell ID\tcamera pos\tcamera rot\tgeom count\ttri "
                        "count\tnew pass count\tactive lights\r\n");
       file->writeBytes(ptext, (unsigned)strlen(ptext));
-      pLastFailedCell = report->pTestCell;
+      pLastFailedCell = apFailureData->pTestCell;
     } else {
       file = openReport(pfilename, 2);
       file->methods->seek(file, 0, 0);
     }
     float fx, fy, fz;
-    NiMatrix3_ToEulerAnglesXYZ(report->orientation, fx, fy, fz);
+    NiMatrix3_ToEulerAnglesXYZ(apFailureData->orientation, fx, fy, fz);
     FormatTextBuffer(ptext, sizeof(ptext),
                      "(%08X)\t(%.2f, %.2f, %.2f)\t(%.2f, %.2f, "
                      "%.2f)\t%I64u\t%u\t%u\t%u\t%u\r\n",
-                     report->pTestCell->iFormID, report->x, report->y, report->z,
+                     apFailureData->pTestCell->iFormID, apFailureData->x, apFailureData->y, apFailureData->z,
                      fx * RAD_TO_DEG_TESObjectCELL, fy * RAD_TO_DEG_TESObjectCELL, fz * RAD_TO_DEG_TESObjectCELL,
-                     report->RenderData_uiTotalTime, report->RenderData_uiGeometryCount, report->RenderData_uiTriangleCount,
-                     report->RenderData_uiNewRenderPassCount, report->RenderData_uiActiveLights);
+                     apFailureData->RenderData_uiTotalTime, apFailureData->RenderData_uiGeometryCount, apFailureData->RenderData_uiTriangleCount,
+                     apFailureData->RenderData_uiNewRenderPassCount, apFailureData->RenderData_uiActiveLights);
     file->writeBytes(ptext, (unsigned)strlen(ptext));
     file->methods->destroy(file, 1);
   }
@@ -12971,7 +12969,7 @@ public:
 	virtual void V11();
 	virtual void V12();
 	virtual void V13();
-	virtual void V14(unsigned int);
+	virtual void RemoveChange(unsigned int);
 	char pad08[0x3a];
 	unsigned short sCellGameFlags;
 	char pad44[0x4];
@@ -12986,7 +12984,7 @@ void TESObjectCELL::ClearSeenData()
 {
 	ExtraDataList_SetSeenData(spExtraList, 0);
 	sCellGameFlags &= 0xfffe;
-	V14(0x80000000);
+	RemoveChange(0x80000000);
 }
 }   // namespace ns_TESObjectCELL_ClearSeenData
 
@@ -17679,10 +17677,10 @@ extern Entry* CELLJobs_AnimatedRefJobDataA;
 void NiAVObject_UpdateSelected(Target* target, NiUpdateData* request);
 void hknpBSWorld_DeferPhysicsCommands(bool enable);
 
-void CELLJobs_SceneGraphUpdateJob(uint32_t index)
+void CELLJobs_SceneGraphUpdateJob(uint32_t apData)
 {
     Entry* entries = CELLJobs_AnimatedRefJobDataA;
-    Entry& entry = entries[index];
+    Entry& entry = entries[apData];
     Target* pnode = entry.target;
     if (pnode)
     {
@@ -17765,16 +17763,16 @@ unsigned int CELLJobs_AddJobData(float, void*, unsigned __int64, unsigned int);
 void CELLJobs_PostRenderUpdateJob();
 void BSJobs_JobList_AddJob(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CELLJobs_QueuePostRenderUpdate(unsigned __int64 ap3D, const RunAnimationsParams& apArg1)
+void CELLJobs_QueuePostRenderUpdate(unsigned __int64 ap3D, const RunAnimationsParams& arParams)
 {
 	Local10 kLocal10;
 	unsigned int v0 = BSUntypedPointerHandle_21_5_hNull;
 	unsigned int v1 = etMemContextS;
 	etMemContextS = 0x67;
-	float elapsedTime = apArg1.fElapsedTime;
+	float elapsedTime = arParams.fElapsedTime;
 	kLocal10.u0 = v0;
 	unsigned int addJobData = CELLJobs_AddJobData(elapsedTime, &kLocal10, ap3D, 0);
-	BSJobs_JobList_AddJob(apArg1.pPostRenderJobList, CELLJobs_PostRenderUpdateJob, addJobData, 0);
+	BSJobs_JobList_AddJob(arParams.pPostRenderJobList, CELLJobs_PostRenderUpdateJob, addJobData, 0);
 	etMemContextS = v1;
 }
 }   // namespace ns_CELLJobs_QueuePostRenderUpdate
@@ -17835,12 +17833,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 uint32_t TESObjectCELL_lambda_5848695d_operator_call(uint64_t self, layout::NiPointer_NiNode* arspNode)
 {
-    NiNode* value1 = arspNode->m_pObject;
-    if (value1 == 0) {
+    NiNode* node = arspNode->m_pObject;
+    if (node == 0) {
         return BSContainer::Continue;
     }
     const uint64_t multiCellVisibilityData = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(value1));
+    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(node));
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_5848695d_operator_call
@@ -17852,12 +17850,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(layout::NiPointer_NiNode* arspNode)
 {
-    NiNode* value1 = arspNode->m_pObject;
-    if (value1 == 0) {
+    NiNode* node = arspNode->m_pObject;
+    if (node == 0) {
         return 1;
     }
     const uint64_t multiCellVisibilityData = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(value1));
+    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(node));
     return 1;
 }
 
@@ -18730,21 +18728,21 @@ void DeferredDeleter_Add_BSPointerHandle(void* value);
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
-void RefUnloadHelper(TESObjectREFR* object, void* apCell)
+void RefUnloadHelper(TESObjectREFR* apRef, void* apCell)
 {
-    object->TryUpdateActorLastSeenTime();
-    BGSSaveLoadGame_UnloadForm(pSaveLoadGame, object, 0);
+    apRef->TryUpdateActorLastSeenTime();
+    BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apRef, 0);
     bool handled = false;
     if (bool(pSaveLoadGame->iGlobalFlags >> 1 & 1))
     {
-        if (BGSSaveLoadGame_GetOldChange(pSaveLoadGame, object, 8))
-            handled = TESObjectREFR_MoveToEditorLocation(object, apCell, 0);
+        if (BGSSaveLoadGame_GetOldChange(pSaveLoadGame, apRef, 8))
+            handled = TESObjectREFR_MoveToEditorLocation(apRef, apCell, 0);
     }
-    if (!handled && object != TESObjectREFR_pPlayerRefr)
+    if (!handled && apRef != TESObjectREFR_pPlayerRefr)
     {
-        object->SetParentCell(0);
+        apRef->SetParentCell(0);
         char buffer[8];
-        DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(object, buffer));
+        DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(apRef, buffer));
     }
 }
 }   // namespace ns_RefUnloadHelper
@@ -19015,8 +19013,6 @@ struct NiTimeController {
     uint8_t unk00[0x90];
     struct NiAVObject* targetObject;
 };
-
-class NiObjectNET;
 
 struct CollisionObject {
     uint8_t unk00[0x20];
@@ -20456,10 +20452,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectCELL_lambda_3919f954_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectCELL_lambda_3919f954_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_ModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -20770,7 +20766,7 @@ template unsigned int BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScr
 
 // @f4 0x1403cd2f0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator {
-// addr: 0x140354cd0
+// addr: 0x1403cd2f0
 // src: RTTI BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable, reasoned from disassembly
 
 class BSScrapArrayAllocator;
@@ -21559,11 +21555,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESObjectCELL(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_TESObjectCELL(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<NiPointer<TESObjectREFR>,TESObjectREFR*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -22090,9 +22086,9 @@ int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_ae3f7c92(Elem
 // @f4 0x1403cea90  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_b592087f(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_b592087f(void* self, void* value)
+void BSTSetBase_ForEach_lambda_b592087f(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_b592087f((uint8_t*)self + 8, &saved);
 }
 
@@ -22326,9 +22322,9 @@ void NavMeshArray::ForEach() {
 // @f4 0x1403ced00  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_e6907606(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_e6907606(void* self, void* value)
+void BSTSetBase_ForEach_lambda_e6907606(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_e6907606((uint8_t*)self + 8, &saved);
 }
 

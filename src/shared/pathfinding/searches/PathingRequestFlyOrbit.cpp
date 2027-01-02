@@ -133,10 +133,10 @@ struct Arg1
 
 void PathingRequestFly_CopyTo();
 
-void PathingRequestFlyOrbit_CopyTo(Object* apThis, Arg1* apArg1)
+void PathingRequestFlyOrbit_CopyTo(Object* apThis, Arg1* apDest)
 {
-	apArg1->u160 = apThis->fRadius;
-	apArg1->u164 = apThis->eDirection;
+	apDest->u160 = apThis->fRadius;
+	apDest->u164 = apThis->eDirection;
 	PathingRequestFly_CopyTo();
 }
 
@@ -176,7 +176,7 @@ namespace ns_PathingRequestFlyOrbit_Write {
 class BSPathingStreamWrite {
 public:
     virtual void Unk00();
-    virtual void WriteFloat(float value);
+    virtual void DoWrite(float value);
     virtual void WriteSlot2();
     virtual void WriteSlot3();
     virtual void WriteUInt32(uint32_t value);
@@ -197,7 +197,7 @@ public:
 void PathingRequestFlyOrbit::SaveToStream(BSPathingStreamWrite* arStream)
 {
     PathingRequestFly_Write(this, arStream);
-    arStream->WriteFloat(fRadius);
+    arStream->DoWrite(fRadius);
     arStream->WriteUInt32(eDirection);
 }
 }   // namespace ns_PathingRequestFlyOrbit_Write

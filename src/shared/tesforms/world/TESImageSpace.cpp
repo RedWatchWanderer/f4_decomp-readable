@@ -359,16 +359,16 @@ struct Self {
     void* f00; void* f08; void* f10; void* f18; float fWeightA_0;
 };
 
-Self* TESImageSpace_GetImageSpaceLUTData(Self* self, Self* out)
+Self* TESImageSpace_GetImageSpaceLUTData(Self* self, Self* apData)
 {
     Local local;
     void* p = TESImageSpace_GetImagespaceLUTTexture(self, &local);
-    BSFixedString_operator_assign_2(out, p);
+    BSFixedString_operator_assign_2(apData, p);
     BSFixedString_dtor(&local);
-    out->fWeightA_0 = 1.0f;
-    *(long long*)((char*)out + 0x24) = 0;
-    reinterpret_cast<int&>(reinterpret_cast<ImageSpaceLUTData*>(out)->fWeightA[3]) = 0;
-    return out;
+    apData->fWeightA_0 = 1.0f;
+    *(long long*)((char*)apData + 0x24) = 0;
+    reinterpret_cast<int&>(reinterpret_cast<ImageSpaceLUTData*>(apData)->fWeightA[3]) = 0;
+    return apData;
 }
 }   // namespace ns_TESImageSpace_GetImageSpaceLUTData
 

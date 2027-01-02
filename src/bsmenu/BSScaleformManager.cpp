@@ -1999,10 +1999,10 @@ void LoggingDisabler_LogMessageVarg()
 // @f4 0x142113590  bsmenu/BSScaleformManager.cpp:126
 extern void* imp_VirtualAlloc;
 
-void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
+void* BSScaleformSysMemMapper_MapPages(void* unused, void* apPtr, SIZE_T auiSize)
 {
-    void* result = ((void* (*)(void*, SIZE_T, DWORD, DWORD))imp_VirtualAlloc)(address, size, 0x1000, 4);
-    return (result != 0) ? address : 0;
+    void* result = ((void* (*)(void*, SIZE_T, DWORD, DWORD))imp_VirtualAlloc)(apPtr, auiSize, 0x1000, 4);
+    return (result != 0) ? apPtr : 0;
 }
 
 // @f4 0x1421135d0  bscore/BSTScatterTable.h:148
@@ -2042,16 +2042,16 @@ struct SFRendererInitializedEvent;
 template void BSTEventSource<SFRendererInitializedEvent>::RegisterSink(BSTEventSink<SFRendererInitializedEvent>*);
 
 // @f4 0x142113830  bsmenu/BSScaleformManager.cpp:116
-bool BSScaleformSysMemMapper_ReleaseAddrSpace(void* unused, void* address)
+bool BSScaleformSysMemMapper_ReleaseAddrSpace(void* unused, void* apBlock)
 {
-    VirtualFree(address, 0, MEM_RELEASE);
+    VirtualFree(apBlock, 0, MEM_RELEASE);
     return true;
 }
 
 // @f4 0x142113850  bsmenu/BSScaleformManager.cpp:108
-void* BSScaleformSysMemMapper_ReserveAddrSpace(void* object, uint64_t size)
+void* BSScaleformSysMemMapper_ReserveAddrSpace(void* object, uint64_t auiSize)
 {
-    return VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_READWRITE);
+    return VirtualAlloc(nullptr, auiSize, MEM_RESERVE, PAGE_READWRITE);
 }
 
 // @f4 0x142113870  Scaleform/src/gfx/GFx_Loader.h:1440

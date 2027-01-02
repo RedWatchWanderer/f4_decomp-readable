@@ -318,7 +318,7 @@ public:
     virtual void SetBaseActorValue(const ActorValueInfo&, float);
     virtual void ModBaseActorValue(const ActorValueInfo&, float);
     virtual void ModActorValue(ACTOR_VALUE_MODIFIER, const ActorValueInfo&, float);
-    virtual float GetActorValueModifier(ACTOR_VALUE_MODIFIER, const ActorValueInfo&) const;
+    virtual float GetModifier(ACTOR_VALUE_MODIFIER, const ActorValueInfo&) const;
 };
 
 class TESObjectREFRPrimary {
@@ -445,9 +445,9 @@ void PipboySpecialData::UpdateSpecial(PipboyObject& arSpecial, const ActorValueI
     currentEntry->SetValue(static_cast<int>(current));
 
     const PlayerCharacter* player = pPlayer;
-    float modifier = player->GetActorValueModifier(kTemporary, arValueinfo);
-    modifier += player->GetActorValueModifier(kPermanent, arValueinfo);
-    float damage = player->GetActorValueModifier(kDamage, arValueinfo);
+    float modifier = player->GetModifier(kTemporary, arValueinfo);
+    modifier += player->GetModifier(kPermanent, arValueinfo);
+    float damage = player->GetModifier(kDamage, arValueinfo);
     damage += modifier;
     PipboyPrimitiveValue<int>* modifierEntry = arSpecial.GetPrimitiveMember<int>(PipboySpecialData_SpecialModifierKeySC);
     modifierEntry->SetValue(static_cast<int>(damage));

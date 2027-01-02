@@ -3684,17 +3684,17 @@ struct EquippedItem {
     EquippedItemData* spData;
 };
 
-extern "C" void AIProcess_NotifyItemUnequipped(AIProcess* self, Actor* unused, EquippedItem* obj)
+extern "C" void AIProcess_NotifyItemUnequipped(AIProcess* self, Actor* unused, EquippedItem* arEquippedItem)
 {
-    uint8_t* p = *reinterpret_cast<uint8_t**>(obj);
+    uint8_t* p = *reinterpret_cast<uint8_t**>(arEquippedItem);
     if (p[0x1a] == 0x2b) {
-        EquippedWeaponData_ReleaseSounds(obj->spData, 0);
+        EquippedWeaponData_ReleaseSounds(arEquippedItem->spData, 0);
         struct {
             uint32_t a;
             uint32_t b;
         } local;
         local.a = 0;
-        local.b = obj->EquipIndex;
+        local.b = arEquippedItem->EquipIndex;
         AIProcess_NotifyInventoryEvent(self, &local);
     }
 }
@@ -4229,7 +4229,7 @@ public:
     virtual void s33();
     virtual void s34();
     virtual void s35();
-    virtual int GetSitSleepState();     // slot 36
+    virtual int DoGetSitSleepState();     // slot 36
     char pad08[16];
 };
 
@@ -4249,7 +4249,7 @@ public:
 bool AIProcess::SetupPathFinding(Actor* apActor, const NiPoint3& aDestPoint, TESObjectCELL* apDestIntCell, TESWorldSpace* apDestWorld)
 {
     bool bresult = false;
-    int esitSleepState = apActor->GetSitSleepState();
+    int esitSleepState = apActor->DoGetSitSleepState();
     if (esitSleepState == 3 || esitSleepState == 7)
         apActor->InitiateGetUpPackage();
     else
@@ -6019,12 +6019,12 @@ template unsigned Find<EquippedItem, SearchEquippedItemsFunctor, BSTArrayHeapAll
 
 // @f4 0x140e327f0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt18Stride28FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt18Stride28FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 10 + 6] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 10 + 6] == *arValue) {
             result = i;
         }
     }
@@ -6066,11 +6066,11 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor);
 
 // src: PC_PDB_2019 0x140e32840
 template <>
-unsigned int FindFirstGreaterEqualSorted<EquippedItem, ArrayQuickSortFunctor<EquippedItem>, BSTArrayHeapAllocator, EquippedItem>(const BSTArray<EquippedItem, BSTArrayHeapAllocator>& arArray, const EquippedItem& arKey, const ArrayQuickSortFunctor<EquippedItem>& arFunctor)
+unsigned int FindFirstGreaterEqualSorted<EquippedItem, ArrayQuickSortFunctor<EquippedItem>, BSTArrayHeapAllocator, EquippedItem>(const BSTArray<EquippedItem, BSTArrayHeapAllocator>& arArray, const EquippedItem& arValue, const ArrayQuickSortFunctor<EquippedItem>& arFunctor)
 {
 
     int iFound = -1;
@@ -6083,7 +6083,7 @@ unsigned int FindFirstGreaterEqualSorted<EquippedItem, ArrayQuickSortFunctor<Equ
             if (iFound != -1)
                 return iFound;
             int iMid = iLow + ((iHigh - iLow) >> 1);
-            int iResult = arFunctor(arKey, arArray[iMid]);
+            int iResult = arFunctor(arValue, arArray[iMid]);
             if (iResult < 0)
                 iHigh = iMid - 1;
             else if (iResult > 0)
@@ -8248,12 +8248,12 @@ void init_bhkConvert_vHk2BSScaleSC_AIProcess()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AIProcess
 
 // @f4 0x142bdf3b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

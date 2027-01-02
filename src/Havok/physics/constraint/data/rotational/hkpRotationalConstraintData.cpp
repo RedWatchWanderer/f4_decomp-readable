@@ -10,10 +10,10 @@
 void hkRotationf_set(void* member, void* value);
 
 // Hands the first value to the member at +0x30 and the second to the member at +0x60 (hkRotationf_set each).
-void hkpRotationalConstraintData_setInWorldSpace(char* object, void* first, void* second)
+void hkpRotationalConstraintData_setInWorldSpace(char* object, void* bodyARotation, void* bodyBRotation)
 {
-    hkRotationf_set(object + 0x30, first);
-    hkRotationf_set(object + 0x60, second);
+    hkRotationf_set(object + 0x30, bodyARotation);
+    hkRotationf_set(object + 0x60, bodyBRotation);
 }
 
 // @f4 0x141f776b0  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.cpp:59

@@ -496,17 +496,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BGSAudioEffectChain(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BGSAudioEffectChain(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
 		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->Key == *key)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
@@ -517,14 +517,14 @@ bool BSTScatterTableKernel_GetAt_BGSAudioEffectChain(TableHeader* table, TableEn
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->Value;
+		*aValue = found->Value;
 	return ok;
 }
 
 // @f4 0x1402ca400  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters* self, VisitFn aFunctor, bool abFreeMemory)
 {
     layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters* base = self;
     uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
@@ -533,12 +533,12 @@ void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(layout::BSTScatterTa
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             base->uiSize = 0;
             base->pTable = nullptr;
         }

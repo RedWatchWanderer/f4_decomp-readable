@@ -90,9 +90,9 @@ public:
   virtual void CopyMembers(const BSShaderMaterial *);
   virtual unsigned ComputeCRC32(unsigned, bool) const;
   virtual BSShaderMaterial *GetDefault() const;
-  virtual unsigned GetType() const;
+  virtual unsigned GetFeature() const;
   void GetRegistrationPolicy(bool &forceUnique) const {
-    switch (GetType()) {
+    switch (GetFeature()) {
     case 5:
       forceUnique = true;
       break;

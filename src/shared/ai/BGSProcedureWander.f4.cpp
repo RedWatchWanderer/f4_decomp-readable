@@ -27,10 +27,6 @@
 namespace ns_BGSProcedureWanderExecState_Init_TESObjectREFR {
 extern float AITimer_fTimer;
 
-
-
-
-
 class BGSAIWorldLocationRefRadius : public IAIWorldLocation {
 public:
     static BGSAIWorldLocationRefRadius* Allocate(const NiPointer<TESObjectREFR>& arRef, float afRadius);
@@ -194,7 +190,7 @@ class IAIWorldLocation {
   public:
     virtual ~IAIWorldLocation();
     VF1(1) VF1(2) virtual bool IsInSameSpaceAs(Actor *apActor) const;
-    VF1(4) VF1(5) VF1(6) virtual const NiPoint3 &GetLocation() const;
+    VF1(4) VF1(5) VF1(6) virtual const NiPoint3 &GetLocationCoord() const;  // original: const NiPoint3 & GetLocationCoord() const
     virtual TESObjectCELL *GetParentCell() const;
     virtual TESWorldSpace *GetWorldSpace() const;
     virtual float GetOuterBoundRadius() const;
@@ -294,7 +290,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
     if (!pProcess || !pLocation || !pLocation->IsValid())
         return;
     float fradius = NiMax(pLocation->GetRadius(), fAIDistanceRadiusMinLocation_uValue_str);
-    const NiPoint3 &center = pLocation->GetLocation();
+    const NiPoint3 &center = pLocation->GetLocationCoord();
     bool bSitting = Actor_IsInSittingSleepingState(ractor, false);
     bool bClosePoint = spPathRequest.pPtr && spPathRequest->GetType() == PathingRequestClosePoint_GetClassType();
     bool bPathing = !bClosePoint && Actor_IsPathing(ractor);
@@ -319,7 +315,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
             spPathRequest = new PathingRequest;
             {
                 BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> request(spPathRequest);
-                Actor_BuildRequest_TESObjectCELL(ractor, request, pLocation->GetLocation(), pLocation->GetParentCell(),
+                Actor_BuildRequest_TESObjectCELL(ractor, request, pLocation->GetLocationCoord(), pLocation->GetParentCell(),
                               pLocation->GetWorldSpace(), pLocation->GetRadius(), 0, false);
             }
             spPathRequest->SetRadiusMode(false);
@@ -415,56 +411,6 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("VF1")
-
-// @f4 0x140716a80  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureWander_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureWander : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureWander();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureWander_IProcedure_Create()
-{
-    return new BGSProcedureWander();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureWander_IProcedure_Create
 
 // @f4 0x142a62330  shared/ai/BGSProcedureWander.cpp:47
 namespace ns_init_iFramesBetweenClosePointRequests {

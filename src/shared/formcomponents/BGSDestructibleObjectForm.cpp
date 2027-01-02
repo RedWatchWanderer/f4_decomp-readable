@@ -1340,13 +1340,13 @@ extern "C" void* Destructible_QDestructibleObjects();
 extern "C" void NiTMapBase_RemoveAt_DFALL(void* self, void* arg);
 
 
-extern "C" void BGSDestructibleObjectForm_RemoveDestructibleObject(TESObjectREFR* obj)
+extern "C" void BGSDestructibleObjectForm_RemoveDestructibleObject(TESObjectREFR* apRef)
 {
     uint32_t value;
-    if (obj != nullptr && (obj->m_uiRefCount & 0x3FF) == 0) {
+    if (apRef != nullptr && (apRef->m_uiRefCount & 0x3FF) == 0) {
         value = BSUntypedPointerHandle_21_5_hNull;
     } else {
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value, obj);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value, apRef);
     }
     void* mgr = Destructible_QDestructibleObjects();
     NiTMapBase_RemoveAt_DFALL(mgr, &value);
@@ -1800,10 +1800,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDestructibleObjectForm_lambda_18d63374_operator_call(const uint32_t& key, void* const& item)
+bool BGSDestructibleObjectForm_lambda_18d63374_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2700,8 +2700,8 @@ template bool BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::Tabl
 namespace ns_NiTMapBase_GetNext_TESObjectREFR {
 // Reference: saved FNV bscriticalsection_console.inl iterator-advance body; misleading lock names not adopted. Target hash callback takes a temporary key reference.
 struct NiTMapItem {NiTMapItem* m_pkNext;unsigned m_key,m_val;unsigned GetKey()const{return m_key;}};
-struct NiTMapBase {virtual void slot0();virtual unsigned Hash(const unsigned&);unsigned m_uiHashSize,fieldc;NiTMapItem** m_ppkHashTable;void NiTMapBase_GetNext_TESObjectREFR(NiTMapItem**,layout::BSPointerHandle_TESObjectREFR*,unsigned*);};
-void NiTMapBase::NiTMapBase_GetNext_TESObjectREFR(NiTMapItem** pos,layout::BSPointerHandle_TESObjectREFR* key,unsigned* val){unsigned i;NiTMapItem* pkItem=*pos;key->iBits = pkItem->GetKey();*val=pkItem->m_val;if(pkItem->m_pkNext){*pos=pkItem->m_pkNext;}else{i=Hash(pkItem->GetKey());++i;for(;i<m_uiHashSize;++i){pkItem=m_ppkHashTable[i];if(pkItem){*pos=pkItem;return;}}*pos=0;}}
+struct NiTMapBase {virtual void slot0();virtual unsigned KeyToHashIndex(const unsigned&);unsigned m_uiHashSize,fieldc;NiTMapItem** m_ppkHashTable;void NiTMapBase_GetNext_TESObjectREFR(NiTMapItem**,layout::BSPointerHandle_TESObjectREFR*,unsigned*);};
+void NiTMapBase::NiTMapBase_GetNext_TESObjectREFR(NiTMapItem** pos,layout::BSPointerHandle_TESObjectREFR* key,unsigned* val){unsigned i;NiTMapItem* pkItem=*pos;key->iBits = pkItem->GetKey();*val=pkItem->m_val;if(pkItem->m_pkNext){*pos=pkItem->m_pkNext;}else{i=KeyToHashIndex(pkItem->GetKey());++i;for(;i<m_uiHashSize;++i){pkItem=m_ppkHashTable[i];if(pkItem){*pos=pkItem;return;}}*pos=0;}}
 }   // namespace ns_NiTMapBase_GetNext_TESObjectREFR
 
 // @f4 0x14013ec10  gamebryo/corelibs/nianimation/NiControllerManager.inl:23
@@ -3008,11 +3008,11 @@ struct NiTMapItem {
 
 struct NiTMapBase {
     virtual void Vfunc0();
-    virtual uint32_t Hash(BSPointerHandle_TESObjectREFR key);
-    virtual bool Equals(BSPointerHandle_TESObjectREFR a, BSPointerHandle_TESObjectREFR b);
-    virtual void ConstructNode(NiTMapItem* node, BSPointerHandle_TESObjectREFR key, uint32_t value);
+    virtual uint32_t KeyToHashIndex(BSPointerHandle_TESObjectREFR key);
+    virtual bool IsKeysEqual(BSPointerHandle_TESObjectREFR a, BSPointerHandle_TESObjectREFR b);
+    virtual void SetValue(NiTMapItem* node, BSPointerHandle_TESObjectREFR key, uint32_t value);
     virtual void ClearValue();
-    virtual NiTMapItem* AllocateNode();
+    virtual NiTMapItem* NewItem();
 
     void Insert(const BSPointerHandle_TESObjectREFR* key, uint32_t value);
 
@@ -3023,17 +3023,17 @@ struct NiTMapBase {
 
 void NiTMapBase::Insert(const BSPointerHandle_TESObjectREFR* key, uint32_t val)
 {
-    uint32_t uiIndex = Hash(*key);
+    uint32_t uiIndex = KeyToHashIndex(*key);
     NiTMapItem* node = m_ppkHashTable[uiIndex];
     while (node) {
-        if (Equals(*key, node->m_key)) {
+        if (IsKeysEqual(*key, node->m_key)) {
             node->m_val = val;
             return;
         }
         node = node->m_pkNext;
     }
-    NiTMapItem* fresh = AllocateNode();
-    ConstructNode(fresh, *key, val);
+    NiTMapItem* fresh = NewItem();
+    SetValue(fresh, *key, val);
     fresh->m_pkNext = m_ppkHashTable[uiIndex];
     m_ppkHashTable[uiIndex] = fresh;
     ++m_kAllocator;

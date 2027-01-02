@@ -88,7 +88,7 @@ void * getVtablehkbTestIdSelector()
 
 // @f4 0x141def580  Havok/behavior/utilities/utils/hkbTestIdSelector.h:49
 namespace ns_hkbTestIdSelector_ctor {
-// addr: 0x141a98a50
+// addr: 0x141def580
 // src: RTTI (hkxVertexAnimation constructor)
 
 
@@ -138,14 +138,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbTestIdSelector_operator_delete(GameObject* object, uint64_t index)
+void hkbTestIdSelector_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141def6b0  Havok/behavior/utilities/utils/hkbTestIdSelector.h:25
@@ -181,7 +181,7 @@ bool hkbTestIdSelector::canSelect(hkbNodeType nodeType)
 }   // namespace ns_hkbTestIdSelector_canSelect
 
 // @f4 0x141def6d0  Havok/behavior/utilities/utils/hkbTestIdSelector.h:36
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int hkbTestIdSelector_selectCustomId();

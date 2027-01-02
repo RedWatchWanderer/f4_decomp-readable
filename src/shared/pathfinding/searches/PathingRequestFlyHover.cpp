@@ -218,8 +218,8 @@ namespace ns_PathingRequestFlyHover_Read {
 
 struct BSPathingStreamRead  // src: PDB 1.10.155
 {
+    virtual bool DoRead(float* value) = 0;
     virtual bool DoRead(void* value) = 0;
-    virtual bool DoRead_2(float* value) = 0;
 };
 
 struct PathingRequestFlyHover;
@@ -242,9 +242,9 @@ void PathingRequestFlyHover_Read(PathingRequestFlyHover* self, BSPathingStreamRe
     float* px = &self->HoverX;
     void* goals = &self->ProspectiveGoalsA;
     PathingRequestFly_Read(self, &arStream);
-    arStream.DoRead_2(px);
-    arStream.DoRead_2(px + 1);
-    arStream.DoRead_2(px + 2);
+    arStream.DoRead(px);
+    arStream.DoRead(px + 1);
+    arStream.DoRead(px + 2);
     BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(&arStream, goals);
 }
 }   // namespace ns_PathingRequestFlyHover_Read
@@ -1018,15 +1018,15 @@ extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(BSTArray_BS
 extern "C" void BSPathingGoal_Read(Entry* pEntry, BSPathingStreamRead* pSource);
 
 // Rebuilds every entry from the source.  src: reasoned name
-bool BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(BSPathingStreamRead* pSource, BSTArray_BSPathingGoal* arRetVal)
+bool BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(BSPathingStreamRead* arStream, BSTArray_BSPathingGoal* arRetVal)
 {
     uint32_t isize;
-    pSource->DoRead(&isize);
+    arStream->DoRead(&isize);
 
     BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 
     for (uint32_t i = 0; i < isize; ++i)
-        BSPathingGoal_Read(&arRetVal->pBuffer[i], pSource);
+        BSPathingGoal_Read(&arRetVal->pBuffer[i], arStream);
 
     return true;
 }

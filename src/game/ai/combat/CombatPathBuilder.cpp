@@ -104,19 +104,19 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool CombatPathBuilder_lambda_3763db3e_operator_call(void*** self, void** other)
+bool CombatPathBuilder_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
 
 // @f4 0x1411e28d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatPathBuilder_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatPathBuilder_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -313,7 +313,7 @@ struct BSRayCastPathRequest {
     void* spInitialPathRequest;
     BSPathingLocation StartLocation;
     BSPathingLocation GoalLocation;
-    HeapArray PathNodeArray;
+    HeapArray Edges;
 };
 
 extern "C" int BSPathManager_QInstance_local_static_guard;
@@ -395,8 +395,8 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
         rayCastRequest.spInitialPathRequest = 0;
         BSPathingLocation_ctor(&rayCastRequest.StartLocation);
         BSPathingLocation_ctor(&rayCastRequest.GoalLocation);
-        BSTArrayHeapAllocator_ctor(&rayCastRequest.PathNodeArray);
-        BSTArrayBase_ctor(&rayCastRequest.PathNodeArray.size);
+        BSTArrayHeapAllocator_ctor(&rayCastRequest.Edges);
+        BSTArrayBase_ctor(&rayCastRequest.Edges.size);
         BSPathingLocation_operator_assign(&rayCastRequest.StartLocation, (void*)&arStart);
         BSPathingLocation_operator_assign(&rayCastRequest.GoalLocation, (void*)&arEnd);
         void* req = this->spRequest;
@@ -416,13 +416,13 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
             }
         }
         CombatRayCastPath_BuildPath_BSRayCastPathRequest(this, &rayCastRequest);
-        if (rayCastRequest.PathNodeArray.data != 0)
+        if (rayCastRequest.Edges.data != 0)
         {
-            BSTArrayHeapAllocator_Deallocate(&rayCastRequest.PathNodeArray);
-            rayCastRequest.PathNodeArray.size = 0;
+            BSTArrayHeapAllocator_Deallocate(&rayCastRequest.Edges);
+            rayCastRequest.Edges.size = 0;
         }
-        BSTArrayBase_dtor(&rayCastRequest.PathNodeArray.size);
-        BSTArrayHeapAllocator_dtor(&rayCastRequest.PathNodeArray);
+        BSTArrayBase_dtor(&rayCastRequest.Edges.size);
+        BSTArrayHeapAllocator_dtor(&rayCastRequest.Edges);
         BSPathingLocation_dtor(&rayCastRequest.GoalLocation);
         BSPathingLocation_dtor(&rayCastRequest.StartLocation);
         BSPathingRequest* lastPtr = (BSPathingRequest*)rayCastRequest.spInitialPathRequest;
@@ -1154,8 +1154,8 @@ public:
     virtual bool BuildPath();
     virtual void CheckSearchFinished();
     virtual void GetGoalRadius();
-    virtual void Advance();
-    virtual void Finish();
+    virtual void BuildPathStep();
+    virtual void FinishPath();
 
     CombatPathingRequest* spRequest;    // 0x08
     BSPathingSolution*                 spSolution;   // 0x10
@@ -1173,7 +1173,7 @@ bool CombatPathBuilder::BuildPath()
 
         while (eState < kStateFailed)
         {
-            Advance();
+            BuildPathStep();
             if (eState == ::CombatPathBuilder::NORMAL || eState == ::CombatPathBuilder::RESUMING)
             {
                 ++uiStage;
@@ -1186,7 +1186,7 @@ bool CombatPathBuilder::BuildPath()
         }
 
         if (eState == ::CombatPathBuilder::SUCCESS)
-            Finish();
+            FinishPath();
 
         if (eState != ::CombatPathBuilder::WAITING)
             spRequest->FinishedBuilding(this);
@@ -3149,7 +3149,7 @@ struct CombatPathBuilderOpen
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
-    CombatRayCastPath sub;
+    CombatRayCastPath RayCastPath;
     void ValidateStart(void* arg);
 };
 
@@ -3193,7 +3193,7 @@ void CombatPathBuilderOpen::ValidateStart(void* arg)
 
         if (CombatPathBuilder_FindCloseEdges(this, &field18, fCombatPathingStartRayCastPathDistance_uValue_str, &edgeArray))
         {
-            bool ok = CombatRayCastPath_BuildPath_BSPathingLocation_BSScrapArray_BSNavmeshEdgeLocation(&sub, &field18, &edgeArray);
+            bool ok = CombatRayCastPath_BuildPath_BSPathingLocation_BSScrapArray_BSNavmeshEdgeLocation(&RayCastPath, &field18, &edgeArray);
             eState = ok ? 1 : 3;
         }
         else
@@ -3210,7 +3210,7 @@ void CombatPathBuilderOpen::ValidateStart(void* arg)
         return;
     }
 
-    if (!CombatRayCastPath_GetResult(&sub, &field18))
+    if (!CombatRayCastPath_GetResult(&RayCastPath, &field18))
         eState = 5;
 }
 }   // namespace ns_CombatPathBuilderOpen_ValidateStart
@@ -3418,7 +3418,7 @@ struct CombatNavmeshSearch {
     virtual void slot0();
     virtual void GetNodeConnections();
     virtual void IsGoalNode();
-    virtual AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* Create(Placement* placement, float value);
+    virtual AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* AddStartNode(Placement* placement, float value);
 
     char field_08[0x1a0];
     PlacementArray WaypointArray;
@@ -3440,7 +3440,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* CombatNavmeshSearch::
     node.group = apNode->NodeData_usUserData;
     node.kind = apNode->NodeData_ucGoalIndex;
     node.mode = apNode->NodeData_Flags;
-    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* created = Create(&node, 0.0f);
+    AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* created = AddStartNode(&node, 0.0f);
     created->pParentAStarNode = apNode->pParentAStarNode;
     created->ParentLink_pNavMesh = apNode->ParentLink_pNavMesh;
     created->ParentLink_usTriangle = apNode->ParentLink_usTriangle;
@@ -6425,7 +6425,7 @@ public:
     BSPathingLocation StartLocation;
     BSPathingLocation EndLocation;
     int32_t eResult;
-    PathNodeArray PathNodes;
+    PathNodeArray PathNodeArray;
 };
 
 // src: PC_PDB_2019 0x1411ea940
@@ -6434,7 +6434,7 @@ CombatRayCastPath::CombatRayCastPath()
     , StartLocation()
     , EndLocation()
     , eResult(1)
-    , PathNodes() {
+    , PathNodeArray() {
 }
 }   // namespace ns_CombatRayCastPath_ctor
 
@@ -8254,11 +8254,11 @@ template BSTArrayIterator<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRef
 // @f4 0x1411ebf40  bscore/BSTArray.inl:1121
 void BSTArray_RemoveFast_BSTSmartPointer_BSNavmesh_BSScrapArrayAllocator(uint8_t *, uint32_t, uint32_t);
 
-uint8_t * BSTArray_RemoveFast_BSNavmesh_BSScrapArrayAllocator_BSTArrayIterator(uint8_t *self,uint8_t *a1,int64_t *a3)
+uint8_t * BSTArray_RemoveFast_BSNavmesh_BSScrapArrayAllocator_BSTArrayIterator(uint8_t *self,uint8_t *a1,int64_t *aWhere)
 {
     struct { uint64_t v; } w_v1;
 
-    w_v1.v = (*a3 - *(int64_t *)(self + 8)) >> 3;
+    w_v1.v = (*aWhere - *(int64_t *)(self + 8)) >> 3;
     BSTArray_RemoveFast_BSTSmartPointer_BSNavmesh_BSScrapArrayAllocator(self,(uint32_t)w_v1.v,1);
     if (*(int *)(self + 0x18) == 0) {
         *(int64_t *)a1 = 0;
@@ -8619,12 +8619,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathBuilder()
 
 // @f4 0x142bed840
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

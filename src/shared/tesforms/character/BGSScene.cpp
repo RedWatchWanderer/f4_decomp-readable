@@ -654,13 +654,13 @@ struct ListOwner_140058af40 {
     BSTArrayBase array;
 };
 
-void BGSScene_RemoveAction(ListOwner_140058af40* owner, void* value, bool abMarkAllChildrenDeleted)
+void BGSScene_RemoveAction(ListOwner_140058af40* owner, void* apAction, bool abMarkAllChildrenDeleted)
 {
     BSTArrayBase* array = &owner->array;
     uint32_t count = array->size;
     uint32_t index = 0xffffffff;
     for (uint32_t i = 0; i < count && index == 0xffffffff; ++i) {
-        if (static_cast<void**>(owner->items)[i] == value)
+        if (static_cast<void**>(owner->items)[i] == apAction)
             index = i;
     }
 
@@ -1256,8 +1256,8 @@ void BGSScene_SetAltered(BGSScene* ref, bool abVal) {
 
 // @f4 0x14058c4e0  shared/tesforms/character/BGSScene.cpp:3111
 namespace ns_BGSScene_BelongsInGroup {
-// addr: 0x140560680
-// src: public PC_PDB_2019 0x140560680 BGSDialogueBranch::BelongsInGroup
+// addr: 0x14058c4e0
+// src: public PC_PDB_2019 0x14058c4e0 BGSDialogueBranch::BelongsInGroup
 
 struct FORM
 {
@@ -1801,8 +1801,6 @@ struct BGSBaseAlias
     uint8_t flags;
 };
 
-class TESQuest;
-
 struct BGSScene
 {
     uint8_t pad0[0xa8];
@@ -2125,9 +2123,9 @@ extern bool BSTScatterTableKernel_SetAt_BGSScene_SCENE_QUESTSTAGEDATA_NoOpPrevio
 extern void BSTScatterTableBase_Rehash_BGSScene_SCENE_QUESTSTAGEDATA(HashTable* table);
 
 // Removes the entry for a key from a chained hash table when both values equal the default, otherwise inserts it.
-void BGSScene_SetQuestStages(uint64_t key, uint16_t first, uint16_t ausEndStage)
+void BGSScene_SetQuestStages(uint64_t key, uint16_t ausBeginStage, uint16_t ausEndStage)
 {
-    if (first == TESQuestStage_usInvalidStageIndexC && ausEndStage == TESQuestStage_usInvalidStageIndexC) {
+    if (ausBeginStage == TESQuestStage_usInvalidStageIndexC && ausEndStage == TESQuestStage_usInvalidStageIndexC) {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         HashEntry* entries = BGSScene_AllQuestStageDataMap_at_8.entries;
@@ -2158,7 +2156,7 @@ void BGSScene_SetQuestStages(uint64_t key, uint16_t first, uint16_t ausEndStage)
     } else {
         uint64_t keyCopy = key;
         SCENE_QUESTSTAGEDATA kstageData;
-        kstageData.usBeginStageID = first;
+        kstageData.usBeginStageID = ausBeginStage;
         kstageData.usEndStageID = ausEndStage;
         uint32_t hash;
         uint8_t result;
@@ -2839,7 +2837,7 @@ public:
     virtual void LoadGame() = 0;
     virtual void SaveGame() = 0;
     virtual void Revert() = 0;
-    virtual void visit(BGSScene* scene, void* arg) = 0;
+    virtual void InitLoadGame(BGSScene* scene, void* arg) = 0;
 };
 
 class SceneArg;
@@ -2858,7 +2856,7 @@ private:
 void BGSScene::broadcast(void* apLoadGameBuffer)
 {
     for (unsigned int i = 0; i < ActionsA_iSize; ++i) {
-        ActionsA_pBuffer[i]->visit(this, apLoadGameBuffer);
+        ActionsA_pBuffer[i]->InitLoadGame(this, apLoadGameBuffer);
     }
 }
 }   // namespace ns_BGSScene_InitLoadGame
@@ -3019,7 +3017,7 @@ public:
     virtual void OnDelete();
     virtual void ClearData();
     virtual void Copy();
-    virtual bool IsComplete();   // slot 6
+    virtual bool QIsLooping();   // slot 6
 
     uint8_t pad08[6];
     uint16_t usPhase;            // 0x0e
@@ -3066,7 +3064,7 @@ void BGSScene::BGSScene_CompleteAllActions(uint32_t auiPhase)
         BGSSceneAction* action = *it;
         if (action && action->usPhase < auiPhase)
         {
-            if (!action->IsComplete())
+            if (!action->QIsLooping())
                 action->ucFlags |= 2;
             action->ucFlags &= ~1;
         }
@@ -3310,7 +3308,7 @@ struct BGSSceneAction {
     virtual void Copy();
     virtual void QIsLooping();
     virtual void QFaceHeadTrackTarget();
-    virtual uint32_t GetType();
+    virtual uint32_t GetActionType();
 
     uint32_t uiAliasID;                         // 0x08
     uint8_t pad0c[8];
@@ -3354,7 +3352,7 @@ struct SetSoundFunctor {
     uint32_t uiID;
     void operator()(BGSSceneAction* pAction) const
     {
-        if (pAction && pAction->GetType() == 6 && (pAction->ucFlags & 1) && !(pAction->ucFlags & 2)) {
+        if (pAction && pAction->GetActionType() == 6 && (pAction->ucFlags & 1) && !(pAction->ucFlags & 2)) {
             uint32_t uiAlias = pAction->uiAliasID;
             TESQuest* pQuest = pScene->pParentQuest;
             if (pQuest->TESQuest_GetAliasedRef(uiAlias) == pRef->TESObjectREFR_GetHandle()) {
@@ -3392,7 +3390,7 @@ public:
     virtual void VirtualSlot06();
     virtual void VirtualSlot07();
     virtual void VirtualSlot08();
-    virtual bool IsDisabled() const;
+    virtual bool QActionCanEnd() const;
 
     uint32_t uiActorID;
     uint16_t usIndex;
@@ -3446,7 +3444,7 @@ bool BGSScene::GetOnlyStartSceneActionActiveInPhase(BGSSceneActionStartScene* ap
     bool bOnlyAction = true;
     for (BGSSceneAction* action : ActionsA)
     {
-        if (action && action != apAction && !action->IsDisabled() && !(action->uiFlags & 2))
+        if (action && action != apAction && !action->QActionCanEnd() && !(action->uiFlags & 2))
         {
             if (apAction->usStartPhase == action->usStartPhase)
                 bOnlyAction = false;
@@ -3632,7 +3630,7 @@ public:
     virtual void Copy();
     virtual void QIsLooping();
     virtual void QFaceHeadTrackTarget();
-    virtual uint32_t GetType();
+    virtual uint32_t GetActionType();
 
     bool GetInPhaseRange(uint32_t auiPhase);
 
@@ -3715,7 +3713,7 @@ bool BGSScene::DisplayPlayerSpeechChallenge()
     uint32_t uiPhase = iCurrentActivePhase;
     for (BGSSceneAction* pAction : ActionsA)
     {
-        if (pAction && pAction->GetType() == 3)
+        if (pAction && pAction->GetActionType() == 3)
         {
             bool bFound = false;
             while (!bFound && uiPhase < PhasesA.size())
@@ -4020,7 +4018,7 @@ public:
     virtual void Unidentified5();
     virtual void Unidentified6();
     virtual void Unidentified7();
-    virtual ActionType GetType() const;
+    virtual ActionType GetActionType() const;
     virtual void Unidentified9();
     virtual void Unidentified10();
     virtual void Unidentified11();
@@ -4106,11 +4104,11 @@ void BGSScene::RestartAllCurrentPhaseActions()
             continue;
         if (stateFlags & BGSSceneAction::kComplete)
             continue;
-        if (action->GetType() == BGSSceneAction::kDialogue)
+        if (action->GetActionType() == BGSSceneAction::kDialogue)
             continue;
-        if (action->GetType() == BGSSceneAction::kPlayerDialogue)
+        if (action->GetActionType() == BGSSceneAction::kPlayerDialogue)
             continue;
-        if (action->GetType() == BGSSceneAction::kNPCResponseDialogue)
+        if (action->GetActionType() == BGSSceneAction::kNPCResponseDialogue)
             continue;
         action->StartAction(this);
     }
@@ -4928,26 +4926,26 @@ struct BGSScene_SetSoundForRadioActionFunctor
     uint64_t pSound;          // 0x10
     uint32_t iID;             // 0x18
 
-    int BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* item);
+    int BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* apAction);
 };
 
 BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(void* key, BSPointerHandle_TESObjectREFR* tmp);
 BSPointerHandle_TESObjectREFR* TESQuest_GetAliasedRef(void* source, BSPointerHandle_TESObjectREFR* out, int index);
 
-int BGSScene_SetSoundForRadioActionFunctor::BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* item)
+int BGSScene_SetSoundForRadioActionFunctor::BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* apAction)
 {
-    if (item && item->GetActionType() == 6 && (item->flags & 1) && !(item->flags & 2))
+    if (apAction && apAction->GetActionType() == 6 && (apAction->flags & 1) && !(apAction->flags & 2))
     {
         BSPointerHandle_TESObjectREFR tmp1;
         BSPointerHandle_TESObjectREFR tmp2;
-        int id = item->iActorID;
+        int id = apAction->iActorID;
         void* source = pParentScene->pParentQuest;
         BSPointerHandle_TESObjectREFR* a = TESObjectREFR_GetHandle(pRef, &tmp1);
         BSPointerHandle_TESObjectREFR* b = TESQuest_GetAliasedRef(source, &tmp2, id);
         if (b->iBits == a->iBits)
         {
-            item->position = pSound;
-            item->extra = iID;
+            apAction->position = pSound;
+            apAction->extra = iID;
         }
     }
     return BSContainer::Continue;
@@ -5100,21 +5098,21 @@ struct CalculateActorScenePackageFunctor
     BGSScene* pParentScene;
     ObjectReference* pActor;
 
-    uint32_t CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* entry);
+    uint32_t CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* apAction);
 };
 
-uint32_t CalculateActorScenePackageFunctor::CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* entry)
+uint32_t CalculateActorScenePackageFunctor::CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* apAction)
 {
-    if (entry && (entry->flags & 1))
+    if (apAction && (apAction->flags & 1))
     {
         uint32_t entryHandle;
-        TESQuest_GetAliasedRef(pParentScene->pParentQuest, &entryHandle, entry->iActorID);
+        TESQuest_GetAliasedRef(pParentScene->pParentQuest, &entryHandle, apAction->iActorID);
 
         uint32_t referenceHandle;
         if (entryHandle == *TESObjectREFR_GetHandle(pActor, &referenceHandle) &&
-            entry->dispatch->GetKind(entry) == 1)
+            apAction->dispatch->GetKind(apAction) == 1)
         {
-            BGSSceneActionPackage_CalculateCurrentScenePackage(entry, pParentScene, pActor);
+            BGSSceneActionPackage_CalculateCurrentScenePackage(apAction, pParentScene, pActor);
             return BSContainer::Stop;
         }
     }
@@ -9609,12 +9607,12 @@ void atexit_BGSScene_DialogueCameraDistanceOverrideMap() { BSTScatterTableBase_d
 }   // namespace ns_atexit_BGSScene_DialogueCameraDistanceOverrideMap
 
 // @f4 0x142b6dcf0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

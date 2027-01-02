@@ -486,17 +486,17 @@ extern void BSLookAtModifierUtils_GetBoneAngleOffsetFwd(const BSLookAtModifierBo
 
 void GetBoneLimitsFwd(const BSLookAtModifier &arModifierC, const hkaPose &arPoseC,
                    int aiBoneCountC, const BSLookAtModifierBoneData &arBoneC,
-                   float &upper, float &aFwdPlaneLimitNeg) {
+                   float &aFwdPlaneLimitPos, float &aFwdPlaneLimitNeg) {
   hkVector4f boneUpAxisMS;
   BSLookAtModifierBoneData_GetUpAxisMS(&arBoneC, arPoseC.getBoneModelSpace(arBoneC.m_index), boneUpAxisMS);
   float upAngle = arBoneC.m_limitAngleDegreesLeft * 0.01745329252f;
   float downAngle = arBoneC.m_limitAngleDegreesRight * 0.01745329252f;
   bool inverted = boneUpAxisMS(2) < 0;
-  upper = inverted ? downAngle : upAngle;
+  aFwdPlaneLimitPos = inverted ? downAngle : upAngle;
   aFwdPlaneLimitNeg = inverted ? upAngle : downAngle;
   if (arModifierC.m_clampAdditive) {
     if (arBoneC.m_currentOffsetFwd > 0)
-      upper = hkMath::max2(upper - hkMath::fabs(arBoneC.m_currentOffsetFwd), 0.0f);
+      aFwdPlaneLimitPos = hkMath::max2(aFwdPlaneLimitPos - hkMath::fabs(arBoneC.m_currentOffsetFwd), 0.0f);
     else if (arBoneC.m_currentOffsetFwd < 0)
       aFwdPlaneLimitNeg = hkMath::max2(aFwdPlaneLimitNeg - hkMath::fabs(arBoneC.m_currentOffsetFwd), 0.0f);
     float offset = 0;
@@ -505,7 +505,7 @@ void GetBoneLimitsFwd(const BSLookAtModifier &arModifierC, const hkaPose &arPose
       BSLookAtModifierUtils_GetBoneAngleOffsetFwd(arBoneC, arPoseC.getBoneModelSpace(arBoneC.m_index), parent,
                     arPoseC.getBoneModelSpace(parent.m_index), offset);
       if (offset > 0)
-        upper = hkMath::max2(upper - hkMath::fabs(offset), 0.0f);
+        aFwdPlaneLimitPos = hkMath::max2(aFwdPlaneLimitPos - hkMath::fabs(offset), 0.0f);
       else if (offset < 0)
         aFwdPlaneLimitNeg = hkMath::max2(aFwdPlaneLimitNeg - hkMath::fabs(offset), 0.0f);
     }

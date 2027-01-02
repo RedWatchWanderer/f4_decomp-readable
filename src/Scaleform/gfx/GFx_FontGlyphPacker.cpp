@@ -18,21 +18,21 @@ public:
 
 // A counted reference to such an object.
 struct InterfacePointer {
-    InterfacePointer& Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage(const InterfacePointer& source);
+    InterfacePointer& Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage(const InterfacePointer& src);
 
     RefCountedInterface* object;
 };
 
 // Assignment: takes a reference to the source's object, lets go of the old one, and returns this pointer.
-InterfacePointer& InterfacePointer::Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage(const InterfacePointer& source)
+InterfacePointer& InterfacePointer::Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage(const InterfacePointer& src)
 {
-    if (source.object) {
-        source.object->AddRef();
+    if (src.object) {
+        src.object->AddRef();
     }
     if (object) {
         object->Release();
     }
-    object = source.object;
+    object = src.object;
     return *this;
 }
 
@@ -941,7 +941,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* block);
+    virtual void Free(void* block);
 };
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
@@ -977,7 +977,7 @@ struct Scaleform_HashLH
                 if (mHash->entries[index].key != -2)
                     mHash->entries[index].key = -2;
             }
-            ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->unk60(mHash);
+            ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(mHash);
             mHash = 0;
         }
     }
@@ -1126,15 +1126,15 @@ extern "C" {
     bool Scaleform_GFx_IsEqualGeometry(void* param_rcx, void* param_rdx);
 }
 
-bool Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_operator_eq(void* param_rcx, void** param_rdx)
+bool Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_operator_eq(void* param_rcx, void** cmpWith)
 {
     void* ptr_rcx = *(void**)param_rcx;
-    void* ptr_rdx = *param_rdx;
+    void* ptr_rdx = *cmpWith;
 
     if (ptr_rcx == ptr_rdx)
     {
         void* arg_rcx = *(void**)((uint8_t*)param_rcx + 8);
-        void* arg_rdx = *(void**)((uint8_t*)param_rdx + 8);
+        void* arg_rdx = *(void**)((uint8_t*)cmpWith + 8);
 
         if (Scaleform_GFx_IsEqualGeometry(arg_rcx, arg_rdx))
         {
@@ -1225,13 +1225,13 @@ struct LocalData {
 void Scaleform_HashSetBase_add_FontGlyphPacker(void *object, void *sameObject, LocalData *local,
                    uint64_t hash);
 
-void Scaleform_Hash_Add_FontGlyphPacker(void *object, Input *input, void *data) {
+void Scaleform_Hash_Add_FontGlyphPacker(void *object, Input *key, void *value) {
   LocalData local;
-  local.pFirst = input;
-  local.pSecond = data;
-  uint64_t hash = input->Hash;
-  hash ^= input->pFont >> 6;
-  hash ^= input->pFont;
+  local.pFirst = key;
+  local.pSecond = value;
+  uint64_t hash = key->Hash;
+  hash ^= key->pFont >> 6;
+  hash ^= key->pFont;
   Scaleform_HashSetBase_add_FontGlyphPacker(object, object, &local, hash);
 }
 
@@ -2347,16 +2347,16 @@ struct GrowBuffer
 
 void Scaleform_ArrayDataBase_Reserve_FontGlyphPacker(GrowBuffer* buffer, void* context, unsigned long long newCapacity);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_FontGlyphPacker(GrowBuffer* buffer, void* context, unsigned long long count)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_FontGlyphPacker(GrowBuffer* buffer, void* pheapAddr, unsigned long long newSize)
 {
-    if (count < buffer->Size) {
-        if (count < (buffer->Policy >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_FontGlyphPacker(buffer, context, count);
+    if (newSize < buffer->Size) {
+        if (newSize < (buffer->Policy >> 1)) {
+            Scaleform_ArrayDataBase_Reserve_FontGlyphPacker(buffer, pheapAddr, newSize);
         }
-    } else if (count > buffer->Policy) {
-        Scaleform_ArrayDataBase_Reserve_FontGlyphPacker(buffer, context, count + (count >> 2));
+    } else if (newSize > buffer->Policy) {
+        Scaleform_ArrayDataBase_Reserve_FontGlyphPacker(buffer, pheapAddr, newSize + (newSize >> 2));
     }
-    buffer->Size = count;
+    buffer->Size = newSize;
 }
 
 // @f4 0x1423a0430  Scaleform/kernel/sf_arraypaged.h:394

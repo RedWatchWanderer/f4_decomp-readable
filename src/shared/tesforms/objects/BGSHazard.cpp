@@ -30,10 +30,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSHazard_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSHazard_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -47,25 +47,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSHazard_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSHazard_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSHazard_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSHazard_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1402ee3d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSHazard_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSHazard_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -181,25 +181,25 @@ struct Record {
 }
 
 // src: six leading words, four widened words and three trailing words in the stream.
-void BGSHazardData_LoadFrom(packed_record::Record* output, packed_record::Reader* reader) {
+void BGSHazardData_LoadFrom(packed_record::Record* output, packed_record::Reader* arStreamer) {
     uint32_t first = 0;
     uint32_t second = 0;
     uint32_t third = 0;
     uint32_t fourth = 0;
 
-    reader->ReadWord(&output->leading[0]);
-    reader->ReadWord(&output->leading[1]);
-    reader->ReadWord(&output->leading[2]);
-    reader->ReadWord(&output->leading[3]);
-    reader->ReadWord(&output->leading[4]);
-    reader->ReadWord(&output->leading[5]);
-    reader->ReadWord(&first);
-    reader->ReadWord(&second);
-    reader->ReadWord(&third);
-    reader->ReadWord(&fourth);
-    reader->ReadWord(&output->trailing[0]);
-    reader->ReadWord(&output->trailing[1]);
-    reader->ReadWord(&output->trailing[2]);
+    arStreamer->ReadWord(&output->leading[0]);
+    arStreamer->ReadWord(&output->leading[1]);
+    arStreamer->ReadWord(&output->leading[2]);
+    arStreamer->ReadWord(&output->leading[3]);
+    arStreamer->ReadWord(&output->leading[4]);
+    arStreamer->ReadWord(&output->leading[5]);
+    arStreamer->ReadWord(&first);
+    arStreamer->ReadWord(&second);
+    arStreamer->ReadWord(&third);
+    arStreamer->ReadWord(&fourth);
+    arStreamer->ReadWord(&output->trailing[0]);
+    arStreamer->ReadWord(&output->trailing[1]);
+    arStreamer->ReadWord(&output->trailing[2]);
 
     output->widened[0] = first;
     output->widened[1] = second;
@@ -274,6 +274,7 @@ class BaseFormComponent
 {
 public:
     virtual ~BaseFormComponent() throw() {}
+    virtual unsigned int GetFormComponentType() const;
     virtual void InitializeDataComponent();
 };
 
@@ -294,6 +295,7 @@ class TESFullName : public BaseFormComponent
 {
 public:
 
+    virtual void InitializeDataComponent();
     BSFixedStringCS fullName;
 };
 

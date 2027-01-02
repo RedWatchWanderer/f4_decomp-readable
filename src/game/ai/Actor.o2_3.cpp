@@ -369,7 +369,7 @@ public:
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetTarget();      // 0xc8
+    virtual void* IsbhkNPCollisionObject();      // 0xc8
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
     virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
@@ -412,7 +412,7 @@ int Node::BSVisit_TraverseScenegraphNPCollision_lambda_9f4591ff(Arg** visitor)
         bhkNPCollisionObject* c = m_spCollisionObject;
         if (c)
         {
-            if (c->GetTarget())
+            if (c->IsbhkNPCollisionObject())
                 c->Notify(*visitor);
         }
         Node* node = GetNode();
@@ -6529,11 +6529,11 @@ void SmallArray::BSTSmallArray_SpellItem_1_dtor()
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        uint32_t result3 = reinterpret_cast<IMovementPlayIdleResult*>(value1)->SelectIdleResultDecRef();
+    char* idleResult = *reinterpret_cast<char**>(self);
+    if (idleResult != 0) {
+        uint32_t result3 = reinterpret_cast<IMovementPlayIdleResult*>(idleResult)->SelectIdleResultDecRef();
         if (result3 == 0) {
-            delete reinterpret_cast<IMovementPlayIdleResult*>(value1);
+            delete reinterpret_cast<IMovementPlayIdleResult*>(idleResult);
         }
         return;
     }
@@ -7084,15 +7084,15 @@ extern void* BShkbAnimationGraph_GraphTypeName;
 
 UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 int AnimationSystemUtils_GetAnimCharacterFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetAnimCharacterFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* object)
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetAnimCharacterFunctor(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
-    if (object->pPtr)
+    if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(object->pPtr);
+        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
         if (typed->pData == BShkbAnimationGraph_GraphTypeName)
         {
-            result = AnimationSystemUtils_GetAnimCharacterFunctor_operator_call(owner->rFunctor, object->pPtr, typed);
+            result = AnimationSystemUtils_GetAnimCharacterFunctor_operator_call(owner->rFunctor, aspGraph->pPtr, typed);
         }
     }
     return result;
@@ -8451,9 +8451,9 @@ namespace ns_GetBestFoodItemFunctor_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GetBestFoodItemFunctor_operator_call(char* arg0, char* arItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arItem);
-    if (value1 != 0) {
-        uint8_t isMagicItem = reinterpret_cast<TESBoundObject*>(value1)->IsMagicItem();
+    char* object = *reinterpret_cast<char**>(arItem);
+    if (object != 0) {
+        uint8_t isMagicItem = reinterpret_cast<TESBoundObject*>(object)->IsMagicItem();
         if (isMagicItem != 0) {
             char* value4 = *reinterpret_cast<char**>(arItem);
             uint8_t result6 = (*reinterpret_cast<uint8_t (***)(char*)>(value4))[113](value4);
@@ -9561,7 +9561,7 @@ void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_Movemen
 
 // @f4 0x140de7c10
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageSetStaticPath {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -9571,7 +9571,7 @@ struct EventSink {
     EventSink* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageSetStaticPath(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageSetStaticPath(uint32_t flags)
 {
     vftable = ActorMovementMessageMap_IMessageHandlerWrapper_vftable;

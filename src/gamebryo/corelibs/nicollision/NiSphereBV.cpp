@@ -389,7 +389,7 @@ bool NiSphereBV::SphereSphereTestIntersect(float fTime, const NiBoundingVolume& 
 
 // @f4 0x141bf1d50
 namespace ns_NiSphereBV_scalar_deleting_dtor {
-// src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (NiSphereBV, vtable slot 2 is its scalar deleting destructor)
 class NiBoundingVolume
 {
 public:

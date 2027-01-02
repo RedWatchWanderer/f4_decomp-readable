@@ -40,10 +40,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TeleportData_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TeleportData_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -57,16 +57,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TeleportData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TeleportData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TeleportData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TeleportData_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -190,17 +190,17 @@ struct DoorTeleportData
 {
     TESObjectCELL* pTransitionCell;
     ReferenceHandle hLinkedDoor;
-    void GetLinkedDoorPtr(NiPointer_TESObjectREFR* result) const;
+    void GetLinkedDoorPtr(NiPointer_TESObjectREFR* arDoor) const;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, NiPointer_TESObjectREFR* reference);
 
-void DoorTeleportData::GetLinkedDoorPtr(NiPointer_TESObjectREFR* result) const
+void DoorTeleportData::GetLinkedDoorPtr(NiPointer_TESObjectREFR* arDoor) const
 {
     ReferenceHandle handle = this->hLinkedDoor;
     NiPointer_TESObjectREFR reference = { 0 };
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &reference);
-    result->CopyFrom(reference);
+    arDoor->CopyFrom(reference);
     reference.Release();
 }
 }   // namespace ns_DoorTeleportData_GetLinkedDoorPtr

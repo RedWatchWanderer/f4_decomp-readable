@@ -104,18 +104,18 @@ namespace
 class BSFurnitureMarkerNode : public NiExtraData
 {
 public:
-    void CopyMembers(BSFurnitureMarkerNode* apDest, NiCloningProcess& arCloning);
+    void CopyMembers(BSFurnitureMarkerNode* pDest, NiCloningProcess& aCloneData);
 
     MarkerArray<BSFurnitureMarker> MarkersA;   // 0x18
 };
 
 // Copies the extra data and appends this node's markers to the clone's.
 // src: PC_PDB_2019 0x141cc6860
-void BSFurnitureMarkerNode::CopyMembers(BSFurnitureMarkerNode* apDest, NiCloningProcess& arCloning)
+void BSFurnitureMarkerNode::CopyMembers(BSFurnitureMarkerNode* pDest, NiCloningProcess& aCloneData)
 {
-    NiExtraData::CopyMembers(apDest, arCloning);
+    NiExtraData::CopyMembers(pDest, aCloneData);
     const uint32_t uiCount = MarkersA.size;
-    MarkerArray<BSFurnitureMarker>& rDestMarkers = apDest->MarkersA;
+    MarkerArray<BSFurnitureMarker>& rDestMarkers = pDest->MarkersA;
     rDestMarkers.Reserve(rDestMarkers.size + uiCount);
     for (uint32_t i = 0; i < uiCount; ++i)
         rDestMarkers.Add(MarkersA[i]);

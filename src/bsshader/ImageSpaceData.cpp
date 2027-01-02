@@ -233,23 +233,23 @@ struct BlendState : BlendParameters
     float maximumWeight;
 };
 
-void ImageSpaceData_ApplyBaseModifier(BlendState& state, const BlendParameters& scale,
-                   const BlendParameters& offset, float amount)
+void ImageSpaceData_ApplyBaseModifier(BlendState& state, const BlendParameters& aMult,
+                   const BlendParameters& aAdd, float afStrength)
 {
     const unsigned int previousContext = etMemContextS;
     etMemContextS = 31;
 
     for (int i = 0; i < 9; ++i)
-        state.fHDRDataA[i] -= (state.fHDRDataA[i] - (state.fHDRDataA[i] * scale.fHDRDataA[i] + offset.fHDRDataA[i])) * amount;
+        state.fHDRDataA[i] -= (state.fHDRDataA[i] - (state.fHDRDataA[i] * aMult.fHDRDataA[i] + aAdd.fHDRDataA[i])) * afStrength;
     for (int i = 0; i < 3; ++i)
-        state.fCinematicDataA[i] -= (state.fCinematicDataA[i] - (state.fCinematicDataA[i] * scale.fCinematicDataA[i] + offset.fCinematicDataA[i])) * amount;
+        state.fCinematicDataA[i] -= (state.fCinematicDataA[i] - (state.fCinematicDataA[i] * aMult.fCinematicDataA[i] + aAdd.fCinematicDataA[i])) * afStrength;
 
-    if (scale.weight > state.maximumWeight)
-        state.maximumWeight = scale.weight;
-    const float falpha = scale.weight;
+    if (aMult.weight > state.maximumWeight)
+        state.maximumWeight = aMult.weight;
+    const float falpha = aMult.weight;
     state.weight += falpha;
     for (int i = 0; i < 3; ++i)
-        state.weightedColor[i] += falpha * scale.weightedColor[i];
+        state.weightedColor[i] += falpha * aMult.weightedColor[i];
 
     etMemContextS = previousContext;
 }

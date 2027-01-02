@@ -85,7 +85,7 @@ public:
     virtual void R012(); virtual void R013(); virtual void R014(); virtual void R015(); virtual void R016(); virtual void R017(); virtual void R018(); virtual void R019(); virtual void R020(); virtual void R021(); virtual void R022(); virtual void R023();
     virtual void R024(); virtual void R025(); virtual void R026(); virtual void R027(); virtual void R028(); virtual void R029(); virtual void R030(); virtual void R031(); virtual void R032(); virtual void R033(); virtual void R034(); virtual void R035();
     virtual void R036(); virtual void R037(); virtual void R038(); virtual void R039(); virtual void R040(); virtual void R041(); virtual void R042(); virtual void R043(); virtual void R044(); virtual void R045(); virtual void R046(); virtual void R047();
-    virtual bool IsUsable();
+    virtual bool IsMagicItem();
     virtual void R049(); virtual void R050(); virtual void R051(); virtual void R052(); virtual void R053(); virtual void R054(); virtual void R055(); virtual void R056(); virtual void R057(); virtual void R058(); virtual void R059(); virtual void R060();
     virtual void R061(); virtual void R062(); virtual void R063(); virtual void R064(); virtual void R065(); virtual void R066(); virtual void R067(); virtual void R068(); virtual void R069(); virtual void R070(); virtual void R071(); virtual void R072();
     virtual void R073(); virtual void R074(); virtual void R075(); virtual void R076(); virtual void R077(); virtual void R078(); virtual void R079(); virtual void R080(); virtual void R081(); virtual void R082(); virtual void R083(); virtual void R084();
@@ -115,7 +115,7 @@ public:
     virtual void R012(); virtual void R013(); virtual void R014(); virtual void R015(); virtual void R016(); virtual void R017(); virtual void R018(); virtual void R019(); virtual void R020(); virtual void R021(); virtual void R022(); virtual void R023();
     virtual void R024(); virtual void R025(); virtual void R026(); virtual void R027(); virtual void R028(); virtual void R029(); virtual void R030(); virtual void R031(); virtual void R032(); virtual void R033(); virtual void R034(); virtual void R035();
     virtual void R036(); virtual void R037(); virtual void R038(); virtual void R039(); virtual void R040(); virtual void R041(); virtual void R042(); virtual void R043(); virtual void R044(); virtual void R045(); virtual void R046(); virtual void R047();
-    virtual bool IsUsable();
+    virtual bool IsMagicItem();
     virtual void R049(); virtual void R050(); virtual void R051(); virtual void R052(); virtual void R053(); virtual void R054(); virtual void R055(); virtual void R056(); virtual void R057(); virtual void R058(); virtual void R059(); virtual void R060();
     virtual void R061(); virtual void R062(); virtual void R063(); virtual void R064(); virtual void R065(); virtual void R066(); virtual void R067(); virtual void R068(); virtual void R069(); virtual void R070(); virtual void R071(); virtual void R072();
     virtual void R073(); virtual void R074(); virtual void R075(); virtual void R076(); virtual void R077(); virtual void R078(); virtual void R079(); virtual void R080(); virtual void R081(); virtual void R082(); virtual void R083(); virtual void R084();
@@ -405,8 +405,6 @@ struct CoverVisitRef
     CoverVisit* arFunctor;
 };
 
-
-
 class ActionInput
 {
 public:
@@ -471,7 +469,6 @@ extern uint8_t* pLoadedReferenceCollection;
 extern float fAIUseMagicToleranceDegrees_uValue_str;
 extern float DEG_TO_RAD_BGSProcedureUseMagic;
 extern float fCombatAngleTolerance_uValue_str;
-
 
 void AIProcess_SetPickNewIdle(AIProcess* pProcess, bool reset);
 void AIProcess_SetDetectAlert(AIProcess* pProcess, bool reset);
@@ -584,7 +581,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 switch (PackageTarget_GetTargType(ptargetMagic)) {
                 case PTT_OBJECT: {
                     MagicItem* p = PackageTarget_GetTargObject(ptargetMagic);
-                    if (p && p->IsUsable())
+                    if (p && p->IsMagicItem())
                         item = p;
                     else
                         goto picked;
@@ -602,7 +599,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h, spRef);
                     if (spRef) {
                         TESObjectREFR* r = spRef;
-                        if (r->IsUsable())
+                        if (r->IsMagicItem())
                             item = r->baseObject;
                     }
                     break;
@@ -714,7 +711,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     }
                 }
                 MagicItem* found = findObj.pFoundObj;
-                if (found && found->IsUsable()) {
+                if (found && found->IsMagicItem()) {
                     pExecState->item = found;
                 } else {
                     int ereason = MagicSystem::NOCAST_OK;
@@ -1018,7 +1015,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-
 // Struct name is a guess: one slot of the handle table.
 struct HandleEntry
 {
@@ -1215,53 +1211,3 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_GetObjectbyPackObjTypeFunctor
-
-// @f4 0x14070eae0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureUseMagic : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureUseMagic();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Create()
-{
-    return new BGSProcedureUseMagic();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Create

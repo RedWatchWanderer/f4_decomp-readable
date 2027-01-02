@@ -31,7 +31,7 @@ public:
   void *MHeap;
   char runtime[0x70];
   bool HandleException;
-  void ThrowUninitializedError(const Error &);
+  void ThrowTypeError(const Error &);
 };
 class Object;
 template <class T> static inline bool flag(T flags, unsigned n) {
@@ -98,7 +98,7 @@ bool ArrayBase::Some(const Value &callback, const Value &thisObject,
   int kind = callback.kind();
   if (kind <= 4 || static_cast<unsigned>(kind - 8) <= 3) {
     VM &machine = *VMRef;
-    machine.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, machine));
+    machine.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, machine));
     return false;
   }
   Value _this(!thisObject.nullish() ? thisObject : callback);

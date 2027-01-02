@@ -2326,13 +2326,13 @@ public:
 extern NiMemManager* __restrict NiMemManager_ms_pkMemManager;
 
 // Allocates memory through the Gamebryo allocator (at least one byte, 8-byte aligned).  src: modding community (CommonLibF4 + Address Library)
-void* NiMalloc(size_t size)
+void* NiMalloc(size_t stSizeInBytes)
 {
     size_t alignment = 8;
-    if (!size) {
-        size = 1;
+    if (!stSizeInBytes) {
+        stSizeInBytes = 1;
     }
-    size_t bytes = size;
+    size_t bytes = stSizeInBytes;
     return NiMemManager_ms_pkMemManager->m_pkAllocator->Allocate(bytes, alignment, NI_MALLOC, false, 0, -1, 0);
 }
 }   // namespace ns_NiMalloc
@@ -2347,10 +2347,10 @@ public:
 
 extern uint64_t NiMemManager_ms_pkMemManager;
 
-uint64_t NiAlignedMalloc(uint64_t arg1, uint64_t arg2)
+uint64_t NiAlignedMalloc(uint64_t stSizeInBytes, uint64_t stAlignment)
 {
-    uint64_t outputValue1 = arg2;
-    uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
+    uint64_t outputValue1 = stAlignment;
+    uint64_t outputValue2 = (stSizeInBytes == 0) ? static_cast<uint64_t>(1) : stSizeInBytes;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(NiMemManager_ms_pkMemManager);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->Allocate(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
@@ -2383,16 +2383,16 @@ extern NiMemManager* NiMemManager_ms_pkMemManager;
 
 void* NiMalloc(size_t a_size);
 
-void* _NiRealloc(void* pvMem, size_t a_size)
+void* _NiRealloc(void* pvMem, size_t stSizeInBytes)
 {
-	if (a_size == 0 && pvMem) {
+	if (stSizeInBytes == 0 && pvMem) {
 		NiMemManager_ms_pkMemManager->allocator->Deallocate(pvMem, kNiMemEvent_Free, static_cast<size_t>(-1));
 		return 0;
 	}
 	if (!pvMem)
-		return NiMalloc(a_size);
+		return NiMalloc(stSizeInBytes);
 	{
-		size_t size = a_size;
+		size_t size = stSizeInBytes;
 		NiAllocator* allocator = NiMemManager_ms_pkMemManager->allocator;
 		size_t alignment = 8;
 		return allocator->Reallocate(pvMem, size, alignment, kNiMemEvent_Reallocate, false, static_cast<size_t>(-1), 0, -1, 0);
@@ -2527,10 +2527,10 @@ public:
 
 extern uint64_t NiMemManager_ms_pkMemManager;
 
-uint64_t NiExternalAlignedMalloc(uint64_t arg1, uint64_t arg2)
+uint64_t NiExternalAlignedMalloc(uint64_t stSizeInBytes, uint64_t stAlignment)
 {
-    uint64_t outputValue1 = arg2;
-    uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
+    uint64_t outputValue1 = stAlignment;
+    uint64_t outputValue2 = (stSizeInBytes == 0) ? static_cast<uint64_t>(1) : stSizeInBytes;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(NiMemManager_ms_pkMemManager);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->AllocateExternal(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xd), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
@@ -2566,8 +2566,8 @@ public:
     virtual void* Allocate(size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
                            bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int iLine,
                            const char* pcFunction) = 0;
-    virtual void Deallocate(void* pvMemory, NiMemEventType eEventType, size_t stSizeInBytes) = 0;
-    virtual void* Reallocate(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
+    virtual void DeallocateExternal(void* pvMemory, NiMemEventType eEventType, size_t stSizeInBytes) = 0;
+    virtual void* ReallocateExternal(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
                              bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent, const char* pcFile,
                              int iLine, const char* pcFunction) = 0;
 };
@@ -2577,14 +2577,14 @@ public:
     static NiMemManager* GetMemManager();
 
     void Deallocate(void* pvMem, NiMemEventType eEventType, size_t stSizeInBytes = NI_MEM_DEALLOC_SIZE_DEFAULT) {
-        m_pkAllocator->Deallocate(pvMem, eEventType, stSizeInBytes);
+        m_pkAllocator->DeallocateExternal(pvMem, eEventType, stSizeInBytes);
     }
 
     void* Reallocate(void* pvMem, size_t stSizeInBytes, size_t stAlignment, NiMemEventType eEventType,
                      bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent,
                      const char* pcFile = NI_MEM_FILE_DEFAULT, int iLine = NI_MEM_LINE_DEFAULT,
                      const char* pcFunction = NI_MEM_FUNCTION_DEFAULT) {
-        return m_pkAllocator->Reallocate(pvMem, stSizeInBytes, stAlignment, eEventType,
+        return m_pkAllocator->ReallocateExternal(pvMem, stSizeInBytes, stAlignment, eEventType,
                                          bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcFile, iLine, pcFunction);
     }
 
@@ -2648,10 +2648,10 @@ public:
     virtual void* Reallocate(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment,
         NiMemEventType eEventType, bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent,
         const char* pcFile, int iLine, const char* pcFunction);
-    virtual void* ExternalAllocate(size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
+    virtual void* AllocateExternal(size_t& stSizeInBytes, size_t& stAlignment, NiMemEventType eEventType,
         bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int iLine, const char* pcFunction);
-    virtual void ExternalDeallocate(void* pvMemory, NiMemEventType eEventType, size_t stSizeInBytes);
-    virtual void* ExternalReallocate(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment,
+    virtual void DeallocateExternal(void* pvMemory, NiMemEventType eEventType, size_t stSizeInBytes);
+    virtual void* ReallocateExternal(void* pvMemory, size_t& stSizeInBytes, size_t& stAlignment,
         NiMemEventType eEventType, bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent,
         const char* pcFile, int iLine, const char* pcFunction);
 };
@@ -2666,7 +2666,7 @@ public:
     {
         if (stSizeInBytes == 0)
             stSizeInBytes = 1;
-        return m_pkAllocator->ExternalAllocate(stSizeInBytes, stAlignment, eEventType,
+        return m_pkAllocator->AllocateExternal(stSizeInBytes, stAlignment, eEventType,
             bProvideAccurateSizeOnDeallocate, pcFile, iLine, pcFunction);
     }
 
@@ -2674,7 +2674,7 @@ public:
         bool bProvideAccurateSizeOnDeallocate, size_t stSizeCurrent, const char* pcFile, int iLine,
         const char* pcFunction)
     {
-        return m_pkAllocator->ExternalReallocate(pvMemory, stSizeInBytes, stAlignment, eEventType,
+        return m_pkAllocator->ReallocateExternal(pvMemory, stSizeInBytes, stAlignment, eEventType,
             bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcFile, iLine, pcFunction);
     }
 
@@ -2696,7 +2696,7 @@ inline void* NiExternalAlignedMalloc(size_t stSizeInBytes, size_t stAlignment)
 
 inline void NiExternalAlignedFree(void* pvMemory)
 {
-    NiMemManager::GetMemManager().m_pkAllocator->ExternalDeallocate(pvMemory, NI_EXTERNAL_ALIGNEDFREE,
+    NiMemManager::GetMemManager().m_pkAllocator->DeallocateExternal(pvMemory, NI_EXTERNAL_ALIGNEDFREE,
         (size_t)-1);
 }
 
@@ -2797,7 +2797,7 @@ public:
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void Forward(void* const& first, void* const& second, void* third, bool flag, void* fifth, uint32_t sixth,
+    virtual void AllocateExternal(void* const& first, void* const& second, void* third, bool flag, void* fifth, uint32_t sixth,
                          void* seventh);
 };
 
@@ -2809,7 +2809,7 @@ struct NiMemManager {
 void NiMemManager_AllocateExternal(NiMemManager* wrapper, void* stSizeInBytes, void* stAlignment, void* eEventType, bool bProvideAccurateSizeOnDeallocate, void* pcSourceFile,
                    uint32_t iSourceLine, void* pcFunction)
 {
-    wrapper->m_pkAllocator->Forward(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcSourceFile, iSourceLine, pcFunction);
+    wrapper->m_pkAllocator->AllocateExternal(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcSourceFile, iSourceLine, pcFunction);
 }
 
 // @f4 0x141b3dd30  gamebryo/corelibs/nisystem/NiMemManager.inl:51

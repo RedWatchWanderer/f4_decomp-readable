@@ -72,9 +72,9 @@ struct Elem {
 };
 
 // Allocates an array of 16-byte elements initialized to -1.0f using MemoryManager.
-Elem* NiBezFloatKey_CreateArray(uint32_t count)
+Elem* NiBezFloatKey_CreateArray(uint32_t uiNumKeys)
 {
-    return new Elem[count];
+    return new Elem[uiNumKeys];
 }
 
 // @f4 0x141c4b0d0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:92

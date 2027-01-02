@@ -79,7 +79,7 @@ hkxAnimatedFloat* hkxAnimatedFloat_ctor(hkxAnimatedFloat* apArg1)
 
 // @f4 0x141ab93a0
 namespace ns_hkxAnimatedFloat_dtor {
-// addr: 0x1415d86a0
+// addr: 0x141ab93a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
 class hkMemoryAllocator {

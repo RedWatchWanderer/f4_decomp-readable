@@ -789,14 +789,14 @@ extern unsigned char ProjectilePowerStrFloat[];
 unsigned char BShkbAnimationGraph_SetVariableImpl_float(BShkbAnimationGraph*, __int64, float);
 void BShkbAnimationGraph_SetVariableImpl_int(BShkbAnimationGraph*, __int64, int);
 
-unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, layout::BSTSmartPointer_BShkbAnimationGraph* obj2)
+unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, layout::BSTSmartPointer_BShkbAnimationGraph* aspNewGraph)
 {
     __int64 particles;
     float f;
     float f2;
     float f3;
     float f4;
-    BShkbAnimationGraph_SetVariableImpl_int(obj2->pPtr, (__int64)ProjectilePowerStr, (int)*(float *)&((fields::Projectile *)obj)->eCastingSource);
+    BShkbAnimationGraph_SetVariableImpl_int(aspNewGraph->pPtr, (__int64)ProjectilePowerStr, (int)*(float *)&((fields::Projectile *)obj)->eCastingSource);
     __int64 ptr = *(__int64 *)&((fields::Projectile *)obj)->spMuzzleFlashArt_m_pObject;
     if (ptr != 0) {
         particles = *(__int64 *)&((fields::Projectile *)obj)->pParticles;
@@ -819,7 +819,7 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, layout::
     }
     f3 = *(float *)&((fields::Projectile *)obj)->eCastingSource;
     done2:
-    BShkbAnimationGraph_SetVariableImpl_float(obj2->pPtr, (__int64)ProjectilePowerStrFloat, f3);
+    BShkbAnimationGraph_SetVariableImpl_float(aspNewGraph->pPtr, (__int64)ProjectilePowerStrFloat, f3);
     return 1;
 }
 
@@ -1037,26 +1037,26 @@ struct Projectile {
     char impactData[0xd4];
     unsigned __int64 uiFlags;
     bool adjustsElevation() const { return ((uiFlags >> 6) & 1) != 0; }
-    void Sync3DWithReference(bool rotate, bool elevate, NiAVObject* node);
+    void Sync3DWithReference(bool abSyncRotation, bool abDoArcReorientation, NiAVObject* ap3D);
 };
 extern const float NI_HALF_PI_Projectile;
-void Projectile::Sync3DWithReference(bool abSyncRotation, bool abDoArcReorientation, NiAVObject* node) {
-    if (!node) node = methods->getNode(this);
-    if (node) {
-        node->m_kLocal_m_Translate = position;
+void Projectile::Sync3DWithReference(bool abSyncRotation, bool abDoArcReorientation, NiAVObject* ap3D) {
+    if (!ap3D) ap3D = methods->getNode(this);
+    if (ap3D) {
+        ap3D->m_kLocal_m_Translate = position;
         if (abSyncRotation) {
             NiTransform rot;
             rot.NiMatrix3_FromEulerAnglesZXY(angles.z, angles.x, angles.y);
-            node->m_kLocal = rot;
+            ap3D->m_kLocal = rot;
         }
         if (abDoArcReorientation && adjustsElevation()) {
-            NiTransform rot = node->m_kLocal;
+            NiTransform rot = ap3D->m_kLocal;
             float fz, pitch, fy;
             rot.NiMatrix3_ToEulerAnglesZXY(fz, pitch, fy);
             float sine = MovementDirection.z;
             pitch = -(sine > -1.0f ? (sine < 1.0f ? asinf(sine) : NI_HALF_PI_Projectile) : -NI_HALF_PI_Projectile);
             rot.NiMatrix3_FromEulerAnglesZXY(fz, pitch, fy);
-            node->m_kLocal = rot;
+            ap3D->m_kLocal = rot;
         }
     }
 }

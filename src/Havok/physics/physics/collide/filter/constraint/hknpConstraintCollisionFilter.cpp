@@ -45,19 +45,19 @@ hknpConstraintCollisionFilter* hknpConstraintCollisionFilter_ctor_hknpCollisionF
 
 // @f4 0x14176a8f0  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:22
 namespace ns_hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const hknpConstraintCollisionFilter_vftable[];
 
-struct CombatInventoryItem {
+struct hknpConstraintCollisionFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag();
+    hknpConstraintCollisionFilter* hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag();
 };
 // Base class constructor.
-void hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag(CombatInventoryItem* item);
+void hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag(hknpConstraintCollisionFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag()
+// Constructor.
+hknpConstraintCollisionFilter* hknpConstraintCollisionFilter::hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag()
 {
     hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag(this);
     vftable = hknpConstraintCollisionFilter_vftable;
@@ -668,12 +668,12 @@ template void hkSignal2<hknpWorld*, hknpConstraintId>::MemberSlot<hknpConstraint
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpConstraintCollisionFilter
 
 // @f4 0x14176b070  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }

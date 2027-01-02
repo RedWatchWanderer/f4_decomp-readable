@@ -187,8 +187,8 @@ AutoRegisterCreator *__fastcall AutoRegisterCreator_ctor_MovementHandlerAgentAng
 
 // @f4 0x14252fba0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentLargeDeltaLoadScrapper, MovementAgent>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentLargeDeltaLoadScrapper[];
 
@@ -202,14 +202,14 @@ FactoryManager14252fba0* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<MovementHandlerAgentLargeDeltaLoadScrapper, ...>.
 struct AutoRegisterCreator14252fba0 {
     const void* const* vftable;
 
     AutoRegisterCreator14252fba0* AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `arIdentifier`.
 AutoRegisterCreator14252fba0* AutoRegisterCreator14252fba0::AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
@@ -222,8 +222,8 @@ AutoRegisterCreator14252fba0* AutoRegisterCreator14252fba0::AutoRegisterCreator_
 
 // @f4 0x14252fbf0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentTranslationControllerLoadScrapper, MovementAgent>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentTranslationControllerLoadScrapper[];
 
@@ -237,14 +237,14 @@ FactoryManager14252fbf0* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<MovementHandlerAgentTranslationControllerLoadScrapper, ...>.
 struct AutoRegisterCreator14252fbf0 {
     const void* const* vftable;
 
     AutoRegisterCreator14252fbf0* AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `arIdentifier`.
 AutoRegisterCreator14252fbf0* AutoRegisterCreator14252fbf0::AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;

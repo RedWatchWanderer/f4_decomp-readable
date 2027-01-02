@@ -7,36 +7,36 @@
 #include "types/hkMeshBoneIndexMapping.h"
 
 // @f4 0x141ffe7c0  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:32
-int hkMeshPrimitiveUtil_calculateNumIndices(int kind, int value)
+int hkMeshPrimitiveUtil_calculateNumIndices(int type, int numPrims)
 {
-    switch (kind)
+    switch (type)
     {
     case 1:
-        return value;
+        return numPrims;
     case 2:
-        return value + value;
+        return numPrims + numPrims;
     case 3:
-        return value + value * 2;
+        return numPrims + numPrims * 2;
     case 4:
-        return value + 2;
+        return numPrims + 2;
     default:
         return 0;
     }
 }
 
 // @f4 0x141ffe7f0  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:47
-int32_t hkMeshPrimitiveUtil_calculateNumPrimitives(uint32_t op, int32_t value)
+int32_t hkMeshPrimitiveUtil_calculateNumPrimitives(uint32_t type, int32_t numIndices)
 {
-    switch (op)
+    switch (type)
     {
     case 1:
-        return value;
+        return numIndices;
     case 2:
-        return value / 2;
+        return numIndices / 2;
     case 3:
-        return value / 3;
+        return numIndices / 3;
     case 4:
-        return value - 2;
+        return numIndices - 2;
     default:
         return 0;
     }
@@ -104,7 +104,7 @@ public:
 class hkMeshPrimitiveUtil
 {
 public:
-    static void appendTriangleIndices(hkMeshSection::PrimitiveType type, int numIndices, int indexBase, hkArrayBase<hkUint16>& indicesOut, hkMemoryAllocator& alloc);
+    static void appendTriangleIndices(hkMeshSection::PrimitiveType primType, int numVertices, int indexBase, hkArrayBase<hkUint16>& indicesOut, hkMemoryAllocator& a);
     static void appendTriangleIndices16(hkMeshSection::PrimitiveType type, const hkUint16* srcIndices, int numIndices, int indexBase, hkArray<hkUint16>& indicesOut);
     static void appendTriangleIndices32(hkMeshSection::PrimitiveType type, const hkUint32* srcIndices, int numIndices, int indexBase, hkArray<hkUint32>& indicesOut);
     static void appendTriangleIndices(hkMeshSection::PrimitiveType type, int numIndices, int indexBase, hkArray<hkUint32>& indicesOut);
@@ -215,7 +215,7 @@ public:
     static void appendTriangleIndices(hkMeshSection::PrimitiveType type, int numIndices, int indexBase, hkArrayBase<hkUint16>& indicesOut, hkMemoryAllocator& alloc);
     static void appendTriangleIndices16(hkMeshSection::PrimitiveType type, const hkUint16* srcIndices, int numIndices, int indexBase, hkArray<hkUint16>& indicesOut);
     static void appendTriangleIndices32(hkMeshSection::PrimitiveType type, const hkUint32* srcIndices, int numIndices, int indexBase, hkArray<hkUint32>& indicesOut);
-    static void appendTriangleIndices(hkMeshSection::PrimitiveType type, int numIndices, int indexBase, hkArray<hkUint32>& indicesOut);
+    static void appendTriangleIndices(hkMeshSection::PrimitiveType primType, int numVertices, int indexBase, hkArray<hkUint32>& indicesOut);
     static void appendTriangleIndices(const hkMeshSection& section, hkArray<hkUint32>& indicesOut);
 };
 
@@ -509,12 +509,12 @@ struct Object
 
 void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection(void*, void*);
 
-void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshShape(Object* apArg1, void* apArg2, void* apArg3)
+void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshShape(Object* shape, void* sectionIndex, void* indicesOut)
 {
     unsigned char tmp[64];
-    apArg1->lockSection(apArg2, 1, tmp);
-    hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection(tmp, apArg3);
-    apArg1->unlockSection(tmp);
+    shape->lockSection(sectionIndex, 1, tmp);
+    hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshSection(tmp, indicesOut);
+    shape->unlockSection(tmp);
 }
 
 // @f4 0x141fff390  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:432

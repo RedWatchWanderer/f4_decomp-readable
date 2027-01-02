@@ -211,7 +211,7 @@ public:
     virtual void FinishMoveImpl();
     virtual void CheckSupportImpl();
     virtual void SetWorldImpl();
-    virtual bhkWorld* GetbhkWorld() const;   // 200  src: reasoned
+    virtual bhkWorld* GetWorldImpl() const;   // 200  src: reasoned
 
     hknpShape* GetShape() const;
 
@@ -244,7 +244,7 @@ public:
 unsigned int bhkCharRigidBodyController::filterContactPoint(hknpCharacterRigidBody* apCharacterRB, hknpCharacterRigidBody::ContactPointInfo& arContactInOut)
 {
     bool bkeepContact = true;
-    hknpBSWorld* pworld = GetbhkWorld()->m_pWorld;
+    hknpBSWorld* pworld = GetWorldImpl()->m_pWorld;
     const int iBodyIndex = arContactInOut.m_otherBodyId.m_serialAndIndex;
     pworld->m_threadSafetyCheck.acquireReadAccess();
     const hknpBody& rOtherBody = pworld->m_bodies[iBodyIndex];
@@ -253,7 +253,7 @@ unsigned int bhkCharRigidBodyController::filterContactPoint(hknpCharacterRigidBo
     hknpBSCharacterRigidBody* pCharRB = static_cast<hknpBSCharacterRigidBody*>(apCharacterRB);
     const bool otherBodyIsCharController = (rOtherBody.m_collisionFilterInfo & 0x7f) == 30;
     const bool bSkipContactFilter = (iFlags >> 17) & 1;
-    if (!bSkipContactFilter && GetbhkWorld()->IsCharacterRegisteredForNextUpdate(*this))
+    if (!bSkipContactFilter && GetWorldImpl()->IsCharacterRegisteredForNextUpdate(*this))
     {
         const bool bIgnoreCharacters = (iFlags >> 27) & 1;
         if (bIgnoreCharacters)

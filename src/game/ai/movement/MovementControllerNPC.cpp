@@ -299,7 +299,7 @@ static void clearAgents(AgentArray *agents) {
 }
 struct MovementControllerNPC {
   virtual void close() = 0;
-  virtual void registerInterface(const InterfaceID &, MovementInterface *) = 0;
+  virtual void RegisterInterface(const InterfaceID &, MovementInterface *) = 0;
   virtual void removeInterface(const InterfaceID &) = 0;
   virtual MovementInterface *findInterface(const InterfaceID &) = 0;
   char state[0x118];
@@ -314,19 +314,19 @@ struct MovementControllerNPC {
 void MovementControllerNPC::Init() {
   ThreadContext context(76);
   if (!findInterface(MovementManager_CurrentMovementStateInterfaceName))
-    registerInterface(MovementManager_CurrentMovementStateInterfaceName, owner ? &owner->motion : 0);
+    RegisterInterface(MovementManager_CurrentMovementStateInterfaceName, owner ? &owner->motion : 0);
   if (!findInterface(IMovementSelectIdle_TypeString))
-    registerInterface(IMovementSelectIdle_TypeString, &idle);
+    RegisterInterface(IMovementSelectIdle_TypeString, &idle);
   if (!findInterface(IMovementDirectControl_TypeString))
-    registerInterface(IMovementDirectControl_TypeString, &direct);
+    RegisterInterface(IMovementDirectControl_TypeString, &direct);
   if (!findInterface(IMovementPlannerDirectControl_TypeString))
-    registerInterface(IMovementPlannerDirectControl_TypeString, &planner);
+    RegisterInterface(IMovementPlannerDirectControl_TypeString, &planner);
   if (!findInterface(IMovementMotionDrivenControl_TypeString))
-    registerInterface(IMovementMotionDrivenControl_TypeString, &motion);
+    RegisterInterface(IMovementMotionDrivenControl_TypeString, &motion);
   if (!findInterface(IMovementMessageInterface_TypeString))
-    registerInterface(IMovementMessageInterface_TypeString, &message);
+    RegisterInterface(IMovementMessageInterface_TypeString, &message);
   if (!findInterface(IMovementQueryAnimDeltas_TypeString))
-    registerInterface(IMovementQueryAnimDeltas_TypeString, &animation);
+    RegisterInterface(IMovementQueryAnimDeltas_TypeString, &animation);
   MovementControllerAI_Init();
   LockGuard guard(lock);
   clearAgents(&agents);
@@ -463,9 +463,9 @@ struct InteractionData {
 struct ISelectIdleFilter {
   virtual ~ISelectIdleFilter();
   virtual const IdleResultMovementData *Select(const BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32> &) = 0;
-  virtual bool RequireTweenability() const = 0;
+  virtual bool QTweenabilityRequired() const = 0;
   bool Tweenable() const throw() {
-    bool value = RequireTweenability();
+    bool value = QTweenabilityRequired();
     return value;
   }
   const IdleResultMovementData *Choose(const BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32> &arena) throw() {
@@ -794,8 +794,8 @@ struct MovementControllerNPC
 {
     virtual void vf0();
     virtual void RegisterInterface();
-    virtual void vf2();
-    virtual IMovementSetSprinting* vf3(void*);
+    virtual IMovementSetSprinting* GetInterface(void*);
+    virtual const IMovementInterface * GetInterface(const BSFixedString &) const;
     void SetCrippled(bool apArg2);
 };
 
@@ -821,7 +821,7 @@ void MovementControllerNPC::SetCrippled(bool abCrippled)
         BSFixedString_ctor_char(IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
         atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString);
     }
-    IMovementSetSprinting* psetSprinting = vf3(IMovementSetSprinting_QClassType_typeString);
+    IMovementSetSprinting* psetSprinting = GetInterface(IMovementSetSprinting_QClassType_typeString);
     if (psetSprinting != 0)
     {
         psetSprinting->SetCrippled(abCrippled);
@@ -925,9 +925,9 @@ extern const RefreshKey* BSTSingletonExplicit_pInstanceS_LoadedSetForLowActorWit
 struct RefreshableObject {  // src: reasoned name, checks its state and dispatches a refresh
     virtual void Reserved0();
     virtual void RegisterInterface();
-    virtual void Reserved2();
-    virtual void* FindEntry(const RefreshKey* key);
-    virtual void RefreshEntry(const RefreshKey* key);
+    virtual void* GetInterface(const RefreshKey* key);
+    virtual const IMovementInterface * GetInterface(const BSFixedString &) const;
+    virtual void UnregisterInterface(const RefreshKey* key);
 
     void RefreshState();  // src: reasoned name, updates the entry and dispatches the refresh
 
@@ -957,8 +957,8 @@ void RefreshableObject::RefreshState()
     if (MovementControllerAI_LoadSet(this, key)) {
         flags.bSetLoaded = true;
         flags.bFullSetLoaded = false;
-        if (FindEntry(&IMovementPlayerControls_TypeString)) {
-            RefreshEntry(&IMovementPlayerControls_TypeString);
+        if (GetInterface(&IMovementPlayerControls_TypeString)) {
+            UnregisterInterface(&IMovementPlayerControls_TypeString);
         }
     }
 
@@ -1948,7 +1948,7 @@ class IMovementStateHandler
 {
 public:
     virtual ~IMovementStateHandler();
-    virtual void Update();
+    virtual void SetPlannerDirectControl();
     void MovementControllerNPC_SetTargetAngle(MovementState* state);
 };
 
@@ -1968,7 +1968,7 @@ class MovementControllerNPCObject : public MovementControllerNPC, public IMoveme
 // Updates, then hands the state to the controller's agent for this key, if it has one.
 void IMovementStateHandler::MovementControllerNPC_SetTargetAngle(MovementState* arAngle)
 {
-    Update();
+    SetPlannerDirectControl();
     NiPointer<MovementAgent> spplannerDirectControl;
     AgentKey* key = MovementPlannerAgentDirectControl_QClassAgentType();
     if (MovementControllerAI_GetMovementAgent(static_cast<MovementControllerNPCObject*>(this), key, &spplannerDirectControl))
@@ -2153,8 +2153,8 @@ class MovementControllerAI
 public:
     virtual void unk00();
     virtual void RegisterInterface();
-    virtual void unk10();
-    virtual IMovementSetState* GetRegisteredState(const BSFixedString& name);
+    virtual IMovementSetState* GetInterface(const BSFixedString& name);
+    virtual const IMovementInterface * GetInterface(const BSFixedString &) const;
     bool ActivateSet(const MovementControllerActiveSetDescription& aSet);
 
 private:
@@ -2186,7 +2186,7 @@ extern MovementControllerActiveSetDescription* BSTSingletonExplicit_pInstanceS_A
 // set took over.
 void MovementControllerNPC::DoSetAnimationDriven()
 {
-    IMovementSetState* pState = GetRegisteredState(IMovementQueryTweener_TypeString);
+    IMovementSetState* pState = GetInterface(IMovementQueryTweener_TypeString);
 
     bool useFixedDeltaTweener = false;
     bool useUpdateFaceTarget = false;
@@ -2211,7 +2211,7 @@ void MovementControllerNPC::DoSetAnimationDriven()
     {
         eMovementType = ::MovementControllerNPC::MT_ANIMATION;
 
-        IMovementSetState* pOther = GetRegisteredState(IMovementSetTweener_TypeString);
+        IMovementSetState* pOther = GetInterface(IMovementSetTweener_TypeString);
         if (pOther)
             pOther->unk18();
     }
@@ -2702,8 +2702,6 @@ namespace ns_MovementControllerNPC_GetActionForPathingIdleType {
 class MovementControllerNPC;
 struct Object;
 struct Object2;
-
-struct Object;
 
 struct Object2
 {
@@ -3635,7 +3633,7 @@ struct MovementControllerNPC
     std::aligned_storage<0x48, 8>::type queryState;
     ActorState* actor;
 
-    bool MovementControllerNPC_GetGraphRotationDelta(NiPoint3& position);
+    bool MovementControllerNPC_GetGraphRotationDelta(NiPoint3& arOutRotationDelta);
 };
 
 extern NiPoint3 NiPoint3_ZERO;
@@ -4758,7 +4756,7 @@ extern "C" void MovementControllerAI_GetInterface_IMovementSetSprinting_Movement
 // @f4 0x140f2c630  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_MovementMessage(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_MovementMessage(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* self, VisitFn aFunctor, bool abFreeMemory)
 {
     layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* base = self;
     uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
@@ -4767,12 +4765,12 @@ void BSTScatterTableBase_KillTable_MovementMessage(layout::BSTScatterTableBase_u
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             base->uiSize = 0;
             base->pTable = nullptr;
         }
@@ -4877,11 +4875,11 @@ struct BSTArray
 class BSPathingStreamRead
 {
 public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(uint32_t* value);   // reads a 32-bit value
+    virtual void DoRead(uint32_t* value);   // reads a 32-bit value
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual bool DoRead(float &) = 0;
+    virtual bool DoRead(BSFixedString &) = 0;
 
     bool BSPathingStreamRead_Read_MovementMessage(BSTArray& array);
     void BSTPathingFactoryManager_Read_MovementMessage(Element* element);       // reads one element
@@ -4890,7 +4888,7 @@ public:
 bool BSPathingStreamRead::BSPathingStreamRead_Read_MovementMessage(BSTArray& arRetVal)
 {
     uint32_t count;
-    unknown020(&count);
+    DoRead(&count);
     arRetVal.BSTArray_SetSize_BSTSmartPointer_MovementMessage(count);
     for (uint32_t i = 0; i < count; ++i)
         BSTPathingFactoryManager_Read_MovementMessage(&arRetVal.pBuffer[i]);
@@ -6258,15 +6256,15 @@ struct CountedArray {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_BSTSmartPointer_MovementMessage(CountedArray* array, Counted** value) {
+uint32_t BSTArray_Add_BSTSmartPointer_MovementMessage(CountedArray* array, Counted** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xFFFFFFFF) {
         Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
-            *slot = *value;
-            if (*value) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*value)->uiRefCount));
+            *slot = *aValue;
+            if (*aValue) {
+                _InterlockedIncrement(reinterpret_cast<long*>(&(*aValue)->uiRefCount));
             }
         }
     }
@@ -7352,13 +7350,13 @@ int MovementControllerAI::QArbiterCount() const
 namespace ns_IMovementDirectControl_QClassType {
 extern char IMovementDirectControl_TypeString;
 
-class BGSProcedureRangeExecState
+class IMovementDirectControl
 {
 public:
     const void* IMovementDirectControl_QClassType() const;
 };
 
-const void* BGSProcedureRangeExecState::IMovementDirectControl_QClassType() const
+const void* IMovementDirectControl::IMovementDirectControl_QClassType() const
 {
     return &IMovementDirectControl_TypeString;
 }
@@ -7368,13 +7366,13 @@ const void* BGSProcedureRangeExecState::IMovementDirectControl_QClassType() cons
 namespace ns_IMovementPlannerDirectControl_QClassType {
 extern char IMovementPlannerDirectControl_TypeString;
 
-class BGSProcedureRangeExecState
+class IMovementPlannerDirectControl
 {
 public:
     const void* IMovementPlannerDirectControl_QClassType() const;
 };
 
-const void* BGSProcedureRangeExecState::IMovementPlannerDirectControl_QClassType() const
+const void* IMovementPlannerDirectControl::IMovementPlannerDirectControl_QClassType() const
 {
     return &IMovementPlannerDirectControl_TypeString;
 }
@@ -7384,13 +7382,13 @@ const void* BGSProcedureRangeExecState::IMovementPlannerDirectControl_QClassType
 namespace ns_IMovementQueryAnimDeltas_QClassType {
 extern char IMovementQueryAnimDeltas_TypeString;
 
-class BGSProcedureRangeExecState
+class IMovementQueryAnimDeltas
 {
 public:
     const void* IMovementQueryAnimDeltas_QClassType() const;
 };
 
-const void* BGSProcedureRangeExecState::IMovementQueryAnimDeltas_QClassType() const
+const void* IMovementQueryAnimDeltas::IMovementQueryAnimDeltas_QClassType() const
 {
     return &IMovementQueryAnimDeltas_TypeString;
 }
@@ -7696,9 +7694,9 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x140f2fae0
-bool LocalRead(BSStream* stream, BSTSmartPointer_MovementMessage& aspRetObject) {
+bool LocalRead(BSStream* arStream, BSTSmartPointer_MovementMessage& aspRetObject) {
     uint32_t typeId;
-    stream->ReadU32(typeId);
+    arStream->ReadU32(typeId);
     if (typeId != 0) {
         MovementMessage* created = 0;
         FactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementMessage();
@@ -7709,7 +7707,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_MovementMessage& aspRetObject) 
             created = e->creator->Create();
         }
         aspRetObject.Assign(created);
-        aspRetObject.pPtr->Read(stream);
+        aspRetObject.pPtr->Read(arStream);
     } else {
         aspRetObject.Clear();
     }
@@ -7723,11 +7721,11 @@ namespace ns_BSPathingStream_Trait_OptWarpToMessage_Read {
 
 struct BSPathingStreamRead  // src: PDB 1.10.155
 {
+    virtual bool DoRead(unsigned int* value) = 0;
+    virtual bool DoRead(__int64* value) = 0;
+    virtual bool DoRead(unsigned __int64* value) = 0;
+    virtual bool DoRead(float* value) = 0;
     virtual bool DoRead(void* value) = 0;
-    virtual bool DoRead_2(float* value) = 0;
-    virtual bool DoRead_3(unsigned __int64* value) = 0;
-    virtual bool DoRead_4(__int64* value) = 0;
-    virtual bool DoRead_5(unsigned int* value) = 0;
 };
 
 
@@ -7738,10 +7736,10 @@ bool BSPathingStream_Trait_OptWarpToMessage_Read(BSPathingStreamRead* arStream, 
 {
     float* pAngle = &arVal->Angle.x;
     BSPathingLocation_Read(&arVal->Location, arStream);
-    arStream->DoRead_2(pAngle);
-    arStream->DoRead_2(pAngle + 1);
-    arStream->DoRead_2(pAngle + 2);
-    arStream->DoRead_5(&arVal->uiMessageCount);
+    arStream->DoRead(pAngle);
+    arStream->DoRead(pAngle + 1);
+    arStream->DoRead(pAngle + 2);
+    arStream->DoRead(&arVal->uiMessageCount);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_OptWarpToMessage_Read
@@ -7776,11 +7774,11 @@ public:
 
 class BSPathingStreamRead {
 public:
-    virtual void Unk00();
-    virtual bool ReadFloat(float& arVal);
-    virtual void vfn_10();
-    virtual void vfn_18();
-    virtual bool ReadUInt(unsigned int& arVal);
+    virtual bool DoRead(unsigned int& arVal);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual bool DoRead(float& arVal);
+    virtual bool DoRead(BSFixedString &) = 0;
 };
 
 class BSPathingLocation {
@@ -7806,22 +7804,22 @@ extern bool BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_SetSize(BSTArray<Opt
 extern void BSPathingLocation_Read(BSPathingLocation* apLocation, BSPathingStreamRead& aStream);
 
 static inline bool ReadNiPoint3(BSPathingStreamRead& arStream, NiPoint3& arRetVal) {
-    arStream.ReadFloat(arRetVal.x);
-    arStream.ReadFloat(arRetVal.y);
-    arStream.ReadFloat(arRetVal.z);
+    arStream.DoRead(arRetVal.x);
+    arStream.DoRead(arRetVal.y);
+    arStream.DoRead(arRetVal.z);
     return true;
 }
 
 static inline bool ReadOptWarpToMessage(BSPathingStreamRead& arStream, OptWarpToMessage& arRetVal) {
     BSPathingLocation_Read(&arRetVal.Location, arStream);
     ReadNiPoint3(arStream, arRetVal.Angle);
-    arStream.ReadUInt(arRetVal.uiMessageCount);
+    arStream.DoRead(arRetVal.uiMessageCount);
     return true;
 }
 
 bool BSPathingStream_Trait_Read_OptWarpToMessage(BSPathingStreamRead& arStream, BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>& arRetVal) {
     unsigned int isize;
-    arStream.ReadUInt(isize);
+    arStream.DoRead(isize);
     BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_SetSize(&arRetVal, isize);
     for (unsigned int i = 0; i < isize; ++i) {
         ReadOptWarpToMessage(arStream, arRetVal[i]);
@@ -7834,11 +7832,11 @@ bool BSPathingStream_Trait_Read_OptWarpToMessage(BSPathingStreamRead& arStream, 
 namespace ns_BSPathingStream_Trait_Read_MovementMessage {
 struct BSPathingStreamRead
 {
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void GetCount(uint32_t* count);     // 0x20
+    virtual void DoRead(uint32_t* count);     // 0x20
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual bool DoRead(float &) = 0;
+    virtual bool DoRead(BSFixedString &) = 0;
 
     bool BSPathingStream_Trait_Read_MovementMessage(uint64_t** array);
     void BSTPathingFactoryManager_Read_MovementMessage(uint64_t* item);
@@ -7849,7 +7847,7 @@ void BSTArray_SetSize_BSTSmartPointer_MovementMessage(uint64_t** array, uint32_t
 bool BSPathingStreamRead::BSPathingStream_Trait_Read_MovementMessage(uint64_t** arRetVal)
 {
     uint32_t isize;
-    GetCount(&isize);
+    DoRead(&isize);
     BSTArray_SetSize_BSTSmartPointer_MovementMessage(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i)
         BSTPathingFactoryManager_Read_MovementMessage(&(*arRetVal)[i]);
@@ -7862,17 +7860,17 @@ namespace ns_OptWarpToMessage_Read {
 class BSPathingStreamRead
 {
 public:
-    virtual void Unk00();
-    virtual void ReadFloat(float& arValue);          // 0x08
-    virtual void ReadInt8(int8_t& arValue);          // 0x10
-    virtual void ReadInt16(int16_t& arValue);        // 0x18
     virtual bool DoRead(uint32_t& arValue);      // 0x20
+    virtual void DoRead(int16_t& arValue);        // 0x18
+    virtual void DoRead(int8_t& arValue);          // 0x10
+    virtual void DoRead(float& arValue);          // 0x08
+    virtual bool DoRead(BSFixedString &) = 0;
 
     void ReadPoint(NiPoint3& arPoint)
     {
-        ReadFloat(arPoint.x);
-        ReadFloat(arPoint.y);
-        ReadFloat(arPoint.z);
+        DoRead(arPoint.x);
+        DoRead(arPoint.y);
+        DoRead(arPoint.z);
     }
 };
 
@@ -8543,11 +8541,11 @@ struct BSTArray_OptWarpToMessage_BSScrapArrayAllocator
 
 struct BSPathingStreamWrite
 {
-    virtual void unk00();
-    virtual void unk08(float value);
-    virtual void unk10();
-    virtual void unk18();
     virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0;
 };
 
 void BSPathingLocation_Write(Object* entry, BSPathingStreamWrite* writer);
@@ -8561,9 +8559,9 @@ bool BSPathingStream_Trait_Write_OptWarpToMessage_BSScrapArrayAllocator(BSPathin
     {
         Object* entry = &arVal->pBuffer[i];
         BSPathingLocation_Write(entry, arStream);
-        arStream->unk08(entry->x);
-        arStream->unk08(entry->y);
-        arStream->unk08(entry->z);
+        arStream->DoWrite(entry->x);
+        arStream->DoWrite(entry->y);
+        arStream->DoWrite(entry->z);
         arStream->DoWrite(entry->w);
     }
 
@@ -8586,11 +8584,11 @@ struct BSTArray_OptWarpToMessage
 
 struct BSPathingStreamWrite
 {
-    virtual void vf0();
-    virtual void* vf1(float);
-    virtual void vf2();
-    virtual void vf3();
     virtual void* DoWrite(int);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void* DoWrite(float);
+    virtual bool DoWrite(const BSFixedString &) = 0;
 };
 
 struct Object3
@@ -8617,9 +8615,9 @@ bool BSPathingStream_Trait_Write_BSTArray_OptWarpToMessage(BSPathingStreamWrite*
         {
             element = (Object3*)((uint8_t*)arVal->pBuffer + offset);
             BSPathingLocation_Write((uint8_t*)arVal->pBuffer + offset, arStream);
-            arStream->vf1(element->m30);
-            arStream->vf1(element->m34);
-            arStream->vf1(element->m38);
+            arStream->DoWrite(element->m30);
+            arStream->DoWrite(element->m34);
+            arStream->DoWrite(element->m38);
             arStream->DoWrite(element->m3c);
             offset += 0x40;
             --count;
@@ -8769,11 +8767,11 @@ extern "C" bool BSPathingStream_Trait_Write_BSTSmartPointer(BSPathingStreamWrite
 // What values are written to, one after the other.
 class ValueWriter {
 public:
-    virtual void Unk00();
-    virtual void WriteFloat(float value);
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void WriteUInt32(uint32_t value);
+    virtual void DoWrite(uint32_t value);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual void DoWrite(float value);
+    virtual bool DoWrite(const BSFixedString &) = 0;
 };
 
 // The part written first, by BSPathingLocation_Write.
@@ -8802,10 +8800,10 @@ struct WrittenObject : WrittenBase {
 void WrittenObject::OptWarpToMessage_Write(ValueWriter* arStream)
 {
     BSPathingLocation_Write(arStream);
-    arStream->WriteFloat(Angle_x);
-    arStream->WriteFloat(Angle_y);
-    arStream->WriteFloat(Angle_z);
-    arStream->WriteUInt32(uiMessageCount);
+    arStream->DoWrite(Angle_x);
+    arStream->DoWrite(Angle_y);
+    arStream->DoWrite(Angle_z);
+    arStream->DoWrite(uiMessageCount);
 }
 
 // @f4 0x142aae7d0  bsmain/bspointerhandlemanager.h:615

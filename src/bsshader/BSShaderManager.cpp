@@ -134,10 +134,10 @@ void* BSDFDecals_Compute_KillSDM();
 void* BSSkinnedDecalCompute_KillSDM();
 void* BSMeshCombinerComputeShader_KillSDM();
 
-void BSShaderManager::Free(bool apArg1)
+void BSShaderManager::Free(bool abFinal)
 {
     unsigned char tmp[256];
-    if (apArg1 != 0)
+    if (abFinal != 0)
     {
         BSGraphics_State_DestroyDefaultTextures(BSGraphics_gState);
         if (BSShaderManager_St_spPipboyFXTexture_m_pObject != 0)
@@ -642,15 +642,15 @@ extern void* BSShaderAccumulator_RegisterObjectCurrent;
 extern void* BSShaderAccumulator_FinishAccumulatingCurrent;
 
 // Selects entry index of both tables (entry 0 when it is empty) as the current pair.
-void BSShaderManager::SetRenderMode(uint32_t index)
+void BSShaderManager::SetRenderMode(uint32_t auiRenderMode)
 {
-    BSShaderManager_usRenderMode = index;
-    void* first = BSShaderAccumulator_pRegisterObjectFunc[index];
+    BSShaderManager_usRenderMode = auiRenderMode;
+    void* first = BSShaderAccumulator_pRegisterObjectFunc[auiRenderMode];
     if (!first) {
         first = BSShaderAccumulator_pRegisterObjectFunc[0];
     }
     BSShaderAccumulator_RegisterObjectCurrent = first;
-    void* second = BSShaderAccumulator_pFinishAccumulatingFunc[index];
+    void* second = BSShaderAccumulator_pFinishAccumulatingFunc[auiRenderMode];
     if (!second) {
         second = BSShaderAccumulator_pFinishAccumulatingFunc[0];
     }
@@ -1184,7 +1184,7 @@ struct Parent
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual void* unk20();
+    virtual void* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -1211,7 +1211,7 @@ void BSShaderManager_RecursiveSetForcedDarkness(Parent* apObj, float afForcedDar
         }
     }
 
-    if (apObj->unk20())
+    if (apObj->IsNode())
     {
         for (uint32_t i = 0; i < apObj->childCount; ++i)
         {
@@ -2057,12 +2057,12 @@ struct DoAddToInstanceMap {
     BatchTable* pInstanceMap;
 };
 
-int DoAddToInstanceMap_operator_call(DoAddToInstanceMap* self, Object* object)
+int DoAddToInstanceMap_operator_call(DoAddToInstanceMap* self, Object* apAVObject)
 {
-    if (object->flags & 1)
+    if (apAVObject->flags & 1)
         return BSVisit::SkipChildren;
 
-    Shape* pgeom = object->IsGeometry();
+    Shape* pgeom = apAVObject->IsGeometry();
     if (pgeom && !pgeom->skin) {
         ShaderProperty* pprop = pgeom->shader;
         if (pprop && pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {

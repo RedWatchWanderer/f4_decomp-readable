@@ -454,7 +454,7 @@ class Actor : public TESObjectREFR {
 public:
     SLOT(193) SLOT(194) SLOT(195) SLOT(196) SLOT(197) SLOT(198) SLOT(199)
     SLOTS10(20) SLOTS10(21) SLOTS2(22)
-    virtual void SetSceneDialogue(bool enabled);
+    virtual void SetInDialoguewithPlayer(bool enabled);
     SLOT(223) SLOT(224) SLOT(225) SLOT(226) SLOT(227) SLOT(228) SLOT(229)
     SLOTS10(23) SLOTS4(24) SLOT(244) SLOT(245)
     virtual void EndDialogue();
@@ -577,7 +577,7 @@ void Actor::SetCurrentScene(BGSScene* apScene)
             pCurrentProcess->SetTalkingtoPC(false);
             SetHasSpokenFlag(true);
         }
-        SetSceneDialogue(false);
+        SetInDialoguewithPlayer(false);
         uiMoreFlags &= ~(kSceneScheduleFlag2 | kSceneScheduleFlag3);
     } else {
         if (apScene->ComputeSceneActorFlagValue(this, SAF_RUN_ONLY_SCENE_PACKAGES))
@@ -586,7 +586,7 @@ void Actor::SetCurrentScene(BGSScene* apScene)
             uiMoreFlags |= kSceneScheduleFlag3;
 
         if (apScene->UsesPlayerDialogue()) {
-            SetSceneDialogue(true);
+            SetInDialoguewithPlayer(true);
             TESObjectREFR_Events::SendActorForOnPCDialogueTarget(NiPointer<TESObjectREFR>(GetHandle()));
         }
 
@@ -1714,7 +1714,7 @@ public:
     RESERVED_VIRTUALS_8(Reference82);
     virtual void ReservedReference90();
     virtual void ReservedReference91();
-    virtual BGSScene* GetScene();
+    virtual BGSScene* GetCurrentScene();
     virtual void ReservedReference93();
     virtual void ReservedReference94();
     virtual void ReservedReference95();
@@ -1765,7 +1765,7 @@ public:
     virtual void ReservedActor271();
     virtual void ReservedActor272();
     virtual void ReservedActor273();
-    virtual void SetDialogueReady(bool ready);
+    virtual void SetSpeakingDone(bool ready);
 
     ActorHandle GetActorHandle()
     {
@@ -1857,11 +1857,11 @@ void Actor::StopCurrentDialogue(bool abForce)
                 m_uFlags.Set(kSayToEnded);
                 GetCurrentProcess()->SetDoingSayTo(false);
 
-                if (GetScene() && !sayTo->HasNextResponse() && sayTo->pInfo->EndsScene())
+                if (GetCurrentScene() && !sayTo->HasNextResponse() && sayTo->pInfo->EndsScene())
                 {
                     TESTopic* topic = sayTo->pTopic;
-                    if (GetScene() == TESTopic_GetSceneforTopic(topic))
-                        GetScene()->m_uFlags |= BGSScene::kDialogueFinished;
+                    if (GetCurrentScene() == TESTopic_GetSceneforTopic(topic))
+                        GetCurrentScene()->m_uFlags |= BGSScene::kDialogueFinished;
                 }
             }
 
@@ -1880,11 +1880,11 @@ void Actor::StopCurrentDialogue(bool abForce)
                     greeting->RunStartSceneOnEndResult();
 
                     TESTopicInfo* greetingInfo = greeting->pInfo;
-                    if (GetScene() && greetingInfo && !greeting->HasNextResponse() && greeting->pInfo->EndsScene())
+                    if (GetCurrentScene() && greetingInfo && !greeting->HasNextResponse() && greeting->pInfo->EndsScene())
                     {
                         TESTopic* topic = greeting->pTopic;
-                        if (GetScene() == TESTopic_GetSceneforTopic(topic))
-                            GetScene()->m_uFlags |= BGSScene::kDialogueFinished;
+                        if (GetCurrentScene() == TESTopic_GetSceneforTopic(topic))
+                            GetCurrentScene()->m_uFlags |= BGSScene::kDialogueFinished;
                     }
                     greeting->NextResponse();
                     SetSceneDialogueActionsComplete();
@@ -1943,7 +1943,7 @@ void Actor::StopCurrentDialogue(bool abForce)
         AIProcess_SetPCapLineFailed(pCurrentProcess, false);
     }
 
-    SetDialogueReady(true);
+    SetSpeakingDone(true);
     m_uFlags.Set(kDialogueEnded);
     uiMoreFlags &= ~(kActiveDialogue | kPendingDialogue);
     fVoiceTimer = -1.0f;
@@ -2028,13 +2028,13 @@ public:
 protected:
     virtual void ModifyInitialAnimationStateImpl(bool abUnknown);
 public:
-    virtual bool UnknownVirtual20(BSTSmartPointer<BSAnimationGraphManager>& arspAnimGraphMgr) const = 0;   // the slot GetAnimationGraphManager calls
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspAnimGraphMgr) const = 0;   // the slot GetAnimationGraphManager calls
 protected:
     virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager>& arspAnimGraphMgr) = 0;
 public:
     bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& arspAnimGraphMgr) const
     {
-        return UnknownVirtual20(arspAnimGraphMgr);
+        return GetAnimationGraphManagerImpl(arspAnimGraphMgr);
     }
 
     template <class F>
@@ -2596,7 +2596,7 @@ public:
     virtual void Unk12();
     virtual void Unk13();
     virtual void Unk14();
-    virtual bool GetGraphVariableBool(const BSFixedString& arVariable, bool& arOut) const; // slot 21
+    virtual bool GetGraphVariableImpl(const BSFixedString& arVariable, bool& arOut) const; // slot 21
 };
 
 class TESForm
@@ -2655,7 +2655,7 @@ void Actor::PollDefaultArchetypeChange(bool abForceChangeC)
     bool bmanualGraphChange = false;
     if (GetLifeState() < ACTOR_LIFE_STATE_UNCONSCIOUS && !(uiStateFlags2 & 0xC0000) && !ShouldBeRagdolled() &&
         !BGSSynchronizedAnimationManager::QInstance()->IsReferenceInSynchronizedScene(GetHandle()) &&
-        !(GetGraphVariableBool(ManualGraphChange, bmanualGraphChange) && bmanualGraphChange))
+        !(GetGraphVariableImpl(ManualGraphChange, bmanualGraphChange) && bmanualGraphChange))
     {
         ArchetypePendingChangeType etype = pCurrentProcess->GetArchetypeChangeType();
         if (etype != ARCHETYPE_CHANGE_NONE)

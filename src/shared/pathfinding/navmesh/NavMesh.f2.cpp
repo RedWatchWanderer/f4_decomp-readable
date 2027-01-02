@@ -89,19 +89,19 @@ static inline void RemoveReference(HitObject* o)
 }
 
 // src: PC_PDB_2019 0x14073e4e0
-float NavMesh_HavokPick(void* cell, const Point3* point1, const Point3* point2)
+float NavMesh_HavokPick(void* apCell, const Point3* aPosition, const Point3* aDir)
 {
-    float dx = point1->x - point2->x;
-    float dy = point1->y - point2->y;
-    float dz = point1->z - point2->z;
+    float dx = aPosition->x - aDir->x;
+    float dy = aPosition->y - aDir->y;
+    float dz = aPosition->z - aDir->z;
 #ifdef __clang__
     // GetHitFraction loads the vector at query + 0x30 with movaps.
     alignas(16)
 #endif
     Query query;
-    bhkPickData_ctor_NiPoint3(&query, 0x6002a, point1, point2);
+    bhkPickData_ctor_NiPoint3(&query, 0x6002a, aPosition, aDir);
 
-    void* pw = TESObjectCELL_GetbhkWorld(cell);
+    void* pw = TESObjectCELL_GetbhkWorld(apCell);
     float result;
     if (bhkWorld_PickObject(pw, &query))
     {

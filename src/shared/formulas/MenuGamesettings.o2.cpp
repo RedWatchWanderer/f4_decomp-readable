@@ -154,14 +154,14 @@ struct FormIDArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 // src: reasoned from reserving space and collecting the IDs of six global forms.
-void PipboyStatusDataUtils_GetMinigameHolotapeFormIDs(FormIDArray& ids) {
-    ids.Reserve(ids.size + NumHolotapeGamesSC);
-    ids.Append(AtomicCommand_HolotapeGame_DO_pForm);
-    ids.Append(ZetaInvaders_HolotapeGame_DO_pForm);
-    ids.Append(Pipfall_HolotapeGame_DO_pForm);
-    ids.Append(RedMenace_HolotapeGame_DO_pForm);
-    ids.Append(Grognak_HolotapeGame_DO_pForm);
-    ids.Append(DLC_HolotapeGame1_DO_pForm);
+void PipboyStatusDataUtils_GetMinigameHolotapeFormIDs(FormIDArray& arMinigameHolotapeID) {
+    arMinigameHolotapeID.Reserve(arMinigameHolotapeID.size + NumHolotapeGamesSC);
+    arMinigameHolotapeID.Append(AtomicCommand_HolotapeGame_DO_pForm);
+    arMinigameHolotapeID.Append(ZetaInvaders_HolotapeGame_DO_pForm);
+    arMinigameHolotapeID.Append(Pipfall_HolotapeGame_DO_pForm);
+    arMinigameHolotapeID.Append(RedMenace_HolotapeGame_DO_pForm);
+    arMinigameHolotapeID.Append(Grognak_HolotapeGame_DO_pForm);
+    arMinigameHolotapeID.Append(DLC_HolotapeGame1_DO_pForm);
 }
 
 // @f4 0x142a3c6e0  shared/formulas/MenuGamesettings.cpp:1167

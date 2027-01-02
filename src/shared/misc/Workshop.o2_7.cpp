@@ -55,7 +55,7 @@ extern VisitFilter* Workshop_WorkshopItemKeyword_pForm;
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, Reference*& reference);
 void ExtraDataList_ForEachLinkedRefChild_lambda_f7600202(VisitTarget* target, VisitContext* context, VisitFilter* filter);
 
-uint32_t Workshop_GetObjectCount(Item* item)
+uint32_t Workshop_GetObjectCount(Item* apForm)
 {
     uint32_t result = 0;
     ReferencePointer resolved = {0};
@@ -63,7 +63,7 @@ uint32_t Workshop_GetObjectCount(Item* item)
     ReferencePointer found = resolved;
     if (found.object)
     {
-        VisitContext context = {item, &result};
+        VisitContext context = {apForm, &result};
         ExtraDataList_ForEachLinkedRefChild_lambda_f7600202(found.object->target, &context, Workshop_WorkshopItemKeyword_pForm);
     }
     const uint32_t value = result;
@@ -94,9 +94,9 @@ extern uint32_t* Workshop_spInputLayer;
 
 void BSInputEnableManager_EnableUserEvent(void* target, uint32_t value, int mode, uint8_t flag, int priority);
 
-void Workshop_SetWorkshopAdjustInputMode(uint8_t enable)
+void Workshop_SetWorkshopAdjustInputMode(uint8_t abFlag)
 {
-    uint8_t disabled = (enable == 0);
+    uint8_t disabled = (abFlag == 0);
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *Workshop_spInputLayer, 1, disabled, UserEvents::SENDER_MENU);
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *Workshop_spInputLayer, 2, disabled, UserEvents::SENDER_MENU);
 }

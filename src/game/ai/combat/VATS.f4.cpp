@@ -3651,7 +3651,7 @@ public:
 class Projectile : public TESObjectREFR
 {
 public:
-    virtual bool IsMissileProjectile();   // name is a guess; slot +0x648
+    virtual bool IsBeamProjectile();   // name is a guess; slot +0x648
 
     void AimProjectile();
     void UpdateInstant();
@@ -3709,7 +3709,7 @@ TESObjectREFR* VATS::PredictRangedAttackCollision(TESObjectREFR& arTarget, Magic
         if (spdummyProj->IsInstant())
             spdummyProj->UpdateInstant();
         spdummyProj->CalcVelocityVector();
-        if (spdummyProj->IsMissileProjectile())
+        if (spdummyProj->IsBeamProjectile())
         {
             spPredictionProjectile = spdummyProj;
         }

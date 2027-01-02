@@ -11,10 +11,10 @@
 
 void hkbCharacter_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbCharacter(void* apThis)
+void finishLoadedObjecthkbCharacter(void* p)
 {
-	if (apThis)
-		hkbCharacter_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbCharacter_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de0990  Havok/behavior/behavior/classes/reflections/hkbCharacterReflection.cpp:136

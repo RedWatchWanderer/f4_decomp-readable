@@ -107,7 +107,7 @@ struct HUDActionPointMeter {
     virtual void UpdateDisplayObject();
     virtual void UpdateHUDMode();
     virtual void SetColor();
-    virtual uint8_t ReadMeterState();
+    virtual uint8_t CanBeVisible();
 
     char unknown[0xc0];
     MeterControl control;
@@ -119,7 +119,7 @@ struct HUDActionPointMeter {
 void HUDActionPointMeter::HUDComponentBase_UpdateHUDMode()
 {
     HUDModes_OnHUDModesChanged(&control);
-    const uint8_t bvisible = ReadMeterState();
+    const uint8_t bvisible = CanBeVisible();
     const float newAlpha = bvisible ? 100.0f : 0.0f;
     {
         MeterUpdate_BSGFxDisplayObjectScopedUpdate_dtor update;
@@ -355,7 +355,7 @@ struct Object
     virtual void unk03();
     virtual void unk04();
     virtual void unk05();
-    virtual void Update(); // slot 6
+    virtual void SetColor(); // slot 6
 
     void HUDComponentBase_SetDisplayWarningColor(bool aDisplayWarningColor);
 
@@ -369,22 +369,22 @@ void Object::HUDComponentBase_SetDisplayWarningColor(bool aDisplayWarningColor)
     if (DisplayWarningColor != aDisplayWarningColor)
     {
         DisplayWarningColor = aDisplayWarningColor;
-        Update();
+        SetColor();
     }
 }
 
 // @f4 0x140a22e40  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& HUDComponentBase_lambda_0c82993f_ctor(const Handle32& other);
+    Handle32& HUDComponentBase_lambda_0c82993f_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::HUDComponentBase_lambda_0c82993f_ctor(const Handle32& other)
+Handle32& Handle32::HUDComponentBase_lambda_0c82993f_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -706,12 +706,12 @@ void init_bhkConvert_vHk2BSScaleSC_HUDComponentBase()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDComponentBase
 
 // @f4 0x142bc83d0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

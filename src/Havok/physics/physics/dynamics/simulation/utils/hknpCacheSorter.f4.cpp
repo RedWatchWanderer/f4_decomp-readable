@@ -225,8 +225,8 @@ struct hknpCollisionCacheType
 class hknpCollisionCache
 {
 public:
-    void destructAndKillJacobian(const hknpSimulationThreadContext& threadContext, hknpCollisionCacheStream* cacheStream,
-        hknpCollisionCacheStream* childCacheStream, hknpBodyId bodyIdA, hknpBodyId bodyIdB,
+    void destructAndKillJacobian(const hknpSimulationThreadContext& tl, hknpCollisionCacheStream* childCacheStream,
+        hknpCollisionCacheStream* childCacheStreamPpu, hknpBodyId bodyIdA, hknpBodyId bodyIdB,
         hknpCollisionCacheDestructReason::Enum reason);
 
     __forceinline int getSizeInBytes() const { return m_sizeDiv16 << 4; }

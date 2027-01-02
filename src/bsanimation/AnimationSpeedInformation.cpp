@@ -1041,16 +1041,16 @@ struct Map {
     uint64_t unk08;
     Node* pTerminator;
 
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation(Node* apTable, uint32_t auiHashValue, const BSFixedString* aKey, uint64_t* aValue);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation(Node* apTable, uint32_t auiHashValue, const BSFixedString* aKey, uint64_t* aValue) {
     Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(uiSize - 1) & hash];
+    if (apTable) {
+        Node* nd = &apTable[(uiSize - 1) & auiHashValue];
         if (nd && nd->pNext) {
             do {
-                if (nd->Key == reinterpret_cast<uint64_t>(key->pData)) {
+                if (nd->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     found = nd;
                     break;
                 }
@@ -1060,7 +1060,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCr
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->Value;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -1311,7 +1311,7 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual int64_t Read(void* buffer, uint64_t size);     // +0x28
+    virtual int64_t DoRead(void* buffer, uint64_t size);     // +0x28
 
     void LoadStringHelper_BSStaticStringT_260(void* out);
 
@@ -1332,7 +1332,7 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void*
 void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
 {
     uint8_t ucsize = 0;
-    m_uiAbsoluteCurrentPos += Read(&ucsize, 1);
+    m_uiAbsoluteCurrentPos += DoRead(&ucsize, 1);
     if (!ucsize)
     {
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, "");
@@ -1342,7 +1342,7 @@ void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
     MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, ucsize, 8);
     char* preadString = (char*)stringBuffer.pPtr;
     uint32_t n = ucsize;
-    m_uiAbsoluteCurrentPos += Read(preadString, n);
+    m_uiAbsoluteCurrentPos += DoRead(preadString, n);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, preadString);
     MemoryManager_AutoScrapBuffer_dtor(&stringBuffer);
 }
@@ -1459,7 +1459,7 @@ struct NiBinaryStream {
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamLoadBinary_unsigned_char_NiBinaryStream(void* buffer);
@@ -1468,7 +1468,7 @@ struct NiBinaryStream {
 // Reads 1 bytes and moves on by what was read.
 void NiBinaryStream::NiStreamLoadBinary_unsigned_char_NiBinaryStream(void* value)
 {
-    m_uiAbsoluteCurrentPos += Read(value, 1);
+    m_uiAbsoluteCurrentPos += DoRead(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_NiBinaryStream
 
@@ -1508,7 +1508,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
 
     void NiStreamSaveBinary_unsigned_char_NiBinaryStream(void* buffer);
@@ -1517,7 +1517,7 @@ struct NiBinaryStream {
 // Reads 1 bytes and moves on by what was read.
 void NiBinaryStream::NiStreamSaveBinary_unsigned_char_NiBinaryStream(void* value)
 {
-    m_uiAbsoluteCurrentPos += Read(value, 1);
+    m_uiAbsoluteCurrentPos += DoWrite(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_char_NiBinaryStream
 
@@ -1635,14 +1635,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, const BSTSmartPointer_AnimationSpeedContour* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_AnimationSpeedContour* aValue);
 };
 
 // src: PC_PDB_2019 0x1416ed230
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_AnimationSpeedContour* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_AnimationSpeedContour* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -1658,11 +1658,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_AnimationSpeedContour(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -1825,8 +1825,8 @@ struct AnimationStateAdjustment {
 };
 
 // src: modding community (Buffout 4 PDB)
-AnimationStateAdjustment::AnimationStateAdjustment(const BSFixedString& stateName, int adjustment) :
-    AdjustmentName(stateName), AdjustmentVariable(adjustment)
+AnimationStateAdjustment::AnimationStateAdjustment(const BSFixedString& arVariableNameC, int aiVariableValueC) :
+    AdjustmentName(arVariableNameC), AdjustmentVariable(aiVariableValueC)
 {
 }
 }
@@ -2050,17 +2050,17 @@ BSTSmartPointer_AnimationSpeedContour* BSTSmartPointer_AnimationSpeedContour::BS
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_AnimationSpeedInformation_2(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_AnimationSpeedInformation_2(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_AnimationSpeedInformation_2(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_AnimationSpeedInformation_2(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }
@@ -2499,10 +2499,10 @@ struct RefObjectPtrArray
     NiRefObject** pBuffer;  // 00
 };
 
-void BSTArray_DestructItems_AnimationSpeedContour(RefObjectPtrArray* a_array, uint32_t a_start, uint32_t a_count)
+void BSTArray_DestructItems_AnimationSpeedContour(RefObjectPtrArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** iter = a_array->pBuffer + a_start;
-    for (uint32_t i = 0; i < a_count; ++i) {
+    NiRefObject** iter = a_array->pBuffer + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
             object->DecRefCount();

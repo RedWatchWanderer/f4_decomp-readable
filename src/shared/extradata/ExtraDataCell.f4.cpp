@@ -19,7 +19,7 @@ class BSExtraData
 {
 public:
     virtual ~BSExtraData() {}
-    virtual int GetType() const;
+    virtual int CompareImpl() const;  // original: CompareImpl(const BSExtraData &) const
 
     BSExtraData* next;   // 0x08
     long         unk10;  // 0x10

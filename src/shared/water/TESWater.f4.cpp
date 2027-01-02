@@ -1088,10 +1088,10 @@ public:
     NiPointer<NiRefObject> spDisplacementGeometry;             // 30
 };
 
-TESWaterDisplacement::TESWaterDisplacement(float magnitude, void* owner, BSWaterShaderMaterial* source)
-    : pWaterType(owner), fHeight(magnitude), ucFlags(false)
+TESWaterDisplacement::TESWaterDisplacement(float afHeight, void* apWaterType, BSWaterShaderMaterial* apMaterial)
+    : pWaterType(apWaterType), fHeight(afHeight), ucFlags(false)
 {
-    this->spWaterMaterial = source;
+    this->spWaterMaterial = apMaterial;
     NiPoint3 pos(0.0f, 0.0f, 0.0f);
     if (pPlayer)
     {

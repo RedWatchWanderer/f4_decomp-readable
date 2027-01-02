@@ -164,10 +164,10 @@ class CombatTacticalUtilities {
 public:
     static bool IsSuppressing(Actor*);
 };
-bool CombatTacticalUtilities::IsSuppressing(Actor* actor) {
+bool CombatTacticalUtilities::IsSuppressing(Actor* apActor) {
     CombatSuppressiveFireBehavior* psuppressiveFireBehavior = 0;
-    return actor->pCombatController &&
-        actor->pCombatController->pCombatBlackboard->Get(CombatSuppressiveFireBehaviorKey, psuppressiveFireBehavior) &&
+    return apActor->pCombatController &&
+        apActor->pCombatController->pCombatBlackboard->Get(CombatSuppressiveFireBehaviorKey, psuppressiveFireBehavior) &&
         psuppressiveFireBehavior && psuppressiveFireBehavior->hSuppressor && psuppressiveFireBehavior->m_uiRefCount >= (psuppressiveFireBehavior->hSuppressor == psuppressiveFireBehavior->hRequester ? 1u : 2u);
 }
 }   // namespace ns_CombatTacticalUtilities_IsSuppressing
@@ -340,7 +340,7 @@ public:
   ActorHandle hSuppressor;        // 1c
   ActorHandle hRequester;    // 20
   char pad24[0x2c - 0x24];
-  int eDialogueType;          // 2c
+  int eType;          // 2c
   unsigned Flags;           // 30
   bool TestFlag(unsigned auiBit) const throw() { return (Flags >> auiBit) & 1; }
 };
@@ -366,7 +366,7 @@ CombatSuppressiveFireBehavior *CombatTacticalUtilities::RequestSuppressiveFireBe
         !arRequest.pActor->TestFlag(14)) {
       bool bresult;
       {
-        const int eType = pbehavior->eDialogueType;
+        const int eType = pbehavior->eType;
         const int edialogueTopicArray[5] = {0x2a, 0x2a, 0x2a, 0x29, 0x2a};
         ActorHandle hTarget(pbehavior->hSuppressor.value);
         ActorRef sptarget(hTarget);
@@ -1254,7 +1254,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -1278,7 +1278,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x1409b73b0
 template <>
-unsigned int FindFirstGreaterEqualSorted<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, TupleUtils::SecondObjectReverseSortingFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, BSScrapArrayAllocator, BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>>(const BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, BSScrapArrayAllocator>& arArray, const BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>& arKey, const TupleUtils::SecondObjectReverseSortingFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, TupleUtils::SecondObjectReverseSortingFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, BSScrapArrayAllocator, BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>>(const BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, BSScrapArrayAllocator>& arArray, const BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>& arValue, const TupleUtils::SecondObjectReverseSortingFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iLow = 0;
@@ -1288,7 +1288,7 @@ unsigned int FindFirstGreaterEqualSorted<BSTTuple<BSPointerHandle<Actor, BSUntyp
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, uiResult, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, uiResult, arbFoundExact);
         if (uiResult == (unsigned int)-1)
             uiResult = iLow;
     }
@@ -1707,7 +1707,7 @@ public:
     uint32_t uiGroupID;
     uint32_t uiGroupNum;
     MemberArray TargetArray;
-    MemberArray MemberArrayData;
+    MemberArray MemberArray;
     int CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* functor, Actor* ignore) const;
 };
 int CombatTacticalUtilities_lambda_be87cff8_operator_call(const void* functor, Actor* actor) throw();
@@ -1715,8 +1715,8 @@ int CombatTacticalUtilities_lambda_be87cff8_operator_call(const void* functor, A
 int CombatGroup::CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* arFunctor, Actor* apIgnoreMember) const
 {
     int result = 1;
-    for (uint32_t i = 0; i < MemberArrayData.base.size && result == 1; ++i) {
-        Actor* spmember = ((CombatMember*)MemberArrayData.allocator.data)[i].hActor.get();
+    for (uint32_t i = 0; i < MemberArray.base.size && result == 1; ++i) {
+        Actor* spmember = ((CombatMember*)MemberArray.allocator.data)[i].hActor.get();
         if (spmember) {
             if (spmember->IsInActiveCombat() && !spmember->IsDead(false) && spmember != apIgnoreMember)
                 result = CombatTacticalUtilities_lambda_be87cff8_operator_call(arFunctor, spmember);
@@ -3923,8 +3923,8 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTacticalUtilities()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities {
 // dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'  // src: PDB 1.10.155
 
-// One past the end of the 2^21-entry handle table cleared here.  // src: PDB 1.10.155
-extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
+// The table of 2^21 handle entries, cleared here.  // src: PDB 1.10.155
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
 // Handle table object with the reference count and the release slot.  // src: PDB 1.10.155
 struct BSHandleRefObject  // src: PDB 1.10.155
@@ -3944,7 +3944,7 @@ struct HandleEntry  // src: PDB 1.10.155
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities()
 {
     int index = 0x1FFFFF;
-    HandleEntry* pEntry = reinterpret_cast<HandleEntry*>(BSTSingletonSDMBase_pinstanceS_Pathing);
+    HandleEntry* pEntry = reinterpret_cast<HandleEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     do
     {
         --pEntry;

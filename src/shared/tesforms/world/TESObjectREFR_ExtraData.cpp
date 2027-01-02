@@ -1177,7 +1177,7 @@ struct ExtraSet
 struct ExtraDataList
 {
     uint64_t unk00;
-    char extras[0x18];
+    char ExtraData[0x18];
     char lock[0x8];
 };
 
@@ -1196,7 +1196,7 @@ void TESObjectREFR::RemoveAnimSound(const uint64_t* arSoundKey)
         ReadGuard guard;
         guard.lock = list->lock;
         BSReadWriteLock_LockForRead(guard.lock);
-        pextra = (ExtraSet*)BaseExtraList_GetExtraData(list->extras, EXTRA_ANIM_SOUNDS);
+        pextra = (ExtraSet*)BaseExtraList_GetExtraData(list->ExtraData, EXTRA_ANIM_SOUNDS);
         if (guard.lock)
             BSReadWriteLock_UnlockRead(guard.lock);
     }
@@ -2414,7 +2414,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void SetState(int state);
+    virtual void AddChange(int state);
 
     void TESObjectREFR_RemoveOwner();
     void Reset();
@@ -2439,7 +2439,7 @@ void TESObjectREFR::Reset()
     ExtraDataList_SetOwnership(spExtraList, 0, 0);
     ExtraDataList_SetGlobal(spExtraList, 0);
     ExtraDataList_SetRank(spExtraList, -1);
-    SetState(0x40);
+    AddChange(0x40);
 }
 
 // Resets this object, then resets the object registered under the global handle after handing it the owner.
@@ -3010,7 +3010,7 @@ public:
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
     virtual void AddChange();
-    virtual void Notify(uint32_t flags);
+    virtual void RemoveChange(uint32_t flags);
     char pad[0x100 - 8];
     ExtraDataList* spExtraList;
 
@@ -3027,7 +3027,7 @@ void TESObjectREFR::TESObjectREFR_RemoveTeleport()
             NavMesh_DeleteDoorPortalFromTriangle_TESObjectREFR(pnavmesh, this);
         RemoveNavmeshPortalExtraData(spExtraList);
     }
-    Notify(0x20000);
+    RemoveChange(0x20000);
 }
 }   // namespace ns_TESObjectREFR_RemoveTeleport
 
@@ -3575,7 +3575,7 @@ public:
     virtual void InitComponent();  virtual void v5();  virtual void v6();  virtual void InitializeData();
     virtual void ClearData();  virtual void Load();  virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void SetFlags(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
     void TESObjectREFR_CalcLooseModRank();
 
     char pad[0xe0 - 8];
@@ -3608,7 +3608,7 @@ void TESObjectREFR::TESObjectREFR_CalcLooseModRank()
             filter.uiLevelOverride = TESObjectREFR_GetCalcLevel(this);
             uint8_t crank = BGSMod_Attachment_Mod_CalculateModRank(0, pmod, &filter, 0);
             ExtraDataList_SetModRank(spExtraList, crank);
-            SetFlags(0x80000000);
+            AddChange(0x80000000);
             if (filter.KeywordChanceA.data)
             {
                 filter.KeywordChanceA.Deallocate();
@@ -3629,7 +3629,7 @@ struct Cls {
     uint8_t unk68[0x10];
 };
 
-extern "C" uint8_t TESObjectREFR_IsValidLeveledItemBase(Cls* self, Cls* other)
+extern "C" uint8_t TESObjectREFR_IsValidLeveledItemBase(Cls* self, Cls* arItem)
 {
     uint8_t flag = 1;
     typedef uint32_t (__fastcall *Fn)(void*);
@@ -3640,7 +3640,7 @@ extern "C" uint8_t TESObjectREFR_IsValidLeveledItemBase(Cls* self, Cls* other)
     } pair;
     pair.pFlag = &flag;
     pair.pResult = &result;
-    TESLeveledList_ForEachNonListFormRecursive_lambda_62b214dc(other->unk68, &pair);
+    TESLeveledList_ForEachNonListFormRecursive_lambda_62b214dc(arItem->unk68, &pair);
     return flag;
 }
 }   // namespace ns_TESObjectREFR_IsValidLeveledItemBase
@@ -4450,17 +4450,17 @@ void ExtraDataList_SetEmittanceSource(TESObjectREFR_SetEmittanceSource_Extra* ex
 // Reasoned: updates the extra data (0x100) unless the form is of another type than 0x22 / 0x3d.
 struct TESObjectREFR_SetEmittanceSource_Ref
 {
-    void TESObjectREFR_SetEmittanceSource(const TESObjectREFR_SetEmittanceSource_Form* form);
+    void TESObjectREFR_SetEmittanceSource(const TESObjectREFR_SetEmittanceSource_Form* apSource);
 
     uint8_t              unk00[0x100];
     TESObjectREFR_SetEmittanceSource_Extra* spExtraList; // 0x100
 };
 
-void TESObjectREFR_SetEmittanceSource_Ref::TESObjectREFR_SetEmittanceSource(const TESObjectREFR_SetEmittanceSource_Form* form)
+void TESObjectREFR_SetEmittanceSource_Ref::TESObjectREFR_SetEmittanceSource(const TESObjectREFR_SetEmittanceSource_Form* apSource)
 {
-    if (form)
+    if (apSource)
     {
-        int32_t type = form->cFormType;
+        int32_t type = apSource->cFormType;
         if (type != 0x22 && type != 0x3d)
             return;
     }
@@ -7108,7 +7108,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_22e5717ae323e4562b8d33e92ee5c8ae_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_22e5717a(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_22e5717a(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -7129,7 +7129,7 @@ struct StartSounds {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_22e5717a<StartSounds>(StartSounds& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_22e5717a<StartSounds>(StartSounds& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -7148,7 +7148,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_22e5717a<StartS
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -7378,7 +7378,7 @@ public:
     virtual void DeleteThis();
     virtual const void* GetRTTI() const;
     virtual void* AsGeometry();
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
 
     uint32_t m_uiRefCount;
     const char* m_kName;
@@ -7427,7 +7427,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4361ad20(NiAVObject* apAVObject
         if (collision && collision->HasBody() && !bhkNPCollisionObject_IsBodyStaticOrKeyframed(collision))
             collision->flags |= 8;
 
-        NiNode* node = apAVObject->AsNode();
+        NiNode* node = apAVObject->IsNode();
         if (node)
         {
             const unsigned int endIndex = node->children.endIndex;
@@ -7707,10 +7707,10 @@ struct Obj {
     volatile long refCount;
 };
 
-extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* self, layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* arDoor)
+extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* apTel, layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* arDoor)
 {
-    if (self != nullptr) {
-        uint32_t handle = self->hLinkedDoor;
+    if (apTel != nullptr) {
+        uint32_t handle = apTel->hLinkedDoor;
         void* resolved = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &resolved);
         void* old = arDoor->m_pObject;
@@ -8344,12 +8344,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_ExtraData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_ExtraData
 
 // @f4 0x142b6aa10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

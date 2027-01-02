@@ -40,7 +40,7 @@ public:
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
-    virtual float GetValue(const ActorValueInfo&) const;
+    virtual float GetActorValue(const ActorValueInfo&) const;
 };
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -102,7 +102,7 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 
 static inline float GetWorkshopOwnership(TESObjectREFR* workshop) {
     const ActorValueInfo& value = *ActorValue::QInstance().pWORKSHOP_PLAYER_OWNED;
-    return workshop->GetValue(value);
+    return workshop->GetActorValue(value);
 }
 
 class lambda_ab131299b07137ee5991641e2f4c3c34 {
@@ -162,7 +162,7 @@ public:
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
-    virtual float GetValue(const ActorValueInfo&) const;
+    virtual float GetActorValue(const ActorValueInfo&) const;
 };
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -224,7 +224,7 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 
 static inline float GetWorkshopOwnership(TESObjectREFR* workshop) {
     const ActorValueInfo& value = *ActorValue::QInstance().pWORKSHOP_PLAYER_OWNED;
-    return workshop->GetValue(value);
+    return workshop->GetActorValue(value);
 }
 
 class lambda_cee154a69a2c89ef8887db0d52f61c00 {

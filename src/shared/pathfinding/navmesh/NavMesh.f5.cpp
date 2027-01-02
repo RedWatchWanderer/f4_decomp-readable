@@ -191,7 +191,7 @@ public:
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
     virtual ~BSNavmesh();
-    virtual unsigned GetNavMeshID() const;
+    virtual unsigned QNavmeshID() const;
     void DeleteExtraEdgeInfo(unsigned short edgeIndex);
     void FlipTriangle(unsigned short triangleIndex);
     NiPoint3 GetNormal(unsigned short triangleIndex) const;
@@ -390,7 +390,7 @@ static const float kMinAreaSquared = 1.0f;
 __forceinline void NavMesh::RemoveBadPortal(const unsigned short* neighbors, int edge, unsigned short i, bool& hasErrors, BSTArray<NavMeshWarningData>* apWarningsA) {
     DeleteExtraEdgeInfo(neighbors[edge]);
     hasErrors = true;
-    AddWarning(apWarningsA, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel1, kWarningType2));
+    AddWarning(apWarningsA, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel1, kWarningType2));
 }
 
 __forceinline void NavMesh::CheckPortals(bool& hasErrors, BSTArray<NavMeshWarningData>* apWarningsA) {
@@ -407,7 +407,7 @@ __forceinline void NavMesh::CheckPortals(bool& hasErrors, BSTArray<NavMeshWarnin
                 hasErrors = true;
                 triangle.TriangleFlags = flags & ~(1u << edge);
                 neighbors[edge] = kNoIndex;
-                AddWarning(apWarningsA, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel1, kWarningType2));
+                AddWarning(apWarningsA, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel1, kWarningType2));
                 continue;
             }
             const BSNavmeshTriangleEdgePortal* portal = &GetEdgeExtraInfo(i, edge)->Portal;
@@ -439,7 +439,7 @@ __forceinline void NavMesh::CheckPortals(bool& hasErrors, BSTArray<NavMeshWarnin
             }
             const BSNavmeshEdgeExtraInfo* otherPortal =
                 otherNavMesh->GetEdgeExtraInfo(otherNavMesh->Triangles[portal->sTriangle], portal->EdgeIndex);
-            if (!otherPortal || otherPortal->Portal.OtherMeshID != GetNavMeshID() ||
+            if (!otherPortal || otherPortal->Portal.OtherMeshID != QNavmeshID() ||
                 otherPortal->Portal.sTriangle != i || otherPortal->Portal.EdgeIndex != edge) {
                 RemoveBadPortal(neighbors, edge, i, hasErrors, apWarningsA);
                 continue;
@@ -457,7 +457,7 @@ __forceinline void NavMesh::CheckTriangles(bool& hasErrors, BSTArray<NavMeshWarn
                 DeleteTriangle(i);
                 valid = false;
                 hasErrors = true;
-                AddWarning(apWarningsA, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel1, kWarningType1));
+                AddWarning(apWarningsA, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel1, kWarningType1));
             }
         }
         if (valid) {
@@ -466,14 +466,14 @@ __forceinline void NavMesh::CheckTriangles(bool& hasErrors, BSTArray<NavMeshWarn
                     triangle.Triangles[edge] >= Triangles.QSize()) {
                     hasErrors = true;
                     triangle.SetTriangle(edge, kNoIndex);
-                    AddWarning(apWarningsA, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel1, kWarningType1));
+                    AddWarning(apWarningsA, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel1, kWarningType1));
                 }
             }
             const NiPoint3 normal = GetNormal(i);
             if (normal.z < 0.0f) {
                 FlipTriangle(i);
                 hasErrors = true;
-                AddWarning(apWarningsA, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel1, kWarningType3));
+                AddWarning(apWarningsA, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel1, kWarningType3));
             }
         }
     }
@@ -510,15 +510,15 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
         const BSNavmeshTriangle& triangle = Triangles[i];
         if (triangle.Vertices[0] == triangle.Vertices[1]) {
             hasErrors = true;
-            AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel4, kWarningType0));
+            AddWarning(warnings, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel4, kWarningType0));
         }
         if (triangle.Vertices[0] == triangle.Vertices[2]) {
             hasErrors = true;
-            AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel4, kWarningType0));
+            AddWarning(warnings, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel4, kWarningType0));
         }
         if (triangle.Vertices[1] == triangle.Vertices[2]) {
             hasErrors = true;
-            AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel4, kWarningType0));
+            AddWarning(warnings, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel4, kWarningType0));
         }
         const unsigned short verts[3] = {triangle.Vertices[0], triangle.Vertices[1], triangle.Vertices[2]};
         const unsigned short vertexCount = static_cast<unsigned short>(Vertices.QSize());
@@ -535,7 +535,7 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
                 const float areaSquared = (s - edgeLengths[0]) * s *
                                           (s - edgeLengths[1]) * (s - edgeLengths[2]);
                 if (areaSquared < kMinAreaSquared) {
-                    AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel4, kWarningType0));
+                    AddWarning(warnings, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel4, kWarningType0));
                     hasErrors = true;
                 }
             }
@@ -547,17 +547,17 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
         if (triangle.Triangles[0] == triangle.Triangles[1] && triangle.Triangles[0] != kNoIndex &&
             triangle.EdgeFlag(0) == triangle.EdgeFlag(1)) {
             hasErrors = true;
-            AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel4, kWarningType2));
+            AddWarning(warnings, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel4, kWarningType2));
         }
         if (triangle.Triangles[0] == triangle.Triangles[2] && triangle.Triangles[0] != kNoIndex &&
             triangle.EdgeFlag(0) == triangle.EdgeFlag(2)) {
             hasErrors = true;
-            AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel4, kWarningType2));
+            AddWarning(warnings, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel4, kWarningType2));
         }
         if (triangle.Triangles[1] == triangle.Triangles[2] && triangle.Triangles[1] != kNoIndex &&
             triangle.EdgeFlag(1) == triangle.EdgeFlag(2)) {
             hasErrors = true;
-            AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, kNoIndex, kWarningLevel4, kWarningType2));
+            AddWarning(warnings, NavMeshWarningData(QNavmeshID(), i, kNoIndex, kWarningLevel4, kWarningType2));
         }
     }
 
@@ -583,11 +583,11 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
                         if (corner == otherEdge || other.GetVert(corner) != first)
                             continue;
                         if (corner != otherNext) {
-                            AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), j, i, kWarningLevel4, kWarningType1));
+                            AddWarning(warnings, NavMeshWarningData(QNavmeshID(), j, i, kWarningLevel4, kWarningType1));
                             hasErrors = true;
                         }
                         if (triangle.Triangles[edge] != j || other.Triangles[otherEdge] != i) {
-                            AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), j, i, kWarningLevel4, kWarningType1));
+                            AddWarning(warnings, NavMeshWarningData(QNavmeshID(), j, i, kWarningLevel4, kWarningType1));
                             hasErrors = true;
                         }
                     }
@@ -617,7 +617,7 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
                 }
                 if (!found) {
                     hasErrors = true;
-                    AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, neighbor, kWarningLevel4, kWarningType1));
+                    AddWarning(warnings, NavMeshWarningData(QNavmeshID(), i, neighbor, kWarningLevel4, kWarningType1));
                 }
                 if (otherEdge < 3) {
                     const int nextEdge = edge + 1 == 3 ? 0 : edge + 1;
@@ -625,7 +625,7 @@ bool NavMesh::CheckNavMesh(bool abFix, BSTArray<NavMeshWarningData, BSTArrayHeap
                     if (triangle.GetVert(edge) != other.GetVert(otherNext) ||
                         triangle.GetVert(nextEdge) != other.GetVert(otherEdge)) {
                         hasErrors = true;
-                        AddWarning(warnings, NavMeshWarningData(GetNavMeshID(), i, triangle.Triangles[edge], kWarningLevel4, kWarningType1));
+                        AddWarning(warnings, NavMeshWarningData(QNavmeshID(), i, triangle.Triangles[edge], kWarningLevel4, kWarningType1));
                     }
                 }
             }

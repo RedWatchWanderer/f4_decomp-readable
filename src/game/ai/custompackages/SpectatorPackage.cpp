@@ -47,10 +47,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* SpectatorPackage_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* SpectatorPackage_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -64,25 +64,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool SpectatorPackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool SpectatorPackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::SpectatorPackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::SpectatorPackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140f58940  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* SpectatorPackage_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* SpectatorPackage_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1098,7 +1098,7 @@ float TESObjectREFR_GetDistanceSqFromPoint(TESObjectREFR* refr, const NiPoint3& 
 extern float fAISpectatorShutdownDistance_uValue_str;
 extern float real_40800000;
 
-bool SpectatorPackage_IsActorWithinThreatArea(SpectatorPackage* object, TESObjectREFR* refr)
+bool SpectatorPackage_IsActorWithinThreatArea(SpectatorPackage* object, TESObjectREFR* arActor)
 {
     NiPoint3 point;
     point.x = object->x;
@@ -1106,7 +1106,7 @@ bool SpectatorPackage_IsActorWithinThreatArea(SpectatorPackage* object, TESObjec
     point.z = object->z;
 
     float fendDist = fAISpectatorShutdownDistance_uValue_str;
-    float fdistSqFromEventCenter = TESObjectREFR_GetDistanceSqFromPoint(refr, point);
+    float fdistSqFromEventCenter = TESObjectREFR_GetDistanceSqFromPoint(arActor, point);
     return fendDist * fendDist * real_40800000 > fdistSqFromEventCenter;
 }
 
@@ -1740,9 +1740,9 @@ bool SpectatorPackage_lambda_614ed734_operator_call(unsigned int* apValue, layou
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool SpectatorPackage_lambda_77a797ea_operator_call(void*, void** handle)
+bool SpectatorPackage_lambda_77a797ea_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2152,15 +2152,15 @@ template void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::MoveItems(un
 // @f4 0x140f5b8c0  bscore/BSTArray.inl:1146
 extern void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(void* self, uint32_t index, uint32_t count);
 
-void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
+void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast(void* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x10);
-    uint32_t tail = base->size - index - count;
-    uint32_t iitemsToMove = (tail < count) ? tail : count;
-    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(self, index, count);
-    base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - iitemsToMove, iitemsToMove, 0x40);
-    base->size -= count;
+    uint32_t tail = base->size - aiIndex - aiHowMany;
+    uint32_t iitemsToMove = (tail < aiHowMany) ? tail : aiHowMany;
+    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(self, aiIndex, aiHowMany);
+    base->MoveItems(*reinterpret_cast<void**>(raw), aiIndex, base->size - iitemsToMove, iitemsToMove, 0x40);
+    base->size -= aiHowMany;
 }
 
 // @f4 0x140f5b940  bscore/BSTArray.inl:451
@@ -2246,7 +2246,7 @@ public:
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void Unk3c();
-    virtual void Detach(NiAVObject* handle);      // 0x1e8
+    virtual void DetachChild(NiAVObject* handle);      // 0x1e8
 };
 
 class NiAVObject;
@@ -2307,7 +2307,7 @@ struct SpectatorThreatInfo
         if (spDebugGeometry.m_pObject)
         {
             if (spDebugGeometry.m_pObject->m_pkParent)
-                spDebugGeometry.m_pObject->m_pkParent->Detach(spDebugGeometry.m_pObject);
+                spDebugGeometry.m_pObject->m_pkParent->DetachChild(spDebugGeometry.m_pObject);
             spDebugGeometry = 0;
         }
     }

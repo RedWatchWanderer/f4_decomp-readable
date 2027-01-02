@@ -2508,7 +2508,7 @@ public:
     virtual void Unk02();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint64_t size);
+    virtual uint64_t DoRead(void* buffer, uint64_t size);
     virtual void DoWrite();
     virtual void Seek(uint64_t size);
 
@@ -2517,7 +2517,7 @@ public:
 
 // Skips size bytes by reading them into nowhere.
 void CompressedArchiveFile::Seek(uint64_t aiOffset) {
-    position += Read(0, aiOffset);
+    position += DoRead(0, aiOffset);
 }
 }   // namespace ns_CompressedArchiveFile_Seek_int
 
@@ -2900,10 +2900,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_Archive(BSTPointerArray* array, void* const* key, uint32_t startIndex, const ArrayEqualFunctor<NiPointer<Archive>,Archive*>& arFunctor) {
+int32_t Find_Archive(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<NiPointer<Archive>,Archive*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3539,13 +3539,13 @@ bool Object::IsSkipped() const
 namespace ns_ArchiveManager_QMasterFilePath {
 extern char ArchiveManager_sMasterFilePath;
 
-class BGSProcedureRangeExecState
+class ArchiveManager
 {
 public:
     const void* ArchiveManager_QMasterFilePath() const;
 };
 
-const void* BGSProcedureRangeExecState::ArchiveManager_QMasterFilePath() const
+const void* ArchiveManager::ArchiveManager_QMasterFilePath() const
 {
     return &ArchiveManager_sMasterFilePath;
 }

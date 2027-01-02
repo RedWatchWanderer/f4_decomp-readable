@@ -355,10 +355,10 @@ struct UnkHeldValueOwner
 void MagicItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t value);
 
 // Stores the value and lets the follow-up call refresh what depends on it.
-void EnchantmentItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t value)
+void EnchantmentItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t aeCastingType)
 {
-    owner->data_eCastingType = value;
-    MagicItem_SetCastingType(owner, value);
+    owner->data_eCastingType = aeCastingType;
+    MagicItem_SetCastingType(owner, aeCastingType);
 }
 
 // @f4 0x140073880  shared/magic/EnchantmentItem.cpp:226
@@ -473,14 +473,14 @@ public:
     virtual void ReservedSlot105() = 0;
     virtual void SetDelivery(int32_t value);
     virtual void ReservedSlot107() = 0;
-    virtual bool CanUpdateValue() const = 0;
+    virtual bool IsValidDelivery() const = 0;  // original: bool IsValidDelivery(MagicSystem::Delivery)
 };
 extern void MagicItem_SetDelivery(EnchantmentItem* item, int32_t value);
 
 // src: RTTI for EnchantmentItem, virtual slot 106; updates the stored value when permitted.
 void EnchantmentItem::SetDelivery(int32_t aeDelivery)
 {
-    if (CanUpdateValue()) {
+    if (IsValidDelivery()) {
         *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(this) + 0xe0) = aeDelivery;
         MagicItem_SetDelivery(this, aeDelivery);
     }
@@ -879,21 +879,21 @@ struct TaggedRecord {
 };
 
 // Copies the record block when the tags agree; a missing source is tolerated.
-void EnchantmentItem_CopyMagicItemData(TaggedRecord* dst, const TaggedRecord* src)
+void EnchantmentItem_CopyMagicItemData(TaggedRecord* dst, const TaggedRecord* apCopy)
 {
-    if (src == NULL) {
+    if (apCopy == NULL) {
         return;
     }
-    if (src->cFormType == dst->cFormType) {
-        dst->data_iCostOverride = src->data_iCostOverride;
-        dst->data_iFlags = src->data_iFlags;
-        dst->data_eSpellType = src->data_eSpellType;
-        dst->data_eCastingType = src->data_eCastingType;
-        dst->data_iChargeOverride = src->data_iChargeOverride;
-        dst->data_eDelivery = src->data_eDelivery;
-        dst->data_fChargeTime = src->data_fChargeTime;
-        dst->data_pBaseEnchantment = src->data_pBaseEnchantment;
-        dst->data_pWornRestrictions = src->data_pWornRestrictions;
+    if (apCopy->cFormType == dst->cFormType) {
+        dst->data_iCostOverride = apCopy->data_iCostOverride;
+        dst->data_iFlags = apCopy->data_iFlags;
+        dst->data_eSpellType = apCopy->data_eSpellType;
+        dst->data_eCastingType = apCopy->data_eCastingType;
+        dst->data_iChargeOverride = apCopy->data_iChargeOverride;
+        dst->data_eDelivery = apCopy->data_eDelivery;
+        dst->data_fChargeTime = apCopy->data_fChargeTime;
+        dst->data_pBaseEnchantment = apCopy->data_pBaseEnchantment;
+        dst->data_pWornRestrictions = apCopy->data_pWornRestrictions;
     }
 }
 
@@ -1162,8 +1162,8 @@ bool TESForm_InitItemTT_EnchantmentItem(FormReference<EnchantmentItem>& apData, 
 
 // @f4 0x1400744c0  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_EnchantmentItem {
-// addr: 0x1402d7870
-// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
+// addr: 0x1400744c0
+// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1400744c0
 
 
 // BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>
@@ -1623,9 +1623,9 @@ struct PointerIterator {
 };
 
 // description (ours): counts pointer elements between two iterators.
-int64_t BSTArray_EnchantmentItem_ptr_BSTArrayHeapAllocator_GetIndex(const PointerIterator* first, const PointerIterator* last)
+int64_t BSTArray_EnchantmentItem_ptr_BSTArrayHeapAllocator_GetIndex(const PointerIterator* first, const PointerIterator* aWhere)
 {
-    return last->position - first->position;
+    return aWhere->position - first->position;
 }
 
 // @f4 0x140074b80  shared/formcomponents/TESForm.h:235

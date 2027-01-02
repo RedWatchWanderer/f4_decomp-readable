@@ -2206,7 +2206,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
+    virtual void DeleteThis();  // name is a guess
 
     unsigned int uiRefCount;  // +08 (name is a guess)
 };
@@ -2218,7 +2218,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -3349,18 +3349,18 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const ObjInst* key, AlwaysMatch* pred);
+    bool ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const ObjInst* arKey, AlwaysMatch* arFunctor);
 };
 
 // src: PC_PDB_2019 0x141047090
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const ObjInst* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const ObjInst* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
-    if (entries) {
-        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
         if (cur->pNext) {
             ScatterEntry* prev = 0;
             do {
-                if (key->pObject == cur->Item.pObject && key->spInstanceData.ptr == cur->Item.spInstanceData.ptr) {
+                if (arKey->pObject == cur->Item.pObject && arKey->spInstanceData.ptr == cur->Item.spInstanceData.ptr) {
                     ScatterEntry* next = cur->pNext;
                     removed = true;
                     if (next == sentinel) {

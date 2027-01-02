@@ -142,7 +142,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbManualSelectorTransitionEffectInternalState_scalar_deleting_dtor
 
 // @f4 0x142afdc70  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectInternalStateReflection.cpp:56
-void hkClass_ctor(void* record, const char* name, void* parent, uint32_t size, void* first, int firstCount, void* second, int secondCount, void* third, int thirdCount, void* fourth, void* fifth, int sixthCount, int flags);
+void hkClass_ctor(void* record, const char* className, void* parentClass, uint32_t objectSizeInBytes, void* implementedInterfaces, int numImplementedInterfaces, void* declaredEnums, int numDeclaredEnums, void* members, int numMembers, void* defaults, void* attrs, int flags, int version);
 
 extern char hkbManualSelectorTransitionEffectInternalStateClass;
 extern char hkReferencedObjectClass;

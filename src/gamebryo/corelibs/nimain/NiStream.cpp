@@ -158,10 +158,10 @@ extern "C" void NiMemStream_dtor(NiMemStream* self);
 
 // Builds a stream over the arguments and hands it to the consumer.
 // src: reasoned name
-bool NiStream_Load_uint64(StreamConsumer* self, void* data, size_t size)
+bool NiStream_Load_uint64(StreamConsumer* self, void* apcBuffer, size_t auiBufferSize)
 {
     NiMemStream kIstr;
-    NiMemStream_ctor_uint64(&kIstr, data, size);
+    NiMemStream_ctor_uint64(&kIstr, apcBuffer, auiBufferSize);
 
     bool bResult = self->Load(&kIstr);
 
@@ -869,9 +869,9 @@ void* Holder::Get(uint32_t index)
     return base[index];
 }
 
-void* NiStream_GetGroupFromID(Holder* obj, uint32_t index)
+void* NiStream_GetGroupFromID(Holder* obj, uint32_t uiID)
 {
-    return obj->Get(index);
+    return obj->Get(uiID);
 }
 
 // @f4 0x141bba2f0  gamebryo/corelibs/nimain/NiStream.cpp:870
@@ -1153,11 +1153,11 @@ struct NiBinaryStream {
     virtual void seekAbsolute();
     virtual void position();
     virtual void size();
-    virtual size_t readBytes(void* destination, size_t count);
+    virtual size_t DoRead(void* destination, size_t count);
     size_t m_uiAbsoluteCurrentPos;
 
     void read(void* destination, unsigned count) {
-        m_uiAbsoluteCurrentPos += readBytes(destination, count);
+        m_uiAbsoluteCurrentPos += DoRead(destination, count);
     }
 };
 
@@ -2177,10 +2177,10 @@ struct ErrorReporter {
     char m_acLastErrorMessage[0x104];
 };
 
-void NiStream_RTTIError(ErrorReporter* reporter, const char* name)
+void NiStream_RTTIError(ErrorReporter* reporter, const char* pcRTTI)
 {
     reporter->m_uiLastError = 5;
-    strcpy_s(reporter->m_acLastErrorMessage, 0x104, name);
+    strcpy_s(reporter->m_acLastErrorMessage, 0x104, pcRTTI);
     strcat_s(reporter->m_acLastErrorMessage, 0x104, ": cannot find create function.");
 }
 
@@ -4148,7 +4148,7 @@ class NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString
 public:
     virtual void Unk_00();
 
-    unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& a_name);
+    unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& element);
     void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize(unsigned int a_size) throw();
     void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(unsigned int a_index, const BSFixedString& a_name) throw();
 
@@ -4159,9 +4159,9 @@ public:
     unsigned int m_uiGrowBy;
 };
 
-unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& a_name)
+unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& element)
 {
-    if (IsEmptyName(a_name)) {
+    if (IsEmptyName(element)) {
         return 0xffffffff;
     }
     unsigned int i;
@@ -4173,7 +4173,7 @@ unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString::NiTLarge
             isEmpty = m_pBase[i].pData == emptyName->pData;
         }
         if (isEmpty) {
-            m_pBase[i].BSFixedString_operator_assign(a_name);
+            m_pBase[i].BSFixedString_operator_assign(element);
             ++m_uiESize;
             return i;
         }
@@ -4182,7 +4182,7 @@ unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString::NiTLarge
     if (i >= m_uiMaxSize) {
         NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize(m_uiGrowBy + i);
     }
-    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(i, a_name);
+    NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(i, element);
     return i;
 }
 }   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty
@@ -4402,15 +4402,15 @@ int NiTLargeArray_GetAllocatedSize(const UnknownRecord* record)
 // Reasoned: element i of the 32-bit array at 0x08.
 struct BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array
 {
-    uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt(uint32_t index);
+    uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt(uint32_t aiIndex);
 
     uint64_t  pScrapHeap;
     uint32_t* pBuffer; // 0x08
 };
 
-uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array::BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt(uint32_t index)
+uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array::BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt(uint32_t aiIndex)
 {
-    return &pBuffer[index];
+    return &pBuffer[aiIndex];
 }
 
 // @f4 0x141bbe510  gamebryo/corelibs/nimain/NiTArray.inl:144
@@ -4912,19 +4912,19 @@ inline uint32_t decref_18(int64_t * v1, int64_t * v3, int64_t * v4)
     return count;
 }
 
-uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
+uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t uiIndex)
 {
     int64_t *v1;
 
-    if (a2 >= *(uint32_t *)(self + 0x14)) {
+    if (uiIndex >= *(uint32_t *)(self + 0x14)) {
         *(uint64_t *)a1 = 0;
         return a1;
     }
-    int64_t *v2 = *(int64_t **)((uint64_t)a2 * 8 + *(int64_t *)(self + 8));
+    int64_t *v2 = *(int64_t **)((uint64_t)uiIndex * 8 + *(int64_t *)(self + 8));
     if (v2 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v2 + 1));
     }
-    int64_t *v4 = (int64_t *)(*(int64_t *)(self + 8) + (uint64_t)a2 * 8);
+    int64_t *v4 = (int64_t *)(*(int64_t *)(self + 8) + (uint64_t)uiIndex * 8);
     int64_t *v3 = (int64_t *)*v4;
     if (v3 != nullptr) {
         *v4 = 0;
@@ -4934,7 +4934,7 @@ uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
     if (v2 != nullptr) {
         --*(int *)(self + 0x18);
     }
-    if (a2 == *(int *)(self + 0x14) - 1U) {
+    if (uiIndex == *(int *)(self + 0x14) - 1U) {
         *(uint32_t *)(self + 0x14) = *(int *)(self + 0x14) - 1U;
     }
     *(int64_t **)a1 = v2;

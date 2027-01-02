@@ -1636,15 +1636,15 @@ struct Stream
 	virtual void F2();
 	virtual void F3();
 	virtual void F4();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPathInterpolator_BankDir(NiStream* apThis, void* value)
+void NiStreamLoadEnum_NiPathInterpolator_BankDir(NiStream* kStream, void* value)
 {
-	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
-	pStream->iPos += pStream->Read(value, 4);
+	Stream* pStream = reinterpret_cast<Stream*>(kStream->m_pkIstr);
+	pStream->iPos += pStream->DoRead(value, 4);
 }
 
 // @f4 0x141c23610  gamebryo/corelibs/nimain/NiStream.inl:48

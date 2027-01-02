@@ -2405,7 +2405,7 @@ void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 
 struct bhkPhysicsSystem {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -2435,7 +2435,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSyst
                 bhkPhysicsSystem* r = pentry->Item;
                 pentry->pNext = 0;
                 if (r && AtomicDecrement((long*)&r->m_uiRefCount) == 0)
-                    r->Destroy();
+                    r->DeleteThis();
             }
             ++pentry;
         }
@@ -2503,7 +2503,7 @@ public:
 	virtual void IsBhkBlendCollisionObject();
 	virtual void IsBhkRigidBody();
 	virtual void IsBhkLimitedHingeConstraint();
-	virtual void* GetBody();  // C8
+	virtual void* IsbhkNPCollisionObject();  // C8
 
 	const uint32_t* bhkNPCollisionObject_GetBodyId(uint32_t& a_out);
 	void* bhkNPCollisionObject_AccessWorld();
@@ -2518,7 +2518,7 @@ public:
 	virtual void DeleteThis();
 	virtual void GetRTTI();
 	virtual void Unk03();
-	virtual SceneNode* AsNode();  // 20
+	virtual SceneNode* IsNode();  // 20
 
 	uint8_t          unk008[0xF8];
 	NiCollisionObject* m_spCollisionObject;  // 100
@@ -2535,18 +2535,18 @@ public:
 	uint16_t      childCount;  // 132
 };
 
-uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(NiAVObject* a_object, void* visitor)
+uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(NiAVObject* apAVObject, void* visitor)
 {
 	uint32_t result = 0;
-	if (a_object) {
-		NiCollisionObject* collision = a_object->m_spCollisionObject;
-		if (collision && collision->GetBody()) {
+	if (apAVObject) {
+		NiCollisionObject* collision = apAVObject->m_spCollisionObject;
+		if (collision && collision->IsbhkNPCollisionObject()) {
 			uint32_t value;
 			const uint32_t* id = collision->bhkNPCollisionObject_GetBodyId(value);
 			UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(*id, collision->bhkNPCollisionObject_AccessWorld(), true);
 			result = 0;
 		}
-		SceneNode* node = a_object->AsNode();
+		SceneNode* node = apAVObject->IsNode();
 		if (node) {
 			uint32_t count = node->childCount;
 			for (uint32_t i = 0; i < count && result != 1; ++i)
@@ -2698,7 +2698,7 @@ struct hkMemoryAllocator
     virtual void slot0();
     virtual void blockAlloc();
     virtual void blockFree();
-    virtual void* AllocateBufferWithSize(int& bytes);
+    virtual void* bufAlloc(int& bytes);
     Element* hkMemoryAllocator_bufAlloc_unsigned_int(int& count);
 };
 
@@ -2707,7 +2707,7 @@ Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_unsigned_int(int& reqNumI
 {
     const int stride = sizeof(Element);
     int n = reqNumInOut * stride;
-    void* p = AllocateBufferWithSize(n);
+    void* p = bufAlloc(n);
     reqNumInOut = n / stride;
     return static_cast<Element*>(p);
 }
@@ -3239,12 +3239,12 @@ uint64_t bhkPhysicsSystem_ContainsBodyId(uint64_t, uint32_t);
 
 bool BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t functor = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(akKey);
-    const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value3, *reinterpret_cast<const uint32_t*>(value1 + 0x8));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value3, *reinterpret_cast<const uint32_t*>(functor + 0x8));
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(functor);
     *reinterpret_cast<uint8_t*>(value5) = static_cast<uint8_t>(callResult1);
-    const uint8_t value8 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(value1));
+    const uint8_t value8 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(functor));
     return value8 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call
@@ -3795,8 +3795,8 @@ void* BSTScrapSet_Entry_QKey_bhkPhysicsSystem(void* value)
 // @f4 0x140f9ff30  bscore/bstbtree.h:180
 // BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem: indexed qword field getter, table at 0x30.
 // src: reasoned â€” unsigned index keeps the zero-extend + scaled load (L37).
-long long BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem(void* self, unsigned int index) {
-    return *(long long*)((char*)self + 0x30 + (size_t)index * 8);
+long long BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem(void* self, unsigned int auiEntryIndex) {
+    return *(long long*)((char*)self + 0x30 + (size_t)auiEntryIndex * 8);
 }
 
 // @f4 0x140f9ff40  bscore/bstbtree.h:184
@@ -3807,9 +3807,9 @@ struct Self {
 };
 
 // src: reasoned — returns the element after the one indexed
-void* BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem(Self* self, unsigned int index)
+void* BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem(Self* self, unsigned int auiIndex)
 {
-    return (&self->value)[index + 1];
+    return (&self->value)[auiIndex + 1];
 }
 
 // @f4 0x140f9ff50  bscore/BSTScatterTable.h:163

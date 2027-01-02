@@ -207,9 +207,9 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBounds(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file);
+    virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
     virtual void IsObject();
     virtual void IsMagicItem();
@@ -298,7 +298,7 @@ bool BGSNote::Load(TESFile* apFile)
     while (chunkid) {
         switch (chunkid) {
         case 0x444e424f:
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 0x44494445:
             {
@@ -375,7 +375,7 @@ bool BGSNote::Load(TESFile* apFile)
             TESTexture_LoadTextureChunk(this, apFile);
             break;
         case 0x4e525450:
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 0x50435453:
             TESForm_LoadSoundTagComponent(this, apFile);

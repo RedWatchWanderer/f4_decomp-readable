@@ -490,7 +490,7 @@ protected:
 public:
     virtual void NextItemPart();
     virtual void PreviousItemPart();
-    virtual void UpdateModList(bool abFlag);
+    virtual void AttachModToPreview(bool abFlag);
 
     uint64_t pad08[0x59]; // +0x08..+0x2CF
     BSTArrayHeapAllocator modSlotAlloc; // +0x2D0
@@ -507,7 +507,7 @@ void ExamineMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList) {
     if (aiIndex >= 0 || aiIndex < static_cast<int>(modSlotBase.size)) {
         uiModChoiceIndex = aiIndex;
     }
-    UpdateModList(true);
+    AttachModToPreview(true);
 
     SwitchModLambda lambda;
     lambda.aEntryList = &aEntryList;
@@ -630,8 +630,8 @@ void* CookingMenu::ExamineMenu_GetInitialObjectInstanceExtra()
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* ExamineMenu_GetModdedInventoryItem(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x548));
-    if (value1 == 0) {
+    char* moddedObject = *reinterpret_cast<char**>((self + 0x548));
+    if (moddedObject == 0) {
         reinterpret_cast<ExamineMenu*>(self)->CreateModdedInventoryItem();
     }
     char* value4 = *reinterpret_cast<char**>((self + 0x548));
@@ -951,8 +951,8 @@ char* BGSInventoryItem_GetDisplayFullName_uint(char*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* ExamineMenu_GetCurrentName(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x548));
-    if (value1 == 0) {
+    char* moddedObject = *reinterpret_cast<char**>((self + 0x548));
+    if (moddedObject == 0) {
         reinterpret_cast<ExamineMenu*>(self)->CreateModdedInventoryItem();
         char* value4 = *reinterpret_cast<char**>((self + 0x548));
         if (value4 != 0) {
@@ -5108,9 +5108,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool ExamineMenu_lambda_62da5182_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, *key);
+bool ExamineMenu_lambda_62da5182_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -5293,9 +5293,9 @@ bool ExamineMenu_lambda_12cfeae7_helper_func_cdecl(EventSink* aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool ExamineMenu_lambda_484e29d5_operator_call(void*, void** handle)
+bool ExamineMenu_lambda_484e29d5_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 
@@ -5765,7 +5765,7 @@ uint32_t ExamineMenu_lambda_7d93f1b6_operator_call(lambda_7d93f1b6* self, layout
 
 // @f4 0x140b28c70  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_a687f2d4_operator_call {
-// addr: 0x140333c40
+// addr: 0x140b28c70
 // src: reasoned
 
 struct TESForm
@@ -5826,7 +5826,7 @@ int EntryVisitor::ExamineMenu_lambda_a687f2d4_operator_call(const BGSMod_ObjectI
 
 // @f4 0x140b28d00  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_ad144527_operator_call {
-// addr: 0x1403546d0
+// addr: 0x140b28d00
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -6035,7 +6035,7 @@ int32_t ExamineMenu_lambda_1107c60e_operator_call(ChainOwner* self, BGSMod_Objec
 
 // @f4 0x140b28ec0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_e785bbf9_operator_call {
-// addr: 0x140333c40
+// addr: 0x140b28ec0
 // src: reasoned
 
 struct TESForm
@@ -6314,7 +6314,7 @@ int AddFormDataFunctor::operator()(const BGSMod_ObjectIndexData& entry)
 
 // @f4 0x140b297a0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_2100c132_operator_call {
-// addr: 0x1403546d0
+// addr: 0x140b297a0
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -6407,10 +6407,10 @@ struct std_unique_ptr_operator_assign_ExamineMenu_Struct {
     void* _Myptr;
 };
 
-extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_operator_assign_ExamineMenu(std_unique_ptr_operator_assign_ExamineMenu_Struct* self, void** other)
+extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_operator_assign_ExamineMenu(std_unique_ptr_operator_assign_ExamineMenu_Struct* self, void** _Right)
 {
-    void* incoming = *other;
-    *other = nullptr;
+    void* incoming = *_Right;
+    *_Right = nullptr;
     void* current = self->_Myptr;
     if (incoming != current) {
         if (current != nullptr) {
@@ -9516,7 +9516,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_97e1174ecee85f203e836bde3cd9e043_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_97e1174e(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_97e1174e(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -9534,7 +9534,7 @@ struct Work97e1174e {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_97e1174e<Work97e1174e>(Work97e1174e& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_97e1174e<Work97e1174e>(Work97e1174e& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -9553,7 +9553,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_97e1174e<Work97
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -12858,12 +12858,12 @@ void ExamineMenu_PropertyModInfo_dtor(char*);
 void BSTTuple_dtor_BSStringT(BSTTuple* self)
 {
     ExamineMenu_PropertyModInfo_dtor((reinterpret_cast<char*>(&self->Second)));
-    char* value2 = self->First.pString;
-    if (value2 != 0) {
+    char* string = self->First.pString;
+    if (string != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value2, false);
+        MemoryManager_Instance_cbuffer.Deallocate(string, false);
         self->First.pString = nullptr;
     }
 }
@@ -13129,12 +13129,12 @@ void ExamineMenu_PropertyModInfo_dtor(PropertyModInfo* self)
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
         self->Value.pString = nullptr;
     }
-    char* value5 = self->Label.pString;
-    if (value5 != 0) {
+    char* string = self->Label.pString;
+    if (string != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(string, false);
         self->Label.pString = nullptr;
     }
 }
@@ -14113,15 +14113,15 @@ struct HandleHolder
     RefHandle hInspectRequestItem;
     uint32_t InspectRequestStack;
 
-    void PipboyManager_RequestItemInspection(RefHandle& newTarget, uint32_t newValue);
+    void PipboyManager_RequestItemInspection(RefHandle& ahItem, uint32_t aStack);
 };
 
 // Takes over the passed handle as the target together with its value, then releases the passed handle.
-void HandleHolder::PipboyManager_RequestItemInspection(RefHandle& newTarget, uint32_t newValue)
+void HandleHolder::PipboyManager_RequestItemInspection(RefHandle& ahItem, uint32_t aStack)
 {
-    hInspectRequestItem.InventoryInterface_Handle_operator_assign(newTarget);
-    InspectRequestStack = newValue;
-    InventoryInterface_Handle_dtor(&newTarget);
+    hInspectRequestItem.InventoryInterface_Handle_operator_assign(ahItem);
+    InspectRequestStack = aStack;
+    InventoryInterface_Handle_dtor(&ahItem);
 }
 
 // @f4 0x140b31490  game/interface/menus/ExamineMenu.h:154
@@ -14720,12 +14720,12 @@ void init_bhkConvert_vHk2BSScaleSC_ExamineMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ExamineMenu
 
 // @f4 0x142bcbfb0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

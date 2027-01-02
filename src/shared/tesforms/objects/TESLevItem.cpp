@@ -39,10 +39,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESLevItem_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
+PairB220* TESLevItem_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _This)
 {
-    self->bres = first;
-    self->__this = second;
+    self->bres = _Bres;
+    self->__this = _This;
     return self;
 }
 
@@ -328,7 +328,7 @@ public:
   virtual void SetDelete();
   virtual void SetAltered();
   virtual void SaveObjectBound();
-  virtual void LoadBoundObjectData(TESFile *) throw();
+  virtual void LoadObjectBound(TESFile *) throw();
   virtual void SavePreviewTransform();
   virtual void LoadPreviewTransform(TESFile *) throw();
   virtual void IsBoundObject();
@@ -460,7 +460,7 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
       TESForm_LoadVMData(this, apFile);
       break;
     case 'DNBO':
-      LoadBoundObjectData(apFile);
+      LoadObjectBound(apFile);
       break;
     case 'NRTP':
       LoadPreviewTransform(apFile);
@@ -577,30 +577,30 @@ void TESLevItem::ClearData()
 void TESForm_SaveGame(void*, void*);
 void TESLeveledList_SaveGame(void*, void*);
 
-void TESLevItem_SaveGame(void* apArg1, void* apArg2)
+void TESLevItem_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
-    TESForm_SaveGame(apArg1, apArg2);
-    TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apArg2);
+    TESForm_SaveGame(apArg1, apSaveGameBuffer);
+    TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apSaveGameBuffer);
 }
 
 // @f4 0x14031ce80  shared/tesforms/objects/TESLevItem.cpp:139
 void TESForm_LoadGame(void*, void*);
 void TESLeveledList_LoadGame(void*, void*);
 
-void TESLevItem_LoadGame(void* apArg1, void* apArg2)
+void TESLevItem_LoadGame(void* apArg1, void* apLoadGameBuffer)
 {
-    TESForm_LoadGame(apArg1, apArg2);
-    TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apArg2);
+    TESForm_LoadGame(apArg1, apLoadGameBuffer);
+    TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apLoadGameBuffer);
 }
 
 // @f4 0x14031cec0  shared/tesforms/objects/TESLevItem.cpp:147
 void TESForm_Revert(void*, void*);
 void TESLeveledList_Revert(void*, void*);
 
-void TESLevItem_Revert(void* apArg1, void* apArg2)
+void TESLevItem_Revert(void* apArg1, void* apLoadGameBuffer)
 {
-    TESForm_Revert(apArg1, apArg2);
-    TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apArg2);
+    TESForm_Revert(apArg1, apLoadGameBuffer);
+    TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apLoadGameBuffer);
 }
 
 // @f4 0x14031cef0  bscore/BSCRC32.h:107
@@ -813,14 +813,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* sentinel;
-    bool SetAt(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entries, uint32_t hash, const uint64_t* key, const BGSLocalizedString* value);
+    bool SetAt(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BGSLocalizedString* aValue);
 };
 
 // src: PC_PDB_2019 0x14031d180
-bool ScatterTable::SetAt(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entries, uint32_t auiHashValue, const uint64_t* aKey, const BGSLocalizedString* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BGSLocalizedString* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -836,11 +836,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString*
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* freeEntry = BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(this, entries);
+                BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* freeEntry = BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_TESLevItem(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;

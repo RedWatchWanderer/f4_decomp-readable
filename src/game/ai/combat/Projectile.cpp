@@ -1026,15 +1026,15 @@ void TaskQueueInterface_QueueSet3DNull(void* mgr, Projectile* obj);
 void* TESObjectREFR_GetHandle(Projectile* obj, Tmp* tmp);
 void DeferredDeleter_Add_BSPointerHandle(void* p);
 
-void Projectile_Manager_DeleteProjectile(void* unused, Projectile& obj)
+void Projectile_Manager_DeleteProjectile(void* unused, Projectile& arProjectile)
 {
-    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, obj.iFormID) && !TESObjectREFR_GetRefPersists(&obj))
+    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, arProjectile.iFormID) && !TESObjectREFR_GetRefPersists(&arProjectile))
     {
-        if (obj.pParentCell)
-            TESObjectCELL_RemoveReference(obj.pParentCell, &obj);
-        TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, &obj);
+        if (arProjectile.pParentCell)
+            TESObjectCELL_RemoveReference(arProjectile.pParentCell, &arProjectile);
+        TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, &arProjectile);
         Tmp tmp;
-        DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(&obj, &tmp));
+        DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(&arProjectile, &tmp));
     }
 }
 }   // namespace ns_Projectile_Manager_DeleteProjectile
@@ -1071,15 +1071,15 @@ void BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(unsig
 
 // Compares a stored handle against a hazard object.
 // src: PDB 1.10.155 (operator==)
-bool operator_eq_Projectile(layout::BSPointerHandle_Projectile* aHandle, Hazard* apHazard)
+bool operator_eq_Projectile(layout::BSPointerHandle_Projectile* aHandle, Hazard* apProjectile)
 {
     unsigned int iBits;
 
-    if (apHazard != nullptr) {
-        if ((apHazard->m_uiRefCount & 0x3FF) == 0)
+    if (apProjectile != nullptr) {
+        if ((apProjectile->m_uiRefCount & 0x3FF) == 0)
             iBits = BSUntypedPointerHandle_21_5_hNull;
         else
-            BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(&iBits, apHazard);
+            BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(&iBits, apProjectile);
         if (iBits == aHandle->iBits)
             goto equal;
     } else if (aHandle->iBits == BSUntypedPointerHandle_21_5_hNull) {
@@ -1205,7 +1205,7 @@ struct Projectile
     virtual void V37();
     virtual void V38();
     virtual void V39();
-    virtual void Func140(bool b);
+    virtual void SetDelete(bool b);
     virtual void V41();
     virtual void V42();
     virtual void V43();
@@ -1305,7 +1305,7 @@ struct Projectile
     virtual void V137();
     virtual void V138();
     virtual void V139();
-    virtual NiObject* Get460();
+    virtual NiObject* Get3D();
     virtual void V141();
     virtual void V142();
     virtual void V143();
@@ -1341,7 +1341,7 @@ struct Projectile
     virtual void V173();
     virtual void V174();
     virtual void V175();
-    virtual void V580();
+    virtual void Disable();
     virtual void V177();
     virtual void V178();
     virtual void V179();
@@ -1369,7 +1369,7 @@ struct Projectile
     virtual void V201();
     virtual void V202();
     virtual void V203();
-    virtual void Fin660();
+    virtual void OnKill();
     char pad[0x14 - 8];
     uint32_t iFormID;
     char pad18[0x1b0 - 0x18];
@@ -1384,18 +1384,18 @@ void Projectile::Kill()
     if (!b)
     {
         BSSoundHandle_ClearFollowedObject(sub);
-        NiObject* inner = Get460();
+        NiObject* inner = Get3D();
         if (inner)
         {
             Node* n = inner->IsNode();
             if (n && TESObjectREFR_HasAddonFlags(n))
                 TESObjectREFR_RemoveMasterParticleAddonNodes(n);
         }
-        Func140(true);
+        SetDelete(true);
         if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
-            V580();
+            Disable();
         uiFlags |= 0x2000000;
-        Fin660();
+        OnKill();
     }
 }
 }   // namespace ns_Projectile_Kill
@@ -2484,7 +2484,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v139();
-    virtual void* Slot140();
+    virtual void* Get3D();
 
     char pad08[0x110 - 0x08];
     ImpactData* ImpactsA_pBuffer;   // 0x110
@@ -2504,7 +2504,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     ImpactData* last = end();
     for (; it != last; ++it)
         Projectile_ImpactData_FinishLoadGame(it, apLoadGameBuffer);
-    if (!Slot140())
+    if (!Get3D())
         uiFlags &= ~0x100ull;
     if (!IsBit16()) {
         Manager* mgr = BSTSingletonSDMBase_pinstanceS_Projectile;
@@ -2762,19 +2762,19 @@ struct RefCountedObject
 };
 
 
-extern "C" void Projectile_SetCollisionController(RefCountedObject* self, RefCountedObject* target)
+extern "C" void Projectile_SetCollisionController(RefCountedObject* self, RefCountedObject* apColObj)
 {
     RefCountedObject* rax = self;
     RefCountedObject* current = *(RefCountedObject* *)&((fields::Projectile *)self)->spCollisionObject_m_pObject;
 
-    if (current != target)
+    if (current != apColObj)
     {
-        if (target != nullptr)
+        if (apColObj != nullptr)
         {
-            _InterlockedIncrement(&target->refCount);
+            _InterlockedIncrement(&apColObj->refCount);
         }
 
-        *(RefCountedObject**)((uint8_t*)rax + 0x170) = target;
+        *(RefCountedObject**)((uint8_t*)rax + 0x170) = apColObj;
 
         if (current != nullptr)
         {
@@ -3562,7 +3562,7 @@ struct Projectile
     virtual void unk448();
     virtual void unk450();
     virtual void unk458();
-    virtual NiNode* unk460();
+    virtual NiNode* Get3D();
     void TurnOffParticles(bool flag);
 };
 
@@ -3581,7 +3581,7 @@ void TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* object);
 
 void Projectile::TurnOffParticles(bool abDetach)
 {
-    NiNode* outer = unk460();
+    NiNode* outer = Get3D();
     if (outer)
     {
         NiNode* pnode = outer->IsNode();
@@ -4660,7 +4660,7 @@ public:
     virtual void SetRunsInLow();
     virtual void SetObjectReference();
     virtual void MoveHavok();
-    virtual void GetVelocity(NiPoint3& arVelocity);   // slot 172
+    virtual void GetLinearVelocity(NiPoint3& arVelocity);   // slot 172
 
     void Move(float afDeltaTime);
     void Move(const NiPoint3& arDeltaMove);
@@ -4677,7 +4677,7 @@ void Projectile::Move(float afDeltaTime)
     {
         bool noFlag = !((uiFlags >> 32) & 1);
         NiPoint3 velocity;
-        GetVelocity(velocity);
+        GetLinearVelocity(velocity);
         NiPoint3 rdeltaMove = velocity * afDeltaTime;
         ApplyGravity(rdeltaMove, afDeltaTime);
         if (noFlag)
@@ -4967,7 +4967,7 @@ struct Projectile
     uint8_t unk248[0x18];
     union
     {
-        uint64_t flags260;
+        uint64_t uiFlags;
         ProjectileFlags flagBits260;
     };
 };
@@ -5065,7 +5065,7 @@ void Projectile::Do3DLoaded()
 
     Projectile_AttachLight(this);
 
-    if (!Bit64(this->flags260, 1))
+    if (!Bit64(this->uiFlags, 1))
     {
         TES_AttachModel(tes, this, this->pParentCell, 0, false, p3D);
         reinterpret_cast<VoidFn>(this->vtable[0x740 / 8])(this);
@@ -5079,7 +5079,7 @@ void Projectile::Do3DLoaded()
         MagicCaster* pcaster = Projectile_DetermineMagicCaster(this);
         if (pcaster)
         {
-            uint64_t casterFlags = this->flags260;
+            uint64_t casterFlags = this->uiFlags;
             uint8_t bit28 = static_cast<uint8_t>(casterFlags >> 0x1c);
             uint8_t bit29 = static_cast<uint8_t>(casterFlags >> 0x1d);
             if ((bit28 & 1) == 0 && (bit29 & 1) == 0)
@@ -5123,10 +5123,10 @@ void Projectile::Do3DLoaded()
     if (!bloadingSaveGame)
     {
         Projectile_TestProjectileInTriggerZone(this);
-        if (this->hShooter_iBits == hPlayer && ((static_cast<uint8_t>(this->flags260 >> 0x15) & 1) != 0))
+        if (this->hShooter_iBits == hPlayer && ((static_cast<uint8_t>(this->uiFlags >> 0x15) & 1) != 0))
             Projectile_AimProjectile(this);
         reinterpret_cast<VoidFn>(this->vtable[0x738 / 8])(this);
-        if (this->flags260 & 1)
+        if (this->uiFlags & 1)
             reinterpret_cast<VoidFn>(this->vtable[0x6d8 / 8])(this);
     }
 
@@ -5136,7 +5136,7 @@ void Projectile::Do3DLoaded()
         if (reinterpret_cast<BoolFn>(this->vtable[0x630 / 8])(this)
          || reinterpret_cast<BoolFn>(this->vtable[0x638 / 8])(this))
         {
-            if ((static_cast<uint8_t>(this->flags260 >> 0x16) & 1) == 0
+            if ((static_cast<uint8_t>(this->uiFlags >> 0x16) & 1) == 0
              || !reinterpret_cast<BoolFn>(this->vtable[0x6a8 / 8])(this))
             {
                 float fdistance = zero;
@@ -5775,17 +5775,17 @@ struct VectorOwner {
 float NiPoint3_UnitizeGetLength(Vector3* vector);
 
 // Stores the vector, its length, and optionally accumulates the length.  src: reasoned name
-void Projectile_SetMovementDelta(VectorOwner* self, const Vector3* vector, bool accumulate)
+void Projectile_SetMovementDelta(VectorOwner* self, const Vector3* arDelta, bool abAddDistance)
 {
     Vector3* direction = &self->MovementDirection;
-    direction->x = vector->x;
-    direction->y = vector->y;
-    direction->z = vector->z;
+    direction->x = arDelta->x;
+    direction->y = arDelta->y;
+    direction->z = arDelta->z;
 
     float length = NiPoint3_UnitizeGetLength(&self->MovementDirection);
     self->fMovementDelta = length;
 
-    if (accumulate) {
+    if (abAddDistance) {
         length += self->fDistanceMoved;
         self->fDistanceMoved = length;
     }
@@ -6182,10 +6182,10 @@ bool Projectile_ShouldUseDesiredTarget(const ArrowProjectile*)
 // @f4 0x140fd7ad0  game/ai/combat/Projectile.cpp:1364
 struct Record { unsigned char unknown[0x269]; bool enabled; };
 
-void Projectile_AnimationsLoadedCallback(Record* self)
+void Projectile_AnimationsLoadedCallback(Record* apProjectile)
 {
-    if (self)
-        self->enabled = true;
+    if (apProjectile)
+        apProjectile->enabled = true;
 }
 
 // @f4 0x140fd7af0  game/ai/combat/Projectile.cpp:5334
@@ -7817,7 +7817,7 @@ public:
     virtual void v137();
     virtual void v138();
     virtual void v139();
-    virtual void* GetContext();
+    virtual void* Get3D();
     void DoUpdate_Projectile(RunAnimationsParams* p);
 };
 
@@ -7832,14 +7832,14 @@ void CELLJobs_PostRenderUpdateJob();
 void TESObjectREFR::DoUpdate_Projectile(RunAnimationsParams* p)
 {
     if (p->pAnimJobList) {
-        void* ctx = GetContext();
+        void* ctx = Get3D();
         void* tmp;
         void* a = TESObjectREFR_GetHandle(this, &tmp);
         int id = CELLJobs_AddJobData(p->fElapsedTime, a, ctx, true);
         BSJobs_JobList_AddJob(p->pAnimJobList, UpdateJob, id, 0);
         BSJobs_JobList_AddJob(p->pPostRenderJobList, CELLJobs_PostRenderUpdateJob, id, 0);
     } else {
-        void* ctx = GetContext();
+        void* ctx = Get3D();
         void* tmp;
         void* a = TESObjectREFR_GetHandle(this, &tmp);
         CELLJobs_AnimatedRefJobData data;
@@ -8881,10 +8881,10 @@ bool Projectile_lambda_123b9b57_operator_call(HandleOwner* owner, layout::BSReso
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool Projectile_lambda_1960066f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool Projectile_lambda_1960066f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -9332,11 +9332,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<ProjectileBeginUpdateEvent>*,BSTEventSink<ProjectileBeginUpdateEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -9381,12 +9381,12 @@ int Find_BSPointerHandleSmartPointer_Projectile(BSTArray* arArray, void* arValue
 
 // @f4 0x140fdbc20  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt20Stride60FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 24 + 8] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 24 + 8] == *arValue) {
             result = i;
         }
     }
@@ -10142,15 +10142,15 @@ struct ObjectArray
     uint32_t count;
 };
 
-bool IsInArray_Projectile(const ObjectArray* array, SceneObject* const& object)
+bool IsInArray_Projectile(const ObjectArray* arArray, SceneObject* const& arValue)
 {
-    const uint32_t count = array->count;
+    const uint32_t count = arArray->count;
     uint32_t found = uint32_t(-1);
     for (uint32_t index = 0; index < count; ++index)
     {
         if (found != uint32_t(-1))
             break;
-        if (array->objects[index] == object)
+        if (arArray->objects[index] == arValue)
             found = index;
     }
     return found != uint32_t(-1);
@@ -12140,7 +12140,7 @@ template void BSTArray<ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocato
 
 // @f4 0x140fdec40  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_BSPointerHandleSmartPointer {
-// addr: 0x140fdee10
+// addr: 0x140fdec40
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item
@@ -12437,18 +12437,18 @@ ArrayIterator EntryArray::BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140fdefd0  bscore/BSTArray.inl:1146
-void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
+void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 64);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x140fdf040  bscore/BSTArray.inl:451

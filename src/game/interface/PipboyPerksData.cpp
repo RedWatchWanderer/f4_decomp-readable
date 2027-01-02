@@ -534,7 +534,7 @@ public:
     virtual void Pad55();
     virtual void Pad56();
     virtual void Pad57();
-    virtual char* Fallback();
+    virtual char* GetFormEditorID();
     char* PipboyPerksData_GetPerkChainName();
 
     char pad[0x18];
@@ -546,7 +546,7 @@ char* Outer::PipboyPerksData_GetPerkChainName()
     char* pfullName = inner.GetFullName();
     if (pfullName && *pfullName)
         return pfullName;
-    return Fallback();
+    return GetFormEditorID();
 }
 
 // @f4 0x140c33d90  bsmain/BSQueuedResourceCollection.h:216
@@ -978,7 +978,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BGSPerk(BSTBTreePolicy* pool, void* arKey,
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BGSPerk
 
 // @f4 0x140c345d0  bscore/bstbtree.h:966
-// addr: 0x140063c60
+// addr: 0x140c345d0
 // src: reasoned from disassembly
 class TESObjectREFR;
 

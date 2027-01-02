@@ -182,12 +182,12 @@ struct Listener {
 
 // src: RTTI (slot 4 of BSRagdollContactListenerModifier's vtable). Lets the visitor
 // visit the modifier, then hands it to the modifier's listener (+0x68) when there is one.
-void BSRagdollContactListenerModifier_collectBindables(char* object, Visitor* visitor)
+void BSRagdollContactListenerModifier_collectBindables(char* object, Visitor* arCollector)
 {
-    visitor->collectBindable(object);
+    arCollector->collectBindable(object);
     Listener* listener = *reinterpret_cast<Listener**>(object + 0x68);
     if (listener) {
-        listener->collectBindables(visitor);
+        listener->collectBindables(arCollector);
     }
 }
 
@@ -214,17 +214,17 @@ void* AllocAndConstruct(void* arg) {
 // @f4 0x141f71f40  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:99
 void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, unsigned char);
 
-void BSRagdollContactListenerModifier_activate(void* apArg1, void* apArg2)
+void BSRagdollContactListenerModifier_activate(void* apArg1, void* arContext)
 {
-    BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 1);
+    BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(arContext, apArg1, 1);
 }
 
 // @f4 0x141f71f60  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:106
 void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, int);
 
-void BSRagdollContactListenerModifier_deactivate(void* apArg1, void* apArg2)
+void BSRagdollContactListenerModifier_deactivate(void* apArg1, void* arContext)
 {
-    BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 0);
+    BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(arContext, apArg1, 0);
 }
 
 // @f4 0x141f72310  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:114

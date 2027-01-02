@@ -384,9 +384,9 @@ struct CheckObject {
 };
 
 // Tells whether the object reports no match for the zero id.
-bool NiBSplineColorInterpolator_GetChannelPosed(CheckObject* self, uint16_t id)
+bool NiBSplineColorInterpolator_GetChannelPosed(CheckObject* self, uint16_t usChannel)
 {
-    for (uint16_t zero = 0; zero == id; ++zero)
+    for (uint16_t zero = 0; zero == usChannel; ++zero)
         return self->vtable->GetControlPointCount(self, 0) == 0;
 
     return false;

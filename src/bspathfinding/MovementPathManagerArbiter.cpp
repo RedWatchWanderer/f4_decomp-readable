@@ -685,7 +685,7 @@ struct MovementAgent {
     virtual void Unk00();
     virtual void GetAgentType();
     virtual void GetAgentSaveType();
-    virtual MovementPathAgentEntry* GetEntry(void* arbiterType);
+    virtual MovementPathAgentEntry* GetPipelineStageInterface(void* arbiterType);
 };
 
 struct MovementPathAgentArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -702,7 +702,7 @@ struct MovementPathAgentArray : BSTArrayHeapAllocator, BSTArrayBase {
 class MovementPathManagerArbiter {
 public:
     virtual void Unk00();
-    virtual void* GetType();
+    virtual void* GetPipelineStage();
     bool RemoveAgent(MovementAgent* const& agent) throw();
 
     char unk08[0x20];
@@ -718,7 +718,7 @@ bool MovementPathManagerArbiter::RemoveAgent(MovementAgent* const& aspAgent) thr
     bool bret = false;
     MovementAgent* current = aspAgent;
     if (current) {
-        MovementPathAgentEntry* entry = current->GetEntry(GetType());
+        MovementPathAgentEntry* entry = current->GetPipelineStageInterface(GetPipelineStage());
         bret = entry != 0;
         if (bret) {
             uint32_t index = static_cast<uint32_t>(-1);

@@ -282,7 +282,7 @@ extern "C" void NiTArray_SetSize_NiAVObject_NiTNewInterface(NiTObjectArray<NiPoi
 
 class NiMeshPSysData {
 public:
-    virtual void LoadBinary(NiStream& stream);
+    virtual void LoadBinary(NiStream& kStream);
 
     uint8_t pad08[0x0a];
     uint16_t m_usVertices;
@@ -294,26 +294,26 @@ public:
 };
 
 // src: RTTI, modding community
-void NiMeshPSysData::LoadBinary(NiStream& stream) {
-    NiPSysData_LoadBinary(this, stream);
+void NiMeshPSysData::LoadBinary(NiStream& kStream) {
+    NiPSysData_LoadBinary(this, kStream);
 
-    if (stream.m_uiNifFileVersion <= 0x0A010000u) {
+    if (kStream.m_uiNifFileVersion <= 0x0A010000u) {
         m_uiDefaultPoolSize = m_usVertices;
         NiMeshPSysData_SetNumGenerations(this, 1);
     } else {
-        NiStreamLoadBinary(stream, m_uiDefaultPoolSize);
+        NiStreamLoadBinary(kStream, m_uiDefaultPoolSize);
 
         uint8_t bFill;
-        NiStreamLoadBinary(stream, bFill);
+        NiStreamLoadBinary(kStream, bFill);
         fillPoolsOnLoad = (bFill != 0);
 
         uint32_t uiNumGenerations;
-        NiStreamLoadBinary(stream, uiNumGenerations);
+        NiStreamLoadBinary(kStream, uiNumGenerations);
         NiTArray_SetSize_NiTObjectArray(&m_kPools, uiNumGenerations);
 
         for (uint32_t uiLoop = 0; uiLoop < uiNumGenerations; ++uiLoop) {
             uint32_t uiGenerationPoolSize;
-            NiStreamLoadBinary(stream, uiGenerationPoolSize);
+            NiStreamLoadBinary(kStream, uiGenerationPoolSize);
             if (uiGenerationPoolSize > 0) {
                 NiTObjectArray<NiPointer<NiAVObject>>* pkPool =
                     new NiTObjectArray<NiPointer<NiAVObject>>();
@@ -323,7 +323,7 @@ void NiMeshPSysData::LoadBinary(NiStream& stream) {
         }
     }
 
-    NiStream_ReadLinkID(stream);
+    NiStream_ReadLinkID(kStream);
 }
 }   // namespace ns_NiMeshPSysData_LoadBinary
 
@@ -742,10 +742,10 @@ struct NiMeshPSysData
     GraphManager* m_spParticleMeshes;  // 0xb0
 };
 
-void NiMeshPSysData_ProcessClone(NiMeshPSysData* self, void* arg)
+void NiMeshPSysData_ProcessClone(NiMeshPSysData* self, void* kCloning)
 {
-    NiObject_ProcessClone(self, arg);
-    self->m_spParticleMeshes->ProcessClone(arg);
+    NiObject_ProcessClone(self, kCloning);
+    self->m_spParticleMeshes->ProcessClone(kCloning);
 }
 
 // @f4 0x141c67040  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:64

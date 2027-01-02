@@ -362,9 +362,9 @@ struct ResourceBinding
 
 void BSPathingRequest_RemoveAvoidNodes(RenderResource* resource, uint32_t state);
 
-void MovementAgentActorAvoider_SetNewPath(ResourceBinding* binding, const ResourcePtr& source)
+void MovementAgentActorAvoider_SetNewPath(ResourceBinding* binding, const ResourcePtr& aspRequest)
 {
-    binding->current.Assign(source.resource);
+    binding->current.Assign(aspRequest.resource);
     BSPathingRequest_RemoveAvoidNodes(binding->current.resource, BSPathingAvoidNode::AVOID_NODE_SPHERE_ACTOR);
 }
 
@@ -451,7 +451,7 @@ public:
   virtual void DoGetDefaultMovementParameters();
   virtual void DoGetFlightAngleGain();
   virtual void DoGetCharacterState();
-  virtual bool IsMoving() const;
+  virtual bool DoGetUseVelocityObstacles() const;
 };
 
 class MovementAgent {
@@ -507,7 +507,7 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
         if (MovementActorAvoidanceParameters_ShouldAvoidActor(&BSPathingRequest_QActorAvoidanceParameters(spRequest), MyID, Priority, rinfo.iActorID, rinfo.Priority)) {
           if (rinfo.bTriggerRepath) {
             arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
-          } else if (pMovementState->IsMoving() && pRegisterInterface) {
+          } else if (pMovementState->DoGetUseVelocityObstacles() && pRegisterInterface) {
             IMovementPlannerSetArbitration *psetArbitration =
                 static_cast<IMovementPlannerSetArbitration *>(pRegisterInterface->GetInterface(IMovementPlannerSetArbitration_TypeString));
             if (psetArbitration) {
@@ -969,7 +969,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void Reserve(uint32_t count);
+    virtual void DoWrite(uint32_t count);
 public:
     bool Write(BSTArray_AvoidActorInfo* array);
 };
@@ -979,7 +979,7 @@ void AvoidActorInfo_Write(Elem* element, BSPathingStreamWrite* stream);
 bool BSPathingStreamWrite::Write(BSTArray_AvoidActorInfo* arVal)
 {
     uint32_t count = arVal->iSize;
-    Reserve(count);
+    DoWrite(count);
     for (uint32_t i = 0; i < count; ++i)
         AvoidActorInfo_Write(&arVal->pBuffer[i], this);
     return true;
@@ -1965,12 +1965,12 @@ struct SavedRecordArray
 	uint32_t iSize;      // 10
 };
 
-bool BSPathingStream_Trait_Write_AvoidActorInfo(BSPathingStreamWrite* a_stream, SavedRecordArray* a_records)
+bool BSPathingStream_Trait_Write_AvoidActorInfo(BSPathingStreamWrite* arStream, SavedRecordArray* arVal)
 {
-	uint32_t isize = a_records->iSize;
-	a_stream->DoWrite(isize);
+	uint32_t isize = arVal->iSize;
+	arStream->DoWrite(isize);
 	for (uint32_t i = 0; i < isize; ++i)
-		a_records->pBuffer[i].AvoidActorInfo_Write(a_stream);
+		arVal->pBuffer[i].AvoidActorInfo_Write(arStream);
 	return true;
 }
 

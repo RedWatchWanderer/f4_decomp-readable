@@ -243,14 +243,14 @@ struct hkTrackerTypeTreeCache
 {
     uint8_t pad0[0x140];
     unsigned char m_namedTypeMap[0x18]; // +0x140
-    void getNamedNode(void* apArg2);
+    void getNamedNode(void* name);
 };
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkTrackerTypeTreeCache::getNamedNode(void* apArg2)
+void hkTrackerTypeTreeCache::getNamedNode(void* name)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(m_namedTypeMap, apArg2, 0);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(m_namedTypeMap, name, 0);
 }
 
 // @f4 0x141abc8c0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:113
@@ -531,14 +531,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerTypeTreeCache_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerTypeTreeCache_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abcbe0

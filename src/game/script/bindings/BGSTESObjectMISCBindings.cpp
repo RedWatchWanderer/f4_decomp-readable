@@ -25,9 +25,9 @@ struct Holder {
 };
 
 // Reports entry 35 as "MiscObject".  src: STRING "MiscObject"
-void GameScript_BindTESObjectMISCTypeToScript(Holder* holder)
+void GameScript_BindTESObjectMISCTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(35, "MiscObject");
+    apVM->pPtr->RegisterObjectType(35, "MiscObject");
 }
 
 // @f4 0x1413fb050
@@ -145,14 +145,14 @@ bool BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_HasStub(At
 }
 
 // @f4 0x1413fb340  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESObjectMISC_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESObjectMISC_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESObjectMISC_IsValid()
 {
     return vtable != 0;
 }

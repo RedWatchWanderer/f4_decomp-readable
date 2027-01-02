@@ -32,7 +32,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     // Method and field names are guesses.
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
@@ -40,7 +40,7 @@ public:
     {
         long lCount = _InterlockedDecrement(&uiRefCount);
         if (lCount == 0)
-            DeleteSelf();
+            DeleteThis();
         return lCount;
     }
 

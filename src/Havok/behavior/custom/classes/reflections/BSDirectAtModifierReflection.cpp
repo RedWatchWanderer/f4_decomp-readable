@@ -7,10 +7,10 @@
 
 void BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSDirectAtModifier(void* apThis)
+void finishLoadedObjectBSDirectAtModifier(void* p)
 {
-	if (apThis)
-		BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1120  Havok/behavior/custom/classes/reflections/BSDirectAtModifierReflection.cpp:573

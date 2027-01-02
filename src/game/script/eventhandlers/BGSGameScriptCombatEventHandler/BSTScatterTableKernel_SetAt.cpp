@@ -36,6 +36,14 @@ class HitFilter;
 class HitFilterSet
 {
 public:
+    ~HitFilterSet()
+    {
+        if (Filters.QBuffer())
+        {
+            Filters.Deallocate();
+            Filters.size = 0;
+        }
+    }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     unsigned int IncRef() { return _InterlockedIncrement(&uiRefCount); }

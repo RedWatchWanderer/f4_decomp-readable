@@ -218,12 +218,12 @@ public:
     uint32_t ClothInstanceA_iSize;
 };
 
-void BSClothExtraData::Teleport(const hkQsTransformf& transform)
+void BSClothExtraData::Teleport(const hkQsTransformf& arTransf)
 {
     hclClothInstance** current = ClothInstanceA_iSize == 0 ? 0 : ClothInstanceA_pBuffer;
     hclClothInstance** end = ClothInstanceA_iSize == 0 ? 0 : ClothInstanceA_pBuffer + ClothInstanceA_iSize;
     for (; current != end; ++current)
-        BSClothUtils::Teleport(*current, hkQsTransformf_identityStorage, transform, 0, 0);
+        BSClothUtils::Teleport(*current, hkQsTransformf_identityStorage, arTransf, 0, 0);
 }
 
 // @f4 0x141da6eb0  bshavok/BSClothExtraData.cpp:254
@@ -682,12 +682,12 @@ struct ResourceGroups
     uint64_t SkeletonSet_pTable;
     GroupArray ClothInstanceA;
 
-    void BSClothExtraData_GatherDeformationBones(ResourceCollector* collector) const;
+    void BSClothExtraData_GatherDeformationBones(ResourceCollector* arClothDeformedBones) const;
 };
 
 void BSClothUtils_BSTransformSet_GatherDeformationBones(SceneResource* resource, ResourceCollector* collector);
 
-void ResourceGroups::BSClothExtraData_GatherDeformationBones(ResourceCollector* collector) const
+void ResourceGroups::BSClothExtraData_GatherDeformationBones(ResourceCollector* arClothDeformedBones) const
 {
     const uint32_t count = ClothInstanceA.iSize;
     ResourceGroup** current = ClothInstanceA.IteratorAt(0, count);
@@ -696,7 +696,7 @@ void ResourceGroups::BSClothExtraData_GatherDeformationBones(ResourceCollector* 
     {
         ResourceGroup* pcloth = *current;
         if (pcloth->resourceCount > 0)
-            BSClothUtils_BSTransformSet_GatherDeformationBones(pcloth->resources[0], collector);
+            BSClothUtils_BSTransformSet_GatherDeformationBones(pcloth->resources[0], arClothDeformedBones);
     }
 }
 
@@ -998,16 +998,16 @@ struct Shim {
 };
 
 // src: PC_PDB_2019 0x141da8150
-void CopyTo(const SetBase* this_, SetBase& rhs)
+void CopyTo(const SetBase* this_, SetBase& arRhs)
 {
-    if (this_ == &rhs)
+    if (this_ == &arRhs)
         return;
 
-    BSTScatterTableEntry* e = rhs.table.pTable;
+    BSTScatterTableEntry* e = arRhs.table.pTable;
     unsigned int z = 0;
     if (e != (BSTScatterTableEntry*)z)
     {
-        for (unsigned int count = rhs.table.uiSize; count-- != 0;)
+        for (unsigned int count = arRhs.table.uiSize; count-- != 0;)
         {
             if (e->pNext != (BSTScatterTableEntry*)z)
             {
@@ -1020,13 +1020,13 @@ void CopyTo(const SetBase* this_, SetBase& rhs)
     }
     else
     {
-        rhs.table.uiSize = z;
+        arRhs.table.uiSize = z;
     }
 
-    unsigned int n = rhs.table.uiSize;
-    rhs.table.uiFree = n;
-    rhs.table.uiLastFree = n;
-    CopyValues cv = { &rhs };
+    unsigned int n = arRhs.table.uiSize;
+    arRhs.table.uiFree = n;
+    arRhs.table.uiLastFree = n;
+    CopyValues cv = { &arRhs };
     Shim shim = { &cv };
     BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton((const char*)this_ + 8, &shim);
 }
@@ -1129,13 +1129,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_hclClothData(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_hclClothData(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = BSClothExtraData_lambda_044ceb00_operator_call(context, *it);
+        result = BSClothExtraData_lambda_044ceb00_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;
@@ -2537,7 +2537,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     void DecRef()
     {
@@ -2548,7 +2548,7 @@ public:
             newValue = ((oldValue - 1) ^ oldValue) & 0xFFFF ^ oldValue;
         } while ((uint32_t)_InterlockedCompareExchange((long*)&refCount, (long)newValue, (long)oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0) {
-            DeleteThis();
+            deleteThisReferencedObject();
         }
     }
 
@@ -3138,20 +3138,20 @@ inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatt
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Item, 0);
-    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;
@@ -3221,7 +3221,7 @@ struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void removeReferenceLockUnchecked();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t memSizeAndFlags;
@@ -3237,7 +3237,7 @@ struct hkReferencedObject {
                 next = (cur & ~0xffff) | ((cur - 1) & 0xffff);
             } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((next & 0xffff) == 0) {
-                removeReferenceLockUnchecked();
+                deleteThisReferencedObject();
             }
         }
     }

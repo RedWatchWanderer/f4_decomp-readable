@@ -222,9 +222,9 @@ protected:
 
 public:
     virtual ~ActionInput() throw();
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     TESObjectREFR* spRef;
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
@@ -252,9 +252,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-    virtual void* GetSourceContext() const;
-    virtual void* GetTargetContext() const;
-    virtual void* GetSourceObject() const;
+    virtual void* GetActorState() const;
+    virtual void* GetActionQueue() const;
+    virtual void* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
     TESActionData(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target, Data data) throw()
@@ -816,12 +816,12 @@ void init_bhkConvert_vHk2BSScaleSC_JetpackEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_JetpackEffect
 
 // @f4 0x142bd52c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

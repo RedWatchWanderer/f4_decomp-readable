@@ -226,8 +226,8 @@ void* IngredientItem::GetDefaultKeyword()
 // @f4 0x1400753c0  shared/magic/IngredientItem.cpp:202
 typedef void (*Fn)(void*, int);
 
-void IngredientItem_SetIngredientEffectLearned(void* self, int shift) {
-    ((fields::IngredientItem *)self)->gamedata_usKnownEffectFlags |= (uint16_t)(1u << (shift & 0xff));
+void IngredientItem_SetIngredientEffectLearned(void* self, int aiEffectIndex) {
+    ((fields::IngredientItem *)self)->gamedata_usKnownEffectFlags |= (uint16_t)(1u << (aiEffectIndex & 0xff));
     Fn fn = ((Fn*)*(void***)self)[13];
     fn(self, (int)0x80000000);
 }
@@ -1158,7 +1158,7 @@ struct BGSEquipType : BaseFormComponent {
   virtual void componentMethod5();
   virtual void componentMethod6();
   virtual void componentMethod7();
-  virtual void setSlot(unsigned);
+  virtual void SetEquipSlot(unsigned);  // original: void SetEquipSlot(BGSEquipSlot *)
   void *slot;
 };
 struct BGSPickupPutdownSounds : BaseFormComponent {
@@ -1221,7 +1221,7 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *apFile, int type) {
   case 'PYTE': {
     unsigned formID = 0;
     TESFile_GetChunkData_uint(apFile, &formID, sizeof(formID));
-    item->setSlot(formID);
+    item->SetEquipSlot(formID);
     break;
   }
   case 'SDOM': {
@@ -1236,18 +1236,18 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *apFile, int type) {
 }   // namespace ns_IngredientItem_LoadMagicItemChunk
 
 // @f4 0x140075fd0  shared/magic/IngredientItem.cpp:155
-void IngredientItem_CopyMagicItemData(void* self, void* other) {
-    if (!other) return;
-    if (((fields::MagicItem *)other)->cFormType != ((fields::IngredientItem *)self)->cFormType) return;
-    ((fields::IngredientItem *)self)->data_iCostOverride = *(int*)((char*)other + 0x178);
-    *(int *)&((fields::IngredientItem *)self)->data_iFlags = *(int*)((char*)other + 0x17c);
+void IngredientItem_CopyMagicItemData(void* self, void* apCopy) {
+    if (!apCopy) return;
+    if (((fields::MagicItem *)apCopy)->cFormType != ((fields::IngredientItem *)self)->cFormType) return;
+    ((fields::IngredientItem *)self)->data_iCostOverride = *(int*)((char*)apCopy + 0x178);
+    *(int *)&((fields::IngredientItem *)self)->data_iFlags = *(int*)((char*)apCopy + 0x17c);
 }
 
 // @f4 0x140076000  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* IngredientItem_lambda_6d84c717_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* IngredientItem_lambda_6d84c717_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1273,10 +1273,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool IngredientItem_lambda_715864e0_operator_call(const uint32_t& key, void* const& item)
+bool IngredientItem_lambda_715864e0_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }

@@ -958,9 +958,9 @@ namespace Scaleform
 // @f4 0x1423ed570  Scaleform/gfx/text/Text_EditorKit.h:295
 void Scaleform_GFx_Text_EditorKit_CalcCursorRectInLineBuffer(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
-void Scaleform_GFx_Text_EditorKit_CalcAbsCursorRectInLineBuffer(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void Scaleform_GFx_Text_EditorKit_CalcAbsCursorRectInLineBuffer(unsigned __int64 auiArg0, unsigned __int64 charIndex, unsigned __int64 pcursorRect, unsigned __int64 plineIndex, unsigned __int64 pglyphIndex)
 {
-	Scaleform_GFx_Text_EditorKit_CalcCursorRectInLineBuffer(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, 0, 0);
+	Scaleform_GFx_Text_EditorKit_CalcCursorRectInLineBuffer(auiArg0, charIndex, pcursorRect, plineIndex, pglyphIndex, 0, 0);
 }
 
 // @f4 0x1423ed890  Scaleform/gfx/text/Text_EditorKit.cpp:242
@@ -2115,10 +2115,10 @@ uint16_t Scaleform_Render_Text_DocView_GetFormatCounter(const layout::Text_DocVi
 
 uint64_t Scaleform_RangeDataArray_FindRangeIndex(layout::RangeDataArray_void*, int64_t);
 
-uint8_t* Scaleform_RangeDataArray_GetIteratorAt(layout::RangeDataArray_void* self, uint8_t* a1, int64_t a2)
+uint8_t* Scaleform_RangeDataArray_GetIteratorAt(layout::RangeDataArray_void* self, uint8_t* a1, int64_t index)
 {
     uint64_t v0;
-    uint64_t rangeIndex = Scaleform_RangeDataArray_FindRangeIndex(self, a2);
+    uint64_t rangeIndex = Scaleform_RangeDataArray_FindRangeIndex(self, index);
     if (rangeIndex != 0xffffffffffffffffull) {
         *(uint64_t*)(a1) = (uint64_t)self;
         *(uint64_t*)(a1 + 0x8) = (uint64_t)0;
@@ -2302,7 +2302,7 @@ struct EditorKit
 struct CompositionString
 {
     virtual void unk00() = 0;
-    virtual uint64_t unk08() = 0;
+    virtual uint64_t GetPosition() = 0;
 
     uint8_t unk10[0x10];
     EditorKit* pEditorKit;
@@ -2319,7 +2319,7 @@ void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* lookup, Scalefor
 
 void* CompositionString::GetSourceParagraph()
 {
-    uint64_t key = unk08();
+    uint64_t key = GetPosition();
     Scaleform_ArrayBase_Iterator it;
     Scaleform_Render_Text_StyledText_GetParagraphByIndex(pEditorKit->pDocView->pDocument, &it, key, 0);
 
@@ -2768,11 +2768,11 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsLastDoubleClickFlagSet() cons
 uint32_t Scaleform_Render_Text_LineBuffer_GetVScrollOffsetInFixp(void* object);
 void Scaleform_Render_Text_LineBuffer_IsLineVisible_float(void* object, uint32_t value, float delta);
 
-void Scaleform_Render_Text_LineBuffer_IsLineVisible_Text_EditorKit(void* object, uint32_t value)
+void Scaleform_Render_Text_LineBuffer_IsLineVisible_Text_EditorKit(void* object, uint32_t lineIndex)
 {
     uint32_t current = Scaleform_Render_Text_LineBuffer_GetVScrollOffsetInFixp(object);
     float delta = -(float)(int64_t)(uint64_t)current;
-    Scaleform_Render_Text_LineBuffer_IsLineVisible_float(object, value, delta);
+    Scaleform_Render_Text_LineBuffer_IsLineVisible_float(object, lineIndex, delta);
 }
 
 // @f4 0x1423eee30  Scaleform/gfx/text/Text_EditorKit.h:224
@@ -2800,8 +2800,8 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsShiftPressed() const
 
 // @f4 0x1423eee50  Scaleform/render/text/Text_Core.h:666
 // src: PDB 1.10.155 name Scaleform::Render::Text::CachedValue::IsValid; description (ours): compares an unsigned field with the requested or fixed value.
-bool Scaleform_Render_Text_CachedValue_Rect_float_IsValid(const uint16_t* fields, uint16_t expected) {
-    return fields[8] == expected;
+bool Scaleform_Render_Text_CachedValue_Rect_float_IsValid(const uint16_t* fields, uint16_t fmtCnt) {
+    return fields[8] == fmtCnt;
 }
 
 // @f4 0x1423eee60  Scaleform/gfx/text/Text_EditorKit.h:249
@@ -4480,7 +4480,7 @@ class CompositionString
 {
 public:
     virtual void Dummy0();
-    virtual void* GetKey();
+    virtual void* GetPosition();
     char pad08[0x18 - 0x8];
     EditorKit* pEditorKit;         // 0x18
 
@@ -4492,7 +4492,7 @@ void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* context, Scalefo
 void CompositionString::Scaleform_GFx_Text_CompositionString_Reformat()
 {
     Scaleform_ArrayBase_Iterator result;
-    void* key = GetKey();
+    void* key = GetPosition();
     DocView* inner = pEditorKit->pDocView;
     Scaleform_Render_Text_StyledText_GetParagraphByIndex(inner->pDocument, &result, key, 0);
     if (result.pArray && result.CurIndex >= 0 && result.CurIndex < result.pArray->size)
@@ -4772,10 +4772,10 @@ struct StateObject
     uint16_t Flags;
 };
 
-void Scaleform_GFx_Text_EditorKit_ResetBlink(StateObject* self, uint8_t allowFlag, uint8_t enableFlag)
+void Scaleform_GFx_Text_EditorKit_ResetBlink(StateObject* self, uint8_t state, uint8_t blocked)
 {
     bool ready = self->IsReadOnly();
-    if (!ready && allowFlag != 0)
+    if (!ready && state != 0)
     {
         self->Flags |= 0x8;
     }
@@ -4784,7 +4784,7 @@ void Scaleform_GFx_Text_EditorKit_ResetBlink(StateObject* self, uint8_t allowFla
         self->Flags &= 0xFFF7;
     }
     self->CursorTimer = 0;
-    if (enableFlag != 0)
+    if (blocked != 0)
     {
         self->Flags |= 0x10;
     }
@@ -5056,7 +5056,7 @@ void Scaleform_GFx_Text_EditorKit_ScrollToPosition(EditorKit* t, int64_t pos, in
 struct CompositionString
 {
     virtual void v0();
-    virtual int64_t GetBase();
+    virtual int64_t GetPosition();
     char pad[0x18 - 8];
     EditorKit* pEditorKit;
     char pad2[0x70 - 0x20];
@@ -5075,7 +5075,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(u
         t->flags &= 0xfff7;
     t->CursorTimer = 0;
     uint8_t f = pEditorKit->flagBytes[1] & 1;
-    Scaleform_GFx_Text_EditorKit_ScrollToPosition(pEditorKit, CursorPos + GetBase(), 0, f);
+    Scaleform_GFx_Text_EditorKit_ScrollToPosition(pEditorKit, CursorPos + GetPosition(), 0, f);
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_SetCursorPosition
 
@@ -5211,7 +5211,7 @@ class EditorKit
 public:
     virtual void v00();
     virtual void v01();
-    virtual bool Query();               // 0x10
+    virtual bool IsReadOnly();               // 0x10
 
     void Scaleform_GFx_Text_EditorKit_SetSelection(void* a, void* b);
     bool Flag() const { return (Flags >> 1) & 1; }
@@ -5227,7 +5227,7 @@ void Scaleform_Render_Text_DocView_SetSelection(Target* target, void* a, void* b
 
 void EditorKit::Scaleform_GFx_Text_EditorKit_SetSelection(void* startPos, void* endPos)
 {
-    if (!Query() || Flag())
+    if (!IsReadOnly() || Flag())
         Scaleform_GFx_Text_EditorKit_SetCursorPos(this, endPos, Flag());
     Scaleform_Render_Text_DocView_SetSelection(pDocView, startPos, endPos, Flag());
 }

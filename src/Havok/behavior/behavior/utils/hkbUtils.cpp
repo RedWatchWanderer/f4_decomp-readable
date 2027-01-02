@@ -816,11 +816,11 @@ extern "C" void hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack(hkArrayBase_hkbUt
 // @f4 0x141883b40  Havok/common/base/container/array/hkarray.inl:65
 uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t hkArrayBase_short_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t hkArrayBase_short_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t alloc, uint64_t n)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(arg4)))) {
-        hkArrayUtil_reserve(arg2, arg3, arg1, arg4, 2);
+    if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(n)))) {
+        hkArrayUtil_reserve(arg2, alloc, arg1, n, 2);
         return arg2;
     }
     *reinterpret_cast<uint32_t*>(arg2) = 0;

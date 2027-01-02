@@ -859,7 +859,7 @@ class ActorValueInfo;
 class ActorValue {
 public:
     char pad00[0x250];
-    ActorValueInfo* combatState;
+    ActorValueInfo* pSUSPICIOUS;
 };
 
 
@@ -956,10 +956,10 @@ public:
 void Actor::NotifyCombatStateChanged(ACTOR_COMBAT_STATE aeState) {
     if (aeState > ACTOR_COMBAT_STATE_NONE) {
         float targetVal = (aeState == ACTOR_COMBAT_STATE_COMBAT) ? 2.0f : 1.0f;
-        const ActorValueInfo& av = *BSTSingletonImplicit<ActorValue>::QInstance().combatState;
+        const ActorValueInfo& av = *BSTSingletonImplicit<ActorValue>::QInstance().pSUSPICIOUS;
         float curVal = avOwner.GetActorValue(av);
         float newVal = (curVal > targetVal) ? curVal : targetVal;
-        const ActorValueInfo& av2 = *BSTSingletonImplicit<ActorValue>::QInstance().combatState;
+        const ActorValueInfo& av2 = *BSTSingletonImplicit<ActorValue>::QInstance().pSUSPICIOUS;
         avOwner.SetActorValue(av2, newVal);
     }
 
@@ -1912,7 +1912,7 @@ public:
     virtual void VirtualSlot142();
     virtual void VirtualSlot143();
     virtual void VirtualSlot144();
-    virtual TESRace* Actor_GetVisualsRace() const; // slot 145: the race (the power armor race when there is one)
+    virtual TESRace* GetVisualsRace() const; // slot 145: the race (the power armor race when there is one)
 
     BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) const;
     AIProcess* QCurrentProcess() const { return *reinterpret_cast<AIProcess* const*>(reinterpret_cast<const char*>(this) + 0x300); }
@@ -1924,7 +1924,7 @@ BGSEquipIndex Actor::GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP>
     BGSEquipIndex kIndex = BGSEquipIndex_INVALID;
     if (QCurrentProcess())
     {
-        BGSObjectInstanceT<TESObjectWEAP> kUnarmed(Actor_GetVisualsRace()->QUnarmedWeapon(), 0);
+        BGSObjectInstanceT<TESObjectWEAP> kUnarmed(GetVisualsRace()->QUnarmedWeapon(), 0);
         bool bUnarmed = kUnarmed.pObject &&
                         (!arWeapon.pObject || (kUnarmed.pObject == arWeapon.pObject && kUnarmed.spInstanceData.pPtr == arWeapon.spInstanceData.pPtr)) &&
                         QCurrentProcess()->GetEquippedItem(static_cast<TESObjectWEAP*>(kUnarmed.pObject)->QEquipType()->GetEquipSlot(kUnarmed.spInstanceData.pPtr)).pObject == 0;
@@ -2007,7 +2007,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
 };
 
@@ -2018,7 +2018,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -2828,9 +2828,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -2859,9 +2859,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *source, BGSAction *action,
@@ -2977,6 +2977,9 @@ public:
         };
     };
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, Data);
@@ -3093,7 +3096,7 @@ public:unsigned int uiFlags;
  BGSActionData(ACTIONPRIORITY priority,TESObjectREFR* ref,BGSAction* action,TESObjectREFR* target,Data data):ActionInput(priority,ref,action,target,data),uiFlags(0){}
  virtual ~BGSActionData(){}
  virtual BGSActionData* CreateCopy() const;
- virtual bool DoIt()=0;
+ virtual bool DoIt();
 };
 class TESActionData:public BGSActionData {
 public:TESActionData(ACTIONPRIORITY priority,TESObjectREFR* ref,BGSAction* action,TESObjectREFR* target,Data data):BGSActionData(priority,ref,action,target,data){}
@@ -4145,14 +4148,14 @@ struct Actor {
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;
-    uint32_t ForEachAttackState(void* target);
+    uint32_t ForEachAttackState(void* arFunctor);
 };
 
-uint32_t Actor::ForEachAttackState(void* target)
+uint32_t Actor::ForEachAttackState(void* arFunctor)
 {
     void* table = pCurrentProcess;
     bool bfoundMeleeAttackState = false;
-    EntryFilter filter = { &bfoundMeleeAttackState, target };
+    EntryFilter filter = { &bfoundMeleeAttackState, arFunctor };
     uint8_t kind = 0x2b;
     EntryFilter* filterRef = &filter;
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(table);

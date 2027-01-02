@@ -63,6 +63,7 @@
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTObjectArena.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 // @f4 0x1400e1500  shared/fileio/ModelLoader.cpp:600
 namespace ns_QueuedReference_GetRequestedHandle3D {
@@ -306,14 +307,14 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     long DecRefCount()
     {
         long lCount = _InterlockedDecrement(&uiRefCount);
         if (lCount == 0)
-            DeleteSelf();
+            DeleteThis();
         return lCount;
     }
 
@@ -328,7 +329,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -707,14 +708,14 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     long DecRefCount()
     {
         long lCount = _InterlockedDecrement(&uiRefCount);
         if (lCount == 0)
-            DeleteSelf();
+            DeleteThis();
         return lCount;
     }
 
@@ -729,7 +730,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -2526,6 +2527,15 @@ class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
+  virtual bool GetDescription(char*, unsigned int) const;
+  virtual void Run();
+  virtual void Finish();
+  virtual void Cancel(BS_TASK_STATE, void*);
+  virtual bool Process();
+  virtual void PostProcess();
+  virtual void Requeue(IO_TASK_PRIORITY);
+  virtual void GenerateKey();
+  virtual bool TryCompleteTask();
   void QueueMe();
 
   char queueState[0x28];
@@ -2541,6 +2551,9 @@ public:
 
 class BSFaceGenPendingHeadData : public QueuedFile {
 public:
+    virtual bool GetDescription(char*, unsigned int) const;
+    virtual void PostProcess();
+    virtual bool TryCompleteTask();
   BSFaceGenPendingHeadData(TESNPC *, ObjectRefHandle, bool, bool, bool,
                            IO_TASK_PRIORITY, QueuedFile *);
 
@@ -5747,7 +5760,7 @@ public:
     virtual void Cancel();                                   // 04
     virtual void Process();                                   // 05
     virtual void PostProcess();                                   // 06
-    virtual void SetPriority(IO_TASK_PRIORITY aePriority);  // 07
+    virtual void Requeue(IO_TASK_PRIORITY aePriority);  // 07
 
     long m_uiRefCount;          // 08
     uint8_t state;              // 0c
@@ -5800,7 +5813,7 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
             enewPriority = tes->GetCellPriority(pcell, 0);
         // Requeue the entry only when its priority changes.
         if (eOldPriority != enewPriority)
-            aspQueuedRef->SetPriority(enewPriority);
+            aspQueuedRef->Requeue(enewPriority);
     }
     return BSContainer::Continue;
 }

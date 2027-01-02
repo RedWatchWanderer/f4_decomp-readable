@@ -54,7 +54,7 @@ public:
 
 class BSPathingCell : public BSIntrusiveRefCountedObject {
 public:
-  virtual uint32_t QType() const;
+  virtual uint32_t GetType() const;
   virtual void Write(BSPathingStreamWrite& arStream) const;
 };
 
@@ -251,7 +251,7 @@ void BSNavmeshInfo::Write(BSPathingStreamWrite& arStream) {
   }
 
   if (spCell) {
-    uint32_t uiType = spCell->QType();
+    uint32_t uiType = spCell->GetType();
     arStream.Write(uiType);
     spCell->Write(arStream);
   } else {

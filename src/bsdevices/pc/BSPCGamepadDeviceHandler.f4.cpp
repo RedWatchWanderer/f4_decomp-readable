@@ -57,7 +57,7 @@ public:
     virtual void Initialize() = 0;
     virtual void Poll(float delta) = 0;
     virtual void Shutdown() = 0;
-    virtual bool IsEnabled() const;
+    virtual bool IsConnected() const;
     virtual ~BSGamepadDevice();
     virtual void ClearInputState() = 0;
     virtual void SetRumble(float leftMotor, float rightMotor) = 0;
@@ -66,7 +66,7 @@ public:
     virtual void VirtualSlot9();
     virtual void VirtualSlot10();
     virtual void VirtualSlot11();
-    virtual void NormalizeThumbstick(int32_t rawX, int32_t rawY, float* outX, float* outY);
+    virtual void NormalizeThumbstickValue(int32_t rawX, int32_t rawY, float* outX, float* outY);
     virtual void VirtualSlot13();
 
     uint32_t deviceType;

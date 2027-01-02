@@ -338,7 +338,7 @@ protected:
     virtual void UnknownVirtual28();
     virtual void UnknownVirtual30();
     virtual void UnknownVirtual38();
-    virtual Status GetStatus() const; // inferred name
+    virtual Status GetMusicStatus() const; // inferred name
     Status eStatus;
 };
 
@@ -367,7 +367,7 @@ class BGSMusicSingleTrack : public BGSMusicTrack {
 void BGSMusicSingleTrack::DoUpdate()
 {
     uint32_t uicurrentTime = hTrackHandle.GetPlaybackPosition();
-    if ((GetStatus() == Playing || GetStatus() == Finishing) &&
+    if ((GetMusicStatus() == Playing || GetMusicStatus() == Finishing) &&
         !BSSoundHandle_IsValid(&hTrackHandle) && !BSSoundHandle_IsValid(&hFinaleHandle)) {
         eStatus = Finished;
         uiNextCuePoint = 0;
@@ -375,7 +375,7 @@ void BGSMusicSingleTrack::DoUpdate()
         return;
     }
 
-    if (GetStatus() == Finishing) {
+    if (GetMusicStatus() == Finishing) {
         uint32_t uicueTime = BSAudioUtil::SecondsToMilliseconds(CuePointsA[CuePointsA.QSize() - 1]);
         if (uicueTime > uiLastKnownPlaybackPosition) {
             uint32_t nextCue = BSAudioUtil::SecondsToMilliseconds(CuePointsA[uiNextCuePoint]);
@@ -389,7 +389,7 @@ void BGSMusicSingleTrack::DoUpdate()
                 uiLastKnownPlaybackPosition = uicurrentTime;
             }
         }
-    } else if (GetStatus() == Playing && uiLoopsRemaining && pLoopData &&
+    } else if (GetMusicStatus() == Playing && uiLoopsRemaining && pLoopData &&
                uiLastKnownPlaybackPosition != hTrackHandle.GetPlaybackPosition()) {
         uint32_t end = BSAudioUtil::SecondsToMilliseconds(pLoopData->fLoopEnd);
         if (uicurrentTime >= end || end - uicurrentTime < 50) {
@@ -564,7 +564,7 @@ struct BGSMusicTrack {
     virtual void GetDurationImpl();
     virtual void GetType();
     virtual void TestCanPlay();
-    virtual int GetStatus();
+    virtual int GetMusicStatus();
     unsigned int state;
     unsigned int reserved;
     unsigned int priority;
@@ -588,7 +588,7 @@ struct BGSMusicSingleTrack : BGSMusicTrack {
 // src: PC_PDB_2019 0x1404b95f0
 void BGSMusicSingleTrack::DoFinish(bool abImmediate, float afFadeTime)
 {
-    if (!abImmediate && GetStatus() != 2 && CuePointsA.size != 0) {
+    if (!abImmediate && GetMusicStatus() != 2 && CuePointsA.size != 0) {
         state = 3;
         uiLastKnownPlaybackPosition = hTrackHandle.GetPlaybackPosition();
         unsigned int count = CuePointsA.size;
@@ -763,17 +763,17 @@ void DoCrossFade(void* arTrack, void* arFinale)
 // @f4 0x1404b9a00  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int pivotPosition = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int pivotPosition = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivotPosition != 0) {
-            ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(range, items, low, pivotPosition - 1);
+            ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivotPosition >= range->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        low = pivotPosition + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 
@@ -1153,11 +1153,11 @@ namespace ns_atexit_fMusicDuckingSeconds {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1182,7 +1182,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1201,11 +1200,11 @@ namespace ns_atexit_fMusicFinaleCrossFadeTimeIn {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1230,7 +1229,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1249,11 +1247,11 @@ namespace ns_atexit_fMusicFinaleCrossFadeTimeOut {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1278,7 +1276,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1297,11 +1294,11 @@ namespace ns_atexit_fMusicUnDuckingSeconds {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1326,7 +1323,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

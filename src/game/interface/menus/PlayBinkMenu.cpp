@@ -136,12 +136,12 @@ struct PlayBinkMenuInputView {
 // src: modding community (BSInputEventUser::ShouldHandleEvent, slot 1) and RTTI (PlayBinkMenu). Takes button
 // (type 0) and type-3 events while the UI's stack has entries and the menu's flag is set; when the menu has a count
 // at +0xE0 only the event whose name is the wanted control.
-bool ShouldHandleEvent(PlayBinkMenuInputView* menu, BinkInputEvent* event)
+bool ShouldHandleEvent(PlayBinkMenuInputView* menu, BinkInputEvent* apEvent)
 {
     BinkUIView* ui = pMoviePlayer;
     if (ui->HasMenus() && !ui->unk41 && (menu->flagsF0 & 1)) {
-        if (event->eEventType == 0 || event->eEventType == 3) {
-            const BinkControlName* name = event->QUserEvent();
+        if (apEvent->eEventType == 0 || apEvent->eEventType == 3) {
+            const BinkControlName* name = apEvent->QUserEvent();
             if (menu->unkE0 > 0 && name->pData != UserEvents_QYButton()->pData) {
                 return false;
             }
@@ -339,11 +339,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<BinkMovieStoppedPlayingEvent>*,BSTEventSink<BinkMovieStoppedPlayingEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -390,11 +390,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayi
 extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 void* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BinkMovieStoppedPlayingEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BinkMovieStoppedPlayingEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, aArg1);
     }
 }
 

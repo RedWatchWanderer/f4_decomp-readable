@@ -51,10 +51,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* GlobalFunc_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* GlobalFunc_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -68,16 +68,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool GlobalFunc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool GlobalFunc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::GlobalFunc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::GlobalFunc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -1051,19 +1051,19 @@ extern "C" {
     void* TESWorldSpace_GetCellFromWorldCoord(void* self);
 }
 
-extern "C" void* GetLocationCell(GetLocationCell_Struct* self)
+extern "C" void* GetLocationCell(GetLocationCell_Struct* apLocationForm)
 {
-    if (!self)
+    if (!apLocationForm)
     {
         return nullptr;
     }
 
-    if (self->cFormType == 0x3f)
+    if (apLocationForm->cFormType == 0x3f)
     {
-        return self;
+        return apLocationForm;
     }
 
-    return TESWorldSpace_GetCellFromWorldCoord(self);
+    return TESWorldSpace_GetCellFromWorldCoord(apLocationForm);
 }
 
 // @f4 0x1401cfb90  shared/misc/GlobalFunc.cpp:1405
@@ -2661,9 +2661,9 @@ struct CullChildMarkersFunctor
 	unsigned __int64 pFadeNode;
 };
 
-CullChildMarkersFunctor* CullChildMarkersFunctor_ctor(CullChildMarkersFunctor* apThis, bool auiArg1)
+CullChildMarkersFunctor* CullChildMarkersFunctor_ctor(CullChildMarkersFunctor* apThis, bool abCull)
 {
-	apThis->bCull = (unsigned char)auiArg1;
+	apThis->bCull = (unsigned char)abCull;
 	apThis->pFadeNode = 0;
 	return apThis;
 }
@@ -3782,11 +3782,11 @@ struct StringBuffer {
     uint64_t _Myres;
 };
 
-void std_basic_string_char_std_char_traits_char_std_allocator_char_Eos(StringBuffer* s, uint64_t length)
+void std_basic_string_char_std_char_traits_char_std_allocator_char_Eos(StringBuffer* s, uint64_t _Newsize)
 {
-    s->_Mysize = length;
+    s->_Mysize = _Newsize;
     uint8_t* p = s->_Myres >= 0x10 ? s->data : (uint8_t*)s;
-    p[length] = 0;
+    p[_Newsize] = 0;
 }
 
 // @f4 0x1401d1f80  VC/deque:906
@@ -4011,9 +4011,9 @@ void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int6
 
 // @f4 0x1401d2540  VC/xmemory0:585
 
-void std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* block, unsigned __int64)
+void std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64)
 {
-    operator delete(block);
+    operator delete(_Ptr);
 }
 
 // @f4 0x1401d2580  VC/xmemory0:585

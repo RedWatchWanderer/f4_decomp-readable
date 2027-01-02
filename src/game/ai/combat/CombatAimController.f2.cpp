@@ -377,11 +377,11 @@ bool CombatAimController::IsTargetSeen() const {
 namespace ns_CombatAimController_GetTargetLastSeenLocation {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long m_uiRefCount;
   void release() {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 class TESObjectREFR {
@@ -519,11 +519,11 @@ bool CombatAimController::GetTargetLastSeenLocation(NiPoint3 &arLocation) const 
 namespace ns_CombatMeleeAimController_Update {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void destroy();
+  virtual void DeleteThis();
   volatile long m_uiRefCount;
   void release() {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      destroy();
+      DeleteThis();
   }
 };
 class TESObjectREFR {

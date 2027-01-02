@@ -2917,9 +2917,9 @@ struct Ref {
     void* m_pkSceneObject;
 };
 
-extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
+extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* apCollision)
 {
-    NiAVObject* pav = self->m_pkSceneObject;
+    NiAVObject* pav = apCollision->m_pkSceneObject;
     if (pav == nullptr) {
         return;
     }
@@ -2966,21 +2966,21 @@ namespace ns_bhkWorld_GroupObject {
 class bhkNPCollisionObject;
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 
-extern "C" void bhkWorld_GroupObject(bhkNPCollisionObject* self, void* arData)
+extern "C" void bhkWorld_GroupObject(bhkNPCollisionObject* apCollision, void* arData)
 {
-    if (self == nullptr) {
+    if (apCollision == nullptr) {
         return;
     }
     uint32_t local;
-    bhkNPCollisionObject_GetCollisionFilterInfo(self, &local);
+    bhkNPCollisionObject_GetCollisionFilterInfo(apCollision, &local);
     uint16_t lo = static_cast<uint16_t>(local);
     uint32_t hi = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arData) + 0x10);
     uint32_t value = (hi << 16) | lo;
     local = value;
-    void** vtable = *reinterpret_cast<void***>(self);
+    void** vtable = *reinterpret_cast<void***>(apCollision);
     typedef void (*Fn)(void*, uint32_t);
     Fn fn = reinterpret_cast<Fn>(vtable[0x30]);
-    fn(self, value);
+    fn(apCollision, value);
 }
 }   // namespace ns_bhkWorld_GroupObject
 
@@ -3052,18 +3052,18 @@ struct ObjectRecData
 
 uint32_t* bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* object, uint32_t* flags);
 
-void bhkWorld_DoEnableCollision(bhkNPCollisionObject* object, const ObjectRecData* arData)
+void bhkWorld_DoEnableCollision(bhkNPCollisionObject* apCollision, const ObjectRecData* arData)
 {
-    if (object)
+    if (apCollision)
     {
         uint32_t flags;
-        bhkNPCollisionObject_GetCollisionFilterInfo(object, &flags);
+        bhkNPCollisionObject_GetCollisionFilterInfo(apCollision, &flags);
         const uint32_t inactiveFlag = 1u << 14;
         if (!arData->activeCount)
             flags |= inactiveFlag;
         else
             flags &= ~inactiveFlag;
-        object->dispatch->SetCollisionFilterInfo(object, flags);
+        apCollision->dispatch->SetCollisionFilterInfo(apCollision, flags);
     }
 }
 }   // namespace ns_bhkWorld_DoEnableCollision
@@ -4846,7 +4846,7 @@ public:
     virtual ~hkReferencedObject();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThisReferencedObject();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -4873,7 +4873,7 @@ public:
                 newValue = word.raw;
             } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
             if (static_cast<uint16_t>(newValue) == 0)
-                DeleteThisReferencedObject();
+                deleteThisReferencedObject();
         }
     }
 };
@@ -4906,7 +4906,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -4929,7 +4929,7 @@ public:
                 desired = old ^ (((old - 1) ^ old) & 0xffff);
             } while (_InterlockedCompareExchange(&state, desired, old) != old);
             if ((desired & 0xffff) == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };
@@ -4982,11 +4982,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_bhkIWorldStepListener(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_bhkIWorldStepListener(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<bhkIWorldStepListener*,bhkIWorldStepListener*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -5495,7 +5495,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<hknpBSWorld*,BSTScatterTableDefaultHashPolicy,BSTScatt  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -5515,7 +5515,7 @@ struct LockWorldsDfcf8f7c {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c<LockWorldsDfcf8f7c>(LockWorldsDfcf8f7c& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c<LockWorldsDfcf8f7c>(LockWorldsDfcf8f7c& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -5534,7 +5534,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c<LockWo
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->Item);
+        result = aFunctor(entry->Item);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -13069,7 +13069,7 @@ struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void removeReferenceLockUnchecked();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t memSizeAndFlags;
@@ -13085,7 +13085,7 @@ struct hkReferencedObject {
                 next = (cur & ~0xffff) | ((cur - 1) & 0xffff);
             } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, next, cur) != cur);
             if ((next & 0xffff) == 0) {
-                removeReferenceLockUnchecked();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -13736,7 +13736,7 @@ public:
     virtual void blockFreeBatch();
     virtual void getBytesUsed();
     virtual void getMaxBytesUsed();
-    virtual int getBlockCount() const;
+    virtual int getCapacity() const;
 };
 
 template <int BLOCK_SIZE>
@@ -13755,11 +13755,11 @@ private:
 template <int BLOCK_SIZE>
 void bhkBlockStreamAllocator<BLOCK_SIZE>::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics& statsOut) const
 {
-    statsOut.m_allocated = getBlockCount();
+    statsOut.m_allocated = getCapacity();
     statsOut.m_inUse = iAllocatedBytes;
     statsOut.m_peakInUse = iMaxAllocatedBytes;
-    statsOut.m_available = getBlockCount() - iAllocatedBytes;
-    statsOut.m_totalAvailable = getBlockCount();
+    statsOut.m_available = getCapacity() - iAllocatedBytes;
+    statsOut.m_totalAvailable = getCapacity();
     statsOut.m_largestBlock = 0x1000;
 }
 

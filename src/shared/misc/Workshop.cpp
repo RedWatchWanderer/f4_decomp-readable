@@ -2969,14 +2969,14 @@ uint32_t Find_BSTEventSink_Workshop_WorkshopModeEvent(BSTEventSinkWorkshop_Works
 }   // namespace ns_Find_BSTEventSink_Workshop_WorkshopModeEvent
 
 // @f4 0x140220ea0  bscore/bstarrayalg.h:197
-int32_t Find_BGSLocation(const void* self, const uint64_t* val, uint32_t startIdx, const ArrayEqualFunctor<BGSLocation*,BGSLocation*>& arFunctor) {
+int32_t Find_BGSLocation(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<BGSLocation*,BGSLocation*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -2993,13 +2993,13 @@ struct LookupTable {
 };
 
 // Finds the index of the value, or -1.  src: reasoned name
-int32_t LookupTable_FindIndex(LookupTable* table, const uint64_t* value)
+int32_t LookupTable_FindIndex(LookupTable* arArray, const uint64_t* arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < table->iSize; ++i) {
+    for (uint32_t i = 0; i < arArray->iSize; ++i) {
         if (index != -1)
             break;
-        if (table->pBuffer[i] == *value)
+        if (arArray->pBuffer[i] == *arValue)
             index = i;
     }
     return index;
@@ -3121,15 +3121,15 @@ int SegmentedPointerArray_IndexOf(BSTObjectArena_TESObjectREFR_ptr_BSTObjectAren
 }   // namespace ns_Find_TESObjectREFR_ArrayEqualFunctor_BSTObjectArenaScrapAlloc_Workshop
 
 // @f4 0x1402210b0  bscore/bstarrayalg.h:197
-int32_t Find_TESObjectREFR_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_TESObjectREFR_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -3230,14 +3230,14 @@ int SegmentedPointerArray_IndexOf(BSTObjectArena_TESObjectREFR_ptr_BSTObjectAren
 }   // namespace ns_Find_Workshop
 
 // @f4 0x140221220  bscore/bstarrayalg.h:197
-int32_t Find_TESObjectREFR_ArrayEqualFunctor_BSPointerHandleSmartPointer(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_TESObjectREFR_ArrayEqualFunctor_BSPointerHandleSmartPointer(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -3254,10 +3254,10 @@ struct ArrQword {
     uint32_t iSize;
 };
 
-int Find_TESObjectREFR_BSScrapArrayAllocator_TESObjectREFR(const ArrQword* self, const uint64_t* key) {
+int Find_TESObjectREFR_BSScrapArrayAllocator_TESObjectREFR(const ArrQword* arArray, const uint64_t* arValue) {
     int index = -1;
-    for (uint32_t i = 0; i < self->iSize && index == -1; ++i)
-        if (((const uint64_t*)self->pBuffer)[i] == *key) index = i;
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i)
+        if (((const uint64_t*)arArray->pBuffer)[i] == *arValue) index = i;
     return index;
 }
 
@@ -3459,13 +3459,13 @@ int SegmentedEdgeArray_IndexOf(BSTObjectArena* arObjectArena, const IdPair* arVa
 
 // @f4 0x140221520  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt60Stride70FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start,
+uint32_t FindDwordKeyAt60Stride70FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
     const Workshop::IsMovingStackedItemVisitor& arFunctor) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 28 + 24] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 28 + 24] == *arValue) {
             result = i;
         }
     }
@@ -3541,10 +3541,10 @@ int SegmentedDwordArray_IndexOf(BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAll
 // @f4 0x140221650  bscore/bstarrayalg.inl:262
 void FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(void* apA, void* apB, void* apC, void* apOut);
 
-void FindFirstGreaterEqualSorted_Workshop(void* apA, void* apB, void* apC)
+void FindFirstGreaterEqualSorted_Workshop(void* arArray, void* arValue, void* arFunctor)
 {
 	char acBuffer[8];
-	FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(apA, apB, apC, acBuffer);
+	FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(arArray, arValue, arFunctor, acBuffer);
 }
 
 // @f4 0x140221670  bscore/bstarrayalg.inl:210
@@ -3919,9 +3919,9 @@ int BSTArray_ForEach_lambda_a3ebd9f7(BSTArray<BSTSmartPointer<BSConnectPoint::Pa
 // @f4 0x140221ce0  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_0befc65d(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_0befc65d(void* self, void* value)
+void BSTSetBase_ForEach_lambda_0befc65d(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_0befc65d((uint8_t*)self + 8, &saved);
 }
 
@@ -6208,8 +6208,8 @@ void ActorValue_ForEachActorValue_lambda_b030d93a(EntryVisitor* arFunctor, uint3
 
 // @f4 0x140223890  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_fda6ddcd {
-// addr: 0x140bb2c10
-// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// addr: 0x140223890
+// src: public symbol name, PC_PDB_2019 0x140223890
 // ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
 
 struct ActorValueInfo
@@ -6832,11 +6832,11 @@ struct ParentArgs { const BSFixedString* const* apParentNameFilter; void* arVisi
 void BSTArray_ForEach_lambda_d7600ad0(void* points, const ChildArgs* args);
 void BSTArray_ForEach_lambda_83bbf3b8(void* points, const ParentArgs* args);
 
-void ForEachConnectPoint_lambda_09033b36(const TESObjectREFR* ref, void* arVisitor, bool abParents, const BSFixedString* apParentNameFilter)
+void ForEachConnectPoint_lambda_09033b36(const TESObjectREFR* apReference, void* arVisitor, bool abParents, const BSFixedString* apParentNameFilter)
 {
-    if (!ref)
+    if (!apReference)
         return;
-    NiAVObject* p3D = ref->Get3D();
+    NiAVObject* p3D = apReference->Get3D();
     if (!p3D)
         return;
     if (!abParents) {
@@ -9039,8 +9039,8 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void
 
 // @f4 0x140226a40  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0d86108d {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x140226a40
+// src: Fallout4 PC_PDB_2019 0x140226a40 TES::ForEachLoadedCell
 
 struct ForEachReferenceFunc {
     void* rFunc;
@@ -9076,8 +9076,8 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartC
 
 // @f4 0x140226ad0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_e6d372fb {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x140226ad0
+// src: Fallout4 PC_PDB_2019 0x140226ad0 TES::ForEachLoadedCell
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -10593,11 +10593,11 @@ struct F4Remover {
 
 typedef void (*F4DestroyFn)(F4RefObject*);
 
-int BSTArray_ForEachReverse_uint(F4Remover* remover, F4Holder* holder)
+int BSTArray_ForEachReverse_uint(F4Remover* remover, F4Holder* arFunctor)
 {
     for (int32_t remaining = remover->iSize - 1; remaining >= 0; --remaining) {
         int32_t index = remover->pBuffer[remaining];
-        F4Table* table = holder->shapeInstanceA;
+        F4Table* table = arFunctor->shapeInstanceA;
         F4Entry* entries = table->m_data;
         size_t byteOffset = (size_t)index * sizeof(F4Entry);
 
@@ -13437,7 +13437,7 @@ public:
     Node* pAvailNodes;
 
 private:
-    static void ShiftLeft(Node* apNode, unsigned int auiStart, unsigned int auiEnd);
+    static void ShiftLeft(Node* apNode, unsigned int auiEnd, unsigned int auiStart);
     void HandleUnderflow(Node* apNode, Node* apChild, unsigned int& aruiHeightModified, unsigned int auiIndex);
     void RemoveEntryFromNonLeaf(Node* apNode, Node* apChild, unsigned int& aruiHeightModified, unsigned int auiIndex);
     template <class Functor>
@@ -13576,11 +13576,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -13591,11 +13591,11 @@ bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousVa
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTSet(table, entries);
+                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTSet(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
@@ -13632,20 +13632,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -13662,11 +13662,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjec
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTTuple3(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTTuple3(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -13712,14 +13712,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const GridConnection* key);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const GridConnection* aKey);
 };
 
 // src: PC_PDB_2019 0x14022aae0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const GridConnection* aKey) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const GridConnection* aKey) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
@@ -13734,11 +13734,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
                         phead->pNext = freeEntry;
@@ -13991,7 +13991,7 @@ public:
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* IsNPCollisionObject();     // slot 25
+    virtual void* IsbhkNPCollisionObject();     // slot 25
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
     virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
@@ -14037,7 +14037,7 @@ template <class F> BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAV
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->m_spCollisionObject;
-        if (pcolObj && pcolObj->IsNPCollisionObject())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
             econtrol = visitor(pcolObj);
         NiNode* pnode = apAVObject->IsNode();
         if (pnode)
@@ -14948,14 +14948,14 @@ void std_Func_class_Do_alloc_lambda_054c0f92(CallbackOwner* owner, const Callbac
 extern char std_Func_impl_vftable_lambda_0fbe6c20;
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Do_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Do_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0fbe6c20;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 
@@ -15018,14 +15018,14 @@ void std_Func_class_Reset_lambda_054c0f92(CallbackOwner* owner, const CallbackCa
 extern char std_Func_impl_vftable_lambda_0fbe6c20;
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Reset_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Reset_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0fbe6c20;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 
@@ -15323,10 +15323,10 @@ struct ShapeTagCodec;
 struct HitCollector;
 struct ContactCollector;
 
-void hknpCompressedMeshShape_castShapeImpl(const CollisionContext* context, const CollisionInput* input,
-                  const CollisionBody* queryBody, const CollisionBody* targetBody,
-                  const ShapeKeyPath* queryPath, const ShapeKeyPath* targetPath,
-                  bool swapped, HitCollector* hits, ContactCollector* contacts);
+void hknpCompressedMeshShape_castShapeImpl(const CollisionContext* queryContext, const CollisionInput* query,
+                  const CollisionBody* queryShapeInfo, const CollisionBody* targetShape,
+                  const ShapeKeyPath* targetShapeFilterData, const ShapeKeyPath* targetShapeInfo,
+                  bool queryAndTargetSwapped, HitCollector* collector, ContactCollector* startCollector);
 
 void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop(const CollisionContext* context, const CollisionInput* input,
                   const CollisionBody* queryBody, const CollisionBody* targetBody,
@@ -15341,16 +15341,16 @@ void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop(const Col
 // @f4 0x14022e230  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpDynamicCompoundShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
-void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
+void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector, uint64_t startCollector)
 {
-    hknpDynamicCompoundShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
+    hknpDynamicCompoundShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x14022e280  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void* hknpExternMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a7, void* a8, void* a9);
 
 // Forwards to the full form, dropping the seventh argument.
-void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused, bool queryAndTargetSwapped, void* collector, void* startCollector)
+void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector, void* startCollector)
 {
     hknpExternMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
@@ -15358,17 +15358,17 @@ void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop(void* queryCo
 // @f4 0x14022e2d0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpHeightFieldShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
-void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
+void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector, uint64_t startCollector)
 {
-    hknpHeightFieldShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
+    hknpHeightFieldShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x14022e320  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpStaticCompoundShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
-void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
+void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector, uint64_t startCollector)
 {
-    hknpStaticCompoundShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
+    hknpStaticCompoundShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x14022e370  Havok/common/base/container/array/hkArrayUtil.inl:15
@@ -16471,14 +16471,14 @@ public:
 };
 
 extern "C" void hknpClosestPointFuncs_externMeshVsShape_Workshop(
-    hknpCollisionQueryContext* context,
-    const hknpClosestPointsQuery* targetInfo,
-    const hknpShapeQueryInfo* queryInfoA,
-    const hknpShape* shapeB,
-    const hknpQueryFilterData* keyInfoB,
-    const hknpShapeQueryInfo* queryInfoB,
-    const hkTransformf* aTb,
-    bool flipped,
+    hknpCollisionQueryContext* queryContext,
+    const hknpClosestPointsQuery* query,
+    const hknpShapeQueryInfo* queryShapeInfo,
+    const hknpShape* targetShape,
+    const hknpQueryFilterData* targetShapeFilterData,
+    const hknpShapeQueryInfo* targetShapeInfo,
+    const hkTransformf* queryToTarget,
+    bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned

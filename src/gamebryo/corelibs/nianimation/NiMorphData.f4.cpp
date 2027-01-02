@@ -15,7 +15,7 @@ public:
     virtual void GetPosition();
     virtual void SetPosition();
     virtual void SetEndianSwap();
-    virtual size_t Read(void* buffer, unsigned int size);
+    virtual size_t DoRead(void* buffer, unsigned int size);
 
     size_t m_uiAbsoluteCurrentPos;
 };
@@ -29,7 +29,7 @@ public:
     void Read(void* buffer, unsigned int size)
     {
         NiBinaryStream* input = m_pkIstr;
-        input->m_uiAbsoluteCurrentPos += input->Read(buffer, size);
+        input->m_uiAbsoluteCurrentPos += input->DoRead(buffer, size);
     }
 
 private:

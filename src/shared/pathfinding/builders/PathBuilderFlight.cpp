@@ -119,9 +119,9 @@ struct Cls {
     uint8_t unk00[0x10];
 };
 
-extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* arLocation, float afRadius, void* afOutHeight)
+extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* arRequest, void* arLocation, float afRadius, void* afOutHeight)
 {
-    void* r = BSPathingLocation_GetCell(&self->unk00[0x10]);
+    void* r = BSPathingLocation_GetCell(&arRequest->unk00[0x10]);
     RefCounted* rbx = *reinterpret_cast<RefCounted**>(r);
     if (rbx != nullptr) {
         _InterlockedIncrement(&rbx->refCount);
@@ -639,14 +639,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_lambda_1db7676f(Visitor* visitor);
+    uint32_t BSTArray_ForEach_lambda_1db7676f(Visitor* functor);
 
     uint32_t* pBuffer;
     uint8_t unknown008[0x8];
     uint32_t iSize;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* functor)
 {
     uint32_t result = 1;
     uint32_t* begin = iSize == 0 ? 0 : pBuffer;
@@ -654,7 +654,7 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->PathBuilderFlight_lambda_1db7676f_operator_call(&value);
+        result = functor->PathBuilderFlight_lambda_1db7676f_operator_call(&value);
         if (result != 1)
             break;
     }
@@ -2229,12 +2229,12 @@ void init_bhkConvert_vHk2BSScaleSC_PathBuilderFlight()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PathBuilderFlight
 
 // @f4 0x142bbe660
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2363,11 +2363,11 @@ namespace ns_atexit_bFlightFavorXYCorrectionOnPathFailure {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2392,7 +2392,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

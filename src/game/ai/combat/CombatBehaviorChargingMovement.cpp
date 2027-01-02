@@ -198,7 +198,7 @@ struct CombatProblematicTargets {
     CombatProblematicTargets_Target* Targets_pBuffer;      // 0x00
     uint8_t m_Pad08[8];         // 0x08
     uint32_t Targets_iSize;         // 0x10
-    void Add(const layout::BSPointerHandle_TESObjectREFR* key, float delta);
+    void Add(const layout::BSPointerHandle_TESObjectREFR* ahTarget, float afTimeout);
 };
 
 // A held search result; -1 means "no entry".  src: reasoned name
@@ -213,7 +213,7 @@ extern "C" float AITimer_fTimer;
 extern "C" int32_t BSTArray_Add_CombatProblematicTargets(CombatProblematicTargets* self, const int32_t* key);
 
 // Accumulates delta into the value of the entry for key.  src: PDB 1.10.155 (name)
-void CombatProblematicTargets::Add(const layout::BSPointerHandle_TESObjectREFR* ahTarget, float delta)
+void CombatProblematicTargets::Add(const layout::BSPointerHandle_TESObjectREFR* ahTarget, float afTimeout)
 {
     uint32_t count = Targets_iSize;
     SearchResult found;
@@ -233,7 +233,7 @@ void CombatProblematicTargets::Add(const layout::BSPointerHandle_TESObjectREFR* 
     }
 
     float value = AITimer_fTimer;
-    value += delta;
+    value += afTimeout;
     Targets_pBuffer[index].TimeStamp = value;
 }
 }   // namespace ns_CombatProblematicTargets_Add
@@ -1661,16 +1661,16 @@ public:
 // src: reasoned name. An owner with its id set at +0x58.
 class IdSetOwner {
 public:
-    void CombatBehaviorContextChargingMovement_IsFlipThrowTargetProblematic(const uint32_t& id);
+    void CombatBehaviorContextChargingMovement_IsFlipThrowTargetProblematic(const uint32_t& ahRef);
 
     char unk00[0x58];
     IdSet ids;  // 58
 };
 
 // Passes a copy of the id to the set.
-void IdSetOwner::CombatBehaviorContextChargingMovement_IsFlipThrowTargetProblematic(const uint32_t& id)
+void IdSetOwner::CombatBehaviorContextChargingMovement_IsFlipThrowTargetProblematic(const uint32_t& ahRef)
 {
-    uint32_t copy = id;
+    uint32_t copy = ahRef;
     ids.CombatProblematicTargets_QContains(&copy);
 }
 
@@ -2862,13 +2862,13 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
     long uiRefCount;
     long DecRefCount()
     {
         long count = _InterlockedDecrement(&uiRefCount);
         if (!count)
-            DeleteSelf();
+            DeleteThis();
         return count;
     }
 };
@@ -2880,7 +2880,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -5792,12 +5792,12 @@ bool CombatBehaviorChargingMovement_lambda_a16603f9_helper_func_cdecl(ManagedObj
 namespace ns_CombatBehaviorChargingMovement_lambda_7ce62c09_operator_call {
 struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
         if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            unk08();
+            DeleteThis();
     }
 
     long m_uiRefCount;
@@ -5857,12 +5857,12 @@ struct Reference;
 
 struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
         if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            unk08();
+            DeleteThis();
     }
 
     long m_uiRefCount;
@@ -5965,8 +5965,8 @@ CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBehaviorContextCharging
 
 // @f4 0x140853f20  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorChargingMovement {
-// addr: 0x1408765c0
-// src: reasoned; PC_PDB_2019 0x1408765c0 (CombatBehaviorTreeValueNodeT::GetValue)
+// addr: 0x140853f20
+// src: reasoned; PC_PDB_2019 0x140853f20 (CombatBehaviorTreeValueNodeT::GetValue)
 
 struct ValueEntry
 {
@@ -6115,8 +6115,8 @@ CombatBehaviorMemberFunc1<CombatBehaviorContextChargingMovement, bool (CombatBeh
 
 // @f4 0x140854050  game/ai/combat/CombatBehaviorExpression.h:144
 namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorContextChargingMovement_bool_Co {
-// addr: 0x1408765c0
-// src: reasoned; PC_PDB_2019 0x1408765c0 (CombatBehaviorTreeValueNodeT::GetValue)
+// addr: 0x140854050
+// src: reasoned; PC_PDB_2019 0x140854050 (CombatBehaviorTreeValueNodeT::GetValue)
 
 struct ValueEntry
 {
@@ -6286,8 +6286,8 @@ void CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorFunc(CombatB
 
 // @f4 0x140854440  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorChargingMovement {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x140854440
+// src: reasoned; PC_PDB_2019 0x140854440 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -6364,8 +6364,8 @@ bool CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorChargingMove
 
 // @f4 0x1408544b0  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorChargingMovement_2 {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x1408544b0
+// src: reasoned; PC_PDB_2019 0x1408544b0 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -6505,8 +6505,8 @@ CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemb
 
 // @f4 0x1408545b0  game/ai/combat/CombatBehaviorExpression.h:99
 namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorChargingMovement {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x1408545b0
+// src: reasoned; PC_PDB_2019 0x1408545b0 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -6583,8 +6583,8 @@ bool CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorChargingMovement(
 
 // @f4 0x140854620  game/ai/combat/CombatBehaviorExpression.h:99
 namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorChargingMovement_2 {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x140854620
+// src: reasoned; PC_PDB_2019 0x140854620 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -7670,23 +7670,23 @@ uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe(uint64_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSideswipe(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x38));
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 0x38));
     const uint32_t oldSize = arg1->uiSize;
-    arg1->uiSize = (value1 + 0x38);
+    arg1->uiSize = (size + 0x38);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x30) = 0;
+    CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x28) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x30) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSideswipe
@@ -7698,19 +7698,19 @@ uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway(uint64_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSprintAway(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x18));
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 0x18));
     const uint32_t oldSize = arg1->uiSize;
-    arg1->uiSize = (value1 + 0x18);
+    arg1->uiSize = (size + 0x18);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = static_cast<uint64_t>(0);
+    CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x10) = static_cast<uint64_t>(0);
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSprintAway
@@ -8425,15 +8425,15 @@ struct ProximityVisitor {
 // src: PC_PDB_2019 0x140856510
 template <>
 void HandleList::ConditionalRemove<ProximityVisitor>(
-    const ProximityVisitor &visit, bool unordered) {
+    const ProximityVisitor &aFunctor, bool abRemoveFast) {
   HandleList &list = *this;
   VisitAction action = Continue;
   HandleIterator it(list, 0u);
   while (it != HandleIterator(list, list.size) && action == Continue) {
     bool remove;
-    action = visit(*it.entry, remove);
+    action = aFunctor(*it.entry, remove);
     if (remove) {
-      if (unordered) {
+      if (abRemoveFast) {
         unsigned index = static_cast<unsigned>(it.entry - list.entries());
         unsigned remaining = list.size - index - 1;
         unsigned moved = remaining < 1u ? remaining : 1u;
@@ -10733,21 +10733,21 @@ struct FirstObjectSortingFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, Key& key, Functor& compare);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, Key& arValue, Functor& arFunctor);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<BSTTuple<float, BSTTuple<uint32_t, bool>>, TupleUtils::FirstObjectSortingFunctor<float, BSTTuple<uint32_t, bool>>, BSScrapArrayAllocator, BSTTuple<float, BSTTuple<uint32_t, bool>>>(BSTArray<BSTTuple<float, BSTTuple<uint32_t, bool>>, BSScrapArrayAllocator>& array, BSTTuple<float, BSTTuple<uint32_t, bool>>& key, TupleUtils::FirstObjectSortingFunctor<float, BSTTuple<uint32_t, bool>>& compare)
+uint32_t FindFirstGreaterEqualSorted<BSTTuple<float, BSTTuple<uint32_t, bool>>, TupleUtils::FirstObjectSortingFunctor<float, BSTTuple<uint32_t, bool>>, BSScrapArrayAllocator, BSTTuple<float, BSTTuple<uint32_t, bool>>>(BSTArray<BSTTuple<float, BSTTuple<uint32_t, bool>>, BSScrapArrayAllocator>& arArray, BSTTuple<float, BSTTuple<uint32_t, bool>>& arValue, TupleUtils::FirstObjectSortingFunctor<float, BSTTuple<uint32_t, bool>>& arFunctor)
 {
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            BSTTuple<float, BSTTuple<uint32_t, bool>>& item = static_cast<BSTTuple<float, BSTTuple<uint32_t, bool>>*>(array.data)[mid];
-            int32_t order = compare(key, item);
+            BSTTuple<float, BSTTuple<uint32_t, bool>>& item = static_cast<BSTTuple<float, BSTTuple<uint32_t, bool>>*>(arArray.data)[mid];
+            int32_t order = arFunctor(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {
@@ -12077,7 +12077,7 @@ extern "C" bool IsInArray_BSFastNavmeshEdgeHandle(BSTArray_BSFastNavmeshEdgeHand
 // @f4 0x14085a810  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_CombatObjectBase_512(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_CombatObjectBase_512(void* self, VisitFn aFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x3018);
@@ -12086,12 +12086,12 @@ void BSTScatterTableBase_KillTable_CombatObjectBase_512(void* self, VisitFn fn, 
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
             *reinterpret_cast<void**>(base + 0x3018) = nullptr;
         }
@@ -12589,11 +12589,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -12604,11 +12604,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(BSTScatterTableK
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -12663,17 +12663,17 @@ struct EntryOwner
     void* pTable;
 };
 
-unsigned char BSTScatterTableBase_unsigned_int_IBSTCreator_ptr_CombatObjectBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_unsigned_int_IBSTCreator_ptr_CombatObjectBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
 
-    BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)item, 0);
+    BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)aKey, 0);
     unsigned int index = slot;
-    unsigned char bresult = BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, self->pTable, index, item, arg3, arg4);
+    unsigned char bresult = BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(self);
-        bresult = BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, self->pTable, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, self->pTable, index, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -12688,11 +12688,11 @@ struct ArrayEntry;
 extern int32_t FindFirstGreaterEqualSorted_BSTTuple_float_uint_bool(const SortedArray* entries, const ArrayEntry& entry);
 extern void BSTArray_Insert_bool(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
 
-int32_t SortedInsert_uint_bool(SortedArray* entries, const ArrayEntry& entry)
+int32_t SortedInsert_uint_bool(SortedArray* arArray, const ArrayEntry& arValue)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BSTTuple_float_uint_bool(entries, entry);
+    const int32_t index = FindFirstGreaterEqualSorted_BSTTuple_float_uint_bool(arArray, arValue);
     if (index != -1)
-        BSTArray_Insert_bool(entries, index, entry);
+        BSTArray_Insert_bool(arArray, index, arValue);
     return index;
 }
 
@@ -14159,19 +14159,19 @@ CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool* CombatBehaviorTreeN
 
 // @f4 0x14085ddf0  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_ctor {
-// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>
+// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float>
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float {
     const void* const* vtable;
     uint8_t node[0x20];
     float arg1;
 };
 
-// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (src: RTTI)
+// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float> (src: RTTI)
 extern const void* const CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_vftable[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
-// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
+// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float> (base node, own vtable, the float argument)
 CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float(CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);

@@ -63,7 +63,6 @@ public:
     unsigned int iBits;
 };
 
-
 template <class H>
 class BSPointerHandleManager {
 public:
@@ -72,7 +71,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -166,7 +164,6 @@ public:
     VF1(5) VF1(6)
     virtual bool IsAtTarget(const AITargetContext &arContext, TESObjectREFR *apRef) const;
 };
-
 
 class BGSPackageDataTarget : public IAITarget, public IPackageData {
 };
@@ -668,7 +665,7 @@ public:
   virtual void TargetSlot1();
   virtual void TargetSlot2();
   virtual void TargetSlot3();
-  virtual ObjectHandle GetTarget(BGSProcessParams &);
+  virtual ObjectHandle GetRefOrContainer(BGSProcessParams &);
   virtual TESBoundObject *GetObjectA(BGSProcessParams &);
 };
 class AIProcess {
@@ -772,7 +769,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
   if (estate != 0 && estate != 2)
     return;
   BGSProcessParams targContext(ractor, arContext.pData->package);
-  ObjectHandle hfurniture = pFurniture->GetTarget(targContext);
+  ObjectHandle hfurniture = pFurniture->GetRefOrContainer(targContext);
   NiPointer<TESObjectREFR> spfurniture;
   RefHandles::GetSmartPointer(hfurniture, spfurniture);
   if (!spfurniture.pObject)
@@ -806,103 +803,3 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
     TESObjectREFR_SetMarkerReserved(spfurniture.pObject, AIProcess_GetFurnitureIndex(pproc), ractor, true, false);
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_ProcessActivate
-
-// @f4 0x140701d30  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureSit_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureSit : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureSit();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureSit_IProcedure_Create()
-{
-    return new BGSProcedureSit();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureSit_IProcedure_Create
-
-// @f4 0x140701dd0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureSleep_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureSleep : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureSleep();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureSleep_IProcedure_Create()
-{
-    return new BGSProcedureSleep();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureSleep_IProcedure_Create

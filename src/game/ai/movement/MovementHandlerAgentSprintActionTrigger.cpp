@@ -22,10 +22,10 @@
 #include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f39500  bsmain/BSModelDB.h:365
-TwoPointers* MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -39,16 +39,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -56,9 +56,9 @@ bool HolderStub::MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_operato
 // @f4 0x140f39560  bsmain/BSQueuedResourceCollection.h:216
 struct Pair { int value; };
 
-Pair* MovementHandlerAgentSprintActionTrigger_lambda_3917b636_ctor(Pair* self, Pair* other)
+Pair* MovementHandlerAgentSprintActionTrigger_lambda_3917b636_ctor(Pair* self, Pair* _AeNewPriority)
 {
-    self->value = other->value;
+    self->value = _AeNewPriority->value;
     return self;
 }
 
@@ -617,7 +617,7 @@ struct TESActionData
     uint64_t spTargetRef;
     uint64_t pAction;
     uint64_t unk20;
-    FixedString name1;
+    FixedString AnimEvent;
     FixedString TargetAnimEvent;
     uint32_t iResult;
     uint32_t unk3c;
@@ -660,7 +660,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
             TESActionData actionData;
 
             ActionInput_ctor(&actionData, ActionInput::AP_TRY, result, paction, 0, input);
-            BSFixedString_ctor(&actionData.name1);
+            BSFixedString_ctor(&actionData.AnimEvent);
             BSFixedString_ctor(&actionData.TargetAnimEvent);
 
             actionData.iResult = 0;
@@ -673,7 +673,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
 
             actionData.vtable = &BGSActionData_vftable;
             BSFixedString_dtor(&actionData.TargetAnimEvent);
-            BSFixedString_dtor(&actionData.name1);
+            BSFixedString_dtor(&actionData.AnimEvent);
             ActionInput_dtor(&actionData);
         }
 
@@ -1337,12 +1337,12 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentSprintActionTrigger()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentSprintActionTrigger
 
 // @f4 0x142be5250
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

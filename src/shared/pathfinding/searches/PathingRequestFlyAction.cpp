@@ -28,10 +28,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* PathingRequestFlyAction_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* PathingRequestFlyAction_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -45,16 +45,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool PathingRequestFlyAction_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool PathingRequestFlyAction_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::PathingRequestFlyAction_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::PathingRequestFlyAction_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -145,20 +145,20 @@ struct Arg1
 extern void* PathingRequestFlyAction_vftable[];
 void PathingRequestFly_ctor_2();
 
-Object* PathingRequestFlyAction_ctor_2(Object* apThis, Arg1* apArg1)
+Object* PathingRequestFlyAction_ctor_2(Object* apThis, Arg1* arRequest)
 {
 	PathingRequestFly_ctor_2();
 	apThis->pVtable = PathingRequestFlyAction_vftable;
-	apThis->eActionType = apArg1->eActionType;
-	apThis->hTarget = apArg1->hTarget;
-	apThis->TargetLocation_x = apArg1->TargetLocation_x;
-	apThis->TargetLocation_y = apArg1->TargetLocation_y;
-	apThis->TargetLocation_z = apArg1->TargetLocation_z;
-	apThis->pFormEntry = apArg1->pFormEntry;
-	apThis->pFormAction = apArg1->pFormAction;
-	apThis->pFormActionFailed = apArg1->pFormActionFailed;
-	apThis->bDisableCollisionChecks = apArg1->bDisableCollisionChecks;
-	apThis->uiTargetCollisionGroup = apArg1->uiTargetCollisionGroup;
+	apThis->eActionType = arRequest->eActionType;
+	apThis->hTarget = arRequest->hTarget;
+	apThis->TargetLocation_x = arRequest->TargetLocation_x;
+	apThis->TargetLocation_y = arRequest->TargetLocation_y;
+	apThis->TargetLocation_z = arRequest->TargetLocation_z;
+	apThis->pFormEntry = arRequest->pFormEntry;
+	apThis->pFormAction = arRequest->pFormAction;
+	apThis->pFormActionFailed = arRequest->pFormActionFailed;
+	apThis->bDisableCollisionChecks = arRequest->bDisableCollisionChecks;
+	apThis->uiTargetCollisionGroup = arRequest->uiTargetCollisionGroup;
 	return apThis;
 }
 
@@ -304,7 +304,7 @@ public:
   virtual void FormMethod48();
   virtual void FormMethod49();
   virtual void FormMethod50();
-  virtual TESObjectREFR *AsReference();
+  virtual TESObjectREFR *IsReference();
   TESFileArray* SourceFiles;
   unsigned int iFormFlags;
   unsigned int iFormID;
@@ -386,7 +386,7 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
     unsigned formID;
     arStream.DoReadNumericID(formID);
     TESForm *pform = TESForm::GetFormByNumericID(formID);
-    hTarget = GetHandle(pform ? pform->AsReference() : 0);
+    hTarget = GetHandle(pform ? pform->IsReference() : 0);
   }
   TargetLocation.Read(arStream);
   bool bhasIdle = false;
@@ -418,9 +418,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingRequestFlyAction_lambda_2feccaa0_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool PathingRequestFlyAction_lambda_2feccaa0_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -723,12 +723,12 @@ void init_autoRegisterPathingRequestFlyAction()
 }   // namespace ns_init_autoRegisterPathingRequestFlyAction
 
 // @f4 0x142bbe440
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

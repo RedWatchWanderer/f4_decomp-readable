@@ -110,20 +110,20 @@ struct hknpBody
     uint8_t unk44[0x4c];
 };
 
-void hknpDefaultBroadPhaseConfig_getLayerIndices(void* context, const uint32_t* indices, int32_t count, const hknpBody* table, uint8_t* output)
+void hknpDefaultBroadPhaseConfig_getLayerIndices(void* context, const uint32_t* bodyIds, int32_t numBodyIds, const hknpBody* bodies, uint8_t* layerIndicesOut)
 {
-    for (int64_t i = 0; i < count; ++i)
+    for (int64_t i = 0; i < numBodyIds; ++i)
     {
-        uint32_t index = *indices;
-        uint32_t flags = table[index].m_flags;
+        uint32_t index = *bodyIds;
+        uint32_t flags = bodies[index].m_flags;
         if (flags & 0x100)
-            *output = 1;
+            *layerIndicesOut = 1;
         else if (flags & 8)
-            *output = 0;
+            *layerIndicesOut = 0;
         else
-            *output = static_cast<uint8_t>((flags & 1) | 2);
-        ++indices;
-        ++output;
+            *layerIndicesOut = static_cast<uint8_t>((flags & 1) | 2);
+        ++bodyIds;
+        ++layerIndicesOut;
     }
 }
 
@@ -235,14 +235,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpDefaultBroadPhaseConfig_operator_delete(GameObject* object, uint64_t index)
+void hknpDefaultBroadPhaseConfig_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141769fd0

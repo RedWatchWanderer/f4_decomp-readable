@@ -985,7 +985,7 @@ public:
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ScopedTarget* GetTarget();
+    virtual ScopedTarget* GetActiveEffectList();
 
     void MagicTarget_Dispel_EffectItem(void* first, void* second, void* third, void* fourth);
 };
@@ -997,7 +997,7 @@ void MagicTarget::MagicTarget_Dispel_EffectItem(void* apEffect, void* apSpell, v
     arguments.apCaster = &apCaster;
     arguments.apEffect = &apEffect;
     arguments.abFirstOnly = &abFirstOnly;
-    ScopedTarget* target = GetTarget();
+    ScopedTarget* target = GetActiveEffectList();
     if (target) {
         ++target->depth;
         BSTArray_ForEach_lambda_592734d0(target, &arguments);
@@ -1828,7 +1828,7 @@ struct MagicTarget
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual RefObject* GetHitManager();
+    virtual RefObject* GetActiveEffectList();
 
     uint8_t m_auGap08[0x20];  // 0x08
     bool IsLastEffect(void* target, ActiveEffect* entry);
@@ -1861,7 +1861,7 @@ bool MagicTarget::IsLastEffect(void* apSpell, ActiveEffect* apLastEffect)
     filter.m_ppEntry = &apLastEffect;
     filter.m_pResult = &bislast;
 
-    RefObject* hitManager = GetHitManager();
+    RefObject* hitManager = GetActiveEffectList();
 
     if (hitManager != NULL)
     {
@@ -2460,7 +2460,7 @@ struct MagicTarget {
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
     virtual void CheckResistance();
-    virtual void OnEffectAdded(ActiveEffect* apEffect);
+    virtual void EffectAdded(ActiveEffect* apEffect);
     void HandleAddActiveEffect(BSTSmartPointer_ActiveEffect& arspEffect);
 };
 
@@ -2483,7 +2483,7 @@ void MagicTarget::HandleAddActiveEffect(BSTSmartPointer_ActiveEffect& arspEffect
                 ActiveEffectList_Insert(pList, *pEffect);
             }
         }
-        OnEffectAdded(arspEffect.pPtr);
+        EffectAdded(arspEffect.pPtr);
     }
 }
 }   // namespace ns_MagicTarget_HandleAddActiveEffect
@@ -2818,7 +2818,7 @@ class EffectSetting;
 class EffectSetting
 {
 public:
-    bool CheckConditions(TESObjectREFR* caster, TESObjectREFR* target);
+    bool CheckConditions(TESObjectREFR* apEffectTarget, TESObjectREFR* apSpellCaster);
     const ActorValueInfo* GetResistanceVariable() const;
 
     unsigned char unk_000[0x1A8];
@@ -3616,7 +3616,7 @@ public:
     virtual void GetVisualsTarget();
     virtual void Update();
     virtual void EvaluateConditions();
-    virtual void SetElapsedTime(float afTime, bool abForce);
+    virtual void EvaluateActiveStatus(float afTime, bool abForce);
 
     char pad08[0x48 - 0x08];
     MagicItem* pSpell;
@@ -3676,7 +3676,7 @@ void MagicTarget::SetDisplacementSpell(MagicItem* apDisplacementSpell, MagicItem
             if (pEffect && pEffect->pSpell == apDisplacedSpell)
             {
                 pEffect->pDisplacementSpell = apDisplacementSpell;
-                pEffect->SetElapsedTime(0.0f, true);
+                pEffect->EvaluateActiveStatus(0.0f, true);
             }
         }
         --pList->cIterating;
@@ -4345,30 +4345,30 @@ void MagicTarget_RemoveEffect(MagicTarget* target, ActiveEffect* apEffect, bool 
 
 // @f4 0x140c6dc70  game/magic/MagicTarget.cpp:1089
 namespace ns_MagicTarget_DispelFromBoundObject_operator_call {
-uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t *a1);
+uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t *arspEffect);
 
 extern int BSUntypedPointerHandle_21_5_hNull;
 
 void MagicTarget_QueueSpellDispel(uint8_t *, uint8_t *, uint8_t, uint8_t *);
 inline bool bit_18(uint32_t f) { return (f >> 18) & 1; }
 
-uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t *a1)
+uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t *arspEffect)
 {
     bool v2;
     uint32_t home_10;
 
-    int64_t activeEffect = *(int64_t *)a1;
+    int64_t activeEffect = *(int64_t *)arspEffect;
     if (((((activeEffect != 0) && (!bit_18(*(uint32_t *)(activeEffect + 0x84)))) && (*(int64_t *)(activeEffect + 0x48) == *(int64_t *)self)) && (*(int *)(self + 8) == BSUntypedPointerHandle_21_5_hNull || (*(int *)(activeEffect + 0x38) == *(int *)(self + 8)))) && (*(int64_t *)(self + 0x10) == 0 || (*(int64_t *)(self + 0x10) == *(int64_t *)(activeEffect + 0x60)))) {
         if ((*(uint8_t **)(self + 0x18) != nullptr) && (v2 = ((EffectItem *)(*(uint8_t **)(self + 0x18)))->Compare((EffectItem const *)(*(uint8_t **)(activeEffect + 0x50))), v2)) {
             return BSContainer::Continue;
         }
-        if ((*(int *)(self + 0x28) == 4) || (*(int *)(*(int64_t *)a1 + 0x90) == *(int *)(self + 0x28))) {
+        if ((*(int *)(self + 0x28) == 4) || (*(int *)(*(int64_t *)arspEffect + 0x90) == *(int *)(self + 0x28))) {
             if (((*(uint8_t **)(self + 0x20))[0x10] & 1) != 0) {
                 home_10 = *(uint32_t *)(self + 8);
-                MagicTarget_QueueSpellDispel(*(uint8_t **)(self + 0x20),(uint8_t *)(*(uint64_t *)self),(uint8_t)(&home_10),a1);
+                MagicTarget_QueueSpellDispel(*(uint8_t **)(self + 0x20),(uint8_t *)(*(uint64_t *)self),(uint8_t)(&home_10),arspEffect);
                 return BSContainer::Continue;
             }
-            ((ActiveEffect *)(*(uint8_t **)a1))->Dispel(true);
+            ((ActiveEffect *)(*(uint8_t **)arspEffect))->Dispel(true);
         }
     }
     return BSContainer::Continue;
@@ -4598,8 +4598,8 @@ uint64_t MagicTarget_lambda_fcde67ea_operator_call(lambda_fcde67ea* self, layout
         if (reinterpret_cast<uint64_t>(activeEffect->pSpell) == value271) {
             const uint32_t activeEffectFlags = activeEffect->uiFlags;
             if ((static_cast<uint8_t>(((static_cast<uint64_t>((activeEffectFlags >> 15)) & 0xffffffffffffff00ULL) | (~static_cast<uint8_t>((activeEffectFlags >> 15))))) & 1) != 0) {
-                EffectItem* value511 = activeEffect->pEffect;
-                const uint64_t callResult551 = EffectItem_IsUsageMonitorEffect(reinterpret_cast<uint64_t>(value511), reinterpret_cast<uint64_t>(arspActiveEffect), value271);
+                EffectItem* effect = activeEffect->pEffect;
+                const uint64_t callResult551 = EffectItem_IsUsageMonitorEffect(reinterpret_cast<uint64_t>(effect), reinterpret_cast<uint64_t>(arspActiveEffect), value271);
                 if (static_cast<uint8_t>(callResult551) == 0) {
                     const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self->apLastEffect);
                     if (reinterpret_cast<uint64_t>(arspActiveEffect->pPtr) != value681) {
@@ -6099,9 +6099,9 @@ struct FindActiveEffectByIDFunctor
     char* spFoundEffect; // +0x8
 };
 
-uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
+uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arspEffect)
 {
-    char* activeEffect = *reinterpret_cast<char**>(arg1);
+    char* activeEffect = *reinterpret_cast<char**>(arspEffect);
     if (activeEffect != 0) {
         uint16_t value2 = *reinterpret_cast<uint16_t*>(arg0);
         uint16_t value3 = *reinterpret_cast<uint16_t*>((activeEffect + 0x8C));
@@ -6781,11 +6781,11 @@ int BSTArray_ForEach_MagicTarget(ElementList* list, void* functor)
 
 // @f4 0x140c6fa70  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_MagicTarget_DispelFromBoundObject {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_MagicTarget(TESObjectREFR* refr);
+void BSTArray_ForEach_MagicTarget(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_MagicTarget_DispelFromBoundObject();
 
@@ -6793,7 +6793,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_MagicTarget_DispelFromBoundObject()
+void ActiveEffectList::ActiveEffectList_ForEach_MagicTarget_DispelFromBoundObject()
 {
     unk18++;
     BSTArray_ForEach_MagicTarget(this);
@@ -6916,11 +6916,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>, BSTA
 
 // @f4 0x140c6fb50  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_HasSameUsageEffect {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_HasSameUsageEffect(TESObjectREFR* refr);
+void BSTArray_ForEach_HasSameUsageEffect(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_HasSameUsageEffect();
 
@@ -6928,7 +6928,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_HasSameUsageEffect()
+void ActiveEffectList::ActiveEffectList_ForEach_HasSameUsageEffect()
 {
     unk18++;
     BSTArray_ForEach_HasSameUsageEffect(this);
@@ -6963,11 +6963,11 @@ int BSTArray_ForEach_ResetElapsedTimeMatchingEffects(ElementList* list, void* fu
 
 // @f4 0x140c6fbe0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_ResetElapsedTimeMatchingEffects {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_ResetElapsedTimeMatchingEffects(TESObjectREFR* refr);
+void BSTArray_ForEach_ResetElapsedTimeMatchingEffects(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_ResetElapsedTimeMatchingEffects();
 
@@ -6975,7 +6975,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_ResetElapsedTimeMatchingEffects()
+void ActiveEffectList::ActiveEffectList_ForEach_ResetElapsedTimeMatchingEffects()
 {
     unk18++;
     BSTArray_ForEach_ResetElapsedTimeMatchingEffects(this);
@@ -7076,11 +7076,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect> >::Fo
 
 // @f4 0x140c6fc80  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_0269be6f {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_0269be6f(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_0269be6f(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_0269be6f();
 
@@ -7088,7 +7088,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_0269be6f()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_0269be6f()
 {
     unk18++;
     BSTArray_ForEach_lambda_0269be6f(this);
@@ -7144,11 +7144,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 // @f4 0x140c6fd60  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_02bc31ec {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_02bc31ec(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_02bc31ec(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_02bc31ec();
 
@@ -7156,7 +7156,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_02bc31ec()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_02bc31ec()
 {
     unk18++;
     BSTArray_ForEach_lambda_02bc31ec(this);
@@ -7191,11 +7191,11 @@ int BSTArray_ForEach_lambda_05ee6a9e(ElementList* list, void* functor)
 
 // @f4 0x140c6fdf0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_05ee6a9e {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_05ee6a9e(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_05ee6a9e(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_05ee6a9e();
 
@@ -7203,7 +7203,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_05ee6a9e()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_05ee6a9e()
 {
     unk18++;
     BSTArray_ForEach_lambda_05ee6a9e(this);
@@ -7299,11 +7299,11 @@ int BSTArray_ForEach_lambda_1b8a4bc1(BSTArray* apArg1, Object3* functor)
 
 // @f4 0x140c6feb0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_1b8a4bc1 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_1b8a4bc1(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_1b8a4bc1(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_1b8a4bc1();
 
@@ -7311,7 +7311,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_1b8a4bc1()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_1b8a4bc1()
 {
     unk18++;
     BSTArray_ForEach_lambda_1b8a4bc1(this);
@@ -7394,11 +7394,11 @@ ForEachResult ActiveEffectList::BSTArray_ForEach_lambda_31314e80(const FindEffec
 
 // @f4 0x140c6ff50  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_31314e80 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_31314e80(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_31314e80(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_31314e80();
 
@@ -7406,7 +7406,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_31314e80()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_31314e80()
 {
     unk18++;
     BSTArray_ForEach_lambda_31314e80(this);
@@ -7470,11 +7470,11 @@ VisitResult BSTArray_ForEach_lambda_3cfa351a(const ActiveEffects* effects, const
 
 // @f4 0x140c6fff0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_3cfa351a {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_3cfa351a(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_3cfa351a(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_3cfa351a();
 
@@ -7482,7 +7482,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_3cfa351a()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_3cfa351a()
 {
     unk18++;
     BSTArray_ForEach_lambda_3cfa351a(this);
@@ -7573,11 +7573,11 @@ static_assert(offsetof(ActiveEffect,pTarget)==88,"Target layout");
 
 // @f4 0x140c700c0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_4204faf8 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_4204faf8(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_4204faf8(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_4204faf8();
 
@@ -7585,7 +7585,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_4204faf8()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_4204faf8()
 {
     unk18++;
     BSTArray_ForEach_lambda_4204faf8(this);
@@ -7644,11 +7644,11 @@ int ItemList::BSTArray_ForEach_lambda_46f3ff28(Query* functor)
 
 // @f4 0x140c70170  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_46f3ff28 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_46f3ff28(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_46f3ff28(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_46f3ff28();
 
@@ -7656,7 +7656,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_46f3ff28()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_46f3ff28()
 {
     unk18++;
     BSTArray_ForEach_lambda_46f3ff28(this);
@@ -7691,11 +7691,11 @@ int BSTArray_ForEach_lambda_52cab948(ElementList* list, void* functor)
 
 // @f4 0x140c70200  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_52cab948 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_52cab948(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_52cab948(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_52cab948();
 
@@ -7703,7 +7703,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_52cab948()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_52cab948()
 {
     unk18++;
     BSTArray_ForEach_lambda_52cab948(this);
@@ -7759,11 +7759,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 // @f4 0x140c70300  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_592734d0 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_592734d0(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_592734d0(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_592734d0();
 
@@ -7771,7 +7771,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_592734d0()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_592734d0()
 {
     unk18++;
     BSTArray_ForEach_lambda_592734d0(this);
@@ -7806,11 +7806,11 @@ int BSTArray_ForEach_lambda_603a3462(ElementList* list, void* functor)
 
 // @f4 0x140c70390  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_603a3462 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_603a3462(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_603a3462(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_603a3462();
 
@@ -7818,7 +7818,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_603a3462()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_603a3462()
 {
     unk18++;
     BSTArray_ForEach_lambda_603a3462(this);
@@ -7875,11 +7875,11 @@ template BSContainer::ForEachResult Array<BSTSmartPointer<ActiveEffect> >::ForEa
 
 // @f4 0x140c70460  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_777eb10d {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_777eb10d(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_777eb10d(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_777eb10d();
 
@@ -7887,7 +7887,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_777eb10d()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_777eb10d()
 {
     unk18++;
     BSTArray_ForEach_lambda_777eb10d(this);
@@ -7944,7 +7944,7 @@ public:
     virtual void GetVisualsTarget();
     virtual void v5();
     virtual void EvaluateConditions();
-    virtual void Update(float afDelta, bool abFlag);
+    virtual void EvaluateActiveStatus(float afDelta, bool abFlag);
 };
 
 template <class T>
@@ -7968,7 +7968,7 @@ struct Lambda
     void operator()(const BSTSmartPointer<ActiveEffect>& spEffect) const
     {
         if (spEffect)
-            spEffect->Update(0.0f, true);
+            spEffect->EvaluateActiveStatus(0.0f, true);
     }
 };
 
@@ -8019,11 +8019,11 @@ int BSTArray_ForEach_lambda_871b7014(ElementList* list, void* functor)
 
 // @f4 0x140c705c0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_871b7014 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_871b7014(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_871b7014(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_871b7014();
 
@@ -8031,7 +8031,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_871b7014()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_871b7014()
 {
     unk18++;
     BSTArray_ForEach_lambda_871b7014(this);
@@ -8119,11 +8119,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 // @f4 0x140c707f0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_aeb720c5 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_aeb720c5(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_aeb720c5(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_aeb720c5();
 
@@ -8131,7 +8131,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_aeb720c5()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_aeb720c5()
 {
     unk18++;
     BSTArray_ForEach_lambda_aeb720c5(this);
@@ -8216,11 +8216,11 @@ ForEachResult ActiveEffectList::BSTArray_ForEach_lambda_b6c43b3c(const FindEncha
 
 // @f4 0x140c70890  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_b6c43b3c {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_b6c43b3c(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_b6c43b3c(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_b6c43b3c();
 
@@ -8228,7 +8228,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_b6c43b3c()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_b6c43b3c()
 {
     unk18++;
     BSTArray_ForEach_lambda_b6c43b3c(this);
@@ -8283,11 +8283,11 @@ int BSTArray_ForEach_lambda_b810f9f5(BSTArray* arr, const Lambda* functor)
 
 // @f4 0x140c70960  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_b810f9f5 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_b810f9f5(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_b810f9f5(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_b810f9f5();
 
@@ -8295,7 +8295,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_b810f9f5()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_b810f9f5()
 {
     unk18++;
     BSTArray_ForEach_lambda_b810f9f5(this);
@@ -8353,11 +8353,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 // @f4 0x140c70a20  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_cadb6cdd {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_cadb6cdd(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_cadb6cdd(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_cadb6cdd();
 
@@ -8365,7 +8365,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_cadb6cdd()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_cadb6cdd()
 {
     unk18++;
     BSTArray_ForEach_lambda_cadb6cdd(this);
@@ -8476,11 +8476,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointe
 
 // @f4 0x140c70ac0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_d76a7a8e {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_d76a7a8e(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_d76a7a8e(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_d76a7a8e();
 
@@ -8488,7 +8488,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_d76a7a8e()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_d76a7a8e()
 {
     unk18++;
     BSTArray_ForEach_lambda_d76a7a8e(this);
@@ -8539,11 +8539,11 @@ int BSTArray_ForEach_lambda_eaaee81e(BSTArray* list, const lambda_eaaee81e* func
 
 // @f4 0x140c70b50  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_eaaee81e {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_eaaee81e(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_eaaee81e(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_eaaee81e();
 
@@ -8551,7 +8551,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_eaaee81e()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_eaaee81e()
 {
     unk18++;
     BSTArray_ForEach_lambda_eaaee81e(this);
@@ -8614,11 +8614,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 // @f4 0x140c70c40  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_f184e560 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_f184e560(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_f184e560(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_f184e560();
 
@@ -8626,7 +8626,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_f184e560()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_f184e560()
 {
     unk18++;
     BSTArray_ForEach_lambda_f184e560(this);
@@ -8687,11 +8687,11 @@ int BSTArray_ForEach_lambda_f674adc1(EffectArray* self, const EffectFunctor& fun
 
 // @f4 0x140c70d10  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_f674adc1 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_f674adc1(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_f674adc1(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_f674adc1();
 
@@ -8699,7 +8699,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_f674adc1()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_f674adc1()
 {
     unk18++;
     BSTArray_ForEach_lambda_f674adc1(this);
@@ -8816,11 +8816,11 @@ int BSTArray_ForEach_lambda_fcde67ea(BSTArray* arr, Object3* functor)
 
 // @f4 0x140c70df0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_fcde67ea {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_fcde67ea(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_fcde67ea(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_fcde67ea();
 
@@ -8828,7 +8828,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_fcde67ea()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_fcde67ea()
 {
     unk18++;
     BSTArray_ForEach_lambda_fcde67ea(this);
@@ -8883,11 +8883,11 @@ int BSTArray_ForEach_DispelEffectFunctor(EffectArray* array, DispelEffectFunctor
 
 // @f4 0x140c70e90  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_DispelEffectFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_DispelEffectFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_DispelEffectFunctor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_DispelEffectFunctor();
 
@@ -8895,7 +8895,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_DispelEffectFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_DispelEffectFunctor()
 {
     unk18++;
     BSTArray_ForEach_DispelEffectFunctor(this);
@@ -9048,11 +9048,11 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_DoneEffectGatherFunctor(DoneEffec
 
 // @f4 0x140c70f90  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_DoneEffectGatherFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_DoneEffectGatherFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_DoneEffectGatherFunctor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_StartSpellHelpers_DoneEffectGatherFunctor();
 
@@ -9060,7 +9060,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_StartSpellHelpers_DoneEffectGatherFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_StartSpellHelpers_DoneEffectGatherFunctor()
 {
     unk18++;
     BSTArray_ForEach_DoneEffectGatherFunctor(this);
@@ -9182,11 +9182,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>, BSTA
 
 // @f4 0x140c71070  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FindActiveEffectByIDFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FindActiveEffectByIDFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_FindActiveEffectByIDFunctor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_FindActiveEffectByIDFunctor();
 
@@ -9194,7 +9194,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_FindActiveEffectByIDFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_FindActiveEffectByIDFunctor()
 {
     unk18++;
     BSTArray_ForEach_FindActiveEffectByIDFunctor(this);
@@ -9250,12 +9250,12 @@ class EffectItemMatchFunctor {
 public:
     virtual ~EffectItemMatchFunctor();
     virtual void Reset();
-    virtual bool Match(EffectItem* apEffect);
+    virtual bool MatchCondition(EffectItem* apEffect);
 
     BSContainer::ForEachResult operator()(EffectItem* apEffect)
     {
         BSContainer::ForEachResult result = BSContainer::Continue;
-        if (Match(apEffect)) {
+        if (MatchCondition(apEffect)) {
             iFoundIndex = iIndex;
             result = BSContainer::Stop;
         } else {
@@ -9310,11 +9310,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 
 // @f4 0x140c71150  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FindEffectKeywordOnTargetFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_FindEffectKeywordOnTargetFunctor();
 
@@ -9322,7 +9322,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_FindEffectKeywordOnTargetFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_FindEffectKeywordOnTargetFunctor()
 {
     unk18++;
     BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(this);
@@ -9413,11 +9413,11 @@ BSContainer::ForEachResult ActiveEffectArray::ForEach<IsSpellTargetFunctor>(IsSp
 
 // @f4 0x140c71210  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_IsSpellTargetFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_IsSpellTargetFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_IsSpellTargetFunctor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_IsSpellTargetFunctor();
 
@@ -9425,7 +9425,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_IsSpellTargetFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_IsSpellTargetFunctor()
 {
     unk18++;
     BSTArray_ForEach_IsSpellTargetFunctor(this);
@@ -9628,11 +9628,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 
 // @f4 0x140c712e0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_IsSpellTypeTargetFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_IsSpellTypeTargetFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_IsSpellTypeTargetFunctor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_IsSpellTypeTargetFunctor();
 
@@ -9640,7 +9640,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_IsSpellTypeTargetFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_IsSpellTypeTargetFunctor()
 {
     unk18++;
     BSTArray_ForEach_IsSpellTypeTargetFunctor(this);
@@ -9748,11 +9748,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 
 // @f4 0x140c713a0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_KeywordDispelFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_KeywordDispelFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_KeywordDispelFunctor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_KeywordDispelFunctor();
 
@@ -9760,7 +9760,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_KeywordDispelFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_KeywordDispelFunctor()
 {
     unk18++;
     BSTArray_ForEach_KeywordDispelFunctor(this);
@@ -9962,7 +9962,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -9971,7 +9971,7 @@ void BSTArray_ForEach_lambda_0269be6f(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_0269be6f(plist, arFunc);
         --plist->ucIterating;
@@ -9997,7 +9997,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10006,7 +10006,7 @@ void BSTArray_ForEach_lambda_02bc31ec(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_02bc31ec(plist, arFunc);
         --plist->ucIterating;
@@ -10032,7 +10032,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10041,7 +10041,7 @@ void BSTArray_ForEach_lambda_05ee6a9e(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_05ee6a9e(plist, arFunc);
         --plist->ucIterating;
@@ -10067,7 +10067,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10076,7 +10076,7 @@ void BSTArray_ForEach_lambda_1b8a4bc1(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_1b8a4bc1(plist, arFunc);
         --plist->ucIterating;
@@ -10102,7 +10102,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10111,7 +10111,7 @@ void BSTArray_ForEach_lambda_31314e80(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_31314e80(plist, arFunc);
         --plist->ucIterating;
@@ -10137,7 +10137,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10146,7 +10146,7 @@ void BSTArray_ForEach_lambda_3cfa351a(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_3cfa351a(plist, arFunc);
         --plist->ucIterating;
@@ -10172,7 +10172,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10181,7 +10181,7 @@ void BSTArray_ForEach_lambda_4204faf8(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_4204faf8(plist, arFunc);
         --plist->ucIterating;
@@ -10207,7 +10207,7 @@ public:
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* GetTarget();   // 0x38
+    virtual ActiveEffectList* GetActiveEffectList();   // 0x38
 public:
     void ForEachActiveEffect(void* argument);
 };
@@ -10217,7 +10217,7 @@ void BSTArray_ForEach_lambda_46f3ff28(ActiveEffectList* target, void* argument);
 // Runs BSTArray_ForEach_lambda_46f3ff28 on the source's target with its nesting depth raised for the duration of the call.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    ActiveEffectList* plist = GetTarget();
+    ActiveEffectList* plist = GetActiveEffectList();
     if (plist)
     {
         ++plist->ucIterating;
@@ -10250,13 +10250,13 @@ struct MagicTarget {
     virtual void* IsInvulnerable() = 0;
     virtual void* InvalidateCommandedActorEffect() = 0;
     virtual void* CanAddActiveEffect() = 0;
-    virtual ActiveEffectList* findRecord(void* arg) = 0;  // +0x38
+    virtual ActiveEffectList* GetActiveEffectList(void* arg) = 0;  // +0x38; original: ActiveEffectList * GetActiveEffectList()
     void ForEachActiveEffect(void* arg);
 };
 
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    ActiveEffectList* plist = findRecord(arFunc);
+    ActiveEffectList* plist = GetActiveEffectList(arFunc);
     if (plist) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_52cab948(plist, arFunc);
@@ -10283,7 +10283,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10292,7 +10292,7 @@ void BSTArray_ForEach_lambda_592734d0(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_592734d0(plist, arFunc);
         --plist->ucIterating;
@@ -10354,7 +10354,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10363,7 +10363,7 @@ void BSTArray_ForEach_lambda_777eb10d(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_777eb10d(plist, arFunc);
         --plist->ucIterating;
@@ -10410,7 +10410,7 @@ public:
     virtual void Entry04();
     virtual void Entry05();
     virtual void Entry06();
-    virtual EntryList* List();
+    virtual EntryList* GetActiveEffectList();
 public:
     void ForEachActiveEffect();
 };
@@ -10418,7 +10418,7 @@ public:
 // Applies a zero value, visible, to every entry of the provider's list while marking the list as updating.
 void MagicTarget::ForEachActiveEffect()
 {
-    EntryList* plist = List();
+    EntryList* plist = GetActiveEffectList();
     if (!plist)
         return;
 
@@ -10455,7 +10455,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10464,7 +10464,7 @@ void BSTArray_ForEach_lambda_871b7014(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_871b7014(plist, arFunc);
         --plist->ucIterating;
@@ -10485,7 +10485,7 @@ struct MagicTarget
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* GetTarget();
+    virtual ActiveEffectList* GetActiveEffectList();
     void ForEachActiveEffect(void* arg);
 };
 
@@ -10494,7 +10494,7 @@ void ActiveEffectList_ForEach_lambda_88b924a5(ActiveEffectList* target, void* ar
 // Forwards the argument to the source's target, if it has one.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    ActiveEffectList* target = GetTarget();
+    ActiveEffectList* target = GetActiveEffectList();
     if (target)
         ActiveEffectList_ForEach_lambda_88b924a5(target, arFunc);
 }
@@ -10518,7 +10518,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10527,7 +10527,7 @@ void BSTArray_ForEach_lambda_aeb720c5(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_aeb720c5(plist, arFunc);
         --plist->ucIterating;
@@ -10553,7 +10553,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10562,7 +10562,7 @@ void BSTArray_ForEach_lambda_b6c43b3c(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_b6c43b3c(plist, arFunc);
         --plist->ucIterating;
@@ -10588,7 +10588,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10597,7 +10597,7 @@ void BSTArray_ForEach_lambda_b810f9f5(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_b810f9f5(plist, arFunc);
         --plist->ucIterating;
@@ -10623,7 +10623,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10632,7 +10632,7 @@ void BSTArray_ForEach_lambda_cadb6cdd(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_cadb6cdd(plist, arFunc);
         --plist->ucIterating;
@@ -10658,7 +10658,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10667,7 +10667,7 @@ void BSTArray_ForEach_lambda_d76a7a8e(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_d76a7a8e(plist, arFunc);
         --plist->ucIterating;
@@ -10693,7 +10693,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10702,7 +10702,7 @@ void BSTArray_ForEach_lambda_eaaee81e(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_eaaee81e(plist, arFunc);
         --plist->ucIterating;
@@ -10728,7 +10728,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10737,7 +10737,7 @@ void BSTArray_ForEach_lambda_f184e560(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_f184e560(plist, arFunc);
         --plist->ucIterating;
@@ -10763,7 +10763,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10772,7 +10772,7 @@ void BSTArray_ForEach_lambda_f674adc1(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_f674adc1(plist, arFunc);
         --plist->ucIterating;
@@ -10798,7 +10798,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -10807,7 +10807,7 @@ void BSTArray_ForEach_lambda_fcde67ea(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_fcde67ea(plist, arFunc);
         --plist->ucIterating;
@@ -10905,7 +10905,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(FindActiveEffectByIDFunctor* arg);
 };
 
@@ -10914,7 +10914,7 @@ void BSTArray_ForEach_FindActiveEffectByIDFunctor(ActiveEffectList* node, FindAc
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(FindActiveEffectByIDFunctor* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_FindActiveEffectByIDFunctor(plist, arFunc);
         --plist->ucIterating;
@@ -10940,7 +10940,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(FindEffectKeywordOnTargetFunctor* arg);
 };
 
@@ -10949,7 +10949,7 @@ void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(ActiveEffectList* node, F
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(FindEffectKeywordOnTargetFunctor* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(plist, arFunc);
         --plist->ucIterating;
@@ -11023,7 +11023,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(IsSpellTypeTargetFunctor* arg);
 };
 
@@ -11032,7 +11032,7 @@ void BSTArray_ForEach_IsSpellTypeTargetFunctor(ActiveEffectList* node, IsSpellTy
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(IsSpellTypeTargetFunctor* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_IsSpellTypeTargetFunctor(plist, arFunc);
         --plist->ucIterating;
@@ -11058,7 +11058,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(KeywordDispelFunctor* arg);
 };
 
@@ -11067,7 +11067,7 @@ void BSTArray_ForEach_KeywordDispelFunctor(ActiveEffectList* node, KeywordDispel
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(KeywordDispelFunctor* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_KeywordDispelFunctor(plist, arFunc);
         --plist->ucIterating;
@@ -11519,17 +11519,17 @@ template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ActiveEffect_B
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }
@@ -11617,7 +11617,7 @@ enum ForEachResult {
 struct FindEffectFunctor {
     virtual ~FindEffectFunctor();
     virtual void Unk01();
-    virtual bool Match(EffectSetting* apEffect);
+    virtual bool MatchCondition(EffectSetting* apEffect);
 
     uint32_t foundIndex;
     uint32_t pad0C;
@@ -11628,7 +11628,7 @@ struct FindEffectFunctor {
     ForEachResult Visit(EffectSetting* apEffect)
     {
         ForEachResult result = Continue;
-        if (Match(apEffect)) {
+        if (MatchCondition(apEffect)) {
             foundIndex = index;
             result = Stop;
         } else {
@@ -11658,9 +11658,9 @@ ForEachResult FindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFunctor
 
 // @f4 0x140c72670  game/magic/MagicTarget.cpp:600
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arg1)
+uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arspEffect)
 {
-    char* activeEffect = *reinterpret_cast<char**>(arg1);
+    char* activeEffect = *reinterpret_cast<char**>(arspEffect);
     if (activeEffect != 0) {
         char* value2 = *reinterpret_cast<char**>(arg0);
         char* value3 = *reinterpret_cast<char**>((activeEffect + 0x50));
@@ -12421,12 +12421,12 @@ struct ActiveEffectList_IsInList_Struct {
     uint32_t DataA_iSize;
 };
 
-extern "C" bool ActiveEffectList_IsInList(ActiveEffectList_IsInList_Struct* self, uint64_t value)
+extern "C" bool ActiveEffectList_IsInList(ActiveEffectList_IsInList_Struct* self, uint64_t apEffect)
 {
     uint32_t count = self->DataA_iSize;
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < count && index == 0xFFFFFFFF; ++i) {
-        if (self->DataA_pBuffer[i] == value) {
+        if (self->DataA_pBuffer[i] == apEffect) {
             index = i;
         }
     }
@@ -12553,7 +12553,7 @@ template BSTArrayIterator<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusive
 
 // @f4 0x140c731a0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
-// addr: 0x140fdee10
+// addr: 0x140c731a0
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item
@@ -12996,12 +12996,12 @@ void init_bhkConvert_vHk2BSScaleSC_MagicTarget()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MagicTarget
 
 // @f4 0x142bd5680
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

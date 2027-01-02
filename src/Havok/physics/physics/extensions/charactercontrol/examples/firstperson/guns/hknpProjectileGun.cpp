@@ -169,12 +169,12 @@ void* hknpWorld_enableBodyFlags(void* block, uint32_t size, uint32_t alignment, 
 
 // When bit 2 of the flags at +0x10 is set, runs hknpWorld_enableBodyFlags on the block (the object's size at +0x14, alignment
 // 0x80) and returns its result; otherwise returns the block.
-void* hknpGunProjectile_addToWorld(const char* object, void* block)
+void* hknpGunProjectile_addToWorld(const char* object, void* npWorld)
 {
     if (object[0x10] & 4) {
-        return hknpWorld_enableBodyFlags(block, *reinterpret_cast<const uint32_t*>(object + 0x14), 0x80, hknpWorld::REBUILD_COLLISION_CACHES);
+        return hknpWorld_enableBodyFlags(npWorld, *reinterpret_cast<const uint32_t*>(object + 0x14), 0x80, hknpWorld::REBUILD_COLLISION_CACHES);
     }
-    return block;
+    return npWorld;
 }
 
 // @f4 0x141f8c770  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:53
@@ -203,7 +203,7 @@ struct hknpGunProjectile {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void Step(void* first, float delta);
+    virtual void onUpdate(void* first, float delta);
     void update(hknpWorld* first, float delta);
 };
 
@@ -214,7 +214,7 @@ void hknpGunProjectile::update(hknpWorld* npWorld, float timeStep)
     char* bytes = reinterpret_cast<char*>(this);
     if (!(bytes[0x10] & 1)) {
         *reinterpret_cast<float*>(bytes + 0x18) = timeStep + *reinterpret_cast<float*>(bytes + 0x18);
-        Step(npWorld, timeStep);
+        onUpdate(npWorld, timeStep);
     }
 }
 }   // namespace ns_hknpGunProjectile_update
@@ -1288,12 +1288,12 @@ class hknpGunProjectile;
 template void hkArray<hknpGunProjectile*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f8d6b0  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpProjectileGun(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpProjectileGun(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }

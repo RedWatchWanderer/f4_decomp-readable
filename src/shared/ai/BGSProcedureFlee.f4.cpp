@@ -706,7 +706,6 @@ struct AvoidFunctor {
 
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase* self, const AvoidFunctor& arFunctor, unsigned auiAllocSize, unsigned auiNewAllocSize, unsigned auiElemSize);
 
-
 struct BSPathingAvoidNodeArray {
     static void* operator new(size_t) {
         return MemoryManager::Instance().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false);
@@ -883,7 +882,6 @@ public:
     virtual bool IsDead(bool abNotEssential) const;
 };
 
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -913,7 +911,6 @@ class BSPointerHandle
 public:
     Handle kHandle;
 };
-
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1085,53 +1082,3 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 
 template void BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>::ConditionalRemove<RemoveInvalidRefs>(const RemoveInvalidRefs& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_a3b4bc66
-
-// @f4 0x1406d8430  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureFlee_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray_1406d8430
-{
-    UnkArray_1406d8430()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray_1406d8430 ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureFlee : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureFlee();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureFlee_IProcedure_Create()
-{
-    return new BGSProcedureFlee();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureFlee_IProcedure_Create

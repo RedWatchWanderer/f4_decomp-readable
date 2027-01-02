@@ -1,7 +1,3 @@
+// MovementArbiter: see types/MovementArbiter.h, which has the whole class.
 #pragma once
-#include "f4_common.h"
-
-class MovementArbiter {
-public:
-    virtual ~MovementArbiter();
-};
+#include "types/MovementArbiter.h"

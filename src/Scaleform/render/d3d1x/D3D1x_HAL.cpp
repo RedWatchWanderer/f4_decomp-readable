@@ -162,34 +162,34 @@ ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_ctor(ObjectSlot* slot, Object* 
 // @f4 0x142145e00  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
 // @f4 0x142145e40  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL_2(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL_2(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
 // @f4 0x142145e90  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -249,12 +249,12 @@ Scaleform::Ptr<Scaleform::Render::RenderTarget>::Ptr(Scaleform::Render::RenderTa
 // @f4 0x142145f70  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_StereoImplBase_ctor(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_StereoImplBase_ctor(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -4639,7 +4639,7 @@ public:
     virtual ~FenceWrapperList();
     virtual void Reserve(unsigned int count);
     virtual void Clear();
-    virtual FenceWrapper* CreateWrapper();
+    virtual FenceWrapper* allocateWrapper();
 
     FenceWrapper* Alloc();
 
@@ -4651,7 +4651,7 @@ FenceWrapper* FenceWrapperList::Alloc()
 {
     if (WrapperList.IsEmpty())
     {
-        FenceWrapper* pwrapper = CreateWrapper();
+        FenceWrapper* pwrapper = allocateWrapper();
         pwrapper->AddRef();
         return pwrapper;
     }
@@ -4856,7 +4856,7 @@ void Scaleform_Render_ProfileModifier_BeginScene() {
 }
 
 // @f4 0x14214a010  Scaleform/render/Render_Sync.h:208
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_RenderSync_CheckWraparound()
 {
     return false;
@@ -5152,8 +5152,6 @@ struct ManagerVtable {
     void* unk40;
     GetViewFn CreateRenderTargetView;
 };
-
-struct ID3D11Device;
 
 typedef RenderBuffer* (*CreateRenderTargetFn)(RenderBufferManager*, Object*, uint32_t, uint32_t, Texture*);
 typedef RenderBuffer* (*CreateDepthBufferFn)(RenderBufferManager*, Object*, bool);
@@ -5670,9 +5668,9 @@ void Scaleform::Render::FenceWrapperList::Free(Scaleform::Render::FenceWrapper* 
 
 // @f4 0x14214c640  Scaleform/render/render_profiler.h:82
 // Scaleform_Render_ProfileModifier_GetBlendMode: returns its third 32-bit argument.
-int Scaleform_Render_ProfileModifier_GetBlendMode(int a, int b, int c)
+int Scaleform_Render_ProfileModifier_GetBlendMode(int a, int b, int mode)
 {
-    return c;
+    return mode;
 }
 
 // @f4 0x14214c650  Scaleform/render/render_profiler.h:254
@@ -6140,7 +6138,7 @@ const Cxform& MatrixPoolImpl::HMatrix::GetCxform() const {
 // @f4 0x14214c7b0  Scaleform/render/render_profiler.h:86
 namespace ns_Scaleform_Render_ProfileModifier_GetCxform {
 // src: PC_PDB_2019 0x14214c7b0
-// Scaleform::Render::ProfileViews::GetCxform
+// Scaleform::Render::ProfileModifier::GetCxform
 // Returns a color transform unchanged. The compiled form consumes two argument
 // slots and hands the second transform back to the caller.
 
@@ -6153,7 +6151,7 @@ namespace Render
         float m_quad[8];   // 0x00, sixteen floats
     };
 
-    class ProfileViews
+    class ProfileModifier
     {
     public:
         virtual Cxform GetCxform(Cxform const& cx, Cxform const& cxValue) const;
@@ -6161,7 +6159,7 @@ namespace Render
 }
 }
 
-Scaleform::Render::Cxform Scaleform::Render::ProfileViews::GetCxform(Scaleform::Render::Cxform const& cx, Scaleform::Render::Cxform const& cxValue) const
+Scaleform::Render::Cxform Scaleform::Render::ProfileModifier::GetCxform(Scaleform::Render::Cxform const& cx, Scaleform::Render::Cxform const& cxValue) const
 {
     return cxValue;
 }
@@ -6295,13 +6293,13 @@ int Scaleform_Render_ProfileViews_GetDrawMode()
 
 // @f4 0x14214c8b0  Scaleform/render/d3d1x/D3D1x_Shader.h:137
 namespace ns_Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// ShaderManager virtual slot 2: returns zero.
+class ShaderManager {
 public:
     virtual int Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags();
 };
 
-int BGSActionData::Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags() {
+int ShaderManager::Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags
@@ -8732,7 +8730,7 @@ namespace Scaleform
             virtual ~FenceWrapperList();
             virtual void Initialize();
             virtual void Shutdown();
-            virtual FenceWrapper* allocWrapper();
+            virtual FenceWrapper* allocateWrapper();
 
             FenceWrapperNodeList WrapperList;
             unsigned int ReservePoolSize;
@@ -8742,7 +8740,7 @@ namespace Scaleform
         {
             for (unsigned int i = 0; i < ReservePoolSize; ++i)
             {
-                WrapperList.PushBack(allocWrapper());
+                WrapperList.PushBack(allocateWrapper());
             }
         }
     }
@@ -8759,9 +8757,9 @@ bool Scaleform_Render_ProfileViews_IsBlendCachingEnabled()
 // @f4 0x14214d970  Scaleform/render/render_shader.h:275
 extern uint8_t Scaleform_Render_D3D1x_Uniform_UniformFlags[];
 
-uint32_t Scaleform_Render_ShaderInterfaceBase_IsBuiltinUniform(uint32_t index)
+uint32_t Scaleform_Render_ShaderInterfaceBase_IsBuiltinUniform(uint32_t var)
 {
-    return Scaleform_Render_D3D1x_Uniform_UniformFlags[index] & 1;
+    return Scaleform_Render_D3D1x_Uniform_UniformFlags[var] & 1;
 }
 
 // @f4 0x14214d990  Scaleform/render/render_profiler.h:85
@@ -8772,7 +8770,7 @@ bool Scaleform_Render_ProfileModifier_IsCxformChanged()
 }
 
 // @f4 0x14214d9a0  Scaleform/render/render_profiler.h:257
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileViews_IsCxformChanged()
 {
     return false;
@@ -9056,7 +9054,7 @@ bool Scaleform_Render_D3D1x_RenderSync_IsPending(RenderSync* object, FenceType w
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_IsPending
 
 // @f4 0x14214dae0  Scaleform/render/Render_HAL.h:399
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_HAL_IsPrepassRequired()
 {
     return false;
@@ -9297,10 +9295,10 @@ struct Scaleform_ArrayBase {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(LocalContainer*,LocalContainer*,uint64_t);
 void Scaleform_ConstructorMov_ConstructArray_HAL(void* element, uint64_t count);
 
-void Scaleform_ArrayBase_PopBack_RenderTargetEntry(Scaleform_ArrayBase* container, uint64_t newCount)
+void Scaleform_ArrayBase_PopBack_RenderTargetEntry(Scaleform_ArrayBase* container, uint64_t count)
 {
     uint64_t oldCount = container->Data_Size;
-    uint64_t removed = oldCount - newCount;
+    uint64_t removed = oldCount - count;
 
     Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry((LocalContainer*)container, (LocalContainer*)container, removed);
 
@@ -10085,7 +10083,7 @@ struct HAL
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual bool unk20() = 0;
+    virtual bool IsInitialized() = 0;
     uint64_t unk08Data;
     uint32_t HALState;
     uint32_t CurrentPass;
@@ -10106,7 +10104,7 @@ static inline HALNotify* End(uint64_t* marker)
 
 bool HAL::RestoreAfterReset()
 {
-    if (!unk20())
+    if (!IsInitialized())
         return false;
 
     if (HALState & 0x2000)
@@ -10332,8 +10330,8 @@ struct ID3D11Device
 struct FenceWrapperList
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
+    virtual void Initialize();
+    virtual void Shutdown();
     uint8_t pad8[0x18];
     union {
         struct {
@@ -10388,10 +10386,10 @@ void FenceWrapperList::SetDevice(ID3D11Device* pdevice, ID3D11DeviceContext* pde
     slots[1] = pdeviceCtx;
     if (m20 != 0 && pdeviceCtx != 0)
     {
-        unk8();
+        Initialize();
         return;
     }
-    unk10();
+    Shutdown();
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_SetDevice
 
@@ -11702,10 +11700,10 @@ template class Matrix2x4<float>;
 // @f4 0x1421513b0  Scaleform/render/render_shader.h:229
 void Scaleform_Render_ShaderInterfaceBase_SetUniform(void* arg0, void* arg1, void* arg2, void* arg3, uint32_t a, uint32_t b, uint32_t c);
 
-void Scaleform_Render_ShaderInterfaceBase_SetMatrix(void* self, void* sd, void* var, void* m, uint32_t count, uint32_t extra)
+void Scaleform_Render_ShaderInterfaceBase_SetMatrix(void* self, void* sd, void* var, void* m, uint32_t index, uint32_t batch)
 {
-    uint32_t doubled = count + count;
-    Scaleform_Render_ShaderInterfaceBase_SetUniform(self, sd, var, m, 8, doubled, extra);
+    uint32_t doubled = index + index;
+    Scaleform_Render_ShaderInterfaceBase_SetUniform(self, sd, var, m, 8, doubled, batch);
 }
 
 // @f4 0x142151eb0  Scaleform/render/Render_HAL.h:672
@@ -12102,28 +12100,28 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetUserUniforms
 
 // @f4 0x1421522e0  Scaleform/render/render_profiler.h:91
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileModifier_ShouldDrawCachedPrimArea()
 {
     return false;
 }
 
 // @f4 0x1421522f0  Scaleform/render/render_profiler.h:263
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileViews_ShouldDrawCachedPrimArea()
 {
     return false;
 }
 
 // @f4 0x142152300  Scaleform/render/render_profiler.h:90
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileModifier_ShouldDrawMaskVisible()
 {
     return false;
 }
 
 // @f4 0x142152310  Scaleform/render/render_profiler.h:262
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileViews_ShouldDrawMaskVisible()
 {
     return false;
@@ -12751,9 +12749,9 @@ struct HAL
 
 void Scaleform_Render_HAL_checkState_EmitWarnings(void* object);
 
-bool Scaleform_Render_HAL_checkState(Scaleform::Render::HAL* object, uint32_t mask)
+bool Scaleform_Render_HAL_checkState(Scaleform::Render::HAL* object, uint32_t stateFlags)
 {
-    if ((object->flags & mask) != mask)
+    if ((object->flags & stateFlags) != stateFlags)
     {
         Scaleform_Render_HAL_checkState_EmitWarnings(object);
         return false;
@@ -13727,7 +13725,7 @@ public:
     virtual void Dummy63();
     virtual void Dummy64();
     virtual void Dummy65();
-    virtual void mapVertexFormat(int fill, const VertexFormat* sourceFormat, const VertexFormat** single,
+    virtual void MapVertexFormat(int fill, const VertexFormat* sourceFormat, const VertexFormat** single,
                                  const VertexFormat** batch, const VertexFormat** instanced, unsigned meshType);
 protected:
     virtual bool initHAL(const HALInitParams& params);
@@ -13758,8 +13756,8 @@ bool ShaderHAL<SManager, SInterface>::initHAL(const HALInitParams& params)
 {
     if (!HAL::initHAL(params))
         return false;
-    mapVertexFormat(5, &Scaleform_Render_VertexXY16iAlpha_Format, &MappedXY16iAlphaTexture[0], &MappedXY16iAlphaTexture[1], &MappedXY16iAlphaTexture[2], 0);
-    mapVertexFormat(2, &Scaleform_Render_VertexXY16iAlpha_Format, &MappedXY16iAlphaSolid[0], &MappedXY16iAlphaSolid[1], &MappedXY16iAlphaSolid[2], 0);
+    MapVertexFormat(5, &Scaleform_Render_VertexXY16iAlpha_Format, &MappedXY16iAlphaTexture[0], &MappedXY16iAlphaTexture[1], &MappedXY16iAlphaTexture[2], 0);
+    MapVertexFormat(2, &Scaleform_Render_VertexXY16iAlpha_Format, &MappedXY16iAlphaSolid[0], &MappedXY16iAlphaSolid[1], &MappedXY16iAlphaSolid[2], 0);
     return true;
 }
 

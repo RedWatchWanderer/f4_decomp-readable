@@ -10,13 +10,13 @@
 namespace ns_hclBendLinkConstraintSet_staticClass {
 extern char hclBendLinkConstraintSetClass;
 
-class BGSProcedureRangeExecState
+class hclBendLinkConstraintSet
 {
 public:
     const void* hclBendLinkConstraintSet_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclBendLinkConstraintSet_staticClass() const
+const void* hclBendLinkConstraintSet::hclBendLinkConstraintSet_staticClass() const
 {
     return &hclBendLinkConstraintSetClass;
 }
@@ -26,13 +26,13 @@ const void* BGSProcedureRangeExecState::hclBendLinkConstraintSet_staticClass() c
 namespace ns_hclBendLinkConstraintSet_Link_staticClass {
 extern char hclBendLinkConstraintSetLinkClass;
 
-class BGSProcedureRangeExecState
+class Link
 {
 public:
     const void* hclBendLinkConstraintSet_Link_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclBendLinkConstraintSet_Link_staticClass() const
+const void* Link::hclBendLinkConstraintSet_Link_staticClass() const
 {
     return &hclBendLinkConstraintSetLinkClass;
 }
@@ -242,11 +242,11 @@ struct MemoryInterface {
 };
 struct Buffer {
  void* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& memory);
+ void hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& alloc);
 };
-void Buffer::hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& memory) {
+void Buffer::hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& alloc) {
  m_size=0;
- if((m_capacityAndFlags&0x80000000)==0) memory.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*20);
+ if((m_capacityAndFlags&0x80000000)==0) alloc.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*20);
  m_data=0; m_capacityAndFlags=0x80000000;
 }
 

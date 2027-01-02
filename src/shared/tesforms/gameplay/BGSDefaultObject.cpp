@@ -349,10 +349,10 @@ template void BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>::Remove(unsigne
 extern "C" void* BSFixedString_ctor_char(void* string, const char* str);
 extern "C" void  BSFixedString_operator_assign_2(void* a, void* b);
 extern "C" void  BSFixedString_dtor(void* string);
-bool BGSDefaultObject_SetFormEditorID(void* self, const char* str)
+bool BGSDefaultObject_SetFormEditorID(void* self, const char* apEditorID)
 {
     uint8_t buffer[8];
-    void* temp = BSFixedString_ctor_char(buffer, str);
+    void* temp = BSFixedString_ctor_char(buffer, apEditorID);
     BSFixedString_operator_assign_2((char*)self + 0x30, temp);
     BSFixedString_dtor(buffer);
     return true;

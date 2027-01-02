@@ -9,10 +9,10 @@
 
 void hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbLookAtModifier(void* apThis)
+void finishLoadedObjecthkbLookAtModifier(void* p)
 {
-	if (apThis)
-		hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de5170  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierReflection.cpp:349

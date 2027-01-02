@@ -11,10 +11,10 @@
 
 void hknpTriangleShape_ctor(void* apThis);
 
-void finishLoadedObjecthknpTriangleShape(void* apThis)
+void finishLoadedObjecthknpTriangleShape(void* p)
 {
-	if (apThis)
-		hknpTriangleShape_ctor(apThis);
+	if (p)
+		hknpTriangleShape_ctor(p);
 }
 
 // @f4 0x141dee2d0  Havok/physics/physics/classes/reflections/hknpTriangleShapeReflection.cpp:69

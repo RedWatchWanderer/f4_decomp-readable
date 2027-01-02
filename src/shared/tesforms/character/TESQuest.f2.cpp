@@ -56,7 +56,7 @@ struct BGSLocation {
     uint64_t pUnreportedCrimeFaction;
     uint64_t pMusicType;
     uint64_t pZone;
-    ReferenceHandle referenceHandle;
+    ReferenceHandle hWorldLocMarker;
 };
 
 struct ReferenceComparisonContext {
@@ -70,7 +70,7 @@ __declspec(noalias) float TESObjectREFR_GetDistanceFromReference(TESObjectREFR* 
 int CompareReferenceDistances(const ReferenceComparisonContext& context,
     const BGSLocation& first, const BGSLocation& second)
 {
-    ReferenceHandle firstHandle = first.referenceHandle;
+    ReferenceHandle firstHandle = first.hWorldLocMarker;
     NiPointer<TESObjectREFR> spref1;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(firstHandle, spref1);
 
@@ -79,7 +79,7 @@ int CompareReferenceDistances(const ReferenceComparisonContext& context,
         ? TESObjectREFR_GetDistanceFromReference(spref1.m_pObject, context.origin, false, false)
         : unavailable;
 
-    ReferenceHandle secondHandle = second.referenceHandle;
+    ReferenceHandle secondHandle = second.hWorldLocMarker;
     NiPointer<TESObjectREFR> spref2;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(secondHandle, spref2);
 

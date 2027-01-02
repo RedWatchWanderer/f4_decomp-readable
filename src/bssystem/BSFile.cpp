@@ -254,14 +254,14 @@ unsigned BSSystemFileStreamer_ReadAtAsync(BSSystemFile *, BSSystemFileStreamer::
                        void **, bool, ReadState *);
 // src: BSFile::PageCache physical-read functor RTTI and the prefetch caller
 void BSFile_PageCache_PrefetchAt(PageCache *cache, BSSystemFile *aFile,
-                   unsigned char aBasePageOffset, BSSystemFileStreamer::ID *arID, size_t bytes,
-                   size_t offset, unsigned aPriority) {
+                   unsigned char aBasePageOffset, BSSystemFileStreamer::ID *arID, size_t aSize,
+                   size_t aOffset, unsigned aPriority) {
   size_t pageBase = size_t(aBasePageOffset) << 24;
-  size_t page = offset >> 16;
+  size_t page = aOffset >> 16;
   size_t limit = size_t(cache->PageCount) << 15;
   unsigned error = 0;
   size_t cached = 0, dirty = 0;
-  size_t aligned = (bytes + 0xffff) & 0xffff0000U;
+  size_t aligned = (aSize + 0xffff) & 0xffff0000U;
   for (size_t remain = aligned < limit ? aligned : limit; remain && !error; remain -= 65536) {
     FilePageLock lock(cache->Prot);
     size_t key = (pageBase | page) + 1;
@@ -382,7 +382,7 @@ public:
 	virtual void GetBufferInfo();
 	virtual void DoRead();
 	virtual void DoWrite();
-	virtual void V7(unsigned __int64, unsigned int);
+	virtual void Seek(unsigned __int64, unsigned int);
 	char pad08[0x20];
 	unsigned __int64 m_uiCurrentFilePos;
 	char pad30[0x18];
@@ -408,7 +408,7 @@ void BSFile::EnableReadThroughStreamer(bool abEnable, unsigned int auiPriority)
 	{
 	if (!(unsigned char)abEnable)
 	{
-	V7(m_uiCurrentFilePos, NiFile_ms_iSeekSet);
+	Seek(m_uiCurrentFilePos, NiFile_ms_iSeekSet);
 	bReadThroughStreamer = (unsigned char)abEnable;
 	return;
 	}
@@ -1639,9 +1639,9 @@ uint64_t Lambda::BSFile_lambda_3c105f59_operator_call(void* apBuffer, uint64_t a
 // AllocatePageCachePages
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* addr, unsigned long long size, unsigned long type, unsigned long protect);
 
-void* AllocatePageCachePages(unsigned int blocks)
+void* AllocatePageCachePages(unsigned int aPageCount)
 {
-    unsigned long long amount = (unsigned long long)blocks << 16;
+    unsigned long long amount = (unsigned long long)aPageCount << 16;
     void* p = VirtualAlloc(0, amount, 0x2000, 4);
     if (p)
         VirtualAlloc(p, amount, 0x1000, 4);
@@ -1913,11 +1913,11 @@ struct BSBTreeFile_PageCache_16_QPageToInfo_Context {
     uint64_t pMemory;
 };
 
-extern "C" uint64_t BSBTreeFile_PageCache_16_QPageToInfo(BSBTreeFile_PageCache_16_QPageToInfo_Context* self, uint64_t rdx) {
+extern "C" uint64_t BSBTreeFile_PageCache_16_QPageToInfo(BSBTreeFile_PageCache_16_QPageToInfo_Context* self, uint64_t apPage) {
     uint64_t base = self->pInfoA;
     uint64_t offset_val = self->pMemory;
 
-    uint64_t diff = rdx - offset_val;
+    uint64_t diff = apPage - offset_val;
     diff >>= 16;
 
     uint64_t rdx_calc = diff + (diff << 1);

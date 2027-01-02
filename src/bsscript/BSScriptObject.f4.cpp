@@ -73,7 +73,7 @@ public:
     virtual void GetPosition();
     virtual void Seek();
     virtual void Read();
-    virtual int WriteBytes(uint32_t size, const void* data);
+    virtual int Write(uint32_t size, const void* data);
 
     bool CanBuffer() const { return UseStreamBuffer && upStreamBuffer; }
     template <class T>
@@ -92,7 +92,7 @@ public:
             Put(value);
             return true;
         }
-        return WriteBytes(sizeof(T), &value) == 0;
+        return Write(sizeof(T), &value) == 0;
     }
     uint64_t unk08;
     StreamBuffer* upStreamBuffer;                     // +0x10
@@ -160,7 +160,7 @@ bool BSScript_Variable_WriteVariable(ScriptVariable* variable, BSStorage* stream
 
 class ScriptObject {
 public:
-    bool BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInterface* vm, IVirtualMachine* log);
+    bool BSScript_Object_SaveObject(BSStorage& arkStorage, IVMSaveLoadInterface* akSaveLoadInterface, IVirtualMachine* akVM);
     uint8_t PackFlags(const void* bound) const
     {
         uint32_t bits = flags;
@@ -196,14 +196,14 @@ struct BoundObject {
     uint32_t id80;
 };
 
-bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInterface* akSaveLoadInterface, IVirtualMachine* akVM)
+bool ScriptObject::BSScript_Object_SaveObject(BSStorage& arkStorage, IVMSaveLoadInterface* akSaveLoadInterface, IVirtualMachine* akVM)
 {
     char serrorText[1024];
     uint32_t* bound = (uint32_t*)(boundBits & ~(uint64_t)1);
-    bool ok = stream.Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(akSaveLoadInterface->GetWritableStringTable(), &stream, &typeRef);
-    ok = ok && stream.Write(flags >> 3);
+    bool ok = arkStorage.Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(akSaveLoadInterface->GetWritableStringTable(), &arkStorage, &typeRef);
+    ok = ok && arkStorage.Write(flags >> 3);
     if (bound)
-        ok = ok && BSStorage_Write_unsigned_int(&stream, bound[0x80 / 4]) == BSStorageDefs::NONE;
+        ok = ok && BSStorage_Write_unsigned_int(&arkStorage, bound[0x80 / 4]) == BSStorageDefs::NONE;
     if (!ok) {
         ContextSlot context(0x12);
         {
@@ -218,9 +218,9 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
     bool result;
     if (flags & 1) {
         uint32_t uivarCount = BSScript_ObjectTypeInfo_GetVariableCount(type);
-        result = ok && BSStorage_Write_unsigned_int(&stream, uivarCount) == BSStorageDefs::NONE;
+        result = ok && BSStorage_Write_unsigned_int(&arkStorage, uivarCount) == BSStorageDefs::NONE;
         for (uint32_t uicurVar = 0; result && uicurVar < uivarCount; ++uicurVar) {
-            result = result && BSScript_Variable_WriteVariable(&variables[uicurVar], &stream, akSaveLoadInterface);
+            result = result && BSScript_Variable_WriteVariable(&variables[uicurVar], &arkStorage, akSaveLoadInterface);
             if (!result) {
                 CachedString_BSFixedString_ctor typeName;
                 BSScript_Object_pHandlePolicy->ConvertHandleToString(handle, &typeName.str);
@@ -233,7 +233,7 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
         }
     }
     else
-        result = ok && stream.Write((uint32_t)0);
+        result = ok && arkStorage.Write((uint32_t)0);
     return result;
 }
 }   // namespace ns_BSScript_Object_SaveObject

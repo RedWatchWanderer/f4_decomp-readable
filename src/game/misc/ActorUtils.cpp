@@ -1428,17 +1428,17 @@ struct Actor
 
 void AIProcess_ForEachEquippedItem_lambda_ee49d3d5(void* target, uint8_t index, float*** result);
 
-float ActorUtils_GetDrawnWeaponWeight(const Actor& object)
+float ActorUtils_GetDrawnWeaponWeight(const Actor& arActor)
 {
     float result = 0.0f;
-    if (object.pCurrentProcess != 0)
+    if (arActor.pCurrentProcess != 0)
     {
-        int32_t state = (object.unknown134 >> 1) & 7;
+        int32_t state = (arActor.unknown134 >> 1) & 7;
         if (state >= 3)
         {
             float* value = &result;
             float** values = &value;
-            AIProcess_ForEachEquippedItem_lambda_ee49d3d5(object.pCurrentProcess, 0x2b, &values);
+            AIProcess_ForEachEquippedItem_lambda_ee49d3d5(arActor.pCurrentProcess, 0x2b, &values);
         }
     }
     return result;
@@ -1743,10 +1743,10 @@ enum ForEachResult { Stop = 0, Continue = 1 };
 namespace ActorUtils {
 class ArmorRatingVisitorBase {
 public:
-  virtual bool ShouldVisit(const TESObjectARMO *apArmor);
-  virtual void PostVisit(const TESObjectARMO *apArmor);
-  bool CallShouldVisit(const TESObjectARMO *apArmor) throw() { return ShouldVisit(apArmor); }
-  void CallPostVisit(const TESObjectARMO *apArmor) throw() { PostVisit(apArmor); }
+  virtual bool ShouldProcess(const TESObjectARMO *apArmor);
+  virtual void PostProcess(const TESObjectARMO *apArmor);
+  bool CallShouldVisit(const TESObjectARMO *apArmor) throw() { return ShouldProcess(apArmor); }
+  void CallPostVisit(const TESObjectARMO *apArmor) throw() { PostProcess(apArmor); }
   BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem, unsigned int auiStackID);
 
   const Actor &rActor;
@@ -2115,10 +2115,10 @@ int ActorUtils_lambda_1d0727b0_operator_call(Source* source, BGSInventoryItem* c
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorUtils_lambda_8a2e8a6b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool ActorUtils_lambda_8a2e8a6b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -2180,9 +2180,9 @@ bool ActorUtils_lambda_8e5e8c47_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorUtils_lambda_3790b1fb_operator_call(void*, void** handle)
+bool ActorUtils_lambda_3790b1fb_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -3294,9 +3294,9 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
 int AIProcess_ForEachEquippedItem_lambda_ee49d3d5(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_40e92ce6(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_40e92ce6(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_ee49d3d5(process, 0x2b, &slot);
 }
 
@@ -3649,11 +3649,11 @@ inline BSTScatterTableEntry_BGSDamageType_ptr_int* Find(BSTScatterTableKernel* t
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSDamageType_ptr_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSDamageType_ptr_int* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_BGSDamageType_ptr_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_BGSDamageType_ptr_int* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Construct(phead, aKey, aValue, table->pTerminator);
             --table->uiFree;
@@ -3664,11 +3664,11 @@ bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_BGSDamageType_ptr_int* pentry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(table, entries);
+                BSTScatterTableEntry_BGSDamageType_ptr_int* pentry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSDamageType_ptr_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_BGSDamageType_ptr_int* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
@@ -4232,7 +4232,7 @@ class ActorValueInfo;
 // src: PC_PDB_2019 (class name).  Reasoned layout: only the members this function reads.
 class BGSEquipSlot {
 public:
-    bool ConditionRequired(const ActorValueInfo* apActorValue) const;
+    bool ConditionRequired(const ActorValueInfo* apCondition) const;
 
     uint8_t pad00[0x20];
     BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator> ParentSlotA;   // 0x20
@@ -4282,8 +4282,8 @@ inline BSContainer::ForEachResult ForEachBaseSlot(const BGSEquipSlot* apSlot, co
 }
 
 // src: PC_PDB_2019 0x140ca9f90
-bool BGSEquipSlot::ConditionRequired(const ActorValueInfo* apActorValue) const {
-    const ConditionSlotFunctor kVisit = {apActorValue};
+bool BGSEquipSlot::ConditionRequired(const ActorValueInfo* apCondition) const {
+    const ConditionSlotFunctor kVisit = {apCondition};
     const CheckSlotFunctor kCheck = {};
     return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::Stop;
 }
@@ -4360,16 +4360,16 @@ extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTableBase_GetAtImpl_BGSDamageType(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableBase_GetAtImpl_BGSDamageType(uint8_t* self, const uint64_t* aKey, uint32_t* aValue) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
         uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
         uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
         if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *keyPtr;
+            uint64_t key = *aKey;
             do {
                 if (*reinterpret_cast<const uint64_t*>(cur) == key) {
                     found = cur;
@@ -4381,7 +4381,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSDamageType(uint8_t* self, const uint64_t* 
     }
     bool ok = (found != nullptr);
     if (ok) {
-        *outVal = *reinterpret_cast<const uint32_t*>(found + 8);
+        *aValue = *reinterpret_cast<const uint32_t*>(found + 8);
     }
     return ok;
 }
@@ -4671,7 +4671,7 @@ public:
     Entry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(Entry* entries, uint32_t hash, const Entry* entry);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry);
 };
 
 extern "C" {
@@ -4681,19 +4681,19 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(BSTScatt
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        Entry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
             phead->pNext = sentinel;
             --freeCount;
         } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(this, apTable);
             uint32_t existingHash;
             BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            Entry* pcoll = &apTable[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
                 pentry->pNext = phead->pNext;
@@ -4719,13 +4719,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSDamageType(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSDamageType(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSDamageType(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSDamageType(map);
 }
 
@@ -5092,12 +5092,12 @@ void init_bhkConvert_vHk2BSScaleSC_ActorUtils()
 
 // @f4 0x142bd7420
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

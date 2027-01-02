@@ -755,7 +755,7 @@ Value VectorBase<Value>::GetDefaultValue() const {
 // @f4 0x1422c8870  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:366
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_GetDynamicProperty {
 // src: PC_PDB_2019 0x1422c8870
-// Scaleform::GFx::AS3::Instances::fl_vec::Vector_double::GetDynamicProperty
+// Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::GetDynamicProperty
 // Forwards the lookup of a dynamic vector property to the vector base member.
 
 namespace Scaleform
@@ -786,7 +786,7 @@ namespace AS3
     {
     namespace fl_vec
     {
-        class Vector_double
+        class Vector_String
         {
         public:
             virtual void GetDynamicProperty(AbsoluteIndex ind, Value& value);
@@ -803,7 +803,7 @@ namespace AS3
 }
 }
 
-void Scaleform::GFx::AS3::Instances::fl_vec::Vector_double::GetDynamicProperty(Scaleform::GFx::AS3::AbsoluteIndex ind, Scaleform::GFx::AS3::Value& value)
+void Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::GetDynamicProperty(Scaleform::GFx::AS3::AbsoluteIndex ind, Scaleform::GFx::AS3::Value& value)
 {
     V.GetDynamicProperty(ind, value);
 }
@@ -865,7 +865,7 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetDynamicProperty(Scalefo
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_GetDynamicProperty {
 // src: PC_PDB_2019 0x1422c88b0
 //
-// Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::GetDynamicProperty:
+// Scaleform::GFx::AS3::Instances::fl_vec::Vector_int::GetDynamicProperty:
 // the container member at +0x40 answers the indexed read itself.
 
 namespace Scaleform
@@ -916,7 +916,7 @@ namespace Scaleform
 
 				namespace fl_vec
 				{
-					class Vector_object : public fl::Object
+					class Vector_int : public fl::Object
 					{
 					public:
 						virtual void GetDynamicProperty(AbsoluteIndex a_ind, Value& a_value);
@@ -929,7 +929,7 @@ namespace Scaleform
 	}
 }
 
-void Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::GetDynamicProperty(
+void Scaleform::GFx::AS3::Instances::fl_vec::Vector_int::GetDynamicProperty(
 	Scaleform::GFx::AS3::AbsoluteIndex ind, Scaleform::GFx::AS3::Value& value)
 {
 	V.GetDynamicProperty(ind, value);
@@ -1143,7 +1143,7 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const = 0;
+    virtual unsigned int GetArraySize() const = 0;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const;
 
@@ -1154,7 +1154,7 @@ public:
 // src: PC_PDB_2019 0x1422c89b0
 AbsoluteIndex ArrayBase::GetNextArrayIndex(AbsoluteIndex ind) const
 {
-    const unsigned int size = GetSize();
+    const unsigned int size = GetArraySize();
     if (!ind.IsValid())
     {
         if (size > 0)
@@ -1188,11 +1188,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)
@@ -1247,11 +1247,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)
@@ -1306,11 +1306,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)
@@ -1365,11 +1365,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)
@@ -1424,11 +1424,11 @@ class ArrayBase
 {
 public:
     virtual ~ArrayBase();
-    virtual unsigned int GetSize() const;
+    virtual unsigned int GetArraySize() const;
 
     AbsoluteIndex GetNextArrayIndex(AbsoluteIndex ind) const
     {
-        const unsigned int size = GetSize();
+        const unsigned int size = GetArraySize();
         if (!ind.IsValid())
         {
             if (size > 0)
@@ -1584,7 +1584,7 @@ struct Object {
 
 namespace Instances { namespace fl_vec {
 
-class Vector_double : public Object {
+class Vector_String : public Object {
 public:
     char pad_08[0x38];
     VectorBase V;
@@ -1593,7 +1593,7 @@ public:
     virtual GlobalSlotIndex GetNextDynPropIndex(GlobalSlotIndex ind) const;
 };
 
-GlobalSlotIndex Vector_double::GetNextDynPropIndex(GlobalSlotIndex ind) const
+GlobalSlotIndex Vector_String::GetNextDynPropIndex(GlobalSlotIndex ind) const
 {
     GlobalSlotIndex gind(0);
     const AbsoluteIndex aind = GetNextArrayIndex(AbsoluteIndex(ind));
@@ -6519,8 +6519,8 @@ public:
         ASString Message;
     };
 
-    void ThrowSecurityError(const Error& e) throw();        // 0x1420d87c0, the name the shared symbols give this address
-    void ThrowUninitializedError(const Error& e) throw();   // 0x1420d8800, likewise
+    void ThrowRangeError(const Error& e) throw();        // 0x1420d87c0, the name the shared symbols give this address
+    void ThrowTypeError(const Error& e) throw();   // 0x1420d8800, likewise
 };
 
 namespace ClassTraits {
@@ -6561,7 +6561,7 @@ public:
     {
         if (!tr.Coerce(v, result))
         {
-            GetVM().ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
+            GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
             return false;
         }
         return true;
@@ -6570,7 +6570,7 @@ public:
     bool CheckFixed() const
     {
         if (Fixed)
-            GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+            GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
         return !Fixed;
     }
 
@@ -6829,8 +6829,8 @@ public:
         ASString Message;
     };
 
-    void ThrowSecurityError(const Error& e) throw();        // 0x1420d87c0, the name the shared symbols give this address
-    void ThrowUninitializedError(const Error& e) throw();   // 0x1420d8800, likewise
+    void ThrowRangeError(const Error& e) throw();        // 0x1420d87c0, the name the shared symbols give this address
+    void ThrowTypeError(const Error& e) throw();   // 0x1420d8800, likewise
 };
 
 namespace ClassTraits {
@@ -6871,7 +6871,7 @@ public:
     {
         if (!tr.Coerce(v, result))
         {
-            GetVM().ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
+            GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
             return false;
         }
         return true;
@@ -6880,7 +6880,7 @@ public:
     bool CheckFixed() const
     {
         if (Fixed)
-            GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+            GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
         return !Fixed;
     }
 
@@ -6973,7 +6973,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class Value
@@ -7005,7 +7005,7 @@ void VectorBase<Value>::PushBack(const Value& v)
     if (Fixed)
     {
         VM* vm = VMRef;
-        vm->ThrowSecurityError(VM::Error(VM::eSecurityError, *vm));
+        vm->ThrowRangeError(VM::Error(VM::eSecurityError, *vm));
     }
     if (!Fixed)
         ValueA.PushBack(v);
@@ -9678,7 +9678,7 @@ public:
         ASString Message;
     };
 
-    void ThrowSecurityError(const Error& e) throw();
+    void ThrowRangeError(const Error& e) throw();
 };
 
 // src: PC_PDB_2019 (Scaleform::GFx::AS3::CheckResult)
@@ -9699,7 +9699,7 @@ public:
         if (Fixed)
         {
             VM& vm = GetVM();
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -9772,13 +9772,13 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_double_ptr_AllocatorDH_double_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_double_ptr_AllocatorDH_double_ptr_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -10916,7 +10916,7 @@ namespace AS3 {
 namespace Instances {
 namespace fl_vec {
 
-class Vector_object
+class Vector_double
 {
 public:
     struct VectorBase
@@ -10937,7 +10937,7 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 
-void Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::lengthGet(unsigned long& result)
+void Scaleform::GFx::AS3::Instances::fl_vec::Vector_double::lengthGet(unsigned long& result)
 {
     result = V.Size;
 }
@@ -10983,9 +10983,9 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_int::lengthGet(unsigned long
 // @f4 0x1422cfb70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:150
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_lengthGet {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec {
-class Vector_uint { public: unsigned __int64 prefix[12]; unsigned long length; void lengthGet(unsigned long& result); };
+class Vector_object { public: unsigned __int64 prefix[12]; unsigned long length; void lengthGet(unsigned long& result); };
 // src: PC_PDB_2019 0x1422cfb70
-void Vector_uint::lengthGet(unsigned long& result) { result = length; }
+void Vector_object::lengthGet(unsigned long& result) { result = length; }
 } } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_lengthGet
 
@@ -11159,7 +11159,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_double::lengthSet(Scaleform:
 // @f4 0x1422cfbd0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:155
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_lengthSet {
 // src: PC_PDB_2019 0x1422cfbd0
-// Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::lengthSet
+// Scaleform::GFx::AS3::Instances::fl_vec::Vector_int::lengthSet
 // Sets the length of the vector, ignoring the resize check result.
 
 namespace Scaleform
@@ -11187,7 +11187,7 @@ namespace AS3
     {
     namespace fl_vec
     {
-        class Vector_object
+        class Vector_int
         {
         public:
             void lengthSet(Value const& result, unsigned long value);
@@ -11202,7 +11202,7 @@ namespace AS3
 }
 }
 
-void Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::lengthSet(Scaleform::GFx::AS3::Value const& result, unsigned long value)
+void Scaleform::GFx::AS3::Instances::fl_vec::Vector_int::lengthSet(Scaleform::GFx::AS3::Value const& result, unsigned long value)
 {
     V.Resize(value);
 }

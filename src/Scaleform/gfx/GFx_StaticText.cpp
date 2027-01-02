@@ -38,15 +38,15 @@ struct Point2 {
     float y;
 };
 
-float Scaleform_Render_Math2D_PointToSegmentPos(const Point2* a, const Point2* b, const Point2* p)
+float Scaleform_Render_Math2D_PointToSegmentPos(const Point2* v1, const Point2* v2, const Point2* v)
 {
-    float dx = b->x - a->x;
-    float dy = b->y - a->y;
+    float dx = v2->x - v1->x;
+    float dy = v2->y - v1->y;
     float result = 0.0f;
     if (dx != 0.0f || dy != 0.0f)
     {
-        float px = p->x - a->x;
-        float py = p->y - a->y;
+        float px = v->x - v1->x;
+        float py = v->y - v1->y;
         result = (px * dx + py * dy) / (dx * dx + dy * dy);
     }
     return result;
@@ -194,15 +194,15 @@ struct Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Object
 // Reasoned: a counted pointer; the copy constructor.
 struct Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr
 {
-    Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr* Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor(const Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr& other);
+    Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr* Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor(const Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr& src);
     Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Object* pObject;
 };
 
-Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr* Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr::Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor(const Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr& other)
+Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr* Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr::Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor(const Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr& src)
 {
-    if (other.pObject)
-        ++other.pObject->refCount;
-    pObject = other.pObject;
+    if (src.pObject)
+        ++src.pObject->refCount;
+    pObject = src.pObject;
     return this;
 }
 
@@ -214,7 +214,7 @@ Pointer* Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_2(Pointer* ptr)
 }
 
 // @f4 0x1422fd5e0  Scaleform/kernel/SF_RefCount.h:387
-void* Scaleform_Ptr_Scaleform_GFx_StaticTextDef_ctor(void** self, void* value) { *self = value; return self; }
+void* Scaleform_Ptr_Scaleform_GFx_StaticTextDef_ctor(void** self, void* robj) { *self = robj; return self; }
 
 // @f4 0x1422fd5f0  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_GFx_StaticTextDef_ctor_2 {
@@ -970,8 +970,8 @@ StaticTextRecord* StaticTextRecordList::Scaleform_GFx_StaticTextRecordList_AddRe
 
 // @f4 0x1422feda0  Scaleform/gfx/GFx_StaticText.h:81
 // src: PDB 1.10.155 name Scaleform::GFx::StaticTextCharacter::AdvanceFrame; description (ours): sets or clears one field bit according to the requested state.
-void Scaleform_GFx_StaticTextCharacter_AdvanceFrame(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void Scaleform_GFx_StaticTextCharacter_AdvanceFrame(uint8_t* fields, bool nextFrame) {
+    if (nextFrame) {
         fields[376] |= 0x2;
     } else {
         fields[376] &= ~0x2;
@@ -2428,7 +2428,7 @@ extern "C" {
   unsigned int Scaleform_UTF8Util_DecodeNextChar_Advance0(const char** pchar); // UTF8Util::DecodeNextChar_Advance0 // src: PDB 1.10.155
 }
 
-Scaleform::String* Scaleform_GFx_StaticTextSnapshotData_GetSubString(GFxStaticTextSnapshotData* pThis, Scaleform::String* result, unsigned __int64 start, unsigned __int64 end, bool inclNewLines)
+Scaleform::String* Scaleform_GFx_StaticTextSnapshotData_GetSubString(GFxStaticTextSnapshotData* pThis, Scaleform::String* result, unsigned __int64 start, unsigned __int64 end, bool binclNewLines)
 {
   Scaleform_String_ctor_SF_String_2(result);
   const char* pchar = (const char*)((pThis->SnapshotString & 0xFFFFFFFFFFFFFFFCULL) + 12);
@@ -2444,7 +2444,7 @@ Scaleform::String* Scaleform_GFx_StaticTextSnapshotData_GetSubString(GFxStaticTe
         Scaleform_String_AppendChar(result, ch);
         ++start;
       }
-      else if (inclNewLines)
+      else if (binclNewLines)
       {
         Scaleform_String_AppendChar(result, 0xa);
       }

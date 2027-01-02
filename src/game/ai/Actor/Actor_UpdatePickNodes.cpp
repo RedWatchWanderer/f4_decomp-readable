@@ -196,11 +196,11 @@ class ExtraPickNodes : public BSExtraData {
 class ExtraDataList {
   public:
     unsigned __int64 uiRefCount;
-    BaseExtraList baseList;
+    BaseExtraList ExtraData;
     BSReadWriteLock lock;
     BSExtraData *GetByType(unsigned char acType) {
         BSAutoReadLock locker(&lock);
-        return BaseExtraList_GetExtraData(&baseList, acType);
+        return BaseExtraList_GetExtraData(&ExtraData, acType);
     }
 };
 

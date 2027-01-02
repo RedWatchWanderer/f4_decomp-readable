@@ -2688,15 +2688,15 @@ struct Cls {
     uint8_t unk10;
 };
 
-extern "C" void BSTOptional_SaveLoadMessageStringData_SetValue(Cls* self, Cls* other)
+extern "C" void BSTOptional_SaveLoadMessageStringData_SetValue(Cls* self, Cls* arValue)
 {
     if (self->unk10 != 0) {
         BSFixedStringCS_operator_assign(self);
-        BSFixedString_operator_assign(&self->unk08, &other->unk08);
+        BSFixedString_operator_assign(&self->unk08, &arValue->unk08);
         return;
     }
     BSFixedStringCS_ctor_2(self);
-    BSFixedString_ctor_2(&self->unk08, &other->unk08);
+    BSFixedString_ctor_2(&self->unk08, &arValue->unk08);
     self->unk10 = 1;
 }
 
@@ -2946,12 +2946,12 @@ void init_bhkConvert_vHk2BSScaleSC_HUDDataModel()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDDataModel
 
 // @f4 0x142bca0e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

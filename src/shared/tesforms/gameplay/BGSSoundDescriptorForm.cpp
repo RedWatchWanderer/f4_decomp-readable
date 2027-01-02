@@ -349,8 +349,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -387,7 +387,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
     while (chunkid) {
         switch (chunkid) {
         case 'DNBO':
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 'DIDE':
             {
@@ -417,7 +417,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
             TESForm_LoadSoundTagComponent(apFile);
             break;
         case 'NRTP':
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 'MANC':
             {
@@ -584,7 +584,7 @@ struct BGSSoundDescriptor {
     virtual void DoGetType();
     virtual void DoGetMaxAudibleDistance();
     virtual void DoGetIsLoop();
-    virtual bool Check() = 0;  // vtable +0x50
+    virtual bool DoHasChildForm() = 0;  // vtable +0x50; original: bool DoHasChildForm(const TESForm *, unsigned int) const
 };
 
 // An object with an optional part at +0x28.  src: reasoned name
@@ -598,7 +598,7 @@ struct BGSSoundDescriptorForm {
 // True when there is a part and it says yes.
 bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_HasChildForm() const
 {
-    return part && part->Check();
+    return part && part->DoHasChildForm();
 }
 }   // namespace ns_BGSSoundDescriptorForm_HasChildForm
 
@@ -623,7 +623,7 @@ struct TESFileArray {
     virtual void Unknown00();
     virtual void DoResolve();
     virtual void DoMultiResolve();
-    virtual bool Check() = 0;  // vtable +0x18
+    virtual bool DoAudibilityTest() = 0;  // vtable +0x18; original: bool DoAudibilityTest(float) const
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -637,7 +637,7 @@ struct BGSSoundDescriptorForm {
 // True when there is a part and it says yes.
 bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoAudibilityTest() const
 {
-    return part && part->Check();
+    return part && part->DoAudibilityTest();
 }
 }   // namespace ns_BGSSoundDescriptorForm_DoAudibilityTest
 
@@ -652,7 +652,7 @@ class BGSSoundDescriptorForm_DoResolve_Handler
 {
 public:
     virtual void Unk00();
-    virtual bool Handle(BGSSoundDescriptorForm_DoResolve_Out* out); // 0x08
+    virtual bool DoResolve(BGSSoundDescriptorForm_DoResolve_Out* out); // 0x08; original: bool DoResolve(BSISoundDescriptor::Resolution &, float, BSISoundDescriptor::ExtraResolutionData *) const
 };
 
 // Reasoned: the record holding this part at 0x0c stores a value at 0x00.
@@ -664,18 +664,18 @@ struct BGSSoundDescriptorForm_DoResolve_Outer
 // Fills in the record's value and asks the handler (at 0x08); false without a handler.
 struct BGSSoundDescriptorForm_DoResolve_Inner
 {
-    bool BGSSoundDescriptorForm_DoResolve(BGSSoundDescriptorForm_DoResolve_Out* out);
+    bool BGSSoundDescriptorForm_DoResolve(BGSSoundDescriptorForm_DoResolve_Out* arResolution);
 
     uint64_t                unk00;
     BGSSoundDescriptorForm_DoResolve_Handler* handler; // 0x08
 };
 
-bool BGSSoundDescriptorForm_DoResolve_Inner::BGSSoundDescriptorForm_DoResolve(BGSSoundDescriptorForm_DoResolve_Out* out)
+bool BGSSoundDescriptorForm_DoResolve_Inner::BGSSoundDescriptorForm_DoResolve(BGSSoundDescriptorForm_DoResolve_Out* arResolution)
 {
     if (handler)
     {
-        out->value = reinterpret_cast<const BGSSoundDescriptorForm_DoResolve_Outer*>(reinterpret_cast<const char*>(this) - 0xc)->value;
-        return handler->Handle(out);
+        arResolution->value = reinterpret_cast<const BGSSoundDescriptorForm_DoResolve_Outer*>(reinterpret_cast<const char*>(this) - 0xc)->value;
+        return handler->DoResolve(arResolution);
     }
     return false;
 }
@@ -686,7 +686,7 @@ namespace ns_BGSSoundDescriptorForm_DoMultiResolve {
 struct TESFileArray {
     virtual void Unknown00();
     virtual void DoResolve();
-    virtual bool Check() = 0;  // vtable +0x10
+    virtual bool DoMultiResolve() = 0;  // vtable +0x10; original: bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &, BSISoundDescriptor::ExtraResolutionData *) const
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -700,7 +700,7 @@ struct BGSSoundDescriptorForm {
 // True when there is a part and it says yes.
 bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoMultiResolve() const
 {
-    return part && part->Check();
+    return part && part->DoMultiResolve();
 }
 }   // namespace ns_BGSSoundDescriptorForm_DoMultiResolve
 
@@ -800,9 +800,9 @@ uint32_t BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl()
 // @f4 0x1404bf290  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_68d59e00(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* value)
+void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_68d59e00((uint8_t*)self + 8, &saved);
 }
 
@@ -868,17 +868,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
 		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->Key == *key)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
@@ -889,7 +889,7 @@ bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, Tabl
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->Value;
+		*aValue = found->Value;
 	return ok;
 }
 
@@ -1244,10 +1244,10 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSSoun
 // @f4 0x1404bf870  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* base = table;
     layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BGSSoundDescriptor* entries = base->pTable;
@@ -1258,7 +1258,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTa
         const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -1269,7 +1269,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTa
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint64_t*>(found + 8);
+        *aValue = *reinterpret_cast<const uint64_t*>(found + 8);
     }
     return ok;
 }

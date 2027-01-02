@@ -1135,10 +1135,10 @@ public:
 	virtual void SetPositionImpl(); virtual void GetPredictedPositionImpl(); virtual void ClearPreviousStepCachedDataImpl(); virtual void GetTransformImpl();
 	virtual void SetTransformImpl(); virtual void GetLinearVelocityImpl(); virtual void SetLinearVelocityImpl(); virtual void CheckPenetrationImpl();
 	virtual void IntegrateStepImpl(); virtual void FinishMoveImpl(); virtual void CheckSupportImpl(); virtual void SetWorldImpl();
-	virtual bhkWorld* GetWorld();
+	virtual bhkWorld* GetWorldImpl();
 
 	hknpShape* GetShape() const;
-	bool IsInWorld() { bhkWorld* world = GetWorld(); return world && world->pWorld; }
+	bool IsInWorld() { bhkWorld* world = GetWorldImpl(); return world && world->pWorld; }
 	void SetBumperEnabled(bool abEnable);
 
 	char pad8[0x438];
@@ -1540,19 +1540,19 @@ public:
   virtual void FinishMoveImpl();
   virtual void CheckSupportImpl();
   virtual void SetWorldImpl();
-  virtual bhkWorld *GetbhkWorld() throw();
-  virtual hknpBodyId GetBodyId() throw();
+  virtual bhkWorld *GetWorldImpl() throw();
+  virtual hknpBodyId GetBodyIdImpl() throw();
   void SetBSReference(unsigned int aiKey, void *apObject);
 };
 
 // src: PC_PDB_2019 0x141d99570
 void bhkCharacterController::SetBSReference(unsigned int aiKey, void *apObject) {
-  hknpBodyId bodyId = GetBodyId();
-  hknpBSWorld *world = GetbhkWorld() ? GetbhkWorld()->spWorldNP : 0;
+  hknpBodyId bodyId = GetBodyIdImpl();
+  hknpBSWorld *world = GetWorldImpl() ? GetWorldImpl()->spWorldNP : 0;
   WorldLock lock(world);
   if (world && bodyId.isValid()) {
     if (!world->getBodyProperty<void *>(bodyId, (unsigned short)aiKey)) {
-      world = GetbhkWorld()->spWorldNP;
+      world = GetWorldImpl()->spWorldNP;
       world->setBodyProperty<void *>(bodyId, (unsigned short)aiKey, apObject);
     }
   }

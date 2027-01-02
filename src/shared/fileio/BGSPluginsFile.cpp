@@ -309,11 +309,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t iSize;
 };
-int32_t Find_BSFixedString_BSTArrayHeapAllocator_BSFixedString(PointerArray* array, void* const& item)
+int32_t Find_BSFixedString_BSTArrayHeapAllocator_BSFixedString(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->iSize && index == -1; ++i) {
-        if (array->pBuffer[i] == item) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -439,15 +439,15 @@ struct BSString {
     uint16_t sMaxLen;
 
     // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
-    int VSPrintF(char* fmt, va_list args);
+    int VSPrintF(char* apFormat, va_list aList);
 };
 
-int BSString::VSPrintF(char* fmt, va_list args) {
+int BSString::VSPrintF(char* apFormat, va_list aList) {
     char buf[0x1000];
-    if (strlen(fmt) > 0x1000) {
-        fmt[0xfff] = '\0';
+    if (strlen(apFormat) > 0x1000) {
+        apFormat[0xfff] = '\0';
     }
-    int r = vsprintf_s(buf, 0x1000, fmt, args);
+    int r = vsprintf_s(buf, 0x1000, apFormat, aList);
     size_t slen = strlen(buf);
     size_t needed = slen + 1;
     if (needed > sMaxLen) {
@@ -519,11 +519,11 @@ namespace ns_atexit_strPluginsFileHeader {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -548,7 +548,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

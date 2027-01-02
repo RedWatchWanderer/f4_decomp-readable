@@ -300,12 +300,12 @@ static void Release(hkReferencedObject* p)
     }
 }
 
-void CellHfCollision_LoadChunkData(TESFile& reader, Sink* arLoadHfDataA)
+void CellHfCollision_LoadChunkData(TESFile& arFile, Sink* arLoadHfDataA)
 {
-    unsigned int uibufferSizeC = reader.m_actualChunkSize;
+    unsigned int uibufferSizeC = arFile.m_actualChunkSize;
     char* buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, uibufferSizeC, 8);
-    TESFile_GetChunkData_uint(&reader, buffer, uibufferSizeC);
+    TESFile_GetChunkData_uint(&arFile, buffer, uibufferSizeC);
     hkReferencedObject* entry = hkSerializeUtil_loadObject_hknpShape(buffer, uibufferSizeC, 0);
     AddRef(entry);
     hkReferencedObject* argument = entry;
@@ -1077,13 +1077,13 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void SetSceneObject(NiAVObject* apObj);
+    virtual void SetSceneGraphObject(NiAVObject* apObj);
     virtual void UpdateWorldData();
     virtual void Initialize();
     virtual void Convert();
     virtual void LockMotionImpl();
     virtual void CreateInstance();
-    virtual void SetWorld(void* apWorld);
+    virtual void AddToWorld(void* apWorld);
 
     unsigned int m_uiRefCount;
     unsigned int pad0c;
@@ -1105,9 +1105,9 @@ struct Functor
     {
         bhkNPCollisionObject* obj = p.m_pObject;
         NiAVObject* save = obj->m_pkSceneObject;
-        obj->SetSceneObject(0);
-        obj->SetWorld(pWorld);
-        obj->SetSceneObject(save);
+        obj->SetSceneGraphObject(0);
+        obj->AddToWorld(pWorld);
+        obj->SetSceneGraphObject(save);
     }
 };
 
@@ -2739,7 +2739,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 struct TlsAlloc {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -2759,7 +2759,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     self->capAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x18);
+        tls->alloc58->blockFree(self, 0x18);
     }
     return self;
 }
@@ -3032,16 +3032,16 @@ struct Owner
     RefTarget* m_spCollisionObject;
 };
 
-void NiAVObject_SetCollisionObject(Owner* owner, RefTarget* incoming)
+void NiAVObject_SetCollisionObject(Owner* owner, RefTarget* pkCollisionObject)
 {
     RefTarget* previous = owner->m_spCollisionObject;
 
-    if (previous != incoming)
+    if (previous != pkCollisionObject)
     {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->m_uiRefCount);
+        if (pkCollisionObject != 0)
+            _InterlockedIncrement(&pkCollisionObject->m_uiRefCount);
 
-        owner->m_spCollisionObject = incoming;
+        owner->m_spCollisionObject = pkCollisionObject;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
@@ -3780,7 +3780,7 @@ public:
 	virtual void Unknown00();
 	virtual void Unknown01();
 	virtual void getClassType();
-	virtual void DeleteThis() const;
+	virtual void deleteThisReferencedObject() const;
 
 	union
 	{
@@ -3803,7 +3803,7 @@ public:
 			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
 			{
 				if ((unsigned short)value == 0)
-					DeleteThis();
+					deleteThisReferencedObject();
 				break;
 			}
 		}
@@ -4161,7 +4161,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 void* hkRefCountedProperties_ctor(void* object);
 void hkRefCountedProperties_addPropertyInternal(void* object, uint16_t index, void* value, int unused);
 
-void hknpShape::setProperty(uint16_t index, hkReferencedObject* value)
+void hknpShape::setProperty(uint16_t propertyKey, hkReferencedObject* propertyObject)
 {
     if (*(void* *)&(this)->m_properties == 0)
     {
@@ -4172,7 +4172,7 @@ void hknpShape::setProperty(uint16_t index, hkReferencedObject* value)
             object = hkRefCountedProperties_ctor(object);
         *(void* *)&(this)->m_properties = object;
     }
-    hkRefCountedProperties_addPropertyInternal(*(void* *)&(this)->m_properties, index, value, hkRefCountedProperties::REFERENCE_COUNT_INCREMENT);
+    hkRefCountedProperties_addPropertyInternal(*(void* *)&(this)->m_properties, propertyKey, propertyObject, hkRefCountedProperties::REFERENCE_COUNT_INCREMENT);
 }
 
 

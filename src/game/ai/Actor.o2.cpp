@@ -716,18 +716,18 @@ struct Owner
     char pad00[0x100];
     void* spExtraList;               // 0x100
 
-    bool Actor_HasFollower(Actor* object);
+    bool Actor_HasFollower(Actor* apFollower);
 };
 
-bool Owner::Actor_HasFollower(Actor* object)
+bool Owner::Actor_HasFollower(Actor* apFollower)
 {
-    if (object)
+    if (apFollower)
     {
         uint32_t id;
-        if ((object->m_uiRefCount & 0x3ff) == 0)
+        if ((apFollower->m_uiRefCount & 0x3ff) == 0)
             id = BSUntypedPointerHandle_21_5_hNull;
         else
-            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&id, object);
+            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&id, apFollower);
         return ExtraDataList_HasFollower(spExtraList, &id);
     }
     return false;
@@ -974,8 +974,8 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
 
 // @f4 0x140da73d0  game/ai/Actor.cpp:24392
 // src: PDB 1.10.155 name Actor::SetAttackOnSight; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetAttackOnSight(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetAttackOnSight(uint32_t* fields, bool abAttack) {
+    if (abAttack) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x8000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x8000;
@@ -996,8 +996,8 @@ void SetDwordBitAt43CMask40000(uint32_t* fields, bool abEssential) {
 
 // @f4 0x140da7410  game/ai/Actor.cpp:2236
 // src: PDB 1.10.155 name Actor::SetProtected; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetProtected(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetProtected(uint32_t* fields, bool abProtected) {
+    if (abProtected) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x80000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x80000;
@@ -1006,8 +1006,8 @@ void Actor_SetProtected(uint32_t* fields, bool enabled) {
 
 // @f4 0x140da7430  game/ai/Actor.cpp:2243
 // src: PDB 1.10.155 name Actor::SetSceneRotationHeadTrack; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool abSceneHeadTrackRotation) {
+    if (abSceneHeadTrackRotation) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x400000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x400000;
@@ -1016,8 +1016,8 @@ void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
 
 // @f4 0x140da7450  game/ai/Actor.cpp:2250
 // src: PDB 1.10.155 name Actor::SetCrimeSearch; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetCrimeSearch(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetCrimeSearch(uint32_t* fields, bool abCrimeSearch) {
+    if (abCrimeSearch) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x1000000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x1000000;
@@ -1038,8 +1038,8 @@ void SetDwordBitAt43CMask2000000(uint32_t* fields, bool abMoving) {
 
 // @f4 0x140da7490  game/ai/Actor.cpp:2264
 // src: PDB 1.10.155 name Actor::SetNotShowOnStealthMeter; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetNotShowOnStealthMeter(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetNotShowOnStealthMeter(uint32_t* fields, bool abShow) {
+    if (abShow) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x4000000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x4000000;
@@ -1285,15 +1285,15 @@ BGSEncounterZone* TESObjectREFR_GetEncounterZone(Actor* actor);
 bool TESObjectREFR_GetRefRespawns(Actor* actor);
 void BGSLocation_SetRefMetaDataSeenTime(uint32_t formId, int32_t updateTime);
 
-void Actor::SetLastSeenTime(unsigned int updateTime)
+void Actor::SetLastSeenTime(unsigned int auiForcedTime)
 {
-    if (updateTime == -1)
+    if (auiForcedTime == -1)
     {
         iLastSeenTime = Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
     }
     else
     {
-        iLastSeenTime = updateTime;
+        iLastSeenTime = auiForcedTime;
     }
 
     if (TESObjectREFR_HasLocationRefType(this, 0))
@@ -1728,9 +1728,9 @@ struct ActorForm {
     uint8_t  mode;                  // 0x489
 };
 
-void Actor_ChangeDialogueAnimation(unsigned int aFormId, bool aEnable)
+void Actor_ChangeDialogueAnimation(unsigned int apContext, bool abSucceeded)
 {
-    void* pform = TESForm_GetFormByNumericID(aFormId);
+    void* pform = TESForm_GetFormByNumericID(apContext);
     if (pform == nullptr)
         return;
 
@@ -1740,13 +1740,13 @@ void Actor_ChangeDialogueAnimation(unsigned int aFormId, bool aEnable)
         return;
 
     // A disabled actor gets the default latency; an enabled one switches mode.
-    if (aEnable <= false)
+    if (abSucceeded <= false)
         pactor->latency = fSubtitleSpeechDelay_uValue_str;
     else
         pactor->mode = 2;
 
     // Publish the flag separately from the payload update.
-    if (aEnable)
+    if (abSucceeded)
         pactor->flags |= 0x10000000u;
     else
         pactor->flags &= 0xefffffffu;
@@ -4051,17 +4051,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x140dad2a0
-void Actor::SetFlying(bool flying)
+void Actor::SetFlying(bool abFlying)
 {
     if (pCurrentProcess) {
         if (bhkCharacterController* pcon = pCurrentProcess->GetCharController()) {
             const bool wasFlying = pcon->GetState() == hknpCharacterState::HK_CHARACTER_FLYING;
-            pcon->SetFlying(flying);
-            if (wasFlying && !flying)
+            pcon->SetFlying(abFlying);
+            if (wasFlying && !abFlying)
                 ActorUtils::FixupCollisionForLandedFlyingActor(*this);
         }
     }
-    spMovementController->SetFlying(flying);
+    spMovementController->SetFlying(abFlying);
 }
 }   // namespace ns_Actor_SetFlying
 
@@ -5725,13 +5725,13 @@ void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters, BSTSm
 
 extern "C" void AIProcess_GetCachedPathingLocation(void* rcx, Actor* rdx, void* r8);
 
-extern "C" void Actor_GetCachedPathingLocation(Actor* rcx, void* rdx)
+extern "C" void Actor_GetCachedPathingLocation(Actor* rcx, void* arPathingLocation)
 {
     void* target = rcx->pCurrentProcess;
 
     if (target != nullptr)
     {
-        AIProcess_GetCachedPathingLocation(target, rcx, rdx);
+        AIProcess_GetCachedPathingLocation(target, rcx, arPathingLocation);
     }
 }
 
@@ -7431,14 +7431,14 @@ struct ElementContainer
 
 // Processes the container's elements until one reports it is done.
 // src: reasoned name
-void Actor_OnWarpActorMultiple(void* self, ElementContainer* container)
+void Actor_OnWarpActorMultiple(void* self, ElementContainer* arWarpToMultiple)
 {
     int result = 1;
-    for (unsigned int i = 0; i < container->LocationsA_iSize; ++i)
+    for (unsigned int i = 0; i < arWarpToMultiple->LocationsA_iSize; ++i)
     {
         if (result != 1)
             break;
-        result = Actor_OnWarpActor(self, &container->LocationsA_pBuffer[i]);
+        result = Actor_OnWarpActor(self, &arWarpToMultiple->LocationsA_pBuffer[i]);
     }
 }
 
@@ -7929,7 +7929,7 @@ struct Actor
     virtual void UpdateAnimation();
     virtual void CollectPickNodes();
     virtual void vf161();
-    virtual Object6* vf162();
+    virtual Object6* GetBiped();
     uint8_t pad8[0x2f8];
     AIProcess* pCurrentProcess;
     void DoReset3D(bool apArg2, unsigned int apArg3, unsigned int apArg4);
@@ -8187,7 +8187,7 @@ void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigne
                 }
                 else
                 {
-                    result7 = vf162();
+                    result7 = GetBiped();
                     if (result7->m0 == 0)
                     {
                         goto L_11a;
@@ -9607,7 +9607,7 @@ public:
     virtual void VSlot107();
     virtual void VSlot108();
     virtual void VSlot109();
-    virtual bool VSlotGuard(void* apObject);   // vtable +0x850
+    virtual bool IsInFaction(void* apObject);   // vtable +0x850
     char pad[0x2d0 - 8];
     uint32_t m_uFlags;
     TESFaction* GetCrimeTrackingFaction() const;
@@ -9618,7 +9618,7 @@ public:
 void Actor::CalculateGuard() {
     TESFaction* pcrime = GetCrimeTrackingFaction();
     BGSDefaultObjectManager& mgr = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-    if (mgr.pGuardObject && VSlotGuard(mgr.pGuardObject) && pcrime) {
+    if (mgr.pGuardObject && IsInFaction(mgr.pGuardObject) && pcrime) {
         m_uFlags |= 0x40000000;
     }
 }
@@ -9828,7 +9828,7 @@ public:
 	virtual void ShouldBackgroundClone();
 	virtual void IsReadyForAttach();
 	virtual void V139();
-	virtual unsigned __int64 V140();
+	virtual unsigned __int64 Get3D();
 	char pad08[0x2f8];
 	unsigned __int64 pCurrentProcess;
 public:
@@ -9848,7 +9848,7 @@ void Actor::NotifyActorLoaded(unsigned __int64 apActor)
 {
 	if (pCurrentProcess)
 	{
-	unsigned __int64 r0 = V140();
+	unsigned __int64 r0 = Get3D();
 	if (r0)
 	{
 	if (!((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1))
@@ -10828,7 +10828,7 @@ struct Actor
     virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData();
     virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving(); virtual void ShouldPerformRevert(); virtual void UpdateAnimation();
     virtual void CollectPickNodes(); virtual void unk508();
-    virtual void* unk510();
+    virtual void* GetBiped();
 
     uint8_t unk08[0x2f8];
     SubObject_140db7530* pCurrentProcess;
@@ -10849,7 +10849,7 @@ float Actor::GetActualAimHeading()
     Actor_GetRangedWeaponEquipIndex(this, &rangedEquipIndex);
     if (rangedEquipIndex != UINT32_MAX) {
         SubObject_140db7530* sub = pCurrentProcess;
-        void* context = unk510();
+        void* context = GetBiped();
         ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
         if (pweaponBone) {
             NiMatrix3_ToEulerAnglesZXY(&pweaponBone->m_kWorld, &fresult, &fignore, &fignore);
@@ -11119,10 +11119,10 @@ public:
     virtual void PostChangeAnimationManager();
     virtual void ShouldUpdateAnimation();
     virtual void GetGraphVariableCacheSize();
-    virtual void Unk16();
-    virtual bool GetGraphVariableCacheBool(uint32_t auiIndex, bool& arbValue) const;          // 17
-    virtual void Unk18();
-    virtual bool GetGraphVariableFloat(const BSFixedString& arName, float& arfValue) const;   // 19
+    virtual bool GetGraphVariableImpl(const BSFixedString& arName, float& arfValue) const;   // 19
+    virtual bool GetGraphVariableImpl(unsigned int, int &) const;
+    virtual bool GetGraphVariableImpl(uint32_t auiIndex, bool& arbValue) const;          // 17
+    virtual bool GetGraphVariableImpl(unsigned int, float &) const;
 };
 
 // src: PC_PDB_2019 (TESObjectREFR, the bases up to the animation graph holder at +0x48)
@@ -11147,12 +11147,12 @@ bool Actor::GetMaximumAimLookingAngles(float& arfLookingMaxDown, float& arfLooki
 {
     bool bAimLookingAllowed = false;
     bool bAimLookingActive = true;
-    GetGraphVariableCacheBool(31, bAimLookingAllowed);
-    GetGraphVariableCacheBool(32, bAimLookingActive);
+    GetGraphVariableImpl(31, bAimLookingAllowed);
+    GetGraphVariableImpl(32, bAimLookingActive);
     bool bResult = false;
     if (bAimLookingAllowed && bAimLookingActive
-        && GetGraphVariableFloat(FixedStrings_strAimLookingMaxDown, arfLookingMaxDown)
-        && GetGraphVariableFloat(FixedStrings_strAimLookingMaxUp, arfLookingMaxUp))
+        && GetGraphVariableImpl(FixedStrings_strAimLookingMaxDown, arfLookingMaxDown)
+        && GetGraphVariableImpl(FixedStrings_strAimLookingMaxUp, arfLookingMaxUp))
     {
         const float fDegToRad = DEG_1_Actor;
         arfLookingMaxDown *= fDegToRad;
@@ -11662,7 +11662,7 @@ public:
     virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
     virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
     virtual void GetDangerous(); virtual void QHasCurrents();
-    virtual bool CanRevive();    // +0x110
+    virtual bool GetObstacle();    // +0x110
 
     uint64_t    unk08[9];
     StateSource source;          // +0x50
@@ -11746,7 +11746,7 @@ bool Actor::Actor_SetFlyState(uint32_t aeState)
         if (aeState == FLY_STATE_NONE && source.Contains(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0)) {
             NavMeshObstacleManager_AddObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, this);
             TESForm_SetObstacle(this, true);
-        } else if (curFlyState == 0 && source.Contains(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) && CanRevive()) {
+        } else if (curFlyState == 0 && source.Contains(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) && GetObstacle()) {
             NavMeshObstacleManager_RemoveObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, this);
             TESForm_SetObstacle(this, false);
         }
@@ -13175,7 +13175,7 @@ public:
     virtual void AddWornItem();
     virtual void Slot112();
     virtual void Slot113();
-    virtual void UnequipItem(TESForm* item, bool silent);
+    virtual void SetEquipStateLocked(TESForm* item, bool silent);
 
     uint8_t    pad08[0xf0];
     BGSInventoryList* pInventoryList;
@@ -13238,7 +13238,7 @@ void Actor::ProcessScriptedEquip(TESForm* apObj, bool abEquipLockState, bool abS
         {
             if (bobjectIsEquipped)
             {
-                UnequipItem(apObj, abEquipLockState);
+                SetEquipStateLocked(apObj, abEquipLockState);
                 add = false;
             }
             if (apObj->cFormType == 0x2c)
@@ -13861,9 +13861,9 @@ void AIProcess_SetAnimationEventResponse(void* target, BSTSmartPointer* result) 
 
 // src: RTTI (slot 12 of Actor's vtable for its base at +0x48). When the argument is
 // set and +0x2B8 exists, looks up the actor's slot-292 value with BSTSingletonSDMBase_pinstanceS_BSResponse and hands the result to +0x2B8.
-void Actor_PostCreateAnimationGraphManager(Actor* sink, layout::BSTSmartPointer_BSAnimationGraphManager* argument)
+void Actor_PostCreateAnimationGraphManager(Actor* sink, layout::BSTSmartPointer_BSAnimationGraphManager* aspAnimGraphMgr)
 {
-    if (argument->pPtr && sink->unk2B8) {
+    if (aspAnimGraphMgr->pPtr && sink->unk2B8) {
         ActorPackageActorView* actor = reinterpret_cast<ActorPackageActorView*>(reinterpret_cast<char*>(sink) - 0x48);
         ActorPackageManager* manager = BSTSingletonSDMBase_pinstanceS_BSResponse;
         BSTSmartPointer result;
@@ -14455,8 +14455,8 @@ namespace ns_Actor_GetAnimationCanBeInterpolated {
 class BGSSaveLoadGame {
 public:
   unsigned char pad_0000[0x360];
-  unsigned int uiFlags;
-  bool HasFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
+  unsigned int iGlobalFlags;
+  bool HasFlag(unsigned int auiBit) const { return ((iGlobalFlags >> auiBit) & 1) != 0; }
 };
 
 class NiCamera {
@@ -14527,7 +14527,7 @@ public:
   virtual void unresolved_vfunc_33();
   virtual void unresolved_vfunc_34();
   virtual void unresolved_vfunc_35();
-  virtual int unresolved_vfunc_36() const;
+  virtual int DoGetSitSleepState() const;
   unsigned int uiState[2];
 };
 
@@ -14566,7 +14566,7 @@ float GetMinimumInterpolationDistance();
 bool Actor::GetAnimationCanBeInterpolated() const {
   if (!bAnimInterpEnableS_uValue_str)
     return false;
-  if (unresolved_vfunc_36() != 0)
+  if (DoGetSitSleepState() != 0)
     return false;
   if (pSaveLoadGame && pSaveLoadGame->HasFlag(1))
     return false;
@@ -15129,7 +15129,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Unk139();
-    virtual NiAVObject* GetSlotData();   // slot 140
+    virtual NiAVObject* Get3D();   // slot 140
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
@@ -15290,7 +15290,7 @@ public:
 void Actor::UpdateTargetMark(bhkCharacterController* target)
 {
     if (target) {
-        NiAVObject* pbound3d = GetSlotData();
+        NiAVObject* pbound3d = Get3D();
         bool marked = true;
         if (pbound3d)
             marked = pbound3d->IsBit39Set();
@@ -15388,11 +15388,11 @@ uint64_t AIProcess_QueueUpdateMovmentTypeCache(uint64_t, uint8_t);
 
 uint32_t Actor_ProcessEvent_BSMovementDataChangedEvent(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x1c8);
-    if (value1 == 0) {
+    const uint64_t currentProcess = *reinterpret_cast<const uint64_t*>(self + 0x1c8);
+    if (currentProcess == 0) {
         return Continue;
     }
-    AIProcess_QueueUpdateMovmentTypeCache(value1, 1);
+    AIProcess_QueueUpdateMovmentTypeCache(currentProcess, 1);
     return Continue;
 }
 
@@ -15413,14 +15413,14 @@ void AIProcess_ActivateSubGraphIdleManagerRoot(char*, char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_ProcessEvent_BSSubGraphActivationUpdate(char* self, char* arEventC)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x1B8));
-    if (value1 != 0) {
+    char* currentProcess = *reinterpret_cast<char**>((self + 0x1B8));
+    if (currentProcess != 0) {
         uint8_t value2 = *((arEventC + 0x8));
         if (value2 != 0) {
-            AIProcess_ActivateSubGraphIdleManagerRoot(value1, (self - 0x148), arEventC);
+            AIProcess_ActivateSubGraphIdleManagerRoot(currentProcess, (self - 0x148), arEventC);
             return Continue;
         }
-        AIProcess_DeactivateSubGraphIdleManagerRoot(value1, (self - 0x148), arEventC);
+        AIProcess_DeactivateSubGraphIdleManagerRoot(currentProcess, (self - 0x148), arEventC);
         return Continue;
     }
     return Continue;
@@ -15454,9 +15454,9 @@ protected:
 
 public:
   virtual ~ActionInput() throw();
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   TESObjectREFR *spRef;
   TESObjectREFR *spTargetRef;
   BGSAction *pAction;
@@ -15485,9 +15485,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
-  virtual void *GetSourceContext() const;
-  virtual void *GetTargetContext() const;
-  virtual void *GetSourceObject() const;
+  virtual void *GetActorState() const;
+  virtual void *GetActionQueue() const;
+  virtual void *GetAnimationSequencer() const;
   virtual BGSActionData *CreateCopy() const;
   virtual bool DoIt() throw();
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *source, BGSAction *action,
@@ -15861,12 +15861,12 @@ float Actor::GetUpdateTimeSinceLastUpdate()
 namespace ns_Actor_GetBestDefaultHeadTrackTarget {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
-  virtual void deleteThis();
+  virtual void DeleteThis();
   long refs;
   void releaseHandle() {
     long remaining = _InterlockedDecrement(&refs);
     if (!(remaining & 1023))
-      deleteThis();
+      DeleteThis();
   }
 };
 struct Actor {
@@ -16771,9 +16771,9 @@ bhkCharacterController* AIProcess_GetCharController(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float Actor_DoGetMovementPitch(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x1D8));
-    if (value1 != 0) {
-        bhkCharacterController* pcon = AIProcess_GetCharController(value1);
+    char* currentProcess = *reinterpret_cast<char**>((self + 0x1D8));
+    if (currentProcess != 0) {
+        bhkCharacterController* pcon = AIProcess_GetCharController(currentProcess);
         if (pcon != 0) {
             return pcon->fPitchAngle;
         }
@@ -17169,9 +17169,9 @@ uint32_t hknpCharacterContext_getState(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_DoGetCharacterState(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x1D8));
-    if (value1 != 0) {
-        char* pcon = AIProcess_GetCharController(value1);
+    char* currentProcess = *reinterpret_cast<char**>((self + 0x1D8));
+    if (currentProcess != 0) {
+        char* pcon = AIProcess_GetCharController(currentProcess);
         if (pcon != 0) {
             return hknpCharacterContext_getState((pcon + 0x2A0));
         }
@@ -17386,7 +17386,7 @@ public:
     virtual void VSlot27();
     virtual void VSlot28();
     virtual void VSlot29();
-    virtual void Actor_DoGetLookingLocation(NiPoint3& arLocation) const throw();                               // 30
+    virtual void DoGetLookingLocation(NiPoint3& arLocation) const throw();                               // 30
 
     unsigned int moveMode : 14;   // 08
     unsigned int flyState : 3;
@@ -17423,7 +17423,7 @@ void Actor::DoGetFaceTargetSource(NiPoint3& arLocation, NiPoint3& arOrientation)
     }
     else
     {
-        Actor_DoGetLookingLocation(arLocation);
+        DoGetLookingLocation(arLocation);
         arOrientation = data.Angle;
     }
 }
@@ -17896,9 +17896,9 @@ void AIProcess_RunQueuedAnimationActionAndAdjustments(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DoPostAnimationChannelUpdate(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x198));
-    if (value1 != 0) {
-        AIProcess_RunQueuedAnimationActionAndAdjustments(value1, (self - 0x168));
+    char* currentProcess = *reinterpret_cast<char**>((self + 0x198));
+    if (currentProcess != 0) {
+        AIProcess_RunQueuedAnimationActionAndAdjustments(currentProcess, (self - 0x168));
     }
 }
 
@@ -18898,9 +18898,9 @@ inline CachedValues* AIProcess::QCachedValues() const
 }
 
 
-void CachedUtils_SetCachedOwnerIsNPC(const Actor* apThis, bool abVal)
+void CachedUtils_SetCachedOwnerIsNPC(const Actor* arOwner, bool abVal)
 {
-    CachedValues* values = apThis->pCurrentProcess ? apThis->pCurrentProcess->QCachedValues() : NULL;
+    CachedValues* values = arOwner->pCurrentProcess ? arOwner->pCurrentProcess->QCachedValues() : NULL;
     if (values != 0)
     {
         if (abVal)
@@ -19756,7 +19756,7 @@ struct ExtraScrapArray {
 };
 
 struct CALCED_OBJECT {
-    TESBoundObject* pForm;             // 00
+    TESBoundObject* pObject;             // 00
     uint8_t unknown08[0x8];
     uint32_t iCount;                   // 10
     uint32_t unknown14;
@@ -19834,9 +19834,9 @@ bool AddLevItemToActor(TESLevItem* apItem, Actor& arActor) {
         CalcedObjectArray calcobjA;
         TESLeveledList_CalculateCurrentFormList(&apItem->leveledList, TESActorBaseData_GetLevel(&arActor.data_pObjectReference->actorData), 1, calcobjA, DEFAULT, true, 0, 0);
         for (uint32_t index = 0; index < calcobjA.base.size; ++index) {
-            TESBoundObject* form = calcobjA[index].pForm;
+            TESBoundObject* form = calcobjA[index].pObject;
             if (form && form->vtable->IsBoundObject(form)) {
-                TESBoundObject* object = calcobjA[index].pForm;
+                TESBoundObject* object = calcobjA[index].pObject;
                 if (object) {
                     added = true;
                     BSTSmartPointer_ExtraDataList extraList;
@@ -19849,7 +19849,7 @@ bool AddLevItemToActor(TESLevItem* apItem, Actor& arActor) {
                                 extraList.pPtr = list;
                             }
                         }
-                        ContainerItemExtra_AddToExtraDataList(&calcobjA[index].itemExtra, extraList, calcobjA[index].pForm);
+                        ContainerItemExtra_AddToExtraDataList(&calcobjA[index].itemExtra, extraList, calcobjA[index].pObject);
                         arActor.vtable->AddObjecttoContainer(&arActor, object, extraList, calcobjA[index].iCount, 0, 0);
                         extraList.Release();
                     } else {
@@ -21470,10 +21470,10 @@ void UnsubscribeControllerFromWorld(bhkCharacterController* arCon)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_f6b56162_operator_call(char* self, char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(aspGraph);
-    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(value1))[19](value1);
-    char* value4 = *reinterpret_cast<char**>(self);
-    *value4 = result3;
+    char* graph = *reinterpret_cast<char**>(aspGraph);
+    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(graph))[19](graph);
+    char* graphPhysicsDriven = *reinterpret_cast<char**>(self);
+    *graphPhysicsDriven = result3;
     uint8_t value6 = *reinterpret_cast<uint8_t*>(*reinterpret_cast<char**>(self));
     return value6 == 0;
 }

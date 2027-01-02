@@ -2051,7 +2051,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2
 
 // @f4 0x140f36ee0
 namespace ns_BSPathingStreamSimpleBufferWrite_scalar_deleting_dtor {
-// src: RTTI (BSPathingStreamWrite, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BSPathingStreamSimpleBufferWrite, vtable slot 15 is its scalar deleting destructor)
 class BSPathingStreamWrite
 {
 public:
@@ -2165,11 +2165,11 @@ struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8 {
 };
 
 struct BSPathingStreamWrite {
-    virtual void unk00(void* data) = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
     virtual void DoWrite(uint32_t count) = 0;
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual bool DoWrite(float) = 0;
+    virtual void DoWrite(void* data) = 0;
 };
 
 bool BSPathingStream_Trait_Write_BSFixedString_8(BSPathingStreamWrite* arStream, BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8* arVal)
@@ -2180,7 +2180,7 @@ bool BSPathingStream_Trait_Write_BSFixedString_8(BSPathingStreamWrite* arStream,
     {
         Object* buffer = (Object*)arVal;
         uint8_t* data = (buffer->flags & 0x80000000) ? buffer->inlineData : buffer->heapData;
-        arStream->unk00(data + i * 8);
+        arStream->DoWrite(data + i * 8);
     }
     return true;
 }
@@ -2211,14 +2211,14 @@ public:
 };
 
 // Writes the item count, then every item.
-bool BSPathingStream_Trait_Write_BSFixedString_16(BSPathingStreamWrite* stream, ItemArray* items)
+bool BSPathingStream_Trait_Write_BSFixedString_16(BSPathingStreamWrite* arStream, ItemArray* arVal)
 {
-    uint32_t isize = items->iSize;
-    stream->DoWrite(isize);
+    uint32_t isize = arVal->iSize;
+    arStream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i)
     {
-        uint64_t* data = (items->capacity & 0x80000000) ? items->local : items->heap;
-        stream->WriteItem(&data[i]);
+        uint64_t* data = (arVal->capacity & 0x80000000) ? arVal->local : arVal->heap;
+        arStream->WriteItem(&data[i]);
     }
     return true;
 }
@@ -2243,11 +2243,11 @@ public:
 class BSPathingStreamWrite
 {
 public:
-    virtual void WriteElement(const void* element);
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
     virtual void DoWrite(uint32_t count);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual bool DoWrite(float) = 0;
+    virtual void DoWrite(const void* element);
 };
 
 struct BSPathingStream
@@ -2269,7 +2269,7 @@ bool BSPathingStream::Trait<BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<2
     for (uint32_t i = 0; i < isize; ++i)
     {
         const BSFixedString* data = (arVal.capacity & 0x80000000) ? (const BSFixedString*)&arVal.heap : (const BSFixedString*)arVal.heap;
-        arStream.WriteElement(&data[i]);
+        arStream.DoWrite(&data[i]);
     }
     return true;
 }
@@ -2283,11 +2283,11 @@ namespace ns_BSPathingStream_Trait_Write_BSFixedString_32 {
 class BSPathingStreamWrite
 {
 public:
-    virtual bool Write(const BSFixedString& arVal);
-    virtual void F1();
-    virtual void F2();
-    virtual void F3();
     virtual bool DoWrite(unsigned int auiCount);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual bool DoWrite(float) = 0;
+    virtual bool DoWrite(const BSFixedString& arVal);
 };
 
 class BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32
@@ -2309,7 +2309,7 @@ bool BSPathingStream_Trait_Write_BSFixedString_32(BSPathingStreamWrite& arStream
     for (unsigned int i = 0; i < isize; ++i)
     {
         BSFixedString* pData = (arVal.uiCapacity & 0x80000000) ? (BSFixedString*)arVal.local : arVal.pHeap;
-        arStream.Write(pData[i]);
+        arStream.DoWrite(pData[i]);
     }
     return true;
 }
@@ -2323,11 +2323,11 @@ namespace ns_BSPathingStream_Trait_Write_BSFixedString_40 {
 class BSPathingStreamWrite
 {
 public:
-    virtual void Visit(void* element);
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
     virtual void DoWrite(uint32_t count);
+    virtual bool DoWrite(__int64) = 0;
+    virtual bool DoWrite(unsigned __int64) = 0;
+    virtual bool DoWrite(float) = 0;
+    virtual void DoWrite(void* element);
 };
 
 // A small array of 8-byte elements: stored inline while the high bit of the first word is set.
@@ -2349,7 +2349,7 @@ bool BSPathingStream_Trait_Write_BSFixedString_40(BSPathingStreamWrite* arStream
     for (uint32_t i = 0; i < isize; ++i)
     {
         uint64_t* data = (arVal->flags & 0x80000000) ? (uint64_t*)&arVal->heapData : arVal->heapData;
-        arStream->Visit(&data[i]);
+        arStream->DoWrite(&data[i]);
     }
     return true;
 }

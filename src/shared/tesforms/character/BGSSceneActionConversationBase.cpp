@@ -46,10 +46,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneActionConversationBase_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSSceneActionConversationBase_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -232,7 +232,7 @@ public:
     virtual void Copy();
     virtual void QIsLooping();
     virtual void QFaceHeadTrackTarget();
-    virtual uint32_t GetType() const;                             // slot 8 (5 = dialogue)
+    virtual uint32_t GetActionType() const;                             // slot 8 (5 = dialogue)
 
     uint8_t pad08[0x20 - 0x08];
 };
@@ -273,7 +273,7 @@ bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* apFile)
         if (apFile->TESFile_GetChunkData_uint(&formID, 4))
             m_onam = (TESTopic*)(uintptr_t)formID;
             bres = true;
-        } else if (apFile->TESFile_GetTESChunk() == CHUNK_DTID && (apFile->m_currentform_sFormVersion >= 0x42 || GetType() == 5)) {
+        } else if (apFile->TESFile_GetTESChunk() == CHUNK_DTID && (apFile->m_currentform_sFormVersion >= 0x42 || GetActionType() == 5)) {
         const uint32_t count = apFile->m_actualChunkSize >> 2;
         if (count) {
             uint32_t* pids = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Allocate(count * sizeof(uint32_t), 8);
@@ -694,10 +694,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionConversationBase_lambda_0872edad_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionConversationBase_lambda_0872edad_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1611,12 +1611,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionConversationBase()
 }
 
 // @f4 0x142b620e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

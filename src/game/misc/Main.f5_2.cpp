@@ -557,7 +557,7 @@ public:
     void SetAccumulator(BSShaderAccumulator* apAccumulator);
 
     unsigned char pad_000[0x28];
-    NiNode* pSunBaseNode;   // 0x28
+    BSTriShape* pSunQuery;   // 0x28
 };
 
 class Precipitation
@@ -699,31 +699,31 @@ namespace DrawWorld
 {
 BSGeometryListCullingProcess* QWorldAccum();
 void Set1stPersonCameraLocation(const NiPoint3& arLocation);
-void SetSunQueryGeom(BSTriShape* apGeom);
+void SetSkyRoot(BSMultiBoundNode* apSkyRoot);
 void SetWeatherRoot(NiNode* apRoot);
-void SetPathingDebugZBiasRoot(NiNode* apRoot);
+void SetSunQueryGeom(BSTriShape* apGeom);
 void Set1stPerson(NiAVObject* apObject);
 void SetInterior(NiAVObject* apObject);
 void SetWaterRoot(NiAVObject* apObject);
 void SetScreenSplatterRoot(NiAVObject* apObject);
 void SetScreenSplatterCamera(NiCamera* apCamera);
 void SetAdjusted1stPersonFOV(float afFOV);
-void SetPathingDebugZBias(float afBias);
+void SetCellAppTime(float afCellAppTime);
 void SetFarDistance(float afDistance);
-void SetScenegraphThreadStage(unsigned int auiStage);
+void SetDestination(unsigned int aiDestination);
 void Set1stPersonThreadStage(unsigned int auiStage);
 void SetCompositeThreadStage(unsigned int auiStage);
-void SetUpdateCameraFOV(bool abUpdate);
+void Set1stPersonEnable(bool ab1stPersonEnable);
 void Set1stPersonInWorld(bool abInWorld);
-void SetWaterEnable(bool abEnable);
+void SetUpdateCameraFOV(bool abUpdateFOV);
 void SetRenderingMenuBG(bool abRendering);
-void SetShadows(bool abShadows);
+void SetWaterEnable(bool abWaterEnable);
 void SetFixedWorld(bool abFixed);
-void SetVATSEffectRenderFunc(void (*apFunc)(NiCamera*));
+void SetUpdateWaterFunc(void (*apFunc)(NiCamera*));
 void SetLandscapeCullFunc(void (*apFunc)());
-void SetInterface3DPostAARenderFunc(void (*apFunc)(unsigned int));
+void SetVATSEffectRenderFunc(void (*apFunc)(unsigned int));
 void SetInterface3DRenderFunc(void (*apFunc)(unsigned int));
-void SetAdditional1stPersonFunc(void (*apFunc)(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>&));
+void SetInterface3DPostAARenderFunc(void (*apFunc)(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>&));
 void SetCompanionLocalMapRenderFunc(void (*apFunc)());
 void SetLensFlareRenderFunc(void (*apFunc)(const NiCamera&));
 void SetRainOcclusion(bool abOcclusion);
@@ -761,7 +761,7 @@ extern NiPoint3 Precipitation_kRainDirection;
 extern Sky* Main_pSky;
 extern TES* tes;
 extern SceneGraph* Main_spWorldRoot;
-extern BSTriShape* Main_spSkyRoot;
+extern BSMultiBoundNode* Main_spSkyRoot;
 extern NiNode* Main_spWeatherRoot;
 extern PlayerCharacter* pPlayer;
 extern float BSDFCompositeShader_DirectionalFogPower;
@@ -849,9 +849,9 @@ void Main::DrawWorld_PreRender(int auiDestination)
     DrawWorld::Set1stPersonCameraLocation(firstPersonLoc);
     DrawWorld_SetCamera(Main_spWorldRoot->pCamera);
     DrawWorld_SetCullingProcess(Main_spWorldRoot->pCullingProcess);
-    DrawWorld::SetSunQueryGeom(Main_spSkyRoot);
+    DrawWorld::SetSkyRoot(Main_spSkyRoot);
     DrawWorld::SetWeatherRoot(Main_spWeatherRoot);
-    DrawWorld::SetPathingDebugZBiasRoot(Main_pSky->pSun->pSunBaseNode);
+    DrawWorld::SetSunQueryGeom(Main_pSky->pSun->pSunQuery);
     DrawWorld::Set1stPerson(reinterpret_cast<NiAVObject*>(pPlayer->Get3D(true)));
     NiNode* pCellRoot = 0;
     if (tes->pInteriorCell)
@@ -863,18 +863,18 @@ void Main::DrawWorld_PreRender(int auiDestination)
     WorldRootNode()->fCameraFOV = BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetAdjustedWorldFOV();
     DrawWorld_SetAdjustedWorldFOV(BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetAdjustedWorldFOV());
     DrawWorld::SetAdjusted1stPersonFOV(BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetAdjusted1stPersonFOV());
-    DrawWorld::SetPathingDebugZBias(fCellAppTime);
+    DrawWorld::SetCellAppTime(fCellAppTime);
     DrawWorld::SetFarDistance(Main_spWorldRoot->GetFarDistance());
     DrawWorld_SetNearDistance(Main_spWorldRoot->GetNearDistance());
-    DrawWorld::SetScenegraphThreadStage(auiDestination);
+    DrawWorld::SetDestination(auiDestination);
     DrawWorld::Set1stPersonThreadStage(4);
     DrawWorld_SetScenegraphThreadStage(3);
     DrawWorld::SetCompositeThreadStage(5);
-    DrawWorld::SetUpdateCameraFOV(bUpdateCameraFOV);
+    DrawWorld::Set1stPersonEnable(bUpdateCameraFOV);
     DrawWorld::Set1stPersonInWorld(bfirstPersonInWorld);
-    DrawWorld::SetWaterEnable(BSTSingletonSDMBase_pinstanceS_VATS->eMode != 1);
+    DrawWorld::SetUpdateCameraFOV(BSTSingletonSDMBase_pinstanceS_VATS->eMode != 1);
     DrawWorld::SetRenderingMenuBG(bRenderingMenuBG);
-    DrawWorld::SetShadows(bShadows);
+    DrawWorld::SetWaterEnable(bShadows);
     DrawWorld::SetFixedWorld(tes->GetWorldSpace() && (tes->GetWorldSpace()->cFlags & 0x40));
     DrawWorld_SetShadows(bSky);
     bool bScreenSplatter;
@@ -883,11 +883,11 @@ void Main::DrawWorld_PreRender(int auiDestination)
     else
         bScreenSplatter = ScreenSplatter_spRoot->usChildCount > 0;
     DrawWorld_SetScreenSplatter(bScreenSplatter);
-    DrawWorld::SetVATSEffectRenderFunc(TESWaterSystem_UpdateWaterSystemCallback);
+    DrawWorld::SetUpdateWaterFunc(TESWaterSystem_UpdateWaterSystemCallback);
     DrawWorld::SetLandscapeCullFunc(TESObjectLAND::CullLandShaderBuffers);
-    DrawWorld::SetInterface3DPostAARenderFunc(reinterpret_cast<void (*)(unsigned int)>(VatsEffectControl::RenderQueriesAndMask));
+    DrawWorld::SetVATSEffectRenderFunc(reinterpret_cast<void (*)(unsigned int)>(VatsEffectControl::RenderQueriesAndMask));
     DrawWorld::SetInterface3DRenderFunc(Interface3D_Renderer_RenderPreAA);
-    DrawWorld::SetAdditional1stPersonFunc(Interface3D_Renderer_RenderPostAA);
+    DrawWorld::SetInterface3DPostAARenderFunc(Interface3D_Renderer_RenderPostAA);
     DrawWorld::SetCompanionLocalMapRenderFunc(nsPipboy_LocalMap::RenderCompanionLocalMap);
     DrawWorld_SetAdditional1stPersonFunc(ProcessLists::Accumulate1stPersonEffects);
     DrawWorld::SetLensFlareRenderFunc(BSImagespaceShaderLensFlare::RenderLensFlare);
@@ -1130,7 +1130,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     // src: PC_PDB_2019 0x140d42f40
     template <class A1, class A2>
-    uint32_t Add(A1 a1, A2 a2);
+    uint32_t Add(A1 aP0, A2 aP1);
 };
 
 // src: reasoned layout (the object whose list of nearby actors the lambda fills; the list is at 08)

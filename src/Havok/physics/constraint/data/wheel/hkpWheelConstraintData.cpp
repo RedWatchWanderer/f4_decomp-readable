@@ -642,17 +642,17 @@ struct Result
     uint32_t m_numSolverResults;
 };
 
-void hkpWheelConstraintData_getRuntimeInfo(void* unused, uint8_t flag, Result* result)
+void hkpWheelConstraintData_getRuntimeInfo(void* unused, uint8_t wantRuntime, Result* infoOut)
 {
-    if (flag)
+    if (wantRuntime)
     {
-        result->m_numSolverResults = 6;
-        result->m_sizeOfExternalRuntime = 0x30;
+        infoOut->m_numSolverResults = 6;
+        infoOut->m_sizeOfExternalRuntime = 0x30;
     }
     else
     {
-        result->m_sizeOfExternalRuntime = 0;
-        result->m_numSolverResults = 0;
+        infoOut->m_sizeOfExternalRuntime = 0;
+        infoOut->m_numSolverResults = 0;
     }
 }
 
@@ -765,14 +765,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkpWheelConstraintData_operator_delete(GameObject* object, uint64_t index)
+void hkpWheelConstraintData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14192e6c0

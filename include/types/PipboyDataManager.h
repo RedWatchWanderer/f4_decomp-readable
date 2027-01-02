@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTSingletonSDM.h"
 #include "types/PipboyLogData.h"
+#include "types/PipboyPlayerInfoData.h"
 #include "types/PipboyThrottleManager.h"
 
 class BSBinarySerializer;
@@ -35,6 +36,7 @@ public:
     void Clear();
     void SerializeChanges(BSBinarySerializer &, bool);
     const PipboyMapData &QMapData() const;
+    const PipboyPlayerInfoData &QPlayerInfoData() const { return PlayerInfoData; }   // 0x140b9da70
 
     __declspec(align(8)) uint8_t RootObject[0x98];   // PipboyObject, 0x8
     __declspec(align(8)) uint8_t StatsData[0x138];   // PipboyStatsData, 0xa0
@@ -46,7 +48,7 @@ public:
     PipboyLogData LogData;   // 0x718
     __declspec(align(8)) uint8_t MapData[0x238];   // PipboyMapData, 0x7f0
     __declspec(align(8)) uint8_t RadioData[0xb0];   // PipboyRadioData, 0xa28
-    __declspec(align(8)) uint8_t PlayerInfoData[0x108];   // PipboyPlayerInfoData, 0xad8
+    PipboyPlayerInfoData PlayerInfoData;   // 0xad8
     __declspec(align(8)) uint8_t StatusData[0xe0];   // PipboyStatusData, 0xbe0
     PipboyDataGroup *DataGroups[11];   // 0xcc0
     PipboyThrottleManager ThrottleManager;   // 0xd18

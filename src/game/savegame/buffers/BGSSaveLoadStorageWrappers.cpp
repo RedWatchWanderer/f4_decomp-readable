@@ -34,7 +34,7 @@ class SaveStorageWrapper
 {
 public:
     virtual ~SaveStorageWrapper();
-    virtual int64_t Cancel();
+    virtual int64_t GetSize();
     virtual uint64_t GetPosition() const;
     virtual BSStorageDefs::ErrorCode Seek(uint64_t position);
     virtual BSStorageDefs::ErrorCode Read(uint64_t size, unsigned char* data);
@@ -309,7 +309,7 @@ void* std_move_unique_ptr(void* value)
 }
 
 // @f4 0x140d0a720  VC/Memory:1317
-void* std_unique_ptr_ctor(void** self, void* value) { *self = value; return self; }
+void* std_unique_ptr_ctor(void** self, void* _Ptr) { *self = _Ptr; return self; }
 
 // @f4 0x140d0a730  bssystem/BSStorage.h:68
 namespace ns_BSStorageDefs_StreamBuffer_ctor {

@@ -2810,7 +2810,7 @@ struct LocalMapCamera
     uint64_t unk100;
     uint64_t unk108;
 
-    void SetMinFrustum(float minimumHeight, float maximumHeight);
+    void SetMinFrustum(float afWidth, float afHeight);
     void SetExtents(const NiPoint3* minimum, const NiPoint3* maximum);
     void Reset();
     void SetInitialPosition(const void* rotation);
@@ -5542,7 +5542,7 @@ bool TESActionData_DoIt(TESActionData* input);
 void ActionInput_dtor(TESActionData* input);
 
 bool Script_PlaySyncAnim(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
-                   TESObjectREFR* refA, TESObjectREFR* apContainer,
+                   TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
                    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     bool bret;
@@ -5552,13 +5552,13 @@ bool Script_PlaySyncAnim(const SCRIPT_PARAMETER* apParameters, const char* apCom
     TESActionData action;
     BSFixedString tempName;
 
-    if (!refA ||
-        !Script_ParseParameters(apParameters, apCompiledParams, auiOffset, refA, apContainer, apScript, apScriptLocals,
+    if (!apRefObject ||
+        !Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                        animEvent, &pOptRef))
         return false;
 
     inputData.fData = 0.0f;
-    ActionInput_ctor(&action, ActionInput::AP_IMPERATIVE, pOptRef ? pOptRef : pPlayer, 0, refA, inputData);
+    ActionInput_ctor(&action, ActionInput::AP_IMPERATIVE, pOptRef ? pOptRef : pPlayer, 0, apRefObject, inputData);
 
     BSFixedString_ctor(&action.AnimEvent);
     BSFixedString_ctor(&action.TargetAnimEvent);
@@ -12761,10 +12761,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 void GameScript_TimerEventHandler_DumpTimerInfoToLog(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool Script_DumpPapyrusTimers(void* context, void* const& item, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+bool Script_DumpPapyrusTimers(void* apParameters, void* const& apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    GameScript_TimerEventHandler_DumpTimerInfoToLog(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, item);
+    GameScript_TimerEventHandler_DumpTimerInfoToLog(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, apCompiledParams);
     return true;
 }
 
@@ -12774,10 +12774,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 void GameScript_LOSEventHandler_DumpLOSInfoToLog(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool Script_DumpPapyrusLOSEvents(void* context, void* const& item, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+bool Script_DumpPapyrusLOSEvents(void* apParameters, void* const& apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    GameScript_LOSEventHandler_DumpLOSInfoToLog(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, item);
+    GameScript_LOSEventHandler_DumpLOSInfoToLog(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, apCompiledParams);
     return true;
 }
 
@@ -12787,10 +12787,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 void GameScript_DistanceEventHandler_DumpDistanceInfoToLog(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool Script_DumpPapyrusDistanceEvents(void* context, void* const& item, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+bool Script_DumpPapyrusDistanceEvents(void* apParameters, void* const& apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    GameScript_DistanceEventHandler_DumpDistanceInfoToLog(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, item);
+    GameScript_DistanceEventHandler_DumpDistanceInfoToLog(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, apCompiledParams);
     return true;
 }
 
@@ -13796,7 +13796,7 @@ public:
     virtual void IsMagicItem(); virtual void IsWater(); virtual void v032(); virtual void v033();
     virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
     virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
-    virtual const char* GetDisplayFullName();
+    virtual const char* GetFormEditorID();
 
     unsigned char pad08[0xc];
     unsigned int iFormID;
@@ -13830,12 +13830,12 @@ bool Script::ForcePathFailureFunction(const SCRIPT_PARAMETER* apParameters, cons
         {
             pPath->ForceFail();
             if (Script_m_bSystemOutput)
-                { unsigned int id = pactor->iFormID; ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog; pLog->PrintLine("Forcing %s (%08X)'s current path to fail", pactor->GetDisplayFullName(), id); }
+                { unsigned int id = pactor->iFormID; ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog; pLog->PrintLine("Forcing %s (%08X)'s current path to fail", pactor->GetFormEditorID(), id); }
             return true;
         }
     }
     if (Script_m_bSystemOutput)
-        { unsigned int id = apRefObject->iFormID; ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog; pLog->PrintLine("%s (%08X) is not pathing", apRefObject->GetDisplayFullName(), id); }
+        { unsigned int id = apRefObject->iFormID; ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog; pLog->PrintLine("%s (%08X) is not pathing", apRefObject->GetFormEditorID(), id); }
     return true;
 }
 }   // namespace ns_Script_ForcePathFailureFunction
@@ -15578,30 +15578,30 @@ inline uint32_t FormIDOf(const void* form)
 // modding community names command handlers (Cmd_<command>_Execute).
 // Finds the calling reference's hello/greeting for the given actor and, when console echo is on, prints it.
 bool Cmd_GetHelloorGreeting_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
-                                    TESObjectREFR* refObject, TESObjectREFR* apContainer, Script* apScript,
+                                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                     ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESObjectREFR* actor = NULL;
-    if (!refObject || !Script_ParseParameters(apParameters, apCompiledParams, auiOffset, refObject, apContainer, apScript, apScriptLocals, &actor)) {
+    if (!apRefObject || !Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &actor)) {
         return false;
     }
     TESTopicInfo* pinfo;
-    if (refObject == TESObjectREFR_pPlayerRefr && actor) {
+    if (apRefObject == TESObjectREFR_pPlayerRefr && actor) {
         pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer, actor, NULL, NULL, NULL);
     } else {
-        pinfo = TESObjectREFR_GetTopicInfoForPlayerGreeting(refObject);
+        pinfo = TESObjectREFR_GetTopicInfoForPlayerGreeting(apRefObject);
     }
     if (Script_m_bSystemOutput && actor) {
         if (pinfo) {
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("%s (%08X) has hello/greeting (%08x) for this actor  %s (%08X)",
-                                         TESObjectREFR_GetDisplayFullName(refObject), FormIDOf(refObject), FormIDOf(pinfo),
+                                         TESObjectREFR_GetDisplayFullName(apRefObject), FormIDOf(apRefObject), FormIDOf(pinfo),
                                          TESObjectREFR_GetDisplayFullName(actor), FormIDOf(actor));
         } else {
-            const uint32_t speakerID = FormIDOf(refObject);
+            const uint32_t speakerID = FormIDOf(apRefObject);
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("%s (%08X) has no hello/greeting for this actor  %s (%08X)",
-                                   TESObjectREFR_GetDisplayFullName(refObject), speakerID, TESObjectREFR_GetDisplayFullName(actor), FormIDOf(actor));
+                                   TESObjectREFR_GetDisplayFullName(apRefObject), speakerID, TESObjectREFR_GetDisplayFullName(actor), FormIDOf(actor));
         }
     }
     return true;
@@ -17044,9 +17044,9 @@ void PlayerCharacter_SetActorDoingPlayerCommand(PlayerCharacter* player, void* u
 // owner the actor would need; result is 1 when the command was issued.
 bool Cmd_CommandedActivate_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
-                                   ScriptLocals* apScriptLocals, float& result, uint32_t& auiOffset)
+                                   ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    result = 0.0f;
+    afReturnValue = 0.0f;
     TESObjectREFR* pref = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pref)) {
         return false;
@@ -17066,7 +17066,7 @@ bool Cmd_CommandedActivate_Execute(const SCRIPT_PARAMETER* apParameters, const c
             PlayerCharacter_EvaluateAndSetCommandTypeForTarget(pPlayer, pref);
             PlayerCharacter_SayCommand(pPlayer);
             PlayerCharacter_SetActorDoingPlayerCommand(pPlayer, NULL);
-            result = 1.0f;
+            afReturnValue = 1.0f;
         }
     }
     return true;

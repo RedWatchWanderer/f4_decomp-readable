@@ -1374,12 +1374,12 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpStaticCompoundShape(hknpCollis
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpStaticCompoundShape
 
 // @f4 0x141545b20  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
-extern "C" void* hkMemoryAllocator_bufAlloc_hkAabb(void* self, uint32_t* value)
+extern "C" void* hkMemoryAllocator_bufAlloc_hkAabb(void* self, uint32_t* reqNumInOut)
 {
-    uint32_t arg = *value << 5;
+    uint32_t arg = *reqNumInOut << 5;
     void** vtable = *reinterpret_cast<void***>(self);
     void* result = reinterpret_cast<void*(*)(void*, uint32_t*)>(vtable[3])(self, &arg);
-    *value = static_cast<uint32_t>(static_cast<int32_t>(arg) / 32);
+    *reqNumInOut = static_cast<uint32_t>(static_cast<int32_t>(arg) / 32);
     return result;
 }
 
@@ -3514,19 +3514,19 @@ typedef Queries::IfProcessChildren<Wrapper, hknpStaticCompoundShapeTree> Childre
 
 // src: PC_PDB_2019 0x141548f40
 template<> template<> template<>
-int Children::Default::call<NodeContext>(Wrapper& q, const NodeContext* c)
+int Children::Default::call<NodeContext>(Wrapper& q, const NodeContext* children)
 {
     hkBool32 left;
-    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(c[0].m_index))) {
+    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(children[0].m_index))) {
         hkSimdFloat32 fraction = q.m_query.m_collector->m_earlyOutThreshold;
-        left = hkcdIntersectRayAabb(q.m_ray, c[0].m_aabb, &fraction);
+        left = hkcdIntersectRayAabb(q.m_ray, children[0].m_aabb, &fraction);
     } else {
         left = 0;
     }
     hkBool32 right;
-    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(c[1].m_index))) {
+    if (q.m_visible && (!q.m_query.m_mask || q.m_query.m_mask->getNode(children[1].m_index))) {
         hkSimdFloat32 fraction = q.m_query.m_collector->m_earlyOutThreshold;
-        right = hkcdIntersectRayAabb(q.m_ray, c[1].m_aabb, &fraction);
+        right = hkcdIntersectRayAabb(q.m_ray, children[1].m_aabb, &fraction);
     } else {
         right = 0;
     }
@@ -51011,7 +51011,7 @@ void hknpStaticCompoundShapeKeyMask_operator_delete(void* p)
 // @f4 0x141570ac0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign {
 // Reference: saved FNV hkserverprocesshandler.cpp PtrArray::copyFromArray; target uses global allocator and eight-byte elements.
-struct hkMemoryAllocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void _bufFree(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* _bufAlloc(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct hkMemoryAllocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* bufAlloc(int*);virtual void bufFree(void*,int);template<class T>void _bufFree(T* data,int count){bufFree(data,count*(int)sizeof(T));}template<class T>T* _bufAlloc(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)bufAlloc(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct Array {unsigned __int64* data;int count,capacity;Array& hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign(const Array&);};
 Array& Array::hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc._bufFree(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc._bufAlloc<unsigned __int64>(n);capacity=n;}int n=a.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_operator_assign
@@ -51161,7 +51161,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 struct TlsAlloc {
     virtual void v0();
     virtual void v1();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -51185,7 +51185,7 @@ hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_SAHTask* target(hkcdDynam
     self->m_nodes_m_capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x20);
+        tls->alloc58->blockFree(self, 0x20);
     }
     return self;
 }
@@ -53840,10 +53840,10 @@ struct SlotStore
     int       m_side;
 };
 
-void hkcdDynamicTree_Tree_SAHTask_init(SlotStore* self, void* payload, int flags)
+void hkcdDynamicTree_Tree_SAHTask_init(SlotStore* self, void* parent, int side)
 {
-    self->m_parent = payload;
-    self->m_side = flags;
+    self->m_parent = parent;
+    self->m_side = side;
 }
 
 // @f4 0x1415731b0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:378
@@ -55786,7 +55786,7 @@ struct RequestResult
 
 struct RequestRunner
 {
-    RequestResult hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildSAH(unsigned int a_options, unsigned int a_arg1, unsigned int a_arg2);
+    RequestResult hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildSAH(unsigned int flags, unsigned int numBins, unsigned int bottomUpThreshold);
     void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildBranchSAH(RequestResult* a_out, void* a_target, bool a_flag, unsigned int a_arg1,
                        unsigned int a_arg2);
     void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_compactIndices();
@@ -55795,16 +55795,16 @@ struct RequestRunner
     void* m_root;
 };
 
-RequestResult RequestRunner::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildSAH(unsigned int a_options, unsigned int a_arg1, unsigned int a_arg2)
+RequestResult RequestRunner::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildSAH(unsigned int flags, unsigned int numBins, unsigned int bottomUpThreshold)
 {
     RequestResult inner;
-    hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildBranchSAH(&inner, m_root, static_cast<unsigned char>(a_options) & 1, a_arg1, a_arg2);
+    hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildBranchSAH(&inner, m_root, static_cast<unsigned char>(flags) & 1, numBins, bottomUpThreshold);
     RequestResult result;
     if (inner.m_enum != 0) {
         result.m_enum = 1;
         return result;
     }
-    if (a_options & 2) {
+    if (flags & 2) {
         hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_compactIndices();
     }
     result.m_enum = 0;
@@ -56061,10 +56061,10 @@ void hkcdStaticTree_Filtering_1_set(uint32_t* clusters, int node, uint32_t value
 }
 
 // @f4 0x141577b70  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:36
-void hkcdDynamicTree_CodecRaw_unsigned_int64_setAabb(__m128 *destination, const __m128 *source) {
-  __m128 first = source[0];
+void hkcdDynamicTree_CodecRaw_unsigned_int64_setAabb(__m128 *destination, const __m128 *aabb) {
+  __m128 first = aabb[0];
   destination[0] = first;
-  __m128 second = source[1];
+  __m128 second = aabb[1];
   destination[1] = second;
 }
 

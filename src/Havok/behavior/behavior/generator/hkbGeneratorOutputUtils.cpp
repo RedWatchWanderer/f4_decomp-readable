@@ -266,9 +266,9 @@ void hkbGeneratorOutputUtils::scaleTracksOnFraction(float scalar, hkbGeneratorOu
 // @f4 0x14188b200  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:706
 void hkbGeneratorOutputUtils_copyTrackData(void*, void*, unsigned char);
 
-void hkbGeneratorOutputUtils_copyGeneratorOutput(void* apArg1, void* apArg2)
+void hkbGeneratorOutputUtils_copyGeneratorOutput(void* from, void* to)
 {
-    hkbGeneratorOutputUtils_copyTrackData(apArg1, apArg2, 1);
+    hkbGeneratorOutputUtils_copyTrackData(from, to, 1);
 }
 
 // @f4 0x14188b380  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:914
@@ -886,9 +886,9 @@ int hkbGeneratorOutputUtils::computeNumSparseTrackWeights(const hkbGeneratorOutp
 }   // namespace ns_hkbGeneratorOutputUtils_computeNumSparseTrackWeights
 
 // @f4 0x14188d020  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1595
-uint64_t hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(uint32_t count)
+uint64_t hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(uint32_t numBones)
 {
-    uint64_t n = (uint64_t)(count + 1);
+    uint64_t n = (uint64_t)(numBones + 1);
     return (n * 4 + 0xf) & 0xfffffffffffffff0ull;
 }
 

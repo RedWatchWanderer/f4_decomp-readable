@@ -96,7 +96,7 @@ public:
     enum eShape { BSL_SHAPE_SCREENQUAD=1 };
     void SetShape(eShape,float,float,float,float,float,float);
     virtual void SetLight(NiLight*);
-    virtual bool IsShadowLight();
+    virtual bool GetIsShadowLight();
     float currentFade, luminance;
     unsigned int cullResult;
     unsigned char unk01C[0x44];

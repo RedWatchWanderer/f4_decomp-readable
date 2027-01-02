@@ -34,6 +34,16 @@ public:
 class BSPathingStreamRead {
 public:
     virtual ~BSPathingStreamRead() {}
+    virtual bool DoRead(bool&) = 0;
+    virtual bool DoRead(char&) = 0;
+    virtual bool DoRead(unsigned char&) = 0;
+    virtual bool DoRead(short&) = 0;
+    virtual bool DoRead(unsigned short&) = 0;
+    virtual bool DoRead(int&) = 0;
+    virtual bool DoRead(unsigned int&) = 0;
+    virtual bool DoRead(__int64&) = 0;
+    virtual bool DoRead(unsigned __int64&) = 0;
+    virtual bool DoRead(float&) = 0;
     virtual bool DoReadNumericID(unsigned&, bool&);
 };
 
@@ -43,6 +53,16 @@ public:
     TESFile* pFile;
     PathingStreamMasterFileRead(char* p, TESFile* file)
         : pPointer(p), pFile(file) {}
+    virtual bool DoRead(bool&);
+    virtual bool DoRead(char&);
+    virtual bool DoRead(unsigned char&);
+    virtual bool DoRead(short&);
+    virtual bool DoRead(unsigned short&);
+    virtual bool DoRead(int&);
+    virtual bool DoRead(unsigned int&);
+    virtual bool DoRead(__int64&);
+    virtual bool DoRead(unsigned __int64&);
+    virtual bool DoRead(float&);
     virtual bool DoReadNumericID(unsigned&, bool&);
 };
 
@@ -103,7 +123,7 @@ class BSNavmeshInfoMap {
 public:
     virtual void reserved0();
     virtual void GetFormComponentType();
-    virtual NavMeshInfo* GetNavMeshInfo(unsigned);
+    virtual NavMeshInfo* GetNavmeshInfo(unsigned);
 };
 
 class BSPrecomputedNavmeshInfoPathMap {
@@ -163,7 +183,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
             TESFile_GetChunkData_uint(apFile, buffer, size);
             PathingStreamMasterFileRead readHelper(buffer, apFile);
             pnewInfo->Read(readHelper);
-            NavMeshInfo* previous = GetNavMeshInfo(pnewInfo->NavMeshID);
+            NavMeshInfo* previous = GetNavmeshInfo(pnewInfo->NavMeshID);
             if (previous) {
                 MeshReference old;
                 if (previous->pNavMesh)

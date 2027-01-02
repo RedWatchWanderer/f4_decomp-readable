@@ -179,9 +179,9 @@ void CreateNS_BSGrassShaderProperty_Create(void)
 
 // @f4 0x142825870  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSGrassShaderProperty_lambda_62f22f16_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSGrassShaderProperty_lambda_62f22f16_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

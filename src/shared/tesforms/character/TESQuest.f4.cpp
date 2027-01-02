@@ -183,7 +183,7 @@ public:
   virtual void SetDelete();
   virtual void SetAltered();
   virtual void SaveObjectBound();
-  virtual void LoadBoundObjectData(TESFile *);
+  virtual void LoadObjectBound(TESFile *);
   virtual void SavePreviewTransform();
   virtual void LoadPreviewTransform(TESFile *);
   virtual void IsBoundObject();
@@ -372,7 +372,7 @@ bool TESQuest::Load(TESFile *apFile) {
       break;
     }
     case 'DNBO':
-      LoadBoundObjectData(apFile);
+      LoadObjectBound(apFile);
       break;
     case 'DAMV':
       TESForm_LoadVMData(this, apFile);
@@ -2384,7 +2384,7 @@ public:
 extern void* BGSRefAlias_CollType;
 
 struct TESQuest {
-    void TESQuest_ClearRefAlias(BGSRefAlias* object);
+    void TESQuest_ClearRefAlias(BGSRefAlias* apAlias);
     uint32_t TESQuest_GetAliasIndex_BGSBaseAlias(BGSRefAlias* object);
     void TESQuest_ClearAliasAtIndex(uint32_t index);
 
@@ -2393,17 +2393,17 @@ struct TESQuest {
 };
 
 // Unregisters the object unless it belongs to the global owner.
-void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* object) {
-    if (!object) {
+void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* apAlias) {
+    if (!apAlias) {
         return;
     }
-    if (*object->QType() == BGSRefAlias_CollType) {
+    if (*apAlias->QType() == BGSRefAlias_CollType) {
         return;
     }
     GlobalLock globalLock;
     {
         BSAutoWriteLock guard(&AliasAccessLock);
-        uint32_t uiindex = TESQuest_GetAliasIndex_BGSBaseAlias(object);
+        uint32_t uiindex = TESQuest_GetAliasIndex_BGSBaseAlias(apAlias);
         if (uiindex != 0xffffffff) {
             TESQuest_ClearAliasAtIndex(uiindex);
         }
@@ -5375,8 +5375,6 @@ public:
     class TESConditionItem* pHead;
 };
 
-
-class TESTopicInfo;
 
 // src: PC_PDB_2019 0x14058da70 (SetSceneActive); src: PDB 1.10.155 (bases, the members with their offsets; the
 // size, 0xe8)

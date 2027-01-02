@@ -283,9 +283,9 @@ struct __declspec(align(8)) BSFastNavmeshVertHandle
 class BSNavmeshMath
 {
 public:
-    static void ClosestPointBetweenSegments(const NiPoint3& arEdgeAPoint0, const NiPoint3& arEdgeAPoint1,
-                                            const NiPoint3& arEdgeBPoint0, const NiPoint3& arEdgeBPoint1,
-                                            float& arE0t, NiPoint3& arPoint0, float& arE1t, NiPoint3& arPoint1);
+    static void ClosestPointBetweenSegments(const NiPoint3& arSegment1Start, const NiPoint3& arSegment1End,
+                                            const NiPoint3& arSegment2Start, const NiPoint3& arSegment2End,
+                                            float& arfOutPointOnSegment1Param, NiPoint3& arRetPointOnSegment1, float& arfOutPointOnSegment2Param, NiPoint3& arRetPointOnSegment2);
 };
 
 // src: PC_PDB_2019 0x1424e0ea0

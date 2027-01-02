@@ -1599,22 +1599,22 @@ struct Store {
 };
 }
 
-void __fastcall CompactingStore_Store_InsertFreeBlock(CompactingStore::Store* self, FreeNode* node, unsigned long long size) {
-    unsigned long long idx = (size + 7) >> 3;
+void __fastcall CompactingStore_Store_InsertFreeBlock(CompactingStore::Store* self, FreeNode* apFreeBlock, unsigned long long auiSize) {
+    unsigned long long idx = (auiSize + 7) >> 3;
     unsigned int b = (unsigned int)idx - 1;
     FreeNode** plist = (b < 0x42) ? &self->pSmallFreeA[b] : &self->pCurrentFree;
     FreeNode* head = *plist;
     if (head) {
-        node->pRight = head;
-        node->pLeft = (*plist)->pLeft;
-        (*plist)->pLeft->pRight = node;
-        (*plist)->pLeft = node;
-        *plist = node;
+        apFreeBlock->pRight = head;
+        apFreeBlock->pLeft = (*plist)->pLeft;
+        (*plist)->pLeft->pRight = apFreeBlock;
+        (*plist)->pLeft = apFreeBlock;
+        *plist = apFreeBlock;
         ++self->uiNumFreeBlocks;
     } else {
-        node->pLeft = node;
-        node->pRight = node;
-        *plist = node;
+        apFreeBlock->pLeft = apFreeBlock;
+        apFreeBlock->pRight = apFreeBlock;
+        *plist = apFreeBlock;
         ++self->uiNumFreeBlocks;
     }
 }
@@ -2300,12 +2300,12 @@ struct CompactHeap {
     }
 };
 
-HeapBlock *CompactingStore_Store_MergeBlockList(CompactHeap *heap, HeapBlock *&head, HeapBlock *limit) {
-    HeapBlock *result = limit;
-    HeapBlock *start = head;
+HeapBlock *CompactingStore_Store_MergeBlockList(CompactHeap *heap, HeapBlock *&arpList, HeapBlock *apLowestBlock) {
+    HeapBlock *result = apLowestBlock;
+    HeapBlock *start = arpList;
     HeapBlock *block = start;
     while (block) {
-        if (block < limit)
+        if (block < apLowestBlock)
             result = block;
         const size_t originalSize = block->size;
         HeapBlock *nextInBin = block->next;
@@ -2314,7 +2314,7 @@ HeapBlock *CompactingStore_Store_MergeBlockList(CompactHeap *heap, HeapBlock *&h
         if (last == heap->last)
             heap->last = block;
         if (size > originalSize) {
-            start = block = head;
+            start = block = arpList;
         } else {
             if (nextInBin == start)
                 break;
@@ -3108,7 +3108,7 @@ extern "C" void BSTObjectArena_ClearFront_CompactingStore(Cls* self)
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_CompactingStore(NodeQueue* queue, bool release)
+void BSTObjectArena_RemoveHeadPage_CompactingStore(NodeQueue* queue, bool abFreeMemory)
 {
 	QueueNode* node = queue->head;
 	QueueNode* next = node->next;
@@ -3123,7 +3123,7 @@ void BSTObjectArena_RemoveHeadPage_CompactingStore(NodeQueue* queue, bool releas
 	{
 		queue->cursor = next;
 	}
-	if (release)
+	if (abFreeMemory)
 	{
 		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
 		queue->head = next;

@@ -97,7 +97,7 @@ struct hknpMalleableConstraintData
     uint64_t unk08;
     uint64_t m_userData;
     uint64_t m_constraintData;
-    hknpBridgeConstraintAtom sub;
+    hknpBridgeConstraintAtom m_atom;
     uint8_t m_wantsRuntime;
     float m_strength;
 };
@@ -111,10 +111,10 @@ hknpMalleableConstraintData* hknpMalleableConstraintData_ctor_hkpConstraintData(
     bool savedFlag = wantsRuntime;
     hkpWrappedConstraintData_ctor_hkpConstraintData(self, constraintData);
     self->vtable = hknpMalleableConstraintData_vftable;
-    hknpBridgeConstraintAtom_ctor(&self->sub);
+    hknpBridgeConstraintAtom_ctor(&self->m_atom);
     (&self->m_wantsRuntime)[0] = savedFlag;
     self->m_strength = 0.01f;
-    hknpBridgeConstraintAtom_init(reinterpret_cast<Holder*>(&self->sub), reinterpret_cast<Target*>(self), savedFlag);
+    hknpBridgeConstraintAtom_init(reinterpret_cast<Holder*>(&self->m_atom), reinterpret_cast<Target*>(self), savedFlag);
     return self;
 }
 }   // namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData
@@ -501,14 +501,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpMalleableConstraintData_operator_delete(GameObject* object, uint64_t index)
+void hknpMalleableConstraintData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f937c0

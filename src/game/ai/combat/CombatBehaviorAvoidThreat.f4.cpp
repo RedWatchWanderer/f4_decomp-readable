@@ -186,8 +186,8 @@ class CombatThreat {
 public:
   virtual ~CombatThreat();
   virtual void ThreatMethod1();
-  virtual unsigned GetClassType() const;
-  unsigned GetClassTypeNT() const throw() { return GetClassType(); }
+  virtual unsigned GetObjectType() const;
+  unsigned GetClassTypeNT() const throw() { return GetObjectType(); }
   long references;
   void IncRefCount() throw() { _InterlockedIncrement(&references); }
   void DecRefCount() throw();
@@ -378,8 +378,8 @@ class CombatThreat {
 public:
   virtual ~CombatThreat();
   virtual void ThreatMethod1();
-  virtual unsigned GetClassType() const;
-  unsigned GetClassTypeNT() const throw() { return GetClassType(); }
+  virtual unsigned GetObjectType() const;
+  unsigned GetClassTypeNT() const throw() { return GetObjectType(); }
   long references;
   void IncRefCount() throw() { _InterlockedIncrement(&references); }
   void DecRefCount() throw();
@@ -496,7 +496,7 @@ public:
 class CombatObjectBase : public NiRefObject
 {
 public:
-    virtual unsigned int GetClassType() const = 0;
+    virtual unsigned int GetObjectType() const = 0;
 
     // src: PC_PDB_2019 0x14108a550
     static unsigned int GenerateClassType(const char* apClassName);
@@ -635,8 +635,8 @@ public:
 bool CombatBehaviorContextAvoidThreat::CheckShouldUseCover() const
 {
     bool bresult = false;
-    if (spThreat->GetClassType() == CombatThreatProjectile::ClassType() ||
-        (spThreat->GetClassType() == CombatThreatExplosion::ClassType() &&
+    if (spThreat->GetObjectType() == CombatThreatProjectile::ClassType() ||
+        (spThreat->GetObjectType() == CombatThreatExplosion::ClassType() &&
          ((unsigned char)(spThreat->Flags >> 2) & 1)))   // Q14: the flag read as a byte, bit 2
     {
         CombatHandlePtr<Actor> spattacker = CombatBehaviorAccessors::GetAttacker();
@@ -1467,7 +1467,7 @@ namespace BSContainer
 class CombatObjectBase : public NiRefObject
 {
 public:
-    virtual unsigned int GetClassType() const = 0;
+    virtual unsigned int GetObjectType() const = 0;
 
     static unsigned int GenerateClassType(const char* apName);
 };
@@ -1526,7 +1526,7 @@ struct lambda_627558ed2f36f2814ba651d21ffb7052
 // src: PC_PDB_2019 0x1410e4c40
 BSContainer::ForEachResult lambda_627558ed2f36f2814ba651d21ffb7052::operator()(const NiPointer<CombatThreat>& arspThreat) const
 {
-    __this = (arspThreat->GetClassType() == CombatThreatExplosion::GetClassTypeStatic() &&
+    __this = (arspThreat->GetObjectType() == CombatThreatExplosion::GetClassTypeStatic() &&
                  !(ToFloat(arspThreat->GetStartTime()) > fpathStartedTimeStamp.fTimeStamp))
                     ? NiPointer<CombatThreat>()
                     : arspThreat;

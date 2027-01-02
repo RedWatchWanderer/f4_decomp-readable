@@ -1151,7 +1151,7 @@ unsigned char hkbInternal_LuaPlus_LuaObject_dtor(__int64);
 void hkbInternal_LuaPlus_LuaObject_AssignNil(__int64, __int64);
 void hkbInternal_LuaPlus_LuaTableIterator_Next(__int64);
 
-unsigned char hkbInternal_LuaPlus_LuaState_DumpGlobals_LuaStateOutFile(__int64 value, __int64 value2, int value3, int value4)
+unsigned char hkbInternal_LuaPlus_LuaState_DumpGlobals_LuaStateOutFile(__int64 value, __int64 file, int flags, int maxIndentLevel)
 {
     struct Locals {
         __int64 first;
@@ -1200,7 +1200,7 @@ unsigned char hkbInternal_LuaPlus_LuaState_DumpGlobals_LuaStateOutFile(__int64 v
     if (locals.item25 != 0) {
         do {
             if ((unsigned int)hkbInternal_LuaPlus_LuaState_Equal(locals.item20, (__int64)&locals.item20, (__int64)&locals.fourth) == 0) {
-                hkbInternal_LuaPlus_LuaState_DumpObject(value, value2, (__int64)&locals.item15, (__int64)&locals.item20, (unsigned int)value3, 0, (unsigned int)value4);
+                hkbInternal_LuaPlus_LuaState_DumpObject(value, file, (__int64)&locals.item15, (__int64)&locals.item20, (unsigned int)flags, 0, (unsigned int)maxIndentLevel);
             }
             hkbInternal_LuaPlus_LuaTableIterator_Next((__int64)&locals.tenth);
         } while (locals.item25 != (unsigned char)0);
@@ -2784,7 +2784,7 @@ enum AllocTypes
 {
     ALLOC_METHOD = 5
 };
-void* getMemoryNoSweep(lua_State*, size_t, AllocTypes);
+void* getMemory(lua_State*, size_t, AllocTypes);
 class InternString;
 struct Method
 {
@@ -2927,7 +2927,7 @@ int BytecodeReader::readBytecode(const char* chunkName)
     }
     else
     {
-        m_method = static_cast<Method*>(getMemoryNoSweep(m_state, sizeof(Method), ALLOC_METHOD));
+        m_method = static_cast<Method*>(getMemory(m_state, sizeof(Method), ALLOC_METHOD));
         memset(m_method->body, 0, sizeof(m_method->body));
         ok = readFunction(m_method, 0) && StructProto::undumpPrototypes(m_state, m_prototypesDataPlace, this);
         const HashTable* table = static_cast<const HashTable*>(hksi_lua_topointer(m_state, m_prototypesDataPlace));
@@ -2996,7 +2996,7 @@ enum AllocTypes {
   ChildAllocation = 11
 };
 void *getMemoryNoHeader(lua_State *, size_t, AllocTypes);
-void *getMemoryNoSweep(lua_State *, size_t, AllocTypes);
+void *getMemory(lua_State *, size_t, AllocTypes);
 struct Method {
   struct DebugInfo {
     char lineData[40];
@@ -3015,7 +3015,7 @@ struct Method {
   DebugInfo *m_debug;
   static void *operator new(size_t n, lua_State *state) {
     Method *fun =
-        static_cast<Method *>(getMemoryNoSweep(state, n, MethodAllocation));
+        static_cast<Method *>(getMemory(state, n, MethodAllocation));
     memset(&fun->num_upvals, 0, sizeof(Method) - sizeof(fun->gcHeader));
     return fun;
   }
@@ -3755,17 +3755,17 @@ int hkbInternal::hks::BytecodeReader::Reader::readVars(char* destination, unsign
 // @f4 0x141a1afc0  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:226
 void hkbInternal_hks_BytecodeReader_Reader_readVars(void*, void*, int, int);
 
-void hkbInternal_hks_BytecodeReader_Reader_readInt(void* apArg1, void* apArg2)
+void hkbInternal_hks_BytecodeReader_Reader_readInt(void* apArg1, void* destination)
 {
-    hkbInternal_hks_BytecodeReader_Reader_readVars(apArg1, apArg2, 4, 4);
+    hkbInternal_hks_BytecodeReader_Reader_readVars(apArg1, destination, 4, 4);
 }
 
 // @f4 0x141a1afe0  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:236
 void hkbInternal_hks_BytecodeReader_Reader_readVars(void*, void*, int, int);
 
-void hkbInternal_hks_BytecodeReader_Reader_readUint64(void* apArg1, void* apArg2)
+void hkbInternal_hks_BytecodeReader_Reader_readUint64(void* apArg1, void* destination)
 {
-    hkbInternal_hks_BytecodeReader_Reader_readVars(apArg1, apArg2, 8, 8);
+    hkbInternal_hks_BytecodeReader_Reader_readVars(apArg1, destination, 8, 8);
 }
 
 // @f4 0x141a1b000  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:246
@@ -3809,9 +3809,9 @@ uint32_t Reader::readSize(uint64_t* destination)
 // @f4 0x141a1b060  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:231
 void hkbInternal_hks_BytecodeReader_Reader_readVars(void*, void*, int, int);
 
-void hkbInternal_hks_BytecodeReader_Reader_readNumber(void* apArg1, void* apArg2)
+void hkbInternal_hks_BytecodeReader_Reader_readNumber(void* apArg1, void* destination)
 {
-    hkbInternal_hks_BytecodeReader_Reader_readVars(apArg1, apArg2, 4, 4);
+    hkbInternal_hks_BytecodeReader_Reader_readVars(apArg1, destination, 4, 4);
 }
 
 // @f4 0x141a1b080  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:264
@@ -3831,7 +3831,7 @@ int hkbInternal_hks_BytecodeReader_Reader_readSize(Reader*, __int64);
 __int64 hkbInternal_hks_getMemoryNoHeader(layout::hkbInternal_lua_State*, __int64, int);
 int hkbInternal_hks_BytecodeReader_Reader_readBytes_1(Reader*, __int64, __int64);
 
-int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 obj2)
+int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 destination)
 {
     __int64 value3;
     unsigned int result;
@@ -3847,7 +3847,7 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 obj2)
     unsigned int value4 = value;
     if (value != 0 && value2 == 0) {
         result = (unsigned int)value2 + 1;
-        *(__int64*)obj2 = 0;
+        *(__int64*)destination = 0;
         return result;
     }
     __int64 oldStringbuffersize = obj->m_stringbuffersize;
@@ -3868,7 +3868,7 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 obj2)
             value10 = value2 - 1;
             value11 = ptr->m_global;
             value4 = 1;
-            *(__int64*)obj2 = hkbInternal_hks_StringTable_internPinned(reinterpret_cast<__int64>(&value11->m_stringTable), reinterpret_cast<__int64>(ptr), stringbuffer, value10);
+            *(__int64*)destination = hkbInternal_hks_StringTable_internPinned(reinterpret_cast<__int64>(&value11->m_stringTable), reinterpret_cast<__int64>(ptr), stringbuffer, value10);
         } else {
             value4 = 0;
         }
@@ -3881,9 +3881,9 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 obj2)
 // @f4 0x141a1b160  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:241
 void hkbInternal_hks_BytecodeReader_Reader_readVars(void*, void*, int, int);
 
-void hkbInternal_hks_BytecodeReader_Reader_readByte(void* apArg1, void* apArg2)
+void hkbInternal_hks_BytecodeReader_Reader_readByte(void* apArg1, void* destination)
 {
-    hkbInternal_hks_BytecodeReader_Reader_readVars(apArg1, apArg2, 1, 1);
+    hkbInternal_hks_BytecodeReader_Reader_readVars(apArg1, destination, 1, 1);
 }
 
 // @f4 0x141a1b180  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:58
@@ -4206,7 +4206,7 @@ void hkbInternal_hks_GarbageCollector_stepNonIncremental(__int64, layout::hkbInt
 void hkbInternal_hks_OutOfMemoryError(layout::hkbInternal_lua_State*, __int64);
 void memset_2(__int64, int, __int64);
 
-void hkbInternal_hks_getTableMemory(layout::hkbInternal_lua_State* obj, __int64 value, __int64 value2, __int64 value3, __int64 obj2)
+void hkbInternal_hks_getTableMemory(layout::hkbInternal_lua_State* obj, __int64 sizeofHashTable, __int64 hashSize, __int64 arraySize, __int64 allocations)
 {
     __int64 allocateNoHeader;
     __int64 allocateNoHeader2;
@@ -4214,44 +4214,44 @@ void hkbInternal_hks_getTableMemory(layout::hkbInternal_lua_State* obj, __int64 
     __int64 value14;
     __int64 value15;
     layout::hks_HksGlobal* value4 = obj->m_global;
-    __int64 value7 = value + value2 + value3;
+    __int64 value7 = sizeofHashTable + hashSize + arraySize;
     hkbInternal_hks_GarbageCollector_checkStep(reinterpret_cast<__int64>(&value4->m_collector), obj, 3);
     __int64 value8 = 0;
     again:
     unsigned int index = (unsigned int)value8;
     again2:
-    __int64 allocate = hkbInternal_hks_MemoryManager_allocate(reinterpret_cast<__int64>(value4), value, ::hkbInternal::hks::Alloc_Table_Hdr);
-    *(__int64*)obj2 = allocate;
+    __int64 allocate = hkbInternal_hks_MemoryManager_allocate(reinterpret_cast<__int64>(value4), sizeofHashTable, ::hkbInternal::hks::Alloc_Table_Hdr);
+    *(__int64*)allocations = allocate;
     unsigned int value10 = (unsigned int)(unsigned char)(allocate != 0) & 1;
-    if (value2 != 0) {
-        allocateNoHeader = hkbInternal_hks_MemoryManager_allocateNoHeader(reinterpret_cast<__int64>(value4), value2, ::hkbInternal::hks::Alloc_Table_Hash);
-        *(__int64*)(obj2 + 8) = allocateNoHeader;
+    if (hashSize != 0) {
+        allocateNoHeader = hkbInternal_hks_MemoryManager_allocateNoHeader(reinterpret_cast<__int64>(value4), hashSize, ::hkbInternal::hks::Alloc_Table_Hash);
+        *(__int64*)(allocations + 8) = allocateNoHeader;
         value10 &= (unsigned char)(allocateNoHeader != 0);
     }
-    if (value3 != 0) {
-        allocateNoHeader2 = hkbInternal_hks_MemoryManager_allocateNoHeader(reinterpret_cast<__int64>(value4), value3, ::hkbInternal::hks::Alloc_Table_Array);
-        *(__int64*)(obj2 + 0x10) = allocateNoHeader2;
+    if (arraySize != 0) {
+        allocateNoHeader2 = hkbInternal_hks_MemoryManager_allocateNoHeader(reinterpret_cast<__int64>(value4), arraySize, ::hkbInternal::hks::Alloc_Table_Array);
+        *(__int64*)(allocations + 0x10) = allocateNoHeader2;
         value10 &= (unsigned char)(allocateNoHeader2 != 0);
     }
     if (value10 == 0) {
-        value13 = *(__int64*)obj2;
+        value13 = *(__int64*)allocations;
         if (value13 != 0) {
-            memset_2(value13 + 16, 0, value - 16);
-            *(__int64*)*(__int64*)obj2 &= (__int64)-2;
+            memset_2(value13 + 16, 0, sizeofHashTable - 16);
+            *(__int64*)*(__int64*)allocations &= (__int64)-2;
             value8 = 0;
-            *(__int64*)obj2 = value8;
+            *(__int64*)allocations = value8;
         } else {
             value8 = 0;
         }
-        value14 = *(__int64*)(obj2 + 8);
+        value14 = *(__int64*)(allocations + 8);
         if (value14 != 0) {
-            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(obj->m_global), value14, value2, ::hkbInternal::hks::Alloc_Table_Hash);
-            *(__int64*)(obj2 + 8) = value8;
+            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(obj->m_global), value14, hashSize, ::hkbInternal::hks::Alloc_Table_Hash);
+            *(__int64*)(allocations + 8) = value8;
         }
-        value15 = *(__int64*)(obj2 + 0x10);
+        value15 = *(__int64*)(allocations + 0x10);
         if (value15 != 0) {
-            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(obj->m_global), value15, value3, ::hkbInternal::hks::Alloc_Table_Array);
-            *(__int64*)(obj2 + 0x10) = value8;
+            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(obj->m_global), value15, arraySize, ::hkbInternal::hks::Alloc_Table_Array);
+            *(__int64*)(allocations + 0x10) = value8;
         }
         hkbInternal_hks_GarbageCollector_stepNonIncremental(reinterpret_cast<__int64>(&obj->m_global->m_collector), obj, ::hkbInternal::hks::GC_CALL_EMERGENCY);
         ++index;
@@ -5360,9 +5360,9 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_HashTable_findFreePlace
 
 // @f4 0x141a1cfc0  Havok/script/vm/virtualmachine/kstable/table.cpp:1490
-uint32_t hkbInternal_hks_HashTable_computeNewArraySize(uint32_t unused, const uint32_t* weights, uint32_t* count)
+uint32_t hkbInternal_hks_HashTable_computeNewArraySize(uint32_t unused, const uint32_t* slicedIntCount, uint32_t* arrayElements)
 {
-    uint32_t total = *count;
+    uint32_t total = *arrayElements;
     uint32_t sum = 0;
     uint32_t bestSum = 0;
     uint32_t bestIndex = 0;
@@ -5373,7 +5373,7 @@ uint32_t hkbInternal_hks_HashTable_computeNewArraySize(uint32_t unused, const ui
     {
         do
         {
-            uint32_t weight = weights[index];
+            uint32_t weight = slicedIntCount[index];
             if (weight != 0)
             {
                 sum += weight;
@@ -5390,7 +5390,7 @@ uint32_t hkbInternal_hks_HashTable_computeNewArraySize(uint32_t unused, const ui
         } while ((threshold >> 1) < total);
     }
 
-    *count = bestIndex;
+    *arrayElements = bestIndex;
     return bestSum;
 }
 
@@ -5505,7 +5505,7 @@ extern void hkbInternal_hks_CompilerReader_skipNext(uint64_t);
 extern uint64_t hkbInternal_hks_CompilerReader_peekNext(uint64_t);
 extern uint64_t hkbInternal_hks_CompilerReader_hasMore(uint64_t);
 
-int * hkbInternal_hks_CompilerLexer_readTwoCharToken(int64_t argument1,int *argument2,char argument3,char argument4,int argument5)
+int * hkbInternal_hks_CompilerLexer_readTwoCharToken(int64_t argument1,int *argument2,char first,char second,int secondToken)
 {
   char peekNext;
 
@@ -5513,14 +5513,14 @@ int * hkbInternal_hks_CompilerLexer_readTwoCharToken(int64_t argument1,int *argu
   int hasMore = (int)hkbInternal_hks_CompilerReader_hasMore((uint64_t)(argument1));
   if (hasMore != 0) {
     peekNext = (char)hkbInternal_hks_CompilerReader_peekNext((uint64_t)(argument1));
-    if (peekNext == argument4) {
+    if (peekNext == second) {
       hkbInternal_hks_CompilerReader_skipNext((uint64_t)(argument1));
       goto finish;
     }
   }
-  argument5 = (int)argument3;
+  secondToken = (int)first;
 finish:
-  *argument2 = argument5;
+  *argument2 = secondToken;
   return argument2;
 }
 
@@ -5953,11 +5953,11 @@ CompilerToken CompilerLexer::readNumeral(char first) {
 }   // namespace ns_hkbInternal_hks_CompilerLexer_readNumeral
 
 // @f4 0x141a1fd50  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:425
-int hkbInternal_hks_CompilerLexer_isNewline(unsigned char apArg1)
+int hkbInternal_hks_CompilerLexer_isNewline(unsigned char c)
 {
-    if (apArg1 != 0xd)
+    if (c != 0xd)
     {
-        if (apArg1 != 0xa)
+        if (c != 0xa)
         {
             return 0;
         }
@@ -13422,7 +13422,7 @@ namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefAssignmentEnd {
 namespace hkbInternal { namespace hks {
 class CodeGenerator { public: unsigned int unmodeledState[8057]; unsigned int m_assignmentNumExpressions; virtual void onLocalDefAssignmentEnd(unsigned int numExpressions); };
 // src: PC_PDB_2019 0x141a23d30
-void CodeGenerator::onLocalDefAssignmentEnd(unsigned int count) { m_assignmentNumExpressions = count; }
+void CodeGenerator::onLocalDefAssignmentEnd(unsigned int numExpressions) { m_assignmentNumExpressions = numExpressions; }
 } }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefAssignmentEnd
 

@@ -73,12 +73,12 @@ struct BSInputDevice
     char pad00[0x18];
     BSTDefaultScatterTable table;        // 0x18
 
-    bool BSInputDevice_GetButtonNameFromID(int id, void* out);
+    bool BSInputDevice_GetButtonNameFromID(int aiButtonID, void* aOutName);
 };
 
-bool BSInputDevice::BSInputDevice_GetButtonNameFromID(int id, void* aOutName)
+bool BSInputDevice::BSInputDevice_GetButtonNameFromID(int aiButtonID, void* aOutName)
 {
-    uint32_t key = id;
+    uint32_t key = aiButtonID;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr* entry = Find(&table, table.pTable, hash, key);
@@ -332,12 +332,12 @@ void BSResourceNiBinaryStream_ctor_char(void*, unsigned __int64, unsigned int, u
 unsigned char BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(unsigned __int64, void*);
 void BSResourceNiBinaryStream_dtor(void*);
 
-unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, unsigned __int64 apFilenameA)
 {
 	Localm38 kLocalm38;
-	if (auiArg1)
+	if (apFilenameA)
 	{
-	BSResourceNiBinaryStream_ctor_char(&kLocalm38, auiArg1, 0, 0, 0);
+	BSResourceNiBinaryStream_ctor_char(&kLocalm38, apFilenameA, 0, 0, 0);
 	unsigned char bsuccess = BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(auiArg0, &kLocalm38);
 	unsigned int v0 = bsuccess;
 	BSResourceNiBinaryStream_dtor(&kLocalm38);
@@ -682,11 +682,11 @@ InputButton* BSInputDevice_InputButton_ctor(InputButton* self)
 
 void BSFixedStringCS_dtor(void*);
 
-void BSInputDevice_InputButtonClearFunctor_operator_call(void*, void*, void* object)
+void BSInputDevice_InputButtonClearFunctor_operator_call(void*, void*, void* apValue)
 {
-    if (object != 0) {
-        BSFixedStringCS_dtor(object);
-        operator delete(object);
+    if (apValue != 0) {
+        BSFixedStringCS_dtor(apValue);
+        operator delete(apValue);
     }
 }
 

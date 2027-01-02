@@ -14,9 +14,9 @@ struct Holder {
 };
 
 // Reports entry 29 as "Armor".  src: STRING "Armor"
-void GameScript_BindTESObjectARMOTypeToScript(Holder* holder)
+void GameScript_BindTESObjectARMOTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(29, "Armor");
+    apVM->pPtr->RegisterObjectType(29, "Armor");
 }
 
 // @f4 0x142adb4f0  bsscript/bsscriptconstants.h:46

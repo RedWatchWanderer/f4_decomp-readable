@@ -146,10 +146,10 @@ extern char hkReferencedObjectClass;
 extern char hkbDockingGeneratorInternalStateClass;
 
 // Registers a Havok behavior type descriptor in the behavior type table.
-void* hkClass_ctor(void* table, const char* name, const void* typeInfo, int size,
-                    const void* reserved, int flags, const void* unused1, int unused2,
-                    const void* extra, int category, const void* unused3, const void* unused4,
-                    int unused5, int unused6);
+void* hkClass_ctor(void* table, const char* className, const void* parentClass, int objectSizeInBytes,
+                    const void* implementedInterfaces, int numImplementedInterfaces, const void* declaredEnums, int numDeclaredEnums,
+                    const void* members, int numMembers, const void* defaults, const void* attrs,
+                    int flags, int version);
 }
 
 // Registers the hkbDockingGeneratorInternalState type descriptor.

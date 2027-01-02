@@ -68,8 +68,8 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESRegionData(const TESRegionData& arData);
     virtual ~TESRegionData();
-    virtual void Init();
-    virtual void Clear();
+    virtual void LoadRegionData();  // original: LoadRegionData(REGION_DATA_BASE *)
+    virtual void Initialize();  // original: Initialize(TESRegion *)
     virtual unsigned int GetID() const = 0;
     bool bOverride;
     bool bIgnore;

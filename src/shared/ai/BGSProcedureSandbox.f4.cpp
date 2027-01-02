@@ -162,7 +162,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-
 namespace BGSSandbox {
 // src: PC_PDB_2019 BGSSandbox::PROCEDURE (values not used here)
 enum PROCEDURE {
@@ -204,7 +203,6 @@ class TESObjectREFR;
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
 
-
 // src: PDB 1.10.155 (member, IsBitwiseNull, SetBitwiseNull, QIndex, QAge): the index in the low bits, the age above it
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -244,7 +242,6 @@ public:
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5>>::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -286,7 +283,6 @@ public:
         Interface::GetSmartPointer(ahHandle, *this);
     }
 };
-
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -512,7 +508,6 @@ public:
 
     unsigned int iBits;
 };
-
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1256,7 +1251,7 @@ public:
   virtual void StateSlot33();
   virtual void StateSlot34();
   virtual void StateSlot35();
-  virtual unsigned GetSitSleepState() const;
+  virtual unsigned DoGetSitSleepState() const;
 };
 class TESObjectREFR : public TESForm {
 public:
@@ -1504,7 +1499,7 @@ void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
       if (pLocation && !spPathRequest) {
         float fradius = NiMax(pLocation->GetOuterBoundRadius(), BSPathingRequest_fDefaultActorRadiusC);
         if (!UpdateIsActorAtLocation(ractor)) {
-          if (ractor.GetSitSleepState())
+          if (ractor.DoGetSitSleepState())
             ractor.StopInteractingQuick(true, true, true);
           ReleaseReservations();
           MoveToNextLocation(ractor);
@@ -1727,7 +1722,6 @@ public:
     BSUntypedPointerHandle() {}
     BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
 
-
     uint32_t uiHandle;
 };
 
@@ -1770,7 +1764,6 @@ public:
     uint8_t padE0[0x110 - 0xe0];
 };
 
-
 // src: PC_PDB_2019 (FLY_STATE)
 enum FLY_STATE
 {
@@ -1811,7 +1804,6 @@ public:
     AIProcess* pCurrentProcess;     // 300
 };
 
-
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
 struct BSHandleEntry
 {
@@ -1845,7 +1837,6 @@ public:
         return arPtr != 0;
     }
 };
-
 
 // src: PC_PDB_2019 (AIProcess)
 class AIProcess
@@ -1901,7 +1892,6 @@ public:
     float HeightUp;                         // b0
     float HeightDown;                       // b4
 };
-
 
 // src: PC_PDB_2019 0x1406f67c0
 bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
@@ -2265,7 +2255,6 @@ public:
     bool IsReferenceRestored() const { return (static_cast<uint8_t>(usFlags >> 5) & 1) != 0; }
 };
 
-
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
 };
@@ -2391,7 +2380,6 @@ public:
 
 void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue* queue, uint32_t flags);
 
-
 class BSTSmartPointer_BSActorPathingMessageQueue
 {
 public:
@@ -2437,7 +2425,6 @@ struct AITimeStamp
 {
     float fTimeStamp;
 };
-
 
 class BSPathingRequest;
 class BGSProcedureSandboxExecState : public IProcedureTreeExecState
@@ -2604,7 +2591,6 @@ public:
     Handle kHandle;
 };
 
-
 template <class T>
 class NiPointer
 {
@@ -2703,8 +2689,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     }
     return arspPointer.get() != 0;
 }
-
-
 
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull; // the null reference handle
 
@@ -3095,56 +3079,6 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
     PotentialTargets.AddUnique(SandBoxTarget(4));
 }
 }   // namespace ns_BGSProcedureSandboxExecState_ScanWorld
-
-// @f4 0x1406fcf00  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureSandbox : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureSandbox();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Create()
-{
-    return new BGSProcedureSandbox();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Create
 
 // @f4 0x142a5ed80  shared/ai/BGSProcedureSandbox.cpp:151
 namespace ns_init_bSandboxPathFailedDebug {

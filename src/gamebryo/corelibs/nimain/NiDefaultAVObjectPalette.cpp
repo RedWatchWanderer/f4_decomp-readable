@@ -1009,8 +1009,8 @@ template bool BSTDefaultScatterTable<BSFixedString, char const*>::TableBase::Set
 
 // @f4 0x141bc2a90  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.inl:51
 
-void NiDefaultAVObjectPalette_SetScene(NiDefaultAVObjectPalette* self, NiAVObject* value) {
-    self->m_pkScene = value;
+void NiDefaultAVObjectPalette_SetScene(NiDefaultAVObjectPalette* self, NiAVObject* pkScene) {
+    self->m_pkScene = pkScene;
 }
 
 // @f4 0x141bc2aa0  bscore/BSTScatterTable.h:221

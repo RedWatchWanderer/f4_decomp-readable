@@ -60,9 +60,9 @@ extern "C" {
     void NiPoint3_LoadBinary(void* param1, void* param2);
 }
 
-void BSNonUniformScaleExtraData_LoadBinary(NiExtraData* self, void* stream) {
-    NiExtraData_LoadBinary(self, stream);
-    NiPoint3_LoadBinary((uint8_t*)self + 0x18, stream);
+void BSNonUniformScaleExtraData_LoadBinary(NiExtraData* self, void* arStream) {
+    NiExtraData_LoadBinary(self, arStream);
+    NiPoint3_LoadBinary((uint8_t*)self + 0x18, arStream);
 }
 
 // @f4 0x141cff620  bsmain/BSNonUniformScaleExtraData.cpp:67
@@ -252,13 +252,13 @@ const NiRTTI* BSNonUniformScaleExtraData_GetRTTI(const BSNonUniformScaleExtraDat
 namespace ns_BSNonUniformScaleExtraData_QTag {
 extern char BSNonUniformScaleExtraData_TagS;
 
-class BGSProcedureRangeExecState
+class BSNonUniformScaleExtraData
 {
 public:
     const void* BSNonUniformScaleExtraData_QTag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSNonUniformScaleExtraData_QTag() const
+const void* BSNonUniformScaleExtraData::BSNonUniformScaleExtraData_QTag() const
 {
     return &BSNonUniformScaleExtraData_TagS;
 }

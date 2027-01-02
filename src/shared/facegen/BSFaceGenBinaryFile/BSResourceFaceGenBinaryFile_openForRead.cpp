@@ -25,7 +25,7 @@ public:
     virtual void unk60();
     virtual void unk68();
     virtual void unk70();
-    virtual bool GetFileName(BSFixedString& arName) const;
+    virtual bool DoGetName(BSFixedString& arName) const;
 };
 }
 
@@ -61,7 +61,7 @@ public:
     virtual void openForUpdate();
     virtual void openForAppend();
     virtual void writeHeader();
-    virtual bool read(char* apBuffer, unsigned int auiSize, int aiExact);
+    virtual bool readHeader(char* apBuffer, unsigned int auiSize, int aiExact);
     virtual void write();
     virtual void unk40();
     virtual void seek();
@@ -120,10 +120,10 @@ bool BSResourceFaceGenBinaryFile::openForRead(const std::string& arpName, const 
         buff.resize(m_fileType.size() + 1);
         if (rName == "") {
             BSFixedString name;
-            if (arpStream->GetFileName(name))
+            if (arpStream->DoGetName(name))
                 rName = name.QString();
         }
-        bresult = read(&buff[0], (unsigned int)m_fileType.size(), 1);
+        bresult = readHeader(&buff[0], (unsigned int)m_fileType.size(), 1);
         if (bresult) {
             CharBuffer buff2(buff);
             buff2[5] = m_fileType[5];

@@ -51,8 +51,8 @@ public:
 #endif
     ~BSTSmartPointer() { T1<T0>::Release(pPtr); }
 
-    const BSTSmartPointer& operator=(const BSTSmartPointer& arOther) { SetPtr(arOther.pPtr); return *this; }
-    const BSTSmartPointer& operator=(T0* apPtr) { SetPtr(apPtr); return *this; }
+    const BSTSmartPointer& operator=(const BSTSmartPointer& aRhs) { SetPtr(aRhs.pPtr); return *this; }
+    const BSTSmartPointer& operator=(T0* apRhs) { SetPtr(apRhs); return *this; }
 #if defined(BSTSMARTPOINTERMOVE_SPECIAL_MEMBERS)
     // opt-in: the assignment of a pointer that is about to end (kept copy 0x140863d20): the two change places
     const BSTSmartPointer& operator=(BSTSmartPointer&& arOther)

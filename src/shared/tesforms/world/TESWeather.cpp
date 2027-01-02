@@ -293,7 +293,7 @@ class TESWeather {
 public:
     virtual ~TESWeather();
 
-    virtual void unimplementedVirtual();  // src: RTTI (TESWeather vtable)
+    virtual void GetFormComponentType();  // src: RTTI (TESWeather vtable)
 
     char beforeSkyStatics[0x20];                    // 0x008
     TESTexture1024 cloudTexture[32];                  // 0x028
@@ -332,29 +332,29 @@ TESWeather::~TESWeather() {
 class TESWeather_GetCloudColor_Class
 {
 public:
-    uint32_t TESWeather_GetCloudColor(uint32_t index, int32_t kind) const;
+    uint32_t TESWeather_GetCloudColor(uint32_t auiLayer, int32_t aeColorTime) const;
 
     uint8_t unknown000[0x268];
     uint32_t values[0x2E2];
     uint32_t uiNumCloudLayers;
 };
 
-uint32_t TESWeather_GetCloudColor_Class::TESWeather_GetCloudColor(uint32_t index, int32_t kind) const
+uint32_t TESWeather_GetCloudColor_Class::TESWeather_GetCloudColor(uint32_t auiLayer, int32_t aeColorTime) const
 {
     uint32_t result;
-    if (kind == 1)
+    if (aeColorTime == 1)
         result = 0x9b9b9b;
-    else if (kind == 3)
+    else if (aeColorTime == 3)
         result = 0x1c140f;
     else
-        result = kind == 0 ? 0x5b4b46 : 0x6c5953;
+        result = aeColorTime == 0 ? 0x5b4b46 : 0x6c5953;
 
     uint32_t total = uiNumCloudLayers;
     if (total != 0)
     {
-        if (index >= total)
-            index = 0;
-        result = values[(int64_t)kind + (uint64_t)index * 8];
+        if (auiLayer >= total)
+            auiLayer = 0;
+        result = values[(int64_t)aeColorTime + (uint64_t)auiLayer * 8];
     }
     return result;
 }
@@ -363,7 +363,7 @@ uint32_t TESWeather_GetCloudColor_Class::TESWeather_GetCloudColor(uint32_t index
 // Reasoned: a table of 32-bit values with 8 columns at 0x268 (row count at 0xdf0); sets one in range.
 struct TESWeather_SetCloudColor_Table
 {
-    void TESWeather_SetCloudColor(uint32_t row, int32_t column, uint32_t value);
+    void TESWeather_SetCloudColor(uint32_t auiLayer, int32_t aeColorTime, uint32_t auiColor);
 
     uint8_t  unk000[0x268];
     uint32_t values[1][8]; // 0x268
@@ -371,10 +371,10 @@ struct TESWeather_SetCloudColor_Table
     uint32_t uiNumCloudLayers;         // 0xdf0
 };
 
-void TESWeather_SetCloudColor_Table::TESWeather_SetCloudColor(uint32_t row, int32_t column, uint32_t value)
+void TESWeather_SetCloudColor_Table::TESWeather_SetCloudColor(uint32_t auiLayer, int32_t aeColorTime, uint32_t auiColor)
 {
-    if (row < uiNumCloudLayers)
-        values[row][column] = value;
+    if (auiLayer < uiNumCloudLayers)
+        values[auiLayer][aeColorTime] = auiColor;
 }
 
 // @f4 0x14048c2b0  shared/tesforms/world/TESWeather.cpp:1181
@@ -1222,8 +1222,8 @@ int TESFile::GetChunkDataStructArrayStream(void* apData, int auiCount)
 
 // @f4 0x14048e5b0  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_TESObjectSTAT {
-// addr: 0x1402d7870
-// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
+// addr: 0x14048e5b0
+// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x14048e5b0
 
 
 // BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>
@@ -1737,9 +1737,9 @@ void* ConcreteFormFactory_TESWeather_57_GetFormName(ConcreteFormFactory_TESWeath
 }   // namespace ns_ConcreteFormFactory_TESWeather_57_GetFormName
 
 // @f4 0x14048f0b0  bscore/BSTArray.inl:865
-int64_t BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -1875,12 +1875,12 @@ struct EntryArray
         return static_cast<uint32_t>(position.position - entries);
     }
 
-    EntryIterator BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_RemoveAt(const EntryIterator& position);
+    EntryIterator BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_RemoveAt(const EntryIterator& aWhere);
 };
 
-EntryIterator EntryArray::BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_RemoveAt(const EntryIterator& position)
+EntryIterator EntryArray::BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_RemoveAt(const EntryIterator& aWhere)
 {
-    const uint32_t index = IndexOf(position);
+    const uint32_t index = IndexOf(aWhere);
     if (count == 1)
     {
         if (entries)

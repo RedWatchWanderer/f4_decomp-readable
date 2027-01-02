@@ -520,7 +520,7 @@ struct Elem2_0
 	char pad14[0x4];
 };
 
-unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* aValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -530,9 +530,9 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (ploc)
 	{
-	ploc->u0 = apArg1->pNavMesh;
-	ploc->u8 = apArg1->usTriangle;
-	ploc->u10 = apArg1->iEdgeIndex;
+	ploc->u0 = aValue->pNavMesh;
+	ploc->u8 = aValue->usTriangle;
+	ploc->u10 = aValue->iEdgeIndex;
 	}
 	}
 	return iindex;

@@ -110,28 +110,28 @@ struct Object
 void hkString_memCpy(void* destination, const void* source, uint32_t size);
 int hkBufferedStreamWriter_flushBuffer(Object* buffer);
 
-int hkBufferedStreamWriter_write(Object* buffer, const uint8_t* source, int size)
+int hkBufferedStreamWriter_write(Object* buffer, const uint8_t* mem, int memSize)
 {
-    int remaining = size;
+    int remaining = memSize;
     int available = buffer->m_bufCapacity - buffer->m_bufSize;
 
     while (remaining > available)
     {
-        hkString_memCpy(buffer->m_buf + buffer->m_bufSize, source, available);
+        hkString_memCpy(buffer->m_buf + buffer->m_bufSize, mem, available);
         buffer->m_bufSize += available;
         int oldPosition = buffer->m_bufSize;
-        source += available;
+        mem += available;
         remaining -= available;
         if (hkBufferedStreamWriter_flushBuffer(buffer) != oldPosition)
         {
-            return size - remaining;
+            return memSize - remaining;
         }
         available = buffer->m_bufCapacity - buffer->m_bufSize;
     }
 
-    hkString_memCpy(buffer->m_buf + buffer->m_bufSize, source, remaining);
+    hkString_memCpy(buffer->m_buf + buffer->m_bufSize, mem, remaining);
     buffer->m_bufSize += remaining;
-    return size;
+    return memSize;
 }
 
 // @f4 0x1418973c0  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:122
@@ -424,14 +424,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkBufferedStreamWriter_operator_delete(GameObject* object, uint64_t index)
+void hkBufferedStreamWriter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141897660

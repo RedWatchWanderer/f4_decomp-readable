@@ -45,7 +45,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* BSPSysStripUpdateModifier_CreateClone(void* self, void* arg) {
+void* BSPSysStripUpdateModifier_CreateClone(void* self, void* kCloning) {
     Tls guard(0x3b);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -57,7 +57,7 @@ void* BSPSysStripUpdateModifier_CreateClone(void* self, void* arg) {
     } else {
         pkObject = 0;
     }
-    NiPSysModifier_CopyMembers(self, pkObject, arg);
+    NiPSysModifier_CopyMembers(self, pkObject, kCloning);
     return pkObject;
 }
 

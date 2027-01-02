@@ -100,6 +100,15 @@ public:
     virtual ~BSPathingStreamRead() {}
 
 private:
+    virtual bool DoRead(bool&) = 0;
+    virtual bool DoRead(char&) = 0;
+    virtual bool DoRead(unsigned char&) = 0;
+    virtual bool DoRead(short&) = 0;
+    virtual bool DoRead(unsigned short&) = 0;
+    virtual bool DoRead(int&) = 0;
+    virtual bool DoRead(unsigned int&) = 0;
+    virtual bool DoRead(__int64&) = 0;
+    virtual bool DoRead(unsigned __int64&) = 0;
     virtual bool DoReadNumericID(uint32_t& value, bool& valid) = 0;
     virtual bool DoRead(BSFixedString& value) = 0;
 };
@@ -111,6 +120,15 @@ public:
 
 private:
     // src: PC_PDB_2019 0x14077c1f0
+    virtual bool DoRead(bool&);
+    virtual bool DoRead(char&);
+    virtual bool DoRead(unsigned char&);
+    virtual bool DoRead(short&);
+    virtual bool DoRead(unsigned short&);
+    virtual bool DoRead(int&);
+    virtual bool DoRead(unsigned int&);
+    virtual bool DoRead(__int64&);
+    virtual bool DoRead(unsigned __int64&);
     virtual bool DoReadNumericID(uint32_t& value, bool& valid);
     // src: PC_PDB_2019 0x14077c200
     virtual bool DoRead(BSFixedString& value);
@@ -321,21 +339,21 @@ public:
 // An object that can carry its own navigation mesh.  src: PC_PDB_2019
 class BGSNavmeshableObject {
 public:
-    void LoadEmbeddedNavmesh(TESFile* file);
+    void LoadEmbeddedNavmesh(TESFile* apFile);
 
     BSTSmartPointer<NavMesh> embeddedNavmesh;
 };
 
 // src: PC_PDB_2019 0x1402f7940
-void BGSNavmeshableObject::LoadEmbeddedNavmesh(TESFile* file)
+void BGSNavmeshableObject::LoadEmbeddedNavmesh(TESFile* apFile)
 {
-    if (file && file->GetTESChunk() == NVNM_ID) {
+    if (apFile && apFile->GetTESChunk() == NVNM_ID) {
         BSTSmartPointer<NavMesh> navmesh(new NavMesh);
-        uint32_t uisize = file->m_actualChunkSize;
+        uint32_t uisize = apFile->m_actualChunkSize;
         MemoryManager::AutoScrapBuffer autoBuffer(uisize, 8);
         void* pbuffer = autoBuffer.GetPtr();
-        file->GetChunkData(pbuffer, uisize);
-        PathingStreamMasterFileRead readHelper(pbuffer, file);
+        apFile->GetChunkData(pbuffer, uisize);
+        PathingStreamMasterFileRead readHelper(pbuffer, apFile);
         navmesh->Read(readHelper);
         embeddedNavmesh = navmesh;
     }

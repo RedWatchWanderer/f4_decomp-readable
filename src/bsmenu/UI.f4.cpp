@@ -525,7 +525,7 @@ public:
     MenuFlags Flags;
     unsigned AdvanceWithoutRenderCount_Value;
     unsigned unknown060;
-    unsigned char cDepth;
+    unsigned char ucDepthPriority;
     unsigned char unknown065[3];
     UserEvents::INPUT_CONTEXT_ID eInputContext;
 };
@@ -834,7 +834,7 @@ public:
         BSAutoReadLock lock(MenuStackRWLock);
         arMenu.Take(nullptr);
         for (MenuIterator it = MenuStack.rbegin(); !arMenu && it != MenuStack.rend(); --it) {
-            if ((*it)->cDepth < aeBelow)
+            if ((*it)->ucDepthPriority < aeBelow)
                 arMenu = *it;
         }
     }
@@ -3054,14 +3054,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_BSFixedString_UIMenuEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries, uint32_t hash, const FixedStr* key, const UIMenuEntry* value);
+    bool SetAt(BSTScatterTableEntry_BSFixedString_UIMenuEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const UIMenuEntry* aValue);
 };
 
 // src: PC_PDB_2019 0x142046a80
-bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const UIMenuEntry* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_UIMenuEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const UIMenuEntry* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_BSFixedString_UIMenuEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_BSFixedString_UIMenuEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_BSFixedString_UIMenuEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -3077,11 +3077,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_BSFixedString_UIMenuEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UIMenuEntry(this, entries);
+                BSTScatterTableEntry_BSFixedString_UIMenuEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_UIMenuEntry(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_UIMenuEntry(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;

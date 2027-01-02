@@ -51,9 +51,9 @@
 
 // @f4 0x1404ac700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSImpactDataSet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSImpactDataSet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -337,7 +337,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -490,7 +490,7 @@ bool BGSImpactDataSet::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -713,8 +713,8 @@ extern "C" {
     void BGSImpactDataSet_GetImpactData_BGSMaterialType(void* param_rcx, void* param_rdx);
 }
 
-void BGSImpactDataSet_GetImpactData_uint(void* self, int32_t param_edx) {
-    void* result = BGSMaterialType_GetMaterialFromID(param_edx, param_edx);
+void BGSImpactDataSet_GetImpactData_uint(void* self, int32_t aeType) {
+    void* result = BGSMaterialType_GetMaterialFromID(aeType, aeType);
     BGSImpactDataSet_GetImpactData_BGSMaterialType(self, result);
 }
 
@@ -1225,82 +1225,82 @@ struct ScrapTree {
   bool BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(TreeNode *, unsigned &, Promotion &, const Entry &, void *,
                      ExistingValue &, bool);
 };
-bool ScrapTree::BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(TreeNode *node, unsigned &split,
-                              Promotion &result, const Entry &key, void *value,
-                              ExistingValue &existing, bool unique) {
-  unsigned uiused = node->uiUsedEntries;
+bool ScrapTree::BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(TreeNode *apNode, unsigned &aruiHeightModified,
+                              Promotion &arAccum, const Entry &arKey, void *arValue,
+                              ExistingValue &arPreviousValue, bool abRequireUnique) {
+  unsigned uiused = apNode->uiUsedEntries;
   unsigned uileft = 0, hi = uiused;
   while (uileft < hi) {
     unsigned mid = (uileft + hi) >> 1;
-    if (key.key <= node->Entries[mid].key)
+    if (arKey.key <= apNode->Entries[mid].key)
       hi = mid;
     else
       uileft = mid + 1;
   }
-  if (hi < uiused && node->Entries[hi] == key) {
-    if (!unique) {
-      existing.uiUniqueKey = 0;
+  if (hi < uiused && apNode->Entries[hi] == arKey) {
+    if (!abRequireUnique) {
+      arPreviousValue.uiUniqueKey = 0;
       return true;
     }
-    existing.uiUniqueKey = 0;
+    arPreviousValue.uiUniqueKey = 0;
     return false;
   }
   Promotion incoming;
   incoming.pNode = 0;
-  TreeNode *pnextNode = node->pNodes[hi];
+  TreeNode *pnextNode = apNode->pNodes[hi];
   if (pnextNode) {
     bool ok =
-        BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(pnextNode, split, incoming, key, value, existing, unique);
-    if (!split)
+        BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(pnextNode, aruiHeightModified, incoming, arKey, arValue, arPreviousValue, abRequireUnique);
+    if (!aruiHeightModified)
       return ok;
   } else {
-    incoming.key = key;
-    split = 1;
+    incoming.key = arKey;
+    aruiHeightModified = 1;
   }
   if (uiused < 6) {
-    node->BSTBTreePolicy_ShiftRight_BGSTextureSet(hi, uiused);
-    new (node->Entries + hi) Entry(incoming.key);
-    node->pNodes[hi + 1] = incoming.pNode;
-    node->uiUsedEntries = uiused + 1;
-    split = 0;
+    apNode->BSTBTreePolicy_ShiftRight_BGSTextureSet(hi, uiused);
+    new (apNode->Entries + hi) Entry(incoming.key);
+    apNode->pNodes[hi + 1] = incoming.pNode;
+    apNode->uiUsedEntries = uiused + 1;
+    aruiHeightModified = 0;
     return true;
   }
   TreeNode *right = BSTBTreePolicy_NewNode_BGSTextureSet();
   if (hi < 3) {
-    result.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet(node, 2);
+    arAccum.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet(apNode, 2);
     unsigned n = 2 - hi;
     if (n) {
       size_t bytes = n * sizeof(Key);
-      memmove_s(node->Entries + hi + 1, bytes, node->Entries + hi, bytes);
+      memmove_s(apNode->Entries + hi + 1, bytes, apNode->Entries + hi, bytes);
       bytes = n * sizeof(TreeNode *);
-      memmove_s(node->pNodes + hi + 2, bytes, node->pNodes + hi + 1, bytes);
+      memmove_s(apNode->pNodes + hi + 2, bytes, apNode->pNodes + hi + 1, bytes);
     }
-    new (node->Entries + hi) Entry(incoming.key);
-    node->pNodes[hi + 1] = incoming.pNode;
-    memcpy_s(right->Entries, sizeof(Key) * 3, node->Entries + 3, sizeof(Key) * 3);
-    memcpy_s(right->pNodes + 1, sizeof(TreeNode *) * 3, node->pNodes + 4,
+    new (apNode->Entries + hi) Entry(incoming.key);
+    apNode->pNodes[hi + 1] = incoming.pNode;
+    memcpy_s(right->Entries, sizeof(Key) * 3, apNode->Entries + 3, sizeof(Key) * 3);
+    memcpy_s(right->pNodes + 1, sizeof(TreeNode *) * 3, apNode->pNodes + 4,
              sizeof(TreeNode *) * 3);
   } else {
     unsigned dest = 0;
     unsigned shift = hi - 3;
     if (shift) {
-      result.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet(node, 3);
+      arAccum.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet(apNode, 3);
       unsigned prefix = shift - 1;
-      right->BSTBTreePolicy_MoveToNode_BGSTextureSet(0, node, 4, prefix);
+      right->BSTBTreePolicy_MoveToNode_BGSTextureSet(0, apNode, 4, prefix);
       new (right->Entries + prefix) Entry(incoming.key);
       right->pNodes[prefix + 1] = incoming.pNode;
       dest = shift;
     } else {
-      result.key.key = incoming.key.key;
-      result.pNode = incoming.pNode;
+      arAccum.key.key = incoming.key.key;
+      arAccum.pNode = incoming.pNode;
     }
     if (dest < 3)
-      right->BSTBTreePolicy_MoveToNode_BGSTextureSet(dest, node, 3 + dest, 3 - dest);
+      right->BSTBTreePolicy_MoveToNode_BGSTextureSet(dest, apNode, 3 + dest, 3 - dest);
   }
-  node->uiUsedEntries = 3;
+  apNode->uiUsedEntries = 3;
   right->uiUsedEntries = 3;
-  right->pNodes[0] = result.pNode;
-  result.pNode = right;
+  right->pNodes[0] = arAccum.pNode;
+  arAccum.pNode = right;
   return true;
 }
 
@@ -2510,15 +2510,15 @@ void* BSTScrapSet_Entry_QKey_BGSImpactData(void* self) { return self; }
 void* BSTScrapSet_Entry_QKey_BGSTextureSet(void* self) { return self; }
 
 // @f4 0x1404afa50  bscore/bstbtree.h:180
-unsigned __int64 BSTBTreePolicy_Node_QLeftEntryNode_BGSImpactData(const unsigned __int64* values, unsigned int index)
+unsigned __int64 BSTBTreePolicy_Node_QLeftEntryNode_BGSImpactData(const unsigned __int64* values, unsigned int auiEntryIndex)
 {
-    return values[static_cast<unsigned __int64>(index) + 6];
+    return values[static_cast<unsigned __int64>(auiEntryIndex) + 6];
 }
 
 // @f4 0x1404afa60  bscore/bstbtree.h:180
-unsigned __int64 BSTBTreePolicy_Node_QLeftEntryNode_BGSTextureSet(const unsigned __int64* values, unsigned int index)
+unsigned __int64 BSTBTreePolicy_Node_QLeftEntryNode_BGSTextureSet(const unsigned __int64* values, unsigned int auiEntryIndex)
 {
-    return values[static_cast<unsigned __int64>(index) + 6];
+    return values[static_cast<unsigned __int64>(auiEntryIndex) + 6];
 }
 
 // @f4 0x1404afa70  bscore/bstbtree.h:184
@@ -2745,14 +2745,14 @@ void BSTBTreePolicy_ShiftRight_BGSImpactData(uint64_t* apNode, uint32_t auiStart
 
 // @f4 0x1404b01a0  bscore/bstbtree.h:883
 // Shifts the slots above index up by one in both 64-bit arrays.
-void BSTBTreePolicy_ShiftRight_BGSTextureSet(uint64_t* items, uint32_t index, uint32_t last)
+void BSTBTreePolicy_ShiftRight_BGSTextureSet(uint64_t* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - index;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0)
         return;
 
-    memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
-    memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 1, count * sizeof(uint64_t), apNode + auiStart, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 8, count * sizeof(uint64_t), apNode + auiStart + 7, count * sizeof(uint64_t));
 }
 
 // @f4 0x1429cfdd0  bsanimation/BSSubGraphDataTypes.h:71

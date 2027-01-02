@@ -338,7 +338,7 @@ public:
     unsigned __int64 uiUnknown220; // meaning unknown
     unsigned __int64 uiUnknown228; // meaning unknown
     unsigned __int64 uiUnknown230; // meaning unknown
-    BSPortalGraph* pPortalGraph; // name inferred from SetPortalGraph
+    BSPortalGraph* pBSPortalGraph; // src: PDB 1.10.155
 };
 
 extern ShadowSceneNode* BSShaderManager_St; // the main shadow scene node (guess)
@@ -353,7 +353,7 @@ public:
 bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(const NiPoint3& akViewPoint, NiCullingProcess& akCuller, BSMultiBoundShape* apMultiBoundShape)
 {
     bool bresult = true;
-    NiTListItem<BSOcclusionShape*>* kiter = BSShaderManager_St->pPortalGraph->kOccluders.pHead;
+    NiTListItem<BSOcclusionShape*>* kiter = BSShaderManager_St->pBSPortalGraph->kOccluders.pHead;
     while (kiter && bresult)
     {
         BSOcclusionShape*& rpShape = kiter->Element;
@@ -2239,17 +2239,17 @@ struct GroupDispatcher {
 extern void BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(ScratchQueue<Geometry *> *);
 extern void BSTObjectArena_dtor_BSShaderUtil(ScratchQueue<GeometryGroup> *);
 void BSShaderUtil_CombineObjects(NiNode *apParent, BSScrapArray_BSTriShape_ptr *apGeoms, unsigned auiCount,
-                   bool aDetachGeometries, unsigned start) {
+                   bool aDetachGeometries, unsigned uiOffset) {
   while (auiCount > 512) {
     ScratchQueue<Geometry *> sublist;
-    BSShaderUtil_CombineObjects(apParent, apGeoms, 512, aDetachGeometries, start);
+    BSShaderUtil_CombineObjects(apParent, apGeoms, 512, aDetachGeometries, uiOffset);
     auiCount -= 512;
-    start += 512;
+    uiOffset += 512;
     BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(&sublist);
   }
   ScratchQueue<GeometryGroup> buckets;
   new (buckets.allocate()) GeometryGroup;
-  for (unsigned i = start; i < auiCount; ++i) {
+  for (unsigned i = uiOffset; i < auiCount; ++i) {
     Geometry *pgeom = apGeoms->pBuffer[i];
     if (pgeom &&
         pgeom->property->methods->getType(pgeom->property) == 8) {
@@ -3199,17 +3199,17 @@ struct KeyCollector {
     void* pad18;
     unsigned int slot;
 
-    void BSShaderUtil_lambda_2eb45f00_operator_call(unsigned int group);
+    void BSShaderUtil_lambda_2eb45f00_operator_call(unsigned int aeTexType);
 };
 
 // Reads the key for one group and stores its entry index in the group's current slot, adding a new entry when absent.
-void KeyCollector::BSShaderUtil_lambda_2eb45f00_operator_call(unsigned int group)
+void KeyCollector::BSShaderUtil_lambda_2eb45f00_operator_call(unsigned int aeTexType)
 {
-    KeyGroup* target = &groups[group];
+    KeyGroup* target = &groups[aeTexType];
     SplitKey key;
     key.SetId(0);
     key.uiDir = 0;
-    BSTextureSet_GetTextureFileID(context, ids[group], &key);
+    BSTextureSet_GetTextureFileID(context, ids[aeTexType], &key);
     unsigned int index = 0;
     for (; index < target->count; ++index) {
         if (key == target->entries[index].key) {
@@ -3460,7 +3460,7 @@ struct UnkCombineContext
     bool* aDetachGeometries;
 };
 
-uint32_t BSTObjectArena_ForEach_BSShaderUtil(UnkShapeBucketList* a_list, UnkCombineContext* a_context)
+uint32_t BSTObjectArena_ForEach_BSShaderUtil(UnkShapeBucketList* a_list, UnkCombineContext* aFunctor)
 {
     UnkShapeBlock* pcurr = a_list->pHead;
     uint32_t uinumObj = a_list->Size;
@@ -3469,7 +3469,7 @@ uint32_t BSTObjectArena_ForEach_BSShaderUtil(UnkShapeBucketList* a_list, UnkComb
     while (uinumObj) {
         --uinumObj;
         if (pobj->count) {
-            BSShaderUtil::CombineSortedObjects(*a_context->apParent, pobj->shapes, pobj->count, *a_context->aDetachGeometries);
+            BSShaderUtil::CombineSortedObjects(*aFunctor->apParent, pobj->shapes, pobj->count, *aFunctor->aDetachGeometries);
         }
         ++pobj;
         if (pobj >= pend) {
@@ -3613,7 +3613,7 @@ extern "C" {
 }
 
 // Drains one bucket of the release queue, releasing every entry it finds.  src: PDB 1.10.155
-extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_096f9708(EntryBucketQueue* queue, void** database)
+extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_096f9708(EntryBucketQueue* queue, void** aFunctor)
 {
     unsigned int step;
     for (;;)
@@ -3663,7 +3663,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_096f9708(E
         if (tookEntry == 0)
             break;
 
-        BSResource_EntryDBBase_ReleaseEntry_BSModelDB(*database, entry, step);
+        BSResource_EntryDBBase_ReleaseEntry_BSModelDB(*aFunctor, entry, step);
     }
 }
 
@@ -3862,11 +3862,11 @@ class NiObject : public NiRefObject { // src: RTTI
 public:
     virtual const NiRTTI* GetRTTI() const;
     virtual const NiNode* AsNodeConst() const;
-    virtual NiNode* AsNode();
+    virtual NiNode* IsNode();
     virtual NiSwitchNode* AsSwitchNode();
     virtual BSFadeNode* AsFadeNode();
     virtual BSMultiBoundNode* AsMultiBoundNode();
-    virtual BSGeometry* AsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 
 class NiObjectNET : public NiObject { // src: RTTI
@@ -3935,7 +3935,7 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* apAVObject, NiAVObject*& visit
     const uint64_t secondaryShaderFlag = 1ULL << 49;
     VisitResult econtrol = kContinue;
     if (apAVObject) {
-        BSGeometry* geometry = apAVObject->AsGeometry();
+        BSGeometry* geometry = apAVObject->IsGeometry();
         if (geometry && geometry->shaderProperty) {
             const uint64_t flags = geometry->shaderProperty->flags;
             if ((flags & decalFlag) > 0 || (flags & secondaryShaderFlag) > 0) {
@@ -3948,7 +3948,7 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* apAVObject, NiAVObject*& visit
         if (econtrol == kSkipChildren) {
             econtrol = kContinue;
         } else {
-            NiNode* pnode = apAVObject->AsNode();
+            NiNode* pnode = apAVObject->IsNode();
             if (pnode) {
                 const uint32_t icount = pnode->m_kChildren.m_usSize;
                 for (uint32_t childIndex = 0; childIndex < icount; ++childIndex) {
@@ -5909,12 +5909,12 @@ struct BSShadowLight {
     __int64 pLensFlare;
     __int64 unk190;
     Record* lShadowMapData_pBuffer;  // 0x198
-    int QShadowMap(uint32_t index);
+    int QShadowMap(uint32_t auiMapIndex);
 };
 
 // Returns the value field of the indexed record.  src: indexed table, stride 0xf0.
-int BSShadowLight::QShadowMap(uint32_t index) {
-    return lShadowMapData_pBuffer[index].iShadowMap;
+int BSShadowLight::QShadowMap(uint32_t auiMapIndex) {
+    return lShadowMapData_pBuffer[auiMapIndex].iShadowMap;
 }
 
 // @f4 0x142824d70  bsshader/shaders/BSDFLightShader.h:63

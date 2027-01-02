@@ -29,9 +29,9 @@ struct Object
     virtual ~Object();
 };
 
-void cleanupLoadedObjecthkbVariableValueSet(Object* apArg1)
+void cleanupLoadedObjecthkbVariableValueSet(Object* p)
 {
-    apArg1->~Object();
+    p->~Object();
 }
 
 // @f4 0x1419b4430  Havok/behavior/behavior/classes/reflections/hkbVariableValueSetReflection.cpp:82

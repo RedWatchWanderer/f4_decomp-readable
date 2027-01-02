@@ -51,22 +51,22 @@ struct Target {
     uint32_t m_kScaleCPHandle;
 };
 
-extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* reader)
+extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* kStream)
 {
     NiBSplineInterpolator_LoadBinary(self);
-    NiQuatTransform_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x30, reader);
+    NiQuatTransform_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x30, kStream);
 
-    Stream* stream = reader->m_pkIstr;
+    Stream* stream = kStream->m_pkIstr;
     VTable* vtbl = reinterpret_cast<VTable*>(stream->vtable);
     void* result = vtbl->DoRead(stream, reinterpret_cast<uint8_t*>(self) + 0x50, 4);
     stream->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(result);
 
-    stream = reader->m_pkIstr;
+    stream = kStream->m_pkIstr;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
     result = vtbl->DoRead(stream, reinterpret_cast<uint8_t*>(self) + 0x54, 4);
     stream->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(result);
 
-    stream = reader->m_pkIstr;
+    stream = kStream->m_pkIstr;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
     result = vtbl->DoRead(stream, reinterpret_cast<uint8_t*>(self) + 0x58, 4);
     stream->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(result);
@@ -399,10 +399,10 @@ struct StandInStruct {
     uint32_t m_kScaleCPHandle;
 };
 
-void NiBSplineTransformInterpolator_SetPoseScale(StandInStruct* obj, float value)
+void NiBSplineTransformInterpolator_SetPoseScale(StandInStruct* obj, float fScale)
 {
     float* slot = &obj->m_kTransformValue_m_fScale;
-    *slot = value;
+    *slot = fScale;
     if (obj->m_spData != 0)
     {
         obj->m_kScaleCPHandle = 0xffff;

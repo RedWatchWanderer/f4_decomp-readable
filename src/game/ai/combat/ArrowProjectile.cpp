@@ -486,7 +486,7 @@ public:
     V8(za) V8(zb) V8(zc) V8(zd) V8(ze) V8(zf) V8(zg) V8(zh) V8(zi) V8(zj) V8(zk) V8(zl) V8(zm) V8(zn) V8(zo) V8(zp) V8(zq)
     // 1 + 17*8 = 137 so far
     virtual void x0(); virtual void x1(); virtual void x2();
-    virtual NiObject* GetHandle();  // slot 140 (0x460)
+    virtual NiObject* Get3D();  // slot 140 (0x460)
     void ArrowProjectile_UpdateImpl();
     void MissileProjectile_UpdateImpl() throw();
 
@@ -501,7 +501,7 @@ void ArrowProjectile::ArrowProjectile_UpdateImpl()
     MissileProjectile_UpdateImpl();
     bool set = (flags >> 18) & 1;
     if (set && !(fArrowMinDistanceForTrails_uValue_str > timer)) {
-        NiObject* h = GetHandle();
+        NiObject* h = Get3D();
         if (h) {
             NiObject* r = h->IsNode();
             TESObjectREFR_CullAddonNodes(r, 0);
@@ -1303,12 +1303,12 @@ void init_bhkConvert_vHk2BSScaleSC_ArrowProjectile()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ArrowProjectile
 
 // @f4 0x142be8270
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

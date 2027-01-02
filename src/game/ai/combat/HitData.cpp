@@ -2206,17 +2206,17 @@ struct Arr {
     uint32_t unk;
     uint32_t size;
 };
-void BGSTypedFormValuePair_ForEachPair_lambda_86cde355(void* self, Arr* arr) {
-    if (!arr) return;
+void BGSTypedFormValuePair_ForEachPair_lambda_86cde355(void* arFunc, Arr* apPairs) {
+    if (!apPairs) return;
     Pair* end = 0;
     Pair* begin = 0;
-    uint32_t n = arr->size;
+    uint32_t n = apPairs->size;
     if (n) {
-        begin = arr->pBuffer;
+        begin = apPairs->pBuffer;
         end = begin + n;
     }
     for (Pair* it = begin; it != end; ++it) {
-        if (!HitData_lambda_86cde355_operator_call(self, it->First, it->Second)) break;
+        if (!HitData_lambda_86cde355_operator_call(arFunc, it->First, it->Second)) break;
     }
 }
 
@@ -2568,12 +2568,12 @@ void init_bhkConvert_vHk2BSScaleSC_HitData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HitData
 
 // @f4 0x142be8990
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

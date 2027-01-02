@@ -330,13 +330,13 @@ void NiInterpolator_SaveBinary(NiBSplineInterpolatorStreamView* interpolator, Sp
 
 // src: RTTI (slot 30 of NiBSplineInterpolator's vtable) and Gamebryo (NiBSplineInterpolator::SaveBinary): the base
 // interpolator, the start and end times, then the links to the spline data and the basis data.
-void SaveBinary(NiBSplineInterpolatorStreamView* interpolator, SplineStream& stream)
+void SaveBinary(NiBSplineInterpolatorStreamView* interpolator, SplineStream& kStream)
 {
-    NiInterpolator_SaveBinary(interpolator, stream);
-    SplineSaveBinary(stream, interpolator->m_fStartTime);
-    SplineSaveBinary(stream, interpolator->m_fEndTime);
-    stream.SaveLinkID(interpolator->m_spData);
-    stream.SaveLinkID(interpolator->m_spBasisData);
+    NiInterpolator_SaveBinary(interpolator, kStream);
+    SplineSaveBinary(kStream, interpolator->m_fStartTime);
+    SplineSaveBinary(kStream, interpolator->m_fEndTime);
+    kStream.SaveLinkID(interpolator->m_spData);
+    kStream.SaveLinkID(interpolator->m_spBasisData);
 }
 
 // @f4 0x141c55c40  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:30
@@ -492,14 +492,14 @@ private:
     virtual void UnidentifiedVirtualSlot60();
 
     // src: Reasoned names for the factors in the channel size.
-    virtual unsigned int GetControlPointDimension(unsigned short usChannel) const;
     virtual unsigned int GetControlPointCount(unsigned short usChannel) const;
+    virtual unsigned int GetDimension(unsigned short usChannel) const;
 
     virtual void UnidentifiedVirtualSlot63();
     virtual void UnidentifiedVirtualSlot64();
 
     // src: Reasoned name for the choice of control point storage.
-    virtual bool IsCompressed() const;
+    virtual bool UsesCompressedControlPoints() const;
 
 public:
     virtual unsigned int GetAllocatedSize(unsigned short usChannel) const;
@@ -508,12 +508,12 @@ public:
 // src: PC_PDB_2019 0x141c55d20
 unsigned int NiBSplineInterpolator::GetAllocatedSize(unsigned short usChannel) const
 {
-    if (IsCompressed())
+    if (UsesCompressedControlPoints())
     {
-        return static_cast<unsigned int>(sizeof(short) * (GetControlPointCount(usChannel) * GetControlPointDimension(usChannel)));
+        return static_cast<unsigned int>(sizeof(short) * (GetDimension(usChannel) * GetControlPointCount(usChannel)));
     }
 
-    return static_cast<unsigned int>(sizeof(float) * (GetControlPointCount(usChannel) * GetControlPointDimension(usChannel)));
+    return static_cast<unsigned int>(sizeof(float) * (GetDimension(usChannel) * GetControlPointCount(usChannel)));
 }
 }   // namespace ns_NiBSplineInterpolator_GetAllocatedSize
 

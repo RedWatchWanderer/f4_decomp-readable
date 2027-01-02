@@ -81,10 +81,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSMod_Object_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSMod_Object_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -98,25 +98,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSMod_Object_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSMod_Object_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSMod_Object_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSMod_Object_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1402f15b0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSMod_Object_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSMod_Object_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -350,7 +350,7 @@ class TESForm {
 public:
     TESForm() throw();
     virtual ~TESForm();
-    virtual void FormSlot1();
+    virtual void GetFormComponentType();
     uint8_t formState[0x12];
     uint8_t formType;
     uint8_t formTail[5];
@@ -3570,7 +3570,7 @@ int BGSMod_Object_lambda_4f955614_operator_call(Holder* holder, void* apParent)
 
 // @f4 0x1402f4390  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BGSMod_Object_lambda_93c84ac3_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1402f4390
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -5260,9 +5260,9 @@ void* TESForm_GetFormByNumericID(uint32_t formID);
 uint16_t BGSKeyword_GetIndexForTypedKeyword(void* keyword, uint32_t mode);
 
 // Resolves a form id to its keyword and stores the keyword's index in the slot array.  src: reasoned name
-void LoadKeywordSlot(BGSTypedKeywordValue* out, uint32_t formID, KeywordSlotArray* apOwner)
+void LoadKeywordSlot(BGSTypedKeywordValue* out, uint32_t auiID, KeywordSlotArray* apOwner)
 {
-    TESForm* form = (TESForm*)(uintptr_t)formID;      // the id is carried in the reference until it resolves
+    TESForm* form = (TESForm*)(uintptr_t)auiID;      // the id is carried in the reference until it resolves
     uint32_t id = (uint32_t)(uintptr_t)form;
     if (id && apOwner) {
         TESForm_AddCompileIndex(&id, TESForm_GetFile(apOwner, -1));

@@ -889,14 +889,14 @@ extern "C" bool FilePathUtilities_SplitExt(void* path, void* name, LookupInfo* o
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void* name, const char* extension);
 
 // Finds the .hkx beside the requested asset.  src: reasoned name
-bool AnimationSystemUtils_GetProjectFromModel(void* path, void* name)
+bool AnimationSystemUtils_GetProjectFromModel(void* apModel, void* arstrProject)
 {
     LookupInfo info;
     memset(&info.point, 0, sizeof(info.point));
 
-    if (FilePathUtilities_SplitExt(path, name, &info))
+    if (FilePathUtilities_SplitExt(apModel, arstrProject, &info))
     {
-        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(name, ".hkx");
+        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arstrProject, ".hkx");
         return true;
     }
 
@@ -2020,10 +2020,10 @@ struct BSTSmartPointer_BSAnimationGraphManager {
 void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(ElementWalker* walker, BSTSmallArray_SubgraphHandle_2*** element);  // walks the element
 
 // src: reasoned name (one instance of a functor template). Hands non-empty elements to the walker.
-void AnimationSystemUtils_ReleaseSubGraph(BSTSmartPointer_BSAnimationGraphManager* arspGraphManager, BSTSmallArray_SubgraphHandle_2* element)
+void AnimationSystemUtils_ReleaseSubGraph(BSTSmartPointer_BSAnimationGraphManager* arspGraphManager, BSTSmallArray_SubgraphHandle_2* arSubGraphHandleA)
 {
-    if (element->iSize) {
-        BSTSmallArray_SubgraphHandle_2* held = element;
+    if (arSubGraphHandleA->iSize) {
+        BSTSmallArray_SubgraphHandle_2* held = arSubGraphHandleA;
         BSTSmallArray_SubgraphHandle_2** myhkbVisitor = &held;
         BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(arspGraphManager->pPtr, &myhkbVisitor);
     }
@@ -2189,9 +2189,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AnimationSystemUtils_lambda_46833101_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AnimationSystemUtils_lambda_46833101_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -2474,7 +2474,7 @@ struct WalkedEntryArray20 {
 
 // src: reasoned name (one instance of a BSTArray walk template). Hands each entry to the walker until it asks to
 // stop, and returns its last answer (1 when the walk reached the end).
-uint32_t BSTArray_ForEach_lambda_9f7e6d3f(WalkedEntryArray20* array, EntryWalker20* walker)
+uint32_t BSTArray_ForEach_lambda_9f7e6d3f(WalkedEntryArray20* array, EntryWalker20* functor)
 {
     WalkedEntry20* end = 0;
     WalkedEntry20* it = 0;
@@ -2484,7 +2484,7 @@ uint32_t BSTArray_ForEach_lambda_9f7e6d3f(WalkedEntryArray20* array, EntryWalker
     }
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = walker->AnimationSystemUtils_lambda_9f7e6d3f_operator_call(it);
+        result = functor->AnimationSystemUtils_lambda_9f7e6d3f_operator_call(it);
         if (result != 1) {
             break;
         }
@@ -2499,12 +2499,12 @@ extern "C" {
 
 void BSTScrapSet_SubgraphIdentifier_ForEach_lambda_d21a29df(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* treeRoot = *(void**)((uint8_t*)self + 0x10);
     void* param_rdx_ptr = arFunctor;
 
-    if (param_rcx_10 != nullptr)
+    if (treeRoot != nullptr)
     {
-        BSTBTreePolicy_IterateNode_SubgraphIdentifier(param_rcx_10, &param_rdx_ptr);
+        BSTBTreePolicy_IterateNode_SubgraphIdentifier(treeRoot, &param_rdx_ptr);
     }
 }
 
@@ -2657,12 +2657,12 @@ public:
     BSTFormArray unk40;
     uint64_t unk58;
     uint64_t pObjectList;
-    BSTFormArray formArrays[159];
+    BSTFormArray pFormArrayA[159];
 };
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
-    BSTFormArray& forms = formArrays[aeType];
+    BSTFormArray& forms = pFormArrayA[aeType];
     for (TESForm* pform : forms) {
         if (pform) {
             WeaponUtils_FillWeaponAnimationTimes(pform);
@@ -3625,15 +3625,15 @@ uint64_t BShkbUtils_GetActiveSyncInfo(uint64_t, uint64_t, uint64_t, uint64_t, ui
 
 uint32_t GetSyncInfoFunctor_operator_call(uint64_t arg1, uint64_t arGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arGraph + 0x370);
-    if (value1 == 0) {
+    const uint64_t projectDBData = *reinterpret_cast<const uint64_t*>(arGraph + 0x370);
+    if (projectDBData == 0) {
         return BSContainer::Stop;
     }
-    if (value1 + 0xd8 == 0) {
+    if (projectDBData + 0xd8 == 0) {
         return BSContainer::Stop;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    BShkbUtils_GetActiveSyncInfo(arGraph + 0x1c8, value1 + 0xd8, value2 + 0x40, value2 + 0x44, value2 + 0x48, value2);
+    BShkbUtils_GetActiveSyncInfo(arGraph + 0x1c8, projectDBData + 0xd8, value2 + 0x40, value2 + 0x44, value2 + 0x48, value2);
     return BSContainer::Stop;
 }
 }   // namespace ns_GetSyncInfoFunctor_operator_call

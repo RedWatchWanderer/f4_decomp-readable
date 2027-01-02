@@ -90,48 +90,48 @@ void hkMemUtil::memCpyBackwards(void* dst, const void* src, int nbytes)
 // @f4 0x1417c61e0  Havok/common/base/memory/util/hkMemUtil.cpp:107
 void hkMemUtil_memCpyBackwards(void* dest, void* src, int size);
 
-void hkMemUtil_memMove(void* dest, void* src, int size)
+void hkMemUtil_memMove(void* dst, void* src, int nbytes)
 {
-    if (dest > src)
-        return hkMemUtil_memCpyBackwards(dest, src, size);
-    if (dest < src)
-        memmove(dest, src, size);
+    if (dst > src)
+        return hkMemUtil_memCpyBackwards(dst, src, nbytes);
+    if (dst < src)
+        memmove(dst, src, nbytes);
 }
 
 // @f4 0x1417c6200  Havok/common/base/memory/util/hkMemUtil.cpp:69
 void memset_2(void*, void*, uint64_t) throw();
-void hkMemUtil_memSet(void* apArg1, void* apArg2, uint32_t apArg3)
+void hkMemUtil_memSet(void* dst, void* c, uint32_t n)
 {
-    memset_2(apArg1, apArg2, apArg3);
+    memset_2(dst, c, n);
 }
 
 // @f4 0x1417c6210  Havok/common/base/memory/util/hkMemUtil.cpp:49
-void memCopyBackwards_8(uint64_t* dest, const uint64_t* src, int32_t byteCount)
+void memCopyBackwards_8(uint64_t* dst, const uint64_t* src, int32_t nbytes)
 {
-    size_t n = byteCount;
+    size_t n = nbytes;
     uint32_t index = (uint32_t)(n >> 3) - 1;
 
-    if ((uint32_t)byteCount < 8u)
+    if ((uint32_t)nbytes < 8u)
         return;
 
-    size_t count = (uint32_t)byteCount >> 3;
+    size_t count = (uint32_t)nbytes >> 3;
 
     do
     {
-        dest[index] = src[index];
+        dst[index] = src[index];
         --index;
     } while (--count != 0);
 }
 
 // @f4 0x1417c6250  Havok/common/base/memory/util/hkMemUtil.cpp:49
-void memCopyBackwards_4(uint32_t* dest, const uint32_t* src, int count)
+void memCopyBackwards_4(uint32_t* dst, const uint32_t* src, int nbytes)
 {
-    uint32_t index = (uint32_t)(((uint64_t)count >> 2) - 1);
-    if ((uint32_t)count < 4)
+    uint32_t index = (uint32_t)(((uint64_t)nbytes >> 2) - 1);
+    if ((uint32_t)nbytes < 4)
         return;
-    uint64_t remaining = (uint64_t)(uint32_t)count >> 2;
+    uint64_t remaining = (uint64_t)(uint32_t)nbytes >> 2;
     do {
-        dest[index] = src[index];
+        dst[index] = src[index];
         --index;
     } while (--remaining != 0);
 }

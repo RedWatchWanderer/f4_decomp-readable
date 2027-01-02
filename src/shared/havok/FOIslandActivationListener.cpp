@@ -720,10 +720,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool FOIslandActivationListener_lambda_b3e6d007_operator_call(const uint32_t& key, void* const& item)
+bool FOIslandActivationListener_lambda_b3e6d007_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -780,9 +780,9 @@ bool FOIslandActivationListener_lambda_83319cae_helper_func_cdecl(ManagedObject*
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool FOIslandActivationListener_lambda_bd5e99aa_operator_call(void*, void* entry)
+bool FOIslandActivationListener_lambda_bd5e99aa_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -861,7 +861,7 @@ class NiObject : public NiRefObject {
 public:
     virtual const void* GetRTTI() const;
     virtual NiAVObject* IsNiAVObject();
-    virtual NiNode* IsNiNode();
+    virtual NiNode* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -983,7 +983,7 @@ BSVisitControl TraverseScenegraphNPCollision(
         if (econtrol == SkipChildren) {
             econtrol = continueTraversal;
         } else {
-            NiNode* pnode = apAVObject->IsNiNode();
+            NiNode* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->m_kChildren.GetSize();
                 for (unsigned int i = 0; i < icount && econtrol != Stop; ++i) {
@@ -1471,12 +1471,10 @@ void init_bhkConvert_vHk2BSScaleSC_FOIslandActivationListener()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FOIslandActivationListener
 
 // @f4 0x142b70190
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

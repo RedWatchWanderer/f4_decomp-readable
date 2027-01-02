@@ -957,7 +957,7 @@ namespace ns_BGSPackageDataLocation_AllocateLocation {
 // Hands out a value.  src: reasoned name
 struct PackageLocation {
     virtual void Unknown00();
-    virtual void* Get() = 0;  // vtable +0x8
+    virtual void* AllocateLocation() = 0;  // vtable +0x8; original: const IAIWorldLocation * AllocateLocation(AIWorldLocationContext &) const
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
@@ -971,7 +971,7 @@ struct BGSPackageDataLocation {
 // The part's value, or null when there is no part.
 void* BGSPackageDataLocation::BGSPackageDataLocation_AllocateLocation()
 {
-    return part ? part->Get() : 0;
+    return part ? part->AllocateLocation() : 0;
 }
 }   // namespace ns_BGSPackageDataLocation_AllocateLocation
 
@@ -2004,15 +2004,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData(BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -2023,11 +2023,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_IPackageData(a_entries);
+				BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_IPackageData(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_IPackageData(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -3922,16 +3922,16 @@ public:
 };
 
 // src: RTTI
-class BGSPackageDataInt : public BGSNamedPackageData<IPackageData>
+class BGSPackageDataBool : public BGSNamedPackageData<IPackageData>
 {
 public:
-    BGSPackageDataInt* BGSPackageDataBool_scalar_deleting_dtor(uint32_t flags);
+    BGSPackageDataBool* BGSPackageDataBool_scalar_deleting_dtor(uint32_t flags);
 
     int32_t value; // 0x10
 };
 
 // Virtual slot 0, the scalar deleting destructor: destroys the base part and frees the block when asked.
-BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBool_scalar_deleting_dtor(uint32_t flags)
+BGSPackageDataBool* BGSPackageDataBool::BGSPackageDataBool_scalar_deleting_dtor(uint32_t flags)
 {
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
@@ -5917,20 +5917,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IPackageData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IPackageData(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IPackageData(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

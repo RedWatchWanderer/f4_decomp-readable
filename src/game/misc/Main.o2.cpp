@@ -121,48 +121,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Main
 
-// @f4 0x142a9f3a0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main
-
-// @f4 0x142a9f3c0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main
-
-// @f4 0x142a9f3e0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main
-
 // @f4 0x142a9f400  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Main {
 extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
@@ -501,7 +459,6 @@ void init_NiParticleSDMObject_Main()
 // @f4 0x142aa03f0  game/misc/Main.cpp:1432
 namespace ns_init_bPauseOnAltTab {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bPauseOnAltTab;   // INISetting "bPauseOnAltTab:General"
@@ -655,7 +612,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_Main()
 // @f4 0x142aa1930  game/misc/Main.cpp:1642
 namespace ns_init_iFileLogging {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting iFileLogging;   // INISetting "iFileLogging:MESSAGES"
@@ -762,7 +718,6 @@ void init_sBasePathS()
 // @f4 0x142aa2290  game/misc/Main.cpp:1471
 namespace ns_init_sCellResourceIndexFileList {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting sCellResourceIndexFileList;   // INISetting "sCellResourceIndexFileList:Archive"
@@ -800,7 +755,6 @@ void init_BSScript_Constants_sEmptyStateNameC_Main()
 // @f4 0x142aa25c0  game/misc/Main.cpp:1470
 namespace ns_init_sGeometryPackageList {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting sGeometryPackageList;   // INISetting "sGeometryPackageList:Archive"
@@ -823,7 +777,6 @@ void InitINISetting_sGeometryPackageList_Archive()
 
 // @f4 0x142aa2740  game/misc/Main.cpp:1456
 namespace ns_init_sResourceArchive2List {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -848,7 +801,6 @@ void InitINISetting_sResourceArchive2List_Archive()
 // @f4 0x142aa27a0  game/misc/Main.cpp:1461
 namespace ns_init_sResourceArchiveList2 {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting sResourceArchiveList2;   // INISetting "sResourceArchiveList2:Archive"
@@ -871,7 +823,6 @@ void InitINISetting_sResourceArchiveList2_Archive()
 
 // @f4 0x142aa2800  game/misc/Main.cpp:1455
 namespace ns_init_sResourceArchiveList {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -896,7 +847,6 @@ void InitINISetting_sResourceArchiveList_Archive()
 // @f4 0x142aa2860  game/misc/Main.cpp:1457
 namespace ns_init_sResourceArchiveMemoryCacheList {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting sResourceArchiveMemoryCacheList;   // INISetting "sResourceArchiveMemoryCacheList:Archive"
@@ -919,7 +869,6 @@ void InitINISetting_sResourceArchiveMemoryCacheList_Archive()
 
 // @f4 0x142aa28c0  game/misc/Main.cpp:1473
 namespace ns_init_sResourceArchiveRetainFileNameList {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -973,7 +922,6 @@ void init_sResourceDataDirsFinal()
 // @f4 0x142aa2980  game/misc/Main.cpp:1445
 namespace ns_init_sResourceIndexFileList {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting sResourceIndexFileList;   // INISetting "sResourceIndexFileList:Archive"
@@ -996,7 +944,6 @@ void InitINISetting_sResourceIndexFileList_Archive()
 
 // @f4 0x142aa29e0  game/misc/Main.cpp:1451
 namespace ns_init_sResourceStartUpArchiveList {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1120,12 +1067,12 @@ void init_bhkConvert_vHk2BSScaleSC_Main()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Main
 
 // @f4 0x142bd96b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1257,36 +1204,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Main()
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Main
-
-// @f4 0x142bd9800
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main
-
-// @f4 0x142bd9810
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main
-
-// @f4 0x142bd9820
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main
 
 // @f4 0x142bd9830
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Main {
@@ -1586,7 +1503,6 @@ void atexit_PositionPlayerJob_JList() { BSJobs_JobList_dtor(&PositionPlayerJob_J
 // @f4 0x142bda2e0
 namespace ns_atexit_bPauseOnAltTab {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bPauseOnAltTab;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1655,7 +1571,6 @@ void atexit_MainSinks_doorObstacleAdapter()
 // @f4 0x142bda7f0
 namespace ns_atexit_fAudioRumblePowerAttackAdj {
 
-
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAudioRumblePowerAttackAdj;
 extern unsigned char SettingT_INISettingCollection_vftable[];
@@ -1677,11 +1592,11 @@ namespace ns_atexit_fHavokTauRatio {
 class Setting;
 
 void SettingT_GameSettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1706,7 +1621,6 @@ public:
     {
         SettingT_GameSettingCollection_InitCollection();
         SettingT_GameSettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1722,7 +1636,6 @@ void DestroyGameSetting_fHavokTauRatio()
 
 // @f4 0x142bdabf0
 namespace ns_atexit_fMaxActorVegetationCollisionDistance {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxActorVegetationCollisionDistance;
@@ -1745,11 +1658,11 @@ namespace ns_atexit_iFileLogging {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1774,7 +1687,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1876,7 +1788,6 @@ void atexit_BSScript_Constants_sBaseObjectNameC_Main() { BSFixedString_dtor(&sBa
 // @f4 0x142bdb520
 namespace ns_atexit_sBasePathS {
 
-
 extern RegSettingCollection* SettingT_RegSettingCollection_pCollection;
 extern void* sBasePathS;
 extern unsigned char SettingT_RegSettingCollection_vftable[];
@@ -1898,11 +1809,11 @@ namespace ns_atexit_sCellResourceIndexFileList {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1927,7 +1838,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1956,11 +1866,11 @@ namespace ns_atexit_sGeometryPackageList {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1985,7 +1895,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2004,11 +1913,11 @@ namespace ns_atexit_sResourceArchive2List {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2033,7 +1942,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2052,11 +1960,11 @@ namespace ns_atexit_sResourceArchiveList2 {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2081,7 +1989,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2100,11 +2007,11 @@ namespace ns_atexit_sResourceArchiveList {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2129,7 +2036,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2148,11 +2054,11 @@ namespace ns_atexit_sResourceArchiveMemoryCacheList {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2177,7 +2083,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2196,11 +2101,11 @@ namespace ns_atexit_sResourceArchiveRetainFileNameList {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2225,7 +2130,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2244,11 +2148,11 @@ namespace ns_atexit_sResourceDataDirsFinal {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2273,7 +2177,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2292,11 +2195,11 @@ namespace ns_atexit_sResourceIndexFileList {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2321,7 +2224,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -2340,11 +2242,11 @@ namespace ns_atexit_sResourceStartUpArchiveList {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2369,7 +2271,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

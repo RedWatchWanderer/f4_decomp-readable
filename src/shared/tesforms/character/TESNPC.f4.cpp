@@ -102,8 +102,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
@@ -134,8 +134,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
@@ -157,8 +157,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     void* properties;   // +08
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
@@ -172,8 +172,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     BGSLocationRefType* forcedType;
 };
 // A form's terminal.  src: PC_PDB_2019 (class name)
@@ -187,8 +187,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     BGSTerminal* terminal;
 };
 
@@ -202,8 +202,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x60];
 };
 // A form's inventory.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -216,8 +216,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x10];
 };
 // A form's spells.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -230,8 +230,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x8];
 };
 // A form's skin.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -244,8 +244,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x8];
 };
 // A form's perks.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -258,8 +258,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x10];
 };
 // A form's race.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -272,8 +272,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x8];
 };
 // A form's override packages.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -286,8 +286,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x30];
 };
 
@@ -301,8 +301,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     void SetAggression(unsigned char aggression, bool modified);
     void SetConfidence(unsigned char confidence, bool modified);
     void SetEnergyLevel(unsigned char energyLevel, bool modified);
@@ -753,20 +753,20 @@ public:
 };
 
 // src: PC_PDB_2019 0x1405b2250
-void TESNPC::ScaleSkinBones(ReferenceHandle ahRequester, NiAVObject* apRoot, const NiPoint3* weight) const {
+void TESNPC::ScaleSkinBones(ReferenceHandle ahRequester, NiAVObject* apRoot, const NiPoint3* apWeight) const {
     BoneScaleMap kboneScaleMap;
     NiPointer<TESObjectREFR> sprequester;
     BoneScaleMap* pmap = &kboneScaleMap;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRequester, sprequester);
     TESObjectREFR* const object = sprequester.m_pObject;
 
-    if (!weight && object) {
+    if (!apWeight && object) {
         NiPoint3 referenceWeight;
         referenceWeight = NiPoint3_ZERO;
         GetWeight(*object, referenceWeight);
         FillBoneScaleMap(apRoot, pmap, &referenceWeight);
     } else {
-        FillBoneScaleMap(apRoot, pmap, weight);
+        FillBoneScaleMap(apRoot, pmap, apWeight);
     }
     ScaleSkinBones(ahRequester, apRoot, pmap, false);
     if (object)
@@ -3664,14 +3664,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* sentinel;
 
-    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries, uint32_t hash, const uint32_t* key, const Transform* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* apTable, uint32_t auiHashValue, const uint32_t* aKey, const Transform* aValue);
 };
 
 // src: PC_PDB_2019 0x1405c9bc0
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries, uint32_t auiHashValue, const uint32_t* aKey, const Transform* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* apTable, uint32_t auiHashValue, const uint32_t* aKey, const Transform* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform(sentinel, *aKey, *aValue);
             --freeCount;
@@ -3687,11 +3687,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Tra
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* freeEntry = BSTScatterTableKernel_GetNewEntry_Transform(this, entries);
+                BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* freeEntry = BSTScatterTableKernel_GetNewEntry_Transform(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_Transform(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -3760,7 +3760,7 @@ namespace ns_TESActorBase_ctor {
 // Reference: FNV tesobjectclot.cpp and local task-0981 component adapters. src: this target RTTI/vtables identify TESActorBase and each component.
 // Inline constructor adapters invoke the separately verified original component constructors; novtable avoids duplicating their vptr initialization.
 struct BGSKeyword;struct TBO_InstanceData;template<class T>struct BSScrapArray;
-struct __declspec(novtable) BaseFormComponent {virtual ~BaseFormComponent();virtual unsigned int GetFormComponentType()const;virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent();virtual void CopyComponent(BaseFormComponent*,TESForm*);virtual void CopyComponent(BaseFormComponent*);};
+struct __declspec(novtable) BaseFormComponent {virtual ~BaseFormComponent();virtual unsigned int GetFormComponentType()const;virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent();virtual void CopyComponent(BaseFormComponent*);virtual void CopyComponent(BaseFormComponent*,TESForm*);};
 struct __declspec(novtable) TESBoundAnimObject:BaseFormComponent {virtual ~TESBoundAnimObject();unsigned __int64 field8,field10;unsigned short field18;unsigned char formType,field1b;unsigned int field1c;
 unsigned __int64 field20;
 unsigned __int64 field28;

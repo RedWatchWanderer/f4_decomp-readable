@@ -85,13 +85,13 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount()
     {
         if (_InterlockedDecrement(&uiRefCount) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 
     long uiRefCount;
@@ -104,7 +104,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -1207,17 +1207,17 @@ struct ScatterTable {
     ScatterEntry* pTerminator;
 
     // src: PC_PDB_2019 0x14110bf80
-    bool BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(ScatterEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler);
 };
 
-bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
-    (void)functor;
+bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPreviousValueFunctor(ScatterEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
+    (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[(uiSize - 1) & hash];
-        ScatterKey k = key;
+    if (apTable) {
+        ScatterEntry* phead = &apTable[(uiSize - 1) & auiHashValue];
+        ScatterKey k = aKey;
         if (!phead->pNext) {
-            new (phead) ScatterEntry(k, val, pTerminator);
+            new (phead) ScatterEntry(k, aValue, pTerminator);
             --uiFree;
             inserted = true;
         } else {
@@ -1225,7 +1225,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPrevi
             bool found = false;
             do {
                 if (cur->key == k) {
-                    cur->val = val;
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -1234,13 +1234,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPrevi
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode(this, entries);
+                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatNavmeshSearchNode(this, apTable);
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC_2(&homeHash, phead->key, 0);
-                    ScatterEntry* home = &entries[(uiSize - 1) & homeHash];
+                    ScatterEntry* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
-                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(spare, phead->pNext, key, val);
+                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(spare, phead->pNext, aKey, aValue);
                         phead->pNext = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -1249,7 +1249,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPrevi
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         prev->pNext = spare;
-                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(phead, pTerminator, key, val);
+                        BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode(phead, pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }

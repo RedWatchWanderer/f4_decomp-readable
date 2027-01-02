@@ -287,7 +287,7 @@ typedef BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag> AliasRefTa
 class BGSLocAlias
 {
 public:
-    bool BGSLocAlias_Load(TESFile* file);
+    bool BGSLocAlias_Load(TESFile* apFile);
 
     void*            vtable;
     uint64_t         AliasName;           // +0x08
@@ -327,33 +327,33 @@ inline uint32_t AliasHash(void* key)
     return hash;
 }
 
-bool BGSLocAlias::BGSLocAlias_Load(TESFile* file)
+bool BGSLocAlias::BGSLocAlias_Load(TESFile* apFile)
 {
-    if (!file || TESFile_GetTESChunk(file) != ALLS_ID)
+    if (!apFile || TESFile_GetTESChunk(apFile) != ALLS_ID)
         return false;
-    if (!TESFile_NextChunk(file))
+    if (!TESFile_NextChunk(apFile))
         return false;
     uint32_t value;
     fillType = 0;
-    int32_t chunkid = TESFile_GetTESChunk(file);
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
     while (chunkid != 0x44454c41) {
         switch (chunkid) {
         case 0x41464c41:
-            TESFile_GetChunkData_uint(file, &uiForcedFromAlias, 4);
+            TESFile_GetChunkData_uint(apFile, &uiForcedFromAlias, 4);
             fillType = 2;
             break;
         case 0x41454c41:
-            TESFile_GetChunkData_uint(file, &uiExternalAlias, 4);
+            TESFile_GetChunkData_uint(apFile, &uiExternalAlias, 4);
             break;
         case 0x41445443:
-            TESCondition_Load(pConditions, file);
+            TESCondition_Load(pConditions, apFile);
             break;
         case 0x43434c41:
-            TESFile_GetChunkData_uint(file, &uiClosestToAlias, 4);
+            TESFile_GetChunkData_uint(apFile, &uiClosestToAlias, 4);
             break;
         case 0x44464c41:
             {
-                TESFile_GetChunkData_uint(file, &uiForcedEventData, 4);
+                TESFile_GetChunkData_uint(apFile, &uiForcedEventData, 4);
                 uint32_t id = uiForcedFromEvent;
                 if (id != 0xffffffff)
                     uiForcedEventData = BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, uiForcedEventData);
@@ -364,19 +364,19 @@ bool BGSLocAlias::BGSLocAlias_Load(TESFile* file)
         case 0x44494c41:
             {
                 char ptemp[0x104];
-                TESFile_GetChunkData_uint(file, ptemp, 0x104);
+                TESFile_GetChunkData_uint(apFile, ptemp, 0x104);
                 BSFixedString_operator_shl(&AliasName, ptemp);
             }
             break;
         case 0x45464c41:
-            TESFile_GetChunkData_uint(file, &uiForcedFromEvent, 4);
+            TESFile_GetChunkData_uint(apFile, &uiForcedFromEvent, 4);
             fillType = 3;
             uiForcedFromEvent = BGSStoryEventManager_GetEventIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), uiForcedFromEvent);
             break;
         case 0x49464c41:
             {
                 uint32_t uiforceinto = 0xffffffff;
-                TESFile_GetChunkData_uint(file, &uiforceinto, 4);
+                TESFile_GetChunkData_uint(apFile, &uiforceinto, 4);
                 if (uiforceinto != 0xffffffff) {
                     void* key = this;
                     uint32_t hash = AliasHash(key);
@@ -388,7 +388,7 @@ bool BGSLocAlias::BGSLocAlias_Load(TESFile* file)
         case 0x4c464c41:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 pForcedLoc = value;
                 fillType = 1;
             }
@@ -397,18 +397,18 @@ bool BGSLocAlias::BGSLocAlias_Load(TESFile* file)
             uiFlags |= 1;
             break;
         case 0x4d414e46:
-            if (file->m_actualChunkSize == 4) {
-                TESFile_GetChunkData_uint(file, &uiFlags, 4);
+            if (apFile->m_actualChunkSize == 4) {
+                TESFile_GetChunkData_uint(apFile, &uiFlags, 4);
             } else {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 uiFlags = (uint16_t)value;
             }
             break;
         case 0x4d414e4b:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 pForcedFromAliasFilter = value;
             }
             break;
@@ -418,15 +418,15 @@ bool BGSLocAlias::BGSLocAlias_Load(TESFile* file)
         case 0x51454c41:
             {
                 value = 0;
-                TESFile_GetChunkData_uint(file, &value, 4);
+                TESFile_GetChunkData_uint(apFile, &value, 4);
                 pExternalQuest = value;
                 fillType = 4;
             }
             break;
         }
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             return false;
-        chunkid = TESFile_GetTESChunk(file);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     if (fillType == 0 && !pConditions->pHead)
         fillType = 1;

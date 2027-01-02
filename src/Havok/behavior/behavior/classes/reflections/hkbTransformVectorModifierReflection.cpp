@@ -7,10 +7,10 @@
 
 void hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbTransformVectorModifier(void* apThis)
+void finishLoadedObjecthkbTransformVectorModifier(void* p)
 {
-	if (apThis)
-		hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de8700  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierReflection.cpp:191

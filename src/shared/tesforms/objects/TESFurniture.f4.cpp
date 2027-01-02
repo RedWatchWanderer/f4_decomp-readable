@@ -888,7 +888,7 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
+    virtual void DeleteThis();   // name is a guess
 
     long uiRefCount;             // +08
 };
@@ -900,7 +900,7 @@ public:
     void DecRefCount()
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
+            DeleteThis();
     }
 };
 
@@ -958,11 +958,11 @@ public:
     virtual void UnknownVirtual08();   // placeholder, not used here
     virtual void UnknownVirtual10();   // placeholder, not used here
     virtual void UnknownVirtual18();   // placeholder, not used here
-    virtual bool UnknownVirtual20(BSTSmartPointer<BSAnimationGraphManager>& arspGraphManager) const;
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspGraphManager) const;
 
     bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& arspGraphManager) const
     {
-        return UnknownVirtual20(arspGraphManager);
+        return GetAnimationGraphManagerImpl(arspGraphManager);
     }
 };
 

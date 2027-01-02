@@ -132,11 +132,11 @@ struct PathTargetRef {
 int PathingRequestLOS_GetClassType() throw();
 bool PathBuilderLOS_BuildLOSPath(PathTargetRef*, BSTSmartPointer_BSPathingSolution*) throw();
 
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, PathTargetRef* target, BSTSmartPointer_BSPathingSolution* aspRetSolution) throw()
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, PathTargetRef* aspRequest, BSTSmartPointer_BSPathingSolution* aspRetSolution) throw()
 {
     bool bret;
-    if (target->value && target->value->GetType() == PathingRequestLOS_GetClassType()) {
-        PathTargetRef copy(*target);
+    if (aspRequest->value && aspRequest->value->GetType() == PathingRequestLOS_GetClassType()) {
+        PathTargetRef copy(*aspRequest);
         bret = PathBuilderLOS_BuildLOSPath(&copy, aspRetSolution);
     } else {
         bret = false;
@@ -154,7 +154,7 @@ struct BSPathingSolution {
     void* VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
 };
 
-extern "C" void* BSPathingSolution_GetVirtualNode(BSPathingSolution* self, uint32_t index)
+extern "C" void* BSPathingSolution_GetVirtualNode(BSPathingSolution* self, uint32_t aiIndex)
 {
     void* base;
     if (self->flags & 0x80000000U) {
@@ -162,7 +162,7 @@ extern "C" void* BSPathingSolution_GetVirtualNode(BSPathingSolution* self, uint3
     } else {
         base = self->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
     }
-    return reinterpret_cast<uint8_t*>(base) + static_cast<uint64_t>(index) * 0x38;
+    return reinterpret_cast<uint8_t*>(base) + static_cast<uint64_t>(aiIndex) * 0x38;
 }
 
 // @f4 0x1407a5aa0  bspathfinding/BSPathingSolution.h:506
@@ -221,13 +221,13 @@ extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
 // src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialSetup(uint8_t* fields, uint32_t minimum, uint32_t count) {
-    uint32_t capacity = minimum > count ? minimum : count;
+void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialSetup(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
+    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     entries->size = 0;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x20) && count) {
-        entries->size = count;
+    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x20) && aiInitialSize) {
+        entries->size = aiInitialSize;
     }
 }
 

@@ -65,20 +65,20 @@ struct IniSettingFile {
     virtual void Remove();
     virtual void WriteSetting();
     virtual void ReadSetting();
-    virtual bool UIMT_SHOW(int mode);
-    virtual void UIMT_HIDE();
+    virtual bool Open(int mode);  // original: bool Open(bool)
+    virtual void Close();
     virtual void ReadSettingsFromProfile();
     virtual void WriteSettings();
-    virtual void Load();
+    virtual void ReadSettings();
     void LoadFrom(const char* path)
     {
         ContextSave ctx(0x63);
         if (path != fileName) {
             strcpy_s(fileName, 0x104, path);
         }
-        if (UIMT_SHOW(0)) {
-            Load();
-            UIMT_HIDE();
+        if (Open(0)) {
+            ReadSettings();
+            Close();
         }
         ctx.Restore();
     }
@@ -711,7 +711,7 @@ namespace ns_Main_Run {
 class BSSystemMonitor { public: enum TIMER { TIMER_FRAME_DURATION = 0 }; static void StartTimer(TIMER t); static void StopTimer(TIMER t); };
 class BSShaderAccumulator { public: void ClearSunQueries(); };
 class BSGeometryListCullingProcess : public BSShaderAccumulator { };
-namespace DrawWorld { BSGeometryListCullingProcess* QGeometryListCullingProcess(); }
+namespace DrawWorld { BSGeometryListCullingProcess* QWorldAccum(); }
 namespace TESAudio { void PauseUnpauseAllAudio(bool b, unsigned int n); }
 class TES { public: char unk00[0xc5]; bool bFlagA; bool bFlagB; };
 class Main
@@ -751,7 +751,7 @@ void Main::Run()
             {
                 blostFocus = true;
                 TESAudio::PauseUnpauseAllAudio(blostFocus, 0);
-                DrawWorld::QGeometryListCullingProcess()->ClearSunQueries();
+                DrawWorld::QWorldAccum()->ClearSunQueries();
             }
             Sleep(50);
         }
@@ -3235,7 +3235,7 @@ public:
     virtual ~BSAwardsSystemUtility();
     virtual void Initialize();
     virtual void Update();
-    virtual void Shutdown();
+    virtual void DoDestroy();
 };
 class BSSaveDataSystemUtility {
 public:
@@ -3243,7 +3243,7 @@ public:
     bool ValidateUser();
     virtual ~BSSaveDataSystemUtility();
     virtual void Initialize();
-    virtual void Shutdown();
+    virtual void Destroy();
 };
 class BSThreadStagesManager { public: ~BSThreadStagesManager(); };
 class BSTaskletManager {
@@ -3251,7 +3251,7 @@ public:
     static BSTaskletManager &QInstance();
     virtual ~BSTaskletManager();
     virtual void Initialize();
-    virtual void Shutdown();
+    virtual void ShutdownAllTasks();
 };
 class BSBatchRenderer { public: static void KillSDM(); };
 class BGSMoviePlayer { public: static void Destroy(); };
@@ -3313,8 +3313,8 @@ void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION 
         BGSMoviePlayer::Destroy();
         while (pIOManager && pIOManager->bTasksPaused) pIOManager->Resume();
         BSAudioManager_QInstance().Shutdown();
-        BSAwardsSystemUtility_QInstance().Shutdown();
-        BSSaveDataSystemUtility::QInstance().Shutdown();
+        BSAwardsSystemUtility_QInstance().DoDestroy();
+        BSSaveDataSystemUtility::QInstance().Destroy();
         JobListManager::Kill();
         if (BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager) {
             BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->~BSThreadStagesManager();
@@ -3322,7 +3322,7 @@ void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION 
         }
         ShutdownModelLoaderAndIOManager();
         HavokSystem::Kill();
-        BSTaskletManager::QInstance().Shutdown();
+        BSTaskletManager::QInstance().ShutdownAllTasks();
         BSBatchRenderer::KillSDM();
         BSResource::UnmountGlobalLocations();
         break;

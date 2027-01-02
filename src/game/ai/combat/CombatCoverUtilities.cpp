@@ -699,17 +699,17 @@ extern "C"
 
 struct PathingStreamSaveGame  // src: PDB 1.10.155
 {
-    virtual void unknown0() = 0;
-    virtual void unknown1() = 0;
-    virtual void unknown2() = 0;
-    virtual void unknown3() = 0;
-    virtual void unknown4() = 0;
-    virtual void DoWrite_6(int value) = 0;
+    virtual bool DoWrite(bool);
+    virtual bool DoWrite(char);
+    virtual bool DoWrite(unsigned char);
+    virtual bool DoWrite(short);
     virtual void DoWrite(unsigned short value) = 0;
-    virtual void unknown5() = 0;
-    virtual void unknown6() = 0;
-    virtual void unknown7() = 0;
-    virtual void unknown8() = 0;
+    virtual void DoWrite(int value) = 0;
+    virtual bool DoWrite(unsigned int);
+    virtual bool DoWrite(__int64);
+    virtual bool DoWrite(unsigned __int64);
+    virtual bool DoWrite(float);
+    virtual bool DoWrite(const BSFixedString &);
     virtual void DoWriteNumericID(unsigned int id) = 0;
 };
 
@@ -726,7 +726,7 @@ void CombatCoverEdge_SaveGame(CombatCoverEdge* edge, BGSSaveGameBuffer* apSaveGa
         navMeshID = navMesh->NavMeshID;
     ((PathingStreamSaveGame*)stream)->DoWriteNumericID(navMeshID);
     ((PathingStreamSaveGame*)stream)->DoWrite(edge->hEdge.usTriangle);
-    ((PathingStreamSaveGame*)stream)->DoWrite_6(edge->hEdge.iEdgeIndex);
+    ((PathingStreamSaveGame*)stream)->DoWrite(edge->hEdge.iEdgeIndex);
 
     {
         unsigned int coverKey = edge->uiCoverKey;
@@ -2000,7 +2000,7 @@ void CombatCoverSearch::CombatCoverSearch_ClearSearchResult()
 // @f4 0x14100b1d0  game/ai/combat/CombatCoverUtilities.cpp:1007
 // CombatCoverSearch_SetRequest: qword setter at far offset 0x138.
 // src: reasoned â€” store via byte arithmetic (Q4).
-void CombatCoverSearch_SetRequest(layout::CombatCoverSearch* self, long long v) { self->pRequest = reinterpret_cast<const CombatPathingRequest*>(v); }
+void CombatCoverSearch_SetRequest(layout::CombatCoverSearch* self, long long apRequest) { self->pRequest = reinterpret_cast<const CombatPathingRequest*>(apRequest); }
 
 // @f4 0x14100b1e0  game/ai/combat/CombatCoverUtilities.cpp:1019
 namespace ns_CombatCoverSearch_SetSearchArea {
@@ -2850,7 +2850,7 @@ class BSNavmesh : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSNavmesh();
-    virtual uint32_t GetNavmeshID() const = 0;
+    virtual uint32_t QNavmeshID() const = 0;
 
     bool GetEdgeVertices(uint16_t triangleIndex, int edgeIndex, NiPoint3* first, NiPoint3* second);
     uint16_t GetCoverIndexForEdge(uint16_t triangleIndex, int edgeIndex) const;
@@ -2891,7 +2891,7 @@ public:
         hEdge.navmesh->GetEdgeVertices(hEdge.triangleIndex, hEdge.iEdgeIndex, &end, &start);
         const uint16_t index = hEdge.navmesh->GetCoverIndexForEdge(hEdge.triangleIndex, hEdge.iEdgeIndex);
         usCoverEdgeIndex = index;
-        uiCoverKey = (hEdge.navmesh->GetNavmeshID() << 16) | index;
+        uiCoverKey = (hEdge.navmesh->QNavmeshID() << 16) | index;
     }
 
 private:
@@ -3344,9 +3344,9 @@ extern void CombatCoverUtilities_CalculateCoverLocations(Actor *, CombatCoverLoc
                           NiPoint3 &);
 extern float fCombatCoverLocationUpdateActorRadiusMult_uValue_str;
 
-void CombatCoverUtilities_UpdateCoverLocation(Actor *arActor, CombatCoverLocation& sample) {
-  if ((static_cast<unsigned char>(sample.Flags >> 14) & 1) ||
-      !sample.isEdge())
+void CombatCoverUtilities_UpdateCoverLocation(Actor *arActor, CombatCoverLocation& arCoverLocation) {
+  if ((static_cast<unsigned char>(arCoverLocation.Flags >> 14) & 1) ||
+      !arCoverLocation.isEdge())
     return;
   unsigned posture = (arActor->flags >> 11) & 7;
   if (unsigned(posture - 2) <= 3)
@@ -3358,45 +3358,45 @@ void CombatCoverUtilities_UpdateCoverLocation(Actor *arActor, CombatCoverLocatio
   if (!provider->bTargetKnown || !ctx->pActiveAimController ||
       !(static_cast<unsigned char>(ctx->pActiveAimController->Flags >> 7) & 1))
     return;
-  ActorStance newStance = {static_cast<unsigned char>(sample.eActorStance), true,
-                          (sample.Flags & 8) == 0};
+  ActorStance newStance = {static_cast<unsigned char>(arCoverLocation.eActorStance), true,
+                          (arCoverLocation.Flags & 8) == 0};
   CoverGeometry *threatLocation = CombatState_GetTargetLocation(provider);
   if (usesEndpoints(newStance.ucStance)) {
     float sign = newStance.bMirrored ? 1.f : -1.f;
     if (!(sign *
-              CombatCoverEdge_GetHeadingDelta(sample.CoverEdge,
-                            sample.isEdge() ? sample.AttackLocation : sample.CoverLocation,
+              CombatCoverEdge_GetHeadingDelta(arCoverLocation.CoverEdge,
+                            arCoverLocation.isEdge() ? arCoverLocation.AttackLocation : arCoverLocation.CoverLocation,
                             threatLocation) >
           0))
       return;
-    if (!arActor->pCombatController->pActiveAimController->CheckAim(newStance, sample.AttackLocation))
+    if (!arActor->pCombatController->pActiveAimController->CheckAim(newStance, arCoverLocation.AttackLocation))
       return;
   } else {
-    if ((sample.edges & 3) != 3)
+    if ((arCoverLocation.edges & 3) != 3)
       return;
     float factorRadius = CombatCoverActorUtilities_CalculateActorCoverRadius(arActor);
     float limit = fCombatCoverLocationUpdateActorRadiusMult_uValue_str;
     limit *= factorRadius;
-    if (sample.high - sample.low >= limit)
+    if (arCoverLocation.high - arCoverLocation.low >= limit)
       return;
-    NiPoint3 point = sample.CoverEdge.at((sample.low + sample.high) * .5f);
+    NiPoint3 point = arCoverLocation.CoverEdge.at((arCoverLocation.low + arCoverLocation.high) * .5f);
     float sign = newStance.bMirrored ? 1.f : -1.f;
-    if (!(sign * CombatCoverEdge_GetHeadingDelta(sample.CoverEdge, point, threatLocation) > 0))
+    if (!(sign * CombatCoverEdge_GetHeadingDelta(arCoverLocation.CoverEdge, point, threatLocation) > 0))
       return;
     NiPoint3 coverLocation;
     float fcoverOffset = 0, fattackOffset = 0;
-    CombatCoverUtilities_CalculateCoverLocations(arActor, &sample, newStance, threatLocation, fcoverOffset, fattackOffset, coverLocation, point);
+    CombatCoverUtilities_CalculateCoverLocations(arActor, &arCoverLocation, newStance, threatLocation, fcoverOffset, fattackOffset, coverLocation, point);
     if (!arActor->pCombatController->pActiveAimController->CheckAim(newStance, point))
       return;
-    sample.CoverLocation = coverLocation;
-    sample.fCoverOffset = fcoverOffset;
-    sample.AttackLocation = point;
-    sample.fAttackOffset = fattackOffset;
+    arCoverLocation.CoverLocation = coverLocation;
+    arCoverLocation.fCoverOffset = fcoverOffset;
+    arCoverLocation.AttackLocation = point;
+    arCoverLocation.fAttackOffset = fattackOffset;
   }
   if (newStance.bMirrored)
-    sample.Flags |= 8;
+    arCoverLocation.Flags |= 8;
   else
-    sample.Flags &= ~8u;
+    arCoverLocation.Flags &= ~8u;
 }
 }   // namespace ns_CombatCoverUtilities_UpdateCoverLocation
 
@@ -3873,16 +3873,16 @@ struct Actor {
 
 bool CombatAnimation_Execute_Actor(Actor* self, uint32_t id, uint32_t value) throw();
 
-bool CombatCoverActorUtilities_StartAttackFromCover(Actor* self)
+bool CombatCoverActorUtilities_StartAttackFromCover(Actor* apActor)
 {
-    uint32_t flags = self->flags134;
+    uint32_t flags = apActor->flags134;
     if (((flags >> 11) & 7) - 2 <= 3) {
         if ((((flags >> 14) & 0xf) - 6 & 0xfffffffd) != 0) {
             float zero = 0.0f;
-            if (!CombatAnimation_Execute_Actor(self, CombatAnimation::ENTER_IRONSIGHTS, *(uint32_t*)&zero))
+            if (!CombatAnimation_Execute_Actor(apActor, CombatAnimation::ENTER_IRONSIGHTS, *(uint32_t*)&zero))
                 return false;
         }
-        self->uiFlags &= 0xffefffff;
+        apActor->uiFlags &= 0xffefffff;
     }
     return true;
 }
@@ -3903,17 +3903,17 @@ struct Actor
 void Actor_StopAttack(Actor* self, uint32_t v) throw();
 void CombatAnimation_Execute_Actor(Actor* self, uint32_t id, uint32_t v) throw();
 
-void CombatCoverActorUtilities_StopAttackFromCover(Actor* self)
+void CombatCoverActorUtilities_StopAttackFromCover(Actor* apActor)
 {
-    if (((self->flags134 >> 11) & 7) - 2 <= 3)
+    if (((apActor->flags134 >> 11) & 7) - 2 <= 3)
     {
-        self->uiFlags |= 0x100000;
-        if ((((self->flags134 >> 14) & 0xf) - 6 & 0xfffffffd) == 0)
+        apActor->uiFlags |= 0x100000;
+        if ((((apActor->flags134 >> 14) & 0xf) - 6 & 0xfffffffd) == 0)
         {
-            Actor_StopAttack(self, BGSEquipIndex_INVALID);
+            Actor_StopAttack(apActor, BGSEquipIndex_INVALID);
             union { float f; uint32_t u; } zero;
             zero.f = 0.0f;
-            CombatAnimation_Execute_Actor(self, CombatAnimation::EXIT_IRONSIGHTS, zero.u);
+            CombatAnimation_Execute_Actor(apActor, CombatAnimation::EXIT_IRONSIGHTS, zero.u);
         }
     }
 }
@@ -6896,7 +6896,7 @@ struct ItemList {
 };
 
 // Visits every item in turn; stops at the first visit that does not return 1 and returns its result.
-int BSTArray_ForEach_BSPathingDoor(ItemList* list, void* visitor)
+int BSTArray_ForEach_BSPathingDoor(ItemList* list, void* functor)
 {
     void** it = 0;
     if (list->base.size)
@@ -6906,7 +6906,7 @@ int BSTArray_ForEach_BSPathingDoor(ItemList* list, void* visitor)
         end = (void**)list->allocator.data + list->base.size;
     int result = 1;
     for (; it != end; ++it) {
-        result = CombatCoverUtilities_lambda_48f9435a_operator_call(visitor, it);
+        result = CombatCoverUtilities_lambda_48f9435a_operator_call(functor, it);
         if (result != 1)
             break;
     }
@@ -7498,7 +7498,7 @@ public:
 	virtual void AddGoalNode();
 	virtual void Search();
 	virtual void GetGoalPolicy();
-	virtual CombatPathingSearchPolicy* GetSearchPolicyByType(unsigned type);
+	virtual CombatPathingSearchPolicy* GetSearchPolicy(unsigned type);
 
 	template <class T>
 	T* GetSearchPolicy();
@@ -7508,7 +7508,7 @@ public:
 template <class T>
 T* CombatNavmeshSearch::GetSearchPolicy()
 {
-	return static_cast<T*>(GetSearchPolicyByType(T::GetClassType()));
+	return static_cast<T*>(GetSearchPolicy(T::GetClassType()));
 }
 
 template CombatPathingSearchPolicyStandard* CombatNavmeshSearch::GetSearchPolicy<CombatPathingSearchPolicyStandard>();
@@ -8207,7 +8207,7 @@ struct BSPathingStreamRead
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual uint8_t unknown060(uint32_t* outValue);
+    virtual uint8_t DoReadNumericID(uint32_t* outValue);
     uint8_t Read(void** result);
 };
 
@@ -8223,7 +8223,7 @@ extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 uint8_t BSPathingStreamRead::Read(void** arRetVal)
 {
     uint32_t value = 0;
-    uint8_t success = unknown060(&value);
+    uint8_t success = DoReadNumericID(&value);
     if (value != 0)
     {
         *arRetVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(value);
@@ -8902,9 +8902,9 @@ struct DataReference
 
 void CombatBlackboard_Set_NiPointer_CombatCoverLocation(CombatBlackboard* context, Request* request, const DataReference& reference);
 
-void CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation(CombatBlackboard* context, Request* arKey, const DataReference& reference)
+void CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation(CombatBlackboard* context, Request* arKey, const DataReference& arData)
 {
-    NiRefObject* data = reference.data;
+    NiRefObject* data = arData.data;
     {
         DataReference retained = { data };
         if (data)
@@ -8930,7 +8930,7 @@ public:
 	virtual void V3();
 	virtual void V4();
 	virtual void V5(unsigned int);
-	virtual void V6(unsigned int);
+	virtual void DoWrite(unsigned int);
 	virtual void V7();
 	virtual void V8();
 	virtual void V9();
@@ -8949,7 +8949,7 @@ unsigned char BSPathingStreamWrite::Write(BSNavmeshEdgeHandle* arVal)
 	navMeshID = navMeshInfo->NavMeshID;
 	}
 	DoWriteNumericID(navMeshID);
-	V6(arVal->usTriangle);
+	DoWrite(arVal->usTriangle);
 	V5(arVal->iEdgeIndex);
 	return 1;
 }
@@ -8974,7 +8974,7 @@ public:
     virtual bool DoWriteNumericID(uint32_t value) throw();
 };
 
-// Writes the id of the entry's target (zero when it has none) and then its count.
+// Writes the id of the navmesh (zero when there is none) and then the number of the triangle.
 bool BSPathingStreamWrite_Write_BSNavmeshTriHandle(BSPathingStreamWrite* writer, const BSNavmeshTriHandle* arVal)
 {
     BSNavmeshInfo* target = arVal->pNavMeshInfo;
@@ -9503,13 +9503,16 @@ class CombatSharedPathT;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -9637,8 +9640,8 @@ AutoRegisterCreator<FindCoverPath, CombatObjectFactories>::AutoRegisterCreator(c
 
 // @f4 0x1410175a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
+// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, ...> and
+// AutoRegisterCreator<the same class, ...>.
 extern const void* const AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_3[];
 extern const void* const AutoRegisterCreator_vftable_CombatPathingGoalPolicyFindCover[];
 
@@ -9651,14 +9654,14 @@ FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
 void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
+// Stand-in for AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, ...>.
 struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatPathingGoalPolicyFindCover(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `arIdentifier`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathingGoalPolicyFindCover(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_3;
@@ -9687,13 +9690,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -9760,13 +9766,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -9830,13 +9839,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -9900,13 +9912,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -9970,13 +9985,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10040,13 +10058,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10110,13 +10131,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10180,13 +10204,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10259,13 +10286,16 @@ class CombatSharedPathT;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10320,13 +10350,16 @@ class CombatSharedPathT;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10379,13 +10412,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10438,13 +10474,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10493,13 +10532,16 @@ class CombatPathingSearchPolicyStandard;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10545,13 +10587,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10597,13 +10642,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10649,13 +10697,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10701,13 +10752,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -10786,13 +10840,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -11284,23 +11341,23 @@ Object* BSTSmallArray_CoverSegment_32_ctor(Object* apThis)
 
 // @f4 0x141018390  game/ai/combat/CombatBlackboard.inl:513
 namespace ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor {
-extern void* CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable[];  // the vtable of CombatBlackboardKey<AITimeStamp> (src: RTTI)
+extern void* CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable[];  // the vtable of CombatBlackboardKey<NiPointer<CombatCoverLocation>> (src: RTTI)
 extern __declspec(thread) uint32_t etMemContextS;  // this thread's context word
 
 class CombatBlackboardKeyRegistry;
 
-// src: RTTI (CombatBlackboardKey<AITimeStamp>), seen as its vtable.
-struct CombatBlackboardKeyView_AITimeStamp {
+// src: RTTI (CombatBlackboardKey<NiPointer<CombatCoverLocation>>), seen as its vtable.
+struct CombatBlackboardKeyView {
     void** vtable;  // 00
 };
 
-void CombatBlackboardMemberBase_ctor(CombatBlackboardKeyView_AITimeStamp* key);  // the base part's constructor
+void CombatBlackboardMemberBase_ctor(CombatBlackboardKeyView* key);  // the base part's constructor
 CombatBlackboardKeyRegistry* BSTSingletonImplicit_CombatBlackboardManager_QInstance();  // the registry
-void CombatBlackboardManager_AddMember(CombatBlackboardKeyRegistry* registry, CombatBlackboardKeyView_AITimeStamp* key);  // registers the key
+void CombatBlackboardManager_AddMember(CombatBlackboardKeyRegistry* registry, CombatBlackboardKeyView* key);  // registers the key
 
-// src: RTTI (CombatBlackboardKey<AITimeStamp>'s constructor, written out as a free function). Builds the base part,
+// src: RTTI (CombatBlackboardKey<NiPointer<CombatCoverLocation>>'s constructor, written out as a free function). Builds the base part,
 // sets the vtable and registers the key with the thread's context word set to 0x71 for the call; returns it.
-CombatBlackboardKeyView_AITimeStamp* CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor(CombatBlackboardKeyView_AITimeStamp* key)
+CombatBlackboardKeyView* CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor(CombatBlackboardKeyView* key)
 {
     CombatBlackboardMemberBase_ctor(key);
     key->vtable = CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable;

@@ -91,7 +91,7 @@ public:
     virtual void GetDurationImpl();
     virtual void GetType();
     virtual void TestCanPlay();
-    virtual int GetState();
+    virtual int GetMusicStatus();
 
     void BGSMusicSilenceTrack_DoUpdate();
 
@@ -105,7 +105,7 @@ public:
 void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoUpdate()
 {
     uint64_t limit = (uint64_t)(int64_t)(fDuration * 1000.0f);
-    if (GetState() == 1)
+    if (GetMusicStatus() == 1)
     {
         if (imp_GetTickCount64() - uiPlayTime > (uint32_t)limit)
             eTrackStatus = 4;

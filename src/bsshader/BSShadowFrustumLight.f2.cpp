@@ -30,6 +30,7 @@
 
 // @f4 0x1428d9280  bsshader/BSShadowFrustumLight.cpp:30
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+class BSCullingGroup;
 namespace ns_BSShadowFrustumLight_ctor {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
@@ -230,6 +231,10 @@ public:
     enum eShape { };
 
     virtual ~BSLight();
+    virtual void DeleteThis();
+    virtual void SetLight(NiLight*);
+    virtual bool GetIsShadowLight() const;
+    virtual void GetProjection();  // original: void GetProjection(unsigned int, DirectX::XMFLOAT4X4A&) const
     void SetFrustumFOV(float afXFOV, float afYFOV, NiCamera* apCamera, float afNearClip, float afFarClip) throw();
 
     float fLODDimmer;                                  // +16
@@ -300,6 +305,14 @@ public:
 
     BSShadowLight() throw();
     virtual ~BSShadowLight();
+    virtual bool GetIsShadowLight() const;
+    virtual void GetProjection();  // original: void GetProjection(unsigned int, DirectX::XMFLOAT4X4A&) const
+    virtual bool GetIsFrustumLight() const;
+    virtual bool GetIsDirectionalLight() const;
+    virtual bool GetIsParabolicLight() const;
+    virtual bool GetIsDualParabolicLight() const;
+    virtual void Accumulate(BSCullingGroup*) = 0;
+    virtual void Render(unsigned int) = 0;
     virtual void SetShadowMapCount(unsigned int auiCount) throw();
 
     unsigned int uiShadowMapCount;                     // +400
@@ -322,6 +335,10 @@ class BSShadowFrustumLight : public BSShadowLight {
 public:
     BSShadowFrustumLight(float afXFOV, float afYFOV, float afFalloffPower, float afNearClip, float afFarClip) throw();
     virtual ~BSShadowFrustumLight();
+    virtual void SetLight(NiLight*);
+    virtual bool GetIsFrustumLight() const;
+    virtual void Accumulate(BSCullingGroup*);
+    virtual void Render(unsigned int);
 
     float fNearClip;                                   // +512
     float fFarClip;                                    // +516

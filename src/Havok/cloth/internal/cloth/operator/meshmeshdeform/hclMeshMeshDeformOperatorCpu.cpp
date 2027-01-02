@@ -85,7 +85,7 @@ struct Source
     int32_t m_inputBufferIdx;
 };
 
-bool* hclMeshMeshDeformOperator_spuSupported(Source* source, bool* result, Table* table)
+bool* hclMeshMeshDeformOperator_spuSupported(Source* source, bool* result, Table* clothInstance)
 {
     int32_t count = source->m_inputTrianglesSubset_m_size;
     if (count > 0x400)
@@ -94,7 +94,7 @@ bool* hclMeshMeshDeformOperator_spuSupported(Source* source, bool* result, Table
         return result;
     }
 
-    Entry* entry = table->m_buffers_m_data[source->m_inputBufferIdx];
+    Entry* entry = clothInstance->m_buffers_m_data[source->m_inputBufferIdx];
     if (entry->m_positions_m_numElements > 0x400)
     {
         *result = false;

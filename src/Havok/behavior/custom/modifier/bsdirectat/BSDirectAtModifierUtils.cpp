@@ -195,7 +195,7 @@ struct BSDirectAtModifier
     char pad84[0x38];
     float m_currentGain;
     char padC0[0x90];
-    hkBool m_counteractSourceBoneWorldSpaceDelta;
+    hkBool m_snapToTarget;
 };
 
 extern "C" float BSCustomUtils_CalcTimeDeltaAdjustedGain(float gain, float timeStep);
@@ -207,10 +207,10 @@ void UpdateGains(BSDirectAtModifier& arMod, hkBool aDirectAt, float aTimeStep)
 {
     float gain = BSCustomUtils_CalcTimeDeltaAdjustedGain(aDirectAt.m_bool ? arMod.m_onGain : arMod.m_offGain, aTimeStep);
     float leadIn = BSCustomUtils_CalcTimeDeltaAdjustedGain(aDirectAt.m_bool ? arMod.m_onLeadIn : arMod.m_offLeadIn, aTimeStep);
-    if (arMod.m_counteractSourceBoneWorldSpaceDelta.m_bool)
+    if (arMod.m_snapToTarget.m_bool)
     {
         arMod.m_currentGain = 1.0f;
-        arMod.m_counteractSourceBoneWorldSpaceDelta.m_bool = 0;
+        arMod.m_snapToTarget.m_bool = 0;
         return;
     }
     float currentGain = arMod.m_currentGain;
@@ -361,10 +361,10 @@ void SetOutputVariables(void* arCharacterDir, void* arSourceDir, BSDirectAtModif
 
 void BSCustomUtils_DrawDebugTripod(void* arg, float value);
 
-void DrawDebugVisuals(uint8_t* object, void* arg)
+void DrawDebugVisuals(uint8_t* arMod, void* arSourceBonePose)
 {
-    if (reinterpret_cast<BSDirectAtModifier*>(object)->m_drawDebugInfo != 0)
-        BSCustomUtils_DrawDebugTripod(arg, 15.0f);
+    if (reinterpret_cast<BSDirectAtModifier*>(arMod)->m_drawDebugInfo != 0)
+        BSCustomUtils_DrawDebugTripod(arSourceBonePose, 15.0f);
 }
 
 // @f4 0x142008a80  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:405

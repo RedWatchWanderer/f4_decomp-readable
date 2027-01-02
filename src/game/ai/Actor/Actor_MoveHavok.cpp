@@ -1143,8 +1143,8 @@ public:
     virtual void VSlot042();
     virtual void VSlot043();
     virtual void VSlot044();
-    virtual void VSlot045(bhkWorld* apWorld);   // slot 45 (+0x168)
-    virtual void VSlot046(bhkWorld* apWorld);   // slot 46 (+0x170)
+    virtual void CreateInstance(bhkWorld* apWorld);   // slot 45 (+0x168)
+    virtual void AddToWorld(bhkWorld* apWorld);   // slot 46 (+0x170)
     virtual void VSlot047();
     virtual void SetCollisionFilterInfo(CFilter aFilter);   // slot 48 (+0x180)
 
@@ -1179,7 +1179,7 @@ public:
     virtual void VSlot061();
     virtual void VSlot062();
     virtual void VSlot063();
-    virtual bhkWorld* GetbhkWorld() const;   // slot 64 (+0x200)
+    virtual bhkWorld* GetWorldImpl() const;   // slot 64 (+0x200)
 
     void SetWorld(bhkWorld* apWorld);
     void ApplyRotation(const hkQuaternionf& arRotation, bool abUpdate);
@@ -1459,7 +1459,7 @@ void Actor::MoveHavok(bool abForceRec)
     const bool bsitSleepNormal = GetSitSleepState() == SIT_SLEEP_NORMAL;
     TESObjectCELL* pcell = pParentCell;
     bhkWorld* pworld = pcell ? pcell->GetHavokWorld() : 0;
-    const bool bchangingWorlds = pworld != pcon->GetbhkWorld();
+    const bool bchangingWorlds = pworld != pcon->GetWorldImpl();
     if (bchangingWorlds)
     {
         hclBSWorld* pclothWorld = pworld ? pworld->GetClothWorld() : 0;
@@ -1529,7 +1529,7 @@ void Actor::MoveHavok(bool abForceRec)
     if (pworld)
     {
         bhkWorldWriteLock lock(pworld);
-        pCurrentProcess->GetPoseBound()->VSlot045(pworld);
+        pCurrentProcess->GetPoseBound()->CreateInstance(pworld);
         const unsigned int uigroup = GetCharControllerFilter(this).GetSystemGroup();
         const CFilter poseBoundFilter(L_BIPED, uigroup);
         pCurrentProcess->GetPoseBound()->SetCollisionFilterInfo(poseBoundFilter);
@@ -1550,7 +1550,7 @@ void Actor::MoveHavok(bool abForceRec)
                 filter.SetNoCollideWithCharController();
             pcon->SetCollisionFilterInfo(filter);
             bhkWorld::SetMotion(pav, hknpMotionPropertiesId::PRESET_KEYFRAMED, true, true, true);
-            pCurrentProcess->GetPoseBound()->VSlot045(pworld);
+            pCurrentProcess->GetPoseBound()->CreateInstance(pworld);
             KeyframedVisitor keyframedVisitor = { pworld };
             BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(pav, keyframedVisitor);
         }
@@ -1583,7 +1583,7 @@ void Actor::MoveHavok(bool abForceRec)
             if (GetMount(spmount))
                 bhkUtilFunctions::SetLayerAndGroup(pav, L_BIPED_NO_CC, GetCharControllerFilter(spmount).GetSystemGroup());
             if (!(IsDead(true) && bragdoll) && pCurrentProcess && pCurrentProcess->GetPoseBound())
-                pCurrentProcess->GetPoseBound()->VSlot046(pworld);
+                pCurrentProcess->GetPoseBound()->AddToWorld(pworld);
         }
         ActorUtils::FixupCollisionForLandedFlyingActor(*this);
     }

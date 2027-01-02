@@ -25,11 +25,11 @@ struct Result
     uint8_t m_collisionTolerance[16];
 };
 
-void hknpModifierSharedData_initSt(Result* result, Source* source)
+void hknpModifierSharedData_initSt(Result* result, Source* world)
 {
-    __m128 value = *(__m128*)source->m_collisionTolerance;
-    result->m_solverInfo = source->m_solverInfo;
-    result->m_spaceSplitter = source->m_spaceSplitter;
+    __m128 value = *(__m128*)world->m_collisionTolerance;
+    result->m_solverInfo = world->m_solverInfo;
+    result->m_spaceSplitter = world->m_spaceSplitter;
     *(__m128*)result->m_collisionTolerance = value;
 }
 
@@ -72,21 +72,21 @@ struct hknpInternalCollideSharedData
     int m_enableRebuildCollisionCaches2; // +0x6c
 };
 
-hknpInternalCollideSharedData* hknpInternalCollideSharedData_ctor(hknpInternalCollideSharedData* apArg1, Object* __restrict apArg2)
+hknpInternalCollideSharedData* hknpInternalCollideSharedData_ctor(hknpInternalCollideSharedData* apArg1, Object* __restrict world)
 {
-    __m128 value = apArg2->m_collisionTolerance;
-    apArg1->m_solverInfo = apArg2->m_solverInfo;
-    void* spaceSplitter = apArg2->m_spaceSplitter;
+    __m128 value = world->m_collisionTolerance;
+    apArg1->m_solverInfo = world->m_solverInfo;
+    void* spaceSplitter = world->m_spaceSplitter;
     apArg1->m_collisionTolerance = value;
     apArg1->m_spaceSplitter = spaceSplitter;
-    apArg1->m_intSpaceUtil = &apArg2->m180;
-    auto t2 = apArg2->m_contactCachingEnabled;
-    auto t1 = t2 ? &apArg2->m_lastFrameContactData : 0;
+    apArg1->m_intSpaceUtil = &world->m180;
+    auto t2 = world->m_contactCachingEnabled;
+    auto t1 = t2 ? &world->m_lastFrameContactData : 0;
     apArg1->m_lastFrameContactData = t1;
-    void* bodies = apArg2->m_bodyManager_m_bodies_m_data;
+    void* bodies = world->m_bodyManager_m_bodies_m_data;
     apArg1->m_enableRebuildCollisionCaches1 = 0xffffffff;
     apArg1->m_bodies = bodies;
-    void* motions = apArg2->m_motionManager_m_motions_m_data;
+    void* motions = world->m_motionManager_m_motions_m_data;
     apArg1->m_enableRebuildCollisionCaches2 = 0;
     apArg1->m_motions = motions;
     return apArg1;

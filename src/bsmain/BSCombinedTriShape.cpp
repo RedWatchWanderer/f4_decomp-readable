@@ -584,16 +584,16 @@ struct BSCombinedTriShape_SetSubGeomLocalTransform_Entry
 
 struct BSCombinedTriShape_SetSubGeomLocalTransform_Owner
 {
-    void BSCombinedTriShape_SetSubGeomLocalTransform(const BSCombinedTriShape_SetSubGeomLocalTransform_Block& block, uint32_t index);
+    void BSCombinedTriShape_SetSubGeomLocalTransform(const BSCombinedTriShape_SetSubGeomLocalTransform_Block& arTransformation, uint32_t aOffset);
 
     uint8_t              unk000[0x1c0];
     BSCombinedTriShape_SetSubGeomLocalTransform_Entry* WorldDatas_pBuffer; // 0x1c0
 };
 
 // Stores the block in the entry at the index.
-void BSCombinedTriShape_SetSubGeomLocalTransform_Owner::BSCombinedTriShape_SetSubGeomLocalTransform(const BSCombinedTriShape_SetSubGeomLocalTransform_Block& block, uint32_t index)
+void BSCombinedTriShape_SetSubGeomLocalTransform_Owner::BSCombinedTriShape_SetSubGeomLocalTransform(const BSCombinedTriShape_SetSubGeomLocalTransform_Block& arTransformation, uint32_t aOffset)
 {
-    WorldDatas_pBuffer[index].NiLocalTransform = block;
+    WorldDatas_pBuffer[aOffset].NiLocalTransform = arTransformation;
 }
 
 // @f4 0x141d00cf0  bsmain/BSCombinedTriShape.cpp:378
@@ -1258,13 +1258,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager::Instance().Deallocate(ptr, false);
 }
 
-void** BSTSmartPointer_operator_assign_BSCombinedTriShape_2(void** self, long* rhs) {
+void** BSTSmartPointer_operator_assign_BSCombinedTriShape_2(void** self, long* apRhs) {
     long* old = static_cast<long*>(*self);
-    if (rhs != old) {
-        if (rhs != nullptr) {
-            _InterlockedIncrement(rhs);
+    if (apRhs != old) {
+        if (apRhs != nullptr) {
+            _InterlockedIncrement(apRhs);
         }
-        *self = rhs;
+        *self = apRhs;
         if (old != nullptr && _InterlockedDecrement(old) == 0) {
             BSCombinedTriShape_TextureFileNameArray_dtor(old);
             HeapFree(old);

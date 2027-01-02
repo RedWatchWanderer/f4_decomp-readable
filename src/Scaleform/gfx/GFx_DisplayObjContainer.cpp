@@ -10,12 +10,12 @@
 // @f4 0x142208720  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -2213,7 +2213,7 @@ public:
     virtual void Dummy100();
     virtual void Dummy101();
     virtual void Dummy102();
-    virtual int GetPlayListMode(bool flag);     // 0x338
+    virtual int CheckAdvanceStatus(bool flag);     // 0x338
     void AddToOptimizedPlayList();
 
     char pad08[0x18];
@@ -2258,7 +2258,7 @@ void DisplayObjContainer::OnInsertionAsLevel(int level)
         }
     }
     AS3::Scaleform_GFx_InteractiveObject_AddToPlayList(this);
-    int mode = GetPlayListMode((GetFlagA() && !GetFlagB()));
+    int mode = CheckAdvanceStatus((GetFlagA() && !GetFlagB()));
     switch (mode)
     {
     case -1:

@@ -16,6 +16,8 @@
 #include "NiExtraData.h"
 #include "NiObjectNET.h"
 #include "types/EaseOutInterpolator.h"
+#include "NiAVObject.h"
+#include "types/BGSTransform.h"
 
 namespace DirectX {
 void XMScalarSinCos(float *pSin, float *pCos, float Value);
@@ -122,24 +124,12 @@ AlignedPoint &NiTransform_operator_mul_NiPoint3(const NiTransform *self, Aligned
   return out;
 }
 
-class NiAVObject : public NiObjectNET {
-public:
-  void Update(NiUpdateData &arData);
-  NiTransform m_kLocal, m_kWorld;
-  NiPoint3 m_kWorldBound_m_kCenter;
-};
-
 class NiUpdateData {
 public:
   float fTime;
   void *pCamera, *camera;
   unsigned FadeNodeDepth;
   NiUpdateData() : fTime(0), pCamera(0), camera(0), FadeNodeDepth(0) {}
-};
-
-class BGSTransform {
-public:
-  void ApplyTo3D(NiAVObject *ap3D);
 };
 
 struct BGSPreviewTransform {
@@ -269,7 +259,7 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
         MakeZRotation(addedRot, -afItemRotation);
         pobj->m_kLocal.m_Rotate = multiply(rot, addedRot);
         pobj->Update(updateData);
-        NiPoint3 rotationCenter = pobj->m_kWorldBound_m_kCenter;
+        NiPoint3 rotationCenter = pobj->m_kWorldBound.m_kCenter;
         const BSConnectPoint::Parents *pconPoints =
             reinterpret_cast<const BSConnectPoint::Parents *>(
                 pobj->GetExtraData(BSConnectPoint_Parents_TagS));

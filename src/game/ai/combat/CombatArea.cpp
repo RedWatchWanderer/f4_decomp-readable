@@ -1128,10 +1128,10 @@ public:
     virtual void v04();
     virtual void v05();
     virtual void v06();
-    virtual bool IsInRange(const void* position, float tolerance);
+    virtual bool CheckLocation(const void* position, float tolerance);
 
     void CombatAreaHoldPosition_InvalidateActiveArea();
-    void CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(ActorData** actor);
+    void CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(ActorData** arEvent);
 
     uint8_t unk08[0x24];
     bool bEnabled;
@@ -1142,10 +1142,10 @@ public:
 };
 
 // Advances when the current stage is waiting and the actor is in range.
-void SceneAction::CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(ActorData** actor) {
+void SceneAction::CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(ActorData** arEvent) {
     if (bEnabled) {
         int32_t stage = iActiveAreaIndex;
-        if (stage >= 0 && HoldAreaArray_pBuffer[static_cast<uint32_t>(stage)].First == 2 && IsInRange((*actor)->position, 0.0f)) {
+        if (stage >= 0 && HoldAreaArray_pBuffer[static_cast<uint32_t>(stage)].First == 2 && CheckLocation((*arEvent)->position, 0.0f)) {
             CombatAreaHoldPosition_InvalidateActiveArea();
         }
     }
@@ -1832,14 +1832,14 @@ struct BSTSetBase_SetForEachConstShimFunctor {
 void BSTScatterTableKernel_NoOpFunctor_PipboyMapData(void* a1, void* a2);
 void BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues(void* dst, BSTSetBase_SetForEachConstShimFunctor* src);
 
-void BSTSetBase_CopyTo_TESObjectREFR(BSTSetBase* self, BSTSetBase* other)
+void BSTSetBase_CopyTo_TESObjectREFR(BSTSetBase* self, BSTSetBase* arRhs)
 {
-    if (self == other)
+    if (self == arRhs)
         return;
 
-    Element* items = other->pTable;
+    Element* items = arRhs->pTable;
     if (items != nullptr) {
-        uint32_t remaining = other->uiSize;
+        uint32_t remaining = arRhs->uiSize;
         if (remaining != 0) {
             while (remaining--) {
                 if (items->ref != nullptr) {
@@ -1850,14 +1850,14 @@ void BSTSetBase_CopyTo_TESObjectREFR(BSTSetBase* self, BSTSetBase* other)
             }
         }
     } else {
-        other->uiSize = 0;
+        arRhs->uiSize = 0;
     }
 
-    uint32_t n = other->uiSize;
-    other->uiFree = n;
-    other->uiLastFree = n;
+    uint32_t n = arRhs->uiSize;
+    arRhs->uiFree = n;
+    arRhs->uiLastFree = n;
 
-    void* element = other;
+    void* element = arRhs;
     BSTSetBase_SetForEachConstShimFunctor view;
     view.rFunctor = &element;
     BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues((reinterpret_cast<char*>(self) + 8), &view);
@@ -3227,13 +3227,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3297,13 +3300,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3367,13 +3373,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3437,13 +3446,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3537,13 +3549,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3589,13 +3604,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3641,13 +3659,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -3805,23 +3826,23 @@ BSTTuple* BSTTuple_ctor_CombatAreaHoldPosition_HOLD_AREA_Area_CombatArea_2(BSTTu
 
 // @f4 0x140fffd40  game/ai/combat/CombatBlackboard.inl:513
 namespace ns_CombatBlackboardKey_ctor_TESObjectREFR {
-extern void* CombatBlackboardKey_vftable_TESObjectREFR[];  // the vtable of CombatBlackboardKey<AITimeStamp> (src: RTTI)
+extern void* CombatBlackboardKey_vftable_TESObjectREFR[];  // the vtable of CombatBlackboardKey<BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTScatterTableDefaultHashPolicy>> (src: RTTI)
 extern __declspec(thread) uint32_t etMemContextS;  // this thread's context word
 
 class CombatBlackboardKeyRegistry;
 
-// src: RTTI (CombatBlackboardKey<AITimeStamp>), seen as its vtable.
-struct CombatBlackboardKeyView_AITimeStamp {
+// src: RTTI (CombatBlackboardKey<BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTScatterTableDefaultHashPolicy>>), seen as its vtable.
+struct CombatBlackboardKeyView {
     void** vtable;  // 00
 };
 
-void CombatBlackboardMemberBase_ctor(CombatBlackboardKeyView_AITimeStamp* key);  // the base part's constructor
+void CombatBlackboardMemberBase_ctor(CombatBlackboardKeyView* key);  // the base part's constructor
 CombatBlackboardKeyRegistry* BSTSingletonImplicit_CombatBlackboardManager_QInstance();  // the registry
-void CombatBlackboardManager_AddMember(CombatBlackboardKeyRegistry* registry, CombatBlackboardKeyView_AITimeStamp* key);  // registers the key
+void CombatBlackboardManager_AddMember(CombatBlackboardKeyRegistry* registry, CombatBlackboardKeyView* key);  // registers the key
 
-// src: RTTI (CombatBlackboardKey<AITimeStamp>'s constructor, written out as a free function). Builds the base part,
+// src: RTTI (CombatBlackboardKey<BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTScatterTableDefaultHashPolicy>>'s constructor, written out as a free function). Builds the base part,
 // sets the vtable and registers the key with the thread's context word set to 0x71 for the call; returns it.
-CombatBlackboardKeyView_AITimeStamp* CombatBlackboardKey_ctor(CombatBlackboardKeyView_AITimeStamp* key)
+CombatBlackboardKeyView* CombatBlackboardKey_ctor(CombatBlackboardKeyView* key)
 {
     CombatBlackboardMemberBase_ctor(key);
     key->vtable = CombatBlackboardKey_vftable_TESObjectREFR;
@@ -6124,12 +6145,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatArea()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatArea
 
 // @f4 0x142be9e80
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

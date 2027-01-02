@@ -643,14 +643,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419ce690  Havok/behavior/behavior/sequence/hkbSequence.h:37
@@ -658,14 +658,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbSequence_operator_delete(GameObject* object, uint64_t index)
+void hkbSequence_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419ce760
@@ -728,7 +728,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419ce820  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBoolVariableSequencedData_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419ce820
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -756,7 +756,7 @@ void hkArrayBase_hkbBoolVariableSequencedData_clearAndDeallocate(ValueBuffer* bu
 
 // @f4 0x1419ce880  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbEventSequencedData_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419ce880
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -784,7 +784,7 @@ void hkArrayBase_hkbEventSequencedData_clearAndDeallocate(ValueBuffer* buffer, h
 
 // @f4 0x1419ce8e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbIntVariableSequencedData_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419ce8e0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -812,7 +812,7 @@ void hkArrayBase_hkbIntVariableSequencedData_clearAndDeallocate(ValueBuffer* buf
 
 // @f4 0x1419ce940  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbRealVariableSequencedData_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419ce940
 // src: reasoned name
 
 class hkMemoryAllocator {

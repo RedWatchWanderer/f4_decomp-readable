@@ -341,10 +341,10 @@ public:
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, BGSObjectInstance* handle, float* value) throw();
 
-float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* apRefTarget)
+float AiFormulas_GetSpeechChallangeXP(uint32_t aeChallengeLevel, TESObjectREFR* apRefTarget)
 {
     float value = 0.0f;
-    switch (kind)
+    switch (aeChallengeLevel)
     {
     case 1:
     case 4:
@@ -496,13 +496,13 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* context, BGSObjectInsta
                    BGSObjectInstance* second, float* result);
 
 // src: PC_PDB_2019 0x14065d360
-int AiFormulas_ComputePickpocketSuccess(float first, float afTargetSkill, uint32_t auiValueStolen, float afWeightStolen,
+int AiFormulas_ComputePickpocketSuccess(float afThiefSkill, float afTargetSkill, uint32_t auiValueStolen, float afWeightStolen,
                   Actor* apThief, Actor* apTarget, TESForm* apItemPickpocketing, bool aPlacingItem)
 {
     BGSObjectInstance targetInstance;
     BGSObjectInstance itemInstance;
 
-    float value = fPickPocketActorSkillMult_uValue_str * first + fPickPocketActorSkillBase_uValue_str;
+    float value = fPickPocketActorSkillMult_uValue_str * afThiefSkill + fPickPocketActorSkillBase_uValue_str;
     value += (fPickPocketTargetSkillMult_uValue_str * afTargetSkill + fPickPocketTargetSkillBase_uValue_str);
     value += (static_cast<float>(auiValueStolen) * fPickPocketAmountMult_uValue_str + fPickPocketAmountBase_uValue_str);
     value += (fPickPocketWeightMult_uValue_str * afWeightStolen + fPickPocketWeightBase_uValue_str);
@@ -685,14 +685,14 @@ struct Primary
 bool AVDeriveRegenRate_CheckException_Actor_ActorValueInfo(Primary* self);
 float BGSPropertySheet_GetPropertyValue(void* component, void* arg);
 
-float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
+float AiFormulas_AVDeriveRegenRate(void* apActor, void* arInfo)
 {
     float result = 0.0f;
-    if (secondary)
+    if (apActor)
     {
-        Primary* pactor = (Primary*)((char*)secondary - 0x58);
+        Primary* pactor = (Primary*)((char*)apActor - 0x58);
         if (pactor && !AVDeriveRegenRate_CheckException_Actor_ActorValueInfo(pactor))
-            result = BGSPropertySheet_GetPropertyValue(pactor->pRace + 0xa8, arg);
+            result = BGSPropertySheet_GetPropertyValue(pactor->pRace + 0xa8, arInfo);
     }
     return result;
 }
@@ -774,7 +774,7 @@ class ActorValueOwner
 public:
     virtual void slot0();
     virtual float GetValue(const LocalActorValueInfo* akInfo) const;
-    virtual float GetBaseValue(const LocalActorValueInfo* akInfo) const;
+    virtual float GetPermanentActorValue(const LocalActorValueInfo* akInfo) const;
 };
 
 class ActorBase
@@ -808,7 +808,7 @@ float AiFormulas_AVDeriveHealth(const ActorValueOwner* apOwner, const LocalActor
     {
         const LocalActorValueInfo* pAV = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
         const LocalActorValueInfo* pClamp = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;
-        float fendurance = ActorValueInfo_ClampActorValue(pClamp, pActor->GetBaseValue(pAV));
+        float fendurance = ActorValueInfo_ClampActorValue(pClamp, pActor->GetPermanentActorValue(pAV));
         int iLevel = Actor_GetLevel(pActor) - 1;
         int iBonus = iLevel > 0 ? iLevel : 0;
         fHealth = (fHealthEnduranceMult_uValue_str * fendurance + fHealthEnduranceOffset_uValue_str) * (float)iBonus + fAVDHealthStartEndMult_uValue_str * fendurance;
@@ -829,7 +829,7 @@ class ActorValue
 {
 public:
     char pad00[8];
-    const ActorValueInfo* pHealth;          // 0x08
+    const ActorValueInfo* pACTION_POINTS;          // 0x08
     char pad10[0x1e0 - 0x10];
     const ActorValueInfo* pFatigue;         // 0x1e0
 };
@@ -864,9 +864,9 @@ public:
 // src: PC_PDB_2019 0x14065dbe0
 float AiFormulas::AVDeriveFatigueAPMax(const ActorValueOwner* apOwner, const ActorValueInfo&)
 {
-    const ActorValueInfo* pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
+    const ActorValueInfo* pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS;
     float fbaseMaxAP = apOwner->GetPermanentActorValue(pInfo);
-    pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
+    pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS;
     float ftempMaxAP = apOwner->GetModifier(AVM_TEMPORARY, pInfo);
     float ftotalMaxAP = ftempMaxAP + fbaseMaxAP;
     pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pFatigue;
@@ -930,9 +930,9 @@ unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
 
 // @f4 0x14065ddf0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* AiFormulas_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* AiFormulas_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1075,7 +1075,7 @@ public:
     virtual void GetFormDetailedString();
     virtual void GetKnown();
     virtual void GetRandomAnim();
-    virtual bool Check(int arg);        // 0xe8
+    virtual bool GetPlayable(int arg);        // 0xe8; original: bool GetPlayable(const TBO_InstanceData *) const
 };
 
 class Actor
@@ -1098,7 +1098,7 @@ bool AVDeriveRegenRate_CheckException(const Actor& arActor, const ActorValueInfo
     if (&arInfo == BSTSingletonImplicit<ActorValue>::QInstance().pTarget
         && bHealthRegenFromRacePlayerOnly_uValue_str
         && &arActor != TESObjectREFR_pPlayerRefr
-        && arActor.pRace->Check(0)
+        && arActor.pRace->GetPlayable(0)
         && !arActor.GetEssential(true))
         return true;
     return false;
@@ -1141,9 +1141,9 @@ bool AiFormulas_lambda_63250898_operator_call(uint32_t* key, layout::BSResource_
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool AiFormulas_lambda_87fd7ffc_operator_call(void*, void* entry)
+bool AiFormulas_lambda_87fd7ffc_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2030,12 +2030,12 @@ void init_bhkConvert_vHk2BSScaleSC_AiFormulas()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AiFormulas
 
 // @f4 0x142b71a90
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2090,11 +2090,11 @@ namespace ns_atexit_bHealthRegenFromRacePlayerOnly {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -2119,7 +2119,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

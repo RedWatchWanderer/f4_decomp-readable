@@ -429,12 +429,12 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn(void)
 // @f4 0x1427afe70  bsshader/visibility/BSPrecomputedVisibility.cpp:1102
 extern "C" void Umbra_QueryExt_queryStaticShadowCasters(void* self, void* a2, void* a3, uint32_t a4, uint32_t a5, uint32_t a6, uint64_t a7);
 
-extern "C" void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchShadowQueryFn(void* self)
+extern "C" void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchShadowQueryFn(void* apData)
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    uint8_t* p = reinterpret_cast<uint8_t*>(apData);
     uint32_t v = *reinterpret_cast<uint32_t*>(p + 0x19034);
     void* q = *reinterpret_cast<void**>(p + 0x19000);
-    Umbra_QueryExt_queryStaticShadowCasters(self, q, p + 0x19008, 0, v, 5, 0);
+    Umbra_QueryExt_queryStaticShadowCasters(apData, q, p + 0x19008, 0, v, 5, 0);
 }
 
 // @f4 0x1427afeb0  bsshader/visibility/BSPrecomputedVisibility.cpp:2004
@@ -906,9 +906,9 @@ extern FormEntry* BSPrecomputedVisibility_DoorStateData_ClosedDoorSet_pTerminato
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-bool BSPrecomputedVisibility_DoorStateData_IsDoorIDOpen(uint32_t formId)
+bool BSPrecomputedVisibility_DoorStateData_IsDoorIDOpen(uint32_t auiID)
 {
-    uint32_t key = (formId & 0xffffff) | 0xfe000000;
+    uint32_t key = (auiID & 0xffffff) | 0xfe000000;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     FormEntry* found = 0;
@@ -1756,14 +1756,14 @@ bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTOb
 }   // namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena
 
 // @f4 0x1427b19f0  bscore/bstarrayalg.h:197
-int32_t Find_Umbra(const void* self, const uint64_t* val, uint32_t startIdx, const ArrayEqualFunctor<Umbra::Tome const*,Umbra::Tome const*>& arFunctor) {
+int32_t Find_Umbra(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<Umbra::Tome const*,Umbra::Tome const*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }

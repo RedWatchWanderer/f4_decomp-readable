@@ -207,13 +207,13 @@ struct Struct
     uint32_t m_size;
 };
 
-void hkVectorNf_mul(Struct* array, const float* factors)
+void hkVectorNf_mul(Struct* array, const float* vIn)
 {
     float* begin = array->m_elements;
     float* end = begin + ((int64_t)(int32_t)(array->m_size + 3) >> 2) * 4;
     for (float* p = begin; p < end; p += 4)
     {
-        _mm_store_ps(p, _mm_mul_ps(_mm_load_ps(p), _mm_load_ps(factors)));
+        _mm_store_ps(p, _mm_mul_ps(_mm_load_ps(p), _mm_load_ps(vIn)));
     }
 }
 

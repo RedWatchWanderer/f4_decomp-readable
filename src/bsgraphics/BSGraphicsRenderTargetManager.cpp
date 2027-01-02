@@ -3458,16 +3458,16 @@ public:
     uint8_t bUpdateResolutionOnlyWhenMoving;
     bool bUseDynamicResolutionViewportAsDefaultViewport;   // FA7
 
-    void SetTextureRenderTarget(uint32_t slot, int target, bool copy);
+    void SetTextureRenderTarget(uint32_t aStage, int aRenderTarget, bool aCopy);
 };
 }
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
 // src: PC_PDB_2019 0x141d31e50
-void BSGraphics::RenderTargetManager::SetTextureRenderTarget(uint32_t slot, int target, bool copy)
+void BSGraphics::RenderTargetManager::SetTextureRenderTarget(uint32_t aStage, int aRenderTarget, bool aCopy)
 {
-    BSGraphics_gRenderer.SetTextureRenderTarget(slot, RenderTargetIdA[target], copy);
+    BSGraphics_gRenderer.SetTextureRenderTarget(aStage, RenderTargetIdA[aRenderTarget], aCopy);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager
 
@@ -3871,16 +3871,16 @@ public:
     uint8_t bUpdateResolutionOnlyWhenMoving;
     bool bUseDynamicResolutionViewportAsDefaultViewport;   // FA7
 
-    void SetTextureRenderTarget(uint32_t slot, int target, TextureAddressMode addressMode, bool copy);
+    void SetTextureRenderTarget(uint32_t aStage, int aRenderTarget, TextureAddressMode aMode, bool aCopy);
 };
 }
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
 // src: PC_PDB_2019 0x141d31f00
-void BSGraphics::RenderTargetManager::SetTextureRenderTarget(uint32_t slot, int target, BSGraphics::TextureAddressMode addressMode, bool copy)
+void BSGraphics::RenderTargetManager::SetTextureRenderTarget(uint32_t aStage, int aRenderTarget, BSGraphics::TextureAddressMode aMode, bool aCopy)
 {
-    BSGraphics_gRenderer.SetTextureRenderTarget(slot, RenderTargetIdA[target], addressMode, copy);
+    BSGraphics_gRenderer.SetTextureRenderTarget(aStage, RenderTargetIdA[aRenderTarget], aMode, aCopy);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureRenderTarget_TextureAddressMode
 
@@ -4481,16 +4481,16 @@ public:
     uint8_t bUpdateResolutionOnlyWhenMoving;
     bool bUseDynamicResolutionViewportAsDefaultViewport;   // FA7
 
-    void SetTextureStencil(uint32_t slot, int target, TextureAddressMode addressMode);
+    void SetTextureStencil(uint32_t aStage, int aStencilTarget, TextureAddressMode aMode);
 };
 }
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
 // src: PC_PDB_2019 0x141d32210
-void BSGraphics::RenderTargetManager::SetTextureStencil(uint32_t slot, int target, BSGraphics::TextureAddressMode addressMode)
+void BSGraphics::RenderTargetManager::SetTextureStencil(uint32_t aStage, int aStencilTarget, BSGraphics::TextureAddressMode aMode)
 {
-    BSGraphics_gRenderer.SetTextureStencil(slot, DepthStencilTargetIdA[target], addressMode);
+    BSGraphics_gRenderer.SetTextureStencil(aStage, DepthStencilTargetIdA[aStencilTarget], aMode);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureStencil_TextureAddressMode
 
@@ -4877,16 +4877,16 @@ public:
     uint8_t bUpdateResolutionOnlyWhenMoving;
     bool bUseDynamicResolutionViewportAsDefaultViewport;   // FA7
 
-    void SetTextureCubeMap(uint32_t slot, int target);
+    void SetTextureCubeMap(uint32_t aStage, int aCubemapTarget);
 };
 }
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
 // src: PC_PDB_2019 0x141d322f0
-void BSGraphics::RenderTargetManager::SetTextureCubeMap(uint32_t slot, int target)
+void BSGraphics::RenderTargetManager::SetTextureCubeMap(uint32_t aStage, int aCubemapTarget)
 {
-    BSGraphics_gRenderer.SetTextureCubeMap(slot, CubeMapRenderTargetIdA[target]);
+    BSGraphics_gRenderer.SetTextureCubeMap(aStage, CubeMapRenderTargetIdA[aCubemapTarget]);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureCubeMap
 
@@ -6795,16 +6795,16 @@ public:
     uint32_t unkDC0;
     int RenderTargetIdA[100];  // DC4
 
-    void SetVSTextureRenderTarget(uint32_t slot, int target, TextureAddressMode addressMode, bool copy);
+    void SetVSTextureRenderTarget(uint32_t aStage, int aRenderTarget, TextureAddressMode aeMode, bool aCopy);
 };
 }
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
 // src: PC_PDB_2019 0x141d32380
-void BSGraphics::RenderTargetManager::SetVSTextureRenderTarget(uint32_t slot, int target, TextureAddressMode addressMode, bool copy)
+void BSGraphics::RenderTargetManager::SetVSTextureRenderTarget(uint32_t aStage, int aRenderTarget, TextureAddressMode aeMode, bool aCopy)
 {
-    BSGraphics_gRenderer.SetVSTextureRenderTarget(slot, RenderTargetIdA[target], addressMode, copy);
+    BSGraphics_gRenderer.SetVSTextureRenderTarget(aStage, RenderTargetIdA[aRenderTarget], aeMode, aCopy);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetVSTextureRenderTarget_TextureAddressMode
 
@@ -7277,16 +7277,16 @@ public:
     uint8_t bUpdateResolutionOnlyWhenMoving;
     bool bUseDynamicResolutionViewportAsDefaultViewport;   // FA7
 
-    void SetVSTextureRenderTarget(uint32_t slot, int target, bool copy);
+    void SetVSTextureRenderTarget(uint32_t aStage, int aRenderTarget, bool aCopy);
 };
 }
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
 // src: PC_PDB_2019 0x141d32550
-void BSGraphics::RenderTargetManager::SetVSTextureRenderTarget(uint32_t slot, int target, bool copy)
+void BSGraphics::RenderTargetManager::SetVSTextureRenderTarget(uint32_t aStage, int aRenderTarget, bool aCopy)
 {
-    BSGraphics_gRenderer.SetVSTextureRenderTarget(slot, RenderTargetIdA[target], copy);
+    BSGraphics_gRenderer.SetVSTextureRenderTarget(aStage, RenderTargetIdA[aRenderTarget], aCopy);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetVSTextureRenderTarget_BSGraphicsRenderTargetManager
 
@@ -7731,16 +7731,16 @@ public:
     uint8_t bUpdateResolutionOnlyWhenMoving;
     bool bUseDynamicResolutionViewportAsDefaultViewport;   // FA7
 
-    void SetCSTextureRenderTarget(uint32_t slot, int target, bool copy);
+    void SetCSTextureRenderTarget(uint32_t aStage, int aTarget, bool aCopy);
 };
 }
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
 // src: PC_PDB_2019 0x141d326a0
-void BSGraphics::RenderTargetManager::SetCSTextureRenderTarget(uint32_t slot, int target, bool copy)
+void BSGraphics::RenderTargetManager::SetCSTextureRenderTarget(uint32_t aStage, int aTarget, bool aCopy)
 {
-    BSGraphics_gRenderer.SetCSTextureRenderTarget(slot, RenderTargetIdA[target], copy);
+    BSGraphics_gRenderer.SetCSTextureRenderTarget(aStage, RenderTargetIdA[aTarget], aCopy);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCSTextureRenderTarget
 
@@ -8800,7 +8800,7 @@ struct TargetHandle { unsigned int TargetId; char pad04[0x4]; BSTAtomicValue_int
 
 // src: reasoned name (lock-free compare-and-swap on a reference count: claims the count if it is
 
-bool TryAcquireOwner(TargetHandle* arHandle, uint32_t aTarget, uint32_t* arId, void** apReservation)
+bool AcquireTarget(TargetHandle* arHandle, uint32_t aTarget, uint32_t* arId, void** apReservation)
 {
     uint32_t* count = reinterpret_cast<uint32_t*>(&arHandle->Reserved);
     uint32_t observed = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(count), static_cast<long>(aTarget), -1));

@@ -145,24 +145,24 @@ struct BufferReaders
 extern BufferReaders NiAnimationKey_ms_saves;
 void NiObject_SaveBinary(SerializedRecord* record, Archive* archive);
 
-void NiPSysEmitterCtlrData_SaveBinary(SerializedRecord* record, Archive* archive)
+void NiPSysEmitterCtlrData_SaveBinary(SerializedRecord* record, Archive* kStream)
 {
-    NiObject_SaveBinary(record, archive);
+    NiObject_SaveBinary(record, kStream);
 
-    archive->ReadUInt32(&record->primary.count);
+    kStream->ReadUInt32(&record->primary.count);
     if (record->primary.count > 0)
     {
-        archive->ReadUInt32(&record->primary.type);
-        NiAnimationKey_ms_saves.primary[record->primary.type](archive, record->primary.entries, record->primary.count);
+        kStream->ReadUInt32(&record->primary.type);
+        NiAnimationKey_ms_saves.primary[record->primary.type](kStream, record->primary.entries, record->primary.count);
     }
 
-    archive->ReadUInt32(&record->secondary.count);
+    kStream->ReadUInt32(&record->secondary.count);
     for (uint32_t ui = 0; ui < record->secondary.count; ++ui)
     {
         if (record->secondary.count)
         {
-            archive->ReadUInt32(&record->secondary.type);
-            NiAnimationKey_ms_saves.secondary[record->secondary.type](archive, record->secondary.entries, record->secondary.count);
+            kStream->ReadUInt32(&record->secondary.type);
+            NiAnimationKey_ms_saves.secondary[record->secondary.type](kStream, record->secondary.entries, record->secondary.count);
         }
     }
 }

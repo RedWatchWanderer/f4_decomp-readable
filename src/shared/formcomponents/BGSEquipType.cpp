@@ -55,13 +55,13 @@ struct Cls_14013f3f0 {
     void* pEquipSlot;
 };
 
-extern "C" void BGSEquipType_InitComponent(Cls_14013f3f0* self, void* arg)
+extern "C" void BGSEquipType_InitComponent(Cls_14013f3f0* self, void* apForm)
 {
-    if (self->pEquipSlot == nullptr || arg == nullptr) {
+    if (self->pEquipSlot == nullptr || apForm == nullptr) {
         return;
     }
     uint32_t uitempint = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
-    void* file = TESForm_GetFile(arg, -1);
+    void* file = TESForm_GetFile(apForm, -1);
     TESForm_AddCompileIndex(&uitempint, file);
     TESForm* pform = TESForm_GetFormByNumericID(uitempint);
     if (pform != nullptr && pform->cFormType == 0x7c) {
@@ -195,7 +195,7 @@ public:
     virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual const BGSEquipSlot* GetEquipSlotFromInstance(TBO_InstanceData* instance);   // 0x38
+    virtual const BGSEquipSlot* GetEquipSlot(TBO_InstanceData* instance);   // 0x38
 
     static BGSEquipType* GetFormAsEquipType(TESForm* form);
     static const BGSEquipSlot* GetEquipSlot(const BGSObjectInstance& arObject);
@@ -207,7 +207,7 @@ const BGSEquipSlot* BGSEquipType::GetEquipSlot(const BGSObjectInstance& arObject
     TBO_InstanceData* instance = arObject.spInstanceData;
     const BGSEquipSlot* result = 0;
     if (BGSEquipType* type = GetFormAsEquipType(arObject.pObject))
-        result = type->GetEquipSlotFromInstance(instance);
+        result = type->GetEquipSlot(instance);
     return result;
 }
 }   // namespace ns_BGSEquipType_GetEquipSlot_BGSObjectInstance
@@ -374,10 +374,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSEquipType_lambda_f06e84c7_operator_call(const uint32_t& key, void* const& item)
+bool BGSEquipType_lambda_f06e84c7_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }

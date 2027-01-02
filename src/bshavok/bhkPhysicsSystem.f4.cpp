@@ -256,6 +256,28 @@ NiObject* bhkPhysicsSystem::CreateClone(NiCloningProcess& arCloning)
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class NiCloningProcess;
+class NiControllerManager;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiObjectGroup;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiStream;
+class NiSwitchNode;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 namespace ns_bhkPhysicsSystem_CreateUniqueSystem {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -387,6 +409,45 @@ class hknpPhysicsSystem : public hkReferencedObject {};
 class NiObject : public NiRefObject {
 public:
 
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+    virtual NiSwitchNode* IsSwitchNode();
+    virtual BSFadeNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+    virtual NiTriStrips* IsTriStrips();
+    virtual BSTriShape* IsTriShape();
+    virtual BSDynamicTriShape* IsDynamicTriShape();
+    virtual BSSegmentedTriShape* IsSegmentedTriShape();
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();
+    virtual NiGeometry* IsNiGeometry();
+    virtual NiTriBasedGeom* IsNiTriBasedGeom();
+    virtual NiTriShape* IsNiTriShape();
+    virtual NiParticles* IsParticlesGeom();
+    virtual NiParticleSystem* IsParticleSystem();
+    virtual BSLines* IsLinesGeom();
+    virtual NiLight* IsLight();
+    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
+    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
+    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
+    virtual NiObject* CreateClone(NiCloningProcess&);
+    virtual void LoadBinary(NiStream&);
+    virtual void LinkObject(NiStream&);
+    virtual bool RegisterStreamables(NiStream&);
+    virtual void SaveBinary(NiStream&);
+    virtual bool IsEqual(NiObject*);
+    virtual void ProcessClone(NiCloningProcess&);
+    virtual void PostLinkObject(NiStream&);
+    virtual bool StreamCanSkip();
+    virtual const NiRTTI* GetStreamableRTTI() const;
+    virtual unsigned int GetBlockAllocationSize() const;
+    virtual NiObjectGroup* GetGroup() const;
+    virtual void SetGroup(NiObjectGroup*);
+    virtual NiControllerManager* IsNiControllerManager();
 protected:
   NiObject();
 };
@@ -395,6 +456,13 @@ class bhkPhysicsSystem : public NiObject {
 public:
   bhkPhysicsSystem(hknpPhysicsSystemData &arData) : spSystemData(&arData), ActivateOnAdd(false) {}
   virtual ~bhkPhysicsSystem();
+  virtual const NiRTTI* GetRTTI() const;
+  virtual NiObject* CreateClone(NiCloningProcess&);
+  virtual void LoadBinary(NiStream&);
+  virtual void LinkObject(NiStream&);
+  virtual bool RegisterStreamables(NiStream&);
+  virtual void SaveBinary(NiStream&);
+  virtual bool IsEqual(NiObject*);
   virtual bhkPhysicsSystem *CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdxA);
 
   hkRefPtr<hknpPhysicsSystemData> spSystemData;

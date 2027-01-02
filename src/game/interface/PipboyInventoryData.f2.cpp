@@ -1108,7 +1108,7 @@ public:
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void OnChanged();
+    virtual void OnValueChanged();
 
     ScaledObject* PipboyPrimitiveValue_float_operator_assign(float value);
 
@@ -1121,7 +1121,7 @@ public:
 ScaledObject* ScaledObject::PipboyPrimitiveValue_float_operator_assign(float aValue) {
     if (aValue != value) {
         value = aValue;
-        OnChanged();
+        OnValueChanged();
     }
     return this;
 }

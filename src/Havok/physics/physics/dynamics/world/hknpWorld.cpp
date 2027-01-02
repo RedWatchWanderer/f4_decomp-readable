@@ -111,11 +111,11 @@
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* self);
 extern "C" void hknpThreadSafetyCheck_releaseWriteAccess(void* self);
 
-extern "C" void hknpWorld_setGravity(void* self, const void* src)
+extern "C" void hknpWorld_setGravity(void* self, const void* gravity)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     hknpThreadSafetyCheck_acquireWriteAccess(p + 0x690);
-    __m128 value = _mm_load_ps(reinterpret_cast<const float*>(src));
+    __m128 value = _mm_load_ps(reinterpret_cast<const float*>(gravity));
     _mm_store_ps(reinterpret_cast<float*>(p + 0x5B0), value);
     hknpThreadSafetyCheck_releaseWriteAccess(p + 0x690);
 }
@@ -2050,7 +2050,6 @@ namespace hkBlockStreamBase {
 		int m_numElements;
 	};
 }
-class hknpDeactivationManager;
 struct hknpIslandIdDiscriminant
 {
 };
@@ -3049,65 +3048,65 @@ void nopShapeCast_hknpWorld()
 // @f4 0x1414c2f30  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:467
 void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsCompressedMesh_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsCompressedMesh_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpCompressedMeshShapeUtil_getClosestPointsToConvex(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpCompressedMeshShapeUtil_getClosestPointsToConvex(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1414c2f50  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:482
 void hknpExternMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsExternMesh_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsExternMesh_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpExternMeshShapeUtil_getClosestPointsToConvex(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpExternMeshShapeUtil_getClosestPointsToConvex(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1414c2f70  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:497
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsHeightField_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsHeightField_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpHeightFieldShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpHeightFieldShape_getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1414c2f90  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:512
 void hknpStaticCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsStaticCompound_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsStaticCompound_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpStaticCompoundShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpStaticCompoundShape_getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1414c2fb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:527
 void hknpDynamicCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsDynamicCompound_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsDynamicCompound_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpDynamicCompoundShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpDynamicCompoundShape_getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1414c2fd0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:542
 void hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1414c2ff0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:557
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_heightFieldVsCompressedMesh_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_heightFieldVsCompressedMesh_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1414c3010  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:572
 void hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_heightFieldVsHeightfield_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_heightFieldVsHeightfield_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x1414c3030  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
@@ -3417,12 +3416,12 @@ void hknpClosestPointFuncs_compoundVsShape_hknpWorld(hknpCollisionQueryContext* 
 void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpWorld(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_hknpWorld(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_hknpWorld(void* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_hknpWorld(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_hknpWorld(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 
 // @f4 0x1414c3620  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
@@ -4284,7 +4283,7 @@ template <typename TArg1, typename TArg2>
 class hkSignal2 : public hkSignal
 {
 public:
-    void fire(TArg1 arg1, TArg2 arg2);
+    void fire(TArg1 p0, TArg2 p1);
 };
 
 class hknpWorldSignals
@@ -4362,8 +4361,6 @@ public:
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[12];
 };
-
-class hknpSolverData;
 
 class hknpWorld
 {
@@ -5757,10 +5754,10 @@ struct ElementHandle {
 };
 
 // description (ours): applies the default transform to the indexed element, then tags it with state 3.
-void hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase(void* owner, void* reserved, ElementHandle* handle)
+void hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase(void* owner, void* input, ElementHandle* event)
 {
-    hknpWorld_setBodyVelocity(owner, handle->index, g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
-    hknpWorld_setBodyMotionProperties(owner, handle->index, 3);
+    hknpWorld_setBodyVelocity(owner, event->index, g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
+    hknpWorld_setBodyMotionProperties(owner, event->index, 3);
 }
 
 // @f4 0x1414c5390  Havok/physics/physics/dynamics/world/hknpWorld.cpp:3293
@@ -6175,41 +6172,41 @@ void Grid::hknpGrid_addRange_hkBlockStreamBase(hkBlockStreamBase::Writer& writer
 // @f4 0x1414c5a30  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpCompressedMeshShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
-void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
+void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector, uint64_t startCollector)
 {
-    hknpCompressedMeshShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
+    hknpCompressedMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x1414c5a80  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpDynamicCompoundShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
-void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
+void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector, uint64_t startCollector)
 {
-    hknpDynamicCompoundShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
+    hknpDynamicCompoundShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x1414c5ad0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpExternMeshShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
-void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
+void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector, uint64_t startCollector)
 {
-    hknpExternMeshShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
+    hknpExternMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x1414c5b20  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpHeightFieldShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
-void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
+void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector, uint64_t startCollector)
 {
-    hknpHeightFieldShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
+    hknpHeightFieldShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x1414c5b70  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpStaticCompoundShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
-void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
+void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_hknpWorld(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector, uint64_t startCollector)
 {
-    hknpStaticCompoundShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
+    hknpStaticCompoundShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x1414c5d00  Havok/common/base/container/array/hkArrayUtil.inl:66
@@ -9313,8 +9310,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hknpClosestPointsQuery;
-
 // src: PDB 1.10.155 (struct hknpShapeCastQuery: base hknpCollisionQuery, m_shape 0x20, m_ray 0x30, m_accuracy 0x60, m_startTolerance 0x64, m_hitTolerance 0x68 and m_body 0x70, the size 0x80, the gaps named by their offset)
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -11889,7 +11884,7 @@ void hkArray_hkMassElement::Clear() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
     }
     m_data = 0;
     m_capacityAndFlags = (int32_t)0x80000000u;
@@ -12107,7 +12102,7 @@ void hkInplaceArray_hkMassElement_2::Clear() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
     }
     m_data = 0;
     m_capacityAndFlags = (int32_t)0x80000000u;
@@ -12435,7 +12430,7 @@ struct hknpBodyQualityLibrary
     virtual void Destroy();
     virtual void GetClassType();
     virtual void CalculateContentStatistics();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     ReferenceState state;
 
@@ -12454,7 +12449,7 @@ struct hknpBodyQualityLibrary
         while (_InterlockedCompareExchange(&state.atomic, next, previous) != previous);
 
         if (static_cast<uint16_t>(next) == 0)
-            DeleteThis();
+            deleteThisReferencedObject();
     }
 };
 
@@ -13078,14 +13073,14 @@ struct PostSolveSignal
 struct hknpWorldSignals
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	Member10_Object k10;
-	Member18_Object k18;
-	Member20_Object k20;
-	Member28_Object k28;
+	Member8_Object m_worldShifted;
+	Member10_Object m_bodyBufferFull;
+	Member18_Object m_bodyBufferChanged;
+	Member20_Object m_bodyCreated;
+	Member28_Object m_bodyAdded;
 	BodyRemovedSignal m_bodyRemoved;
-	Member38_Object k38;
-	Member40_Object k40;
+	Member38_Object m_bodyDestroyed;
+	Member40_Object m_motionBufferFull;
 	MotionBufferChangedSignal m_motionBufferChanged;
 	MotionCreatedSignal m_motionCreated;
 	MotionDestroyedSignal m_motionDestroyed;
@@ -13132,14 +13127,14 @@ void hknpWorldSignals_dtor(hknpWorldSignals* apThis)
 	hkSignal_destroy(&apThis->m_motionDestroyed);
 	hkSignal_destroy(&apThis->m_motionCreated);
 	hkSignal_destroy(&apThis->m_motionBufferChanged);
-	hkSignal_destroy(&apThis->k40);
-	hkSignal_destroy(&apThis->k38);
+	hkSignal_destroy(&apThis->m_motionBufferFull);
+	hkSignal_destroy(&apThis->m_bodyDestroyed);
 	hkSignal_destroy(&apThis->m_bodyRemoved);
-	hkSignal_destroy(&apThis->k28);
-	hkSignal_destroy(&apThis->k20);
-	hkSignal_destroy(&apThis->k18);
-	hkSignal_destroy(&apThis->k10);
-	hkSignal_destroy(&apThis->k8);
+	hkSignal_destroy(&apThis->m_bodyAdded);
+	hkSignal_destroy(&apThis->m_bodyCreated);
+	hkSignal_destroy(&apThis->m_bodyBufferChanged);
+	hkSignal_destroy(&apThis->m_bodyBufferFull);
+	hkSignal_destroy(&apThis->m_worldShifted);
 	hkSignal_destroy(apThis);
 }
 }   // namespace ns_hknpWorldSignals_dtor
@@ -15527,7 +15522,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThisReferencedObject(); // slot 3
+    virtual void deleteThisReferencedObject(); // slot 3
 
     void AddReference()
     {
@@ -15552,7 +15547,7 @@ public:
                 updated = ((old - 1) ^ old) & 0xFFFF ^ old;
             } while (_InterlockedCompareExchange(&countAndSize, updated, old) != old);
             if ((uint16_t)updated == 0)
-                DeleteThisReferencedObject();
+                deleteThisReferencedObject();
         }
     }
 
@@ -15676,7 +15671,7 @@ struct hkReferencedObject
     virtual void Destroy();
     virtual void GetClassType();
     virtual void CalculateContentStatistics();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     ReferenceState state;
 
@@ -15710,7 +15705,7 @@ struct hkReferencedObject
         while (_InterlockedCompareExchange(&state.atomic, next, previous) != previous);
 
         if (static_cast<uint16_t>(next) == 0)
-            DeleteThis();
+            deleteThisReferencedObject();
     }
 };
 
@@ -15890,7 +15885,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -15913,7 +15908,7 @@ public:
                 desired = old ^ (((old - 1) ^ old) & 0xffff);
             } while (_InterlockedCompareExchange(&state, desired, old) != old);
             if ((desired & 0xffff) == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };
@@ -18040,39 +18035,39 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 }   // namespace ns_dispatchClosestPointsQuery_hknpWorld
 
 // @f4 0x1414d0920  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:129
-void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_t *a4, int64_t *a5,uint16_t *a6,uint64_t *a7,uint64_t a8, char a9,uint64_t a10,uint64_t a11)
+void dispatchShapeCastQuery_hknpWorld(int64_t dispatchTable,int64_t *queryContext,int64_t *query,uint64_t *queryShapeInfo, int64_t *targetShape,uint16_t *targetShapeFilterData,uint64_t *targetShapeInfo,uint64_t queryToTarget, char queryAndTargetSwapped,uint64_t collector,uint64_t startCollector)
 {
     char v3;
     struct { uint16_t f0 [2]; uint32_t f1; uint64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t *f7; } m_s98;
     struct { uint16_t f0 [2]; uint32_t f1; int64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t f7; } m_s60;
 
-    int64_t *filter = (int64_t *)*a3;
+    int64_t *filter = (int64_t *)*query;
     if (filter != nullptr) {
-        m_s60.f0[0] = (uint16_t)a3[1];
-        m_s60.f1 = *(uint32_t *)((int64_t)a3 + 0xc);
-        m_s60.f2 = a3[2];
-        m_s60.f3 = *a4;
-        m_s60.f4 = a4[1];
-        m_s60.f5 = a4[2];
-        m_s60.f6 = *(uint32_t *)(a4 + 3);
-        m_s60.f7 = a3[4];
-        m_s98.f0[0] = *a6;
-        m_s98.f1 = reinterpret_cast<uint32_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_collisionFilterInfo);
-        m_s98.f2 = reinterpret_cast<uint64_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_userData);
-        m_s98.f3 = *a7;
-        m_s98.f4 = a7[1];
-        m_s98.f5 = a7[2];
-        m_s98.f6 = *(uint32_t *)(a7 + 3);
-        m_s98.f7 = a5;
-        v3 = ((hknpCollisionFilter *)filter)->isCollisionEnabled(2, a9 == '\0', (void *)m_s60.f0, (void *)m_s98.f0);
+        m_s60.f0[0] = (uint16_t)query[1];
+        m_s60.f1 = *(uint32_t *)((int64_t)query + 0xc);
+        m_s60.f2 = query[2];
+        m_s60.f3 = *queryShapeInfo;
+        m_s60.f4 = queryShapeInfo[1];
+        m_s60.f5 = queryShapeInfo[2];
+        m_s60.f6 = *(uint32_t *)(queryShapeInfo + 3);
+        m_s60.f7 = query[4];
+        m_s98.f0[0] = *targetShapeFilterData;
+        m_s98.f1 = reinterpret_cast<uint32_t&>(reinterpret_cast<hknpQueryFilterData*>(targetShapeFilterData)->m_collisionFilterInfo);
+        m_s98.f2 = reinterpret_cast<uint64_t&>(reinterpret_cast<hknpQueryFilterData*>(targetShapeFilterData)->m_userData);
+        m_s98.f3 = *targetShapeInfo;
+        m_s98.f4 = targetShapeInfo[1];
+        m_s98.f5 = targetShapeInfo[2];
+        m_s98.f6 = *(uint32_t *)(targetShapeInfo + 3);
+        m_s98.f7 = targetShape;
+        v3 = ((hknpCollisionFilter *)filter)->isCollisionEnabled(2, queryAndTargetSwapped == '\0', (void *)m_s60.f0, (void *)m_s98.f0);
         if (v3 == '\0') {
             return;
         }
     }
-    uint64_t v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)a3[4] + 0x20))((int64_t *)a3[4]);
-    int v1 = *(int *)(*a2 + (int64_t)(int)v5 * 4);
-    int type = ((hknpShape *)a5)->getType();
-    (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)type * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
+    uint64_t v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)query[4] + 0x20))((int64_t *)query[4]);
+    int v1 = *(int *)(*queryContext + (int64_t)(int)v5 * 4);
+    int type = ((hknpShape *)targetShape)->getType();
+    (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(dispatchTable + ((int64_t)*(int *)(*queryContext + (int64_t)type * 4) + (int64_t)v1 * 0xb) * 8))(queryContext,query,queryShapeInfo,targetShape,targetShapeFilterData,targetShapeInfo,queryToTarget,queryAndTargetSwapped,collector,startCollector);
 }
 
 // @f4 0x1414d0ad0  Havok/common/base/container/array/hkarray.inl:351
@@ -18396,7 +18391,7 @@ struct ListNode_1414d1050 {
     };
 };
 
-void hkSignal2_hknpWorld_hknpSolverData_fire(hkSignal2_hknpWorld_ptr_hknpSolverData_ptr* head, void* a, void* b)
+void hkSignal2_hknpWorld_hknpSolverData_fire(hkSignal2_hknpWorld_ptr_hknpSolverData_ptr* head, void* p0, void* p1)
 {
     uint64_t* link = reinterpret_cast<uint64_t*>(head);
     head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
@@ -18408,7 +18403,7 @@ void hkSignal2_hknpWorld_hknpSolverData_fire(hkSignal2_hknpWorld_ptr_hknpSolverD
             node->vtbl->unk00(node, 1);
             *link = (*link & 3) | next;
         } else {
-            node->vtbl->unk10(node, a, b);
+            node->vtbl->unk10(node, p0, p1);
             if (node->nextFlags & 3) {
                 node->vtbl->unk00(node, 1);
                 *link = (*link & 3) | next;
@@ -21182,17 +21177,17 @@ void hkTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const
 // @f4 0x1414d42f0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:177
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void hknpPostCollideTask_getName(void* apArg1, void* apArg2)
+void hknpPostCollideTask_getName(void* apArg1, void* nameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Post Collide");
+    hkStringBuf_operator_assign_char(nameOut, "Post Collide");
 }
 
 // @f4 0x1414d4300  Havok/physics/physics/dynamics/world/hknpWorld.cpp:200
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void hknpPostSolveTask_getName(void* apArg1, void* apArg2)
+void hknpPostSolveTask_getName(void* apArg1, void* nameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Post Solve");
+    hkStringBuf_operator_assign_char(nameOut, "Post Solve");
 }
 
 // @f4 0x1414d4310  Havok/physics/physics/dynamics/simulation/hknpSimulationContext.inl:10
@@ -21294,13 +21289,13 @@ void* hkTaskGraph_getTasks(void* value)
 struct hknpSimulationContext {
     char header[0x10];
     hknpSimulationThreadContext entries[1];  // 10
-    hknpSimulationThreadContext* getThreadContext(int i);
+    hknpSimulationThreadContext* getThreadContext(int threadIdx);
 };
 
 // src: reasoned; address of entry i.
-hknpSimulationThreadContext* hknpSimulationContext::getThreadContext(int i)
+hknpSimulationThreadContext* hknpSimulationContext::getThreadContext(int threadIdx)
 {
-    return &entries[i];
+    return &entries[threadIdx];
 }
 
 // @f4 0x1414d43f0  Havok/common/base/types/hkSignalSlots.h:75
@@ -21310,15 +21305,15 @@ bool hkSignal_hasSubscriptions(const uint64_t* self)
 }
 
 // @f4 0x1414d4400  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.inl:65
-void hknpDeactivationManager_initDeactivationManager(hknpDeactivationManager* destination, __int64 value)
+void hknpDeactivationManager_initDeactivationManager(hknpDeactivationManager* destination, __int64 world)
 {
-    destination->m_world = reinterpret_cast<hknpWorld*>(value);
+    destination->m_world = reinterpret_cast<hknpWorld*>(world);
 }
 
 // @f4 0x1414d4410  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.h:124
 // src: PDB 1.10.155 name hknpConstraintManager::ConstraintOps::invalidate; description (ours): sets the result to the largest signed 32-bit value.
-void hknpConstraintManager_ConstraintOps_invalidate(int32_t* value) {
-    *value = 2147483647;
+void hknpConstraintManager_ConstraintOps_invalidate(int32_t* constraint) {
+    *constraint = 2147483647;
 }
 
 // @f4 0x1414d4420  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.h:36
@@ -21447,12 +21442,12 @@ bool hknpConstraint_isValid(const uint32_t* self)
 }
 
 // @f4 0x1414d4520  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpWorldEx(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpWorldEx(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -21461,12 +21456,12 @@ int hkSignal2_MemberSlot_matchMethod_hknpWorldEx(void* a, void* b, int c)
 }
 
 // @f4 0x1414d4540  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal1_MemberSlot_matchMethod_hknpBodyQualityId(void* a, void* b, int c)
+int hkSignal1_MemberSlot_matchMethod_hknpBodyQualityId(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -21475,12 +21470,12 @@ int hkSignal1_MemberSlot_matchMethod_hknpBodyQualityId(void* a, void* b, int c)
 }
 
 // @f4 0x1414d4560  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal1_MemberSlot_matchMethod_hknpMaterialId(void* a, void* b, int c)
+int hkSignal1_MemberSlot_matchMethod_hknpMaterialId(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -21507,9 +21502,9 @@ void hknpConstraintManager_Iterator_next(int64_t *self)
 
 // @f4 0x1414d45d0  Havok/common/base/types/hkBaseTypes.h:807
 // Whether none of the bits in a_mask are set in the flag byte, as a 32-bit 0 or 1.
-int hkFlags_hknpConstraint_FlagsEnum_unsigned_char_noneIsSet(const unsigned char* a_flags, unsigned char a_mask)
+int hkFlags_hknpConstraint_FlagsEnum_unsigned_char_noneIsSet(const unsigned char* a_flags, unsigned char mask)
 {
-	return (*a_flags & a_mask) == 0;
+	return (*a_flags & mask) == 0;
 }
 
 // @f4 0x1414d45e0  Havok/common/base/types/hkBaseTypes.h:807
@@ -21548,9 +21543,9 @@ struct UnknownRecord
     unsigned char unk3d;
     unsigned char m_cellIndex;
 };
-void hknpMotionManager_overrideCellIndexInternal(UnknownRecord* record, unsigned char value)
+void hknpMotionManager_overrideCellIndexInternal(UnknownRecord* motion, unsigned char newCellIndex)
 {
-    record->m_cellIndex = value;
+    motion->m_cellIndex = newCellIndex;
 }
 
 // @f4 0x1414d4610  Havok/common/base/container/commandstream/hkCommandStream.h:76

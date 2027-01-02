@@ -724,7 +724,7 @@ public:
     virtual void GetVisualsRace();
     virtual void GetPhysicsTransform();
     virtual void GetBoundMin();
-    virtual NiPoint3 GetBoundHalfExtents() const;
+    virtual NiPoint3 GetBoundMax() const;
 
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
@@ -749,7 +749,7 @@ static inline float GetRefExtent(const TESObjectREFR* apRef) {
         if (pActor) {
             return Actor_GetForwardLength(pActor);
         }
-        return apRef->GetBoundHalfExtents().y * apRef->GetScale();
+        return apRef->GetBoundMax().y * apRef->GetScale();
     }
     return 0.0f;
 }
@@ -2326,9 +2326,9 @@ bool Actor::CombatUtilities_IsActorUsingMelee() {
 namespace ns_CombatUtilities_IsActorUsingRanged {
 extern "C" void AIProcess_ForEachEquippedItem_lambda_a35ff238(void* self, uint8_t flag, void* out);
 
-extern "C" uint8_t CombatUtilities_IsActorUsingRanged(Actor* self)
+extern "C" uint8_t CombatUtilities_IsActorUsingRanged(Actor* apActor)
 {
-    void* obj = self->pCurrentProcess;
+    void* obj = apActor->pCurrentProcess;
     uint8_t result = 0;
     if (obj != nullptr) {
         void* inner = &result;
@@ -3291,13 +3291,13 @@ struct CombatUtilities_CalculateDistanceSquared_NiPoint3_Owner {
     float data_Location[4];
 };
 
-float CombatUtilities_CalculateDistanceSquared_NiPoint3(CombatUtilities_CalculateDistanceSquared_NiPoint3_Owner* self, const NiPoint3* other)
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(CombatUtilities_CalculateDistanceSquared_NiPoint3_Owner* apRef, const NiPoint3* arLocation)
 {
-    __m128 a = _mm_load_ps(self->data_Location);
+    __m128 a = _mm_load_ps(apRef->data_Location);
     __m128 delta;
-    delta.m128_f32[0] = other->x;
-    delta.m128_f32[1] = other->y;
-    delta.m128_f32[2] = other->z;
+    delta.m128_f32[0] = arLocation->x;
+    delta.m128_f32[1] = arLocation->y;
+    delta.m128_f32[2] = arLocation->z;
     __m128 d = _mm_sub_ps(a, delta);
     __m128 sq = _mm_mul_ps(d, d);
     __m128 t = _mm_shuffle_ps(sq, sq, 0x99);
@@ -3475,9 +3475,9 @@ float CombatUtilities::CalculateBoundDistanceSquared(const TESObjectREFR& arRef,
 // @f4 0x1410b72a0  game/ai/combat/CombatUtilities.cpp:2738
 bool CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
 
-bool CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingAway(unsigned __int64 apActor, unsigned __int64 apTarget)
 {
-	return CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingAway_NiPoint3(apActor, apTarget + 0xd0);
 }
 
 // @f4 0x1410b72c0  game/ai/combat/CombatUtilities.cpp:2712
@@ -3553,9 +3553,9 @@ bool CombatUtilities::IsActorMovingAway(Actor* apActor, const NiPoint3& arLocati
 // @f4 0x1410b73a0  game/ai/combat/CombatUtilities.cpp:2775
 bool CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
 
-bool CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingToward(unsigned __int64 apActor, unsigned __int64 apTarget)
 {
-	return CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingToward_NiPoint3(apActor, apTarget + 0xd0);
 }
 
 // @f4 0x1410b73c0  game/ai/combat/CombatUtilities.cpp:2748
@@ -6090,9 +6090,9 @@ template unsigned int SegmentFloatArray::Add<LineSegment, float>(LineSegment aFi
 
 // @f4 0x1410bb6b0  bscore/bstarrayalg.h:381
 namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_733afe3c_BSScrapArrayAllocator {
-// addr: 0x1410bb720
-// src: PC_PDB_2019 0x1410bb720
-// src: public symbol name, PC_PDB_2019 0x1410bb720
+// addr: 0x1410bb6b0
+// src: PC_PDB_2019 0x1410bb6b0
+// src: public symbol name, PC_PDB_2019 0x1410bb6b0
 
 struct BSFastNavmeshEdgeHandle
 {
@@ -7827,10 +7827,10 @@ BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach(const AccurateAttackRange
 int BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -8406,9 +8406,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_030d3816 {
 int AIProcess_ForEachEquippedItem_lambda_7b4684cb(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_030d3816(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_030d3816(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_7b4684cb(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_030d3816
@@ -8419,9 +8419,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c6b2b5f4 {
 int AIProcess_ForEachEquippedItem_lambda_a35ff238(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_c6b2b5f4(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_c6b2b5f4(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_a35ff238(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c6b2b5f4
@@ -8538,7 +8538,7 @@ struct AvoidTable
     }
 
     template <class Fn>
-    void ForEachImpl(const Fn& a_functor) const;
+    void ForEachImpl(const Fn& aFunctor) const;
 };
 
 struct AvoidInnerFunctor;
@@ -8569,14 +8569,14 @@ struct AvoidForEachFunctor
 
 // src: PC_PDB_2019 0x1410bdea0
 template <>
-void AvoidTable::ForEachImpl<AvoidForEachFunctor>(const AvoidForEachFunctor& a_functor) const
+void AvoidTable::ForEachImpl<AvoidForEachFunctor>(const AvoidForEachFunctor& aFunctor) const
 {
     ConstIterator it = begin();
     ConstIterator endIt = end();
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     while (it != endIt && eresult == BSContainer::Continue)
     {
-        eresult = a_functor(*it);
+        eresult = aFunctor(*it);
         ++it;
     }
 }
@@ -8713,13 +8713,13 @@ struct CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct {
     uint8_t unk_field_2;
 };
 
-extern "C" CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct* CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor(CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct* self, TESObjectREFR* arg)
+extern "C" CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct* CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor(CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct* self, TESObjectREFR* apRef)
 {
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0x10000;
     self->bCanFloat = 0;
-    void* pass = (arg->cFormType == 0x41) ? reinterpret_cast<uint8_t*>(arg) : nullptr;
+    void* pass = (apRef->cFormType == 0x41) ? reinterpret_cast<uint8_t*>(apRef) : nullptr;
     CombatPathingSearchPolicyStandard_Setup_Actor(self, pass);
     return self;
 }
@@ -9329,14 +9329,14 @@ void BSTArray_MoveItems_LineSegment(BSTArrayBase* self, uint32_t aiDestIndex, ui
 }
 
 // @f4 0x1410bec80  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_CombatMathUtilities(void* self, uint32_t index, uint32_t count)
+void BSTArray_RemoveFast_CombatMathUtilities(void* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x20);
-    base->size -= count;
+    uint32_t tail = base->size - aiIndex - aiHowMany;
+    uint32_t moveCount = (tail < aiHowMany) ? tail : aiHowMany;
+    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), aiIndex, base->size - moveCount, moveCount, 0x20);
+    base->size -= aiHowMany;
 }
 
 // @f4 0x1410bed00  game/ai/combat/CombatUtilities.cpp:471
@@ -9826,12 +9826,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatUtilities()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatUtilities
 
 // @f4 0x142beb030
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

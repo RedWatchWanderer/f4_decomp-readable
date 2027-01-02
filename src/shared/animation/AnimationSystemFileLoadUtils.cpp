@@ -416,7 +416,7 @@ bool AnimationSystemFileLoadUtils_lambda_d8f0bb22_helper_func_cdecl(void* const&
 
 // @f4 0x1407ff420  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_a08261ca {
-// addr: 0x141c9e280
+// addr: 0x1407ff420
 // src: reasoned name
 
 extern "C" {

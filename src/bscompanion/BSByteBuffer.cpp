@@ -79,10 +79,10 @@ uint32_t BSByteBuffer_Write(layout::BSByteBuffer* self, uint64_t apSource, uint6
 {
     BSByteBuffer_HandleExpansion(self, aSize);
     const uint64_t capacity = self->Capacity;
-    const uint64_t value3 = reinterpret_cast<uint64_t>(self->pData);
+    const uint64_t bufferData = reinterpret_cast<uint64_t>(self->pData);
     const uint64_t value4 = self->Offset;
     const uint64_t value5 = self->Offset;
-    const uint32_t callResult2 = static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>((value3 + value5)), (capacity - value4), reinterpret_cast<const void*>(apSource), aSize));
+    const uint32_t callResult2 = static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>((bufferData + value5)), (capacity - value4), reinterpret_cast<const void*>(apSource), aSize));
     self->Offset = (self->Offset + aSize);
     return callResult2;
 }

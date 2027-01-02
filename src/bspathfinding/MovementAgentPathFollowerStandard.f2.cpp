@@ -1683,7 +1683,7 @@ public:
   virtual void Query05() const;
   virtual void Query06() const;
   virtual void Query07() const;
-  virtual bool GetGoalLocation(NiPoint3 &arGoalLocation, float &arfGoalRadius) const = 0;
+  virtual bool GetCurrentGoalAndRadius(NiPoint3 &arGoalLocation, float &arfGoalRadius) const = 0;
 };
 
 class MovementAgentPathFollowerStandard : public MovementAgent, public IMovementQueryPathFollowing {
@@ -1703,7 +1703,7 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() con
     float flastParameter = (float)(spPath->GetNumNodes() - 1);
     float fdistFromLastNodeToPointOnRadius = 10.0f;
     NiPoint3A goalLocation;
-    if (GetGoalLocation(goalLocation, fdistFromLastNodeToPointOnRadius) &&
+    if (GetCurrentGoalAndRadius(goalLocation, fdistFromLastNodeToPointOnRadius) &&
         fdistFromLastNodeToPointOnRadius > 0.0f) {
       NiPoint3A ignorePoint3(NiPoint3_ZERO);
       fdistFromLastNodeToPointOnRadius -= 1.0f;

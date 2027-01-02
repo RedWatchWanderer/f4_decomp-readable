@@ -85,14 +85,14 @@ protected:
 class hkaParameterizedReferenceFrame : public hkaDefaultAnimatedReferenceFrame
 {
 public:
-    explicit hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame* other);
+    explicit hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame* baseReferenceFrame);
     virtual ~hkaParameterizedReferenceFrame();
 };
 
 // src: PC_PDB_2019 0x141f9dfd0
-hkaParameterizedReferenceFrame::hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame* other)
+hkaParameterizedReferenceFrame::hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame* baseReferenceFrame)
 {
-    hkaDefaultAnimatedReferenceFrame::operator=(*other);
+    hkaDefaultAnimatedReferenceFrame::operator=(*baseReferenceFrame);
     m_frameType = REFERENCE_FRAME_PARAMETRIC;
 }
 

@@ -89,11 +89,11 @@ void cleanupLoadedObjecthkRootLevelContainerNamedVariant(Object* p)
 // @f4 0x14174c6f0  Havok/common/serialize/classes/reflections/hkRootLevelContainerReflection.cpp:122
 void hkRootLevelContainer_ctor(void* param);
 
-void finishLoadedObjecthkRootLevelContainer(void* param)
+void finishLoadedObjecthkRootLevelContainer(void* p)
 {
-    if (param != nullptr)
+    if (p != nullptr)
     {
-        hkRootLevelContainer_ctor(param);
+        hkRootLevelContainer_ctor(p);
     }
 }
 

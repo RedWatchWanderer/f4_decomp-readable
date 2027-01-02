@@ -160,8 +160,8 @@ struct MovementPathManagerAgentAvoidBox {
     void* pRegisterInterface;
 };
 
-void MovementPathManagerAgentAvoidBox_RegisterWithController(MovementPathManagerAgentAvoidBox* self, void* value) {
-    self->pRegisterInterface = value;
+void MovementPathManagerAgentAvoidBox_RegisterWithController(MovementPathManagerAgentAvoidBox* self, void* arRegisterInterface) {
+    self->pRegisterInterface = arRegisterInterface;
 }
 
 // @f4 0x14254b3d0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:144
@@ -500,27 +500,27 @@ struct Payload {
 extern "C" void MovementAvoidBoxQuery_Write(void* body, Writer* writer);
 
 // Dumps the object through the writer interface.  src: reasoned name
-void MovementPathManagerAgentAvoidBox_SaveGame(Payload* self, Writer* writer)
+void MovementPathManagerAgentAvoidBox_SaveGame(Payload* self, Writer* arStream)
 {
-    writer->vtbl->DoWrite(writer, self->eState);
-    writer->vtbl->setFloat(writer, self->fNormalizedDeceleration);
-    MovementAvoidBoxQuery_Write(self->body, writer);
-    writer->vtbl->setByte(writer, self->bCanOpenDoors);
+    arStream->vtbl->DoWrite(arStream, self->eState);
+    arStream->vtbl->setFloat(arStream, self->fNormalizedDeceleration);
+    MovementAvoidBoxQuery_Write(self->body, arStream);
+    arStream->vtbl->setByte(arStream, self->bCanOpenDoors);
 
     if (self->spLastDoor != NULL) {
         uint32_t id = self->spLastDoor->vtbl->getId(self->spLastDoor);
-        writer->vtbl->DoWrite(writer, id);
-        self->spLastDoor->vtbl->Write(self->spLastDoor, writer);
+        arStream->vtbl->DoWrite(arStream, id);
+        self->spLastDoor->vtbl->Write(self->spLastDoor, arStream);
     } else {
-        writer->vtbl->DoWrite(writer, 0);
+        arStream->vtbl->DoWrite(arStream, 0);
     }
 
     if (self->spLockData != NULL) {
         uint32_t id = self->spLockData->vtbl->getId(self->spLockData);
-        writer->vtbl->DoWrite(writer, id);
-        self->spLockData->vtbl->writeSecond(self->spLockData, writer);
+        arStream->vtbl->DoWrite(arStream, id);
+        self->spLockData->vtbl->writeSecond(self->spLockData, arStream);
     } else {
-        writer->vtbl->DoWrite(writer, 0);
+        arStream->vtbl->DoWrite(arStream, 0);
     }
 }
 
@@ -529,17 +529,17 @@ void MovementPathManagerAgentAvoidBox_SaveGame(Payload* self, Writer* writer)
 // 10 a bool)
 class BSPathingStreamRead {
 public:
-    virtual void v00();
-    virtual void ReadFloat(float* value);
-    virtual void v02();
-    virtual void v03();
-    virtual void ReadUInt32(uint32_t* value);
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
     virtual void DoRead(bool* value);
+    virtual bool DoRead(char &) = 0;
+    virtual bool DoRead(unsigned char &) = 0;
+    virtual bool DoRead(short &) = 0;
+    virtual bool DoRead(unsigned short &) = 0;
+    virtual bool DoRead(int &) = 0;
+    virtual void DoRead(uint32_t* value);
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual void DoRead(float* value);
+    virtual bool DoRead(BSFixedString &) = 0;
 };
 
 // src: reasoned layout from this function: the agent's interface at +0x18 (slot 6 resets it before loading)
@@ -568,22 +568,22 @@ void BSTPathingFactoryManager_Read_BSPathingLockData(BSPathingStreamRead* stream
 
 // src: RTTI (slot 12 of MovementPathManagerAgentAvoidBox's vtable). Resets the
 // interface at +0x18, then loads the agent's values (a loaded 1 at +0x30 becomes 0) and members.
-void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxLoadView* agent, BSPathingStreamRead* stream)
+void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxLoadView* agent, BSPathingStreamRead* arStream)
 {
     agent->base.ClearPath();
     {
         uint32_t value;
-        stream->ReadUInt32(&value);
+        arStream->DoRead(&value);
         agent->eState = value;
     }
-    stream->ReadFloat(&agent->fNormalizedDeceleration);
-    MovementAvoidBoxQuery_Read(agent->unk38, stream);
+    arStream->DoRead(&agent->fNormalizedDeceleration);
+    MovementAvoidBoxQuery_Read(agent->unk38, arStream);
     if (agent->eState == 1) {
         agent->eState = 0;
     }
-    stream->DoRead(&agent->bCanOpenDoors);
-    BSTPathingFactoryManager_Read_BSPathingDoor(stream, agent->unk98);
-    BSTPathingFactoryManager_Read_BSPathingLockData(stream, agent->unkA0);
+    arStream->DoRead(&agent->bCanOpenDoors);
+    BSTPathingFactoryManager_Read_BSPathingDoor(arStream, agent->unk98);
+    BSTPathingFactoryManager_Read_BSPathingLockData(arStream, agent->unkA0);
 }
 
 // @f4 0x14254c400  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:581
@@ -758,17 +758,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
 		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->Key == *key)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
@@ -779,7 +779,7 @@ bool BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox(TableHeader* t
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->Value;
+		*aValue = found->Value;
 	return ok;
 }
 
@@ -826,13 +826,13 @@ public:
     virtual void Write(SaveStream& stream);   // writes the object
 };
 
-bool BSPathingStreamWrite_Write_BSTSmartPointer(SaveStream& stream, SavedObject* const& object)
+bool BSPathingStreamWrite_Write_BSTSmartPointer(SaveStream& stream, SavedObject* const& arVal)
 {
-    if (object)
+    if (arVal)
     {
-        uint32_t type = object->GetType();
+        uint32_t type = arVal->GetType();
         stream.DoWrite(type);
-        object->Write(stream);
+        arVal->Write(stream);
     }
     else
     {
@@ -852,14 +852,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox_ctor(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox_ctor(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementPathManagerAgentAvoidBox;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentAvoidBox;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 
@@ -1131,10 +1131,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSPathingLockData();
 FactoryCreator* BSTFactoryManager_GetFactory_BSPathingLockData(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingLockData(BSTSingletonImplicit_QInstance_BSPathingLockData(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingLockData(BSTSingletonImplicit_QInstance_BSPathingLockData(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -1381,9 +1381,9 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x14254d320
-bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingLockData& aspRetObject) {
+bool LocalRead(BSStream* arStream, BSTSmartPointer_BSPathingLockData& aspRetObject) {
     uint32_t typeId;
-    stream->ReadU32(typeId);
+    arStream->ReadU32(typeId);
     if (typeId != 0) {
         BSPathingLockData* created = 0;
         FactoryManager& mgr = BSTSingletonImplicit_QInstance_BSPathingLockData();
@@ -1394,7 +1394,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingLockData& aspRetObject
             created = e->creator->Create();
         }
         aspRetObject.Assign(created);
-        aspRetObject.pPtr->Read(stream);
+        aspRetObject.pPtr->Read(arStream);
     } else {
         aspRetObject.Clear();
     }
@@ -1462,7 +1462,7 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void WriteCount(uint32_t count);   // 0x20
+    virtual void DoWrite(uint32_t count);   // 0x20
     bool BSTPathingFactoryManager_Write_BSPathingLockData(class Item** item);
 };
 
@@ -1482,11 +1482,11 @@ bool Stream::BSTPathingFactoryManager_Write_BSPathingLockData(Item** item)
     if (*item)
     {
         uint32_t count = (*item)->GetType();
-        WriteCount(count);
+        DoWrite(count);
         (*item)->Write(this);
         return true;
     }
-    WriteCount(0);
+    DoWrite(0);
     return true;
 }
 

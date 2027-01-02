@@ -451,13 +451,13 @@ struct BGSSceneActionPackage {
 void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, BGSScene* context, BGSLoadFormBuffer* stream) throw();
 
 // Reads the selected index, keeps it inside the list, then lets the base loader continue.
-void BGSSceneActionPackage::LoadGame(BGSScene* context, BGSLoadFormBuffer* stream) throw()
+void BGSSceneActionPackage::LoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apLoadGameBuffer) throw()
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &iCurrentPackIndex, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iCurrentPackIndex, 4, 4);
     if (iCurrentPackIndex >= PackagesA_iSize) {
         iCurrentPackIndex = PackagesA_iSize - 1;
     }
-    BGSSceneAction_LoadGame(this, context, stream);
+    BGSSceneAction_LoadGame(this, apParentScene, apLoadGameBuffer);
 }
 
 // @f4 0x14059c240  shared/tesforms/character/BGSSceneActionPackage.cpp:321
@@ -489,10 +489,10 @@ struct SceneActionPackage
 
 void BGSSceneAction_SaveGame(const SceneActionPackage* action, BGSSaveFormBuffer* buffer);
 
-void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, BGSSaveFormBuffer* buffer)
+void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    buffer->WritePackageId(action->iCurrentPackIndex);
-    BGSSceneAction_SaveGame(action, buffer);
+    apSaveGameBuffer->WritePackageId(action->iCurrentPackIndex);
+    BGSSceneAction_SaveGame(action, apSaveGameBuffer);
 }
 
 // @f4 0x14059c2b0  shared/tesforms/character/BGSSceneActionPackage.cpp:331
@@ -801,9 +801,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSSceneActionPackage_lambda_92f6ab0c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool BGSSceneActionPackage_lambda_92f6ab0c_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

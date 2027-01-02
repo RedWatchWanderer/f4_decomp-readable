@@ -82,25 +82,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSPerk_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSPerk_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSPerk_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSPerk_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14056f220  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSPerk_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSPerk_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1111,7 +1111,7 @@ class BGSEntryPointPerkEntry
 public:
     virtual void CheckConditionFilters();
     virtual void GetFunction();
-    virtual BGSEntryPointFunctionData* GetEffect();                       // 0x10
+    virtual BGSEntryPointFunctionData* GetFunctionData();                       // 0x10
     virtual void Unk18();
     virtual void GetType();
     virtual void ClearData();
@@ -1136,7 +1136,7 @@ void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor)
     item.hOwner = *Actor_GetActorHandle(apActor, &tmp);
     item.pPerkEntry = this;
     BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(apActor->list, &item);
-    BGSEntryPointFunctionData* pdata = GetEffect();
+    BGSEntryPointFunctionData* pdata = GetFunctionData();
     if (pdata)
         pdata->Apply(apActor, this);
 }
@@ -1222,15 +1222,15 @@ union Acc
     unsigned char bytes[4];
 };
 
-void PerkRankData_LoadFrom(PerkRankData* out, Reader* reader)
+void PerkRankData_LoadFrom(PerkRankData* out, Reader* arStreamer)
 {
     Acc acc;
     acc.value = 0;
-    acc.bytes[0] = *reader->pLoc++;
-    acc.bytes[1] = *reader->pLoc++;
-    acc.bytes[2] = *reader->pLoc++;
-    acc.bytes[3] = *reader->pLoc++;
-    out->cCurrentRank = *reader->pLoc++;
+    acc.bytes[0] = *arStreamer->pLoc++;
+    acc.bytes[1] = *arStreamer->pLoc++;
+    acc.bytes[2] = *arStreamer->pLoc++;
+    acc.bytes[3] = *arStreamer->pLoc++;
+    out->cCurrentRank = *arStreamer->pLoc++;
     out->pPerk = acc.value;
 }
 
@@ -1736,8 +1736,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -1893,7 +1893,7 @@ bool BGSPerk::BGSPerk_Load(TESFile* apFile)
             }
             break;
         case 0x444e424f:
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 0x454b5250:
             {
@@ -1948,7 +1948,7 @@ bool BGSPerk::BGSPerk_Load(TESFile* apFile)
             }
             break;
         case 0x4e525450:
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 0x50435453:
             TESForm_LoadSoundTagComponent(this, apFile);
@@ -2598,7 +2598,7 @@ struct PerkRankData {
     uint8_t cCurrentRank;
 };
 
-void TaskQueueInterface_QueueApplyPerk(Manager* manager, void* target, BGSPerk* owner, uint8_t oldLevel, uint8_t newLevel);
+void TaskQueueInterface_QueueApplyPerk(Manager* manager, void* apOwner, BGSPerk* apPerk, uint8_t acOldRank, uint8_t acNewRank);
 
 // Moves the record to the source's level when it belongs to the same owner and the level is allowed.
 uint32_t BGSPerk_AddPerkVisitor_operator_call(BGSPerk_AddPerkVisitor* source, PerkRankData* apPerkRankData)
@@ -2823,9 +2823,9 @@ bool BGSPerk_lambda_1d3acd34_helper_func_cdecl(ManagedObject* const& aHandle)
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSPerk_lambda_41a1a380_operator_call(void*, void* entry)
+bool BGSPerk_lambda_41a1a380_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -3096,8 +3096,8 @@ uint32_t BSTArray_BGSPerkEntry_ptr::Find_BGSPerkEntry_BSTArrayHeapAllocator_BGSP
 
 // @f4 0x140572040  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_BGSPerkEntry {
-// addr: 0x140cf51f0
-// src: Fallout 4 PC_PDB_2019 0x140cf51f0 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
+// addr: 0x140572040
+// src: Fallout 4 PC_PDB_2019 0x140572040 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
 
 class BGSSaveLoadFileEntry;
 
@@ -3431,14 +3431,14 @@ public:
 class ItemList
 {
 public:
-    uint32_t BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItemsPerkVisitor(void* const& target);
+    uint32_t BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItemsPerkVisitor(void* const& functor);
 
     Item** items;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ItemList::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItemsPerkVisitor(void* const& target)
+uint32_t ItemList::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItemsPerkVisitor(void* const& functor)
 {
     Item** begin = count == 0 ? 0 : items;
     Item** end = count == 0 ? 0 : items + count;
@@ -3446,7 +3446,7 @@ uint32_t ItemList::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItems
     {
         Item* item = *begin;
         if (item)
-            item->unknown030(target);
+            item->unknown030(functor);
     }
     return BSContainer::Continue;
 }
@@ -5334,12 +5334,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSPerk()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSPerk
 
 // @f4 0x142b6d590
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

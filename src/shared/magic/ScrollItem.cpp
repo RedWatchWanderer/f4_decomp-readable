@@ -161,10 +161,10 @@ void BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* destructible
 void TESModel_LoadModelChunk(TESModel* model, void* file);
 
 // Loads one record chunk of a scroll.
-void ScrollItem_LoadMagicItemChunk(ScrollItem* item, TESFile* apFile, int32_t chunk)
+void ScrollItem_LoadMagicItemChunk(ScrollItem* item, TESFile* apFile, int32_t aeChunkID)
 {
-	SpellItem_LoadMagicItemChunk(item, apFile, chunk);
-	switch (chunk)
+	SpellItem_LoadMagicItemChunk(item, apFile, aeChunkID);
+	switch (aeChunkID)
 	{
 	case 'CDOM':
 		{
@@ -234,10 +234,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ScrollItem_lambda_123104b1_operator_call(const uint32_t& key, void* const& item)
+bool ScrollItem_lambda_123104b1_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }

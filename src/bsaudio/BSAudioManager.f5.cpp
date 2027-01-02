@@ -144,7 +144,7 @@ public:
     void GetEmitterPosition(NiPoint3& arPosition) const;
     void CalcInitialFrequency();
     void Stop(bool abImmediate);
-    void UpdateAfterResolve() { DoUpdateAfterResolve(); }
+    void UpdateAfterResolve() { DoApplyFrequency(); }
 
 protected:
     virtual void Unknown08();
@@ -160,7 +160,7 @@ protected:
     virtual void Copy();
     virtual void UpdateEmitterPosition();
     virtual void Update();
-    virtual void DoUpdateAfterResolve();   // slot 14
+    virtual void DoApplyFrequency();   // slot 14
 
 public:
     char cData08[0x8c];

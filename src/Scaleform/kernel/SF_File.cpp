@@ -291,30 +291,7 @@ bool Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int newSize)
 namespace ns_Scaleform_BufferedFile_Close {
 extern "C" void Scaleform_BufferedFile_FlushBuffer(void* object);
 
-struct File
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual bool Close();
-};
-
+using ::Scaleform::File;
 struct BufferedFile
 {
     uint8_t unknown000[0x10];
@@ -433,16 +410,7 @@ void BufferedFile::FlushBuffer()
 
 // @f4 0x14239dca0  Scaleform/kernel/SF_File.cpp:195
 namespace ns_Scaleform_BufferedFile_GetLength {
-struct File
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual int Tell();
-    virtual void unknown028();
-    virtual int GetLength();
-};
+using ::Scaleform::File;
 
 struct BufferedFile
 {
@@ -467,32 +435,22 @@ int Scaleform_BufferedFile_GetLength(BufferedFile* object)
 }   // namespace ns_Scaleform_BufferedFile_GetLength
 
 // @f4 0x14239dcf0  Scaleform/kernel/SF_File.cpp:616
-const char* Scaleform_GetShortFilename(const char* path)
+const char* Scaleform_GetShortFilename(const char* purl)
 {
-    uint64_t length = strlen(path);
+    uint64_t length = strlen(purl);
     while (length != 0)
     {
-        char ch = path[length];
+        char ch = purl[length];
         if (ch == '\\' || ch == '/')
-            return path + length + 1;
+            return purl + length + 1;
         --length;
     }
-    return path;
+    return purl;
 }
 
 // @f4 0x14239dd30  Scaleform/kernel/SF_File.cpp:207
 namespace ns_Scaleform_BufferedFile_LGetLength {
-struct File
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int64_t LTell();
-    virtual void unknown030();
-    virtual int64_t LGetLength();
-};
+using ::Scaleform::File;
 
 struct BufferedFile
 {
@@ -521,24 +479,7 @@ int64_t Scaleform_BufferedFile_LGetLength(BufferedFile* object)
 
 // @f4 0x14239dd80  Scaleform/kernel/SF_File.cpp:493
 namespace ns_Scaleform_BufferedFile_LSeek {
-struct File {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual uint64_t LSeek(uint64_t value, uint32_t direction) = 0;
-};
+using ::Scaleform::File;
 
 struct BufferedFile {
     uint64_t unk00;
@@ -797,26 +738,7 @@ namespace ns_Scaleform_BufferedFile_Seek {
 namespace Scaleform
 {
 
-class File
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual int Seek(int offset, int origin);
-};
-
+using ::Scaleform::File;
 class DelegatedFile
 {
 public:
@@ -908,7 +830,7 @@ public:
 
 struct Controller
 {
-    bool SetBufferMode(int32_t newState);
+    bool SetBufferMode(int32_t mode);
     void Scaleform_BufferedFile_FlushBuffer();
 
     char unk00[0x10];
@@ -919,16 +841,16 @@ struct Controller
     int32_t DataSize;             // 28
 };
 
-bool Controller::SetBufferMode(int32_t newState)
+bool Controller::SetBufferMode(int32_t mode)
 {
     if (!pBuffer)
         return false;
-    if (newState == BufferMode)
+    if (mode == BufferMode)
         return true;
     Scaleform_BufferedFile_FlushBuffer();
-    if (newState == 2 && (!pFile || !pFile->IsWritable()))
+    if (mode == 2 && (!pFile || !pFile->IsWritable()))
         return false;
-    BufferMode = newState;
+    BufferMode = mode;
     Pos = 0;
     DataSize = 0;
     return true;
@@ -1008,15 +930,7 @@ int BufferedFile::SkipBytes(int numBytes) {
 
 // @f4 0x14239e1d0  Scaleform/kernel/SF_File.cpp:164
 namespace ns_Scaleform_BufferedFile_Tell {
-class File
-{
-public:
-    virtual void v0();
-    virtual void GetFilePath();
-    virtual void IsValid();
-    virtual void IsWritable();
-    virtual int Tell();
-};
+using ::Scaleform::File;
 
 struct BufferedFile
 {

@@ -44,7 +44,7 @@ class ActorValueInfo;
 class ActorValue {
 public:
     uint8_t pad00[0xa8];
-    ActorValueInfo* pSomeAV;
+    ActorValueInfo* pDAMAGE_RESISTANCE;
 };
 
 
@@ -322,7 +322,7 @@ void Actor::ConstructorInitialize(bool abAddToProcessList) {
     CreateActorMover();
     fArmorRating = -1.0f;
     fArmorBaseFactorSum = -1.0f;
-    AVStorage.RemoveBaseActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().pSomeAV);
+    AVStorage.RemoveBaseActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().pDAMAGE_RESISTANCE);
     iActionValue = 0;
     fTimeronAction = 0.0f;
     pSpeakingAnimArchType = 0;

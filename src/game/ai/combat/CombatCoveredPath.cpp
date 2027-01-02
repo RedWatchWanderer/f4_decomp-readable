@@ -291,6 +291,7 @@ class NiRefObject
 {
 public:
     NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
+    virtual ~NiRefObject();
     virtual void* DeleteThis(uint32_t flags);
 
     long refCount;
@@ -1495,8 +1496,8 @@ public:
     virtual void Update() = 0;
     virtual void Queue() = 0;
     virtual void Start() = 0;
-    virtual void* GetPathDestination(unsigned int index) = 0;
     virtual bool GetPathDestination(BSPathingLocation& location) const = 0;
+    virtual void* GetPathDestination(unsigned int index) = 0;
     virtual bool GetPathDistance(float& distance) const = 0;
     virtual bool CheckFinalPathSegment() const = 0;
     virtual bool CalculatePathLocation(float distance, NiPoint3& location) const = 0;
@@ -2948,8 +2949,8 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* pNavMesh, unsigned short usTriangle, int iEdgeIndex,
-                   NiPoint3* pVertex0, NiPoint3* pVertex1);
+void BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* pNavMesh, unsigned short ausTriIndex, int aiEdgeIndex,
+                   NiPoint3* apRetVert1, NiPoint3* apRetVert2);
 bool BSNavmeshMath_Find2DIntersection_NiPoint3(const NiPoint3* pEdge0, const NiPoint3* pEdge1, const NiPoint3* pQuery,
                    const NiPoint3* pVertices, NiPoint3* pIntersection);
 void CombatCoveredPath_lambda_b88b80e0_operator_call(void* pEdgeHandler, const BSFastNavmeshTriLocation* pEdge,
@@ -5127,13 +5128,16 @@ class CombatObjectBase;
 template <class T>
 class IBSTCreator {
 public:
-    virtual T* Create() = 0;
+    virtual ~IBSTCreator() {}
+    virtual T* Create() const = 0;
+    virtual void Destroy(const T*) const = 0;
 };
 
 // Creates a Derived as a Base.  src: RTTI
 template <class Derived, class Base>
 struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
+    virtual Base* Create() const;
+    virtual void Destroy(const Base*) const;
 };
 
 // The creators of the factory manager, by key.
@@ -8201,7 +8205,7 @@ extern uint32_t CombatPathRequestCovered_GetClassType_local_static_guard;
 extern uint32_t CombatPathRequestCovered_GetClassType_uiclassType;
 }
 
-void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone(uint8_t* obj, uint32_t id)
+void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone(uint8_t* obj, uint32_t auiType)
 {
     uint32_t val;
     if (!(CombatPathRequestCovered_GetClassType_local_static_guard & 1)) {
@@ -8211,7 +8215,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathD
     } else {
         val = CombatPathRequestCovered_GetClassType_uiclassType;
     }
-    if (val == id && obj) {
+    if (val == auiType && obj) {
         return obj + 64;
     }
     return nullptr;
@@ -9155,12 +9159,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatCoveredPath()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatCoveredPath
 
 // @f4 0x142bc59d0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

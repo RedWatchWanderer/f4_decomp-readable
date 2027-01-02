@@ -38,8 +38,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
@@ -55,8 +55,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
@@ -203,14 +203,14 @@ struct VersionedBuffer
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void WaterShaderData_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
-bool TESFile_GetChunkDataStructStream_WaterShaderData(SaveSource* a_source, void* a_target)
+bool TESFile_GetChunkDataStructStream_WaterShaderData(SaveSource* a_source, void* aStruct)
 {
     VersionedBuffer buffer(a_source->dataSize);
     buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
     const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
-        WaterShaderData_LoadFrom(a_target, &buffer);
+        WaterShaderData_LoadFrom(aStruct, &buffer);
     }
     return bres;
 }

@@ -270,19 +270,19 @@ void hkaPredictiveCompressedAnimation_addArray_float(int64_t self,uint64_t *arr,
 }   // namespace ns_hkaPredictiveCompressedAnimation_addArray_float
 
 // @f4 0x141fa5ec0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
-int hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, int apArg2, int apArg3)
+int hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor(int x, int mi, int ma)
 {
-    if (apArg1 < apArg2)
+    if (x < mi)
     {
-        return apArg2;
+        return mi;
     }
-    return (apArg1 > apArg3 ? apArg3 : apArg1);
+    return (x > ma ? ma : x);
 }
 
 // @f4 0x141fa5ee0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, int apArg2)
+int hkMath_min2_int_int_hkaPredictiveCompressedAnimationCtor(int x, int y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x141fa5ef0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
@@ -308,15 +308,15 @@ void* hkMemoryAllocator_bufAlloc_hkEnum(hkMemoryAllocator* object, int& reqNumIn
 
 
 
-hkMatrix3f* hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Range(hkMemoryAllocator* object, int& size)
+hkMatrix3f* hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Range(hkMemoryAllocator* object, int& reqNumInOut)
 {
-    int bytes = size * 3;
+    int bytes = reqNumInOut * 3;
     bytes <<= 4;
     void* memory = object->bufAlloc(bytes);
     int divisor = 0x2aaaaaab;
     int count = bytes / divisor;
     count = (count >> 3) + ((count >> 3) >> 31);
-    size = bytes / 48;
+    reqNumInOut = bytes / 48;
     return static_cast<hkMatrix3f*>(memory);
 }
 
@@ -1170,9 +1170,9 @@ struct Params
     int32_t m_trackIndexToPaletteIndex_m_size;
 };
 
-float hkaPredictiveCompressedAnimation_CompressionParams_getDynamicTranslationTolerance(const Params* params, int index)
+float hkaPredictiveCompressedAnimation_CompressionParams_getDynamicTranslationTolerance(const Params* params, int track)
 {
-    return params->m_parameterPalette_m_data[params->m_trackIndexToPaletteIndex_m_size > index ? params->m_trackIndexToPaletteIndex_m_data[index] : 0].m_dynamicTranslationTolerance;
+    return params->m_parameterPalette_m_data[params->m_trackIndexToPaletteIndex_m_size > track ? params->m_trackIndexToPaletteIndex_m_data[track] : 0].m_dynamicTranslationTolerance;
 }
 
 // @f4 0x141fa7760  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.inl:22
@@ -1205,10 +1205,10 @@ unsigned int hkaPredictiveCompressedAnimation::CompressionParams::getFloatTrackP
 // addr: 0x141fa7780
 // src: reasoned from disassembly
 
-int32_t hkaPredictiveCompressedAnimationUtil_Remapper_getOutputBonePos(int32_t unused, int32_t value)
+int32_t hkaPredictiveCompressedAnimationUtil_Remapper_getOutputBonePos(int32_t unused, int32_t channel)
 {
-    int32_t q = value / 9;
-    int32_t r = value % 9;
+    int32_t q = channel / 9;
+    int32_t r = channel % 9;
     return q * 12 + r / 3 + r;
 }
 
@@ -1234,7 +1234,7 @@ struct SimpleArray {
 
 class IndexedValueTable {
 public:
-    float hkaPredictiveCompressedAnimation_CompressionParams_getStaticFloatTolerance(int aiIndex) const;
+    float hkaPredictiveCompressedAnimation_CompressionParams_getStaticFloatTolerance(int track) const;
 
     SimpleArray<LookupEntry> m_parameterPalette;
     SimpleArray<LookupEntry> m_trackIndexToPaletteIndex;
@@ -1242,8 +1242,8 @@ public:
 };
 
 // Returns the value of the entry the index maps to, or of the first entry when the index is out of range.
-float IndexedValueTable::hkaPredictiveCompressedAnimation_CompressionParams_getStaticFloatTolerance(int aiIndex) const {
-    int iEntry = m_floatTrackIndexToPaletteIndex.m_size > aiIndex ? m_floatTrackIndexToPaletteIndex.m_data[aiIndex] : 0;
+float IndexedValueTable::hkaPredictiveCompressedAnimation_CompressionParams_getStaticFloatTolerance(int track) const {
+    int iEntry = m_floatTrackIndexToPaletteIndex.m_size > track ? m_floatTrackIndexToPaletteIndex.m_data[track] : 0;
     return m_parameterPalette.m_data[iEntry].fValue;
 }
 

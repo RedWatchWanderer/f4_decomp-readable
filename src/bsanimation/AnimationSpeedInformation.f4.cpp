@@ -729,11 +729,11 @@ public:
     virtual void Unused02() = 0;
     virtual void Unused03() = 0;
     virtual void Unused04() = 0;
-    virtual unsigned __int64 ReadBuffer(void* pvBuffer, size_t uiBytes) = 0;
+    virtual unsigned __int64 DoRead(void* pvBuffer, size_t uiBytes) = 0;
 
     inline unsigned __int64 Read(void* pvBuffer, unsigned int uiBytes)
     {
-        unsigned __int64 uiBytesRead = ReadBuffer(pvBuffer, uiBytes);
+        unsigned __int64 uiBytesRead = DoRead(pvBuffer, uiBytes);
         m_uiAbsoluteCurrentPos += uiBytesRead;
         return uiBytesRead;
     }

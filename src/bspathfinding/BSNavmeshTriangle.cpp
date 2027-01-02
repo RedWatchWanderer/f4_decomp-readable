@@ -16,7 +16,7 @@ struct Stream
     virtual void v3();
     virtual void WriteUInt32(uint32_t value);   // slot 4
     virtual void v5();
-    virtual void WriteUInt16(uint16_t value);   // slot 6
+    virtual void DoWrite(uint16_t value);   // slot 6
     virtual void v7();
     virtual void WriteUInt8(uint8_t value);     // slot 8
 };
@@ -36,10 +36,10 @@ void Data::BSNavmeshTriangle_Write(Stream* aStream)
 {
     const uint16_t* p = first;
     size_t n = 3;
-    do { aStream->WriteUInt16(*p); ++p; --n; } while (n != 0);
+    do { aStream->DoWrite(*p); ++p; --n; } while (n != 0);
     p = second;
     n = 3;
-    do { aStream->WriteUInt16(*p); ++p; --n; } while (n != 0);
+    do { aStream->DoWrite(*p); ++p; --n; } while (n != 0);
     aStream->WriteFloat(fHeight);
     aStream->WriteUInt8(ucTraversalFlags);
     aStream->WriteUInt32(id);
@@ -54,7 +54,7 @@ struct BSPathingStreamRead {
     virtual void v18();
     virtual void ReadUInt32(uint32_t* value);
     virtual void v28();
-    virtual void ReadUInt16(uint16_t* value);
+    virtual void DoRead(uint16_t* value);
     virtual void v38();
     virtual void ReadUInt8(uint8_t* value);
     virtual void v48();
@@ -84,9 +84,9 @@ struct LoadedEntry {
 void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead& aStream)
 {
     for (int i = 0; i < 3; ++i)
-        aStream.ReadUInt16(&entry->Vertices[i]);
+        aStream.DoRead(&entry->Vertices[i]);
     for (int i = 0; i < 3; ++i)
-        aStream.ReadUInt16(&entry->Triangles[i]);
+        aStream.DoRead(&entry->Triangles[i]);
     if (aStream.GetStaticDataVersionNumber() >= 0x3a) {
         aStream.ReadFloat(&entry->fHeight);
         aStream.ReadUInt8(&entry->ucTraversalFlags);

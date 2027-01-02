@@ -11,6 +11,7 @@ class TESForm;
 class BGSDefaultObject : public TESForm
 {
 public:
+    BGSDefaultObject(const char *, unsigned char, const char *);
     virtual ~BGSDefaultObject();
     virtual bool Load(TESFile *);
     TESForm *QForm() const;

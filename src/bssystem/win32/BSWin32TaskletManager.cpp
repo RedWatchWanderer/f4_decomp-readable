@@ -14415,11 +14415,11 @@ BSWin32Tasklet* BSWin32TaskletGroupData_ctor(void* memory);  // the tasklet's co
 
 // src: RTTI (slot 4 of BSWin32TaskletManager's vtable). Makes a new 0x50-byte
 // tasklet on the engine heap, stores it in the result and says whether that worked.
-bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, BSWin32Tasklet** result)
+bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, BSWin32Tasklet** apResult)
 {
     void* memory = operator new(0x50);
     BSWin32Tasklet* pData = memory ? BSWin32TaskletGroupData_ctor(memory) : 0;
-    *result = pData;
+    *apResult = pData;
     return pData != 0;
 }
 

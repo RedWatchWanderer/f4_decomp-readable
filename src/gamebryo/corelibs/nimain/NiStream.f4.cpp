@@ -330,11 +330,11 @@ struct Provider {
     virtual bool Save(Query* query);
 };
 
-bool NiStream_Save_uint64(Provider* provider, void** result, uint64_t* value) {
+bool NiStream_Save_uint64(Provider* provider, void** apcBuffer, uint64_t* auiBufferSize) {
     Guard g;
     bool bResult = provider->Save(&g.q);
-    *value = g.q.m_uiEnd;
-    *result = NiMemStream_Str(&g.q);
+    *auiBufferSize = g.q.m_uiEnd;
+    *apcBuffer = NiMemStream_Str(&g.q);
     return bResult;
 }
 
@@ -534,14 +534,14 @@ public:
         unsigned m_val;
     };
     virtual ~NiTPointerMap_NiObject_ptr_unsigned_int();
-    virtual unsigned Hash(const NiObject*) const;
-    virtual bool Equal(const NiObject*, const NiObject*) const;
+    virtual unsigned KeyToHashIndex(const NiObject*) const;
+    virtual bool IsKeysEqual(const NiObject*, const NiObject*) const;
     unsigned m_uiHashSize;
     Entry** m_ppkHashTable;
     unsigned m_kAllocator;
     bool GetAt(const NiObject* key, unsigned& value) const {
-        for (Entry* p = m_ppkHashTable[Hash(key)]; p; p = p->m_pkNext) {
-            if (Equal(key, p->m_key)) {
+        for (Entry* p = m_ppkHashTable[KeyToHashIndex(key)]; p; p = p->m_pkNext) {
+            if (IsKeysEqual(key, p->m_key)) {
                 value = p->m_val;
                 return true;
             }
@@ -1385,7 +1385,7 @@ public:
     virtual void P25(); virtual void P26(); virtual void P27(); virtual void P28();
     virtual void P29(); virtual void P30(); virtual void P31(); virtual void P32();
     virtual void P33();
-    virtual bool IsStreamedAsPointer() const;
+    virtual bool StreamCanSkip() const;
     virtual const NiRTTI* GetStreamableRTTI() const;
 };
 
@@ -1462,7 +1462,7 @@ void NiStream::SaveRTTI()
         NiObject* pkObject = m_kObjects_m_pBase[i];
         unsigned short usRTTI;
         kRTTIMap.GetAt(pkObject->GetStreamableRTTI()->m_pcName, usRTTI);
-        if (pkObject->IsStreamedAsPointer())
+        if (pkObject->StreamCanSkip())
             usRTTI |= 0x8000;
         NiStreamSaveBinary(*m_pkOstr, usRTTI);
     }

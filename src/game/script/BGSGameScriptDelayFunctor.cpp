@@ -52,7 +52,7 @@ struct BSStorage
     virtual void     GetPosition();
     virtual void     Seek();
     virtual void     Read();
-    virtual uint32_t WriteBytes(uint32_t size, const void* data); // slot 5
+    virtual uint32_t Write(uint32_t size, const void* data); // slot 5
 
     uint32_t BSStorage_PrepareStreamBuffer(uint32_t size); // reserves room; nonzero on failure
 
@@ -71,7 +71,7 @@ struct BSStorage
             target->pHead += sizeof(T);
             return 0;
         }
-        return WriteBytes(sizeof(T), &value);
+        return Write(sizeof(T), &value);
     }
 
     uint64_t          unk08;
@@ -86,7 +86,7 @@ struct DelayFunctor
     virtual void    unk02();
     virtual void    unk03();
     virtual uint8_t GetType();                        // slot 4
-    virtual bool    SaveData(BSStorage* buffer); // slot 5
+    virtual bool    SaveImpl(BSStorage* buffer); // slot 5
 
     bool GameScript_DelayFunctor_Save(BSStorage& buffer);
 
@@ -98,7 +98,7 @@ struct DelayFunctor
 bool DelayFunctor::GameScript_DelayFunctor_Save(BSStorage& arStorage)
 {
     uint8_t type = GetType();
-    if (type < 0x1F && !arStorage.Write(type) && !arStorage.Write(uiStackID) && SaveData(&arStorage))
+    if (type < 0x1F && !arStorage.Write(type) && !arStorage.Write(uiStackID) && SaveImpl(&arStorage))
     {
         return true;
     }
@@ -219,7 +219,7 @@ class DelayFunctor
 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual bool Load(BSStorage* stream, uint32_t arg, void* extra);
+    virtual bool LoadImpl(BSStorage* stream, uint32_t arg, void* extra);
 
     bool GameScript_DelayFunctor_Load(BSStorage* stream, uint32_t arg, void* extra);
 
@@ -233,7 +233,7 @@ bool DelayFunctor::GameScript_DelayFunctor_Load(BSStorage* aStorage, uint32_t aS
     if (aStorage->Read(4, &v) == 0)
     {
         uiStackID = v;
-        if (Load(aStorage, aScriptSaveVersion, arDataValid))
+        if (LoadImpl(aStorage, aScriptSaveVersion, arDataValid))
             return true;
     }
     return false;

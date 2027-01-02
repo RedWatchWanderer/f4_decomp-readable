@@ -223,7 +223,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -292,7 +292,7 @@ bool BGSDualCastData::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -337,8 +337,6 @@ bool BGSDualCastData::Load(TESFile* apFile)
 // @f4 0x14006b870  shared/magic/BGSDualCastData.cpp:108
 namespace ns_BGSDualCastData_InitItemImpl {
 struct TESFile;
-
-class TESFile;
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char BGSProjectile_RTTI_Type_Descriptor[];
@@ -496,7 +494,7 @@ struct Local {
     char pad[6];
 };
 
-uint8_t TESFile_GetChunkDataStructStream_BGSDualCastDataDEF(void* self, void* arg)
+uint8_t TESFile_GetChunkDataStructStream_BGSDualCastDataDEF(void* self, void* aStruct)
 {
     Local loc;
     loc.f8 = ((fields::TESFile *)self)->m_actualChunkSize;
@@ -506,7 +504,7 @@ uint8_t TESFile_GetChunkDataStructStream_BGSDualCastDataDEF(void* self, void* ar
     loc.f18 = w;
     uint8_t bres = TESFile_GetChunkData_uint(self, loc.f0, loc.f8);
     if (bres)
-        BGSDualCastDataDEF_LoadFrom(arg, &loc);
+        BGSDualCastDataDEF_LoadFrom(aStruct, &loc);
     BSStreamer_ScrapAllocator_Free(&loc);
     return bres;
 }

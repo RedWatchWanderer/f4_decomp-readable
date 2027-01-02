@@ -27,6 +27,7 @@
 #include "types/NiNode.h"
 #include "shared/BSPathingStreamRead.h"
 #include "BSTArray.inl"
+#include "types/MovementHandlerArbiter.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -236,11 +237,6 @@ void MovementHandlerArbiter_RegisterWithController(MovementHandlerArbiter* self,
 
 // @f4 0x1424e7f20  bspathfinding/MovementHandlerArbiter.cpp:158
 namespace ns_MovementHandlerArbiter_UnregisterWithController {
-class IMovementControllerRegisterInterface;
-struct MovementHandlerArbiter {
-    char m_pad_0x0[0x60];
-    IMovementControllerRegisterInterface* pRegisterInterface;
-};
 
 void MovementHandlerArbiter_UnregisterWithController(MovementHandlerArbiter* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
 }   // namespace ns_MovementHandlerArbiter_UnregisterWithController
@@ -286,11 +282,11 @@ bool FindAgentByType(MovementHandler* handler, const BSFixedString* name) throw(
 
 class BSPathingStreamRead {
 public:
-    virtual void Read(BSFixedString* name) = 0;
-    virtual void Unk1() = 0;
-    virtual void Unk2() = 0;
-    virtual void Unk3() = 0;
     virtual void DoRead(uint32_t* count) = 0;
+    virtual bool DoRead(__int64 &) = 0;
+    virtual bool DoRead(unsigned __int64 &) = 0;
+    virtual bool DoRead(float &) = 0;
+    virtual void DoRead(BSFixedString* name) = 0;
 };
 
 template <class T>
@@ -326,7 +322,7 @@ void MovementHandlerArbiter::Init(BSPathingStreamRead& source)
     source.DoRead(&count);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&agentOrder, count);
     for (uint32_t i = 0; i < count; ++i)
-        source.Read(&agentOrder.data[i]);
+        source.DoRead(&agentOrder.data[i]);
 
     for (uint32_t i = 0; i < agentOrder.base.size; ++i) {
         uint32_t found = 0xffffffff;
@@ -409,7 +405,7 @@ struct BSTSmartPointerIntrusiveRefCount {};
 class MovementArbiter {
 public:
     virtual ~MovementArbiter();
-    virtual const MovementInterfaceType& GetAgentInterfaceType() const;   // slot 1 (name is a guess)
+    virtual const MovementInterfaceType& GetPipelineStage() const;   // slot 1 (name is a guess)
 
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
@@ -447,7 +443,7 @@ bool MovementHandlerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSm
 {
     bool bret = false;
     if (aspAgent) {
-        IMovementHandlerAgent* pHandler = aspAgent->QueryInterface(GetAgentInterfaceType());
+        IMovementHandlerAgent* pHandler = aspAgent->QueryInterface(GetPipelineStage());
         bret = pHandler != 0;
         if (bret)
             pAgentsA.Push(pHandler);
@@ -535,57 +531,20 @@ void MovementHandlerArbiter_LoadGame(MovementHandlerArbiter*)
 }   // namespace ns_MovementHandlerArbiter_LoadGame
 
 // @f4 0x1424e8300  bspathfinding/MovementHandlerArbiter.cpp:470
-namespace ns_MovementHandlerArbiter_SetInDataTracker {
-struct MovementHandlerArbiter {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pMovementState;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t pAgentsA_pBuffer;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t pRegisterInterface;
-    uint64_t spDebugGeometry;
-    void* pInDataTracker;
-    void SetInDataTracker(void* value);
-};
 
-void MovementHandlerArbiter::SetInDataTracker(void* arTracker) {
-    pInDataTracker = arTracker;
+void MovementHandlerArbiter::SetInDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>& arTracker)
+{
+    pInDataTracker = &arTracker;
 }
-}   // namespace ns_MovementHandlerArbiter_SetInDataTracker
+
 
 // @f4 0x1424e8310  bspathfinding/MovementHandlerArbiter.cpp:477
-namespace ns_MovementHandlerArbiter_SetOutDataTracker {
-struct MovementHandlerArbiter {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pMovementState;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t pAgentsA_pBuffer;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t pRegisterInterface;
-    uint64_t spDebugGeometry;
-    uint64_t pInDataTracker;
-    void* pOutDataTracker;
-    void SetOutDataTracker(void* value);
-};
 
-void MovementHandlerArbiter::SetOutDataTracker(void* arTracker) {
-    pOutDataTracker = arTracker;
+void MovementHandlerArbiter::SetOutDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>& arTracker)
+{
+    pOutDataTracker = &arTracker;
 }
-}   // namespace ns_MovementHandlerArbiter_SetOutDataTracker
+
 
 // @f4 0x1424e8320  bspathfinding/MovementHandlerArbiter.cpp:242
 namespace ns_MovementHandlerArbiter_UpdateSmallDelta_MovementHandlerUpdateDataSmallDelta {
@@ -650,13 +609,6 @@ class IMovementAgentDataTracker
 public:
 	virtual ~IMovementAgentDataTracker();
 	virtual void TrackData(Agent* apAgent, Data* apData) = 0;
-};
-
-class MovementArbiter
-{
-public:
-	virtual ~MovementArbiter();
-	char pad08[0x10];
 };
 
 class MovementHandlerArbiter : public MovementArbiter
@@ -1001,15 +953,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -1020,11 +972,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_MovementArbiter(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -1663,14 +1615,14 @@ struct BSTArray_BSFixedString_BSScrapArrayAllocator {
     void** pBuffer;
 };
 
-extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read(BSPathingStreamRead* self, BSTArray_BSFixedString_BSScrapArrayAllocator* arRetVal)
+extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read(BSPathingStreamRead* arStream, BSTArray_BSFixedString_BSScrapArrayAllocator* arRetVal)
 {
     uint32_t isize;
-    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &isize);
+    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(arStream->vtable[4])(arStream, &isize);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i) {
         void** data = arRetVal->pBuffer;
-        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
+        reinterpret_cast< ::BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<BSFixedString*>(&data[i]));
     }
     return true;
 }
@@ -1758,21 +1710,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MovementArbiter(BSTScatte
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_MovementArbiter(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

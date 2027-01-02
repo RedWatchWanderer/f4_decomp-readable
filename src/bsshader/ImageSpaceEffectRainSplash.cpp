@@ -149,13 +149,13 @@ struct Handle32
 {
     uint32_t value;
 
-    Handle32& ImageSpaceEffectRainSplash_lambda_5141b553_ctor(const Handle32& other);
+    Handle32& ImageSpaceEffectRainSplash_lambda_5141b553_ctor(const Handle32& _AeNewPriority);
 };
 
 // Copy assignment.
-Handle32& Handle32::ImageSpaceEffectRainSplash_lambda_5141b553_ctor(const Handle32& other)
+Handle32& Handle32::ImageSpaceEffectRainSplash_lambda_5141b553_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -177,9 +177,9 @@ bool ImageSpaceEffectRainSplash_lambda_5141b553_operator_call(unsigned int* apVa
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool ImageSpaceEffectRainSplash_lambda_3938c51d_operator_call(void*, void** handle)
+bool ImageSpaceEffectRainSplash_lambda_3938c51d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

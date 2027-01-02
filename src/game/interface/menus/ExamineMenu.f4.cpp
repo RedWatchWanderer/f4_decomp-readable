@@ -965,7 +965,7 @@ namespace UIUtils
 namespace SendHUDMessage
 {
     // src: PC_PDB_2019 0x140ae1e90
-    void ShowHUDMessage(const char* apText, const char* apSubText, bool abWarning, bool abDoSubText);
+    void ShowHUDMessage(const char* apcMessageA, const char* apcSoundA, bool abThrottle, bool abWarning);
 }
 
 
@@ -2008,7 +2008,7 @@ public:
     struct ModChoiceData;
 
     // The selected modification, if any.  src: reasoned
-    virtual ModChoiceData* GetCurrentModChoiceData();
+    virtual ModChoiceData* QCurrentModChoiceData();
 
     uint8_t pad48[0x288];
     struct {
@@ -2038,7 +2038,7 @@ void ExamineMenu::UpdateRequiredPartsList()
 {
     Scaleform::GFx::Value tmpArray;
     uiMovie->CreateArray(&tmpArray);
-    if (GetCurrentModChoiceData()) {
+    if (QCurrentModChoiceData()) {
         CreateAutoBuildArray(tmpArray);
         if (tmpArray.GetArraySize() == 0) {
             Scaleform::GFx::Value itemInfo;
@@ -2905,7 +2905,7 @@ public:
   virtual void MenuSlot27();
   virtual void MenuSlot28();
   virtual void MenuSlot29();
-  virtual TESBoundObject *GetSelectedObject();
+  virtual TESBoundObject *GetCurrentObj();
   virtual void MenuSlot31();
   virtual void MenuSlot32();
   virtual void MenuSlot33();
@@ -2913,13 +2913,13 @@ public:
   virtual void MenuSlot35();
   virtual void MenuSlot36();
   virtual void MenuSlot37();
-  virtual const BGSObjectInstanceExtra *GetInstanceExtra();
+  virtual const BGSObjectInstanceExtra *GetObjectInstanceExtra();
   virtual void MenuSlot39();
   virtual void MenuSlot40();
   virtual void MenuSlot41();
   virtual void CreateModdedInventoryItem();
   virtual void MenuSlot43();
-  virtual const char *GetItemName();
+  virtual const char *GetCurrentName();
   char menuHeader[0x20 - 8];
   Value MenuObj;
   char inputData[0x110 - 0x40];
@@ -2949,11 +2949,11 @@ void ExamineMenu::ShowCurrent3D() {
   BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&hattachPointSource3D, 0);
   BGSInventoryItem *item = GetModdedItem();
   if (item) {
-    TESBoundObject *pobj = GetSelectedObject();
+    TESBoundObject *pobj = GetCurrentObj();
     if (pobj && pobj->cFormType == ARMO_ID) {
       TESObjectARMO *armor = static_cast<TESObjectARMO *>(pobj);
       BSTSmartPointer_TBO_InstanceData spcurrentExtra;
-      const BGSObjectInstanceExtra *extra = GetInstanceExtra();
+      const BGSObjectInstanceExtra *extra = GetObjectInstanceExtra();
       BGSInventoryItem *modded = GetModdedItem();
       if (extra && modded)
         BGSObjectInstanceExtra_CreateBaseInstanceData(extra, modded->pObject, spcurrentExtra);
@@ -2983,7 +2983,7 @@ void ExamineMenu::ShowCurrent3D() {
     }
     _3DModelManager.QueueLoad3D(*item, 0, 0);
   }
-  UIUtils_SetText(ItemNameTextField, GetItemName(), false, false);
+  UIUtils_SetText(ItemNameTextField, GetCurrentName(), false, false);
   BSStringT_char_1 description;
 
   const bool validItem = item && item->pObject;
@@ -3345,9 +3345,9 @@ protected:
     virtual void FindWeaponMods(TESBoundObject* apObj, Scaleform::GFx::Value& arModList);   // slot 31 (+0xf8)
     virtual void unresolved_vfunc_32(); virtual void unresolved_vfunc_33(); virtual void unresolved_vfunc_34(); virtual void unresolved_vfunc_35();
     virtual void unresolved_vfunc_36(); virtual void unresolved_vfunc_37();
-    virtual BGSObjectInstanceExtra* unresolved_vfunc_38();   // slot 38 (+0x130): the instance extra of the examined item
+    virtual BGSObjectInstanceExtra* GetObjectInstanceExtra();   // slot 38 (+0x130): the instance extra of the examined item
     virtual void unresolved_vfunc_39();
-    virtual void unresolved_vfunc_40();   // slot 40 (+0x140): highlights the current slot object
+    virtual void HighlightWeaponPart();   // slot 40 (+0x140): highlights the current slot object
 
 public:
     // Looks for the slot of a keyword and counts the slots before it.
@@ -3414,7 +3414,7 @@ void ExamineMenu::FindWeaponMods(TESBoundObject* apObj, Scaleform::GFx::Value& a
     BGSAttachParentArray* parray = TESForm_GetFormComponent_2(apObj, ATTACH_PARENT_ARRAY_COMPONENT);
     if (parray)
         parray->kKeywords.ForEachKeyword(lambda);
-    BGSObjectInstanceExtra* pmodextra = unresolved_vfunc_38();
+    BGSObjectInstanceExtra* pmodextra = GetObjectInstanceExtra();
     if (pmodextra)
     {
         bool bfound = false;
@@ -3432,13 +3432,13 @@ void ExamineMenu::FindWeaponMods(TESBoundObject* apObj, Scaleform::GFx::Value& a
         if (uiSlotObjectIndex >= SlotObjects.size)
             uiSlotObjectIndex = 0;
         if (SlotObjects.size)
-            unresolved_vfunc_40();
+            HighlightWeaponPart();
         bHighlightStoredItem = false;
         pKeyword = 0;
     }
     else if (SlotObjects.size > uiSlotObjectIndex)
     {
-        unresolved_vfunc_40();
+        HighlightWeaponPart();
     }
 
     const BGSKeyword* pinspectMenuNullModKeyword = InspectMode ? InspectMenu_NullMod_pForm : 0;
@@ -4423,9 +4423,9 @@ public:
   V(00) V(01) V(02) V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(0A) V(0B)
   V(0C) V(0D) V(0E) V(0F) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17)
   V(18) V(19) V(1A) V(1B) V(1C)
-  virtual void RefreshAttachments();                       // 0xe8
+  virtual void ShowCurrent3D();                       // 0xe8; original: void ShowCurrent3D()
   V(1E) V(1F) V(20) V(21) V(22) V(23) V(24)
-  virtual const BSExtraData *GetModExtra();                // 0x128
+  virtual const BSExtraData *GetInitialObjectInstanceExtra();                // 0x128; original: BGSObjectInstanceExtra * GetInitialObjectInstanceExtra()
   V(26) V(27) V(28) V(29)
   virtual void CreateModdedInventoryItem();                                   // 0x150
   virtual void RevertToInventoryItem();                                   // 0x158
@@ -4483,7 +4483,7 @@ void ExamineMenu::AttachModToPreview(bool abStoreModelPosition) {
       BGSInventoryItem *element = ModChoiceArray_pBuffer[uiModChoiceIndex].pItem;
       CreateModdedInventoryItem();
       BGSObjectInstanceExtra *addMod =
-          GetModExtra() ? BGSObjectInstanceExtra_MakeCopy(*GetModExtra()) : 0;
+          GetInitialObjectInstanceExtra() ? BGSObjectInstanceExtra_MakeCopy(*GetInitialObjectInstanceExtra()) : 0;
       BGSInventoryItem::CheckStackIDFunctor comparefunc(0);
       Value entryList;
       Value selectedIndex;
@@ -4510,7 +4510,7 @@ void ExamineMenu::AttachModToPreview(bool abStoreModelPosition) {
                       false, BSUntypedPointerHandle_21_5_hNull);
       }
     }
-    RefreshAttachments();
+    ShowCurrent3D();
     bQueueItemHighlight = true;
   }
 }
@@ -6143,8 +6143,8 @@ public:
     virtual void Unk16();
     virtual void Unk17();
     virtual void Unk18();
-    virtual const ModChoiceData* GetCurrentModChoiceData();
-    virtual void OnTryCreateFailed();
+    virtual const ModChoiceData* QCurrentModChoiceData();
+    virtual void ShowBuildFailureMessage();
     virtual void Unk1b();
     virtual void Unk1c();
     virtual void Unk1d();
@@ -6189,26 +6189,26 @@ protected:
 bool ExamineMenu::TryCreate()
 {
     bool bretVal = false;
-    if (GetCurrentModChoiceData())
+    if (QCurrentModChoiceData())
     {
         Scaleform::GFx::Value autoBuild;
         MenuObj.GetMember("autoBuild", &autoBuild);
-        bretVal = CheckRequirements(*GetCurrentModChoiceData(), true);
+        bretVal = CheckRequirements(*QCurrentModChoiceData(), true);
         if (bretVal)
         {
             ConsumedItemArray consumedItems;
-            bretVal = GenerateBestRecipe(GetCurrentModChoiceData()->pRequiredItems, *(const BGSInventoryList*)OptimizedAutoBuildInv_mLock, consumedItems);
+            bretVal = GenerateBestRecipe(QCurrentModChoiceData()->pRequiredItems, *(const BGSInventoryList*)OptimizedAutoBuildInv_mLock, consumedItems);
             char buildQuestion[0x104];
             memset(buildQuestion, 0, sizeof(buildQuestion));
             GetBuildConfirmQuestion(buildQuestion, sizeof(buildQuestion));
             ExamineConfirmMenu_ICallback* pCallback = new (operator new(sizeof(ExamineConfirmMenu_ICallback))) ExamineConfirmMenu_ICallback(this);
-            ExamineConfirmMenu::InitDataBuild* pInitData = new ExamineConfirmMenu::InitDataBuild(buildQuestion, GetBuildItemName(), *GetCurrentModChoiceData()->pRequiredItems, consumedItems);
+            ExamineConfirmMenu::InitDataBuild* pInitData = new ExamineConfirmMenu::InitDataBuild(buildQuestion, GetBuildItemName(), *QCurrentModChoiceData()->pRequiredItems, consumedItems);
             ShowConfirmMenu(pInitData, pCallback);
         }
         else
         {
             UIUtils::PlayMenuSound(BSFixedString_QString(&InterfaceStrings::QSoundMenuCancel()));
-            OnTryCreateFailed();
+            ShowBuildFailureMessage();
         }
     }
     return bretVal;

@@ -16568,8 +16568,8 @@ class VM
 {
 public:
     char pad[0x30];
-    MemoryHeap* pHeap; // +0x30
-    MemoryHeap* GetMemoryHeap() const { return pHeap; }
+    MemoryHeap* MHeap; // +0x30
+    MemoryHeap* GetMemoryHeap() const { return MHeap; }
 };
 
 class GASRefCountBase
@@ -26035,8 +26035,6 @@ namespace Scaleform
                 AS3Builtin_toString = 24,
                 AS3Builtin_valueOf = 25
             };
-
-            class StringManager;
 
             // src: PDB 1.10.155 (class, members StringManagerRef and PublicNamespace, GetStringManager,
             // GetPublicNamespace); the members between are gaps
@@ -43295,8 +43293,6 @@ protected:
     unsigned char unknown018[0x10];
 };
 
-class MovieImpl;
-
 class InteractiveObject;
 class AvmDisplayObjBase;
 class EventId;
@@ -43597,8 +43593,6 @@ public:
     virtual void OnEventUnload() = 0;
     virtual bool OnUnloading(bool) = 0;
 };
-
-class AvmInteractiveObjBase;
 
 namespace AS3
 {
@@ -57080,8 +57074,6 @@ namespace Scaleform
                 unsigned long Index;
             };
 
-            struct ThunkInfo;
-
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor)
             class CheckResult
             {
@@ -59842,8 +59834,6 @@ namespace Scaleform
                 unsigned long Index;
             };
 
-            struct ThunkInfo;
-
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor)
             class CheckResult
             {
@@ -60431,8 +60421,6 @@ namespace Scaleform
                     MN_QName = 0
                 };
             }
-
-            class Multiname;
 
             // src: PDB 1.10.155 (class, the tagged slot pointer and slot index, This, the copy constructor from a
             // slot, the found test)
@@ -76268,7 +76256,6 @@ namespace Scaleform
                 mutable int RefCount;
                 GASRefCountBase* pObject;
             };
-            struct ThunkInfo;
 
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor, the conversion to bool)
             class CheckResult
@@ -81542,8 +81529,6 @@ namespace Scaleform
                 Traits_QName = 12
             };
 
-            class Traits;
-
             // src: PDB 1.10.155 (class, base, member pTraits, GetTraits); the members after it are one gap
             class Object : public GASRefCountBase
             {
@@ -81590,8 +81575,6 @@ namespace Scaleform
             enum BuiltinType
             {
             };
-
-            class StringManager;
 
             struct TypeInfo;
 
@@ -135809,7 +135792,7 @@ namespace Instances
 {
     class Function;
     class ThunkFunction;
-    namespace fl { class Namespace; }
+    namespace fl { class Namespace; class XMLList; }
 }
 namespace InstanceTraits { class Traits; }
 namespace ClassTraits { class Traits; class Function; }
@@ -136215,6 +136198,7 @@ private:
 };
 
 class SlotInfo;
+class GlobalSlotIndex;
 
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.h:269 (PropRef)
 class PropRef
@@ -136331,6 +136315,17 @@ public:
     virtual CheckResult GetProperty(const Multiname& prop_name, Value& value);
     virtual void GetDynamicProperty(unsigned ind, Value& value);
     virtual bool HasProperty(const Multiname& prop_name, bool check_prototype);
+    virtual void GetDescendants(Instances::fl::XMLList& list, const Multiname& prop_name);
+    virtual CheckResult DeleteProperty(const Multiname& prop_name);
+    virtual void Call(const Value& _this, Value& result, unsigned argc, const Value* const argv);
+    virtual CheckResult ExecutePropertyUnsafe(const Multiname& prop_name, Value& result, unsigned argc, const Value* argv);
+    virtual void AS3Constructor(unsigned argc, const Value* argv);
+    virtual void Construct(Value& result, unsigned argc, const Value* argv, bool extCall) = 0;
+    virtual void InitInstance(bool extCall);
+    virtual void AddDynamicSlotValuePair(const Value& name, const Value& value, int attr);   // attr: SlotInfo::Attribute
+    virtual void GetNextPropertyName(Value& name, GlobalSlotIndex ind) const;
+    virtual GlobalSlotIndex GetNextDynPropIndex(GlobalSlotIndex ind) const;
+    virtual void GetNextPropertyValue(Value& value, GlobalSlotIndex ind);
     virtual PropRef FindDynamicSlot(const Multiname& mn);
 
     Traits& GetTraits() const { return *pTraits; }
@@ -143149,12 +143144,12 @@ namespace Scaleform
                     virtual void vf38();
                     virtual void vf40();
                     virtual void vf48();
-                    virtual void InitConstructor();
+                    virtual void InitOnDemand();
 
                     Class& GetConstructor() const
                     {
                         if (!pConstructor)
-                            const_cast<Traits*>(this)->InitConstructor();
+                            const_cast<Traits*>(this)->InitOnDemand();
                         return *pConstructor;
                     }
                     void* Alloc() const;
@@ -149825,8 +149820,6 @@ public:
     ~ASString() { pNode->Release(); }
 };
 
-class ASStringManager;
-
 namespace AS3
 {
 class Object;
@@ -151037,7 +151030,7 @@ namespace ASUtils
 
 namespace NumberUtil
 {
-    double POSITIVE_INFINITY();
+    double NaN();
     double POSITIVE_ZERO();
     double StringToDouble(const char* str, unsigned long strLen, unsigned long* offset);
     double StringToInt(const char* str, unsigned long strLen, long radix, unsigned long* offset);
@@ -151376,7 +151369,7 @@ CheckResult Value::Convert2NumberInternal(Number& result, KindType kind) const
         unsigned long ws = ASUtils::SkipWhiteSpace(tail);
         __int64 byteIdx = UTF8Util::GetByteIndex(ws, pstr + offset, len - offset);
         if (static_cast<unsigned long>(offset + byteIdx) < len)
-            result = NumberUtil::POSITIVE_INFINITY();
+            result = NumberUtil::NaN();
         else
             result = d;
         return true;
@@ -151422,7 +151415,7 @@ inline CheckResult Value::Convert2NumberInline(Number& result) const
     switch (kind)
     {
     case kUndefined:
-        result = NumberUtil::POSITIVE_INFINITY();
+        result = NumberUtil::NaN();
         break;
     case kBoolean:
         result = value.VS._1.VBool ? 1.0 : NumberUtil::POSITIVE_ZERO();

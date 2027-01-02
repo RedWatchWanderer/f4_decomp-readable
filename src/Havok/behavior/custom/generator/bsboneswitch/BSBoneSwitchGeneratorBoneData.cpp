@@ -27,14 +27,14 @@ struct hkbBoneWeightArray {
     virtual void collectBindables(void*);
 };
 
-extern "C" void BSBoneSwitchGeneratorBoneData_collectBindables(Target* self, void** obj)
+extern "C" void BSBoneSwitchGeneratorBoneData_collectBindables(Target* self, void** arCollector)
 {
-    reinterpret_cast<hkbBindableCollector*>(obj)->collectBindable(reinterpret_cast<hkbBindable*>(self));
+    reinterpret_cast<hkbBindableCollector*>(arCollector)->collectBindable(reinterpret_cast<hkbBindable*>(self));
 
     void* sub = self->m_spBoneWeight;
     if (sub != nullptr) {
         typedef void (*Func20)(void*, void*);
-        reinterpret_cast<hkbBoneWeightArray*>(sub)->collectBindables(obj);
+        reinterpret_cast<hkbBoneWeightArray*>(sub)->collectBindables(arCollector);
     }
 }
 

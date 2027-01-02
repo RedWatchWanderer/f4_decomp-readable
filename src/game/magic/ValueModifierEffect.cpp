@@ -472,7 +472,7 @@ class ActorValue
 {
 public:
     uint8_t unk_000[0x1D0];   // +0x000
-    ActorValueInfo* activeValue;        // +0x1D0
+    ActorValueInfo* pRADS;        // +0x1D0
 };
 
 class ActiveEffect
@@ -522,7 +522,7 @@ class ValueModifierEffect : public ActiveEffect
 bool ValueModifierEffect_IsCausingRadDamage(ValueModifierEffect* self)
 {
     if (self->GetMagnitude() > 0.0f) {
-        void* value = BSTSingletonImplicit<ActorValue>::QInstance().activeValue;
+        void* value = BSTSingletonImplicit<ActorValue>::QInstance().pRADS;
         if (value == self->actorValue) {
             if (self->ShouldModifyOnUpdate()) {
                 return true;
@@ -1033,10 +1033,10 @@ int ValueModifierEffect_lambda_d148fe26_operator_call(Target** slot)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ValueModifierEffect_lambda_db67f466_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool ValueModifierEffect_lambda_db67f466_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -1239,7 +1239,7 @@ struct FirstBase {
 // Reference-counted base; the count keeps its own 10-bit field, so dropping to zero is a masked test.
 struct CountedBase {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
 
     long volatile refCount;    // 0x08
 
@@ -1247,7 +1247,7 @@ struct CountedBase {
     {
         if ((_InterlockedDecrement(&this->refCount) & 0x3ff) != 0)
             return;
-        release();
+        DeleteThis();
     }
 };
 
@@ -1257,17 +1257,17 @@ struct RefObject : FirstBase, CountedBase {
 struct PtrHolder {
     RefObject* ptr;
 
-    PtrHolder* BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect(RefObject* rhs);
+    PtrHolder* BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect(RefObject* apObject);
 };
 
-PtrHolder* PtrHolder::BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect(RefObject* rhs)
+PtrHolder* PtrHolder::BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect(RefObject* apObject)
 {
     RefObject* prev = this->ptr;
-    if (prev != rhs) {
-        if (rhs != 0) {
-            _InterlockedIncrement(&rhs->refCount);
+    if (prev != apObject) {
+        if (apObject != 0) {
+            _InterlockedIncrement(&apObject->refCount);
         }
-        this->ptr = rhs;
+        this->ptr = apObject;
         if (prev != 0) {
             prev->ReleaseReference();
         }
@@ -1508,12 +1508,12 @@ void RegisterHandlerTable()
 }
 
 // @f4 0x142bd6480
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

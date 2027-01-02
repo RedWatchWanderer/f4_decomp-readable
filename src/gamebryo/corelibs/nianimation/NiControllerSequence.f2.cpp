@@ -536,10 +536,10 @@ extern float NiControllerSequence_ComputeScaledTime(Sequence *, float, bool);
 extern const char *NiControllerSequence_pMorphTag;
 extern unsigned NiControllerSequence_uiMorphTagLen;
 
-float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequence *source, float time) {
-  float fScaledSourceTime = NiControllerSequence_ComputeScaledTime(source, time, false);
-  unsigned uiNumKeys = source->m_spTextKeys->m_uiNumKeys;
-  TextKey *pkKeys = source->m_spTextKeys->m_pKeys;
+float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequence *pkSourceSequence, float fSourceSequenceTime) {
+  float fScaledSourceTime = NiControllerSequence_ComputeScaledTime(pkSourceSequence, fSourceSequenceTime, false);
+  unsigned uiNumKeys = pkSourceSequence->m_spTextKeys->m_uiNumKeys;
+  TextKey *pkKeys = pkSourceSequence->m_spTextKeys->m_pKeys;
   TextKey *pkFirstKey = 0, *pkPrevKey = 0, *pkNextKey = 0, *last = 0;
   for (unsigned i = 0; i < uiNumKeys; ++i) {
     TextKey *key = &pkKeys[i];
@@ -563,13 +563,13 @@ float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequenc
       phase = (fScaledSourceTime - low) / (high - low);
     } else {
       pkPrevKey = last;
-      float low = (source->m_fBeginKeyTime - source->m_fEndKeyTime) + last->m_fTime;
+      float low = (pkSourceSequence->m_fBeginKeyTime - pkSourceSequence->m_fEndKeyTime) + last->m_fTime;
       float high = pkNextKey->m_fTime;
       phase = (fScaledSourceTime - low) / (high - low);
     }
   } else if (pkPrevKey) {
     float low = pkPrevKey->m_fTime;
-    float high = (source->m_fEndKeyTime - source->m_fBeginKeyTime) + pkFirstKey->m_fTime;
+    float high = (pkSourceSequence->m_fEndKeyTime - pkSourceSequence->m_fBeginKeyTime) + pkFirstKey->m_fTime;
     phase = (fScaledSourceTime - low) / (high - low);
     pkNextKey = pkFirstKey;
     wrapped = true;

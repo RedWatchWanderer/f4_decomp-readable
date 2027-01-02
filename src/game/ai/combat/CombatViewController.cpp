@@ -43,10 +43,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatViewController_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatViewController_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -60,16 +60,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatViewController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatViewController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatViewController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatViewController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -77,15 +77,15 @@ bool HolderStub::CombatViewController_lambda_3763db3e_operator_call(layout::Hand
 // @f4 0x1409bbd40  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& CombatViewController_lambda_3917b636_ctor(const Handle32& other);
+    Handle32& CombatViewController_lambda_3917b636_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::CombatViewController_lambda_3917b636_ctor(const Handle32& other)
+Handle32& Handle32::CombatViewController_lambda_3917b636_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -177,7 +177,7 @@ public:
 };
 
 // src: RTTI
-CombatViewController::CombatViewController(void* target, int mode) : pCombatController(target), ePriority(mode)
+CombatViewController::CombatViewController(void* apCombatController, int aePriority) : pCombatController(apCombatController), ePriority(aePriority)
 {
     CombatController_AddViewController(this->pCombatController, this);
 }
@@ -479,7 +479,7 @@ class CombatController;
 struct CombatViewControllerGlance
 {
     char pad00[0x20];           // 0x00
-    CombatController* owner;                // 0x20  pCombatController
+    CombatController* pCombatController;                // 0x20  pCombatController
     char pad28[4];              // 0x28
     uint32_t Flags;             // 0x2c  Flags.Flags
     char pad30[4];              // 0x30
@@ -500,7 +500,7 @@ void CombatViewControllerGlance::Update()
         if (elapsed >= Timer_fTargetTime)
         {
             Flags |= 2;
-            CombatController_RemoveCombatObject(owner, this);
+            CombatController_RemoveCombatObject(pCombatController, this);
         }
         else
         {
@@ -2153,12 +2153,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatViewController()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatViewController
 
 // @f4 0x142bc5f20
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

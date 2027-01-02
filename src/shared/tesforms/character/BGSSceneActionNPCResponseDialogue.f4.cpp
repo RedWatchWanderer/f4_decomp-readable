@@ -217,7 +217,7 @@ public:
     virtual void BGSSceneAction_ClearData();
     virtual void Copy(const BGSSceneAction& action);
     virtual bool BGSSceneAction_QIsLooping();
-    virtual bool ShouldFaceTarget(BGSScene* scene);
+    virtual bool QFaceHeadTrackTarget(BGSScene* scene);
     virtual void BGSSceneActionNPCResponseDialogue_GetActionType();
     virtual void BGSSceneAction_QActionCanEnd();
     virtual void BGSSceneAction_IsPackageActive();
@@ -312,7 +312,7 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* apParentScene) {
                         if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen &&
                             (apParentScene->pTemplateScene ? BGSScene_QPlayerDialogueScene(apParentScene->pTemplateScene) : apParentScene->HasPlayerDialogueFlag()))
                             pactor->SetDialoguewithPlayer(true, false, nullptr);
-                        if (!ShouldFaceTarget(apParentScene))
+                        if (!QFaceHeadTrackTarget(apParentScene))
                             apParentScene->bShouldNotRotateToTrack = true;
                     } else {
                         if (headTrackAliases.base.size) {
@@ -326,18 +326,18 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* apParentScene) {
                                     if (targetActor)
                                         pactor->hDialogueItemTarget = targetActor->GetHandle();
                                     headTrackTime = CombatFormulas::GetRandomBetween(2.0f, 10.0f);
-                                    if (!ShouldFaceTarget(apParentScene))
+                                    if (!QFaceHeadTrackTarget(apParentScene))
                                         apParentScene->bShouldNotRotateToTrack = true;
                                 }
                                 speakerLease.Restore(spref);
                             } else {
                                 process->ClearScriptHeadTrackTarget(pactor);
-                                if (!ShouldFaceTarget(apParentScene))
+                                if (!QFaceHeadTrackTarget(apParentScene))
                                     apParentScene->bShouldNotRotateToTrack = false;
                             }
                         } else {
                             process->ClearScriptHeadTrackTarget(pactor);
-                            if (!ShouldFaceTarget(apParentScene))
+                            if (!QFaceHeadTrackTarget(apParentScene))
                                 apParentScene->bShouldNotRotateToTrack = false;
                         }
                     }
@@ -471,7 +471,6 @@ public:
 inline Actor *TESObjectREFR::AsActor() {
   return formType == 65 ? static_cast<Actor *>(this) : 0;
 }
-class PlayerCharacter;
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -517,7 +516,6 @@ public:
 template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
-class TESTopic;
 extern bool BGSScene_QPlayerDialogueScene(BGSScene const *);
 class BGSScene {
 public:
@@ -588,7 +586,6 @@ public:
   virtual void EndAction(BGSScene *);
   TESTopicInfo *GetCurrentTopicInfo(BGSScene *apParentScene) const;
 };
-class TESTopicInfo;
 class DialogueResponse {
 public:
   char responseData[0x3a];

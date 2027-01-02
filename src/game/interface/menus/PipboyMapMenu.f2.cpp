@@ -22,11 +22,11 @@ struct Camera {
 };
 struct CameraNode {
   virtual ~CameraNode();
-  virtual void destroy();
+  virtual void DeleteThis();
   long references;
   void release() {
     if (!_InterlockedDecrement(&references))
-      destroy();
+      DeleteThis();
   }
   char transformState[0x54];
   NiPoint3 translation;

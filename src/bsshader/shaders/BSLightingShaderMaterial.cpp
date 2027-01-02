@@ -455,8 +455,8 @@ inline void HashPath(uint32_t& hash, const BSTextureSet* textures, uint32_t slot
     BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, name, BSCRC32::FORCE_CASE_UPPER, hash);
 }
 
-uint32_t BSLightingShaderMaterialBase_ComputeCRC32(const BSLightingShaderMaterial* material, uint32_t auiUnique, bool ignoreGrayscale) {
-    uint32_t CRC = BSShaderMaterial_ComputeCRC32(material, auiUnique, ignoreGrayscale);
+uint32_t BSLightingShaderMaterialBase_ComputeCRC32(const BSLightingShaderMaterial* material, uint32_t auiUnique, bool aCombining) {
+    uint32_t CRC = BSShaderMaterial_ComputeCRC32(material, auiUnique, aCombining);
     if (material->spTextureSet) {
         HashPath(CRC, material->spTextureSet, 0);
         HashPath(CRC, material->spTextureSet, 1);
@@ -483,7 +483,7 @@ uint32_t BSLightingShaderMaterialBase_ComputeCRC32(const BSLightingShaderMateria
     db[15] = Quantize(material->fSubSurfaceLightRolloff * 100.0f);
     db[16] = Quantize(material->fRimLightPower);
     db[17] = Quantize(material->fBackLightPower);
-    if (ignoreGrayscale)
+    if (aCombining)
         db[18] = 0;
     else
         db[18] = Quantize(material->fLookupScale * 100.0f);
@@ -1295,14 +1295,14 @@ public:
 
 // src: modding community (BSShaderMaterial::GetTextures, vtable slot 11) and RTTI. The base material's textures,
 // then the environment map and its mask, each only when it is set; returns how many it wrote.
-uint32_t GetTextures(BSLightingShaderMaterialEnvmap* material, NiSourceTexture** textures)
+uint32_t GetTextures(BSLightingShaderMaterialEnvmap* material, NiSourceTexture** apTextures)
 {
-    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(textures);
+    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(apTextures);
     if (material->envmapTexture) {
-        textures[count++] = material->envmapTexture;
+        apTextures[count++] = material->envmapTexture;
     }
     if (material->envmapMaskTexture) {
-        textures[count++] = material->envmapMaskTexture;
+        apTextures[count++] = material->envmapMaskTexture;
     }
     return count;
 }
@@ -2211,14 +2211,14 @@ public:
 
 // src: modding community (BSShaderMaterial::GetTextures, vtable slot 11) and RTTI. The base material's textures,
 // then the eye environment map and its mask, each only when it is set; returns how many it wrote.
-uint32_t GetTextures(BSLightingShaderMaterialEye* material, NiSourceTexture** textures)
+uint32_t GetTextures(BSLightingShaderMaterialEye* material, NiSourceTexture** apTextures)
 {
-    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(textures);
+    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(apTextures);
     if (material->envmapTexture) {
-        textures[count++] = material->envmapTexture;
+        apTextures[count++] = material->envmapTexture;
     }
     if (material->envmapMaskTexture) {
-        textures[count++] = material->envmapMaskTexture;
+        apTextures[count++] = material->envmapMaskTexture;
     }
     return count;
 }
@@ -3299,11 +3299,11 @@ public:
 
 // src: modding community (BSShaderMaterial::GetTextures, vtable slot 11) and RTTI. The base material's textures,
 // then the glow map, each only when it is set; returns how many it wrote.
-uint32_t GetTextures(BSLightingShaderMaterialGlowmap* material, NiSourceTexture** textures)
+uint32_t GetTextures(BSLightingShaderMaterialGlowmap* material, NiSourceTexture** apTextures)
 {
-    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(textures);
+    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(apTextures);
     if (material->glowTexture) {
-        textures[count++] = material->glowTexture;
+        apTextures[count++] = material->glowTexture;
     }
     return count;
 }
@@ -4144,11 +4144,11 @@ public:
 
 // src: modding community (BSShaderMaterial::GetTextures, vtable slot 11) and RTTI. The base material's textures,
 // then the height map, each only when it is set; returns how many it wrote.
-uint32_t GetTextures(BSLightingShaderMaterialParallax* material, NiSourceTexture** textures)
+uint32_t GetTextures(BSLightingShaderMaterialParallax* material, NiSourceTexture** apTextures)
 {
-    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(textures);
+    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(apTextures);
     if (material->heightTexture) {
-        textures[count++] = material->heightTexture;
+        apTextures[count++] = material->heightTexture;
     }
     return count;
 }
@@ -5082,11 +5082,11 @@ public:
 
 // src: modding community (BSShaderMaterial::GetTextures, vtable slot 11) and RTTI. The base material's textures,
 // then the parallax-occlusion height map, each only when it is set; returns how many it wrote.
-uint32_t GetTextures(BSLightingShaderMaterialParallaxOcc* material, NiSourceTexture** textures)
+uint32_t GetTextures(BSLightingShaderMaterialParallaxOcc* material, NiSourceTexture** apTextures)
 {
-    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(textures);
+    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(apTextures);
     if (material->heightTexture) {
-        textures[count++] = material->heightTexture;
+        apTextures[count++] = material->heightTexture;
     }
     return count;
 }
@@ -6011,11 +6011,11 @@ public:
 
 // src: modding community (BSShaderMaterial::GetTextures, vtable slot 11) and RTTI. The base material's textures,
 // then its extra texture (reasoned name), each only when it is set; returns how many it wrote.
-uint32_t GetTextures(BSLightingShaderMaterialDismemberment* material, NiSourceTexture** textures)
+uint32_t GetTextures(BSLightingShaderMaterialDismemberment* material, NiSourceTexture** apTextures)
 {
-    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(textures);
+    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(apTextures);
     if (material->dismemberTexture) {
-        textures[count++] = material->dismemberTexture;
+        apTextures[count++] = material->dismemberTexture;
     }
     return count;
 }
@@ -7025,11 +7025,11 @@ public:
 
 // src: modding community (BSShaderMaterial::GetTextures, vtable slot 11) and RTTI. The base material's textures,
 // then its extra face texture (reasoned name), each only when it is set; returns how many it wrote.
-uint32_t GetTextures(BSLightingShaderMaterialFace* material, NiSourceTexture** textures)
+uint32_t GetTextures(BSLightingShaderMaterialFace* material, NiSourceTexture** apTextures)
 {
-    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(textures);
+    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(apTextures);
     if (material->faceTexture) {
-        textures[count++] = material->faceTexture;
+        apTextures[count++] = material->faceTexture;
     }
     return count;
 }
@@ -7703,7 +7703,7 @@ extern "C" void BSLightingShaderMaterialBase_dtor(void* self);
 struct NiTexture
 {
     virtual void unk00();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -7728,7 +7728,7 @@ static inline void ClearRef(NiTexture*& slot)
         slot = 0;
         long r = _InterlockedDecrement(&object->m_uiRefCount);
         if (!r)
-            object->Release();
+            object->DeleteThis();
     }
 }
 
@@ -7738,7 +7738,7 @@ static inline void ReleaseRef(NiTexture* object)
     {
         long r = _InterlockedDecrement(&object->m_uiRefCount);
         if (!r)
-            object->Release();
+            object->DeleteThis();
     }
 }
 
@@ -8571,17 +8571,17 @@ public:
 
 // src: modding community (BSShaderMaterial::GetTextures, vtable slot 11) and RTTI. The base material's textures,
 // then the landscape noise map and the parent diffuse and normal maps, each only when it is set; returns how many it wrote.
-uint32_t GetTextures(BSLightingShaderMaterialLODLandscape* material, NiSourceTexture** textures)
+uint32_t GetTextures(BSLightingShaderMaterialLODLandscape* material, NiSourceTexture** apTextures)
 {
-    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(textures);
+    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(apTextures);
     if (material->landscapeNoiseTexture) {
-        textures[count++] = material->landscapeNoiseTexture;
+        apTextures[count++] = material->landscapeNoiseTexture;
     }
     if (material->parentDiffuseTexture) {
-        textures[count++] = material->parentDiffuseTexture;
+        apTextures[count++] = material->parentDiffuseTexture;
     }
     if (material->parentNormalTexture) {
-        textures[count++] = material->parentNormalTexture;
+        apTextures[count++] = material->parentNormalTexture;
     }
     return count;
 }
@@ -9350,17 +9350,17 @@ public:
 
 // src: modding community (BSShaderMaterial::GetTextures, vtable slot 11) and RTTI. The base material's textures,
 // then its three extra layer textures (reasoned names), each only when it is set; returns how many it wrote.
-uint32_t GetTextures(BSLightingShaderMaterialMultiLayerParallax* material, NiSourceTexture** textures)
+uint32_t GetTextures(BSLightingShaderMaterialMultiLayerParallax* material, NiSourceTexture** apTextures)
 {
-    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(textures);
+    uint32_t count = material->BSLightingShaderMaterialBase::GetTextures(apTextures);
     if (material->layer1Texture) {
-        textures[count++] = material->layer1Texture;
+        apTextures[count++] = material->layer1Texture;
     }
     if (material->layer1NormalTexture) {
-        textures[count++] = material->layer1NormalTexture;
+        apTextures[count++] = material->layer1NormalTexture;
     }
     if (material->layer2Texture) {
-        textures[count++] = material->layer2Texture;
+        apTextures[count++] = material->layer2Texture;
     }
     return count;
 }
@@ -9741,9 +9741,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BSLightingShaderMaterial_lambda_f5c70060_operator_call(void* context, void* const& item)
+bool BSLightingShaderMaterial_lambda_f5c70060_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, item);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 
@@ -9999,15 +9999,15 @@ struct Stream
 	virtual void F2();
 	virtual void F3();
 	virtual void F4();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 iPos;
 };
 
-void NiStreamLoadBinary_BSGraphics_TextureAddressMode(NiStream* apThis, void* value)
+void NiStreamLoadBinary_BSGraphics_TextureAddressMode(NiStream* kStream, void* value)
 {
-	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
-	pStream->iPos += pStream->Read(value, 4);
+	Stream* pStream = reinterpret_cast<Stream*>(kStream->m_pkIstr);
+	pStream->iPos += pStream->DoRead(value, 4);
 }
 
 // @f4 0x14282b800  gamebryo/corelibs/nimain/NiStream.inl:48

@@ -410,7 +410,7 @@ public:
 class hknpCharacterRigidBodyListener : public hkReferencedObject
 {
 public:
-    virtual hkBool32 onContactPointAdded(hknpCharacterRigidBody* characterRB,
+    virtual hkBool32 filterContactPoint(hknpCharacterRigidBody* characterRB,
                                          const hknpCharacterRigidBody::ContactPointInfo& contactInfo);
 };
 
@@ -464,7 +464,7 @@ void hknpCharacterRigidBody::onCollisionDetected(const hknpEventHandlerInput& in
     if (!(body.m_flags & 5))
         contactInfo.m_stickyFactor = 0.0f;
 
-    if (m_listener && !m_listener->onContactPointAdded(this, contactInfo))
+    if (m_listener && !m_listener->filterContactPoint(this, contactInfo))
     {
         if (event.m_manifoldCache)
         {
@@ -494,7 +494,7 @@ void hknpCharacterRigidBody::onCollisionDetected(const hknpEventHandlerInput& in
         horizontal.setSubMul(normal, m_up, cosAngle);
         horizontal.normalize<3>();
         contactInfo.m_contactPoint.m_separatingNormal.setXYZ_W(horizontal, d);
-        if (!m_listener || m_listener->onContactPointAdded(this, contactInfo))
+        if (!m_listener || m_listener->filterContactPoint(this, contactInfo))
             m_manifold.pushBack(contactInfo);
     }
 }
@@ -579,13 +579,13 @@ struct VectorHolder
 	void* unk48;
 	__m128 m_acceleration;  // 50
 
-	void hknpCharacterRigidBody_setLinearAccelerationToMassModifier(const __m128& a_vector);
+	void hknpCharacterRigidBody_setLinearAccelerationToMassModifier(const __m128& newAcc);
 };
 
 // Sets the vector.
-void VectorHolder::hknpCharacterRigidBody_setLinearAccelerationToMassModifier(const __m128& a_vector)
+void VectorHolder::hknpCharacterRigidBody_setLinearAccelerationToMassModifier(const __m128& newAcc)
 {
-	m_acceleration = a_vector;
+	m_acceleration = newAcc;
 }
 
 // @f4 0x141a721f0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:741
@@ -3568,12 +3568,12 @@ void* hknpCharacterRigidBody_isActive(hknpCharacterRigidBody* apArg1, hkBool* ap
 }   // namespace ns_hknpCharacterRigidBody_isActive
 
 // @f4 0x141a74470  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_hknpCharacterRigidBody(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_hknpCharacterRigidBody(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -3582,12 +3582,12 @@ int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_hknpCharacterRigidBod
 }
 
 // @f4 0x141a74490  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal1_MemberSlot_matchMethod_hknpWorld_hknpCharacterRigidBody(void* a, void* b, int c)
+int hkSignal1_MemberSlot_matchMethod_hknpWorld_hknpCharacterRigidBody(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -3596,12 +3596,12 @@ int hkSignal1_MemberSlot_matchMethod_hknpWorld_hknpCharacterRigidBody(void* a, v
 }
 
 // @f4 0x141a744b0  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpCharacterRigidBody(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpCharacterRigidBody(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }
@@ -3610,12 +3610,12 @@ int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpCharacterRigidBody(void* 
 }
 
 // @f4 0x141a744d0  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpCharacterRigidBody(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpCharacterRigidBody(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }

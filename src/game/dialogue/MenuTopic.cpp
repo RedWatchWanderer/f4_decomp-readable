@@ -1557,10 +1557,10 @@ bool MenuTopic_lambda_5b75cdc1_operator_call(unsigned int* apValue, layout::BSRe
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MenuTopic_lambda_58e1c74f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* appObject)
+bool MenuTopic_lambda_58e1c74f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -1800,14 +1800,14 @@ struct Obj {
     uint32_t iFormID;
 };
 
-extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_call(Cls* self, void* out)
+extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_call(Cls* self, void* arArg)
 {
     Obj* obj = *reinterpret_cast<Obj**>(*reinterpret_cast<void**>(self->rFunctor));
     uint32_t ebx = obj->iFormID;
     const char* text = obj->vtable->GetFormEditorID(obj);
     char buffer[0x100];
     BSsprintf_char_uint64(buffer, 0x100, "%s (%08X) now dialogue speaker", text, ebx);
-    BSFixedString_operator_shl(out, buffer);
+    BSFixedString_operator_shl(arArg, buffer);
 }
 
 // @f4 0x140ca50c0
@@ -2072,12 +2072,12 @@ void init_bhkConvert_vHk2BSScaleSC_MenuTopic()
 }
 
 // @f4 0x142bd72a0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

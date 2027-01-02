@@ -486,7 +486,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -562,7 +562,7 @@ bool TESGrass::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -1088,15 +1088,15 @@ float TESGrass_GetWavePeriod(const TESGrass* self) { return self->Data_fWavePeri
 }   // namespace ns_TESGrass_GetWavePeriod
 
 // @f4 0x14031b120  shared/tesforms/objects/TESGrass.h:127
-void TESGrass_SetDistanceFromWaterLevel(layout::TESGrass* self, uint16_t value)
+void TESGrass_SetDistanceFromWaterLevel(layout::TESGrass* self, uint16_t asDistanceFromWaterLevel)
 {
-    self->Data.sDistanceFromWaterLevel = value;
+    self->Data.sDistanceFromWaterLevel = asDistanceFromWaterLevel;
 }
 
 // @f4 0x14031b130  shared/tesforms/objects/TESGrass.h:168
 // src: PDB 1.10.155 name TESGrass::SetFitToSlope; description (ours): sets or clears one field bit according to the requested state.
-void TESGrass_SetFitToSlope(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESGrass_SetFitToSlope(uint8_t* fields, bool abFlag) {
+    if (abFlag) {
         reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags |= 0x4;
     } else {
         reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags &= ~0x4;
@@ -1115,8 +1115,8 @@ void TESGrass_SetUnderwaterState(TESGrass* self, int aeUnderwater) { self->Data_
 
 // @f4 0x14031b160  shared/tesforms/objects/TESGrass.h:165
 // src: PDB 1.10.155 name TESGrass::SetUniformScaling; description (ours): sets or clears one field bit according to the requested state.
-void TESGrass_SetUniformScaling(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESGrass_SetUniformScaling(uint8_t* fields, bool abFlag) {
+    if (abFlag) {
         reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags |= 0x2;
     } else {
         reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags &= ~0x2;
@@ -1124,10 +1124,10 @@ void TESGrass_SetUniformScaling(uint8_t* fields, bool enabled) {
 }
 
 // @f4 0x14031b180  shared/tesforms/objects/TESGrass.h:162
-void TESGrass_SetVertexLighting(void *object, bool value) {
+void TESGrass_SetVertexLighting(void *object, bool abFlag) {
   uint8_t *flag =
       reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0xb4);
-  if (value) {
+  if (abFlag) {
     *flag |= 1;
   } else {
     *flag &= 0xfe;
@@ -1190,11 +1190,11 @@ namespace ns_atexit_TESGrass_fWaveOffsetRange {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1219,7 +1219,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

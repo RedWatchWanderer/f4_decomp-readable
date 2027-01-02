@@ -1055,14 +1055,14 @@ public:
 extern "C" BSFixedString PipboyInventoryData_HandleIDKeySC;
 extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 class PipboyInventoryMenu {
-    bool ShouldLoadItem3D(const PipboyObject* item);
+    bool ShouldLoadItem3D(const PipboyObject* apItemDataEntry);
 };
 
 // src: PC_PDB_2019 0x140b90c20
-bool PipboyInventoryMenu::ShouldLoadItem3D(const PipboyObject* item)
+bool PipboyInventoryMenu::ShouldLoadItem3D(const PipboyObject* apItemDataEntry)
 {
-    if (item) {
-        const unsigned handleID = item->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->GetValue();
+    if (apItemDataEntry) {
+        const unsigned handleID = apItemDataEntry->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->GetValue();
         const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
         return apItem && apItem->pObject->FormType() != 0x1d;
     }
@@ -2027,16 +2027,16 @@ uint32_t PipboyArray_GetSize(const ObjectWithValue28* object);
 
 void BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(BSTArrayHeapAllocator* array, uint32_t count);
 
-void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArrayHeapAllocator* array)
+void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArrayHeapAllocator* arTargetA)
 {
-    if (array->data != 0)
+    if (arTargetA->data != 0)
     {
-        array->Deallocate();
-        *(uint32_t*)((char*)array + 0x10) = 0;
+        arTargetA->Deallocate();
+        *(uint32_t*)((char*)arTargetA + 0x10) = 0;
     }
 
     uint32_t count = PipboyArray_GetSize(object);
-    BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(array, count);
+    BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(arTargetA, count);
 
     uint32_t i = 0;
     uint32_t limit = PipboyArray_GetSize(object);
@@ -2048,7 +2048,7 @@ void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArr
             ObjectWithValue28* item = table[i];
             if (item != 0)
             {
-                uint32_t* dest = (uint32_t*)array->data;
+                uint32_t* dest = (uint32_t*)arTargetA->data;
                 dest[i] = item->value;
             }
             ++i;
@@ -2409,7 +2409,7 @@ void BSFixedStringCS_dtor(BSFixedStringCS* value);
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void* movie, void* root, const char* name, MovieValue* value, bool isDisplayObject);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
 
-void PipboySubMenu_UpdateCSStringDataEntry(void* apDataSource, void* aKeyToUse, const BSFixedStringCS* aScaleformKeyToUse, Value* menu)
+void PipboySubMenu_UpdateCSStringDataEntry(void* apDataSource, void* aKeyToUse, const BSFixedStringCS* aScaleformKeyToUse, Value* rValueToModify)
 {
     PipboyPrimitiveValue_BSFixedStringCS* source = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(apDataSource, aKeyToUse);
 
@@ -2426,7 +2426,7 @@ void PipboySubMenu_UpdateCSStringDataEntry(void* apDataSource, void* aKeyToUse, 
     value.type = 6;
 
     const char* nameString = BSFixedStringCS_QString(aScaleformKeyToUse);
-    Scaleform_GFx_Value_ObjectInterface_SetMember(menu->pObjectInterface, menu->mValue, nameString, &value, (menu->Type & 0x8F) == 0xA);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(rValueToModify->pObjectInterface, rValueToModify->mValue, nameString, &value, (rValueToModify->Type & 0x8F) == 0xA);
 
     if ((uint8_t)(value.type >> 6) & 1) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.string);

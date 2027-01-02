@@ -290,15 +290,15 @@ struct HUDCompass {
 extern void HUDComponentBase_UpdateHUDMode(HUDCompass*, CompassMarkerList*);
 extern const CompassMarker* HUDMode_QSitWaitMode();
 
-void HUDCompass_UpdateHUDMode(HUDCompass* compass, CompassMarkerList* markers)
+void HUDCompass_UpdateHUDMode(HUDCompass* compass, CompassMarkerList* arModesA)
 {
-    HUDComponentBase_UpdateHUDMode(compass, markers);
+    HUDComponentBase_UpdateHUDMode(compass, arModesA);
     const CompassMarker* current = HUDMode_QSitWaitMode();
 
     const uint32_t missing = UINT32_MAX;
     uint32_t found = missing;
-    for (uint32_t index = 0; index < markers->count.size && found == missing; ++index) {
-        void* const* entries = static_cast<void* const*>(markers->entries.data);
+    for (uint32_t index = 0; index < arModesA->count.size && found == missing; ++index) {
+        void* const* entries = static_cast<void* const*>(arModesA->entries.data);
         if (entries[index] == current->ModeString)
             found = index;
     }
@@ -1029,10 +1029,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLo
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingLongSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingLongSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingLongSubtitleEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingLongSubtitleEvent, aArg1);
     }
 }
 
@@ -3439,12 +3439,12 @@ void init_bhkConvert_vHk2BSScaleSC_HUDCompass()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDCompass
 
 // @f4 0x142bc8190
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3500,11 +3500,11 @@ namespace ns_atexit_bCompMarkerLog {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -3529,7 +3529,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

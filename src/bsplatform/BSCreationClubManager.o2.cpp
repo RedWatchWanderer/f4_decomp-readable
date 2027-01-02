@@ -422,7 +422,7 @@ struct Captures {
 void BSPlatform_BSCreation_operator_assign(void* target, void* value);
 
 // Stores the result code; on success (0) also hands the value to the captured target (BSPlatform_BSCreation_operator_assign).
-void std_Func_impl_Do_call_lambda_0334f482(Captures* captures, const int* code, void* unused, void* value)
+void std_Func_impl_Do_call_lambda_0334f482(Captures* captures, const int* code, void* _V1, void* value)
 {
     int result = *code;
     *captures->_Callee__Object_eresult = result;
@@ -537,14 +537,14 @@ void BSStringT_char_1_DynamicMemoryManagementPol_Set(std_Func_impl_Do_call_lambd
 // Reasoned: stores the result code; on success (0) forwards the value to the target (0x10).
 struct std_Func_impl_Do_call_lambda_5e1d7808_Object
 {
-    void std_Func_impl_Do_call_lambda_5e1d7808(const int32_t* result, void* unused, void* const* value);
+    void std_Func_impl_Do_call_lambda_5e1d7808(const int32_t* result, void* _V1, void* const* value);
 
     uint64_t              unk00;
     int32_t*              _Callee__Object_eresult;    // 0x08
     std_Func_impl_Do_call_lambda_5e1d7808_Target* _Callee__Object_arContentIdOut; // 0x10
 };
 
-void std_Func_impl_Do_call_lambda_5e1d7808_Object::std_Func_impl_Do_call_lambda_5e1d7808(const int32_t* result, void* unused, void* const* value)
+void std_Func_impl_Do_call_lambda_5e1d7808_Object::std_Func_impl_Do_call_lambda_5e1d7808(const int32_t* result, void* _V1, void* const* value)
 {
     void* v = *value;
     int32_t r = *result;
@@ -675,7 +675,7 @@ struct Context {
 void BSTArray_CopyTo_BSStringT(void* owner, void* target);
 
 // Stores the result and, when it is zero, hands the target on to the owner.
-void std_Func_impl_Do_call_lambda_ac270bf7(Context* context, const int32_t* result, void* unused, void* owner)
+void std_Func_impl_Do_call_lambda_ac270bf7(Context* context, const int32_t* result, void* _V1, void* owner)
 {
     int32_t value = *result;
     *context->_Callee__Object_eresult = value;
@@ -776,7 +776,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x1425d7cc0  VC/functional:516
@@ -2643,12 +2642,12 @@ Element* GameHeapAllocator::std_allocator_allocate_lambda_f0b55f18(size_t _Count
 // @f4 0x1425d9640  VC/xmemory0:590
 
 // src: REASONED allocates storage for fixed-size elements and throws on failure.
-void* AllocateElements32(void*, size_t count) {
+void* AllocateElements32(void*, size_t _Count) {
     const size_t elementSize = 32;
     void* storage = nullptr;
-    if (count != 0) {
-        if (count <= SIZE_MAX / elementSize) {
-            storage = operator new(count * elementSize);
+    if (_Count != 0) {
+        if (_Count <= SIZE_MAX / elementSize) {
+            storage = operator new(_Count * elementSize);
         }
         if (!storage) {
             std::_Xbad_alloc();

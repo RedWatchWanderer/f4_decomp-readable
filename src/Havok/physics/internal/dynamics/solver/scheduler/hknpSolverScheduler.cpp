@@ -650,7 +650,7 @@ namespace ns_hknpSolveTaskContext_ctor {
 extern unsigned long hkThreadNumber, hkMonitorStream_m_instance;
 class hkMonitorStream
 {
-    struct TimerCommand {const char* command;unsigned int time0,time1;};
+    struct TimerCommand {const char* m_commandAndMonitor;unsigned int time0,time1;};
 public:
     hkPadSpu<char*> m_start;
     hkPadSpu<char*> m_end;
@@ -664,7 +664,7 @@ public:
     {
         {
             TimerCommand* timer=reinterpret_cast<TimerCommand*>(getEnd());
-            timer->command=name;
+            timer->m_commandAndMonitor=name;
             timer->time0=static_cast<unsigned int>(__rdtsc());
             setEnd(reinterpret_cast<char*>(timer+1));
         }
@@ -762,7 +762,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419e25a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_CellInfo_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419e25a0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -887,7 +887,7 @@ void hkArray_CellInfo_hkContainerHeapAllocator_clearAndDeallocate(CellInfoArray*
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         HeapAllocator* allocator = reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->Free(self->m_data,
+        allocator->bufFree(self->m_data,
             (self->m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(CellInfo)));
         self->m_data = 0;
         self->m_capacityAndFlags = 0x80000000;

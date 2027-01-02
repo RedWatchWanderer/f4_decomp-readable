@@ -848,11 +848,11 @@ struct OwnerFindContext {
 void ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(void* list, OwnerFindContext* context);  // the walk
 
 // src: reasoned name (the first parameter is unused). Whether the walk over the owner's list finds a match.
-bool HUDQuickContainerDataModel_AddTempDroppedItems(const HUDQuickContainerDataModel* unused, TESObjectREFR& owner)
+bool HUDQuickContainerDataModel_AddTempDroppedItems(const HUDQuickContainerDataModel* unused, TESObjectREFR& arContainer)
 {
     bool found = false;
-    OwnerFindContext addTempItemsFunctor = {&owner, &found};
-    ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(owner.spExtraList, &addTempItemsFunctor);
+    OwnerFindContext addTempItemsFunctor = {&arContainer, &found};
+    ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(arContainer.spExtraList, &addTempItemsFunctor);
     return found;
 }
 }   // namespace ns_HUDQuickContainerDataModel_AddTempDroppedItems
@@ -1414,11 +1414,11 @@ unsigned __int64 TESObjectREFR_GetHandle(TESObjectREFR*, void*);
 unsigned __int64 ExtraDataList_SetOpenCloseActivateRef(unsigned __int64, unsigned __int64);
 unsigned __int64 BGSOpenCloseForm_SetOpenState(TESObjectREFR*, unsigned char, unsigned int);
 
-unsigned __int64 OpenContainer(TESObjectREFR* apThis)
+unsigned __int64 OpenContainer(TESObjectREFR* arContainer)
 {
 	Local8 kLocal8;
-	unsigned __int64 v2 = (unsigned __int64)apThis->data_pObjectReference;
-	if (apThis->data_pObjectReference->cFormType == 0x1f)
+	unsigned __int64 v2 = (unsigned __int64)arContainer->data_pObjectReference;
+	if (arContainer->data_pObjectReference->cFormType == 0x1f)
 	{
 	unsigned int currentOpenState = BGSOpenCloseForm_GetOpenState();
 	unsigned int v0 = currentOpenState - 3;
@@ -1428,12 +1428,12 @@ unsigned __int64 OpenContainer(TESObjectREFR* apThis)
 	{
 	return v0 - 1;
 	}
-	unsigned __int64 u1002 = apThis->spExtraList;
-	unsigned __int64 handle = TESObjectREFR_GetHandle(apThis, &kLocal8);
+	unsigned __int64 u1002 = arContainer->spExtraList;
+	unsigned __int64 handle = TESObjectREFR_GetHandle(arContainer, &kLocal8);
 	unsigned __int64 setOpenCloseActivateRef = ExtraDataList_SetOpenCloseActivateRef(u1002, handle);
 	return setOpenCloseActivateRef;
 	}
-	unsigned __int64 setOpenState = BGSOpenCloseForm_SetOpenState(apThis, 1, 0);
+	unsigned __int64 setOpenState = BGSOpenCloseForm_SetOpenState(arContainer, 1, 0);
 	v2 = setOpenState;
 	}
 	return v2;
@@ -3622,9 +3622,9 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 Arg1* HUDQuickContainerDataModel_lambda_511d3e05_operator_call(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->ahPickRef;
+	unsigned __int64 pickRef = apThis->ahPickRef;
 	apArg1->m_pObject = 0;
-	BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(v0);
+	BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pickRef);
 	return apArg1;
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_511d3e05_operator_call
@@ -4711,9 +4711,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDQuickContainerDataModel_lambda_a15344ec_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, *key);
+bool HUDQuickContainerDataModel_lambda_a15344ec_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6879,8 +6879,8 @@ void InventoryUserUIInterfaceEntry::ForEachEntryStack(const void* arFunctor) con
 
 // @f4 0x140a98af0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_49a499ea {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x140a98af0
+// src: public symbol name, PC_PDB_2019 0x140a98af0
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 
@@ -6951,8 +6951,8 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_49a499ea(const BGSInventoryIt
 
 // @f4 0x140a98ba0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_9e6bff8b {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x140a98ba0
+// src: public symbol name, PC_PDB_2019 0x140a98ba0
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 
@@ -7071,11 +7071,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent;
 void* BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_RolloverSuppressedEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_RolloverSuppressedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent = BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_RolloverSuppressedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent = BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_RolloverSuppressedEvent, aArg1);
     }
 }
 
@@ -12319,7 +12319,7 @@ public:
     virtual void SaveGameTest();
     virtual void GetSaveParentCell();
     virtual void SetParentCell();
-    virtual bool GetFlag(bool option);  // C0 (reasoned name)
+    virtual bool IsDead(bool option);  // C0 (reasoned name)
 };
 
 // src: reasoned name. A bool computed on first use.
@@ -12346,7 +12346,7 @@ inline void AssignCached(LazyFlagSrc* cache, bool value)
 LazyFlagSrc* BSTCachedCalculation_lambda_340334c4_operator_call(LazyFlagSrc* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, (*cache->source)->GetFlag(true));
+        AssignCached(cache, (*cache->source)->IsDead(true));
     }
     return cache;
 }
@@ -14053,7 +14053,7 @@ public:
     virtual void UpdateAlpha();
     virtual void SetAlpha();
     virtual void GetAlpha();
-    virtual bool GetFlag();  // FE (reasoned name)
+    virtual bool IsInCombat();  // FE (reasoned name)
 };
 
 extern PlayerCharacter* pPlayer;  // the object asked
@@ -14080,7 +14080,7 @@ inline void AssignCached(LazyFlagGlobal* cache, bool value)
 LazyFlagGlobal* BSTCachedCalculation_lambda_f7e23cd0_operator_call(LazyFlagGlobal* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, pPlayer->GetFlag());
+        AssignCached(cache, pPlayer->IsInCombat());
     }
     return cache;
 }
@@ -14999,7 +14999,7 @@ class BSScrapArrayAllocator {
 public:
     ScrapHeap* pHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -15047,7 +15047,7 @@ uint32_t Unknown_Array::BSTArray_Add_Stack_4(const BSTTuple& aValue)
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiBufferSize, sizeof(BSTTuple));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiAllocSize, sizeof(BSTTuple));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xffffffff) {
         new (static_cast<BSTTuple*>(pBuffer) + iindex) BSTTuple(aValue);

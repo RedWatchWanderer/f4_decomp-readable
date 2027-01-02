@@ -3336,17 +3336,17 @@ void BSTObjectArena_ForEach_lambda_e8687ea8(VisitedList* list, uint32_t** handle
 void ApplyCachedHavokPhysicsLoadData(TESObjectREFR* reference, BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16* list);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, TESObjectREFR** reference);
 
-void FinalizeDismembermentForActor(uint32_t* ahActor, FinalizeDismembermentData* owner)
+void FinalizeDismembermentForActor(uint32_t* ahActor, FinalizeDismembermentData* apFinalizeData)
 {
-    if (owner == 0)
+    if (apFinalizeData == 0)
         return;
 
     uint32_t* visitHandle = ahActor;
-    BSTObjectArena_ForEach_lambda_e8687ea8(reinterpret_cast<VisitedList*>(owner), &visitHandle);
+    BSTObjectArena_ForEach_lambda_e8687ea8(reinterpret_cast<VisitedList*>(apFinalizeData), &visitHandle);
 
-    BSTObjectArena_Page* block = owner->UncullObjects.firstBlock;
-    uint32_t remaining = owner->UncullObjects.count;
-    NiAVObject** cursor = owner->UncullObjects.cursor;
+    BSTObjectArena_Page* block = apFinalizeData->UncullObjects.firstBlock;
+    uint32_t remaining = apFinalizeData->UncullObjects.count;
+    NiAVObject** cursor = apFinalizeData->UncullObjects.cursor;
     NiAVObject** blockEnd = block->cBuffer + 16;
     while (remaining != 0) {
         NiAVObject* visited = *cursor;
@@ -3362,12 +3362,12 @@ void FinalizeDismembermentForActor(uint32_t* ahActor, FinalizeDismembermentData*
         }
     }
 
-    if (owner->CachedHavokPhysicsSaveLoadData.Size != 0) {
+    if (apFinalizeData->CachedHavokPhysicsSaveLoadData.Size != 0) {
         TESObjectREFR* reference = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahActor, &reference);
         TESObjectREFR* found = reference;
         if (found != 0) {
-            ApplyCachedHavokPhysicsLoadData(found, &owner->CachedHavokPhysicsSaveLoadData);
+            ApplyCachedHavokPhysicsLoadData(found, &apFinalizeData->CachedHavokPhysicsSaveLoadData);
             HandleRefObject* object = &found->handleRef;
             if ((_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
                 object->DeleteThis();
@@ -3723,8 +3723,8 @@ int BSDismember_lambda_c4d368fb_operator_call(Outer* self, Geometry* apGeoemtry)
 
 // @f4 0x1402b33f0  shared/tempeffects/BSDismember.cpp:1449
 namespace ns_BSDismember_lambda_ecf340cc_operator_call {
-// addr: 0x1402b3360
-// src: reasoned; PC_PDB_2019 0x1402b3360 (lambda operator() in BSDismember, param apGeoemtry)
+// addr: 0x1402b33f0
+// src: reasoned; PC_PDB_2019 0x1402b33f0 (lambda operator() in BSDismember, param apGeoemtry)
 struct Item;
 struct Inner
 {
@@ -5198,7 +5198,7 @@ public:
     virtual void PostAttachUpdate();
     virtual void OnVisible();
     virtual void UpdatePropertyControllers();
-    virtual BSGeometrySegmentData* GetGeometry();
+    virtual BSGeometrySegmentData* GetSegmentData();
 };
 
 extern void* FixedStrings_strLimbNodeName;
@@ -5214,7 +5214,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeometry* Get3D();
+    virtual BSGeometry* IsGeometry();
 
     unsigned int BSDismember_lambda_ff083842_helper_func_cdecl();
 
@@ -5227,9 +5227,9 @@ unsigned int NiAVObject::BSDismember_lambda_ff083842_helper_func_cdecl()
     if (m_kName == FixedStrings_strLimbNodeName) {
         return BSVisit::SkipChildren;
     }
-    BSGeometry* loaded = Get3D();
+    BSGeometry* loaded = IsGeometry();
     if (loaded) {
-        BSGeometrySegmentData* geometry = loaded->GetGeometry();
+        BSGeometrySegmentData* geometry = loaded->GetSegmentData();
         if (geometry) {
             BSGeometrySegmentData_DisableAllSegments(geometry);
         }
@@ -8677,7 +8677,7 @@ public:
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetWorldObject();
+    virtual void* IsbhkNPCollisionObject();
 };
 
 // The functor run on every collision object of the tree.
@@ -8726,7 +8726,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_96b1420a(NiAVObject* apAVObject
     int econtrol = kVisitContinue;
     if (apAVObject) {
         NiCollisionObject* pcolObj = apAVObject->GetCollisionObject();
-        if (pcolObj && pcolObj->GetWorldObject())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
             econtrol = visitor.BSDismember_lambda_96b1420a_operator_call(pcolObj);
         if (econtrol == kVisitSkipChildren)
             econtrol = kVisitContinue;
@@ -8788,7 +8788,7 @@ public:
     virtual void IsBhkBlendCollisionObject();
     virtual void IsBhkRigidBody();
     virtual void IsBhkLimitedHingeConstraint();
-    virtual void* GetBody();
+    virtual void* IsbhkNPCollisionObject();
 };
 
 hknpBody* bhkNPCollisionObject_AccessBody(NiCollisionObject* object);
@@ -8828,7 +8828,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_8108fa60(NiAVObject* apAVObject
     if (apAVObject)
     {
         NiCollisionObject* pcolObj = apAVObject->GetCollisionObject();
-        if (pcolObj && pcolObj->GetBody())
+        if (pcolObj && pcolObj->IsbhkNPCollisionObject())
         {
             hknpBody* body = bhkNPCollisionObject_AccessBody(pcolObj);
             if (body && body->layer != *visitor->headGroup)
@@ -11243,7 +11243,7 @@ namespace ns_NiMatrix3_GetRow_NiPoint3 {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float m_pEntry[3][4];
-    void GetRow(uint32_t column, NiPoint3* out) const;
+    void GetRow(uint32_t uiRow, NiPoint3* row) const;
 };
 
 // Copies one column of the matrix into the point.
@@ -11425,27 +11425,27 @@ struct ItemBlock
     uint64_t second[7];
 };
 
-void BSTBTreePolicy_MoveToNode_NiPointer(ItemBlock* target, uint32_t targetIndex, const ItemBlock* source, uint32_t sourceIndex,
-                   uint32_t count)
+void BSTBTreePolicy_MoveToNode_NiPointer(ItemBlock* apDestNode, uint32_t auiDestIndex, const ItemBlock* apSourceNode, uint32_t auiSourceIndex,
+                   uint32_t auiCount)
 {
-    if (count)
+    if (auiCount)
     {
-        size_t size = count * sizeof(uint64_t);
-        memcpy_s(&target->first[targetIndex], size, &source->first[sourceIndex], size);
-        memcpy_s(&target->second[targetIndex], size, &source->second[sourceIndex], size);
+        size_t size = auiCount * sizeof(uint64_t);
+        memcpy_s(&apDestNode->first[auiDestIndex], size, &apSourceNode->first[auiSourceIndex], size);
+        memcpy_s(&apDestNode->second[auiDestIndex], size, &apSourceNode->second[auiSourceIndex], size);
     }
 }
 
 // @f4 0x1402bf560  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_BSDismember(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_BSDismember(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0) {
-        size_t bytes = count * sizeof(uint64_t);
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        memcpy_s(&destination[to], bytes, &source[from], bytes);
-        memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
+    if (auiCount != 0) {
+        size_t bytes = auiCount * sizeof(uint64_t);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        memcpy_s(&apDestNode[to], bytes, &apSourceNode[from], bytes);
+        memcpy_s(&apDestNode[to + 7], bytes, &apSourceNode[from + 7], bytes);
     }
 }
 
@@ -11531,8 +11531,6 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
 void BSTScatterTableKernel_NoOpFunctor_FinalizeDismembermentData()
 {
 }
-struct FinalizeDismembermentData;
-template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, FinalizeDismembermentData*>::TableKernel::NoOpFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, FinalizeDismembermentData* const&);
 
 // @f4 0x1402bf740  bscore/BSTObjectArena.h:66
 template const char* BSTObjectArena<BSTTuple<NiPointer<NiAVObject>, bool>, BSTObjectArenaHeapAlloc, 16>::PageEnd(const BSTObjectArena<BSTTuple<NiPointer<NiAVObject>, bool>, BSTObjectArenaHeapAlloc, 16>::Page*);
@@ -12350,12 +12348,12 @@ void init_bhkConvert_vHk2BSScaleSC_BSDismember()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSDismember
 
 // @f4 0x142b61f40
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -12422,11 +12420,11 @@ namespace ns_atexit_BGSDismembermentManager_bDisplayCutPlanes {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -12451,7 +12449,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -12470,11 +12467,11 @@ namespace ns_atexit_BGSDismembermentManager_iNumSteps {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -12499,7 +12496,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -12538,11 +12534,11 @@ namespace ns_atexit_BSDismember_bDebugDismemberments {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -12567,7 +12563,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

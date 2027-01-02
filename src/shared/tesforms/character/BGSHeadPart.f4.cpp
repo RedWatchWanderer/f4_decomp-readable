@@ -38,8 +38,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
@@ -55,8 +55,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     BGSLocalizedString fullName;   // +08
 };
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
@@ -69,8 +69,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x38];
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
@@ -89,8 +89,8 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
     uint8_t pad08[0x28];
 };
 // A model's morph file.  src: PC_PDB_2019 (class name)
@@ -296,7 +296,7 @@ public:
   virtual void SetDelete();
   virtual void SetAltered();
   virtual void SaveObjectBound();
-  virtual void LoadBoundObjectData(TESFile *);
+  virtual void LoadObjectBound(TESFile *);
   virtual void SavePreviewTransform();
   virtual void LoadPreviewTransform(TESFile *);
   virtual void IsBoundObject();
@@ -424,7 +424,7 @@ bool BGSHeadPart::Load(TESFile *apFile) {
       LoadVMData(apFile);
       break;
     case CHUNK_OBND:
-      LoadBoundObjectData(apFile);
+      LoadObjectBound(apFile);
       break;
     case CHUNK_EDID: {
       MemoryContext context(0x62);

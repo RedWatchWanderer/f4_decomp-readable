@@ -1204,11 +1204,11 @@ int BSTArray_ForEach_lambda_7136aa7d(ElementList* list, void* functor)
 
 // @f4 0x140a0b490  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_lambda_7136aa7d {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_7136aa7d(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_7136aa7d(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_7136aa7d();
 
@@ -1216,7 +1216,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_7136aa7d()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_7136aa7d()
 {
     unk18++;
     BSTArray_ForEach_lambda_7136aa7d(this);
@@ -1242,7 +1242,7 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* GetActiveEffectList() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
@@ -1251,7 +1251,7 @@ void BSTArray_ForEach_lambda_7136aa7d(ActiveEffectList* node, Arg* arg);
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (ActiveEffectList* plist = Get()) {
+    if (ActiveEffectList* plist = GetActiveEffectList()) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_7136aa7d(plist, arFunc);
         --plist->ucIterating;
@@ -2297,10 +2297,10 @@ static inline SlotEntry* GetSlotEntries(SlotArrayHeader* header)
     return header->heapEntries;
 }
 
-void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    SlotEntry* ploc = GetSlotEntries(header) + index;
-    for (uint32_t i = 0; i < count; ++i)
+    SlotEntry* ploc = GetSlotEntries(header) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         RefCounted* object = ploc->object;
         if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)

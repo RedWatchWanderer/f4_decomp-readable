@@ -288,9 +288,9 @@ void BSThreadStagesManager_WaitOnThreadStage(unsigned int auiIndex, unsigned int
 extern __declspec(thread) unsigned int uiThreadStageIndex;
 
 // src: reasoned; stores the thread-local value. Name unknown.
-void BSThreadStagesManager_SetLocalStageIndex(unsigned int value)
+void BSThreadStagesManager_SetLocalStageIndex(unsigned int auiIndex)
 {
-    uiThreadStageIndex = value;
+    uiThreadStageIndex = auiIndex;
 }
 
 // @f4 0x141b63280  bssystem/BSThreadStages.cpp:216

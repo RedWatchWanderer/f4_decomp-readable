@@ -722,13 +722,13 @@ uint8_t * ExtraDataList_GetOriginalReference(uint8_t *, uint8_t *);
 
 inline uint8_t * acc_0x18_0(uint8_t *r) { return *(uint8_t * *)(r + 0x18); }
 
-uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_t *a1, layout::BGSInventoryItem* a2)
+uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_t *a1, layout::BGSInventoryItem* arItem)
 {
     int bits;
     uint8_t *originalReference;
     uint64_t home_8;
 
-    layout::BGSInventoryItem_Stack* v3 = a2->spStackData.pPtr;
+    layout::BGSInventoryItem_Stack* v3 = arItem->spStackData.pPtr;
     do {
         if (v3 == 0) break;
         originalReference = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));
@@ -2195,17 +2195,17 @@ struct GameVM
     RefObject* pImpl;
 };
 
-void GameVM_QVM(GameVM* source, RefObject** slot)
+void GameVM_QVM(GameVM* source, RefObject** arVM)
 {
     RefObject* incoming = source->pImpl;
-    RefObject* previous = *slot;
+    RefObject* previous = *arVM;
 
     if (incoming != previous)
     {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->uiRefCount);
 
-        *slot = incoming;
+        *arVM = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
             delete previous;
@@ -2337,7 +2337,7 @@ public:
     virtual void Unk002();
     virtual void Unk003();
     virtual void Unk004();
-    virtual void Unk005();    virtual uint64_t GetSize(); // 0x30
+    virtual void Unk005();    virtual uint64_t DoRead(); // 0x30; original: BSResource::ErrorCode DoRead(void *, unsigned __int64, unsigned __int64 &) const
 
     uint64_t BSResource_Stream_Read();
 
@@ -2349,7 +2349,7 @@ uint64_t BSResource_Stream_Read_Object::BSResource_Stream_Read()
 {
     if (flags & 1)
         return BSResource::EC_UNSUPPORTED;
-    return GetSize();
+    return DoRead();
 }
 
 // @f4 0x14012b300  bscore/BSTScatterTable.h:916
@@ -3887,11 +3887,11 @@ namespace ns_atexit_bSkipAnimationTextExport {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -3916,7 +3916,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

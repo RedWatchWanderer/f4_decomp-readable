@@ -472,9 +472,9 @@ uint32_t* TESObjectREFR_GetEquipIndex(ActorHandle* actor, uint32_t* handle, Proc
 LookupResult* Actor_GetCurrentWeapon(ActorHandle* actor, LookupResult* result, uint32_t id);
 
 // Looks up the actor's current target value.
-uint64_t GetWeaponHelper(ActorHandle* actor, void* unused) {
+uint64_t GetWeaponHelper(ActorHandle* arActor, void* aeSource) {
     uint32_t handle;
-    uint32_t id = *TESObjectREFR_GetEquipIndex(actor, &handle, Actor_GetMagicEquipSlot(actor));
+    uint32_t id = *TESObjectREFR_GetEquipIndex(arActor, &handle, Actor_GetMagicEquipSlot(arActor));
     LookupResult result;
-    return Actor_GetCurrentWeapon(actor, &result, id)->pObject;
+    return Actor_GetCurrentWeapon(arActor, &result, id)->pObject;
 }

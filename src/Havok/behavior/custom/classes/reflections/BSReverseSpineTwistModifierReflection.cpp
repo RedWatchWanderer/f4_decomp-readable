@@ -7,10 +7,10 @@
 
 void BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSReverseSpineTwistModifier(void* apThis)
+void finishLoadedObjectBSReverseSpineTwistModifier(void* p)
 {
-	if (apThis)
-		BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df2680  Havok/behavior/custom/classes/reflections/BSReverseSpineTwistModifierReflection.cpp:336

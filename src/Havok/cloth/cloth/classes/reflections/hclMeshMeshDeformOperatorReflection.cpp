@@ -93,7 +93,7 @@ void hkArray_hclMeshMeshDeformOperator_TriangleVertexPair::hkArray_dtor_hclMeshM
     m_size = 0;
     if (m_capacityAndFlags >= 0)
     {
-        GetAllocator().Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 0x30);
+        GetAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 0x30);
     }
     m_data = NULL;
     m_capacityAndFlags = 0x80000000;
@@ -223,14 +223,14 @@ struct HavokBuffer
     int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffer, HavokAllocator* allocator)
+void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffer, HavokAllocator* alloc)
 {
     buffer->m_size = 0;
     const int32_t capacityAndFlags = buffer->m_capacityAndFlags;
     if (capacityAndFlags >= 0)
     {
         const int32_t capacity = capacityAndFlags & 0x3fffffff;
-        allocator->dispatch->bufFree(allocator, buffer->m_data, capacity * 0x30);
+        alloc->dispatch->bufFree(alloc, buffer->m_data, capacity * 0x30);
     }
     buffer->m_data = 0;
     buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

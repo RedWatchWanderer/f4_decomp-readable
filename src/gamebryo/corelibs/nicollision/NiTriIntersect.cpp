@@ -182,13 +182,13 @@ struct NiTriIntersect {
     NiPoint3 m_kD;
     NiPoint3 m_kW;
     unsigned char triangleState[136];
-    NiPoint3 edge0, edge1;
+    NiPoint3 m_kE0, m_kE1;
     NiPoint3 m_kN;
     unsigned char axisData[40];
     float m_fNdF0, m_fNdF1, m_fNdF2;
     float m_fNdD, m_fNdW;
     unsigned char intervalData[60];
-    NiPoint3 otherEdge0, otherEdge1;
+    NiPoint3 m_kF0, m_kF1;
     unsigned char motionData[184];
     float m_fTime;
     bool TestN();
@@ -196,10 +196,10 @@ struct NiTriIntersect {
 
 bool NiTriIntersect::TestN()
 {
-    NiPoint3 normal = edge0.Cross(edge1);
+    NiPoint3 normal = m_kE0.Cross(m_kE1);
     m_kN = normal;
-    m_fNdF0 = normal.Dot(otherEdge0);
-    m_fNdF1 = m_kN.Dot(otherEdge1);
+    m_fNdF0 = normal.Dot(m_kF0);
+    m_fNdF1 = m_kN.Dot(m_kF1);
     m_fNdD = m_kN.Dot(m_kD);
     m_fNdW = m_kN.Dot(m_kW);
 
@@ -244,9 +244,9 @@ struct NiTriIntersect {
     unsigned char initialState[0x40];
     NiPoint3 m_kD, m_kW;              // 0x40, 0x4c
     unsigned char firstTriangleState[0x88];
-    NiPoint3 edge0, edge1;                        // 0xe0, 0xec
+    NiPoint3 m_kE0, m_kE1;                        // 0xe0, 0xec
     unsigned char secondTriangleState[0x84];
-    NiPoint3 edgeA, edgeB;                        // 0x17c, 0x188
+    NiPoint3 m_kF0, m_kF1;                        // 0x17c, 0x188
     NiPoint3 m_kM;                                // 0x194
     unsigned char axisState[0x28];
     float m_fMdE0, m_fMdE1;       // 0x1c8, 0x1cc
@@ -261,10 +261,10 @@ struct NiTriIntersect {
 // src: PC_PDB_2019 0x141bf4e00 (NiTriIntersect::TestM; the TestMxF1 sibling 0x141bf5bc0 also subtracts an extent)
 bool NiTriIntersect::TestM()
 {
-    NiPoint3 normal = edgeA.Cross(edgeB);
+    NiPoint3 normal = m_kF0.Cross(m_kF1);
     m_kM = normal;
-    m_fMdE0 = normal.Dot(edge0);
-    m_fMdE1 = m_kM.Dot(edge1);
+    m_fMdE0 = normal.Dot(m_kE0);
+    m_fMdE1 = m_kM.Dot(m_kE1);
     m_fMdD = m_kM.Dot(m_kD);
     m_fMdW = m_kM.Dot(m_kW);
 
@@ -376,9 +376,9 @@ struct NiTriIntersect {
     unsigned char initialState[0x40];
     NiPoint3 m_kD, m_kW;
     unsigned char firstTriangleState[0x88];
-    NiPoint3 edge0, edge1;
+    NiPoint3 m_kE0, m_kE1;
     unsigned char secondTriangleState[0x84];
-    NiPoint3 otherEdge0, otherEdge1;
+    NiPoint3 m_kF0, m_kF1;
     NiPoint3 m_kM;
     NiPoint3 sideAxes[3];
     float m_fMdM;
@@ -397,10 +397,10 @@ struct NiTriIntersect {
 bool NiTriIntersect::TestMxF0()
 {
     m_fMdM = m_kM.Dot(m_kM);
-    NiPoint3 normal = m_kM.Cross(otherEdge0);
+    NiPoint3 normal = m_kM.Cross(m_kF0);
     sideAxes[0] = normal;
-    m_fMxF0dE0 = normal.Dot(edge0);
-    m_fMxF0dE1 = sideAxes[0].Dot(edge1);
+    m_fMxF0dE0 = normal.Dot(m_kE0);
+    m_fMxF0dE1 = sideAxes[0].Dot(m_kE1);
     m_fMxF0dD = sideAxes[0].Dot(m_kD);
     m_fMxF0dW = sideAxes[0].Dot(m_kW);
 
@@ -445,9 +445,9 @@ struct NiTriIntersect {
     unsigned char initialState[0x40];
     NiPoint3 m_kD, m_kW;
     unsigned char firstTriangleState[0x88];
-    NiPoint3 edge0, edge1;
+    NiPoint3 m_kE0, m_kE1;
     unsigned char secondTriangleState[0x90];
-    NiPoint3 otherEdge0, m_kM;
+    NiPoint3 m_kF1, m_kM;
     unsigned char m_kMxF0[0x0c];
     NiPoint3 m_kMxF1;
     unsigned char m_kMxF2[0x0c];
@@ -466,10 +466,10 @@ struct NiTriIntersect {
 
 bool NiTriIntersect::TestMxF1()
 {
-    NiPoint3 normal = m_kM.Cross(otherEdge0);
+    NiPoint3 normal = m_kM.Cross(m_kF1);
     m_kMxF1 = normal;
-    m_fMxF1dE0 = normal.Dot(edge0);
-    m_fMxF1dE1 = m_kMxF1.Dot(edge1);
+    m_fMxF1dE0 = normal.Dot(m_kE0);
+    m_fMxF1dE1 = m_kMxF1.Dot(m_kE1);
     m_fMxF1dD = m_kMxF1.Dot(m_kD);
     m_fMxF1dW = m_kMxF1.Dot(m_kW);
 
@@ -513,14 +513,14 @@ struct NiTriIntersect {
     unsigned char boxState[0x40];
     NiPoint3 m_kD, m_kW;
     unsigned char triangleState[0x88];
-    NiPoint3 edge0, edge1, m_kN, sideAxes[3];
+    NiPoint3 m_kE0, m_kE1, m_kN, sideAxes[3];
     float m_fNdN;
     unsigned char axisProjections[0x14];
     float m_fNxE0dD, otherBaseProjections[2];
     float m_fNxE0dW, otherVelocityProjections[2];
     float m_fNxE0dF0, m_fNxE0dF1;
     unsigned char otherSideProjections[0x1c];
-    NiPoint3 otherEdge0, otherEdge1;
+    NiPoint3 m_kF0, m_kF1;
     unsigned char motionData[0xb8];
     float m_fTime;
     bool TestNxE0();
@@ -529,10 +529,10 @@ struct NiTriIntersect {
 bool NiTriIntersect::TestNxE0()
 {
     m_fNdN = this->m_kN.Dot(this->m_kN);
-    NiPoint3 normal = this->m_kN.Cross(edge0);
+    NiPoint3 normal = this->m_kN.Cross(m_kE0);
     sideAxes[0] = normal;
-    m_fNxE0dF0 = normal.Dot(otherEdge0);
-    m_fNxE0dF1 = sideAxes[0].Dot(otherEdge1);
+    m_fNxE0dF0 = normal.Dot(m_kF0);
+    m_fNxE0dF1 = sideAxes[0].Dot(m_kF1);
     m_fNxE0dD = sideAxes[0].Dot(m_kD);
     m_fNxE0dW = sideAxes[0].Dot(m_kW);
 
@@ -575,7 +575,7 @@ struct NiTriIntersect {
     unsigned char boxState[0x40];
     NiPoint3 m_kD, m_kW;
     unsigned char triangleState[0x88];
-    NiPoint3 edge0, edge1, m_kN, sideAxes[3];
+    NiPoint3 m_kE0, m_kE1, m_kN, sideAxes[3];
     float m_fNdN;
     unsigned char axisProjections[0x18];
     float m_fNxE1dD, otherBaseProjections[2];
@@ -583,7 +583,7 @@ struct NiTriIntersect {
     float faceProjections[2];
     float m_fNxE1dF0, m_fNxE1dF1;
     unsigned char otherSideProjections[0x10];
-    NiPoint3 otherEdge0, otherEdge1;
+    NiPoint3 m_kF0, m_kF1;
     unsigned char motionData[0xb8];
     float m_fTime;
     bool TestNxE1();
@@ -591,10 +591,10 @@ struct NiTriIntersect {
 
 bool NiTriIntersect::TestNxE1()
 {
-    NiPoint3 normal = this->m_kN.Cross(edge1);
+    NiPoint3 normal = this->m_kN.Cross(m_kE1);
     sideAxes[1] = normal;
-    m_fNxE1dF0 = normal.Dot(otherEdge0);
-    m_fNxE1dF1 = sideAxes[1].Dot(otherEdge1);
+    m_fNxE1dF0 = normal.Dot(m_kF0);
+    m_fNxE1dF1 = sideAxes[1].Dot(m_kF1);
     m_fNxE1dD = sideAxes[1].Dot(m_kD);
     m_fNxE1dW = sideAxes[1].Dot(m_kW);
 
@@ -758,11 +758,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisProjections[6][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 m_kE0, m_kE1, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, m_fNdF0, m_fNdF1, m_fNdF2, m_fNdD, m_fNdW;
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 m_kF0, m_kF1, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, secondFaceProjections[5];
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -787,9 +787,9 @@ bool NiTriIntersect::FindN() {
     int aiPIndex[3];
     float afQSort[3];
     int aiQIndex[3];
-    m_kN = firstEdge.cross(otherFirstEdge);
-    m_fNdF0 = m_kN.dot(secondEdge);
-    m_fNdF1 = m_kN.dot(otherSecondEdge);
+    m_kN = m_kE0.cross(m_kE1);
+    m_fNdF0 = m_kN.dot(m_kF0);
+    m_fNdF1 = m_kN.dot(m_kF1);
     afPSort[0] = 0;
     afPSort[1] = 0;
     afPSort[2] = 0;
@@ -905,11 +905,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisProjections[6][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 m_kE0, m_kE1, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, firstFaceProjections[5];
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 m_kF0, m_kF1, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, m_fMdE0, m_fMdE1, m_fMdE2, m_fMdD, m_fMdW;
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -934,9 +934,9 @@ bool TestSecondTriangleFaceContact(NiTriIntersect* sweep) {
     int aiQIndex[3];
     float afPSort[3];
     int aiPIndex[3];
-    sweep->m_kM = sweep->secondEdge.cross(sweep->otherSecondEdge);
-    sweep->m_fMdE0 = sweep->m_kM.dot(sweep->firstEdge);
-    sweep->m_fMdE1 = sweep->m_kM.dot(sweep->otherFirstEdge);
+    sweep->m_kM = sweep->m_kF0.cross(sweep->m_kF1);
+    sweep->m_fMdE0 = sweep->m_kM.dot(sweep->m_kE0);
+    sweep->m_fMdE1 = sweep->m_kM.dot(sweep->m_kE1);
     aiQIndex[0] = 0;
     aiQIndex[1] = 1;
     aiQIndex[2] = 2;
@@ -1052,11 +1052,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisOrigins[3][3], axisSpeeds[3][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 m_kE0, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, m_fNdF0, m_fNdF1, m_fNdF2, m_fNdD, m_fNdW;
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 m_kF0, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, secondFaceProjections[5];
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -1081,7 +1081,7 @@ bool TestFirstEdgePairContact(NiTriIntersect* sweep) {
     int aiPIndex[3];
     float afQSort[3];
     int aiQIndex[3];
-    sweep->edgeAxes[0] = sweep->firstEdge.cross(sweep->secondEdge);
+    sweep->edgeAxes[0] = sweep->m_kE0.cross(sweep->m_kF0);
     sweep->axisOrigins[0][0] = sweep->edgeAxes[0].dot(sweep->m_kD);
     sweep->axisSpeeds[0][0] = sweep->edgeAxes[0].dot(sweep->m_kW);
     sortProjections(0.0f, 0.0f, -sweep->m_fNdF0, afPSort, aiPIndex);
@@ -1190,11 +1190,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisOrigins[3][3], axisSpeeds[3][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 m_kE0, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, m_fNdF0, m_fNdF1, m_fNdF2, m_fNdD, m_fNdW;
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 secondEdge, m_kF1, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, secondFaceProjections[5];
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -1219,7 +1219,7 @@ bool TestFirstEdgeAgainstSecondEdgeContact(NiTriIntersect* sweep) {
     int aiPIndex[3];
     float afQSort[3];
     int aiQIndex[3];
-    sweep->edgeAxes[1] = sweep->firstEdge.cross(sweep->otherSecondEdge);
+    sweep->edgeAxes[1] = sweep->m_kE0.cross(sweep->m_kF1);
     sweep->axisOrigins[0][1] = sweep->edgeAxes[1].dot(sweep->m_kD);
     sweep->axisSpeeds[0][1] = sweep->edgeAxes[1].dot(sweep->m_kW);
     sortProjections(0.0f, 0.0f, -sweep->m_fNdF1, afPSort, aiPIndex);
@@ -1328,11 +1328,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisOrigins[3][3], axisSpeeds[3][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 firstEdge, m_kE1, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, m_fNdF0, m_fNdF1, m_fNdF2, m_fNdD, m_fNdW;
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 m_kF0, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, secondFaceProjections[5];
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -1357,7 +1357,7 @@ bool TestSecondEdgeAgainstFirstEdgeContact(NiTriIntersect* sweep) {
     int aiPIndex[3];
     float afQSort[3];
     int aiQIndex[3];
-    sweep->edgeAxes[2] = sweep->otherFirstEdge.cross(sweep->secondEdge);
+    sweep->edgeAxes[2] = sweep->m_kE1.cross(sweep->m_kF0);
     sweep->axisOrigins[1][0] = sweep->edgeAxes[2].dot(sweep->m_kD);
     sweep->axisSpeeds[1][0] = sweep->edgeAxes[2].dot(sweep->m_kW);
     const float delta = sweep->m_fNdF0;
@@ -1490,11 +1490,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisOrigins[3][3], axisSpeeds[3][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 firstEdge, m_kE1, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, m_fNdF0, m_fNdF1, m_fNdF2, m_fNdD, m_fNdW;
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 secondEdge, m_kF1, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, secondFaceProjections[5];
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -1519,7 +1519,7 @@ bool TestSecondEdgePairContact(NiTriIntersect* sweep) {
     int aiPIndex[3];
     float afQSort[3];
     int aiQIndex[3];
-    sweep->edgeAxes[3] = sweep->otherFirstEdge.cross(sweep->otherSecondEdge);
+    sweep->edgeAxes[3] = sweep->m_kE1.cross(sweep->m_kF1);
     sweep->axisOrigins[1][1] = sweep->edgeAxes[3].dot(sweep->m_kD);
     sweep->axisSpeeds[1][1] = sweep->edgeAxes[3].dot(sweep->m_kW);
     const float delta = sweep->m_fNdF1;
@@ -2015,11 +2015,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisProjections[6][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 m_kE0, m_kE1, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, firstFaceProjections[5];
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 m_kF0, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, secondFaceProjections[5];
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -2045,9 +2045,9 @@ bool TestSecondTriangleNormalCrossEdge0(NiTriIntersect* sweep) {
     float afPSort[3];
     int aiPIndex[3];
     sweep->m_fMdM = sweep->m_kM.dot(sweep->m_kM);
-    sweep->m_kMxF0 = sweep->m_kM.cross(sweep->secondEdge);
-    sweep->m_fMxF0dE0 = sweep->m_kMxF0.dot(sweep->firstEdge);
-    sweep->m_fMxF0dE1 = sweep->m_kMxF0.dot(sweep->otherFirstEdge);
+    sweep->m_kMxF0 = sweep->m_kM.cross(sweep->m_kF0);
+    sweep->m_fMxF0dE0 = sweep->m_kMxF0.dot(sweep->m_kE0);
+    sweep->m_fMxF0dE1 = sweep->m_kMxF0.dot(sweep->m_kE1);
     aiQIndex[0] = 0;
     aiQIndex[1] = 1;
     aiQIndex[2] = 2;
@@ -2163,11 +2163,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisProjections[6][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 m_kE0, m_kE1, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, firstFaceProjections[5];
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 secondEdge, m_kF1, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, secondFaceProjections[5];
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -2192,9 +2192,9 @@ bool NiTriIntersect::FindMxF1() {
     int aiQIndex[3];
     float afPSort[3];
     int aiPIndex[3];
-    otherSecondSideAxes[0] = m_kM.cross(otherSecondEdge);
-    otherSecondEdgeDeltas[1] = otherSecondSideAxes[0].dot(firstEdge);
-    otherSecondEdgeDeltas[2] = otherSecondSideAxes[0].dot(otherFirstEdge);
+    otherSecondSideAxes[0] = m_kM.cross(m_kF1);
+    otherSecondEdgeDeltas[1] = otherSecondSideAxes[0].dot(m_kE0);
+    otherSecondEdgeDeltas[2] = otherSecondSideAxes[0].dot(m_kE1);
     aiQIndex[0] = 1;
     aiQIndex[1] = 0;
     aiQIndex[2] = 2;
@@ -2452,11 +2452,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisProjections[6][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 m_kE0, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, firstFaceProjections[5];
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 m_kF0, m_kF1, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, secondFaceProjections[5];
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -2482,9 +2482,9 @@ bool TestFirstTriangleNormalCrossEdge0(NiTriIntersect* sweep) {
     float afQSort[3];
     int aiQIndex[3];
     sweep->m_fNdN = sweep->m_kN.dot(sweep->m_kN);
-    sweep->m_kNxE0 = sweep->m_kN.cross(sweep->firstEdge);
-    sweep->m_fNxE0dF0 = sweep->m_kNxE0.dot(sweep->secondEdge);
-    sweep->m_fNxE0dF1 = sweep->m_kNxE0.dot(sweep->otherSecondEdge);
+    sweep->m_kNxE0 = sweep->m_kN.cross(sweep->m_kE0);
+    sweep->m_fNxE0dF0 = sweep->m_kNxE0.dot(sweep->m_kF0);
+    sweep->m_fNxE0dF1 = sweep->m_kNxE0.dot(sweep->m_kF1);
     afPSort[0] = afPSort[1] = 0;
     aiPIndex[0] = 0;
     aiPIndex[1] = 1;
@@ -2599,11 +2599,11 @@ struct NiTriIntersect {
     float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisProjections[6][3];
-    NiPoint3 firstEdge, otherFirstEdge, m_kN, m_kNxE0, otherFirstSideAxes[2];
+    NiPoint3 firstEdge, m_kE1, m_kN, m_kNxE0, otherFirstSideAxes[2];
     float m_fNdN, firstFaceProjections[5];
     float m_fNxE0dD, otherFirstOrigins[2], m_fNxE0dW, otherFirstSpeeds[2];
     float m_fNxE0dF0, m_fNxE0dF1, otherFirstEdgeDeltas[7];
-    NiPoint3 secondEdge, otherSecondEdge, m_kM, m_kMxF0, otherSecondSideAxes[2];
+    NiPoint3 m_kF0, m_kF1, m_kM, m_kMxF0, otherSecondSideAxes[2];
     float m_fMdM, secondFaceProjections[5];
     float m_fMxF0dD, otherSecondOrigins[2], m_fMxF0dW, otherSecondSpeeds[2];
     float m_fMxF0dE0, m_fMxF0dE1, otherSecondEdgeDeltas[7];
@@ -2628,9 +2628,9 @@ bool TestFirstTriangleNormalCrossEdge1(NiTriIntersect* sweep) {
     int aiPIndex[3];
     float afQSort[3];
     int aiQIndex[3];
-    sweep->otherFirstSideAxes[0] = sweep->m_kN.cross(sweep->otherFirstEdge);
-    sweep->otherFirstEdgeDeltas[1] = sweep->otherFirstSideAxes[0].dot(sweep->secondEdge);
-    sweep->otherFirstEdgeDeltas[2] = sweep->otherFirstSideAxes[0].dot(sweep->otherSecondEdge);
+    sweep->otherFirstSideAxes[0] = sweep->m_kN.cross(sweep->m_kE1);
+    sweep->otherFirstEdgeDeltas[1] = sweep->otherFirstSideAxes[0].dot(sweep->m_kF0);
+    sweep->otherFirstEdgeDeltas[2] = sweep->otherFirstSideAxes[0].dot(sweep->m_kF1);
     afPSort[1] = afPSort[2] = 0;
     aiPIndex[0] = 1;
     aiPIndex[1] = 0;

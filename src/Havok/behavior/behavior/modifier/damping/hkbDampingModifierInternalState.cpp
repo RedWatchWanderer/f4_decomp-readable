@@ -75,14 +75,14 @@ struct Destination
     uint32_t unknown048;
 };
 
-void hkbDampingModifier_getInternalState(const Source* source, Destination* destination)
+void hkbDampingModifier_getInternalState(const Source* source, Destination* internalStateOut)
 {
-    destination->unknown010 = source->m_dampedVector;
-    destination->unknown020 = source->m_vecErrorSum;
-    destination->unknown030 = source->m_vecPreviousError;
-    destination->unknown040 = source->m_dampedValue;
-    destination->unknown044 = source->m_errorSum;
-    destination->unknown048 = source->m_previousError;
+    internalStateOut->unknown010 = source->m_dampedVector;
+    internalStateOut->unknown020 = source->m_vecErrorSum;
+    internalStateOut->unknown030 = source->m_vecPreviousError;
+    internalStateOut->unknown040 = source->m_dampedValue;
+    internalStateOut->unknown044 = source->m_errorSum;
+    internalStateOut->unknown048 = source->m_previousError;
 }
 
 // @f4 0x141fcb140  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.cpp:33
@@ -109,17 +109,17 @@ struct hkbDampingModifier
     uint32_t m_previousError;
 };
 
-void hkbDampingModifier_setInternalState(hkbDampingModifier* dest, const SourceData* src)
+void hkbDampingModifier_setInternalState(hkbDampingModifier* dest, const SourceData* internalStateIn)
 {
-    __m128 a = *(__m128*)src->block10;
+    __m128 a = *(__m128*)internalStateIn->block10;
     *(__m128*)dest->m_dampedVector = a;
-    __m128 b = *(__m128*)src->block20;
+    __m128 b = *(__m128*)internalStateIn->block20;
     *(__m128*)dest->m_vecErrorSum = b;
-    __m128 c = *(__m128*)src->block30;
+    __m128 c = *(__m128*)internalStateIn->block30;
     *(__m128*)dest->m_vecPreviousError = c;
-    dest->m_dampedValue = src->value40;
-    dest->m_errorSum = src->value44;
-    dest->m_previousError = src->value48;
+    dest->m_dampedValue = internalStateIn->value40;
+    dest->m_errorSum = internalStateIn->value44;
+    dest->m_previousError = internalStateIn->value48;
 }
 
 // @f4 0x141fcb180  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:26

@@ -113,7 +113,7 @@ class AimModelPlayerComponent {
 public:
     virtual void Destroy(bool freeMemory);
     virtual void Update(float delta);
-    virtual void AddAimOffset(float* offset);
+    virtual void ApplyAimAdjust(float* offset);
 
     AimModelPlayerComponent(void* owner);
 
@@ -135,7 +135,7 @@ public:
     bool bPrevInIronSights;            // 0x0f4
 };
 
-AimModelPlayerComponent::AimModelPlayerComponent(void* owner) : rAimModel(owner)
+AimModelPlayerComponent::AimModelPlayerComponent(void* arAimModel) : rAimModel(arAimModel)
 {
     AimModelPlayerComponent_ActorTargetCollector_ctor(&aimModel);
     spSnapTarget = 0;
@@ -659,16 +659,16 @@ struct ProcessLists
     uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
     uint32_t HighActorHandleArray_iSize;
-    void ForHighProcessArray(void* destination);
+    void ForHighProcessArray(void* aVisitor);
 };
 
 bool AimModelPlayerComponent_ActorTargetCollector_operator_call(void* destination, uint32_t* element, uint32_t* items);
 
-void ProcessLists::ForHighProcessArray(void* destination)
+void ProcessLists::ForHighProcessArray(void* aVisitor)
 {
     bool keepGoing = true;
     for (uint32_t j = 0; j < HighActorHandleArray_iSize && keepGoing; ++j)
-        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
+        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(aVisitor, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
 }
 
 // @f4 0x1408455e0  bscore/bstarrayalg.inl:336
@@ -1456,12 +1456,10 @@ void init_bhkConvert_vHk2BSScaleSC_AimModelPlayerComponent()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AimModelPlayerComponent
 
 // @f4 0x142bc4b10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

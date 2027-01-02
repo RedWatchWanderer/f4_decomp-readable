@@ -1249,12 +1249,12 @@ bool CombatBehaviorFindAttackLocation_lambda_6a8857ba_helper_func_cdecl(ManagedO
 namespace ns_CombatBehaviorFindAttackLocation_lambda_21fe1087_operator_call {
 struct NiRefObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     void Release()
     {
         if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            unk08();
+            DeleteThis();
     }
 
     long m_uiRefCount;
@@ -3856,7 +3856,7 @@ void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(Com
 // CombatPathRequestGeneric<...FindAttackLocation...> constructor.
 void CombatPathRequestGeneric_ctor_CombatBehaviorFindAttackLocation_3(void* request);
 
-// src: RTTI - CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<...FindAttackLocation...>, CombatPathDestinationLocation> constructor.
+// Constructor.
 CombatPath* CombatPath::CombatPathT_ctor_CombatBehaviorFindAttackLocation_2()
 {
     CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(this);
@@ -3906,7 +3906,7 @@ void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(LocalComba
 // CombatPathRequestGeneric<...> constructor.
 void CombatPathRequestGeneric_ctor_CombatBehaviorFindAttackLocation_3(void* request);
 
-// src: RTTI - CombatPathT<CombatSharedPathT<CombatPath>, ...FindAttackLocation..., CombatPathDestinationLocation> constructor.
+// Constructor.
 LocalCombatPath* LocalCombatPath::CombatPathT_ctor_CombatBehaviorFindAttackLocation_4()
 {
     CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(this);
@@ -6808,15 +6808,15 @@ void CombatBehaviorContext_CombatBehaviorContextFindAttackLocation_Abort(void* a
 
 // @f4 0x14110ff10  game/ai/combat/CombatBehaviorTreeNode.inl:287
 namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFindAttackLocation {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextFindAttackLocation) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextFindAttackLocation_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFindAttackLocation(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFindAttackLocation(BehaviorThread* apThread)
 {
@@ -6990,7 +6990,6 @@ CombatPathingRequest* AttachNewChild(CombatPathRequest* self) {
 // @f4 0x141111140  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode {
 struct SoundManager;
-struct SoundSource;
 
 struct NiPoint3
 {
@@ -7008,25 +7007,25 @@ struct NiPoint3
 
 struct CombatNavmeshSearchNode
 {
-    SoundSource* pNavMesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
     uint32_t positionFlags;
-    NiPoint3 position;
+    NiPoint3 Location;
     uint32_t playbackContext;
     uint32_t fDistance;
     uint16_t usUserData;
     uint8_t ucGoalIndex;
     uint8_t Flags;
 
-    void CopyFrom(const CombatNavmeshSearchNode& settings)
+    void CopyFrom(const CombatNavmeshSearchNode& other)
     {
-        pNavMesh = settings.pNavMesh;
-        usTriangle = settings.usTriangle;
-        position.CopyFrom(settings.position);
-        fDistance = settings.fDistance;
-        usUserData = settings.usUserData;
-        ucGoalIndex = settings.ucGoalIndex;
-        Flags = settings.Flags;
+        pNavMesh = other.pNavMesh;
+        usTriangle = other.usTriangle;
+        Location.CopyFrom(other.Location);
+        fDistance = other.fDistance;
+        usUserData = other.usUserData;
+        ucGoalIndex = other.ucGoalIndex;
+        Flags = other.Flags;
     }
 };
 
@@ -8234,7 +8233,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSetBlackboardData(v
 
 // @f4 0x1411152b0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextFindAttackLocation {
-// addr: 0x140886780
+// addr: 0x1411152b0
 // src: reasoned name
 
 extern "C" {
@@ -8689,15 +8688,15 @@ template bool BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::Tab
 
 // @f4 0x141116eb0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindAllyAttackLocation {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorFindAllyAttackLocation) in the given frame.
 void CombatBehaviorFindAllyAttackLocation_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindAllyAttackLocation(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindAllyAttackLocation(BehaviorThread* apThread)
 {
@@ -8707,15 +8706,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFin
 
 // @f4 0x141116ec0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttackLocation_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorFindAttackLocation) in the given frame.
 void CombatBehaviorFindAttackLocation_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttackLocation_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttackLocation_Update(BehaviorThread* apThread)
 {
@@ -8725,15 +8724,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttack
 
 // @f4 0x141116ed0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindHoldPositionAttackLocation {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorFindHoldPositionAttackLocation) in the given frame.
 void CombatBehaviorFindHoldPositionAttackLocation_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocation>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindHoldPositionAttackLocation(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocation>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindHoldPositionAttackLocation(BehaviorThread* apThread)
 {
@@ -8743,15 +8742,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFin
 
 // @f4 0x141116ee0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindLateralAttackLocation {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorFindLateralAttackLocation) in the given frame.
 void CombatBehaviorFindLateralAttackLocation_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindLateralAttackLocation(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindLateralAttackLocation(BehaviorThread* apThread)
 {

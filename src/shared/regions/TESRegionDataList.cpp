@@ -664,15 +664,15 @@ static inline void HeapFree(void* ptr) {
     operator delete(ptr);
 }
 
-void BSSimpleList_TESRegionData_RemoveAll(BSSimpleList_TESRegionData_ptr* self, void (*fn)(void*, void*), void* ctx) {
+void BSSimpleList_TESRegionData_RemoveAll(BSSimpleList_TESRegionData_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
             BSSimpleList_TESRegionData_ptr* node = self->m_pkNext;
             pkSave = node->m_pkNext;
             node->m_pkNext = nullptr;
-            if (fn != nullptr) {
-                fn(self->m_pkNext, ctx);
+            if (apDeallocateFn != nullptr) {
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
                 void* p = self->m_pkNext;
                 if (p != nullptr) {

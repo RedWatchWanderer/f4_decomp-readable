@@ -364,8 +364,8 @@ struct ContainerMenu {
     uint8_t unk5C[0x11c];
     BSGFxShaderFXTarget* pContainerList_mc__Myptr;
     uint8_t unk180[0x260];
-    ItemSet playerItems;
-    ItemSet containerItems;
+    ItemSet PartialPlayerUpdateList;
+    ItemSet PartialContainerUpdateList;
     uint32_t eMode;
     uint8_t unk414[0x14];
     BSPointerHandle_TESObjectREFR hContainerRef;
@@ -480,13 +480,13 @@ static inline void RefreshPlayer(ItemMessageData* data)
     }
 }
 
-uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
+uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& arMessage)
 {
     uint32_t result = 0;
     uint32_t value; // one scratch number: the menu mode on close, the sender handle on item changes
     ContextSave context(0x42);
 
-    switch (message.eType) {
+    switch (arMessage.eType) {
     case UIMT_UPDATE:
         if (menu->ContainerIsAnimatingOpen) {
             ReferencePtr container(Lookup(&menu->hContainerRef.iBits));
@@ -511,7 +511,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         break;
 
     case UIMT_SHOW: {
-        OpenMessageData* data = (OpenMessageData*)message.QData();
+        OpenMessageData* data = (OpenMessageData*)arMessage.QData();
         uint32_t handle = data->handle;
         ContainerMenuBase_SetContainerRef(menu, &handle);
         ContainerMenuBase_SetContainerMenuMode(menu, data->mode);
@@ -583,24 +583,24 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
     }
 
     case UIMT_USER_EVENT:
-        if (message.QData()) {
-            ItemMessageData* data = (ItemMessageData*)message.QData();
+        if (arMessage.QData()) {
+            ItemMessageData* data = (ItemMessageData*)arMessage.QData();
             if (data->item == strTakeAllTheThings)
                 ContainerMenu_TakeAllItems(menu);
         }
         break;
 
     case UIMT_INVENTORY_UPDATE:
-        if (message.QData()) {
-            ItemMessageData* data = (ItemMessageData*)message.QData();
+        if (arMessage.QData()) {
+            ItemMessageData* data = (ItemMessageData*)arMessage.QData();
             value = data->handle.iBits;
             if (value == hPlayer.iBits || value == menu->hContainerRef.iBits) {
                 void* item = data->item;
                 if (item) {
-                    if (value == hPlayer.iBits && !Contains(&menu->playerItems, item))
-                        Insert(&menu->playerItems, item);
-                    else if (value == menu->hContainerRef.iBits && !Contains(&menu->containerItems, item))
-                        Insert(&menu->containerItems, item);
+                    if (value == hPlayer.iBits && !Contains(&menu->PartialPlayerUpdateList, item))
+                        Insert(&menu->PartialPlayerUpdateList, item);
+                    else if (value == menu->hContainerRef.iBits && !Contains(&menu->PartialContainerUpdateList, item))
+                        Insert(&menu->PartialContainerUpdateList, item);
                 } else {
                     SetVisible(menu, value == menu->hContainerRef.iBits);
                     menu->MenuObj.Invoke("InvalidateLists", 0, 0, 0);

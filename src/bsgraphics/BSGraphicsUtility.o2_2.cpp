@@ -22,7 +22,7 @@ struct BSGeometry {
     virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
     virtual void v4(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
     virtual void IsGeometry(); virtual void IsTriStrips();
-    virtual void* GetGeometryData();
+    virtual void* IsTriShape();
 };
 
 struct NiAVObject;
@@ -42,7 +42,7 @@ struct NiAVObject {
 };
 
 BSVisit::BSVisitControl Visitor::operator()(BSGeometry* geom) {
-    if (geom->GetGeometryData()) ++(*apuiCombinedCount);
+    if (geom->IsTriShape()) ++(*apuiCombinedCount);
     return BSVisit::Continue;
 }BSVisit::BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_4716c5ec(NiAVObject* apAVObject, Visitor& visitor) {
     BSVisit::BSVisitControl result = BSVisit::Continue;

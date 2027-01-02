@@ -1103,8 +1103,8 @@ public:
 };
 
 extern "C" {
-    void hkOArchive_write64u(hkOArchive* oa, hkUint64 v);
-    void hkOArchive_write32u(hkOArchive* oa, hkUint32 v);
+    void hkOArchive_write64u(hkOArchive* oa, hkUint64 u);
+    void hkOArchive_write32u(hkOArchive* oa, hkUint32 u);
     void hkOArchive_write32(hkOArchive* oa, hkInt32 v);
 }
 

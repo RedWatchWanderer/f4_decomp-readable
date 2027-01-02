@@ -101,10 +101,10 @@ struct SimpleMeshBoneDeformOperator {
     int32_t m_inputBufferIdx;
 };
 
-uint8_t* hclSimpleMeshBoneDeformOperator_spuSupported(SimpleMeshBoneDeformOperator* self, uint8_t* out, BoneSource* source)
+uint8_t* hclSimpleMeshBoneDeformOperator_spuSupported(SimpleMeshBoneDeformOperator* self, uint8_t* out, BoneSource* clothInstance)
 {
     int32_t index = self->m_inputBufferIdx;
-    TargetBone** bones = source->m_buffers_m_data;
+    TargetBone** bones = clothInstance->m_buffers_m_data;
     TargetBone* bone = bones[index];
     if (bone->m_positions_m_numElements > 0x400u) {
         *out = 0;
@@ -126,10 +126,10 @@ struct Object
 void hclBufferUsageTracker_flagTrianglesRead(unsigned __int64, unsigned int);
 void hclBufferUsageTracker_flagAllVerticesRead(unsigned __int64, unsigned int, unsigned int);
 
-void hclSimpleMeshBoneDeformOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
+void hclSimpleMeshBoneDeformOperator_getBufferUsage(Object* apThis, unsigned __int64 tracker)
 {
-	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->m_inputBufferIdx);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->m_inputBufferIdx, 0);
+	hclBufferUsageTracker_flagTrianglesRead(tracker, apThis->m_inputBufferIdx);
+	hclBufferUsageTracker_flagAllVerticesRead(tracker, apThis->m_inputBufferIdx, 0);
 }
 
 // @f4 0x141ebc7c0  Havok/cloth/internal/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperatorCpu.cpp:144

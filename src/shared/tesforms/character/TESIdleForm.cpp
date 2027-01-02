@@ -552,7 +552,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -659,7 +659,7 @@ bool TESIdleForm::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -777,7 +777,7 @@ public:
     virtual void GetRevertFile();
     virtual void GetDescriptionOwnerFile();
     virtual void GetSavedFormType();
-    virtual const char* Describe(char* buffer, uint32_t size);  // 26
+    virtual const char* GetFormDetailedString(char* buffer, uint32_t size);  // 26
 
     char unk08[0x08];        // 08
     uint32_t iFormFlags;          // 10 (bit 3: deleted)
@@ -822,7 +822,7 @@ void TESIdleForm::InitItemImpl()
         TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(itempint));
         if (!idle) {
             char tempstring[0x200];
-            Describe(tempstring, sizeof(tempstring));
+            GetFormDetailedString(tempstring, sizeof(tempstring));
         }
         pParentIdle = idle;
     }
@@ -832,7 +832,7 @@ void TESIdleForm::InitItemImpl()
         TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(itempint));
         if (!idle) {
             char tempstring[0x200];
-            Describe(tempstring, sizeof(tempstring));
+            GetFormDetailedString(tempstring, sizeof(tempstring));
         }
         pPrevIdle = idle;
         BSFixedString_QLength(unk48);
@@ -2053,24 +2053,24 @@ uint32_t TESIdleForm::TESIdleForm_GetSequence() const
 // Reasoned: sets or clears flag bits in the byte at 0x2a.
 struct TESIdleForm_SetFlag_Object
 {
-    void TESIdleForm_SetFlag(uint8_t mask, bool on);
+    void TESIdleForm_SetFlag(uint8_t aiFlag, bool abVal);
 
     uint8_t unk00[0x2a];
     uint8_t data_cFlags; // 0x2a
 };
 
-void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
+void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t aiFlag, bool abVal)
 {
-    if (on)
-        data_cFlags |= mask;
+    if (abVal)
+        data_cFlags |= aiFlag;
     else
-        data_cFlags &= ~mask;
+        data_cFlags &= ~aiFlag;
 }
 
 // @f4 0x1405a9e70  shared/tesforms/character/TESIdleForm.h:137
 // src: PDB 1.10.155 name TESIdleForm::SetLooseIdle; description (ours): sets or clears one field bit according to the requested state.
-void TESIdleForm_SetLooseIdle(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESIdleForm_SetLooseIdle(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags |= 0x1;
     } else {
         reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags &= ~0x1;

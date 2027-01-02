@@ -96,11 +96,11 @@ void MsgFormat::FormatD1(const float& v) {
 // @f4 0x142129b60  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Log_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Log_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -392,7 +392,7 @@ public:
 
 private:
     virtual void v00();
-    virtual void v01(LogMessageId& messageType, const char* pfmt, va_list args);
+    virtual void LogMessageVarg(LogMessageId& messageType, const char* pfmt, va_list args);
 
     void* reserved[4];
 };
@@ -403,7 +403,7 @@ void LogState::LogMessageByType(LogMessageId messageType, const char* pfmt, ...)
     va_start(args, pfmt);
 
     LogMessageId copy = messageType;
-    v01(copy, pfmt, args);
+    LogMessageVarg(copy, pfmt, args);
 }
 
 } // namespace GFx

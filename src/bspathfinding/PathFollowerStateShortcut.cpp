@@ -148,18 +148,18 @@ struct ShortcutTest {
   bool bCanShortcut;
   int PathFollowerStateShortcut_CheckTraceResults();
   void PathFollowerStateShortcut_SubmitTrace(const AlignedPoint &, const Point3 &, float, unsigned);
-  bool PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerStateUpdateData &state);
+  bool PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerStateUpdateData &arData);
 };
 
-bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerStateUpdateData &state) {
-  if (state.spRequest && state.spRequest->canShortcut() &&
-      (state.spRequest->ActorAttributes_ucTraversalFlags & 8) && state.spPath &&
-      state.spPath->CurrentPathingNodes_iSize > 2) {
-    unsigned index = static_cast<unsigned>(state.fCurrentParameter);
+bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerStateUpdateData &arData) {
+  if (arData.spRequest && arData.spRequest->canShortcut() &&
+      (arData.spRequest->ActorAttributes_ucTraversalFlags & 8) && arData.spPath &&
+      arData.spPath->CurrentPathingNodes_iSize > 2) {
+    unsigned index = static_cast<unsigned>(arData.fCurrentParameter);
     unsigned uinewPathNodeIndex = 0;
     if (index != 0)
       uinewPathNodeIndex = index;
-    unsigned last = state.spPath->CurrentPathingNodes_iSize - 1;
+    unsigned last = arData.spPath->CurrentPathingNodes_iSize - 1;
     if (uinewPathNodeIndex + 1 > last) {
       bCanShortcut = false;
       uiCurrentPathNodeIndex = uiCurrentTraceNodeIndex = ~0u;
@@ -188,20 +188,20 @@ bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerState
           // deadline.
         case -1:
           if (now >= fNextTraceTime) {
-            Waypoint *point = &state.spPath->CurrentPathingNodes_pBuffer[uiCurrentTraceNodeIndex];
+            Waypoint *point = &arData.spPath->CurrentPathingNodes_pBuffer[uiCurrentTraceNodeIndex];
             if (point) {
               Point3 to = {point->Location_Location.x, point->Location_Location.y,
                            point->Location_Location.z + 128};
               AlignedPoint lift = {0, 0, 128};
-              __m128 raised = _mm_add_ps(state.CurrentLocation.load(), lift.load());
+              __m128 raised = _mm_add_ps(arData.CurrentLocation.load(), lift.load());
               AlignedPoint from = {raised.m128_f32[0], raised.m128_f32[1],
                                    raised.m128_f32[2]};
               float x = to.x - from.x, y = to.y - from.y, z = to.z - from.z;
               if (!(x * x + y * y + z * z > 4096.0f * 4096.0f)) {
                 float factorRadius = 32.0f;
-                unsigned actor = state.rMovementState->identifier();
-                if (state.spRequest)
-                  factorRadius = state.spRequest->ActorAttributes_fRadius;
+                unsigned actor = arData.rMovementState->identifier();
+                if (arData.spRequest)
+                  factorRadius = arData.spRequest->ActorAttributes_fRadius;
                 PathFollowerStateShortcut_SubmitTrace(from, to, factorRadius, actor);
               } else {
                 --uiCurrentTraceNodeIndex;

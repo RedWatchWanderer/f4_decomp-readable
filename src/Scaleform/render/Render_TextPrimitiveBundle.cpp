@@ -40,11 +40,11 @@ Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive* Scaleform_ConstructAlt_Ptr(Sc
 // @f4 0x142477960  Scaleform/kernel/sf_allocator.h:119
 void Scaleform_RefCountImpl_Release(void* object);
 
-void Scaleform_DestructArray(void** items, uint64_t count)
+void Scaleform_DestructArray(void** pobj, uint64_t count)
 {
     if (count == 0)
         return;
-    void** cursor = items;
+    void** cursor = pobj;
     do {
         void* item = *cursor;
         if (item != 0)
@@ -57,12 +57,12 @@ void Scaleform_DestructArray(void** items, uint64_t count)
 // @f4 0x1424779b0  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -975,9 +975,9 @@ void TextEmitBuffer::EndEmitting() { pItem = 0; }
 }   // namespace ns_Scaleform_Render_TextEmitBuffer_EndEmitting
 
 // @f4 0x142478220  Scaleform/render/render_containers.h:1144
-void* Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize(void* p)
+void* Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize(void* size)
 {
-    return (void*)(((size_t)p + 3) & ~((size_t)3));
+    return (void*)(((size_t)size + 3) & ~((size_t)3));
 }
 
 // @f4 0x142478230  Scaleform/render/render_containers.h:1301
@@ -1837,7 +1837,7 @@ struct MemoryHeap {
     virtual void* unk58();
     virtual void* unk60();
     virtual void* unk68();
-    virtual void* create(void* arg, uint32_t size, uint32_t* type);
+    virtual void* AllocAutoHeap(void* arg, uint32_t size, uint32_t* type);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1851,7 +1851,7 @@ bool Scaleform_Render_SKI_TextPrimitive_UpdateBundleEntry(void* unused, void* ar
     if (target->pBundle == 0)
     {
         uint32_t type = 0x43;
-        void* created = Scaleform_Memory_pGlobalHeap->create(tr, 0x60, &type);
+        void* created = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(tr, 0x60, &type);
         void* value;
         if (created)
             value = Scaleform_Render_TextPrimitiveBundle_ctor(created);

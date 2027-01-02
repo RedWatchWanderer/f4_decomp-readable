@@ -100,7 +100,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool Get(BSAnimationGraphManager** result);  // 04 (reasoned name)
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** result);  // 04 (reasoned name)
 public:
     bool HasAnimationGraphManager();
 };
@@ -109,7 +109,7 @@ public:
 bool IAnimationGraphManagerHolder::HasAnimationGraphManager()
 {
     BSAnimationGraphManager* spmanager = 0;
-    bool found = Get(&spmanager);
+    bool found = GetAnimationGraphManagerImpl(&spmanager);
     BSAnimationGraphManager* held = spmanager;
     if (held) {
         held->DecRef();
@@ -419,20 +419,20 @@ void BSAnimationGraphManager_Load(BSAnimationGraphManager* target, IAnimationStr
 void BSAnimationGraphManager_ctor(BSAnimationGraphManager* target);
 void BSAnimationGraphManager_dtor(BSAnimationGraphManager* target);
 
-bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead& object, BSTSmartPointer_BSAnimationGraphManager* aspGraphManagerToLoad)
+bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead& arReadFrom, BSTSmartPointer_BSAnimationGraphManager* aspGraphManagerToLoad)
 {
     bool battemptGraphManagerRead = true;
-    object.ReadImpl(&battemptGraphManagerRead);
+    arReadFrom.ReadImpl(&battemptGraphManagerRead);
     if (battemptGraphManagerRead)
     {
         BSAnimationGraphManager* target = aspGraphManagerToLoad->pPtr;
         if (target)
-            BSAnimationGraphManager_Load(target, &object);
+            BSAnimationGraphManager_Load(target, &arReadFrom);
         else
         {
             BSAnimationGraphManager tempAnimManager;
             BSAnimationGraphManager_ctor(&tempAnimManager);
-            BSAnimationGraphManager_Load(&tempAnimManager, &object);
+            BSAnimationGraphManager_Load(&tempAnimManager, &arReadFrom);
             BSAnimationGraphManager_dtor(&tempAnimManager);
         }
     }
@@ -480,7 +480,7 @@ public:
     virtual void vf00();
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
-    virtual void SetGraphCanRevertToDefaults(const bool);
+    virtual void ModifyInitialAnimationStateImpl(const bool);
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
     virtual void SetAnimationGraphManagerImpl();
     virtual void PopulateGraphNodesToTarget();
@@ -501,7 +501,7 @@ public:
     virtual void vfa8();
     virtual void PreUpdateAnimationGraphManager();
     virtual void PostUpdateAnimationGraphManager();
-    virtual void SetAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
+    virtual void PreLoadAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
     bool RevertAnimationGraphManager(const bool);
 };
 
@@ -519,8 +519,8 @@ bool IAnimationGraphManagerHolder::RevertAnimationGraphManager(const bool abPerf
                 if (f.result) {
                     if (target((Obj_1607e40*)spmanager.get())) {
                         if (abPerformModifyInitialAnimationStateC) {
-                            SetAnimationGraphManager(spmanager);
-                            SetGraphCanRevertToDefaults(true);
+                            PreLoadAnimationGraphManager(spmanager);
+                            ModifyInitialAnimationStateImpl(true);
                         }
                     } else bResult = false;
                 } else bResult = false;
@@ -650,8 +650,8 @@ public:
     virtual void SetAnimationGraphManagerImpl();
     virtual void PopulateGraphNodesToTarget();
     virtual void ConstructAnimationGraph();
-    virtual void Prepare();  // slot 0x8
-    virtual void Apply(UpdateArgument* argument);  // slot 9
+    virtual void InitializeAnimationGraphVariables();  // slot 0x8; original: bool InitializeAnimationGraphVariables(const BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> &) const
+    virtual void SetupAnimEventSinks(UpdateArgument* argument);  // slot 9
 
     void IAnimationGraphManagerHolder_InitializeGraph(UpdateArgument* argument);
 };
@@ -659,8 +659,8 @@ public:
 // Prepares the object (slot 8), then applies the argument (slot 9).
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_InitializeGraph(UpdateArgument* arspAnimationGraph)
 {
-    Prepare();
-    Apply(arspAnimationGraph);
+    InitializeAnimationGraphVariables();
+    SetupAnimEventSinks(arspAnimationGraph);
 }
 }   // namespace ns_IAnimationGraphManagerHolder_InitializeGraph
 
@@ -699,8 +699,8 @@ public:
     virtual void v00(); virtual void NotifyAnimationGraphImpl(); virtual void EventSuccessfullyProcessed(); virtual void ModifyInitialAnimationStateImpl();
     virtual void GetAnimationGraphManagerImpl(); virtual void SetAnimationGraphManagerImpl(); virtual void PopulateGraphNodesToTarget(); virtual void ConstructAnimationGraph();
     virtual void InitializeAnimationGraphVariables(); virtual void SetupAnimEventSinks(); virtual void DoFailedToLoadGraph();
-    virtual bool Collect(ScrapArray* out);    // 0x58
-    virtual void Finish(BSTSmartPointer_BSAnimationGraphManager* target);      // 0x60
+    virtual bool CreateAnimationChannels(ScrapArray* out);    // 0x58
+    virtual void PostCreateAnimationGraphManager(BSTSmartPointer_BSAnimationGraphManager* target);      // 0x60
 
     void IAnimationGraphManagerHolder_InitializeGraphManager(BSTSmartPointer_BSAnimationGraphManager* target);
 };
@@ -723,10 +723,10 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_InitializeGraphM
         BSTArrayBase_ctor(&chanA.base);
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&chanA.alloc);
         BSTArrayBase_InitialReserve(&chanA.base, functor, 0x40, 8);
-        if (Collect(&chanA) && arspGraphManager->pPtr)
+        if (CreateAnimationChannels(&chanA) && arspGraphManager->pPtr)
             BSAnimationGraphManager_RegisterChannels(arspGraphManager->pPtr, &chanA);
         BSAnimationGraphManager_Activate(arspGraphManager->pPtr);
-        Finish(arspGraphManager);
+        PostCreateAnimationGraphManager(arspGraphManager);
         BSAnimationGraphChannel** p = chanA.alloc.pBuffer;
         if (p)
         {
@@ -923,9 +923,9 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManager(LocalBSAnimationGraphManager*& apManager);
+    virtual bool GetAnimationGraphManagerImpl(LocalBSAnimationGraphManager*& apManager);
     virtual void SetAnimationGraphManagerImpl();
-    virtual bool GetNodesToAnimate(LocalBSScrapArray<NiAVObject*>& aNodes);
+    virtual bool PopulateGraphNodesToTarget(LocalBSScrapArray<NiAVObject*>& aNodes);
 
     // IAnimationGraphManagerHolder::SetAnimationGraphTargets
     bool IAnimationGraphManagerHolder_SetAnimationGraphTargets(bool abMapBonesC);
@@ -939,11 +939,11 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAnimationGrap
     nodeToAnimateA.m_allocator.pBuffer = 0;
     nodeToAnimateA.m_allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&nodeToAnimateA.m_base);
-    if (GetNodesToAnimate(nodeToAnimateA)) {
+    if (PopulateGraphNodesToTarget(nodeToAnimateA)) {
         ContextGuard guard(0x73);
         LocalBSAnimationGraphManager* spManager = 0;
         bool bSet = false;
-        if (GetAnimationGraphManager(spManager))
+        if (GetAnimationGraphManagerImpl(spManager))
             bSet = spManager->BSAnimationGraphManager_SetTargets(nodeToAnimateA, abMapBonesC);
         result = bSet;
         LocalBSAnimationGraphManager* pManager = spManager;
@@ -987,7 +987,7 @@ public:
     virtual void NotifyAnimationGraphImpl();                       // 0x08
     virtual void EventSuccessfullyProcessed();                       // 0x10
     virtual void ModifyInitialAnimationStateImpl();                       // 0x18
-    virtual bool GetResult(void** ppResult);    // 0x20
+    virtual bool GetAnimationGraphManagerImpl(void** ppResult);    // 0x20
 public:
     bool SetAnimationGraphTargets(void* pArg, bool bFlag);
 };
@@ -1010,7 +1010,7 @@ bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(void* arNodeToAnimat
     kSave.m_uiSaved = etMemContextS;
     etMemContextS = 0x73;
     void* spheldManager = NULL;
-    if (GetResult(&spheldManager))
+    if (GetAnimationGraphManagerImpl(&spheldManager))
         breturnVal = BSAnimationGraphManager_SetTargets(spheldManager, arNodeToAnimateA, abMapBonesC);
 
     ReleaseResult((BSAnimationGraphManager*)spheldManager);
@@ -1167,7 +1167,7 @@ protected:
     virtual bool ConstructAnimationGraph(GraphPtr& graph) = 0;
     virtual void PostCreateAnimationGraphManager(ManagerPtr& manager);
     virtual bool SetupAnimEventSinks(const GraphPtr& graph);
-    virtual void OnAnimationGraphCreationFailed();
+    virtual void DoFailedToLoadGraph();
 
 private:
     bool CreateAnimationGraph(const BSStaticStringT<260>& projectName, GraphPtr& graph);
@@ -1178,7 +1178,7 @@ bool IAnimationGraphManagerHolder::CreateAnimationGraph(const BSStaticStringT<26
 {
     const bool initialized = ConstructAnimationGraph(aspGraph) && aspGraph->InitImpl(arProjectFilename.c_str());
     if (!initialized)
-        OnAnimationGraphCreationFailed();
+        DoFailedToLoadGraph();
     return initialized;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_CreateAnimationGraph
@@ -1403,12 +1403,12 @@ public:
     virtual ~IAnimationGraphManagerHolder();
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
-    virtual void SetAnimationGraphManagerActive(bool abActive);
+    virtual void ModifyInitialAnimationStateImpl(bool abActive);
     virtual void GetAnimationGraphManagerImpl(); virtual void SetAnimationGraphManagerImpl(); virtual void PopulateGraphNodesToTarget(); virtual void ConstructAnimationGraph(); virtual void InitializeAnimationGraphVariables();
     virtual void SetupAnimEventSinks(); virtual void DoFailedToLoadGraph(); virtual void CreateAnimationChannels(); virtual void PostCreateAnimationGraphManager(); virtual void PostChangeAnimationManager();
     virtual void ShouldUpdateAnimation(); virtual void GetGraphVariableCacheSize(); virtual void Unk_16(); virtual void Unk_17(); virtual void Unk_18();
     virtual void Unk_19(); virtual void Unk_20(); virtual void Unk_21(); virtual void PreUpdateAnimationGraphManager(); virtual void PostUpdateAnimationGraphManager();
-    virtual void ModifyInitialAnimationState(BSTSmartPointer<LocalBSAnimationGraphManager>& aspAnimGraphMgr);
+    virtual void PreLoadAnimationGraphManager(BSTSmartPointer<LocalBSAnimationGraphManager>& aspAnimGraphMgr);
 
     // IAnimationGraphManagerHolder::RevertAnimationGraphManager
     bool IAnimationGraphManagerHolder_RevertAnimationGraphManager_BSTSmartPointer(BSTSmartPointer<LocalBSAnimationGraphManager>& aspAnimGraphMgr, bool abPerformModifyInitialAnimationStateC);
@@ -1424,8 +1424,8 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_RevertAnimationG
         bResult = myresetFunctor.bSuccessful && aspAnimGraphMgr->BSAnimationGraphManager_Activate();
         if (bResult && abPerformModifyInitialAnimationStateC)
         {
-            ModifyInitialAnimationState(aspAnimGraphMgr);
-            SetAnimationGraphManagerActive(true);
+            PreLoadAnimationGraphManager(aspAnimGraphMgr);
+            ModifyInitialAnimationStateImpl(true);
         }
     }
     return bResult;
@@ -1766,7 +1766,7 @@ public:
     virtual void DoGetBusyHandleCount();
     virtual void DoForceLoad();
     virtual void OnErrorImpl();
-    virtual void* Get();  // 16 (reasoned name)
+    virtual void* GetGraphManagerToLoad();  // 16 (reasoned name)
 public:
     void SetDefaultTargets();
 };
@@ -1774,7 +1774,7 @@ public:
 // src: PDB 1.10.155 (name). Passes what virtual slot 22 gives to 0x14081daa0 with true.
 void IAnimationGraphManagerLoadingTask::SetDefaultTargets()
 {
-    IAnimationGraphManagerHolder_SetAnimationGraphTargets(Get(), true);
+    IAnimationGraphManagerHolder_SetAnimationGraphTargets(GetGraphManagerToLoad(), true);
 }
 }   // namespace ns_IAnimationGraphManagerLoadingTask_SetDefaultTargets
 
@@ -1806,7 +1806,7 @@ void IAnimationGraphManagerLoadingTask_ReportTaskFinished()
 }
 
 // @f4 0x14081eb20  shared/animation/IAnimationGraphManagerHolder.cpp:382
-void* IAnimationGraphManagerHolder_lambda_181c3e48_ctor(void** self, void* value) { *self = value; return self; }
+void* IAnimationGraphManagerHolder_lambda_181c3e48_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x14081eb30  shared/animation/IAnimationGraphManagerHolder.cpp:379
 namespace ns_IAnimationGraphManagerHolder_lambda_181c3e48_operator_call {
@@ -2631,7 +2631,7 @@ bool IAnimationGraphManagerHolder_GetGraphVariableHelper_bool(IAnimationGraphMan
 
 // @f4 0x14081f720  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_f09aa8c3 {
-// addr: 0x141c9e280
+// addr: 0x14081f720
 // src: reasoned name
 
 extern "C" {
@@ -2796,7 +2796,7 @@ struct IAnimationGraphManagerHolder
     virtual void Read();
     virtual void Write();
     virtual void Flush();
-    virtual bool GetStore(BSTSmartPointer_BSAnimationGraphManager& handle);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer_BSAnimationGraphManager& handle);
 
     bool IAnimationGraphManagerHolder_SetGraphVariableHelper_int(const char* name, const uint32_t& key);
 };
@@ -2805,7 +2805,7 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetGraphVariable
 {
     bool found = false;
     BSTSmartPointer_BSAnimationGraphManager spmanager;
-    if (GetStore(spmanager))
+    if (GetAnimationGraphManagerImpl(spmanager))
     {
         AnimationSystemUtils_SetGraphVariableFunctor_int setFunctor;
         BSFixedString_ctor_2(&setFunctor.VariableName, arVariable);
@@ -3365,7 +3365,7 @@ bool BShkbAnimationGraph_SetVariableImpl_int(Source* source, Check* check, uint3
 
 struct Check
 {
-    uint32_t AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* source);
+    uint32_t AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* aspGraph);
 
     uint64_t VariableName;
     uint32_t Variable;  // 0x08
@@ -3373,11 +3373,11 @@ struct Check
 };
 
 // Records whether any source passed so far; always returns 1.
-uint32_t Check::AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* source)
+uint32_t Check::AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* aspGraph)
 {
-    if (*source)
+    if (*aspGraph)
     {
-        passed = BShkbAnimationGraph_SetVariableImpl_int(*source, this, Variable) || passed;
+        passed = BShkbAnimationGraph_SetVariableImpl_int(*aspGraph, this, Variable) || passed;
     }
     return BSContainer::Continue;
 }

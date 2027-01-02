@@ -24,9 +24,9 @@ void hkMath_prefetch128_hknpCollidePipeline(const void* p)
 }
 
 // @f4 0x1418f23b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_int_int_hknpCollidePipeline(int apArg1, int apArg2)
+int hkMath_min2_int_int_hknpCollidePipeline(int x, int y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x1418f3330  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionDetector.inl:22

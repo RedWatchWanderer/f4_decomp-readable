@@ -231,10 +231,10 @@ public:
     int m_numCols;
     void set(int numRows, int numCols, const float* v);
 };
-void hkMatrixfNm::set(int rows, int cols, const float* v) {
-    if (cols != m_numCols || rows != m_numRows) {
+void hkMatrixfNm::set(int numRows, int numCols, const float* v) {
+    if (numCols != m_numCols || numRows != m_numRows) {
         int cap = m_elements_m_capacityAndFlags & 0x3fffffff;
-        int need = ((rows + 3) >> 2) * cols;
+        int need = ((numRows + 3) >> 2) * numCols;
         if (cap < need) {
             int doubled = cap + cap;
             int want = need < doubled ? doubled : need;
@@ -242,10 +242,10 @@ void hkMatrixfNm::set(int rows, int cols, const float* v) {
             hkArrayUtil_reserve(&result, hkContainerHeapAllocator_s_alloc, this, want, 0x10);
         }
         m_elements_m_size = need;
-        m_numRows = rows;
-        m_numCols = cols;
+        m_numRows = numRows;
+        m_numCols = numCols;
     }
-    hkMatrixfNm_setValues(rows, cols, v, m_elements_m_data);
+    hkMatrixfNm_setValues(numRows, numCols, v, m_elements_m_data);
 }
 }   // namespace ns_hkMatrixfNm_set
 
@@ -329,13 +329,13 @@ void hkMatrixfNm::add(const hkMatrixfNm& rhs)
 void hkMatrixfNm_add(void*, void*);
 void hkMatrixfNm_operator_assign(void*, void*, void*);
 
-void hkMatrixfNm_setAdd(void* apArg1, void* apArg2, void* apArg3)
+void hkMatrixfNm_setAdd(void* apArg1, void* a, void* b)
 {
-    if (apArg1 != apArg2)
+    if (apArg1 != a)
     {
-        hkMatrixfNm_operator_assign(apArg1, apArg2, apArg3);
+        hkMatrixfNm_operator_assign(apArg1, a, b);
     }
-    hkMatrixfNm_add(apArg1, apArg3);
+    hkMatrixfNm_add(apArg1, b);
 }
 
 // @f4 0x1418c9500  Havok/common/base/math/matrix/hkMatrixfNm.cpp:288
@@ -377,13 +377,13 @@ void hkMatrixfNm::sub(const hkMatrixfNm& rhs)
 void hkMatrixfNm_sub(void*, void*);
 void hkMatrixfNm_operator_assign(void*, void*, void*);
 
-void hkMatrixfNm_setSub(void* apArg1, void* apArg2, void* apArg3)
+void hkMatrixfNm_setSub(void* apArg1, void* a, void* b)
 {
-    if (apArg1 != apArg2)
+    if (apArg1 != a)
     {
-        hkMatrixfNm_operator_assign(apArg1, apArg2, apArg3);
+        hkMatrixfNm_operator_assign(apArg1, a, b);
     }
-    hkMatrixfNm_sub(apArg1, apArg3);
+    hkMatrixfNm_sub(apArg1, b);
 }
 
 // @f4 0x1418c9640  Havok/common/base/math/matrix/hkMatrixfNm.cpp:392
@@ -1062,7 +1062,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418cabb0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_unsigned_char_4_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1418cabb0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -1141,7 +1141,7 @@ hkInplaceArray<float*, 32, hkContainerHeapAllocator>::~hkInplaceArray() {
 
 // @f4 0x1418cad60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_float_clearAndDeallocate_hkMatrixfNm {
-// addr: 0x141505ed0
+// addr: 0x1418cad60
 // src: reasoned name
 
 class hkMemoryAllocator {

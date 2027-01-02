@@ -1148,7 +1148,7 @@ public:
     virtual void Load() const throw();
     virtual void InitItem() const throw();
     virtual void QType() const throw();
-    virtual TESQuest* GetOwningQuest() const throw();
+    virtual TESQuest* QExternalQuest() const throw();
     virtual void ClearExternalQuest() const throw();
     virtual void UpdateFromExternalAlias() const throw();
 };
@@ -1163,7 +1163,7 @@ static __forceinline void releaseRef(TESObjectREFR* p) throw() {
 // src: PC_PDB_2019 0x14057e0f0
 void BGSRefAlias::UpdateFromExternalAlias() const throw() {
     if (!pOwningQuest || !(pOwningQuest->flags & 1)) return;
-    TESQuest* ptargetquest = GetOwningQuest();
+    TESQuest* ptargetquest = QExternalQuest();
     if (!ptargetquest) return;
 
     struct KeyBox { unsigned int key; } kb;
@@ -1216,7 +1216,7 @@ public:
 	virtual void Load();
 	virtual void InitItem();
 	virtual void QType();
-	virtual Target* GetTarget();  // 20
+	virtual Target* QExternalQuest();  // 20
 
 	void BGSRefAlias_GetLinkedAlias();
 
@@ -1228,7 +1228,7 @@ public:
 
 void BGSRefAlias::BGSRefAlias_GetLinkedAlias()
 {
-	Target* ptargetquest = GetTarget();
+	Target* ptargetquest = QExternalQuest();
 	if (ptargetquest) {
 		ptargetquest->TESQuest_GetAlias_uint(eFillType == 5 ? index : -1);
 	}

@@ -124,9 +124,9 @@ struct Target {
     __m128 m_halfExtents;
 };
 
-void hkDisplayBox_setParameters(Target* target, const __m128* value, const Matrix4* matrix)
+void hkDisplayBox_setParameters(Target* target, const __m128* halfExtents, const Matrix4* matrix)
 {
-    target->m_halfExtents = *value;
+    target->m_halfExtents = *halfExtents;
     target->m_transform_m_rotation_m_col0 = matrix->m_rotation_m_col0;
     target->m_transform_m_rotation_m_col1 = matrix->m_rotation_m_col1;
     target->m_transform_m_rotation_m_col2 = matrix->m_rotation_m_col2;
@@ -281,14 +281,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkDisplayBox_operator_delete(GameObject* object, uint64_t index)
+void hkDisplayBox_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141aabca0

@@ -403,20 +403,20 @@ struct Other
     __m128 position;
 };
 
-bool FindClosestPerchFunctor_operator_call(Object* object, Other* other)
+bool FindClosestPerchFunctor_operator_call(Object* object, Other* apPerch)
 {
     __m128 objectPosition;
     objectPosition.m128_f32[0] = object->x;
     objectPosition.m128_f32[1] = object->y;
     objectPosition.m128_f32[2] = object->z;
-    __m128 difference = _mm_sub_ps(other->position, objectPosition);
+    __m128 difference = _mm_sub_ps(apPerch->position, objectPosition);
     float fdistanceSquared = difference.m128_f32[0] * difference.m128_f32[0] +
                             difference.m128_f32[1] * difference.m128_f32[1] +
                             difference.m128_f32[2] * difference.m128_f32[2];
     if (fdistanceSquared < object->fClosestPerchDistanceSquared)
     {
         object->fClosestPerchDistanceSquared = fdistanceSquared;
-        object->pClosestPerch = other;
+        object->pClosestPerch = apPerch;
     }
     return true;
 }

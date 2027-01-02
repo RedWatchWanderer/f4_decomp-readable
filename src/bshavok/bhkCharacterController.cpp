@@ -991,7 +991,7 @@ public:
 class bhkNPCollisionObjectUnlinked : public bhkNPCollisionObject {
 public:
   bhkNPCollisionObjectUnlinked() {}
-  virtual void UnlinkedPlaceholder();
+  virtual void IsNode();
 };
 
 struct BSTEventSourceArray {
@@ -1361,7 +1361,7 @@ public:
     virtual void v31();
     virtual void v32();
     virtual void v33();
-    virtual void SetLinearVelocity(const hkVector4& velocity, bool activate, bool wake);
+    virtual void SetPositionImpl(const hkVector4& velocity, bool activate, bool wake);
 
     void bhkCharacterController_SetPosition_NiPoint3(const NiPoint3& velocity);
 };
@@ -1375,7 +1375,7 @@ void bhkCharacterController::bhkCharacterController_SetPosition_NiPoint3(const N
 #endif
     hkVector4 hkp(scale * arPos.x, scale * arPos.y, scale * arPos.z, 0.0f);
     bool activate = true;
-    SetLinearVelocity(hkp, activate, activate);
+    SetPositionImpl(hkp, activate, activate);
 }
 }   // namespace ns_bhkCharacterController_SetPosition_NiPoint3
 
@@ -1596,7 +1596,7 @@ struct bhkCharacterController
     virtual void vf51();
     virtual void vf52();
     virtual void vf53();
-    virtual void vf54();
+    virtual void ClearPreviousStepCachedDataImpl();
     uint8_t pad8[0x388];
     Object4* spSupportBody; // +0x390
     uint8_t pad398[0x8];
@@ -1656,7 +1656,7 @@ void bhkCharacterController::ClearPreviousStepCachedData()
             value3->DeleteThis();
         }
     }
-    vf54();
+    ClearPreviousStepCachedDataImpl();
 }
 }   // namespace ns_bhkCharacterController_ClearPreviousStepCachedData
 
@@ -2142,7 +2142,7 @@ public:
 	virtual void V73();
 	virtual void V74();
 	virtual void V75();
-	virtual void V76();
+	virtual void ClearCollectorDataImpl();
 public:
     void ReleaseCachedCollisionObjects();
 };
@@ -2152,7 +2152,7 @@ void bhkCharacterController_ClearPreviousStepCachedData();
 void bhkCharacterController::ReleaseCachedCollisionObjects()
 {
 	bhkCharacterController_ClearPreviousStepCachedData();
-	V76();
+	ClearCollectorDataImpl();
 }
 }   // namespace ns_bhkCharacterController_ReleaseCachedCollisionObjects
 
@@ -2557,7 +2557,7 @@ public:
 	virtual void v61();
 	virtual void v62();
 	virtual void v63();
-	virtual Info* GetInfo();
+	virtual Info* GetWorldImpl();
 	virtual void GetResult(Result* result);
 
 	void* bhkCharacterController_GetBSReference(uint32_t id);
@@ -2565,7 +2565,7 @@ public:
 
 void* bhkCharacterController::bhkCharacterController_GetBSReference(uint32_t aiKey)
 {
-	void* pworld = GetInfo() ? GetInfo()->handle : 0;
+	void* pworld = GetWorldImpl() ? GetWorldImpl()->handle : 0;
 	Result body;
 	GetResult(&body);
 	if (pworld)
@@ -2666,7 +2666,7 @@ public:
     virtual void GetTransformImpl();
     virtual void SetTransformImpl();
     virtual void GetLinearVelocityImpl();
-    virtual void SetLinearVelocity(const hkVector4f& velocity);
+    virtual void SetLinearVelocityImpl(const hkVector4f& velocity);
     MOVE_RESULTS Move(MoveData& arData);
     void ClearHurtfulHits();
     MOVE_RESULTS MoveImmobile(MoveData& arData, bool abAllowFalling);
@@ -2694,7 +2694,7 @@ MOVE_RESULTS bhkCharacterController::MoveImmobile(MoveData& arData, bool abAllow
         arData.Displacement.z = NiPoint3_ZERO_z;
         result = Move(arData);
     } else {
-        SetLinearVelocity(g_vectorfConstants_2_m128_f32_0);
+        SetLinearVelocityImpl(g_vectorfConstants_2_m128_f32_0);
         ClearHurtfulHits();
     }
     return result;
@@ -3587,7 +3587,7 @@ public:
     virtual void FinishMoveImpl();
     virtual void CheckSupportImpl();
     virtual void SetWorldImpl();
-    virtual WorldHolder* GetWorldHolder();
+    virtual WorldHolder* GetWorldImpl();
 
 protected:
     void SetSupportMaterial(const hknpCharacterProxy::Contact& point);
@@ -3605,7 +3605,7 @@ void bhkCharacterController::SetSupportMaterial(const hknpCharacterProxy::Contac
 {
     if (eSupportMaterial == 0 && arResultC.m_bodyB != 0x7fffffff)
     {
-        hknpBSWorld* pworld = (*GetWorldHolder()).world;
+        hknpBSWorld* pworld = (*GetWorldImpl()).world;
         int32_t index = arResultC.m_bodyB;
         std::atomic_signal_fence(std::memory_order_seq_cst);
 
@@ -4434,12 +4434,12 @@ void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(hknpCollisionQ
 void hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController(void* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 
 // @f4 0x141d9ee30  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
@@ -5449,8 +5449,8 @@ template void** hknpBodyManager::getProperty<void*>(hknpBodyId, unsigned short) 
 
 // @f4 0x141da0ff0  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_void {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x141da0ff0
+// src: public symbol names, PC_PDB_2019 0x141da0ff0
 
 struct hknpBodyId {
     unsigned int m_value;
@@ -7022,7 +7022,7 @@ public:
     virtual void V01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual unsigned int GetShapeType() const;
+    virtual unsigned int getType() const;
 
     unsigned __int64 m_pad08;
     unsigned __int64 m_pad10;
@@ -7067,8 +7067,8 @@ BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionO
         return BSVisit::Continue;
     }
 
-    if (ptestShape->GetShapeType() == 3 ||
-        (ptestShape->GetShapeType() == 11 && ptestShape->pChild && ptestShape->pChild->GetShapeType() == 3))
+    if (ptestShape->getType() == 3 ||
+        (ptestShape->getType() == 11 && ptestShape->pChild && ptestShape->pChild->getType() == 3))
     {
         if (spBumper.m_pObject)
             bMultipleBumpers = true;
@@ -8451,23 +8451,23 @@ struct hkArray_hknpShapeInstance {
     int m_size;              // 08
     int m_capacityAndFlags;  // 0C
 
-    void hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int count);
+    void hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int size);
 };
 
 // Resizes the array to count items: releases the shapes of the items past the new end and default-constructs the
 // new items.
-void hkArray_hknpShapeInstance::hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int count)
+void hkArray_hknpShapeInstance::hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int size)
 {
     int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < count) {
+    if (capacity < size) {
         int doubled = 2 * capacity;
         ArrayResult result;
-        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, count < doubled ? doubled : count, sizeof(hknpShapeInstance));
+        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, size < doubled ? doubled : size, sizeof(hknpShapeInstance));
     }
 
     // Items past the new end drop their reference to the shape.
-    hknpShapeInstance* removed = m_data + count;
-    for (int i = m_size - count - 1; i >= 0; --i) {
+    hknpShapeInstance* removed = m_data + size;
+    for (int i = m_size - size - 1; i >= 0; --i) {
         hknpShape* shape = removed[i].m_shape;
         if (shape && shape->refCount.countHalves[1] != 0) {
             // Atomically decrements the low 16 bits only; the last reference deletes the shape.
@@ -8485,7 +8485,7 @@ void hkArray_hknpShapeInstance::hkArray_hknpShapeInstance_hkContainerHeapAllocat
     }
 
     // New items start with an identity transform, unit scale, no shape, invalid tags and the default flags.
-    int addCount = count - m_size;
+    int addCount = size - m_size;
     hknpShapeInstance* added = m_data + m_size;
     for (int i = 0; i < addCount; ++i) {
         hknpShapeInstance* instance = added + i;
@@ -8508,7 +8508,7 @@ void hkArray_hknpShapeInstance::hkArray_hknpShapeInstance_hkContainerHeapAllocat
             hkString_memSet(instance->padding, 0, sizeof(instance->padding));
         }
     }
-    m_size = count;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize
 

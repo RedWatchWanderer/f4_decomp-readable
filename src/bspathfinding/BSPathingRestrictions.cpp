@@ -19,11 +19,11 @@ struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 // src: PDB 1.10.155
 struct BSPathingStreamWrite {
+    virtual bool DoWrite(uint32_t value) = 0;
+    virtual bool DoWrite(int64_t value) = 0;
+    virtual bool DoWrite(uint64_t value) = 0;
+    virtual bool DoWrite(float value) = 0;
     virtual bool DoWrite(const BSFixedString* value) = 0;
-    virtual bool DoWrite_2(float value) = 0;
-    virtual bool DoWrite_3(uint64_t value) = 0;
-    virtual bool DoWrite_4(int64_t value) = 0;
-    virtual bool DoWrite_5(uint32_t value) = 0;
 };
 
 
@@ -48,7 +48,7 @@ void BSPathingRestrictions::Write(BSPathingStreamWrite& arStream)
     else
         count = 0;
 
-    arStream.DoWrite_5(count);
+    arStream.DoWrite(count);
 
     if (count != 0) {
         size_t remaining = count;

@@ -1042,7 +1042,7 @@ struct RADIO_DATA {
     float fMinWeakSignalRange;
     float fMaxWeakSignalRange;
     union {
-        bool useEmitterLocation;
+        bool bIgnoreDistanceCheck;
         uint32_t flags;
     };
 };
@@ -1088,7 +1088,7 @@ bool TESObjectREFR::GetTransmitterData(RADIO_DATA& arOutData) const
                     arOutData.fRadioStation = sourceRadio->data.fRadioStation;
                     arOutData.fMinWeakSignalRange = prepeaterExtra->InnerRadius;
                     arOutData.fMaxWeakSignalRange = prepeaterExtra->OuterRadius;
-                    arOutData.useEmitterLocation = prepeaterExtra->UnlimitedRange;
+                    arOutData.bIgnoreDistanceCheck = prepeaterExtra->UnlimitedRange;
                 }
                 source->DecRefCount();
             }
@@ -3004,14 +3004,14 @@ namespace bhkUtilFunctions
 
 namespace TESObjectREFR_ExtraDataNS
 {
-    void AttachToParentPhysics(NiAVObject* apChild, NiAVObject* apParent);
+    void AttachToParentPhysics(NiAVObject* apParent3D, NiAVObject* apChild3D);
 }
 
 void ConfigureFadeNodeRange(BSFadeNode& arNode, float afRange, bool abIsLOD);
 
 // Same-unit helpers in an anonymous namespace (pdb names in the comments); the map does not bind them.
 void CreateAttachRefController(TESObjectREFR* apAttachRef, NiNode* apAttachNode, TESObjectREFR* apParentRef);   // CreateAttachRefController
-void AttachRef3DToParent3D(TESObjectREFR* apAttachRef, NiNode* apAttachNode, TESObjectREFR* apParentRef, NiAVObject* apParent3D);   // AttachRef3DToParent3D
+void AttachRef3DToParent3D(TESObjectREFR* arParent, NiNode* apAttachNode, TESObjectREFR* arChild, NiAVObject* apChild3D);   // AttachRef3DToParent3D
 hknpBSWorld* bhkNPCollisionObject_GetWorld(bhkNPCollisionObject* apCollisionObject);   // bhkNPCollisionObject::AccessWorld
 void hknpBSWorld_markForWrite(hknpBSWorld* apWorld);   // marks the world for write
 void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);   // unmarks the world for write

@@ -81,12 +81,12 @@ namespace ns_TESObjectREFRSync_Add_BSPointerHandle {
 struct NiRefObject
 {
     virtual ~NiRefObject() throw();
-    virtual void deleteThis() throw();
+    virtual void DeleteThis() throw();
     long m_uiRefCount;                  // 0x08
     void release()
     {
         if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-            deleteThis();
+            DeleteThis();
     }
 };
 
@@ -812,9 +812,9 @@ bool TESObjectREFR_Sync_lambda_73c503c4_helper_func_cdecl(ManagedObject* const& 
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectREFR_Sync_lambda_ffa5d329_operator_call(void*, void* entry)
+bool TESObjectREFR_Sync_lambda_ffa5d329_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1387,12 +1387,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Sync()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Sync
 
 // @f4 0x142b6ab60
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -4079,12 +4079,12 @@ unsigned int BSTArray<Sky::SkyStaticRefData, BSTArrayHeapAllocator>::Add<BSPoint
 
 // @f4 0x140656920  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 2 + 0] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 2 + 0] == *arValue) {
             result = i;
         }
     }
@@ -4137,21 +4137,21 @@ public:
 class ItemArray
 {
 public:
-    uint32_t BSTArray_ForEach_TESWeather(Visitor* visitor);
+    uint32_t BSTArray_ForEach_TESWeather(Visitor* functor);
 
     Item** pBuffer;
     uint8_t unknown008[0x8];
     uint32_t iSize;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_TESWeather(Visitor* visitor)
+uint32_t ItemArray::BSTArray_ForEach_TESWeather(Visitor* functor)
 {
     uint32_t result = 1;
     Item** begin = iSize == 0 ? 0 : pBuffer;
     Item** end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        result = visitor->unknown000(*element);
+        result = functor->unknown000(*element);
         if (result != 1)
             break;
     }
@@ -4904,15 +4904,15 @@ void* Clouds::Clouds_GetCloudsGeo(int32_t aiLayer) const
 // Reasoned: a table of 32-bit values with 8 columns at 0xac8.
 struct TESWeather_GetColor_Object
 {
-    int32_t TESWeather_GetColor(int32_t row, int32_t column) const;
+    int32_t TESWeather_GetColor(int32_t aeColorType, int32_t aeColorTime) const;
 
     uint8_t unk000[0xac8];
     int32_t values[1][8]; // 0xac8
 };
 
-int32_t TESWeather_GetColor_Object::TESWeather_GetColor(int32_t row, int32_t column) const
+int32_t TESWeather_GetColor_Object::TESWeather_GetColor(int32_t aeColorType, int32_t aeColorTime) const
 {
-    return values[row][column];
+    return values[aeColorType][aeColorTime];
 }
 
 // @f4 0x140658180  shared/sky/Sky.h:211
@@ -5045,15 +5045,15 @@ float TESWeather::GetFogColorScale(ColorType aeColorType, ColorTime aeColorTime)
 // Reasoned: value i of the float array at 0xa80.
 struct TESWeather_GetFogData_Object
 {
-    float TESWeather_GetFogData(int32_t index) const;
+    float TESWeather_GetFogData(int32_t aType) const;
 
     uint8_t unk000[0xa80];
     float   values[1]; // 0xa80
 };
 
-float TESWeather_GetFogData_Object::TESWeather_GetFogData(int32_t index) const
+float TESWeather_GetFogData_Object::TESWeather_GetFogData(int32_t aType) const
 {
-    return values[index];
+    return values[aType];
 }
 
 // @f4 0x140658310  shared/tesforms/world/TESWeather.h:328
@@ -5063,11 +5063,11 @@ struct TargetStruct
     uint64_t pGodRaysA[8];
 };
 
-extern "C" uint64_t TESWeather_GetGodRays(TargetStruct* self, uint32_t index)
+extern "C" uint64_t TESWeather_GetGodRays(TargetStruct* self, uint32_t auiTime)
 {
-    if (index < 8)
+    if (auiTime < 8)
     {
-        return self->pGodRaysA[index];
+        return self->pGodRaysA[auiTime];
     }
 
     return 0;
@@ -5280,18 +5280,18 @@ void BSSimpleList_SkySound_RemoveAll(BSSimpleList_SkySound_ptr* list, NodeCallba
 }   // namespace ns_BSSimpleList_SkySound_RemoveAll
 
 // @f4 0x1406588f0  bscore/BSTArray.inl:1146
-void BSTArray_Sky_SkyStaticRefData_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_Sky_SkyStaticRefData_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x140658980  game/savegame/buffers/BGSSaveLoadBuffer.h:71
@@ -5682,12 +5682,10 @@ void Globals_InitDefaultVector()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Sky
 
 // @f4 0x142b70ac0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -5852,11 +5850,11 @@ namespace ns_atexit_fSkyStaticFadeStart {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -5881,7 +5879,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

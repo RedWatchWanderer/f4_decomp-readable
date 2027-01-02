@@ -349,7 +349,6 @@ public:
 	struct PropertyBuffer;
 	struct ScheduledBodyChange;
 	enum ScheduledBodyFlagsEnum {};
-	struct PropertyBuffer;
 	struct ScheduledBodyChange
 	{
 		hknpBodyId m_bodyId;
@@ -804,7 +803,6 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-class hknpSpaceSplitter;
 namespace hkBlockStreamBase {
 	class Range
 	{
@@ -1997,7 +1995,7 @@ uint64_t * hkSignal0_Slot_scalar_deleting_dtor(uint64_t *argument1,uint64_t argu
 
 // @f4 0x141750a30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141750a30
 // src: reasoned name
 
 class hkMemoryAllocator {

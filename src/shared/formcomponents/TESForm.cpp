@@ -816,7 +816,7 @@ public:
 	virtual void LoadPartial();
 	virtual void LoadEdit();
 	virtual void CreateDuplicateForm();
-	virtual void SetDelete(uint32_t a_deleted);  // 68
+	virtual void AddChange(uint32_t a_deleted);  // 68
 	virtual void RemoveChange();
 	virtual void FindInFileFast();
 	virtual void CheckSaveGame();
@@ -854,9 +854,9 @@ public:
 	virtual void IsMagicItem();
 	virtual void IsWater();
 	virtual void Unk32();
-	virtual void* Get3D() const;  // 198
+	virtual void* IsReference() const;  // 198
 
-	void TESForm_LoadGame(BGSLoadFormBuffer* a_buffer);
+	void TESForm_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
 	bool IsInitiallyDisabled() const { return ((iFormFlags >> 22) & 1) != 0; }
 
@@ -866,21 +866,21 @@ public:
 	uint16_t sInGameFormFlags;      // 18
 };
 
-void TESForm::TESForm_LoadGame(BGSLoadFormBuffer* a_buffer)
+void TESForm::TESForm_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-	if (a_buffer->iChangeFlags & 1) {
+	if (apLoadGameBuffer->iChangeFlags & 1) {
 		uint32_t itempFormFlags = 0;
-		a_buffer->BGSLoadGameBuffer_LoadDataEndian(&itempFormFlags, 4, 4);
+		apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&itempFormFlags, 4, 4);
 		uint16_t ustempInGameFormFlags = 0;
-		a_buffer->BGSLoadGameBuffer_LoadDataEndian(&ustempInGameFormFlags, 2, 2);
+		apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&ustempInGameFormFlags, 2, 2);
 		sInGameFormFlags = (sInGameFormFlags & 0xFFC0) | (ustempInGameFormFlags & 0x3F);
-		if (Get3D()) {
+		if (IsReference()) {
 			bool wasDisabled = IsInitiallyDisabled();
 			iFormFlags = (iFormFlags & ~0xD12860) | (itempFormFlags & 0xD12860);
 			if (wasDisabled && !IsInitiallyDisabled()) {
 				iFormFlags |= 0x400000;
-				if (Get3D())
-					SetDelete(1);
+				if (IsReference())
+					AddChange(1);
 			}
 		} else {
 			iFormFlags = (iFormFlags & ~0x10860) | (itempFormFlags & 0x10860);
@@ -1716,14 +1716,14 @@ TESForm* TESForm_GetFormByEditorID_BSFixedString(const BSFixedString* editorID);
 
 // Looks up a form from text: first as an editor ID, otherwise as a hexadecimal form ID, optionally preceded by a
 // file name and the separator (the form ID is then adjusted for that file).
-TESForm* TESForm_GetFormByString(const char* text, char acDelimiter)
+TESForm* TESForm_GetFormByString(const char* apStringToParse, char acDelimiter)
 {
-    if (text) {
-        uint32_t size = static_cast<uint32_t>(strlen(text)) + 1;
+    if (apStringToParse) {
+        uint32_t size = static_cast<uint32_t>(strlen(apStringToParse)) + 1;
         AutoScrapBuffer kstrBuffer;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&kstrBuffer, size, 8);
         char* copy = static_cast<char*>(kstrBuffer.pPtr);
-        strcpy_s(copy, size, text);
+        strcpy_s(copy, size, apStringToParse);
 
         char* pcommaPos = strchr(copy, acDelimiter);
         char* ppluginString = 0;
@@ -2136,7 +2136,7 @@ struct TESForm
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Update(int now); // slot 13
+    virtual void AddChange(int now); // slot 13
 
     void TESForm_SetHasSpokenFlag(bool value); // set flag bit 6
 
@@ -2157,7 +2157,7 @@ void TESForm::TESForm_SetHasSpokenFlag(bool abSpoke)
         {
             iFormFlags = f & ~0x40;
         }
-        Update(1);
+        AddChange(1);
     }
 }
 }   // namespace ns_TESForm_SetHasSpokenFlag
@@ -2234,7 +2234,7 @@ struct TESForm
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Update(int now); // slot 13
+    virtual void AddChange(int now); // slot 13
 
     void TESForm_SetInPlaceableWater(bool value); // set flag bit 6
 
@@ -2255,7 +2255,7 @@ void TESForm::TESForm_SetInPlaceableWater(bool abVal)
         {
             iFormFlags = f & ~0x40;
         }
-        Update(1);
+        AddChange(1);
     }
 }
 }   // namespace ns_TESForm_SetInPlaceableWater
@@ -2341,7 +2341,7 @@ struct TESForm
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Changed(uint32_t flags); // slot 13
+    virtual void AddChange(uint32_t flags); // slot 13
     virtual void RemoveChange();
     virtual void FindInFileFast();
     virtual void CheckSaveGame();
@@ -2379,7 +2379,7 @@ struct TESForm
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk32();
-    virtual void* GetData(); // slot 51
+    virtual void* IsReference(); // slot 51
 
     void TESForm_SetFormRetainsID(bool value);
 
@@ -2402,9 +2402,9 @@ void TESForm::TESForm_SetFormRetainsID(bool aVal)
             f &= ~(1u << 22);
         }
         iFormFlags = f;
-        if (GetData())
+        if (IsReference())
         {
-            Changed(1);
+            AddChange(1);
         }
     }
 }
@@ -2583,7 +2583,7 @@ public:
     virtual void Unk0A();
     virtual void Unk0B();
     virtual void Unk0C();
-    virtual void Unk0D(uint32_t changed);
+    virtual void AddChange(uint32_t changed);
 
     uint64_t SourceFiles;
     uint32_t iFormFlags;
@@ -2605,7 +2605,7 @@ void FlaggedObject::TESForm_SetKnownFlag(bool abKnown)
             iFormFlags |= 0x40;
         else
             iFormFlags &= ~0x40;
-        Unk0D(1);
+        AddChange(1);
     }
 }
 
@@ -2949,7 +2949,7 @@ public:
     const TESFileArray* SourceFiles;
     uint32_t iFormFlags;
 public:
-    void SetDisabled(bool enabled);
+    void SetDisabled(bool abDisabled);
 };
 #endif
 
@@ -3874,8 +3874,8 @@ struct KeyedEntryArray {
 };
 
 // Returns the entry whose key is key, or null.
-KeyedEntry* BGSTypedFormValuePair_GetFormValuePair(KeyedEntryArray* array, void* key) {
-    return array ? array->Find(key) : 0;
+KeyedEntry* BGSTypedFormValuePair_GetFormValuePair(KeyedEntryArray* apPairs, void* apForm) {
+    return apPairs ? apPairs->Find(apForm) : 0;
 }
 
 // @f4 0x140154f60  shared/formcomponents/TESForm.cpp:6550
@@ -4362,9 +4362,9 @@ void ChangeIntToFloat(FormValues*& arpPairs)
 
 // @f4 0x140155bb0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESForm_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESForm_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -6198,7 +6198,7 @@ template void BSTDefaultScatterTable<unsigned int, TESForm*>::TableBase::Rehash(
 template void BSTDefaultScatterTable<TESForm*, TESForm*>::TableBase::Rehash();
 
 // @f4 0x140158b80  bscore/BSTArray.inl:1040
-void BSTArray_Remove_TESForm(void* storage, uint32_t first, uint32_t count)
+void BSTArray_Remove_TESForm(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -6206,13 +6206,13 @@ void BSTArray_Remove_TESForm(void* storage, uint32_t first, uint32_t count)
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 16);
+        array->elements.size -= aiHowMany;
     }
 }
 

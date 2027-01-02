@@ -856,19 +856,19 @@ void hknpMotionManager::checkConsistency() const
 }   // namespace ns_hknpMotionManager_checkConsistency
 
 // @f4 0x14175fe00  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_unsigned_int_unsigned_int_hknpMotionManager(int apArg1, int apArg2)
+int hkMath_min2_unsigned_int_unsigned_int_hknpMotionManager(int x, int y)
 {
-    return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
+    return ((unsigned int)x < (unsigned int)y ? x : y);
 }
 
 // @f4 0x14175fe10  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 // Returns the larger of two unsigned values.
-unsigned int hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager(unsigned int a, unsigned int b)
+unsigned int hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager(unsigned int x, unsigned int y)
 {
-    if (a > b) {
-        b = a;
+    if (x > y) {
+        y = x;
     }
-    return b;
+    return y;
 }
 
 // @f4 0x14175fe20  Havok/common/base/container/array/hkArrayUtil.inl:15
@@ -1400,7 +1400,7 @@ extern "C" void* hkContainerHeapAllocator_s_alloc[];
 struct TlsAlloc {
     virtual void v0();
     virtual void blockAlloc();
-    virtual void Free(void* p, uint32_t size);
+    virtual void blockFree(void* p, uint32_t size);
 };
 
 struct TlsBlock {
@@ -1419,7 +1419,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     self->capAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, 0x10);
+        tls->alloc58->blockFree(self, 0x10);
     }
     return self;
 }

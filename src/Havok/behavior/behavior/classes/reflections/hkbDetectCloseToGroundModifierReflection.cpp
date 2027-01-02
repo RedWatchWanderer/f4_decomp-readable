@@ -7,10 +7,10 @@
 
 void hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbDetectCloseToGroundModifier(void* apThis)
+void finishLoadedObjecthkbDetectCloseToGroundModifier(void* p)
 {
-	if (apThis)
-		hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de1a10  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierReflection.cpp:184

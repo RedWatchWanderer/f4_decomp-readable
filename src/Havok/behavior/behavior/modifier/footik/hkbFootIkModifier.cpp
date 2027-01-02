@@ -222,20 +222,20 @@ public:
 
 struct hkbFootIkGains
 {
-    hkbFootIkGains() : m_onOffGain((uint32_t)0x3e4ccccd), m_groundAscendingGain((uint32_t)0x3f800000), m_groundDescendingGain((uint32_t)0x3f800000), m_footPlantedGain((uint32_t)0x3f800000), m_footRaisedGain((uint32_t)0x3f800000), m_footLockingGain((uint32_t)0x3f800000), m_worldFromModelFeedbackGain(0), m_errorUpDownBias((uint32_t)0x3f800000), m_alignWorldFromModelGain(0), m_hipOrientationGain(0), m_maxKneeAngleDifference(0), m_ankleOrientationGain((uint32_t)0x3f000000) {}
+    hkbFootIkGains() : m_onOffGain(0.2f), m_groundAscendingGain(1.0f), m_groundDescendingGain(1.0f), m_footPlantedGain(1.0f), m_footRaisedGain(1.0f), m_footLockingGain(1.0f), m_worldFromModelFeedbackGain(0.0f), m_errorUpDownBias(1.0f), m_alignWorldFromModelGain(0.0f), m_hipOrientationGain(0.0f), m_maxKneeAngleDifference(0.0f), m_ankleOrientationGain(0.5f) {}
 
-    uint32_t m_onOffGain;   // 00
-    uint32_t m_groundAscendingGain;   // 04
-    uint32_t m_groundDescendingGain;   // 08
-    uint32_t m_footPlantedGain;   // 0C
-    uint32_t m_footRaisedGain;   // 10
-    uint32_t m_footLockingGain;   // 14
-    uint32_t m_worldFromModelFeedbackGain;   // 18
-    uint32_t m_errorUpDownBias;   // 1C
-    uint32_t m_alignWorldFromModelGain;   // 20
-    uint32_t m_hipOrientationGain;   // 24
-    uint32_t m_maxKneeAngleDifference;   // 28
-    uint32_t m_ankleOrientationGain;   // 2C
+    float m_onOffGain;   // 00
+    float m_groundAscendingGain;   // 04
+    float m_groundDescendingGain;   // 08
+    float m_footPlantedGain;   // 0C
+    float m_footRaisedGain;   // 10
+    float m_footLockingGain;   // 14
+    float m_worldFromModelFeedbackGain;   // 18
+    float m_errorUpDownBias;   // 1C
+    float m_alignWorldFromModelGain;   // 20
+    float m_hipOrientationGain;   // 24
+    float m_maxKneeAngleDifference;   // 28
+    float m_ankleOrientationGain;   // 2C
 };
 
 struct hkArray_hkbFootIkModifier_Leg
@@ -619,12 +619,12 @@ public:
 		float m_footPlantedGain;
 		float m_footRaisedGain;
 		float m_footLockingGain;
-		float m_ankleRotationGain;
 		float m_worldFromModelFeedbackGain;
 		float m_errorUpDownBias;
 		float m_alignWorldFromModelGain;
 		float m_hipOrientationGain;
 		float m_maxKneeAngleDifference;
+	float m_ankleOrientationGain;
 	};
 
 	virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
@@ -1176,14 +1176,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbFootIkModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbFootIkModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141edcf50

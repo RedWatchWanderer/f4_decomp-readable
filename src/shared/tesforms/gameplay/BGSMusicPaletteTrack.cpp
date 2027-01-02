@@ -110,7 +110,7 @@ protected:
     virtual void DoSetDucking(float ducking);
     virtual void DoClearDucking();
     virtual float GetDuration() const;
-    virtual PlaybackState GetPlaybackState() const;
+    virtual PlaybackState GetMusicStatus() const;
 
     PlaybackState m_playbackState;
 
@@ -118,7 +118,7 @@ public:
     void Update() { DoUpdate(); }
     void Play() { DoPlay(); }
     void Finish(bool immediate, float fadeOut) { DoFinish(immediate, fadeOut); }
-    PlaybackState PlaybackStatus() const { return GetPlaybackState(); }
+    PlaybackState PlaybackStatus() const { return GetMusicStatus(); }
 };
 
 class BGSMusicTrack : public BSIMusicTrack
@@ -158,7 +158,7 @@ private:
 void BGSMusicPaletteTrack::DoUpdate()
 {
     const unsigned int uiDuration = BSAudioUtil::SecondsToMilliseconds(fDuration);
-    if (GetPlaybackState() != Finishing && GetPlaybackState() != Finished) {
+    if (GetMusicStatus() != Finishing && GetMusicStatus() != Finished) {
         for (int group = 0; group < 3; ++group) {
             int& currentIndex = pPlayingIndexA[group];
             bool selectTrack;
@@ -175,13 +175,13 @@ void BGSMusicPaletteTrack::DoUpdate()
                 pLayersA[group][currentIndex]->Play();
             }
         }
-        if (GetPlaybackState() == Playing) {
+        if (GetMusicStatus() == Playing) {
             const uint64_t now = GetTickCount64();
             const unsigned int fadeOut = BSAudioUtil::SecondsToMilliseconds(fFadeOutTime);
             if (now - uiPlayTime > uiDuration - fadeOut)
                 Finish(false, fFadeOutTime);
         }
-    } else if (GetPlaybackState() == Finishing && GetTickCount64() - uiPlayTime > uiDuration) {
+    } else if (GetMusicStatus() == Finishing && GetTickCount64() - uiPlayTime > uiDuration) {
         m_playbackState = Finished;
     }
 }
@@ -683,7 +683,7 @@ void BGSMusicPaletteTrack::ForEachSubTrack(const InitTrackFunctor* arFunc)
 // @f4 0x1404b73d0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn aFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0xd8);
@@ -692,12 +692,12 @@ void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn fn, bool re
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
             *reinterpret_cast<void**>(base + 0xd8) = nullptr;
         }
@@ -750,11 +750,11 @@ inline BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* Find(BS
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -765,11 +765,11 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
+                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -1278,9 +1278,9 @@ float BGSMusicPaletteTrack::GetDuration()
 }   // namespace ns_BGSMusicPaletteTrack_GetDurationImpl
 
 // @f4 0x1404b8050  bscore/BSTArray.inl:865
-int64_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -1360,14 +1360,14 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual int32_t GetKind(); // 0x40
+    virtual void Unk007();    virtual int32_t GetMusicStatus(); // 0x40
 
     bool BSIMusicTrack_IsFinished();
 };
 
 bool BSIMusicTrack_IsFinished_Object::BSIMusicTrack_IsFinished()
 {
-    return GetKind() == 4;
+    return GetMusicStatus() == 4;
 }
 
 // @f4 0x1404b8190  bsmusic/BSIMusicTrack.h:65
@@ -1382,14 +1382,14 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual int32_t GetKind(); // 0x40
+    virtual void Unk007();    virtual int32_t GetMusicStatus(); // 0x40
 
     bool BSIMusicTrack_IsFinishing();
 };
 
 bool BSIMusicTrack_IsFinishing_Object::BSIMusicTrack_IsFinishing()
 {
-    return GetKind() == 3;
+    return GetMusicStatus() == 3;
 }
 
 // @f4 0x1404b81b0  bsmusic/BSIMusicTrack.h:64
@@ -1404,14 +1404,14 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual int32_t GetKind(); // 0x40
+    virtual void Unk007();    virtual int32_t GetMusicStatus(); // 0x40
 
     bool BSIMusicTrack_IsPaused();
 };
 
 bool BSIMusicTrack_IsPaused_Object::BSIMusicTrack_IsPaused()
 {
-    return GetKind() == 2;
+    return GetMusicStatus() == 2;
 }
 
 // @f4 0x1404b81d0  bsmusic/BSIMusicTrack.h:63
@@ -1426,14 +1426,14 @@ public:
     virtual void Unk004();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();    virtual int32_t GetKind(); // 0x40
+    virtual void Unk007();    virtual int32_t GetMusicStatus(); // 0x40
 
     bool BSIMusicTrack_IsPlaying();
 };
 
 bool BSIMusicTrack_IsPlaying_Object::BSIMusicTrack_IsPlaying()
 {
-    return GetKind() == 1;
+    return GetMusicStatus() == 1;
 }
 
 // @f4 0x1404b81f0  bscore/BSTArray.inl:1478
@@ -1473,7 +1473,7 @@ public:
 protected:
     // src: reasoned from the virtual slot used by Play
     virtual void UnknownVirtual01();
-    virtual void PlayImpl();
+    virtual void DoPlay();
 
     enum MUSIC_STATUS : int;
     MUSIC_STATUS eTrackStatus;
@@ -1482,7 +1482,7 @@ protected:
 // src: PC_PDB_2019 0x1404b8240
 void BSIMusicTrack::Play()
 {
-    PlayImpl();
+    DoPlay();
 }
 }   // namespace ns_BSIMusicTrack_Play
 
@@ -1743,21 +1743,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(BSTScatterT
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIMusicTrack(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

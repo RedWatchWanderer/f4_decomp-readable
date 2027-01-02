@@ -256,7 +256,7 @@ public:
     virtual void v08(); virtual void v09(); virtual void GetPathDistance(); virtual void CheckFinalPathSegment();
     virtual void CalculatePathLocation(); virtual void v13(); virtual void v14(); virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest(); virtual void GetRequest(); virtual void GetPathingRequest();
-    virtual unsigned int GetObjectClassType() const;
+    virtual unsigned int GetPathType() const;
     char pad08[0x68 - 8];
     HandleArray partners;     // 0x68
 };
@@ -282,8 +282,8 @@ ActorHandle GetPartner(const CombatPath& arPath);
 // src: PC_PDB_2019 0x1409b4350
 ActorHandle CombatSharedPath::GetPartner(const CombatPath& arPath)
 {
-    return arPath.GetObjectClassType() == CombatSharedPathT<CombatPath>::GetClassType() ? arPath.partners.First()
-        : (arPath.GetObjectClassType() == CombatSharedPathT<CombatCoveredPath>::GetClassType() ? static_cast<const CombatCoveredPath&>(arPath).coveredPartners.FirstValue() : ActorHandle(BSUntypedPointerHandle_21_5_hNull));
+    return arPath.GetPathType() == CombatSharedPathT<CombatPath>::GetClassType() ? arPath.partners.First()
+        : (arPath.GetPathType() == CombatSharedPathT<CombatCoveredPath>::GetClassType() ? static_cast<const CombatCoveredPath&>(arPath).coveredPartners.FirstValue() : ActorHandle(BSUntypedPointerHandle_21_5_hNull));
 }
 }   // namespace ns_CombatSharedPath_GetPartner
 
@@ -804,12 +804,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatSharedPath()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatSharedPath
 
 // @f4 0x142bc5d30
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

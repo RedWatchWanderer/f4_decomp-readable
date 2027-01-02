@@ -383,13 +383,13 @@ class TESRegionDataManager
 public:
     virtual ~TESRegionDataManager();
     virtual void GetLastLoadedRegion();
-    virtual TESRegionData* CreateData(uint32_t type);                         // slot 2  src: reasoned name
+    virtual TESRegionData* ConstructRegionData(uint32_t type);                         // slot 2  src: reasoned name
     virtual TESRegionDataObjects* GetObjectsData(TESRegionData* data);       // slot 3  src: reasoned name
-    virtual TESRegionDataWeather* GetWeatherData(TESRegionData* data);       // slot 4  src: reasoned name
-    virtual TESRegionDataMap* GetMapData(TESRegionData* data);               // slot 5  src: reasoned name
-    virtual TESRegionDataLandscape* GetLandscapeData(TESRegionData* data);   // slot 6  src: reasoned name
-    virtual TESRegionDataGrass* GetGrassData(TESRegionData* data);           // slot 7  src: reasoned name
-    virtual TESRegionDataSound* GetSoundData(TESRegionData* data);           // slot 8  src: reasoned name
+    virtual TESRegionDataWeather* IsRegionDataWeather(TESRegionData* data);       // slot 4  src: reasoned name
+    virtual TESRegionDataMap* IsRegionDataMap(TESRegionData* data);               // slot 5  src: reasoned name
+    virtual TESRegionDataLandscape* IsRegionDataLandscape(TESRegionData* data);   // slot 6  src: reasoned name
+    virtual TESRegionDataGrass* IsRegionDataGrass(TESRegionData* data);           // slot 7  src: reasoned name
+    virtual TESRegionDataSound* IsRegionDataSound(TESRegionData* data);           // slot 8  src: reasoned name
     virtual bool LoadData(TESFile* file, TESRegion* region);                 // slot 9  src: reasoned name
 
     TESRegion* pLastLoadedRegion;    // 08
@@ -408,7 +408,7 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
     case CHUNK_RDAT: {
         RegionDataHeader header = {};
         file->GetChunkData(&header, sizeof(header));
-        pRegData = CreateData(header.m_type);
+        pRegData = ConstructRegionData(header.m_type);
         if (pRegData) {
             pRegData->LoadRegionData(&header);
             apRegion->pDataList->PushFront(pRegData);
@@ -416,26 +416,26 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
         break;
     }
     case CHUNK_RDWT: {
-        TESRegionDataWeather* pRegDataWea = GetWeatherData(pRegData);
+        TESRegionDataWeather* pRegDataWea = IsRegionDataWeather(pRegData);
         if (pRegDataWea)
             pRegDataWea->LoadRegionDataWeather(file, apRegion);
         break;
     }
     case CHUNK_RDMP: {
-        TESRegionDataMap* pRegDataMap = GetMapData(pRegData);
+        TESRegionDataMap* pRegDataMap = IsRegionDataMap(pRegData);
         if (pRegDataMap)
             pRegDataMap->TESRegionDataMap_LoadRegionDataMap(file);
         break;
     }
     case CHUNK_RDGS: {
-        TESRegionDataGrass* grass = GetGrassData(pRegData);
+        TESRegionDataGrass* grass = IsRegionDataGrass(pRegData);
         if (grass)
             grass->Load(file);
         break;
     }
     case CHUNK_RDLN:
     case CHUNK_ICON: {
-        TESRegionDataLandscape* landscape = GetLandscapeData(pRegData);
+        TESRegionDataLandscape* landscape = IsRegionDataLandscape(pRegData);
         if (landscape)
             landscape->Load(file);
         break;
@@ -444,7 +444,7 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
     case CHUNK_RDMD:
     case CHUNK_RDSA:
     case CHUNK_RDMO: {
-        TESRegionDataSound* sound = GetSoundData(pRegData);
+        TESRegionDataSound* sound = IsRegionDataSound(pRegData);
         if (sound)
             sound->Load(file);
         break;

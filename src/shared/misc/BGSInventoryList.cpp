@@ -70,10 +70,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSInventoryList_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSInventoryList_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -87,25 +87,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSInventoryList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSInventoryList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSInventoryList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSInventoryList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1401ab030  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSInventoryList_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSInventoryList_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -636,7 +636,7 @@ struct BGSInventoryItem
 	struct CheckStackIDFunctor : StackDataCompareFunctor
 	{
 		CheckStackIDFunctor(uint32_t a_id) : stackID(a_id) {}
-		virtual bool Compare(void* a_stack) const;
+		virtual bool CompareData(void* a_stack) const;
 
 		uint32_t stackID;
 	};
@@ -651,7 +651,7 @@ struct BGSInventoryItem
 struct SetTimeLeftFunctor : StackDataWriteFunctor
 {
 	SetTimeLeftFunctor(float a_time) : timeLeft(a_time) {}
-	virtual void Write(void* a_owner, void* a_stack);
+	virtual void WriteDataImpl(void* a_owner, void* a_stack);
 
 	float timeLeft;
 };
@@ -1915,10 +1915,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSInventoryList_lambda_157542a8_operator_call(const uint32_t& key, void* const& item)
+bool BGSInventoryList_lambda_157542a8_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1983,9 +1983,9 @@ bool BGSInventoryList_lambda_6355ca2c_helper_func_cdecl(ManagedObject* const& aH
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSInventoryList_lambda_4ff84761_operator_call(void*, void* entry)
+bool BGSInventoryList_lambda_4ff84761_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2118,10 +2118,10 @@ struct SlotArrayOwner
     Slot16* pBuffer;
 };
 
-void BSTArray_ConstructItems_ExtraDataList(SlotArrayOwner* owner, uint32_t index, uint32_t count, void* source, void* context, uint32_t flags)
+void BSTArray_ConstructItems_ExtraDataList(SlotArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount, void* source, void* context, uint32_t flags)
 {
-    Slot16* ploc = &owner->pBuffer[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Slot16* ploc = &owner->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (ploc != 0)
             BGSInventoryItem_ctor_ExtraDataList(ploc, source, context, flags);
@@ -2231,10 +2231,10 @@ struct KeyedArray {
 };
 
 // Returns the index of the first entry at or after `start` whose key equals `*key`, or -1 when there is none.
-int Find_lambda_5334efd6(KeyedArray* self, const uint64_t* key, uint32_t start) {
+int Find_lambda_5334efd6(KeyedArray* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
     int found = -1;
-    for (uint32_t i = start; i < self->base.size && found == -1; ++i) {
-        if (static_cast<KeyedEntry*>(self->heap.data)[i].key == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && found == -1; ++i) {
+        if (static_cast<KeyedEntry*>(arArray->heap.data)[i].key == *arValue) {
             found = i;
         }
     }
@@ -3984,7 +3984,7 @@ struct BGSInventoryItem {
 
     // BGSInventoryItem::ForEachStack<_lambda_367b5fb1c236fb7397912256b55b297f_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_367b5fb1(F& functor);
+    BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_367b5fb1(F& arFunctor);
 
     TESBoundObject* pObject;
     Stack* spStackData;
@@ -4009,11 +4009,11 @@ struct EquippedStack367b5fb1 {
 
 // Calls the lambda on each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_367b5fb1<EquippedStack367b5fb1>(EquippedStack367b5fb1& functor)
+BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_367b5fb1<EquippedStack367b5fb1>(EquippedStack367b5fb1& arFunctor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
-        eresult = functor(*pstack);
+        eresult = arFunctor(*pstack);
     }
     return eresult;
 }
@@ -4116,7 +4116,7 @@ struct BGSInventoryItem {
 
     // BGSInventoryItem::ForEachStack<_lambda_ed0f6f7e78a644a1fac4fd8d6a7624a9_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_ed0f6f7e(F& functor);
+    BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_ed0f6f7e(F& arFunctor);
 
     TESBoundObject* pObject;
     Stack* spStackData;
@@ -4138,11 +4138,11 @@ struct StackCountEd0f6f7e {
 
 // Calls the lambda on each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_ed0f6f7e<StackCountEd0f6f7e>(StackCountEd0f6f7e& functor)
+BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_ed0f6f7e<StackCountEd0f6f7e>(StackCountEd0f6f7e& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
-        result = functor(*pstack);
+        result = arFunctor(*pstack);
     }
     return result;
 }
@@ -4780,9 +4780,9 @@ struct BGSInventoryItem_Stack
 
 extern void ExtraDataList_RemovePoison(void* data);
 
-void ProcessWeaponStrikeMagicFunctor_WriteDataImpl(const void*, const void*, const BGSInventoryItem_Stack* record)
+void ProcessWeaponStrikeMagicFunctor_WriteDataImpl(const void*, const void*, const BGSInventoryItem_Stack* arStack)
 {
-    ExtraDataList_RemovePoison(record->spExtra);
+    ExtraDataList_RemovePoison(arStack->spExtra);
 }
 
 // @f4 0x1401b1140  shared/misc/BGSInventoryList.cpp:451

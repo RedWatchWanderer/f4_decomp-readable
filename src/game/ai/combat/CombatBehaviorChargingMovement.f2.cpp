@@ -1031,8 +1031,8 @@ struct BSTSmallArray {
 
 struct AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3 {
     virtual void V0() = 0;
-    virtual void GetNeighbors(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n, BSTSmallArray* out) = 0;
-    virtual bool IsGoal(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n) = 0;
+    virtual void GetNodeConnections(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n, BSTSmallArray* out) = 0;
+    virtual bool IsGoalNode(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n) = 0;
 
     uint8_t pad08[0x60];
     uint8_t bucketState68[8];
@@ -1050,13 +1050,13 @@ extern "C" void AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNo
 // Advances one search step over neighbors and selects the next open node.
 // src: reasoned name
 bool AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3::AdvanceSearch() {
-    if (IsGoal(pLastSearchedNode)) {
+    if (IsGoalNode(pLastSearchedNode)) {
         pBestNodeSoFar = pLastSearchedNode;
         pLastSearchedNode = 0;
         return true;
     }
     ConnectedNodes.Clear();
-    GetNeighbors(pLastSearchedNode, &ConnectedNodes);
+    GetNodeConnections(pLastSearchedNode, &ConnectedNodes);
     for (uint32_t i = 0; i < ConnectedNodes.iSize; ++i) {
         AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* n = ConnectedNodes.Data()[i];
         float f0 = n->fCost;
@@ -1607,22 +1607,22 @@ static NodeUpdate improve(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHan
     return Improved;
   }
 }
-AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(CombatNavmeshSearchT *search, AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *source,
+AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(CombatNavmeshSearchT *search, AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *apParentNode,
                           const CombatNavmeshSearchNode &arNode, const BSFastNavmeshEdgeHandle &arLink) {
   AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *node = 0;
-  if (source) {
+  if (apParentNode) {
     SearchLimits *limits = search->spRequest;
     if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
-          sqrtf(arNode.position.squaredDistance(source->NodeData.position));
-      float distance = length + source->NodeData.distance;
+          sqrtf(arNode.position.squaredDistance(apParentNode->NodeData.position));
+      float distance = length + apParentNode->NodeData.distance;
       if (distance <= limits->distance) {
         float cost =
-            CombatPathingSearchPolicyCharge_CalculateCost(search->policy, source->NodeData, arNode, arLink, length);
+            CombatPathingSearchPolicyCharge_CalculateCost(search->policy, apParentNode->NodeData, arNode, arLink, length);
         if (cost < real_7f7fffff) {
-          cost += source->fCost;
+          cost += apParentNode->fCost;
           PathKey key = CombatPathingSearchPolicyCharge_GetNodeKey(search->policy, arNode);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {

@@ -107,9 +107,9 @@ extern int (__cdecl* imp_strncpy_s)(char* destination, unsigned long long size, 
 
 
 // src: string in the image (the fixed name "Queued resource collection"); copies it into the buffer and returns false. Name unknown.
-bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* apDescription, unsigned int size)
+bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* apDescription, unsigned int aiSize)
 {
-    imp_strncpy_s(apDescription, (unsigned long long)size + 1, "Queued resource collection", size);
+    imp_strncpy_s(apDescription, (unsigned long long)aiSize + 1, "Queued resource collection", aiSize);
     return false;
 }
 
@@ -442,7 +442,7 @@ public:
     virtual void v0f();
     virtual void v10();
     virtual void v11();
-    virtual int32_t Decrease(int32_t from, int32_t to);
+    virtual int32_t DoOnRequeue(int32_t from, int32_t to);
     virtual int32_t Refresh(int32_t level);
 
     bool BSQueuedResourceCollectionBase_RunRequeueOrPoll();
@@ -459,7 +459,7 @@ bool LODController::BSQueuedResourceCollectionBase_RunRequeueOrPoll() {
     int32_t ecurrPriority = targetLevel;
     int32_t current = ePreviousPriority;
     if (ecurrPriority < current) {
-        uiBusyCount = Decrease(current, ecurrPriority);
+        uiBusyCount = DoOnRequeue(current, ecurrPriority);
         ePreviousPriority = ecurrPriority;
     } else {
         uiBusyCount = Refresh(current);

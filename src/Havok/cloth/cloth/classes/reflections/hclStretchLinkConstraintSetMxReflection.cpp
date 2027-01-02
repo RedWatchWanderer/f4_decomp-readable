@@ -156,7 +156,7 @@ void hkArray_hclStretchLinkConstraintSetMx_Batch::Clear() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0xc0);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (uint32_t)(cap & 0x3fffffff) * 0xc0);
     }
     m_data = 0;
     m_capacityAndFlags = (int32_t)0x80000000u;
@@ -306,14 +306,14 @@ struct Array
     Element* m_data;
     int m_size;
     int m_capacityAndFlags;
-    void hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(Allocator& alloc);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(Allocator& alloc)
 {
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }

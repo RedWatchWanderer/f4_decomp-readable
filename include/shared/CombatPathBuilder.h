@@ -17,5 +17,5 @@ public:
     virtual ~CombatPathBuilder();
     virtual void vfn08();
     virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
+    virtual float GetGoalRadius();             // +0x18
 };

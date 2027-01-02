@@ -7,10 +7,10 @@
 
 void BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSDistTriggerModifier(void* apThis)
+void finishLoadedObjectBSDistTriggerModifier(void* p)
 {
-	if (apThis)
-		BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1190  Havok/behavior/custom/classes/reflections/BSDistTriggerModifierReflection.cpp:147

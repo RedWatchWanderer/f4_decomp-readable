@@ -46,9 +46,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* manager, FlagsObject* object);
 }
 
-bool CombatPtr_lambda_4b841932_operator_call(void* self, FlagsObject** objectHandle)
+bool CombatPtr_lambda_4b841932_operator_call(void* self, FlagsObject** aHandle)
 {
-    FlagsObject* object = *objectHandle;
+    FlagsObject* object = *aHandle;
     void* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t group = object->flags & 0x70000000u;
     if (group == 0x10000000u || group == 0x20000000u) {
@@ -140,15 +140,15 @@ void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread*
 // @f4 0x1409b3ca0  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& CombatPtr_lambda_13c8b9a4_ctor(const Handle32& other);
+    Handle32& CombatPtr_lambda_13c8b9a4_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::CombatPtr_lambda_13c8b9a4_ctor(const Handle32& other)
+Handle32& Handle32::CombatPtr_lambda_13c8b9a4_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 

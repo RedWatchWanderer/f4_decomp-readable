@@ -263,23 +263,23 @@ struct ChildNode {
 
 // Writes the writer's flag and value, then asks the serializer to visit every child.
 // src: reasoned name
-void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
+void NiParticleSystem_SaveBinary(Writer* self, Serializer* kStream)
 {
     NiParticles_SaveBinary(self);
 
     uint8_t bWorldSpace = self->m_bWorldSpace;
-    Stream* stream = serializer->m_pkOstr;
+    Stream* stream = kStream->m_pkOstr;
     stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &bWorldSpace, 1);
 
     uint32_t value = self->m_kModifierList_m_kAllocator;
-    stream = serializer->m_pkOstr;
+    stream = kStream->m_pkOstr;
     stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &value, 4);
 
     ChildNode* kIter = (ChildNode*)self->m_kModifierList_m_pkHead;
     while (kIter != NULL) {
         void*& child = kIter->child;
         kIter = kIter->next;
-        serializer->vtable->SaveLinkID(serializer, child);
+        kStream->vtable->SaveLinkID(kStream, child);
     }
 }
 
@@ -1903,7 +1903,7 @@ public:
     virtual void Unk25();
     virtual void Unk26();
     virtual void Unk27();
-    virtual void SetTarget(UpdateTarget* target);
+    virtual void SetActiveVertexCount(UpdateTarget* target);  // original: void SetActiveVertexCount(unsigned short)
 
     void NiPSysData_ClearAllParticles();
 
@@ -1915,7 +1915,7 @@ public:
 // Clears the target and the pending count and flags.
 void ResettableObject::NiPSysData_ClearAllParticles()
 {
-    SetTarget(0);
+    SetActiveVertexCount(0);
     pendingCount = 0;
     pendingFlags = 0;
 }

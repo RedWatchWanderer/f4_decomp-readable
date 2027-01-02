@@ -17,7 +17,7 @@ struct BSPathingStreamWrite {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void WriteUInt16(uint16_t value);
+    virtual void DoWrite(uint16_t value);
     virtual void Unused7();
     virtual void WriteUInt8(uint8_t value);
     virtual void Unused9();
@@ -29,7 +29,7 @@ struct BSPathingStreamWrite {
 void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite& arStream)
 {
     arStream.DoWriteNumericID(*reinterpret_cast<const uint32_t*>(record));
-    arStream.WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
+    arStream.DoWrite(*reinterpret_cast<const uint16_t*>(record + 4));
     arStream.WriteUInt8(*(record + 6));
 }
 
@@ -158,19 +158,19 @@ struct Vtbl {
     void* unk30;
 };
 
-extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** obj)
+extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** arStream)
 {
-    Vtbl* v = *obj;
-    reinterpret_cast<void(*)(void*, uint16_t)>(v->unk30)(obj, self->iOwningTriangleIndex);
+    Vtbl* v = *arStream;
+    reinterpret_cast<void(*)(void*, uint16_t)>(v->unk30)(arStream, self->iOwningTriangleIndex);
     void* p = self->spDoor;
     if (p != nullptr) {
         int r = reinterpret_cast<BSPathingDoor*>(p)->GetType();
-        reinterpret_cast<void(*)(void*, int)>((*obj)->unk20)(obj, r);
+        reinterpret_cast<void(*)(void*, int)>((*arStream)->unk20)(arStream, r);
         void* p2 = self->spDoor;
-        reinterpret_cast<BSPathingDoor*>(p2)->Write(*reinterpret_cast<BSPathingStreamWrite*>(obj));
+        reinterpret_cast<BSPathingDoor*>(p2)->Write(*reinterpret_cast<BSPathingStreamWrite*>(arStream));
         return;
     }
-    reinterpret_cast<void(*)(void*, int)>((*obj)->unk20)(obj, 0);
+    reinterpret_cast<void(*)(void*, int)>((*arStream)->unk20)(arStream, 0);
 }
 
 // @f4 0x1425100e0  bspathfinding/BSNavmeshPortal.cpp:115

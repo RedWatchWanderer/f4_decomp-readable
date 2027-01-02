@@ -3717,7 +3717,7 @@ public:
     virtual ~MovieDefInterface() = 0;
     virtual void* ReservedSlot1() = 0;
     virtual void* ReservedSlot2() = 0;
-    virtual MultitouchInterface* GetMultitouch(unsigned int index) const = 0;
+    virtual MultitouchInterface* GetStateAddRef(unsigned int index) const = 0;
 };
 
 class AutoPtr {
@@ -3739,7 +3739,7 @@ public:
 unsigned int Scaleform::GFx::MovieImpl::GetMaxTouchPoints() const
 {
     unsigned int points = 0;
-    AutoPtr multi(GetMultitouch(7));
+    AutoPtr multi(GetStateAddRef(7));
     if (multi.ptr)
         points = multi.ptr->GetMaxTouchPoints();
     return points;
@@ -7434,7 +7434,7 @@ public:
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
-    virtual State* GetState(int aeState);   // v-table +0x18
+    virtual State* GetStateAddRef(int aeState);   // v-table +0x18
 };
 
 // src: PC_PDB_2019 (Scaleform::GFX::Movie)
@@ -7461,7 +7461,7 @@ public:
 // every later target.
 bool Scaleform::MovieImpl::RegisterAccelerometer(int accelerometerId)
 {
-    Ptr<State> pState = GetState(10);
+    Ptr<State> pState = GetStateAddRef(10);
     if (pState.pObject)
         return pState->RegisterAccelerometer(accelerometerId);
 
@@ -7737,7 +7737,7 @@ public:
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
-    virtual State* GetState(int aeState);   // v-table +0x18
+    virtual State* GetStateAddRef(int aeState);   // v-table +0x18
 };
 
 // src: PC_PDB_2019 (Scaleform::GFX::Movie)
@@ -7761,7 +7761,7 @@ public:
 // keeps the false-return block after the epilogue.
 bool Scaleform::MovieImpl::RegisterGeolocation(int geolocationId)
 {
-    Ptr<State> pState = GetState(11);
+    Ptr<State> pState = GetStateAddRef(11);
     if (pState.pObject)
         return pState->RegisterAccelerometer(geolocationId);
 
@@ -10495,7 +10495,7 @@ public:
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
-    virtual State* GetState(int aeState);   // v-table +0x18
+    virtual State* GetStateAddRef(int aeState);   // v-table +0x18
 };
 
 // src: PC_PDB_2019 (Scaleform::GFX::Movie)
@@ -10519,7 +10519,7 @@ public:
 // keeps the false-return block after the epilogue.
 bool Scaleform::MovieImpl::UnregisterAccelerometer(int accelerometerId)
 {
-    Ptr<State> pState = GetState(10);
+    Ptr<State> pState = GetStateAddRef(10);
     if (pState.pObject)
         return pState->UnregisterAccelerometer(accelerometerId);
 

@@ -746,7 +746,7 @@ struct DebugTextExtraData
 {
     virtual ~DebugTextExtraData();
     virtual void DeleteThis();
-    virtual const SceneType* RuntimeType() const;
+    virtual const SceneType* GetRTTI() const;
 
     uint32_t m_uiRefCount;
     void* m_kName;
@@ -758,7 +758,7 @@ struct DebugTextExtraData
 
     bool IsType(const SceneType* expected) const
     {
-        for (const SceneType* type = RuntimeType(); type; type = type->base)
+        for (const SceneType* type = GetRTTI(); type; type = type->base)
         {
             if (type == expected)
                 return true;
@@ -851,13 +851,13 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_DebugText(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_DebugText(ItemArray* items, Context* functor)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = DebugText_lambda_dd3fcfe4_operator_call(context, *it);
+        result = DebugText_lambda_dd3fcfe4_operator_call(functor, *it);
         if (result != 1)
             break;
         ++it;

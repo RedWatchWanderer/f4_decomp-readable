@@ -925,9 +925,9 @@ bool BGSEquipSlot_lambda_c24f0aca_operator_call(const uint32_t& key, void* const
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSEquipSlot_lambda_b1fb2975_operator_call(void*, void* entry)
+bool BGSEquipSlot_lambda_b1fb2975_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -950,10 +950,10 @@ bool BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl(void* const& aHandle)
 int BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_38fb61b1(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_38fb61b1(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -982,10 +982,10 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_3afcc274(PointerL
 int BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_40b8edb0(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_40b8edb0(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -1014,10 +1014,10 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8ea59611(PointerL
 int BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9566b870(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9566b870(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -1046,10 +1046,10 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a0319d7a(PointerL
 int BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_cc6c94c6(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_cc6c94c6(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(element, functor->first, functor->second);
         if (result != 1)
             break;
     }

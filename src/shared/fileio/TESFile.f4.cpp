@@ -1328,10 +1328,10 @@ struct BSFile {
     virtual void Close() = 0;
     virtual void Seek() = 0;
     virtual void Write() = 0;
-    virtual unsigned __int64 ReadData(void *, unsigned __int64) = 0;
+    virtual unsigned __int64 DoRead(void *, unsigned __int64) = 0;
     unsigned __int64 m_uiAbsoluteCurrentPos;
     unsigned __int64 Read(void *data, unsigned __int64 size) {
-        unsigned __int64 count = ReadData(data, size);
+        unsigned __int64 count = DoRead(data, size);
         m_uiAbsoluteCurrentPos += count;
         return count;
     }

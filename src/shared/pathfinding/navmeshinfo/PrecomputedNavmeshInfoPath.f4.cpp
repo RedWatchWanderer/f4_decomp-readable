@@ -423,13 +423,13 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_FindRoadMarkersFunctor(TESObjectCELL* container, void* context)
+int TESObjectCELL_ForEachReference_FindRoadMarkersFunctor(TESObjectCELL* container, void* aFunc)
 {
     SpinLockGuard guard(&container->kSpinLock);
     int result = 1;
     for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
-        result = FindRoadMarkersFunctor_operator_call(context, item);
+        result = FindRoadMarkersFunctor_operator_call(aFunc, item);
     }
     return result;
 }

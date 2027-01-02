@@ -299,7 +299,7 @@ public:
     virtual void Unk018();
     virtual void Unk020();
     virtual void IsSwitchNode();
-    virtual NiNode* IsNode();
+    virtual NiNode* IsFadeNode();
     NiObject* Clone(NiCloningProcess& arProcess);
 };
 
@@ -316,7 +316,7 @@ inline bool Bit_140320580(uint64_t f, int n) { return (f >> n) & 1; }
 class NiAVObject : public NiObjectNET
 {
 public:
-    NiNode* AsNode() { return Bit_140320580(m_uFlags, 14) ? IsNode() : 0; }
+    NiNode* AsNode() { return Bit_140320580(m_uFlags, 14) ? IsFadeNode() : 0; }
     uint64_t m_uFlags;
 };
 
@@ -439,7 +439,7 @@ public:
     virtual void Unk290();
     virtual void IncRef();
     virtual void DecRef();
-    virtual NiAVObject* Create3D(TESObjectREFR* apRequester);
+    virtual NiAVObject* LoadGraphics(TESObjectREFR* apRequester);
     virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d);
     NiLight* GenDynamic(TESObjectREFR* apRef, NiAVObject* apObject, bool abA, bool abB, bool abC, NiPointer<BSLight>* apLight, float afValue, bool abD);
     uint8_t unk008[0x68];
@@ -454,7 +454,7 @@ void TESObjectLIGH::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
 {
     MemoryContextScope scope(0x64);
     arsp3d = 0;
-    NiAVObject* p = Create3D(apRequester);
+    NiAVObject* p = LoadGraphics(apRequester);
     NiPointer<NiAVObject> sp3D = p;
     if (p)
     {

@@ -669,7 +669,7 @@ void hkcdConvexCellsTree2D_operator_new(unsigned long long nbytes)
 
 // @f4 0x141fed7b0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarGeometryBooleanUtil.cpp:35
 namespace ns_hkcdBspBooleanImpl_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141fed7b0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -1126,7 +1126,7 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkcdBspBooleanImpl_StackEntry_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkcdBspBooleanImpl_StackEntry_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -1134,7 +1134,7 @@ HashSlot* hkArrayBase_hkcdBspBooleanImpl_StackEntry_reserve(HashTable* table, Ha
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, capacity, 0x18);
     }
     else
     {

@@ -1183,7 +1183,7 @@ struct Iterator {
 };
 
 struct SmartPtrArray {
-    Iterator BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
+    Iterator BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere);
 
     uint32_t IndexOf(Iterator it) { return (uint32_t)(it.pCurrent - Data()); }
     SmartPtr* Data() { return static_cast<SmartPtr*>(allocator.data); }
@@ -1192,9 +1192,9 @@ struct SmartPtrArray {
     BSTArrayBase base;
 };
 
-Iterator SmartPtrArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator SmartPtrArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {

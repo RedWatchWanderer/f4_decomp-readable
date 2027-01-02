@@ -362,7 +362,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -456,7 +456,7 @@ bool BGSCameraShot::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -1031,7 +1031,7 @@ void BGSCameraShot_SetEnableFOVChange(bool abEnable)
 }   // namespace ns_BGSCameraShot_SetEnableFOVChange
 
 // @f4 0x1404a5620  game/ai/AIProcess.h:1380
-void* BGSCameraShot_lambda_26123e6f_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSCameraShot_lambda_26123e6f_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x1404a5630  game/ai/AIProcess.h:1380
 namespace ns_BGSCameraShot_lambda_26123e6f_operator_call {
@@ -1081,10 +1081,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSCameraShot_lambda_347c94d0_operator_call(const uint32_t& key, void* const& item)
+bool BGSCameraShot_lambda_347c94d0_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1234,14 +1234,14 @@ public:
     virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
 
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(void* a_arg);
+    void IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(void* arFunctor);
 };
 
-void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(void* arFunctor)
 {
     Result* result = 0;
     if (GetAnimationGraphManagerImpl(&result)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(result, a_arg);
+        BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(result, arFunctor);
     }
     Result* held = result;
     if (held && _InterlockedDecrement(&held->uiRefCount) == 0) {
@@ -1353,7 +1353,7 @@ struct BGSCameraShotContext {
     uint32_t hTargetRef;
     NiPointer<NiAVObject> spCameraNode;
     NiPointer<NiAVObject> spImagespaceTarget;
-    NiPointer<NiAVObject> effectTarget;
+    NiPointer<NiAVObject> hCameraHandle;
     BSFixedString PrevCameraModel;
     uint32_t eCamUser;
     float fTargetOffscreenBorder;
@@ -1386,7 +1386,7 @@ BGSCameraShotContext* BGSCameraShotContext::BGSCameraShotContext_ctor() {
     hTargetRef = 0;
     spCameraNode = 0;
     spImagespaceTarget = 0;
-    effectTarget = 0;
+    hCameraHandle = 0;
     PrevCameraModel.Init();
     eCamUser = 0;
     bResetSprings = true;
@@ -2416,12 +2416,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSCameraShot()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSCameraShot
 
 // @f4 0x142b6b590
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

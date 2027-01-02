@@ -88,15 +88,15 @@ struct ObjectList {
     uint32_t Stack_uiSize;  // +0xc
 };
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_Exit(void*, ObjectList* list) {
-    RefObject** slot = reinterpret_cast<RefObject**>(list->Stack_pBuffer + (list->Stack_uiSize - 16));
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_Exit(void*, ObjectList* apThread) {
+    RefObject** slot = reinterpret_cast<RefObject**>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 16));
     RefObject* second = slot[1];
     if (second)
         second->DecRef();
     RefObject* first = slot[0];
     if (first)
         first->DecRef();
-    list->Stack_uiSize -= 16;
+    apThread->Stack_uiSize -= 16;
 }
 
 // @f4 0x14117c4d0  bscore/BSTArray.inl:481
@@ -135,13 +135,13 @@ struct HashTable1581f0 {
     HashEntry1581f0* pTerminator;
 };
 
-HashEntry1581f0* BSTScatterTableKernel_GetAt_Actor_AITimeStamp(HashTable1581f0* table, HashEntry1581f0* buckets, uint32_t hash, layout::BSPointerHandle_Actor* key)
+HashEntry1581f0* BSTScatterTableKernel_GetAt_Actor_AITimeStamp(HashTable1581f0* table, HashEntry1581f0* apTable, uint32_t aHashValue, layout::BSPointerHandle_Actor* aKey)
 {
     HashEntry1581f0* found = 0;
-    if (buckets != 0) {
-        HashEntry1581f0* pentry = &buckets[(table->uiSize - 1) & hash];
+    if (apTable != 0) {
+        HashEntry1581f0* pentry = &apTable[(table->uiSize - 1) & aHashValue];
         if (pentry != 0 && pentry->pNext != 0) {
-            uint32_t wanted = key->iBits;
+            uint32_t wanted = aKey->iBits;
             do {
                 if (pentry->Key == wanted) {
                     found = pentry;
@@ -946,17 +946,17 @@ struct Cls {
     uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindValidLocation(Cls* self, Cls* obj, void* apLoadGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindValidLocation(Cls* self, Cls* apThread, void* apLoadGameBuffer)
 {
-    uint32_t ebx = obj->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(obj, ebx);
-    uint32_t old = obj->Stack_uiSize;
-    obj->Stack_uiSize = ebx;
-    uint8_t* rcx = static_cast<uint8_t*>(obj->Stack_pBuffer) + old;
+    uint32_t ebx = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, ebx);
+    uint32_t old = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = ebx;
+    uint8_t* rcx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + old;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
     }
-    uint8_t* rbx = static_cast<uint8_t*>(obj->Stack_pBuffer) + obj->uiStackPosition;
+    uint8_t* rbx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
@@ -988,17 +988,17 @@ struct Cls {
     uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindValidLocationLargeActor(Cls* self, Cls* obj, void* apLoadGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindValidLocationLargeActor(Cls* self, Cls* apThread, void* apLoadGameBuffer)
 {
-    uint32_t ebx = obj->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(obj, ebx);
-    uint32_t old = obj->Stack_uiSize;
-    obj->Stack_uiSize = ebx;
-    uint8_t* rcx = static_cast<uint8_t*>(obj->Stack_pBuffer) + old;
+    uint32_t ebx = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, ebx);
+    uint32_t old = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = ebx;
+    uint8_t* rcx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + old;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
     }
-    uint8_t* rbx = static_cast<uint8_t*>(obj->Stack_pBuffer) + obj->uiStackPosition;
+    uint8_t* rbx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
@@ -1030,17 +1030,17 @@ struct Cls {
     uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindValidLocationOnNavmesh(Cls* self, Cls* obj, void* apLoadGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindValidLocationOnNavmesh(Cls* self, Cls* apThread, void* apLoadGameBuffer)
 {
-    uint32_t ebx = obj->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(obj, ebx);
-    uint32_t old = obj->Stack_uiSize;
-    obj->Stack_uiSize = ebx;
-    uint8_t* rcx = static_cast<uint8_t*>(obj->Stack_pBuffer) + old;
+    uint32_t ebx = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, ebx);
+    uint32_t old = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = ebx;
+    uint8_t* rcx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + old;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
     }
-    uint8_t* rbx = static_cast<uint8_t*>(obj->Stack_pBuffer) + obj->uiStackPosition;
+    uint8_t* rbx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
@@ -1166,13 +1166,13 @@ unsigned int BSTScatterTableBase_QSizeImpl_AITimeStamp(const BSTScatterTableBase
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_AITimeStamp {
 extern char BSTScatterTableKernel_deadbeef_AITimeStamp;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_AITimeStamp() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_AITimeStamp() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_AITimeStamp() const
 {
     return &BSTScatterTableKernel_deadbeef_AITimeStamp;
 }
@@ -1183,13 +1183,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_AI
 // src: reasoned layout from this function: an array (its data first)
 struct CombatState {
     CombatUnreachableTarget* UnreachableTargetArray_pBuffer;   // 00
-    CombatUnreachableTarget* QUnreachableTarget(uint32_t index);
+    CombatUnreachableTarget* QUnreachableTarget(uint32_t auiIndex);
 };
 
 // src: PDB 1.10.155 (name). Returns the address of the element at the index.
-CombatUnreachableTarget* CombatState::QUnreachableTarget(uint32_t index)
+CombatUnreachableTarget* CombatState::QUnreachableTarget(uint32_t auiIndex)
 {
-    return &UnreachableTargetArray_pBuffer[index];
+    return &UnreachableTargetArray_pBuffer[auiIndex];
 }
 
 // @f4 0x141181a30  game/ai/combat/CombatState.h:169
@@ -1315,17 +1315,17 @@ struct ArrayEntry40Array
 	BSTArrayHeapAllocator allocator;
 	BSTArrayBase base;
 
-	void CombatState_RemoveUnreachableTarget(uint32_t a_index);
+	void CombatState_RemoveUnreachableTarget(uint32_t auiIndex);
 };
 
 // Removes the element at a_index, moving the ones after it down.
-void ArrayEntry40Array::CombatState_RemoveUnreachableTarget(uint32_t a_index)
+void ArrayEntry40Array::CombatState_RemoveUnreachableTarget(uint32_t auiIndex)
 {
 	if (base.size == 1) {
 		if (allocator.data)
 			base.size = 0;
 	} else {
-		base.MoveItems(allocator.data, a_index, a_index + 1, base.size - a_index - 1, sizeof(ArrayEntry40));
+		base.MoveItems(allocator.data, auiIndex, auiIndex + 1, base.size - auiIndex - 1, sizeof(ArrayEntry40));
 		--base.size;
 	}
 }
@@ -1341,9 +1341,9 @@ class FrameValueArgument;
 void CombatFlagsT_int_SaveGame(void* value, FrameValueArgument* argument);   // works on the frame's value at +4
 
 // src: the function's name is not known. Passes the current frame's +4 value and the third argument to CombatFlagsT_int_SaveGame.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatUnreachableTargetAddedEvent(void* owner, FrameValueStack* stack, FrameValueArgument* argument)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatUnreachableTargetAddedEvent(void* owner, FrameValueStack* apThread, FrameValueArgument* apSaveGameBuffer)
 {
-    CombatFlagsT_int_SaveGame(stack->Stack_pBuffer + (static_cast<uint64_t>(stack->uiStackPosition) + 4), argument);
+    CombatFlagsT_int_SaveGame(apThread->Stack_pBuffer + (static_cast<uint64_t>(apThread->uiStackPosition) + 4), apSaveGameBuffer);
 }
 
 // @f4 0x141181fc0  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -1393,9 +1393,9 @@ struct LookupSource
 void CombatBehaviorCheckUnreachableTarget_SaveGame(void* element, void* arg);
 
 // Resolves the source's element and forwards it.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCheckUnreachableTarget(void* unused, LookupSource* source, void* arg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCheckUnreachableTarget(void* unused, LookupSource* apThread, void* apSaveGameBuffer)
 {
-    CombatBehaviorCheckUnreachableTarget_SaveGame(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition, arg);
+    CombatBehaviorCheckUnreachableTarget_SaveGame(static_cast<char*>(apThread->Stack_pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x141181fe0  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -1411,9 +1411,9 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocation(v
 // @f4 0x141182000  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocationLargeActor(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocationLargeActor(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition));
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition));
 }
 
 // @f4 0x141182020  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -1522,20 +1522,20 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc_2(SetTable* table, SetEntry* apTable, uint32_t auiHashValue, const SetEntry* apEntry)
 {
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+    SetEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
     if (!phead->next) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    SetEntry* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    SetEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = phead->next;
@@ -1601,22 +1601,22 @@ void CombatPathingGoalPolicyReturnToCombatArea_Setup(layout::CombatPathingGoalPo
 {
     self->pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
     CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(self), apSearch->spRequest.pPtr);
-    layout::CombatNavmeshSearch* value4 = reinterpret_cast<layout::CombatNavmeshSearch*>(self->pSearch);
-    layout::CombatPathBuilder* builder = reinterpret_cast<layout::CombatPathBuilder*>(value4->pBuilder);
+    layout::CombatNavmeshSearch* search = reinterpret_cast<layout::CombatNavmeshSearch*>(self->pSearch);
+    layout::CombatPathBuilder* builder = reinterpret_cast<layout::CombatPathBuilder*>(search->pBuilder);
     builder->spSolution.pPtr->bRequestGoalUnused = true;
 }
 
 // @f4 0x141184210  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatUnreachableTargetAddedEvent {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorWaitForEvent<CombatUnreachableTargetAddedEvent const >) in the given frame.
 void CombatBehaviorWaitForEventBase_Update_CombatUnreachableTargetAddedEvent(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatUnreachableTargetAddedEvent const >>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatUnreachableTargetAddedEvent(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<CombatUnreachableTargetAddedEvent const >>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatUnreachableTargetAddedEvent(BehaviorThread* apThread)
 {
@@ -1626,15 +1626,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatUnreachable
 
 // @f4 0x141184220  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCheckUnreachableTarget {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorCheckUnreachableTarget) in the given frame.
 void CombatBehaviorCheckUnreachableTarget_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCheckUnreachableTarget(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCheckUnreachableTarget(BehaviorThread* apThread)
 {
@@ -1644,15 +1644,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChe
 
 // @f4 0x141184230  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorFindValidLocation) in the given frame.
 void CombatBehaviorFindValidLocation_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_Update(BehaviorThread* apThread)
 {
@@ -1686,15 +1686,15 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFindValidLocationOnNa
 
 // @f4 0x141184260  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorReturnToCombatArea) in the given frame.
 void CombatBehaviorReturnToCombatArea_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_Update(BehaviorThread* apThread)
 {

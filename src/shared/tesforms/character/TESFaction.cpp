@@ -65,10 +65,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESFaction_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESFaction_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -82,25 +82,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESFaction_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESFaction_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESFaction_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESFaction_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1405a4340  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESFaction_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESFaction_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -210,18 +210,18 @@ struct FACTION_RANK
 {
     uint64_t pFaction;             // 0x00
     uint8_t cRank;               // 0x08
-    void LoadFrom(ScrapStreamer* stream);
+    void LoadFrom(ScrapStreamer* arStreamer);
 };
 
-void FACTION_RANK::LoadFrom(ScrapStreamer* stream)
+void FACTION_RANK::LoadFrom(ScrapStreamer* arStreamer)
 {
     union { uint32_t whole; uint8_t b[4]; } u;
     u.whole = 0;
-    u.b[0] = *stream->pLoc++;
-    u.b[1] = *stream->pLoc++;
-    u.b[2] = *stream->pLoc++;
-    u.b[3] = *stream->pLoc++;
-    cRank = *stream->pLoc++;
+    u.b[0] = *arStreamer->pLoc++;
+    u.b[1] = *arStreamer->pLoc++;
+    u.b[2] = *arStreamer->pLoc++;
+    u.b[3] = *arStreamer->pLoc++;
+    cRank = *arStreamer->pLoc++;
     pFaction = u.whole;
 }
 
@@ -468,8 +468,8 @@ public:
     virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
     virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
-    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
     virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
     virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
@@ -591,7 +591,7 @@ bool TESFaction::Load(TESFile* apFile)
             }
             break;
         case 'DNBO':
-            LoadBounds(apFile);
+            LoadObjectBound(apFile);
             break;
         case 'ETBO':
         case 'LMBO':
@@ -724,7 +724,7 @@ bool TESFaction::Load(TESFile* apFile)
             }
             break;
         case 'NRTP':
-            LoadPattern(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case 'PCTS':
             TESForm_LoadSoundTagComponent(this, apFile);
@@ -877,11 +877,11 @@ struct SimpleListNode {
 
 // Only the entry list at +0xE0 is used here.
 struct EntryOwner {
-    const char* TESFaction_GetRankInsignia(uint32_t index);
+    const char* TESFaction_GetRankInsignia(uint32_t aiRank);
 };
 
 // Returns the name of the entry at the given index in the entry list, or null when it has none.
-const char* EntryOwner::TESFaction_GetRankInsignia(uint32_t index)
+const char* EntryOwner::TESFaction_GetRankInsignia(uint32_t aiRank)
 {
     uint32_t i = 0;
     NamedEntry* found = 0;
@@ -892,7 +892,7 @@ const char* EntryOwner::TESFaction_GetRankInsignia(uint32_t index)
             break;
         if (found)
             break;
-        if (i == index)
+        if (i == aiRank)
             found = node->item;
         ++i;
     }
@@ -982,7 +982,7 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void AddChange(unsigned int);
 	char pad08[0x50];
 	unsigned int data;
 	char pad5c[0xa0];
@@ -1008,12 +1008,12 @@ void TESFaction::SetPCAnEnemy(bool abVal, bool abClearCrime)
 	{
 	data &= 0xfffffff7;
 	}
-	V13(2);
+	AddChange(2);
 	if ((unsigned char)((unsigned char)abVal))
 	{
 	float daysPassedExact = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
 	fPCEnemyFlagTimeStamp = daysPassedExact * 24.0f;
-	V13(0x80000000);
+	AddChange(0x80000000);
 	}
 	else
 	{
@@ -1207,7 +1207,7 @@ public:
 	virtual void V10();
 	virtual void V11();
 	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void AddChange(unsigned int);
 	char pad08[0xe8];
 	unsigned int iMajorCrime;
 public:
@@ -1217,7 +1217,7 @@ public:
 void TESFaction::SetMajorCrime(int aiCount)
 {
 	iMajorCrime = (unsigned int)aiCount;
-	V13(0x80000000);
+	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_SetMajorCrime
 
@@ -1987,7 +1987,7 @@ struct TESFaction
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68(uint32_t flags);
+    virtual void AddChange(uint32_t flags);
 
     uint8_t unk08_pad[0xF8 - sizeof(void*)];
     uint32_t fResistArrestTimeStamp;
@@ -2000,7 +2000,7 @@ void TESFaction::SetUpResistArrestTimeStamp()
     uint32_t bits = *(uint32_t*)&value;
     fResistArrestTimeStamp = bits;
     ProcessLists_AlertGuardsToPlayerResistingArrest(BSTSingletonSDMBase_pinstanceS_ProcessLists, this);
-    unk68(0x80000000);
+    AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_SetUpResistArrestTimeStamp
 
@@ -2085,21 +2085,21 @@ public:
     virtual void Unk009();
     virtual void Unk00A();
     virtual void Unk00B();
-    virtual void Unk00C();    virtual void Notify(int32_t what); // 0x68
+    virtual void Unk00C();    virtual void AddChange(int32_t what); // 0x68
 
-    void TESFaction_SetFlag(uint32_t mask, bool set);
+    void TESFaction_SetFlag(uint32_t aiFlag, bool abVal);
 
     uint8_t  unk08[0x50];
     uint32_t flags; // 0x58
 };
 
-void TESFaction_SetFlag_Object::TESFaction_SetFlag(uint32_t mask, bool set)
+void TESFaction_SetFlag_Object::TESFaction_SetFlag(uint32_t aiFlag, bool abVal)
 {
-    if (set)
-        flags |= mask;
+    if (abVal)
+        flags |= aiFlag;
     else
-        flags &= ~mask;
-    Notify(2);
+        flags &= ~aiFlag;
+    AddChange(2);
 }
 
 // @f4 0x1405a61f0  shared/tesforms/character/TESFaction.cpp:108
@@ -3678,12 +3678,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESFaction()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESFaction
 
 // @f4 0x142b6e280
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

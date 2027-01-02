@@ -28,9 +28,9 @@
 
 // @f4 0x140669d20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSFaceGenBinaryFile_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSFaceGenBinaryFile_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -42,9 +42,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenBinaryFile_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, key->aeNewPriority);
+bool BSFaceGenBinaryFile_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -107,18 +107,18 @@ struct Ref {
     volatile long refCount;
 };
 
-extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(Cls* self, Cls* other)
+extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(Cls* self, Cls* apFileName)
 {
     bool bresult = false;
     void* local = nullptr;
     void* ptr;
-    if (other->unk18 >= 0x10) {
-        ptr = *reinterpret_cast<void**>(other);
+    if (apFileName->unk18 >= 0x10) {
+        ptr = *reinterpret_cast<void**>(apFileName);
     } else {
-        ptr = other;
+        ptr = apFileName;
     }
     if (BSResource_GetOrCreateStream(ptr, &local, 0, 0) == BSResource::EC_NONE) {
-        bresult = BSResourceFaceGenBinaryFile_openForRead_BSTSmartPointer(self, other, &local);
+        bresult = BSResourceFaceGenBinaryFile_openForRead_BSTSmartPointer(self, apFileName, &local);
     }
     Ref* rc = static_cast<Ref*>(local);
     if (rc != nullptr) {
@@ -215,9 +215,9 @@ public:
     virtual void writeHeader();
     virtual bool readHeader(void* buffer, uint32_t a, uint32_t b);
     virtual void write();
-    virtual bool Read(void* buffer, uint32_t flag, uint32_t size);
+    virtual bool read(void* buffer, uint32_t flag, uint32_t size);
     virtual void seek();
-    virtual void Fail();
+    virtual void close();
 
     char fileName[0x50 - 0x8];   // 0x08
     BSResourceNiBinaryStream* pStream;       // 0x50
@@ -227,7 +227,7 @@ bool BSResourceFaceGenBinaryFile::readHeader(void* apData, uint32_t auiSize, uin
 {
     if (pStream)
     {
-        bool bresult = Read(apData, 1, auiSize * auiNum);
+        bool bresult = read(apData, 1, auiSize * auiNum);
         if (!bresult)
         {
             std_basic_string_char s;
@@ -236,7 +236,7 @@ bool BSResourceFaceGenBinaryFile::readHeader(void* apData, uint32_t auiSize, uin
             s._Bx[0] = bresult;
             std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&s, fileName, 0, (uint64_t)-1);
             futSetLastError(FUTERR_FILE_CORRUPT, &s);
-            Fail();
+            close();
         }
         return bresult;
     }
@@ -325,9 +325,9 @@ extern "C" int32_t BSResourceFaceGenBinaryFile_GetFileSize(TargetStruct* self)
 
 // @f4 0x14066a3c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSFaceGenBinaryFile_lambda_0a8b590b_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSFaceGenBinaryFile_lambda_0a8b590b_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -436,11 +436,11 @@ bool std_basic_string_char::std_operator_ne(const char* _Right) const
 // @f4 0x14066a5e0  VC/xutility:2485
 extern "C" void* imp_memmove;
 
-extern "C" void* std_Move_char_char_BSFaceGenBinaryFile(void* dst, void* src, void* end)
+extern "C" void* std_Move_char_char_BSFaceGenBinaryFile(void* _First, void* _Last, void* _Dest)
 {
-    size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
-    void* result = reinterpret_cast<uint8_t*>(end) + count;
-    memmove(end, dst, count);
+    size_t count = reinterpret_cast<uint8_t*>(_Last) - reinterpret_cast<uint8_t*>(_First);
+    void* result = reinterpret_cast<uint8_t*>(_Dest) + count;
+    memmove(_Dest, _First, count);
     return result;
 }
 
@@ -458,22 +458,22 @@ extern "C" void* std_Move_char_char_Scalar_ptr_iterator_tag(void* _First, void* 
 }   // namespace ns_std_Move_char_char_Scalar_ptr_iterator_tag
 
 // @f4 0x14066a6b0  VC/vector:1557
-void* std_vector_char_std_allocator_char_Umove_char(void* unused, char* first, char* last, char* dest)
+void* std_vector_char_std_allocator_char_Umove_char(void* unused, char* _First, char* _Last, char* _Ptr)
 {
-    size_t n = last - first;
-    return (char*)memmove(dest, first, n) + n;
+    size_t n = _Last - _First;
+    return (char*)memmove(_Ptr, _First, n) + n;
 }
 
 // @f4 0x14066a720  VC/xmemory:458
-char* std_Uninit_move_char_char_char(const char* begin, const char* end, char* destination) {
-    size_t _Count = end - begin;
-    return (char*)memmove(destination, begin, _Count) + _Count;
+char* std_Uninit_move_char_char_char(const char* _First, const char* _Last, char* _Dest) {
+    size_t _Count = _Last - _First;
+    return (char*)memmove(_Dest, _First, _Count) + _Count;
 }
 
 // @f4 0x14066a790  VC/xmemory:471
-char* std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char(const char* begin, const char* end, char* destination) {
-    size_t count = end - begin;
-    return (char*)memmove(destination, begin, count) + count;
+char* std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char(const char* _First, const char* _Last, char* _Dest) {
+    size_t count = _Last - _First;
+    return (char*)memmove(_Dest, _First, count) + count;
 }
 
 // @f4 0x14066a8b0  VC/xstring:733
@@ -506,7 +506,7 @@ std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_
 // @f4 0x14066a8f0  VC/vector:720
 struct ByteVector
 {
-    ByteVector* std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile(const ByteVector* other);
+    ByteVector* std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile(const ByteVector* _Right);
     bool std_vector_char_std_allocator_char_Buy(uint64_t count) throw();
 
     char* _Myfirst;        // 0x00
@@ -530,14 +530,14 @@ static char* UninitializedCopy(ConstIterator src, ConstIterator srcEnd, char* de
     return dest;
 }
 
-ByteVector* ByteVector::std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile(const ByteVector* other)
+ByteVector* ByteVector::std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile(const ByteVector* _Right)
 {
     _Myfirst = 0;
     _Mylast = 0;
     _Myend = 0;
-    if (std_vector_char_std_allocator_char_Buy(other->_Mylast - other->_Myfirst))
+    if (std_vector_char_std_allocator_char_Buy(_Right->_Mylast - _Right->_Myfirst))
     {
-        _Mylast = UninitializedCopy(ConstIterator(other->_Myfirst), ConstIterator(other->_Mylast), _Myfirst);
+        _Mylast = UninitializedCopy(ConstIterator(_Right->_Myfirst), ConstIterator(_Right->_Mylast), _Myfirst);
     }
     return this;
 }
@@ -746,22 +746,22 @@ struct NiBinaryStream : ObjectInterface
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-bool BSFaceGenUtils_Read(NiBinaryStream& object, void* source, uint32_t size, uint32_t count)
+bool BSFaceGenUtils_Read(NiBinaryStream& arStream, void* apData, uint32_t auiSize, uint32_t auiNum)
 {
-    uint32_t itoRead = size * count;
+    uint32_t itoRead = auiSize * auiNum;
     uint64_t added;
     uint64_t compared;
-    if (size == 1 || size == 2 || size == 4)
+    if (auiSize == 1 || auiSize == 2 || auiSize == 4)
     {
-        added = object.DoRead(source, itoRead);
+        added = arStream.DoRead(apData, itoRead);
         compared = added;
     }
     else
     {
-        added = object.DoRead(source, itoRead);
+        added = arStream.DoRead(apData, itoRead);
         compared = (uint32_t)added;
     }
-    object.m_uiAbsoluteCurrentPos += added;
+    arStream.m_uiAbsoluteCurrentPos += added;
     return itoRead == (uint32_t)compared;
 }
 
@@ -826,7 +826,7 @@ struct char_Vector {
     size_t _Unused_capacity() const { return _Myend - _Mylast; }
     size_t capacity() const { return _Myend - _Myfirst; }
 
-    void _Reserve(size_t count);
+    void _Reserve(size_t _Count);
     // Grows by half, or at least to count.  src: modding community (Buffout 4 PDB)
     size_t _Grow_to(size_t count) const
     {
@@ -845,12 +845,12 @@ struct char_Vector {
 };
 
 // Makes room for count more elements, growing the block exponentially.  src: modding community (Buffout 4 PDB)
-void char_Vector::_Reserve(size_t count)
+void char_Vector::_Reserve(size_t _Count)
 {
-    if (_Unused_capacity() < count) {
-        if (max_size() - size() < count)
+    if (_Unused_capacity() < _Count) {
+        if (max_size() - size() < _Count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_char_std_allocator_char_Reallocate_BSFaceGenBinaryFile(_Grow_to(size() + count));
+        std_vector_char_std_allocator_char_Reallocate_BSFaceGenBinaryFile(_Grow_to(size() + _Count));
     }
 }
 

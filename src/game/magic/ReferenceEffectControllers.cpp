@@ -53,10 +53,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* ReferenceEffectControllers_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* ReferenceEffectControllers_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -70,25 +70,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool ReferenceEffectControllers_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool ReferenceEffectControllers_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::ReferenceEffectControllers_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::ReferenceEffectControllers_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140c7ce80  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ReferenceEffectControllers_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ReferenceEffectControllers_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -186,13 +186,13 @@ void ReferenceEffectController_SwitchAttachedRoot(ReferenceEffectController* obj
 namespace ns_ReferenceEffectController_GetSourcePosition {
 extern char NiPoint3_ZERO;
 
-class BGSProcedureRangeExecState
+class ReferenceEffectController
 {
 public:
     const void* ReferenceEffectController_GetSourcePosition() const;
 };
 
-const void* BGSProcedureRangeExecState::ReferenceEffectController_GetSourcePosition() const
+const void* ReferenceEffectController::ReferenceEffectController_GetSourcePosition() const
 {
     return &NiPoint3_ZERO;
 }
@@ -626,13 +626,13 @@ void ReferenceEffectController_SetWindPoint(ReferenceEffectController* object)
 namespace ns_ReferenceEffectController_GetWindPoint {
 extern char NiPoint3_ZERO;
 
-class BGSProcedureRangeExecState
+class ReferenceEffectController
 {
 public:
     const void* ReferenceEffectController_GetWindPoint() const;
 };
 
-const void* BGSProcedureRangeExecState::ReferenceEffectController_GetWindPoint() const
+const void* ReferenceEffectController::ReferenceEffectController_GetWindPoint() const
 {
     return &NiPoint3_ZERO;
 }
@@ -983,16 +983,16 @@ struct OwnedCameraEffect {
 extern void BGSSaveGameBuffer_ExpandBuffer(CameraEffectSaveBuffer*, unsigned int);
 extern void OwnedController_SaveGame(OwnedCameraEffect*, CameraEffectSaveBuffer*);
 
-void OwnedCameraEffectController_SaveGame(OwnedCameraEffect* effect, CameraEffectSaveBuffer* buffer)
+void OwnedCameraEffectController_SaveGame(OwnedCameraEffect* effect, CameraEffectSaveBuffer* apSaveGameBuffer)
 {
     const unsigned char state = effect->bInheritRotation;
-    const unsigned int next = buffer->iBufferPosition + 1;
-    if (next > buffer->iBufferSize)
-        BGSSaveGameBuffer_ExpandBuffer(buffer, next);
+    const unsigned int next = apSaveGameBuffer->iBufferPosition + 1;
+    if (next > apSaveGameBuffer->iBufferSize)
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, next);
 
-    buffer->Buffer[buffer->iBufferPosition] = state;
-    buffer->iBufferPosition = next;
-    OwnedController_SaveGame(effect, buffer);
+    apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = state;
+    apSaveGameBuffer->iBufferPosition = next;
+    OwnedController_SaveGame(effect, apSaveGameBuffer);
 }
 
 // @f4 0x140c7d700  game/magic/ReferenceEffectControllers.cpp:271
@@ -2474,7 +2474,7 @@ void* SkyEffectController_GetAttachRoot()
 }
 
 // @f4 0x140c7e2c0  game/ai/AIProcess.h:1380
-void* ReferenceEffectControllers_lambda_4378a6d9_ctor(void** self, void* value) { *self = value; return self; }
+void* ReferenceEffectControllers_lambda_4378a6d9_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140c7e2d0  game/ai/AIProcess.h:1380
 namespace ns_ReferenceEffectControllers_lambda_4378a6d9_operator_call {

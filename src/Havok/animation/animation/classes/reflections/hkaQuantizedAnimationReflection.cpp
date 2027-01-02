@@ -18,14 +18,14 @@ extern void* hkaQuantizedAnimation_vftable;
 
 void hkaQuantizedAnimation_handleEndian(void* object);
 
-void finishLoadedObjecthkaQuantizedAnimation(void* object, int flags)
+void finishLoadedObjecthkaQuantizedAnimation(void* object, int finishing)
 {
     if (!object)
         return;
 
     *(void**)object = &hkaQuantizedAnimation_vftable;
 
-    if (flags != 0)
+    if (finishing != 0)
         hkaQuantizedAnimation_handleEndian(object);
 }
 
@@ -83,14 +83,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkaQuantizedAnimation_operator_delete(GameObject* object, uint64_t index)
+void hkaQuantizedAnimation_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141e13ad0

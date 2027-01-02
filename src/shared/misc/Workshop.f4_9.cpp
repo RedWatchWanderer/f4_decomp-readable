@@ -84,7 +84,7 @@ struct NEW_REFR_DATA {
         , bUnk6D(false)
     {}
 
-    virtual void HandleExterior();
+    virtual void HandlePre3D();  // original: HandlePre3D(TESObjectREFR &)
 
     NiPoint3 kLocation;             // 0x08
     NiPoint3 kDirection;                // 0x14

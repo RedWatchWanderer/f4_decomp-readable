@@ -1805,16 +1805,16 @@ struct Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool_Struct {
     uint32_t count;
 };
 
-extern "C" uint32_t Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool(Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool_Struct* self, uint8_t* value, uint32_t start)
+extern "C" uint32_t Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool(Find_bool_ArrayEqualFunctor_bool_bool_BSScrapArrayAllocator_bool_Struct* arArray, uint8_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = self->count;
+    uint32_t isize = arArray->count;
     uint32_t idx = 0xFFFFFFFF;
-    for (uint32_t i = start; i < isize; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize; ++i) {
         if (idx != 0xFFFFFFFF) {
             break;
         }
-        uint8_t* data = self->data;
-        uint8_t v = *value;
+        uint8_t* data = arArray->data;
+        uint8_t v = *arValue;
         if (data[i] == v) {
             idx = i;
         }
@@ -2763,15 +2763,15 @@ struct Factory
     char pad00[8];
     PathBuilderBSPathingRequest inner;       // 0x08
 
-    bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(BSPathingRequest** request, HeapPath** path);
+    bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(BSPathingRequest** aspRequest, HeapPath** aspRetSolution);
 };
 
-bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(BSPathingRequest** request, HeapPath** aspRetSolution)
+bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingRequest(BSPathingRequest** aspRequest, HeapPath** aspRetSolution)
 {
     bool bret;
-    if (*request && (*request)->GetType() == BSPathingRequest_GetClassType())
+    if (*aspRequest && (*aspRequest)->GetType() == BSPathingRequest_GetClassType())
     {
-        BSPathingRequest* object = *request;
+        BSPathingRequest* object = *aspRequest;
         BSPathingRequest* temp = object;
         if (object)
             _InterlockedIncrement(&object->uiRefCount);
@@ -3329,17 +3329,17 @@ template bool BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSNavmes
 template bool BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>>::TableBase::QContainsKeyImpl(const unsigned int&) const;
 
 // @f4 0x142529ed0  bscore/BSTArray.inl:1040
-void BSTArray_Remove_BSPathBuilder(void* self, uint32_t index, uint32_t count)
+void BSTArray_Remove_BSPathBuilder(void* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
     BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    if (count == base->size) {
+    if (aiHowMany == base->size) {
         if (*reinterpret_cast<void**>(raw + 0x8) != nullptr) {
             base->size = 0;
         }
     } else {
-        base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, index + count, base->size - index - count, 0x10);
-        base->size -= count;
+        base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), aiIndex, aiIndex + aiHowMany, base->size - aiIndex - aiHowMany, 0x10);
+        base->size -= aiHowMany;
     }
 }
 

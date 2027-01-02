@@ -887,8 +887,8 @@ public:
     virtual void SetLimit(unsigned __int64 limit);
     virtual void AddRef();
     virtual void Release();
+    virtual void* Alloc(unsigned __int64 size, const void* info);
     virtual void* Alloc(unsigned __int64 size, unsigned __int64 align, const void* info);
-    virtual void* Alloc_2(unsigned __int64 size, const void* info);
     virtual void* Realloc(void* ptr, unsigned __int64 size);
     virtual void Free(void* ptr);
 };
@@ -932,7 +932,7 @@ Scaleform::Scaleform_StringDH_ctor_MemoryHeap_char_SF_String_2::Scaleform_String
         _InterlockedExchangeAdd(&Scaleform_String_NullData_RefCount, 1);
         pdesc = (StringDataDesc*)Scaleform_String_NullData;
     } else {
-        pdesc = (StringDataDesc*)pheap->Alloc_2(size + 16, nullptr);
+        pdesc = (StringDataDesc*)pheap->Alloc(size + 16, nullptr);
         pdesc->Data[size] = 0;
         pdesc->RefCount = 1;
         pdesc->Size = size;
@@ -1915,26 +1915,26 @@ namespace Scaleform
 extern uint8_t str_empty[];
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_operator_assign_SF_String(layout::StringBuffer* argument1,layout::StringBuffer* argument2)
+void Scaleform_StringBuffer_operator_assign_SF_String(layout::StringBuffer* argument1,layout::StringBuffer* src)
 {
-  argument1->pHeap = argument2->pHeap;
-  argument1->GrowSize = argument2->GrowSize;
-  Scaleform_StringBuffer_Resize((uint64_t)(argument1), argument2->Size);
+  argument1->pHeap = src->pHeap;
+  argument1->GrowSize = src->GrowSize;
+  Scaleform_StringBuffer_Resize((uint64_t)(argument1), src->Size);
   uint8_t *value1 = str_empty;
-  if ((uint8_t *)argument2->pData != nullptr) {
-    value1 = (uint8_t *)argument2->pData;
+  if ((uint8_t *)src->pData != nullptr) {
+    value1 = (uint8_t *)src->pData;
   }
-  memcpy((void *)(argument1->pData), (const void *)(value1), argument2->Size);
-  argument1->LengthIsSize = argument2->LengthIsSize;
+  memcpy((void *)(argument1->pData), (const void *)(value1), src->Size);
+  argument1->LengthIsSize = src->LengthIsSize;
 }
 
 // @f4 0x142123b10  Scaleform/kernel/SF_String.cpp:1001
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_operator_assign_String(layout::StringBuffer* argument1,uint64_t *argument2)
+void Scaleform_StringBuffer_operator_assign_String(layout::StringBuffer* argument1,uint64_t *src)
 {
-  Scaleform_StringBuffer_Resize((uint64_t)(argument1), *(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff);
-  memcpy((void *)(argument1->pData), (const void *)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff);
+  Scaleform_StringBuffer_Resize((uint64_t)(argument1), *(uint64_t *)(*src & 0xfffffffffffffffc) & 0x7fffffffffffffff);
+  memcpy((void *)(argument1->pData), (const void *)((int64_t)(*src & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*src & 0xfffffffffffffffc) & 0x7fffffffffffffff);
 }
 
 // @f4 0x142123b70  Scaleform/kernel/SF_String.cpp:985
@@ -1962,11 +1962,11 @@ extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_StringBuffer_operator_assign_wchar_t(layout::StringBuffer* argument1,uint8_t *argument2)
+void Scaleform_StringBuffer_operator_assign_wchar_t(layout::StringBuffer* argument1,uint8_t *pstr)
 {
   uint8_t *value2 = str_empty_69;
-  if (argument2 != nullptr) {
-    value2 = argument2;
+  if (pstr != nullptr) {
+    value2 = pstr;
   }
   uint64_t encodeStringSize = Scaleform_UTF8Util_GetEncodeStringSize((uint64_t)(value2), 0xffffffffffffffff);
   Scaleform_StringBuffer_Resize((uint64_t)(argument1), encodeStringSize);
@@ -1977,10 +1977,10 @@ void Scaleform_StringBuffer_operator_assign_wchar_t(layout::StringBuffer* argume
 void Scaleform_String_ctor_SF_String(void*, void*, void*);
 void Scaleform_String_operator_add_assign(void*, void*);
 
-void* Scaleform_String_operator_add_SF_String(void* apArg1, void* apArg2, void* apArg3)
+void* Scaleform_String_operator_add_SF_String(void* apArg1, void* apArg2, void* src)
 {
-    Scaleform_String_ctor_SF_String(apArg2, apArg1, apArg3);
-    Scaleform_String_operator_add_assign(apArg2, apArg3);
+    Scaleform_String_ctor_SF_String(apArg2, apArg1, src);
+    Scaleform_String_operator_add_assign(apArg2, src);
     return apArg2;
 }
 
@@ -1989,12 +1989,12 @@ extern uint8_t str_empty[];
 extern void Scaleform_String_ctor_SF_String(uint64_t, uint64_t);
 extern void Scaleform_String_AppendString_char(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_String_operator_add_char(uint64_t argument1,uint64_t argument2,uint8_t *argument3)
+uint64_t Scaleform_String_operator_add_char(uint64_t argument1,uint64_t argument2,uint8_t *str)
 {
   Scaleform_String_ctor_SF_String(argument2, argument1);
   uint8_t *value1 = str_empty;
-  if (argument3 != nullptr) {
-    value1 = argument3;
+  if (str != nullptr) {
+    value1 = str;
   }
   Scaleform_String_AppendString_char(argument2, (uint64_t)(value1), 0xffffffffffffffff);
   return argument2;
@@ -3715,7 +3715,7 @@ struct StringDataPtr {
 };
 }
 
-Scaleform::StringDataPtr* Scaleform_StringDataPtr_GetNextToken(const Scaleform::StringDataPtr* input, Scaleform::StringDataPtr* result, uint8_t searchChar)
+Scaleform::StringDataPtr* Scaleform_StringDataPtr_GetNextToken(const Scaleform::StringDataPtr* input, Scaleform::StringDataPtr* result, uint8_t separator)
 {
     uint64_t index = 0;
     const uint8_t* data = input->pStr;
@@ -3726,7 +3726,7 @@ Scaleform::StringDataPtr* Scaleform_StringDataPtr_GetNextToken(const Scaleform::
             uint8_t ch = *(const uint8_t*)((uintptr_t)index + (uintptr_t)data);
             if (ch == 0)
                 break;
-            if (ch == searchChar)
+            if (ch == separator)
                 break;
             ++index;
         } while (index < length);

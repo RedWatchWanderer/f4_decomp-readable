@@ -81,13 +81,13 @@ struct NiPSysModifierActiveCtlr {
 
 bool NiTimeController_DontDoUpdate(void* self, float value);
 
-void NiPSysModifierBoolCtlr_Update(NiPSysModifierActiveCtlr* self, NiUpdateData* arg)
+void NiPSysModifierBoolCtlr_Update(NiPSysModifierActiveCtlr* self, NiUpdateData* UpdateData)
 {
     unsigned char active = (self->m_uFlags >> 5) & 1;
     if (active) {
         self->m_fScaledTime = NiInterpController_INVALID_TIME;
     } else {
-        if (NiTimeController_DontDoUpdate(self, arg->fTime)) {
+        if (NiTimeController_DontDoUpdate(self, UpdateData->fTime)) {
             void* obj = self->m_spInterpolator;
             if (!obj) return;
             void** vt = *reinterpret_cast<void***>(obj);

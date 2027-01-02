@@ -776,12 +776,12 @@ struct OwnedObjectArray
     uint32_t allocationFlags;
     uint32_t count;
 
-    void BSTArray_Clear_HUDFloatingQuestMarkers(bool releaseStorage);
+    void BSTArray_Clear_HUDFloatingQuestMarkers(bool abFreeMemory);
 };
 
 void BSTArrayHeapAllocator_Deallocate(OwnedObjectArray* array);
 
-void OwnedObjectArray::BSTArray_Clear_HUDFloatingQuestMarkers(bool releaseStorage)
+void OwnedObjectArray::BSTArray_Clear_HUDFloatingQuestMarkers(bool abFreeMemory)
 {
     OwnedObject** entry = entries;
     if (entry)
@@ -797,7 +797,7 @@ void OwnedObjectArray::BSTArray_Clear_HUDFloatingQuestMarkers(bool releaseStorag
             while (--remaining);
         }
 
-        if (releaseStorage)
+        if (abFreeMemory)
         {
             BSTArrayHeapAllocator_Deallocate(this);
         }
@@ -938,12 +938,12 @@ void init_bhkConvert_vHk2BSScaleSC_HUDFloatingQuestMarkers()
 }
 
 // @f4 0x142bc8d10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

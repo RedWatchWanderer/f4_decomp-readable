@@ -85,7 +85,7 @@ class TlsAllocator {
 public:
     virtual void unk00();
     virtual void blockAlloc();
-    virtual void Free(void* block, uint32_t size);
+    virtual void blockFree(void* block, uint32_t size);
 };
 
 class hkMemoryAllocator {
@@ -141,7 +141,7 @@ hkbAttachmentManager::~hkbAttachmentManager()
     if (critical != 0) {
         DeleteCriticalSection(critical);
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->allocator->Free(critical, 0x28);
+        tls->allocator->blockFree(critical, 0x28);
     }
 
     hkReferencedObject* tok = m_physicsInterface;
@@ -468,7 +468,6 @@ public:
     virtual void setRigidBodyTransformImpl(hkReferencedObject* rigidBody, const hkQsTransformf& transform) const = 0;
     virtual void getRigidBodyTransformImpl(hkReferencedObject* rigidBody, hkQsTransformf& transform) const = 0;
 };
-class hkbCharacterSetup;
 struct hkbSceneCharacters
 {
 	struct SceneCharacterInfo;
@@ -1126,7 +1125,7 @@ hkbAttachmentInstance* hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentI
 }   // namespace ns_hkbAttachmentInstance_scalar_deleting_dtor
 
 // @f4 0x1418c8c00  Havok/common/base/container/array/hkarray.inl:169
-// addr: 0x141505ed0
+// addr: 0x1418c8c00
 // src: reasoned name
 
 class Allocator {
@@ -1138,14 +1137,14 @@ public:
     virtual void bufFree(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, Allocator* alloc)
 {
     int32_t count = buffer->m_capacityAndFlags;
     buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->bufFree(buffer->m_data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
     buffer->m_data = 0;
     buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

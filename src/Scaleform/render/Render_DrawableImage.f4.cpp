@@ -557,8 +557,8 @@ namespace Scaleform
             virtual void AddRef();
             virtual void Release();
             virtual void vf18();
-            virtual ImageFormat GetFormat() const;
-            virtual Size<unsigned long> GetSize() const;
+            virtual ImageFormat GetFormat() const = 0;
+            virtual Size<unsigned long> GetSize() const = 0;
         };
 
         class Image : public ImageBase

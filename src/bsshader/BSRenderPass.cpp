@@ -159,19 +159,19 @@ struct BSRenderPass
     uint8_t ucExtraParam;
     uint8_t ucLODMode;
     uint8_t bFirstPerson;
-    void Set(uint64_t source, uint64_t value, uint64_t data, uint32_t flags, uint8_t count, BSLight** lights);
+    void Set(uint64_t apShader, uint64_t apShaderProperty, uint64_t apGeometry, uint32_t auiPassEnum, uint8_t ausNumLights, BSLight** appSceneLights);
 };
 
 void BSRenderPass_SetLights(BSRenderPass* object, uint8_t count, BSLight** lights);
 
-void BSRenderPass::Set(uint64_t source, uint64_t value, uint64_t data, uint32_t flags, uint8_t count, BSLight** lights)
+void BSRenderPass::Set(uint64_t apShader, uint64_t apShaderProperty, uint64_t apGeometry, uint32_t auiPassEnum, uint8_t ausNumLights, BSLight** appSceneLights)
 {
-    pShader = source;
-    pShaderProperty = value;
-    uiPassEnum = flags;
-    pGeometry = data;
+    pShader = apShader;
+    pShaderProperty = apShaderProperty;
+    uiPassEnum = auiPassEnum;
+    pGeometry = apGeometry;
     eAccumulationHint = 0;
-    BSRenderPass_SetLights(this, count, lights);
+    BSRenderPass_SetLights(this, ausNumLights, appSceneLights);
     ucExtraParam = 0;
     ucLODMode = 3;
     bFirstPerson = 0;
@@ -304,7 +304,7 @@ class __declspec(novtable) BSSmallBlockAllocatorUtil_UserPoolBase_ctor_
 {
 public:
     BSSmallBlockAllocatorUtil_UserPoolBase_ctor_(void* manager, uint32_t size, uint32_t count) throw();
-    virtual void Dummy() = 0;
+    virtual ~BSSmallBlockAllocatorUtil_UserPoolBase_ctor_() throw();
     char pad[0x30];
     uint32_t extra;
 };
@@ -317,10 +317,8 @@ namespace BSSmallBlockAllocatorUtil
     public:
         TLockingUserPool(void* manager, uint32_t count) throw()
             : BSSmallBlockAllocatorUtil_UserPoolBase_ctor_(manager, N, count) { extra = 0; }
-        virtual void Dummy();
+        virtual ~TLockingUserPool() {}
     };
-    template <int N, class A, class L>
-    void TLockingUserPool<N, A, L>::Dummy() {}
 }
 
 typedef BSSmallBlockAllocatorUtil::TLockingUserPool<0x58, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock> Pool58;

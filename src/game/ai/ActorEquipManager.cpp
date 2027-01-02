@@ -1385,29 +1385,29 @@ void Actor_SetSelectedSpell(unsigned __int64, unsigned int, Type2_0*);
 unsigned __int64 TESObjectREFR_GetHandle(unsigned __int64, void*);
 void SendUIMessage_SendInventoryUpdateMessage(unsigned __int64, Type2_0*);
 
-void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, BGSObjectInstanceT_TESBoundObject* aObject, ObjectEquipParams* arParams)
+void ActorEquipManager_DoEquip(void*, unsigned __int64 apEquipper, BGSObjectInstanceT_TESBoundObject* aObject, ObjectEquipParams* arParams)
 {
 	Local10 kLocal10;
-	if (auiArg1)
+	if (apEquipper)
 	{
 	if (arParams->bQueueEquip)
 	{
-	Actor_QueueEquipObject(auiArg1, aObject->pObject, arParams);
+	Actor_QueueEquipObject(apEquipper, aObject->pObject, arParams);
 	}
 	else
 	{
-	Actor_EquipObject(auiArg1, aObject, arParams);
+	Actor_EquipObject(apEquipper, aObject, arParams);
 	}
 	if (aObject->pObject->cFormType == 0x1a)
 	{
 	if (arParams->pEquipSlot)
 	{
-	unsigned int esource = Actor_GetMagicCastingSource_BGSEquipSlot(auiArg1, arParams->pEquipSlot);
-	Actor_SetSelectedSpell(auiArg1, esource, aObject->pObject);
+	unsigned int esource = Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, arParams->pEquipSlot);
+	Actor_SetSelectedSpell(apEquipper, esource, aObject->pObject);
 	}
 	}
 	Type2_0* v1 = aObject->pObject;
-	unsigned __int64 handle = TESObjectREFR_GetHandle(auiArg1, &kLocal10);
+	unsigned __int64 handle = TESObjectREFR_GetHandle(apEquipper, &kLocal10);
 	SendUIMessage_SendInventoryUpdateMessage(handle, v1);
 	}
 	TBO_InstanceData* instanceData = aObject->spInstanceData;
@@ -1488,10 +1488,10 @@ bool ActorEquipManager_lambda_6bb8fcea_operator_call(unsigned int* apValue, layo
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorEquipManager_lambda_657411ee_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool ActorEquipManager_lambda_657411ee_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -2304,10 +2304,10 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator::BSTArray_EquippedItem_BSScrapAr
 int BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_55d3c39f(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_55d3c39f(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -3704,12 +3704,12 @@ void init_bhkConvert_vHk2BSScaleSC_ActorEquipManager()
 }
 
 // @f4 0x142bdf020
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

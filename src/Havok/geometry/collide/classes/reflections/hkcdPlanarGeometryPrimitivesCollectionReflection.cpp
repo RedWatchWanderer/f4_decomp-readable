@@ -68,7 +68,7 @@ Object* hkcdPlanarGeometryPrimitives_Collection_28_ctor(Object* apArg1)
 
 // @f4 0x141de99a0
 namespace ns_hkcdPlanarGeometryPrimitives_Collection_28_dtor {
-// addr: 0x1415d86a0
+// addr: 0x141de99a0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
 class hkMemoryAllocator {

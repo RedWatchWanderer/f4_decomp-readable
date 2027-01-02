@@ -3525,7 +3525,7 @@ extern uint32_t Main_iSceneIsComplex;
 extern void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_uint(RefArray* arr, uint32_t index, uint32_t count);
 extern void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Remove(RefArray* arr, uint32_t index, uint32_t count);
 
-void BSTArray_ConditionalRemove_lambda_5101354c(RefArray* arr, void*, bool removeFast) {
+void BSTArray_ConditionalRemove_lambda_5101354c(RefArray* arr, void*, bool abRemoveFast) {
     RefIterator it = arr->begin();
     while (Scaleform_Render_TGA_TGAFileImageSource_GetMipmapCount() && it != arr->end()) {
         if (*it && (((void* (*)(ObjectRef*))(*it)->vtable[0x460 / 8])(*it) != 0 || (*it)->flag == 1) && (*it)->cell) {
@@ -3535,7 +3535,7 @@ void BSTArray_ConditionalRemove_lambda_5101354c(RefArray* arr, void*, bool remov
             ++it;
         } else {
             uint32_t index = (uint32_t)(it.ptr - arr->pBuffer);
-            if (removeFast) {
+            if (abRemoveFast) {
                 BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_uint(arr, index, 1);
                 if (arr->empty()) {
                     it.ptr = 0;

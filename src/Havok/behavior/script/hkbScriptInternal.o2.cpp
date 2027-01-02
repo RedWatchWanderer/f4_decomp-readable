@@ -169,7 +169,7 @@ namespace hkbInternal
             {
             public:
                 int m_breakList;
-                int m_hasUpvalue;
+                int m_hasUpvals;
                 int m_isBreakable;
                 unsigned short m_numActVars;
             };
@@ -199,7 +199,7 @@ namespace hkbInternal
             int upval = 0;
             while (i.get() && !i.get()->m_isBreakable)
             {
-                upval |= i.get()->m_hasUpvalue;
+                upval |= i.get()->m_hasUpvals;
                 i.prev();
             }
             BlockState* bl = i.get();
@@ -2558,17 +2558,17 @@ void hkbInternal_hks_CodeGenerator_resolveTypeDecoration(void* self, void* arg, 
 void hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal_2(void* self, void* name, void* value);
 void hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(void* self, void* arg, int a3, int a4, void* value);
 
-void hkbInternal_hks_CodeGenerator_onForNumericIteratorTyped(void* self, void* arg, void* value)
+void hkbInternal_hks_CodeGenerator_onForNumericIteratorTyped(void* self, void* name, void* typestr)
 {
     int index = -1;
     uint64_t outValue;
-    hkbInternal_hks_CodeGenerator_resolveTypeDecoration(self, value, &index, &outValue);
+    hkbInternal_hks_CodeGenerator_resolveTypeDecoration(self, typestr, &index, &outValue);
 
     int idx = index;
     if ((uint32_t)(idx + 1) > 1 && idx != 3)
         hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal_2(self, "Only 'number' is allowed as a type for numeric FOR iterator. Got '%s'", reinterpret_cast<void**>(hkbInternal_hks_s_compilerTypeName_2)[idx]);
 
-    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(self, arg, 3, idx, (void*)outValue);
+    hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(self, name, 3, idx, (void*)outValue);
 }
 
 // @f4 0x141a25c20  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator_struct.cpp:830
@@ -4165,7 +4165,7 @@ protected:
     unsigned int appendCode(unsigned int code, unsigned int position);
 
 protected:
-    unsigned int appendCodeAsBx(unsigned int a, int b, int c);
+    unsigned int appendCodeAsBx(unsigned int op, int a, int sBx);
 };
 
 unsigned int CodeGenerator::appendCodeAsBx(unsigned int op, int a, int sBx)
@@ -6102,13 +6102,13 @@ void hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(void*, 
 void hkbInternal_hks_CodeGenerator_freeExpressionTemporary(void*, void*);
 void hkbInternal_hks_CodeGenerator_transformJumpyToRegister(void*, void*, unsigned int);
 
-void hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister(void* apArg1, void* apArg2)
+void hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister(void* apArg1, void* exp)
 {
-    hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(apArg1, apArg2);
-    hkbInternal_hks_CodeGenerator_freeExpressionTemporary(apArg1, apArg2);
+    hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(apArg1, exp);
+    hkbInternal_hks_CodeGenerator_freeExpressionTemporary(apArg1, exp);
     unsigned int result = hkbInternal_hks_CodeGenerator_growStack(apArg1, 1);
     unsigned int index = result - 1;
-    hkbInternal_hks_CodeGenerator_transformJumpyToRegister(apArg1, apArg2, index);
+    hkbInternal_hks_CodeGenerator_transformJumpyToRegister(apArg1, exp, index);
 }
 
 // @f4 0x141a285d0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:2742
@@ -6352,14 +6352,14 @@ int hkbInternal_hks_CodeGenerator_hasJumps(void* self, void* arg);
 void hkbInternal_hks_CodeGenerator_fixExpressionToAnyRegister(void* self, void* arg);
 void hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(void* self, void* arg);
 
-void hkbInternal_hks_CodeGenerator_resolveExpressionToValue(void* self, void* arg)
+void hkbInternal_hks_CodeGenerator_resolveExpressionToValue(void* self, void* exp)
 {
-    if (hkbInternal_hks_CodeGenerator_hasJumps(self, arg))
+    if (hkbInternal_hks_CodeGenerator_hasJumps(self, exp))
     {
-        hkbInternal_hks_CodeGenerator_fixExpressionToAnyRegister(self, arg);
+        hkbInternal_hks_CodeGenerator_fixExpressionToAnyRegister(self, exp);
         return;
     }
-    hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(self, arg);
+    hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(self, exp);
 }
 
 // @f4 0x141a288d0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:2620
@@ -11078,10 +11078,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x141a2c140
-Preprocessor::Preprocessor(lua_State* L, CompilerParseAcceptor* acceptor, const HksCompilerSettings* settings, CompilerStateInterface* stateInterface)
+Preprocessor::Preprocessor(lua_State* L, CompilerParseAcceptor* nextStage, const HksCompilerSettings* settings, CompilerStateInterface* stateInterface)
     : m_state(L)
     , m_stateInterface(stateInterface)
-    , m_nextAcceptor(acceptor)
+    , m_nextAcceptor(nextStage)
     , m_stateProxy(L, stateInterface)
     , stripList()
     , m_statements(L) {
@@ -12968,25 +12968,25 @@ extern double (*imp_strtod)(const char* str, char** endptr);
 extern unsigned long (*imp_strtoul)(const char* str, char** endptr, int base);
 extern int (*imp_isspace)(int ch);
 
-int hkbInternal_hks_stringToNumber(const char* text, size_t length, float* out)
+int hkbInternal_hks_stringToNumber(const char* strptr, size_t len, float* out)
 {
     char* end;
-    double value = imp_strtod(text, &end);
+    double value = imp_strtod(strptr, &end);
     *out = (float)value;
 
-    if (text == end)
+    if (strptr == end)
         return 0;
 
     char c = *end;
     if (!((uint8_t)(c - 0x58) & 0xdf)) {
-        unsigned long hex = imp_strtoul(text, &end, 16);
+        unsigned long hex = imp_strtoul(strptr, &end, 16);
         *out = (float)(uint32_t)hex;
     }
 
     while (imp_isspace((uint8_t)*end))
         ++end;
 
-    return text + length == end;
+    return strptr + len == end;
 }
 
 // @f4 0x141a2dbc0  Havok/script/vm/virtualmachine/utils.cpp:138
@@ -13005,7 +13005,7 @@ namespace hkbInternal
             HKS_ALLOC_CLOSURE = 4
         };
 
-        void* getMemoryNoSweep(lua_State* L, unsigned __int64 size, AllocTypes type);
+        void* getMemory(lua_State* L, unsigned __int64 size, AllocTypes type);
 
         // A compiled function prototype (only the fields read here).
         struct Method
@@ -13045,7 +13045,7 @@ namespace hkbInternal
         HksClosure* createHksClosure(lua_State* s, Method* method, HashTable* globals)
         {
             const unsigned int numUpvals = method->num_upvals;
-            HksClosure* closure = static_cast<HksClosure*>(getMemoryNoSweep(s, offsetof(HksClosure, m_upvalues) + numUpvals * sizeof(UpValue*), HKS_ALLOC_CLOSURE));
+            HksClosure* closure = static_cast<HksClosure*>(getMemory(s, offsetof(HksClosure, m_upvalues) + numUpvals * sizeof(UpValue*), HKS_ALLOC_CLOSURE));
             closure->m_method = method;
             closure->m_mayHaveUpvalues = 0;
             closure->m_env = globals;
@@ -14078,7 +14078,7 @@ struct BytecodeReader {
     Method* getReadMethod();
 };
 
-void* getMemoryNoSweep(lua_State* L, size_t size, AllocTypes type);
+void* getMemory(lua_State* L, size_t size, AllocTypes type);
 HksClosure* createHksClosure(lua_State* L, Method* method, HashTable* env);
 } // namespace hks
 
@@ -14134,7 +14134,7 @@ void BytecodeLoaderFuncInner(lua_State* s, BytecodeLoaderArgs* arg, int /*__form
 
     void** upvalues = closure->m_upvalues;
     do {
-        hks::Upval* up = (hks::Upval*)getMemoryNoSweep(s, sizeof(hks::Upval), hks::ALLOC_UPVALUE);
+        hks::Upval* up = (hks::Upval*)getMemory(s, sizeof(hks::Upval), hks::ALLOC_UPVALUE);
         memset(&up->data, 0, sizeof(up->data));
         if (s->m_global->m_collector_m_phase == 1)
             up->flags |= 1;
@@ -18589,10 +18589,10 @@ void Serializer::unpersistNext() {
 // @f4 0x141a32790  Havok/script/vm/virtualmachine/serialization/Serializer.cpp:145
 void hkbInternal_hks_Serializer_unpersistNil(layout::hks_Serializer* self)
 {
-  layout::hkbInternal_lua_State* value1 = self->m_state;
-  layout::hkbInternal_HksObject* value2 = value1->m_apistack.top;
+  layout::hkbInternal_lua_State* state = self->m_state;
+  layout::hkbInternal_HksObject* value2 = state->m_apistack.top;
   value2->t = 0;
-  value1->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<uint32_t*>(value2) + 4);
+  state->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<uint32_t*>(value2) + 4);
 }
 
 // @f4 0x141a327b0  Havok/script/vm/virtualmachine/serialization/Serializer.cpp:150
@@ -19577,7 +19577,7 @@ inline void *hksi_lua_touserdata(lua_State *L, int idx) {
 }
 namespace hks {
 enum AllocTypes {};
-extern void *getMemoryNoSweep(lua_State *, size_t, AllocTypes);
+extern void *getMemory(lua_State *, size_t, AllocTypes);
 class Serializer {
   lua_State *m_state;
   void *m_reader;
@@ -19612,7 +19612,7 @@ UpValue *Serializer::unpersistUpValue(HksClosure *cl, int upvalueIndex,
   switch (tag) {
   case 18: {
     up = static_cast<UpValue *>(
-        getMemoryNoSweep(m_state, sizeof(UpValue), static_cast<AllocTypes>(::hkbInternal::hks::Alloc_Upvalue)));
+        getMemory(m_state, sizeof(UpValue), static_cast<AllocTypes>(::hkbInternal::hks::Alloc_Upvalue)));
     up->m_storage.t = 0;
     up->loc = &up->m_storage;
     up->m_next = 0;
@@ -21368,11 +21368,11 @@ void hkbInternal_hks_Serializer_persistUpValue(Serializer* context, UpValue* arg
 
 void hkbInternal_hks_Serializer_write(void* self, const void* data, unsigned __int64 size);
 
-void hkbInternal_hks_Serializer_persistReference(void* self, unsigned __int64 value)
+void hkbInternal_hks_Serializer_persistReference(void* self, unsigned __int64 reference)
 {
     int tag = 14;
     hkbInternal_hks_Serializer_write(self, &tag, 4);
-    hkbInternal_hks_Serializer_write(self, &value, 8);
+    hkbInternal_hks_Serializer_write(self, &reference, 8);
 }
 
 // @f4 0x141a343d0  Havok/script/vm/virtualmachine/serialization/Serializer.cpp:648
@@ -25022,9 +25022,9 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_State(void* s
 void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Table(void* self);
 void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Userdata(void* self);
 
-void hkbInternal_hks_Visitor_visit_children_ResumeData_Entry(void* self, int* mode)
+void hkbInternal_hks_Visitor_visit_children_ResumeData_Entry(void* self, int* obj)
 {
-    switch (*mode)
+    switch (*obj)
     {
     case 5:  hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Table(self); break;
     case 7:  hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Userdata(self); break;
@@ -26137,9 +26137,9 @@ namespace hkbInternal
 // @f4 0x141a36680  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:36
 void hkbInternal_hks_HeapVisualizer_write(void*, const char*, void*, void*);
 
-void hkbInternal_hks_HeapVisualizer_print_object_start(void* apArg1, void* apArg2, void* apArg3)
+void hkbInternal_hks_HeapVisualizer_print_object_start(void* apArg1, void* obj, void* name)
 {
-    hkbInternal_hks_HeapVisualizer_write(apArg1, "\011<object address=\"%p\" type=\"%s\" >\012", apArg2, apArg3);
+    hkbInternal_hks_HeapVisualizer_write(apArg1, "\011<object address=\"%p\" type=\"%s\" >\012", obj, name);
 }
 
 // @f4 0x141a366a0  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:41
@@ -26157,9 +26157,9 @@ void hkbInternal_hks_HeapVisualizer_print_field_link(void* context, int f, void*
 // @f4 0x141a366e0  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:47
 void hkbInternal_hks_HeapVisualizer_write(void*, const char*, void*, void*);
 
-void hkbInternal_hks_HeapVisualizer_print_link(void* apArg1, void* apArg2, void* apArg3)
+void hkbInternal_hks_HeapVisualizer_print_link(void* apArg1, void* to, void* label)
 {
-    hkbInternal_hks_HeapVisualizer_write(apArg1, "\011\011<link destination=\"%p\" label=\"%s\" />\012", apArg2, apArg3);
+    hkbInternal_hks_HeapVisualizer_write(apArg1, "\011\011<link destination=\"%p\" label=\"%s\" />\012", to, label);
 }
 
 // @f4 0x141a36700  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:53
@@ -26177,9 +26177,9 @@ void hkbInternal_hks_HeapVisualizer_print_label(uint64_t self,uint64_t str)
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_print_label
 
 // @f4 0x141a36740  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:30
-bool hkbInternal_hks_heavy(const uint32_t& value)
+bool hkbInternal_hks_heavy(const uint32_t& object)
 {
-    uint32_t masked = value & 0xf;
+    uint32_t masked = object & 0xf;
     if (masked - 4 <= 6 || masked == 0xc)
         return true;
     return false;
@@ -26474,7 +26474,7 @@ uint32_t hkbInternal_hks_log2ceil(uint32_t value)
 }
 
 // @f4 0x141a36e40  Havok/script/vm/virtualmachine/kstable/table.cpp:250
-int hkbInternal_hks_HASH_INTEGER(int a, int b) { return a & b; }
+int hkbInternal_hks_HASH_INTEGER(int mask, int i) { return mask & i; }
 
 // @f4 0x141a36e50  Havok/script/vm/virtualmachine/kstable/table.cpp:255
 namespace ns_hkbInternal_hks_HASH_NUMBER {
@@ -26506,9 +26506,9 @@ uint32_t hkbInternal_hks_GENERIC_HASH(uint32_t mask, uint64_t key)
 }   // namespace ns_hkbInternal_hks_GENERIC_HASH
 
 // @f4 0x141a36e80  Havok/script/vm/virtualmachine/kstable/table.cpp:273
-uint64_t hkbInternal_hks_STRING_HASH(uint64_t mask, uint64_t value)
+uint64_t hkbInternal_hks_STRING_HASH(uint64_t mask, uint64_t key)
 {
-    return (((value >> 3) ^ value) >> 5 ^ value) & mask;
+    return (((key >> 3) ^ key) >> 5 ^ key) & mask;
 }
 
 // @f4 0x141a36ea0  Havok/script/vm/virtualmachine/kstable/table.cpp:279
@@ -28121,10 +28121,10 @@ uint32_t hkbInternal_hks_base_load(lua_State* state)
 void hkbInternal_hksL_checktable(void*, int);
 void hkbInternal_vm_intern_next(void*);
 
-void hkbInternal_hks_base_next(void* apArg1)
+void hkbInternal_hks_base_next(void* s)
 {
-    hkbInternal_hksL_checktable(apArg1, 1);
-    hkbInternal_vm_intern_next(apArg1);
+    hkbInternal_hksL_checktable(s, 1);
+    hkbInternal_vm_intern_next(s);
 }
 
 // @f4 0x141a37fd0  Havok/script/vm/virtualmachine/lib/lib-base.cpp:445
@@ -29116,21 +29116,21 @@ struct lua_State
 };
 }
 
-int hkbInternal_hks_coroutine_running(hkbInternal::lua_State* self)
+int hkbInternal_hks_coroutine_running(hkbInternal::lua_State* s)
 {
-    StackEntry* entry = self->m_apistack_top;
-    entry->v = self;
+    StackEntry* entry = s->m_apistack_top;
+    entry->v = s;
     entry->t = 8;
-    Node200* node = self->m_global;
+    Node200* node = s->m_global;
     int eq = 0;
-    eq = (node->m_root == self);
+    eq = (node->m_root == s);
     StackEntry* next = entry + 1;
-    self->m_apistack_top = next;
+    s->m_apistack_top = next;
     if (eq)
     {
         entry = next - 1;
         entry->t = 0;
-        self->m_apistack_top = entry + 1;
+        s->m_apistack_top = entry + 1;
     }
     return 1;
 }
@@ -29145,9 +29145,9 @@ struct ThreadState
     uint32_t m_status;
 };
 
-const char* hkbInternal_hks_threadGetStatus(const void* self, ThreadState* thread)
+const char* hkbInternal_hks_threadGetStatus(const void* s, ThreadState* thread)
 {
-    if (self == thread)
+    if (s == thread)
         return "running";
 
     switch (thread->m_status)

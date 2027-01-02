@@ -155,7 +155,7 @@ extern bool bGamepadEnable_G_uValue_str;   // whether gamepad input is allowed
 // src: RTTI (slot 1 of BSPCGamepadDeviceHandler's vtable). Copies the enabled flag
 // and user index to the device, resets the handler (slot 14) unless it is enabled with a user and input is allowed,
 // and polls a connected device with the frame time.
-void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float time)
+void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float afPollDelta)
 {
     if (handler->pCurrentPCGamePadDelegate) {
         handler->pCurrentPCGamePadDelegate->bConnected = handler->bConnected;
@@ -165,7 +165,7 @@ void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float 
         handler->FindConnectedGamepadID();
     }
     if (handler->pCurrentPCGamePadDelegate && handler->pCurrentPCGamePadDelegate->IsConnected() && bGamepadEnable_G_uValue_str) {
-        handler->pCurrentPCGamePadDelegate->Poll(time);
+        handler->pCurrentPCGamePadDelegate->Poll(afPollDelta);
     }
 }
 
@@ -331,7 +331,7 @@ struct BSPCGamepadDeviceDelegate {
     virtual void SetVibration();
     virtual void SetDirectionRepeatRates();
     virtual void RestoreDirectionRepeatRates();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0x48
+    virtual void SetDeviceLight(Arg* arg) = 0;  // vtable +0x48
 };
 
 // src: PDB 1.10.155 (name)
@@ -346,7 +346,7 @@ struct BSPCGamepadDeviceHandler {
 void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDeviceLight(Arg* aiColorA)
 {
     if (pCurrentPCGamePadDelegate)
-        pCurrentPCGamePadDelegate->Handle(aiColorA);
+        pCurrentPCGamePadDelegate->SetDeviceLight(aiColorA);
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_SetDeviceLight
 
@@ -556,7 +556,7 @@ BSPCGamepadDevice* BSPCGamepadDevice_scalar_deleting_dtor(BSPCGamepadDevice* sel
 // src: RTTI (??_7BSInputDevice@@6B@ vtable reference in the target).
 // The input device base object; only the fields the initializer touches are named.
 struct BSInputDevice {
-    virtual void vfunc();
+    virtual void vfunc() = 0;
     void* unk08;
     void* unk10;
     void* field18;

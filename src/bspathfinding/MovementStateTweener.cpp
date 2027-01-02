@@ -438,8 +438,8 @@ class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void RegisterInterface(const BSFixedString& arInterfaceName, IMovementInterface* apInterface) = 0;
+    virtual IMovementInterface* GetInterface(const BSFixedString& arInterfaceName) = 0;
     virtual const IMovementInterface* GetInterface(const BSFixedString& arInterfaceName) const = 0;
-    virtual IMovementInterface* GetMutableInterface(const BSFixedString& arInterfaceName) = 0;
 };
 
 // The movement state as the tweener reads it: GetRotation is a plain member function, DoGetEulerAngles is vtable slot 4
@@ -516,7 +516,7 @@ void MovementStateTweener::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
 {
     if (pRegisterInterface) {
         const IMovementQueryTweener* pqueryTweener = static_cast<const IMovementQueryTweener*>(
-            pRegisterInterface->GetMutableInterface(IMovementQueryTweener_TypeString));
+            pRegisterInterface->GetInterface(IMovementQueryTweener_TypeString));
         if (pqueryTweener) {
             NiMatrix3 actorRot;
             pMovementState->GetRotation(actorRot);
@@ -925,7 +925,7 @@ namespace ns_MovementStateTransformOverride_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
-// src: RTTI (IMovementState, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (MovementStateTransformOverride, vtable slot 0 is its scalar deleting destructor)
 class IMovementState
 {
 public:

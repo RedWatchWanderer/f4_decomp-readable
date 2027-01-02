@@ -20,9 +20,6 @@
 // @f4 0x1406c1b60  shared/ai/BGSProcedureAcquire.cpp:89
 namespace ns_BGSProcedureAcquire_InitExecState {
 
-
-
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -43,7 +40,6 @@ class BSPointerHandleManagerInterface
 public:
      __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
 };
-
 
 class TESQuest;
 class BGSProcessParams
@@ -212,7 +208,6 @@ class VTablePad<Base, 0> : public Base
 {
 };
 
-
 template <class T>
 class NiPointer
 {
@@ -228,7 +223,6 @@ class BSUntypedPointerHandle
 public:
     uint32_t iBits;
 };
-
 
 template <class T, class ManagerT>
 class BSPointerHandleManagerInterface
@@ -278,7 +272,7 @@ public:
 class ActorState : public VTablePad<ActorStateBase, 35>
 {
 public:
-    virtual uint32_t GetSitSleepState() const;
+    virtual uint32_t DoGetSitSleepState() const;
 };
 
 class Actor : public VTablePad<TESObjectREFR, 56>
@@ -384,7 +378,7 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
         return;
     }
 
-    uint32_t esitSleepState = ractor->actorState.GetSitSleepState();
+    uint32_t esitSleepState = ractor->actorState.DoGetSitSleepState();
     if (esitSleepState != 3 && esitSleepState != 7)
     {
         switch (rexecState.eAcquireType)
@@ -447,7 +441,6 @@ class PackageTarget;
 class BGSProcessParams;
 class IAITarget;
 
-
 class TESObjectREFR
 {
 public:
@@ -465,7 +458,6 @@ public:
     BSUntypedPointerHandle() : m_handle(0) {}
     uint32_t m_handle;
 };
-
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle, TESObjectREFR*& arOut) throw();
 
@@ -576,7 +568,6 @@ class PackageTarget
 public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRef(AITargetContext& arContext) const throw();
 };
-
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& arCRC, BSFixedString aKey, uint32_t aInit) throw();
 
@@ -711,53 +702,3 @@ void BGSProcedureAcquire::SubProcessActivate(BGSProcessContext& arContext) const
         SubProcedureComplete(arContext, activateContext.bNodeSucceeded);
 }
 }   // namespace ns_BGSProcedureAcquire_SubProcessActivate
-
-// @f4 0x1406c36c0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureAcquire : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureAcquire();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Create()
-{
-    return new BGSProcedureAcquire();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Create

@@ -111,13 +111,13 @@ struct AllocationTagScope
     }
 };
 
-void* AccumulatingValueModifierEffect_Instantiate(void* owner, void* value, void* extra)
+void* AccumulatingValueModifierEffect_Instantiate(void* apCaster, void* apSpell, void* apEffect)
 {
     AllocationTagScope scope(0x5c);
 
     void* memory = operator new(0xb8);
     if (memory) {
-        memory = AccumulatingValueModifierEffect_ctor(memory, owner, value, extra);
+        memory = AccumulatingValueModifierEffect_ctor(memory, apCaster, apSpell, apEffect);
     }
 
     return memory;
@@ -344,7 +344,7 @@ public:
     virtual float GetBaseActorValue(const ActorValueInfo& arInfo);                                   // 18
     virtual void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);                     // 20
     virtual void ModBaseActorValue(const ActorValueInfo& arInfo, float afDelta);                     // 28
-    virtual void RestoreActorValue(ACTOR_VALUE_MODIFIER eModifier, const ActorValueInfo& arInfo, float afDelta);  // 30
+    virtual void ModActorValue(ACTOR_VALUE_MODIFIER eModifier, const ActorValueInfo& arInfo, float afDelta);  // 30
     virtual float GetModifier(ACTOR_VALUE_MODIFIER eModifier, const ActorValueInfo& arInfo);         // 38
 };
 
@@ -441,7 +441,7 @@ void AccumulatingValueModifierEffect::Finish()
                 float fdamage = ptargetActor->GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue);
                 if (fdamage > 0.0f)
                 {
-                    ptargetActor->RestoreActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue, -(fdamage + 1.0f));
+                    ptargetActor->ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *actorValue, -(fdamage + 1.0f));
                 }
             }
 

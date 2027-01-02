@@ -115,7 +115,7 @@ extern unsigned char pDebugTextList_0_fY[];
 extern unsigned char pDebugTextList_at_18[];
 extern unsigned char DebugText_GetDebugText_data[];
 
-__int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
+__int64 DebugText_GetDebugText(__int64 obj, float afX, float afY, int aiJustify)
 {
     __int64 ptr;
     __int64 cursor;
@@ -132,7 +132,7 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
         do {
             ptr2 = *(__int64*)*(__int64*)cursor;
             DebugTextData* pDebugTextData = reinterpret_cast<DebugTextData*>(ptr2);
-            if (x == pDebugTextData->fX && afY == pDebugTextData->fY && pDebugTextData->iJustify == (int)(unsigned int)value) {
+            if (afX == pDebugTextData->fX && afY == pDebugTextData->fY && pDebugTextData->iJustify == (int)(unsigned int)aiJustify) {
                 value3 = *(__int64*)((char*)*(__int64*)*(__int64*)(ptr + (__int64)iprintItemCt * 8) + 0x18);
                 return value3 != 0 ? value3 : (__int64)"";
             }
@@ -142,7 +142,7 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
     }
     __int64 cursor2 = (__int64)pDebugTextList_0_fY;
     do {
-        if (x == *(float*)(cursor2 - 4) && afY == *(float*)cursor2 && *(int*)(cursor2 + 4) == (int)(unsigned int)value) {
+        if (afX == *(float*)(cursor2 - 4) && afY == *(float*)cursor2 && *(int*)(cursor2 + 4) == (int)(unsigned int)aiJustify) {
             value4 = (int)index;
             value5 = *(__int64*)((char*)(__int64)pDebugTextList_at_18 + (value4 + (value4 << 3)) * 8);
             return value5 != 0 ? value5 : (__int64)"";

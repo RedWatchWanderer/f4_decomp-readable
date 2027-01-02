@@ -492,7 +492,7 @@ class NiRefObject
 {
 public:
     virtual void unk00();
-    virtual void deleteThis();
+    virtual void DeleteThis();
     long m_uiRefCount;
 
     void addRef()
@@ -504,7 +504,7 @@ public:
     {
         long remaining = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
         if ((remaining & 0x3ff) == 0)
-            deleteThis();
+            DeleteThis();
     }
 };
 
@@ -2029,10 +2029,10 @@ public:
     virtual void UnknownVirtual458();
     virtual void UnknownVirtual460();
     virtual void UnknownVirtual468();
-    virtual bool IsInThirdPerson() const;     // name is a guess: picks the third person settings
+    virtual bool Is3rdPersonVisible() const;     // name is a guess: picks the third person settings
     virtual void UnknownVirtual478();
     virtual void UnknownVirtual480();
-    virtual TESRace* GetVisualRace() const;   // name is a guess: power armor race, else the base race
+    virtual TESRace* GetVisualsRace() const;   // name is a guess: power armor race, else the base race
 
     // meaning unknown
     uint64_t uiUnknown8, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28, uiUnknown30;
@@ -2129,7 +2129,7 @@ protected:
 // src: PC_PDB_2019 0x140ec1b40
 bool PlayerCharacter::DampenInput(float& arAcceleration, float& arDeceleration) const
 {
-    bool binThirdPersonC = IsInThirdPerson();
+    bool binThirdPersonC = Is3rdPersonVisible();
     if (!((binThirdPersonC && bDampenThirdPlayerControlsSC.uValue.b) || (!binThirdPersonC && bDampenFirstPlayerControlsSC.uValue.b)))
         return false;
 
@@ -2166,7 +2166,7 @@ bool PlayerCharacter::DampenInput(float& arAcceleration, float& arDeceleration) 
         dampenAccelerationTime = 0.1f;   // the game resets the acceleration time here as well
 
     float currentSpeedC = DoGetMovementSpeed();
-    TESRace* prace = GetVisualRace();
+    TESRace* prace = GetVisualsRace();
     BGSMovementType* pdefaultMoveType = prace ? prace->GetBaseMovementType(BGSMovementType::BASE_MOVE_DEFAULT) : 0;
     if (pdefaultMoveType)
     {
@@ -2277,7 +2277,7 @@ class ActorValue
 {
 public:
     char pad000[0xd8];
-    ActorValueInfo* pTutorialValue;  // d8, the value whose tutorial waits for a positive percentage
+    ActorValueInfo* pHEALTH;  // d8, the value whose tutorial waits for a positive percentage
 };
 
 
@@ -2299,7 +2299,7 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;    // TaskQueueInterfac
 
 bool HandleShowTutorialMenu(const ActorValueInfo& arInfo, float afPercentage, float afThreshold, DEFAULT_OBJECT aeMessage)
 {
-    if ((&arInfo != BSTSingletonImplicit<ActorValue>::QInstance().pTutorialValue || afPercentage > 0.0f) && afPercentage < afThreshold) {
+    if ((&arInfo != BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH || afPercentage > 0.0f) && afPercentage < afThreshold) {
         if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) {
             TutorialMenu::OpenTutorialMenu(aeMessage);
             return true;

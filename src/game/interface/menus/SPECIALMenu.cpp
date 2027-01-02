@@ -939,7 +939,7 @@ struct SPECIALMenu
 {
     uint8_t pad0[0x108];
     unsigned char hPerkSound[0x8]; // +0x108
-    void PlayPerkSound(void* apArg2);
+    void PlayPerkSound(void* astrSoundName);
 };
 
 struct Object2
@@ -954,9 +954,9 @@ void BSSoundHandle_Stop(void*);
 void* BSAudioManager_QInstance();
 void BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
-void SPECIALMenu::PlayPerkSound(void* apArg2)
+void SPECIALMenu::PlayPerkSound(void* astrSoundName)
 {
-    Object2* psndDesc = BGSAudio_GetSoundDescriptor_char(apArg2, apArg2);
+    Object2* psndDesc = BGSAudio_GetSoundDescriptor_char(astrSoundName, astrSoundName);
     BSSoundHandle_Stop(hPerkSound);
     if (psndDesc != 0)
     {
@@ -1132,11 +1132,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*,BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1706,12 +1706,12 @@ void init_bhkConvert_vHk2BSScaleSC_SPECIALMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SPECIALMenu
 
 // @f4 0x142bcfeb0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1787,11 +1787,11 @@ namespace ns_atexit_sSalesmanActorID {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1816,7 +1816,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 
@@ -1835,11 +1834,11 @@ namespace ns_atexit_sValidNameCharsFile {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -1864,7 +1863,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

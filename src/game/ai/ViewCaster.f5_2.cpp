@@ -632,7 +632,7 @@ class hknpAllHitsCollector : public hkBaseObject {
   public:
     virtual ~hknpAllHitsCollector() { Reset(); }
     void sortHits();
-    virtual void OnQuery();
+    virtual void reset();
     virtual void ResetHits();
     virtual void AddHit(const hknpCollisionResult&);
     virtual bool HasHits() const;
@@ -725,9 +725,9 @@ struct ShapeCast : CollisionQuery {
 class hknpClosestHitCollector {
   public:
     virtual void Destroy();
-    virtual void OnQuery();
-    virtual void ResetHits();
-    virtual void AddHit(const hknpCollisionResult&);
+    virtual void __first_virtual_table_function__();
+    virtual void reset();
+    virtual void addHit(const hknpCollisionResult&);
     __forceinline hknpClosestHitCollector() : hints(0), found(false) { threshold = g_vectorfConstants_34_m128_f32_0; }
     unsigned hints;
     __m128 threshold;

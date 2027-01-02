@@ -135,7 +135,7 @@ class IAIWorldLocation {
     virtual bool IsRefAt(const TESObjectREFR *apRef) const;
     virtual void unresolved_vfunc_6();
 
-    virtual const NiPoint3 &GetPosition() const;
+    virtual const NiPoint3 &GetLocationCoord() const;
     virtual TESObjectCELL *GetParentCell() const;
     virtual TESWorldSpace *GetWorldSpace() const;
     virtual void unresolved_vfunc_10();
@@ -312,7 +312,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
             if (!bArrived && !Actor_DidPathingFail(ractor)) {
                 NiPoint3 delta = NiPoint3_INFINITY_POINT3;
                 Actor_GetCurrentPathfindingGoal_NiPoint3(ractor, delta);
-                delta -= pWaitLocation->GetPosition();
+                delta -= pWaitLocation->GetLocationCoord();
                 bRepath = delta.Dot(delta) > 10000.0f;
             } else {
                 bRepath = pWaitLocation && !pWaitLocation->IsRefAt(ractor);
@@ -326,7 +326,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                     PathingRequestPtr sprequest(pMemory ? BSPathingRequest_ctor(pMemory) : 0);
                     Pathing *pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
                     GoalLocation targetLoc =
-                        pPathing->MakePathingLocation(pWaitLocation->GetPosition(), pWaitLocation->GetParentCell(),
+                        pPathing->MakePathingLocation(pWaitLocation->GetLocationCoord(), pWaitLocation->GetParentCell(),
                                                 pWaitLocation->GetWorldSpace());
                     Actor_BuildRequest_BSPathingLocation(ractor, sprequest, targetLoc, pWaitLocation->GetRadius(), 0, false);
                     unsigned char &clientData = sprequest->Goal.Location.uiClientData;

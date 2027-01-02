@@ -28,7 +28,7 @@ class BGSQueuedObjectDowngrade : public BGSQueuedTerrainUpdate
 public:
     BGSQueuedObjectDowngrade(BGSTerrainNode* apNode);
     virtual ~BGSQueuedObjectDowngrade();
-    virtual void Run();
+    virtual void QReady();
 
     BSResource_RHandleType NewBlock;   // 0x18
 };
@@ -199,7 +199,7 @@ public:
     virtual void Perform();
     virtual bool CheckValid();
     virtual void Cancel();
-    virtual int GetState();
+    virtual int QUpdateType();
 
     BGSTerrainNode* pNode;
     uint32_t eType;
@@ -263,7 +263,7 @@ bool BGSTerrainUpdateManager::RequestObjectExistence(BGSTerrainNode* apNode) {
     for (uint32_t i = 0; i < PendingUpdates.size; ++i) {
         BGSQueuedTerrainUpdate* pUpdate = PendingUpdates[i];
         if (pUpdate->eType == 2) {
-            if (pUpdate->GetState() == 0 || pUpdate->GetState() == 3) {
+            if (pUpdate->QUpdateType() == 0 || pUpdate->QUpdateType() == 3) {
                 if (pUpdate->pNode == apNode->pParent || pUpdate->pNode == apNode)
                     return true;
             } else if (pUpdate->pNode == apNode) {

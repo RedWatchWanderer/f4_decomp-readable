@@ -250,8 +250,8 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     float afDeceleration,
     float afDistanceToGoal,
     float afSpeedAtGoal,
-    bool flag1,
-    bool flag2,
+    bool abCheckFinalHeadingC,
+    bool abCheckFinalMovementRotationC,
     IdleResultMovementData& arResultData)
 {
     MovementSelectIdleUtils::SelectClosestIdleToMovementSelectionData filter;
@@ -259,8 +259,8 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     filter.rStateC = arStateC;
     filter.pPathFollowingInterfaceC = arPathFollowingInterfaceC;
     filter.fDistanceToGoalC = afDistanceToGoal;
-    filter.bCheckFinalHeadingC = flag1;
-    filter.bCheckFinalMovementRotationC = flag2;
+    filter.bCheckFinalHeadingC = abCheckFinalHeadingC;
+    filter.bCheckFinalMovementRotationC = abCheckFinalMovementRotationC;
 
     bool bres = arSelectIdleInterface.SelectIdle(arMovementDataC, &filter, &arResultData);
     if (bres)
@@ -494,7 +494,7 @@ void IdleResultMovementData_Write(IdleResultMovementData* object, BSPathingStrea
 
 // @f4 0x1424f4570  bspathfinding/MovementSelectIdleUtils.cpp:94
 struct BSPathingStreamRead {
-    virtual void Read(void* value);
+    virtual void DoRead(void* value);
     virtual void Unused1();
     virtual void Unused2();
     virtual void Unused3();
@@ -504,7 +504,7 @@ struct BSPathingStreamRead {
 // Reads the object's member at +0xD0 (the stream's first virtual function) and its value at +0xD8 (the fifth).
 void IdleResultMovementData_Read(char* object, BSPathingStreamRead& arStream)
 {
-    arStream.Read(object + 0xD0);
+    arStream.DoRead(object + 0xD0);
     arStream.ReadValue(object + 0xD8);
 }
 

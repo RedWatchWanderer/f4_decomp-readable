@@ -377,18 +377,18 @@ void* hkThreadPool::hkThreadPool_scalar_deleting_dtor(unsigned int auiFlags)
 // @f4 0x141db9700  bshavok/bhkMultithreadedSystem.cpp:158
 // Same code as 0x140390920 (matched). Original: bhkThreadPool::ProcessJobQueueFn
 extern void hkJobQueue_processAllJobs(void* context, bool flag);
-void bhkThreadPool_ProcessJobQueueFn(void* context)
+void bhkThreadPool_ProcessJobQueueFn(void* apData)
 {
-    hkJobQueue_processAllJobs(context, true);
+    hkJobQueue_processAllJobs(apData, true);
 }
 
 // @f4 0x141db9710  bshavok/bhkMultithreadedSystem.cpp:164
 class hkTaskQueue { public: enum WaitingMode : int; void processTasks(WaitingMode); };
 struct QueueOptions { hkTaskQueue* queue; hkTaskQueue::WaitingMode mode; };
 
-void bhkThreadPool_ProcessTaskQueueFn(const QueueOptions* options)
+void bhkThreadPool_ProcessTaskQueueFn(const QueueOptions* apData)
 {
-    options->queue->processTasks(options->mode);
+    apData->queue->processTasks(apData->mode);
 }
 
 // @f4 0x141db9720  bshavok/bhkMultithreadedSystem.cpp:243

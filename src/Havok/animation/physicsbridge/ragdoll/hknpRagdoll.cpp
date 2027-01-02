@@ -170,9 +170,9 @@ void hknpRagdoll_dtor(hknpRagdoll* apArg1)
 extern unsigned char hkQsTransformf_identityStorage[];
 void hknpRagdoll_getPoseWorldSpace_2(void*, void*, void*, int);
 
-void hknpRagdoll_getPoseWorldSpace(void* apArg1, void* apArg2)
+void hknpRagdoll_getPoseWorldSpace(void* apArg1, void* poseWorldSpaceOut)
 {
-    hknpRagdoll_getPoseWorldSpace_2(apArg1, apArg2, hkQsTransformf_identityStorage, 0);
+    hknpRagdoll_getPoseWorldSpace_2(apArg1, poseWorldSpaceOut, hkQsTransformf_identityStorage, 0);
 }
 
 // @f4 0x1418dc0e0  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.cpp:123
@@ -708,14 +708,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpRagdoll_operator_delete(GameObject* object, uint64_t index)
+void hknpRagdoll_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418dd410  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.h:34

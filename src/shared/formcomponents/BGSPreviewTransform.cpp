@@ -85,7 +85,7 @@ void BGSPreviewTransform_InitComponent(uint64_t self, uint64_t apForm)
 namespace ns_BGSPreviewTransform_CopyComponent_TESForm {
 struct BaseFormComponent {
     virtual void Initialize();
-    virtual uint32_t GetComponentType() const;
+    virtual uint32_t GetFormComponentType() const;
 };
 
 class BGSTransform;
@@ -97,8 +97,8 @@ struct BGSPreviewTransform : BaseFormComponent {
 void BGSPreviewTransform::BGSPreviewTransform_CopyComponent_TESForm(const BaseFormComponent* apCopyFC)
 {
     if (apCopyFC) {
-        const uint32_t sourceType = apCopyFC->GetComponentType();
-        if (sourceType == GetComponentType())
+        const uint32_t sourceType = apCopyFC->GetFormComponentType();
+        if (sourceType == GetFormComponentType())
             pTransform = static_cast<const BGSPreviewTransform*>(apCopyFC)->pTransform;
     }
 }

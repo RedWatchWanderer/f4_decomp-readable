@@ -117,7 +117,7 @@ void hkArray_hclBendLinkConstraintSetMx_Batch::ClearAndDeallocate() {
     int32_t cap = m_capacityAndFlags;
     m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x1c0);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (cap & 0x3fffffff) * 0x1c0);
         m_data = 0;
         m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
@@ -223,15 +223,15 @@ struct LargeElementArray
     int m_size;                  // 0x08
     int m_capacityAndFlags;      // 0x0c
 
-    void hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDeallocate(hkMemoryAllocator& allocator);
+    void hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDeallocate(hkMemoryAllocator& alloc);
 };
 
 // Empties the array and frees owned storage, leaving it with no buffer.
-void LargeElementArray::hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDeallocate(hkMemoryAllocator& allocator)
+void LargeElementArray::hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Batch));
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Batch));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }

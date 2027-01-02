@@ -213,11 +213,11 @@ struct RecordNode {
 };
 
 // Scaleform_Render_Primitive_EmitToHAL: forwards to the record visitor when the node is still live.
-extern "C" void* Scaleform_Render_Primitive_EmitToHAL(void* owner, void* context, RecordNode* node)
+extern "C" void* Scaleform_Render_Primitive_EmitToHAL(void* owner, void* item, RecordNode* node)
 {
     if (node->QueueEmitFilter != 0)
         return node;
-    return Scaleform_Render_Primitive_emitToHAL((char*)owner - 0x10, context, (char*)node + 0x48,
+    return Scaleform_Render_Primitive_emitToHAL((char*)owner - 0x10, item, (char*)node + 0x48,
                          (char*)node + 0x108, node->pHAL);
 }
 

@@ -176,7 +176,7 @@ struct AllocationContextScope
     }
 };
 
-void Console_SetTargetREFR(const layout::BSPointerHandle_TESObjectREFR* commandId)
+void Console_SetTargetREFR(const layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     AllocationContextScope scope;
     const bool initialized = Console_bCreated;
@@ -194,7 +194,7 @@ void Console_SetTargetREFR(const layout::BSPointerHandle_TESObjectREFR* commandI
     ConsoleMessage* storage = static_cast<ConsoleMessage*>(AllocateMessage(sizeof(ConsoleMessage)));
     ConsoleMessage* command = storage ? storage->Initialize() : 0;
     command->action = 1;
-    const uint32_t id = commandId->iBits;
+    const uint32_t id = ahRef->iBits;
     ConsoleMessage* message = command;
     command->commandId = id;
     MessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -2236,8 +2236,8 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridC
 
 // @f4 0x1412607e0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313 {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x1412607e0
+// src: Fallout4 PC_PDB_2019 0x1412607e0 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -2934,12 +2934,12 @@ void ConsoleHotkey_dtor(ConsoleHotkey* self)
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
         self->Command.pString = nullptr;
     }
-    char* value5 = self->Hotkey.pString;
-    if (value5 != 0) {
+    char* string = self->Hotkey.pString;
+    if (string != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(string, false);
         self->Hotkey.pString = nullptr;
     }
 }
@@ -2966,12 +2966,12 @@ void ConsoleMacro_dtor(ConsoleMacro* self)
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
         self->Text.pString = nullptr;
     }
-    char* value5 = self->Macro.pString;
-    if (value5 != 0) {
+    char* string = self->Macro.pString;
+    if (string != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(string, false);
         self->Macro.pString = nullptr;
     }
 }
@@ -3517,9 +3517,9 @@ void BSPathingLocationArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Destruc
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void*, const char*, void*);
 
-void ConsoleLogPrinter_Forward(void* apArg1, void* apArg2)
+void ConsoleLogPrinter_Forward(void* apArg1, void* apString)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "> %s", apArg2);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "> %s", apString);
 }
 
 // @f4 0x141262530  bscore/BSTArray.inl:481
@@ -4676,11 +4676,11 @@ namespace ns_atexit_rConsoleHistoryTextColor {
 class Setting;
 
 void SettingT_INISettingCollection_InitCollection();
-void Setting_dtor(Setting* setting);
 
 // The base of every game setting.  src: RTTI
 class Setting {
 public:
+    virtual ~Setting();
     virtual bool IsPrefSetting();
 
     void* value;
@@ -4705,7 +4705,6 @@ public:
     {
         SettingT_INISettingCollection_InitCollection();
         SettingT_INISettingCollection_pCollection->Remove(this);
-        Setting_dtor(this);
     }
 };
 

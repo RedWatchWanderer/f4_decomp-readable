@@ -302,7 +302,7 @@ public:
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.
 class ExtraDataList {
 public:
-    void RemoveActivateRefChild(TESObjectREFR* apRef);
+    void RemoveActivateRefChild(TESObjectREFR* apChild);
 
     uint64_t uiRefCount;     // 00
     BaseExtraList ExtraData;  // 08
@@ -310,9 +310,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x14008f260
-void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
+void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apChild)
 {
-    if (!apRef) {
+    if (!apChild) {
         return;
     }
     ScopedMemoryContext context(94);
@@ -323,7 +323,7 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
     }
     BSSimpleList<REF_ACTIVATE_DATA*>* pList = &pExtra->kChildren;
     BSSimpleList<REF_ACTIVATE_DATA*>* plist = pList;
-    const ObjectRefHandle hRef = apRef->GetHandle();
+    const ObjectRefHandle hRef = apChild->GetHandle();
     for (; plist; plist = plist->m_pkNext) {
         if (!plist->m_pkNext && !plist->m_item) {
             break;

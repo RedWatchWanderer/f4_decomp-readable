@@ -8065,7 +8065,7 @@ public:
   virtual ~IAnimationGraphManagerHolder();
   virtual bool NotifyAnimationGraphImpl(const BSFixedString &arEventName);
   virtual void EventSuccessfullyProcessed();
-  virtual void ModifyInitialAnimationState(bool abState);
+  virtual void ModifyInitialAnimationStateImpl(bool abState);
 
   bool NotifyAnimationGraph(const BSFixedString &arEventName) throw() {
     bool bResult = NotifyAnimationGraphImpl(arEventName);
@@ -8256,7 +8256,7 @@ extern TESIdleManager *BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 // src: PC_PDB_2019 0x140405c60
 void TESObjectREFR::PostAttach(bool abAnimCallback) {
   if (abAnimCallback) {
-    ModifyInitialAnimationState(false);
+    ModifyInitialAnimationStateImpl(false);
   }
   if (IsFurniture() &&
       HasKeyword(PowerArmor_GetFurnitureKeyword())) {
@@ -9615,7 +9615,7 @@ public:
         return pCell ? pCell->GetWorldSpace() : 0;
     }
 
-    bool BuildPathToTarget(TESObjectREFR* apTarget, TeleportPath* apPath, bool abAllowLockedDoors, bool abStraightLine);
+    bool BuildPathToTarget(TESObjectREFR* apTargetRef, TeleportPath* apOutResultPath, bool abIgnoreLocks, bool abUseStraightLinePathing);
 
     char pad1B[0xB8 - 0x1B];
     TESObjectCELL* pParentCell;  // B8
@@ -9687,19 +9687,19 @@ extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
 // src: PC_PDB_2019 0x14040c270
-bool TESObjectREFR::BuildPathToTarget(TESObjectREFR* apTarget, TeleportPath* apOutResultPath, bool abIgnoreLocks, bool abUseStraightLinePathing)
+bool TESObjectREFR::BuildPathToTarget(TESObjectREFR* apTargetRef, TeleportPath* apOutResultPath, bool abIgnoreLocks, bool abUseStraightLinePathing)
 {
-    if (!apTarget || !apTarget->GetParentSpace() || !apOutResultPath) {
+    if (!apTargetRef || !apTargetRef->GetParentSpace() || !apOutResultPath) {
         return false;
     }
     Actor* pthisActor = formType == 0x41 ? static_cast<Actor*>(this) : 0;
     BSPathingLocation refLoc(pthisActor ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pthisActor) : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(this));
-    BSPathingLocation targetLoc(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apTarget));
+    BSPathingLocation targetLoc(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apTargetRef));
     uint32_t uiActorHandle = (pthisActor ? pthisActor->GetActorHandle() : BSUntypedPointerHandle_21_5_hNull).uiHandle;
     PathingLockData refLockData(&uiActorHandle, true);
     apOutResultPath->Clear();
     bool bret;
-    if (abUseStraightLinePathing && TESObjectREFR_Util::ExistInSameSpace(this, apTarget, true)) {
+    if (abUseStraightLinePathing && TESObjectREFR_Util::ExistInSameSpace(this, apTargetRef, true)) {
         bret = BSTSingletonSDMBase_pinstanceS_Pathing->BuildLowStraightLinePath(refLoc, targetLoc, apOutResultPath);
     } else {
         bret = BSTSingletonSDMBase_pinstanceS_Pathing->BuildLowPath(refLoc, targetLoc, apOutResultPath, &refLockData,
@@ -11395,7 +11395,7 @@ public:
     virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData();
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void Notify(uint32_t flags);      // 0x68
+    virtual void AddChange(uint32_t flags);      // 0x68
 
     char pad[0x100 - 8];
     Registry* spExtraList;             // 0x100
@@ -11413,7 +11413,7 @@ uint8_t TESObjectREFR::TESObjectREFR_SetBoneCulled(void* arBoneNameC, bool abCul
         if (abCull)
         {
             ExtraDataList_AddCulledBone(spExtraList, arBoneNameC, &parentBone);
-            Notify(0x80000000);
+            AddChange(0x80000000);
         }
         else
             ExtraDataList_RemoveCulledBone(spExtraList, arBoneNameC);

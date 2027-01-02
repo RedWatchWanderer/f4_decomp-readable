@@ -418,10 +418,10 @@ struct hkRefPtrWithValues {
 };
 
 // description (ours): (copy-constructs count elements in place, as hkArrayUtil does)
-void hkArrayUtil_constructWithArray_Entry(hkRefPtrWithValues* destination, int count, const hkRefPtrWithValues* source)
+void hkArrayUtil_constructWithArray_Entry(hkRefPtrWithValues* destination, int count, const hkRefPtrWithValues* tcopy)
 {
     for (int i = 0; i < count; i++)
-        new (&destination[i]) hkRefPtrWithValues(source[i]);
+        new (&destination[i]) hkRefPtrWithValues(tcopy[i]);
 }
 
 // @f4 0x1414d7a20  Havok/common/base/container/array/hkArrayUtil.inl:66

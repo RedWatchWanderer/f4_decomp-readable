@@ -235,7 +235,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
-    virtual void LoadBoundData(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
     virtual void IsBoundObject();
@@ -356,7 +356,7 @@ bool TESShout::Load(TESFile* apFile)
     while (chunk) {
         switch (chunk) {
         case CHUNK_OBND:
-            LoadBoundData(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
@@ -991,9 +991,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESShout_lambda_21ca8bef_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, *key);
+bool TESShout_lambda_21ca8bef_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1075,10 +1075,10 @@ bool TESShout_lambda_dd80361e_helper_func_cdecl(ManagedObject* const& aHandle)
 int BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_30eb5cf8(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_30eb5cf8(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -1521,9 +1521,9 @@ bool PointerPair::TESShout_Variation_IsValid() const
 
 // @f4 0x1405597e0  shared/tesforms/gameplay/TESShout.h:124
 // src: PDB 1.10.155 name TESShout::QSpell; description (ours): reads a 64-bit slot from records spaced three slots apart after fourteen leading slots.
-unsigned __int64 TESShout_QSpell(const unsigned __int64* values, int index)
+unsigned __int64 TESShout_QSpell(const unsigned __int64* values, int aeVariant)
 {
-    return values[static_cast<__int64>(index) * 3 + 14];
+    return values[static_cast<__int64>(aeVariant) * 3 + 14];
 }
 
 // @f4 0x1429d2450  bsresource/bsresourcestreamer.h:162

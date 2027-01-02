@@ -1212,7 +1212,7 @@ public:
     virtual void SetWeaponMagicDrawn();
     virtual void SetWeaponState();
     virtual void DoSetSitSleepState();
-    virtual int GetSitSleepState() const;   // slot 36 (+0x120)
+    virtual int DoGetSitSleepState() const;   // slot 36 (+0x120)
 };
 
 class PlayerCharacter : public TESObjectREFR, public MagicTarget, public ActorState {
@@ -1225,7 +1225,7 @@ extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;      // Player
 // src: PC_PDB_2019 0x1412447c0
 void FirstPersonState::Set3rdPersonSittingValues()
 {
-    if (pPlayer->GetSitSleepState() == 3) {
+    if (pPlayer->DoGetSitSleepState() == 3) {
         PlayerCamera* pCamera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         if (pCamera->IsInThirdPerson()) {
             const float fRotation = pPlayer->GetHeading() + fSittingRotation;
@@ -1333,9 +1333,9 @@ bool FirstPersonState_lambda_810e3d2a_operator_call(unsigned int* apValue, layou
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool FirstPersonState_lambda_32235baf_operator_call(void*, void** handle)
+bool FirstPersonState_lambda_32235baf_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1461,9 +1461,9 @@ bool FirstPersonState_lambda_99b3be92_helper_func_cdecl(void* aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool FirstPersonState_lambda_739c6263_operator_call(void*, void** handle)
+bool FirstPersonState_lambda_739c6263_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 

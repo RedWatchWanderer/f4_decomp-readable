@@ -153,7 +153,7 @@ public:
 	virtual void write();
 	virtual void read();
 	virtual void seek();
-	virtual void Close();  // 50
+	virtual void close();  // 50
 
 	std_basic_string_char m_fname;  // 08
 	uint64_t   unk28;     // 28
@@ -169,7 +169,7 @@ bool FutBinaryFileC::Write(const void* data, uint32_t size, uint32_t num)
 		return false;
 	if (fwrite(data, size, num, fptr) != num) {
 		futSetLastError(FUTERR_FILE_WRITE_ERROR, m_fname);
-		Close();
+		close();
 		return false;
 	}
 	return true;
@@ -284,7 +284,7 @@ public:
 	virtual void write();
 	virtual void read();
 	virtual bool seek(long offset);
-	virtual void Close();
+	virtual void close();
 
 	std_basic_string_char m_fname;  // 0x08
 	uint64_t unk28;
@@ -301,7 +301,7 @@ bool FutBinaryFileC::seek(long offsetFromBeginning)
 		return false;
 	if (fseek(fptr, offsetFromBeginning, SEEK_SET) != 0) {
 		futSetLastError(FUTERR_FILE_SEEK_ERROR, m_fname);
-		Close();
+		close();
 		return false;
 	}
 	return true;

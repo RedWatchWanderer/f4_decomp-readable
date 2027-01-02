@@ -38,8 +38,8 @@ public:
   virtual void InitializeDataComponent();
   virtual void ClearDataComponent();
   virtual void InitComponent(TESForm*);
-  virtual void CopyComponent(BaseFormComponent*, TESForm*);
   virtual void CopyComponent(BaseFormComponent*);
+  virtual void CopyComponent(BaseFormComponent*, TESForm*);
   virtual void InitializeData();
   TESFileArray* SourceFiles;
   unsigned int iFormFlags, iFormID;
@@ -187,8 +187,8 @@ public:
   virtual void InitializeDataComponent();
   virtual void ClearDataComponent();
   virtual void InitComponent(TESForm*);
-  virtual void CopyComponent(BaseFormComponent*, TESForm*);
   virtual void CopyComponent(BaseFormComponent*);
+  virtual void CopyComponent(BaseFormComponent*, TESForm*);
   virtual void InitializeData();
   TESFileArray* SourceFiles;
   unsigned int iFormFlags, iFormID;
@@ -463,7 +463,7 @@ public:
     void DecRefCount() { handle.Release(); }
     char referenceData[0xd0];
     ExtraDataList* spExtraList;
-    void AddObjecttoContainer(TESBoundObject* object, BSTSmartPointer_ExtraDataList& extra, int count, TESObjectREFR* previous, int reason);
+    void AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer_ExtraDataList& aspExtra, int aicount, TESObjectREFR* apOldContainer, int reason);
 };
 class Actor : public TESObjectREFR {};
 template <class T>
@@ -574,12 +574,12 @@ inline void BSTSmartPointer_ExtraDataList::Release() {
 }
 
 // src: PC_PDB_2019
-void TESObjectREFR::AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer_ExtraDataList& extra, int aicount, TESObjectREFR* apOldContainer, int reason) {
-    if (extra.pPtr) {
-        if (ExtraDataList_GetOwner(extra.pPtr) && ExtraDataList_GetOwner(extra.pPtr) == TESObjectREFR_GetOwner(this))
-            ExtraDataList_RemoveOwnership(extra.pPtr);
+void TESObjectREFR::AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer_ExtraDataList& aspExtra, int aicount, TESObjectREFR* apOldContainer, int reason) {
+    if (aspExtra.pPtr) {
+        if (ExtraDataList_GetOwner(aspExtra.pPtr) && ExtraDataList_GetOwner(aspExtra.pPtr) == TESObjectREFR_GetOwner(this))
+            ExtraDataList_RemoveOwnership(aspExtra.pPtr);
         RefHandle originalHandle;
-        const RefHandle* handleValue = ExtraDataList_GetOriginalReferenceHandle(extra.pPtr, &originalHandle);
+        const RefHandle* handleValue = ExtraDataList_GetOriginalReferenceHandle(aspExtra.pPtr, &originalHandle);
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(*handleValue, spref);
         if (spref) {
@@ -612,8 +612,8 @@ void TESObjectREFR::AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer_
             reference->handle.Release();
         }
     }
-    BSTSmartPointer_ExtraDataList copy(extra);
+    BSTSmartPointer_ExtraDataList copy(aspExtra);
     TESObjectREFR_AddBoundObjectItem(this, apObj, copy, aicount, apOldContainer);
-    extra.Release();
+    aspExtra.Release();
 }
 }   // namespace ns_TESObjectREFR_AddObjecttoContainer

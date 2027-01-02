@@ -17,7 +17,6 @@
 #include "shared/FormEntry.h"
 #include "shared/FormTypeCollector.h"
 #include "shared/IPackageData.h"
-#include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/Resource.h"
 #include "shared/ResourceSlot.h"
@@ -32,7 +31,6 @@
 #include "BSTSingletonImplicit.h"
 #include "AITimeStamp.h"
 #include "shared/Form.h"
-#include "shared/BGSProcedureParamInfo.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/CustomActorPackageData.h"
 #include "enums/BSContainer.h"
@@ -81,30 +79,6 @@ bool BGSProcedureStayAway_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_4b841932_operator_call
 
-// @f4 0x140027690  shared/ai/BGSProcedureStayAway.cpp:93
-namespace ns_BGSProcedureStayAway_GetNumParamsExpected {
-class BGSProcedureStayAway;
-
-unsigned int BGSProcedureStayAway_GetNumParamsExpected(const BGSProcedureStayAway*)
-{
-    return 0x6u;
-}
-}   // namespace ns_BGSProcedureStayAway_GetNumParamsExpected
-
-// @f4 0x1400276a0  shared/ai/BGSProcedureStayAway.cpp:100
-// Always false (a trivial override).
-bool BGSProcedureStayAway_GetCanSucceed()
-{
-    return false;
-}
-
-// @f4 0x1400276b0  shared/ai/BGSProcedureStayAway.cpp:107
-// Always true (a trivial override).
-bool BGSProcedureStayAway_GetMentalOnly()
-{
-    return true;
-}
-
 // @f4 0x1400276c0  shared/ai/BGSProcedureStayAway.cpp:128
 namespace ns_BGSProcedureStayAway_Process {
 class BGSProcedureStayAway;
@@ -124,114 +98,6 @@ void BGSProcedureStayAway_Process(void* self, BGSProcessContext* arContext)
     BGSProcedureStayAwayExecState_ProcessHigh(p8, arContext);
 }
 }   // namespace ns_BGSProcedureStayAway_Process
-
-// @f4 0x140027730  shared/ai/BGSProcedureStayAway.cpp:114
-namespace ns_BGSProcedureStayAway_InitSDM {
-template <class Derived, class Base> struct BSTDerivedCreator {};
-class BGSProcedureStayAway; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureStayAway, IProcedure>     ProcedureStayAwayCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureStayAway;
-extern "C" uint32_t      S17_BGSProcedureStayAway;
-extern "C" void          atexit_BGSProcedureStayAway_InitSDM_autoRegBGSProcedureStayAway();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureStayAwayFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes.Assign( "StayAway" );
-
-    if ( ( S17_BGSProcedureStayAway & 1 ) == 0 )
-    {
-        S17_BGSProcedureStayAway |= 1;
-        void* self = new ( &autoRegBGSProcedureStayAway )
-            AutoRegisterFactory<ProcedureStayAwayCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureStayAway ) AutoRegisterCreator<BGSProcedureStayAway, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureStayAway_InitSDM_autoRegBGSProcedureStayAway );
-    }
-}
-}   // namespace ns_BGSProcedureStayAway_InitSDM
 
 // @f4 0x140027860  shared/ai/BGSProcedureStayAway.cpp:150
 namespace ns_BGSProcedureStayAway_UpdateExecState {
@@ -262,7 +128,7 @@ public:
   virtual void TargetMethod1();
   virtual void TargetMethod2();
   virtual void TargetMethod3();
-  virtual ObjectHandle GetTarget(const TargetContext &) throw();
+  virtual ObjectHandle GetRefOrContainer(const TargetContext &) throw();
   virtual void TargetMethod5();
   virtual void TargetMethod6();
   virtual void TargetMethod7();
@@ -378,9 +244,9 @@ void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
         BSTArrayIterator<ObjectListItem> iter = pList->Begin();
         BSTArrayConstIterator<ObjectListItem> end = pList->End();
         for (; iter.pCurrent != end.pCurrent; ++iter.pCurrent)
-          rexecState->AddAvoidedRef(iter.pCurrent->GetTarget(targContext));
+          rexecState->AddAvoidedRef(iter.pCurrent->GetRefOrContainer(targContext));
       } else {
-        rexecState->AddAvoidedRef(pTarget->GetTarget(targContext));
+        rexecState->AddAvoidedRef(pTarget->GetRefOrContainer(targContext));
       }
     }
   }
@@ -428,9 +294,9 @@ void BGSProcedureStayAwayExecState_RecycleChildren(BSTArrayHeapAllocator* alloca
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(void*);
 extern "C" void Actor_EndInterruptPackage(void*, int);
 struct S { char pad[0x300]; void* pCurrentProcess; };
-void BGSProcedureStayAwayExecState_CleanUp(void* self, S** pp)
+void BGSProcedureStayAwayExecState_CleanUp(void* self, S** arContext)
 {
-    S* ractor = *pp;
+    S* ractor = *arContext;
     void* pproc = ractor->pCurrentProcess;
     if (!pproc) return;
     TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
@@ -445,7 +311,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -547,7 +413,6 @@ public:
 
 class CustomActorPackageData;
 
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -555,14 +420,14 @@ struct BSTSmartPointer
     BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
     {
         if (pPtr)
-            _InterlockedIncrement(&pPtr->m_refCount);
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
 
     template <class U>
     BSTSmartPointer(const BSTSmartPointer<U>& other) : pPtr(other.pPtr)
     {
         if (pPtr)
-            _InterlockedIncrement(&pPtr->m_refCount);
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
 
     T* pPtr;
@@ -600,14 +465,12 @@ struct PathingStreamSaveGame
     BGSSaveGameBuffer* m_buffer;    // 08
 };
 
-
 // src: symbol map (BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>)
 class ObjectRefHandleArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     ObjectRefHandle& operator[](uint32_t index) const { return static_cast<ObjectRefHandle*>(data)[index]; }
 };
-
 
 // src: PC_PDB_2019 (BGSProcedureStayAwayExecState)
 class BGSProcedureStayAwayExecState : public IProcedureTreeExecState
@@ -651,7 +514,7 @@ void BGSProcedureStayAwayExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
     BSTSmartPointer<BSPathingRequest> sprequest(spRequest);
     stream.Stream().DoWritePathingRequest(sprequest);
     BSPathingRequest* request = sprequest.pPtr;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
 }
@@ -687,7 +550,6 @@ class BSPointerHandle
 public:
     Handle m_handle;
 };
-
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
 template <class T, class Allocator>
@@ -725,11 +587,6 @@ class IPackageDataAIWorldLocationHandleBase
 public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
-
-
-
-
-
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -780,9 +637,7 @@ public:
     Entry* m_entries;           // 1a0
 };
 
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
-
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -840,9 +695,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-
-
-
 // src: PC_PDB_2019 (BGSProcedureStayAwayExecState)
 class BGSProcedureStayAwayExecState : public IProcedureTreeExecState
 {
@@ -884,7 +736,7 @@ void BGSProcedureStayAwayExecState_InitLoadGame()
 }
 
 // @f4 0x140028260  shared/ai/BGSProcedureStayAway.cpp:292
-void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const layout::BSPointerHandle_TESObjectREFR* value)
+void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     BSTArrayHeapAllocator* allocator =
         reinterpret_cast<BSTArrayHeapAllocator*>(static_cast<unsigned char*>(self) + 0x20);
@@ -893,7 +745,7 @@ void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const layout::BSPoi
     const uint32_t invalidIndex = static_cast<uint32_t>(-1);
     uint32_t index = invalidIndex;
     for (uint32_t i = 0; i < array->size && index == invalidIndex; ++i) {
-        if (static_cast<const uint32_t*>(allocator->data)[i] == value->iBits)
+        if (static_cast<const uint32_t*>(allocator->data)[i] == ahRef->iBits)
             index = i;
     }
 
@@ -903,7 +755,7 @@ void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const layout::BSPoi
         if (index != invalidIndex) {
             uint32_t* item = static_cast<uint32_t*>(allocator->data) + index;
             if (item)
-                *item = value->iBits;
+                *item = ahRef->iBits;
         }
     }
 }
@@ -1059,10 +911,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureStayAway_lambda_bf8f52c9_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureStayAway_lambda_bf8f52c9_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1327,95 +1179,6 @@ bool IsInArray_BGSProcedureStayAway(BSTArray* arArray, layout::BSPointerHandle_T
 }
 }   // namespace ns_IsInArray_BGSProcedureStayAway
 
-// @f4 0x140028f00  bssystem/bstcreatefactory.h:124
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAway, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSProcedureStayAway;
-// vtable of AutoRegisterCreator<BGSProcedureStayAway, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const AutoRegisterCreator_vftable_BGSProcedureStayAway;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IProcedure();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSProcedureStayAway, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedure
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSProcedureStayAway(const void** creator, const BSFixedString& key)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSProcedureStayAway;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_BGSProcedureStayAway;
-    return creator;
-}
-
-// @f4 0x140028f50  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureStayAway {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAway, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSProcedureStayAway;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IProcedure();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAway, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// (constructor): registers the creator under its key with the IProcedure factory manager.
-const void** AutoRegisterFactory_BGSProcedureStayAway(const void** creator, const BSFixedString& aIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSProcedureStayAway;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, aIdentifier, &self);
-    return creator;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureStayAway
-
-// @f4 0x140028fb0
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_ctor {
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-struct ParameterArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-
-    ParameterArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&elements);
-    }
-};
-
-struct ProcedureRuntimeState {
-    ProcedureRuntimeState() : state(0), target(0) {}
-    uint32_t state;
-    void* target;
-};
-
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : enabled(false) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray storage;
-    bool enabled;
-    ProcedureRuntimeState runtime;
-};
-
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes[];
-
-template <class Procedure, const BGSProcedureParamInfo* Parameters>
-class BGSProcedureTyped : public Procedure {
-public:
-    BGSProcedureTyped();
-};
-
-// src: RTTI typed procedure and its StayAway parameter table.
-template <>
-BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::BGSProcedureTyped() {}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_ctor
-
 // @f4 0x140029010  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
 struct IntegerArrayStorage
@@ -1471,55 +1234,6 @@ BSTArrayRefCounted_BSPathingAvoidNode* BSTArrayRefCounted_BSPathingAvoidNode_BST
     return self;
 }
 }   // namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor
-
-// @f4 0x140029110  shared/ai/BGSProcedureStayAway.h:57
-namespace ns_BGSProcedureStayAway_ctor {
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-struct ParameterArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-
-    ParameterArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&elements);
-    }
-};
-
-struct ProcedureRuntimeState {
-    ProcedureRuntimeState() : state(0), target(0) {}
-    uint32_t state;
-    void* target;
-};
-
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : enabled(false) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray storage;
-    bool enabled;
-    ProcedureRuntimeState runtime;
-};
-
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes[];
-
-template <class Procedure, const BGSProcedureParamInfo* Parameters>
-class BGSProcedureTyped : public Procedure {
-public:
-    BGSProcedureTyped() {}
-};
-
-class BGSProcedureStayAway : public BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes> {
-public:
-    BGSProcedureStayAway();
-};
-
-// src: RTTI StayAway procedure and its typed procedure base.
-BGSProcedureStayAway::BGSProcedureStayAway() {}
-}   // namespace ns_BGSProcedureStayAway_ctor
 
 // @f4 0x1400291d0
 namespace ns_BSPathingAvoidNodeArray_ctor {
@@ -1627,52 +1341,6 @@ void Array::BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140029410
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureStayAway {
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureStayAway(IBSTCreator<IProcedure>* object, unsigned int flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureStayAway
-#pragma pop_macro("IBST_CREATOR_DECLARED")
-
-// @f4 0x140029460
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureStayAway {
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<IProcedure>* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureStayAway(IBSTCreator<IProcedure>* object, unsigned int flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureStayAway
-#pragma pop_macro("IBST_CREATOR_DECLARED")
-
 // @f4 0x1400294b0
 #pragma push_macro("IPackageDataTypeCheck_DESTRUCTOR_DECLARED")
 namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_IAITarget {
@@ -1695,20 +1363,6 @@ IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_dtor_IAITarget(IP
 }   // namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_IAITarget
 #pragma pop_macro("IPackageDataTypeCheck_DESTRUCTOR_DECLARED")
 
-// @f4 0x140029500
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureStayAwayParamTypes {
-extern void BGSProcedureBase_dtor(void* object);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureStayAwayParamTypes(void* object, unsigned int flags)
-{
-    BGSProcedureBase_dtor(object);
-    if (flags & 1u) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureStayAwayParamTypes
-
 // @f4 0x140029560
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAwayExecState {
@@ -1730,53 +1384,6 @@ IProcedureTreeExecState* BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAwayE
 }
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAwayExecState
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-// @f4 0x1400295b0
-#pragma push_macro("IBST_CREATOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scalar_deleting_dtor {
-#ifndef IBST_CREATOR_DECLARED
-#define IBST_CREATOR_DECLARED
-template<class Product>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator() {}
-};
-#endif
-
-IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scalar_deleting_dtor(IBSTCreator<IProcedure>* object, unsigned int flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scalar_deleting_dtor
-#pragma pop_macro("IBST_CREATOR_DECLARED")
-
-// @f4 0x140029600
-namespace ns_BGSProcedureStayAway_scalar_deleting_dtor {
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureStayAway, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureStayAway
-{
-public:
-	virtual ~BGSProcedureStayAway() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureStayAway_scalar_deleting_dtor(unsigned int flags);
-};
-
-void* BGSProcedureStayAway::BGSProcedureStayAway_scalar_deleting_dtor(unsigned int flags)
-{
-	this->BGSProcedureStayAway::~BGSProcedureStayAway();
-	if (flags & 1) {
-		operator delete(this);
-	}
-	return this;
-}
-}   // namespace ns_BGSProcedureStayAway_scalar_deleting_dtor
 
 // @f4 0x140029660
 namespace ns_BGSProcedureStayAwayExecState_scalar_deleting_dtor {
@@ -1862,10 +1469,6 @@ struct BSPathingAvoidNode {
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear
 template void BSTArray<ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear::BSPathingAvoidNode, BSTArrayHeapAllocator>::Clear(bool);
 
-// @f4 0x140029970  bssystem/bstcreatefactory.h:111
-class BGSProcedureStayAway;
-template void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(const IProcedure*) const;
-
 // @f4 0x140029990  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -1892,26 +1495,6 @@ void* LocalBGSPackageDataTypeCheck::BGSPackageDataTypeCheck_GetDefaultTypeName_I
     return kPackageDataObjectListTypeName;
 }
 }   // namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_IAITarget
-
-// @f4 0x1400299c0  shared/ai/BGSProcedure.h:354
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureStayAwayParamTypes {
-
-// kProcedureStayAwayParamTypes
-extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes_0_bRequired[];
-
-// BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>.
-class StayAwayProcedure
-{
-public:
-    uint8_t BGSProcedureTyped_GetParamRequired_kProcedureStayAwayParamTypes(uint32_t index) const;
-};
-
-// Type of the given parameter of the stay-away procedure.
-uint8_t StayAwayProcedure::BGSProcedureTyped_GetParamRequired_kProcedureStayAwayParamTypes(uint32_t iparamIndex) const
-{
-    return kProcedureStayAwayParamTypes_0_bRequired[iparamIndex].type;
-}
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureStayAwayParamTypes
 
 // @f4 0x1400299e0  shared/ai/Package.h:458
 struct C {
@@ -1973,50 +1556,6 @@ template bool BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5
 // @f4 0x140029a90  bscore/BSTArray.inl:1478
 template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
-// @f4 0x140029ac0  shared/ai/BGSProcedure.h:342
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes {
-struct Entry
-{
-    void* unknown000;
-    uint8_t unknown008[0x10];
-};
-
-extern Entry kProcedureStayAwayParamTypes[];
-
-void* BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes(void* object, uint32_t iparamIndex)
-{
-    return kProcedureStayAwayParamTypes[iparamIndex].unknown000;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes
-
-// @f4 0x140029ae0  shared/ai/BGSProcedure.h:336
-extern "C" char kProcedureStayAwayParamTypes_0_pTypeCheck[];
-
-void* BGSProcedureTyped_QExpectedParamType_kProcedureStayAwayParamTypes(void* self, unsigned i) { return *(void**)(kProcedureStayAwayParamTypes_0_pTypeCheck + (unsigned __int64)i * 24); }
-
-// @f4 0x140029b00  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureStayAwayParamTypes {
-struct IPackageDataTypeCheck
-{
-    virtual void unknown000();
-    virtual void GetTypeName(uint32_t index);
-};
-
-struct Entry
-{
-    IPackageDataTypeCheck* object;
-    uint8_t GetTypeName[0x10];
-};
-
-extern Entry kProcedureStayAwayParamTypes_0_pTypeCheck[];
-
-void BGSProcedureTyped_QExpectedParamTypeName_kProcedureStayAwayParamTypes(void* context, uint32_t iparamIndex)
-{
-    IPackageDataTypeCheck* object = kProcedureStayAwayParamTypes_0_pTypeCheck[iparamIndex].object;
-    object->GetTypeName(iparamIndex);
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureStayAwayParamTypes
-
 // @f4 0x140029b20  shared/ai/IPackageData.h:153
 namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_QInstanceS {
 extern uint32_t BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataObjectList;
@@ -2035,30 +1574,6 @@ void** BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_QInstanceS()
     return &BGSPackageDataTypeCheck_Instance_IAITarget;
 }
 }   // namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_QInstanceS
-
-// @f4 0x140029b60  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QType {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QType
 
 // @f4 0x140029b70  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_BGSProcedureStayAwayExecState_IProcedureTreeExecState_QType {
@@ -2082,17 +1597,6 @@ const BSFixedString& BGSTypedItem<BGSProcedureStayAwayExecState, IProcedureTreeE
     return BGSTypedItem_TypeName_BGSProcedureStayAwayExecState;
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureStayAwayExecState_IProcedureTreeExecState_QType
-
-// @f4 0x140029b80  shared/ai/BGSProcedure.h:314
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QTypeS {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes[];
-
-// Hands out the address of the shared scratch block.
-void* BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QTypeS()
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QTypeS
 
 // @f4 0x140029b90  shared/ai/BGSPackageDataObjectList.h:179
 namespace ns_BGSPackageDataObjectList_QTypeS {
@@ -2271,49 +1775,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway
-
-// @f4 0x1429a1bb0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureStayAway {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureStayAway();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureStayAway() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureStayAway);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureStayAway
-
-// @f4 0x1429a1bd0  shared/ai/BGSProcedure.h:361
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSProcedureStayAway();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSProcedureStayAway() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSProcedureStayAway);
-}
-
-// @f4 0x1429a1bf0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureStayAway {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureStayAway();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureStayAway() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureStayAway);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureStayAway
 
 // @f4 0x1429a1c10  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway {
@@ -2775,34 +2236,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway
 
-// @f4 0x142b52340
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureStayAway() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-
-// @f4 0x142b52350
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureStayAwayParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSProcedureStayAway() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSProcedureStayAway
-
-// @f4 0x142b52360
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureStayAway() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureStayAway
-
 // @f4 0x142b52370
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway {
 // Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
@@ -2933,14 +2366,3 @@ void atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataObjectList(
     BGSPackageDataTypeCheck_Instance_IAITarget = &IPackageDataTypeCheck_vftable;
 }
 }   // namespace ns_atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataObjectList
-
-// @f4 0x142b52440
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureStayAway::InitSDM::autoRegBGSProcedureStayAway'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureStayAway;
-
-void atexit_BGSProcedureStayAway_InitSDM_autoRegBGSProcedureStayAway()
-{
-    autoRegBGSProcedureStayAway = &IBSTCreator_IProcedure_vftable;
-}
