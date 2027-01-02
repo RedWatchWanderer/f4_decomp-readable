@@ -1709,32 +1709,10 @@ void std_Func_class_dtor_TESScriptFunctions(std__Func_class* self)
 
 // @f4 0x1405159b0  VC/functional:637
 namespace ns_std_function_void_cdecl_BSFixedString_dtor {
-struct std_function_void_BSFixedString
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSFixedString_dtor();
-};
-
-void std_function_void_BSFixedString::std_function_void_cdecl_BSFixedString_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+class BSFixedString;
 }   // namespace ns_std_function_void_cdecl_BSFixedString_dtor
+template std::function<void(ns_std_function_void_cdecl_BSFixedString_dtor::BSFixedString&)>::~function();
+
 
 // @f4 0x140515a00
 namespace ns_BSScrapNavmeshInfoPath_dtor {

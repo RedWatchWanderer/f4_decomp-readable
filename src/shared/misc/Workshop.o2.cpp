@@ -4083,31 +4083,12 @@ void std_Func_class_dtor_GridConnection(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_GridConnection
 
 // @f4 0x140239e50  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_GridAdjacencyMapNode {
+namespace BSContainer { enum ForEachResult {}; }
+namespace PowerUtils { class GridAdjacencyMapNode; }
+}   // namespace ns_std_function_dtor_GridAdjacencyMapNode
+template std::function<ns_std_function_dtor_GridAdjacencyMapNode::BSContainer::ForEachResult(ns_std_function_dtor_GridAdjacencyMapNode::PowerUtils::GridAdjacencyMapNode&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_GridAdjacencyMapNode();
-};
-
-void ObjectStub::std_function_dtor_GridAdjacencyMapNode()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x140239ea0  VC/functional:637
 namespace ns_std_function_dtor_GridConnection {

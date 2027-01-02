@@ -865,119 +865,26 @@ extern "C" void std_basic_stringstream_char_std_char_traits_char_std_allocator_c
 
 // @f4 0x14054aba0  VC/functional:637
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor {
-struct std_function_BSContainer_ForEachResult_unsigned_int_float
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor();
-};
-
-void std_function_BSContainer_ForEachResult_unsigned_int_float::std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSContainer { enum ForEachResult {}; }
 }   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor
+template std::function<ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor::BSContainer::ForEachResult(unsigned int,
+    float)>::~function();
+
 
 // @f4 0x14054abf0  VC/functional:637
 namespace ns_std_function_void_cdecl_Interface3D_Renderer_dtor {
-struct std_function_void_Interface3D_Renderer
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_Interface3D_Renderer_dtor();
-};
-
-void std_function_void_Interface3D_Renderer::std_function_void_cdecl_Interface3D_Renderer_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace Interface3D { class Renderer; }
 }   // namespace ns_std_function_void_cdecl_Interface3D_Renderer_dtor
+template std::function<void(ns_std_function_void_cdecl_Interface3D_Renderer_dtor::Interface3D::Renderer*)>::~function();
+
 
 // @f4 0x14054ac40  VC/functional:637
-namespace ns_std_function_void_cdecl_char_char_dtor {
-struct std_function_void_char_char
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<void(const char*, const char*)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_char_char_dtor();
-};
-
-void std_function_void_char_char::std_function_void_cdecl_char_char_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_void_cdecl_char_char_dtor
 
 // @f4 0x14054ac90  VC/functional:637
-namespace ns_std_function_void_cdecl_void_dtor {
-struct std_function_void_void
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<void(void)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void ReleaseStored();
-};
-
-void std_function_void_void::ReleaseStored()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_void_cdecl_void_dtor
 
 // @f4 0x14054ace0  VC/functional:637
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_dtor {

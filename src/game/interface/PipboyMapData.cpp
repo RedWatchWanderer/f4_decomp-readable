@@ -5011,62 +5011,12 @@ void std_Func_class_dtor_bool(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_bool
 
 // @f4 0x140c2cfe0  VC/functional:637
-namespace ns_std_function_bool_cdecl_unsigned_char_unsigned_char_dtor {
-struct std_function_bool_unsigned_char_unsigned_char
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<bool(unsigned char, unsigned char)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_unsigned_char_unsigned_char_dtor();
-};
-
-void std_function_bool_unsigned_char_unsigned_char::std_function_bool_cdecl_unsigned_char_unsigned_char_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_bool_cdecl_unsigned_char_unsigned_char_dtor
 
 // @f4 0x140c2d030  VC/functional:637
-namespace ns_std_function_bool_cdecl_float_float_dtor {
-struct std_function_bool_float_float
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<bool(float, float)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_float_float_dtor();
-};
-
-void std_function_bool_float_float::std_function_bool_cdecl_float_float_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_bool_cdecl_float_float_dtor
 
 // @f4 0x140c2d080  VC/functional:637
 namespace ns_std_function_bool_cdecl_bool_bool_dtor {

@@ -3207,31 +3207,14 @@ void std_Func_class_dtor_MainMenu(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_MainMenu
 
 // @f4 0x1412a6710  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_BSExternalServerStatusInfo {
+namespace BSPlatform { enum BNetResult : int; }
+namespace BSPlatform { class BSExternalServerStatusInfo; }
+}   // namespace ns_std_function_dtor_BSExternalServerStatusInfo
+template std::function<void(ns_std_function_dtor_BSExternalServerStatusInfo::BSPlatform::BNetResult,
+    unsigned __int64,
+    const ns_std_function_dtor_BSExternalServerStatusInfo::BSPlatform::BSExternalServerStatusInfo&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSExternalServerStatusInfo();
-};
-
-void ObjectStub::std_function_dtor_BSExternalServerStatusInfo()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x1412a6800  game/interface/menus/MainMenu.cpp:350
 struct nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Settings

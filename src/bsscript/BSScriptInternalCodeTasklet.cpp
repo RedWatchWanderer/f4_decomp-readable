@@ -8778,90 +8778,24 @@ void std_Func_class_dtor_bool_Variable(std__Func_class* self)
 
 // @f4 0x1427823d0  VC/functional:637
 namespace ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor {
-struct std_function_BSScript_Variable_BSScript_Variable
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor();
-};
-
-void std_function_BSScript_Variable_BSScript_Variable::std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSScript { class Variable; }
 }   // namespace ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor
+template std::function<ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor::BSScript::Variable*(ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor::BSScript::Variable&)>::~function();
+
 
 // @f4 0x142782420  VC/functional:637
 namespace ns_std_function_void_cdecl_BSScript_Variable_dtor {
-struct std_function_void_BSScript_Variable
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSScript_Variable_dtor();
-};
-
-void std_function_void_BSScript_Variable::std_function_void_cdecl_BSScript_Variable_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSScript { class Variable; }
 }   // namespace ns_std_function_void_cdecl_BSScript_Variable_dtor
+template std::function<void(ns_std_function_void_cdecl_BSScript_Variable_dtor::BSScript::Variable&)>::~function();
+
 
 // @f4 0x142782470  VC/functional:637
 namespace ns_std_function_bool_cdecl_BSScript_Variable_dtor {
-struct std_function_bool_BSScript_Variable
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_BSScript_Variable_dtor();
-};
-
-void std_function_bool_BSScript_Variable::std_function_bool_cdecl_BSScript_Variable_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSScript { class Variable; }
 }   // namespace ns_std_function_bool_cdecl_BSScript_Variable_dtor
+template std::function<bool(const ns_std_function_bool_cdecl_BSScript_Variable_dtor::BSScript::Variable&)>::~function();
+
 
 // @f4 0x1427824d0  bsscript/BSScriptInternalCodeTasklet.cpp:54
 namespace ns_BSScript_Internal_ScopedVariableLock_dtor {

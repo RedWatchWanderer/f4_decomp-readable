@@ -32,6 +32,7 @@
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
 #include "BSTScrapHashMap.h"
+#include <functional>
 
 // @f4 0x142701ac0  bsscript/BSScriptStack.cpp:239
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -2081,32 +2082,12 @@ void std_Func_class_dtor_TypeInfo(std__Func_class* self)
 
 // @f4 0x1427089a0  VC/functional:637
 namespace ns_std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor {
-struct std_function_bool_BSFixedString_BSScript_TypeInfo
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor();
-};
-
-void std_function_bool_BSFixedString_BSScript_TypeInfo::std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+class BSFixedString;
+namespace BSScript { class TypeInfo; }
 }   // namespace ns_std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor
+template std::function<bool(const ns_std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor::BSFixedString&,
+    ns_std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor::BSScript::TypeInfo&)>::~function();
+
 
 // @f4 0x1427089f0
 namespace ns_BSScript_UnlinkedTypes_Function_dtor {

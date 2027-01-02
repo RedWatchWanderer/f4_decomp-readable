@@ -163659,7 +163659,7 @@
 },
 {
 "address":"0x1416a5b40",
-"symbol":"?hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor@ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor@@YAXPEAUhkArray_hkbNodeChildInfo@1@@Z",
+"symbol":"??1?$hkArray@UhkbNodeChildInfo@ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
@@ -171585,12 +171585,12 @@
 },
 {
 "address":"0x141637ae0",
-"symbol":"?hkArray_float_hkContainerHeapAllocator_dtor@ns_hkArray_float_hkContainerHeapAllocator_dtor_BShkbAnimationGraph@@YAXPEAUValueBuffer@@@Z",
+"symbol":"??1?$hkArray@MUhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
 "address":"0x141637b40",
-"symbol":"?hkArray_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator_dtor@hkArray_hkbAnimationBindingWithTriggers_ptr@ns_hkArray_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator_dtor@@QEAAXXZ",
+"symbol":"??1?$hkArray@PEAVhkbAnimationBindingWithTriggers@ns_hkArray_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator_dtor@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
@@ -171610,7 +171610,7 @@
 },
 {
 "address":"0x141637dc0",
-"symbol":"?hkArray_hkQsTransformf_hkContainerHeapAllocator_dtor@ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_dtor@@YAXPEAUhkArray_hkQsTransformf@1@@Z",
+"symbol":"??1?$hkArray@UhkQsTransformf@ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_dtor@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
@@ -198816,7 +198816,7 @@
 },
 {
 "address":"0x141aefc20",
-"symbol":"?BSTSmartPointer_operator_assign_BSGameSound@RefPtr@@QEAAPEAU1@PEAURefObject@@@Z",
+"symbol":"??4?$BSTSmartPointer@UBSAudioDataSrcBase@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUBSAudioDataSrcBase@@@Z",
 "size":59
 },
 {

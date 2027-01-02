@@ -8071,32 +8071,11 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_CreationClubMenu(std__Func
 
 // @f4 0x140b5ae70  VC/functional:637
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor {
-struct std_function_void_BSPlatform_BNetResult_unsigned___int64
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor();
-};
-
-void std_function_void_BSPlatform_BNetResult_unsigned___int64::std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor
+template std::function<void(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor::BSPlatform::BNetResult,
+    unsigned __int64)>::~function();
+
 
 // @f4 0x140b5aec0  VC/functional:637
 namespace ns_std_function_dtor_BSStringT {
@@ -8187,90 +8166,28 @@ void std_function::std_function_dtor_BSLegalDocument()
 
 // @f4 0x140b5afb0  VC/functional:637
 namespace ns_std_function_dtor_BSPlatform_BSCreation {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSPlatform_BSCreation();
-};
-
-void std_function::std_function_dtor_BSPlatform_BSCreation()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
+namespace BSPlatform { class BSCreation; }
 }   // namespace ns_std_function_dtor_BSPlatform_BSCreation
+template std::function<void(ns_std_function_dtor_BSPlatform_BSCreation::BSPlatform::BNetResult,
+    unsigned __int64, const ns_std_function_dtor_BSPlatform_BSCreation::BSPlatform::BSCreation&)>::~function();
+
 
 // @f4 0x140b5b000  VC/functional:637
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor {
-struct std_function_void_BSPlatform_BNetResult_unsigned___int64_int
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor();
-};
-
-void std_function_void_BSPlatform_BNetResult_unsigned___int64_int::std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor
+template std::function<void(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor::BSPlatform::BNetResult,
+    unsigned __int64, int)>::~function();
+
 
 // @f4 0x140b5b050  VC/functional:637
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor {
-struct std_function_void_BSPlatform_BNetResult_unsigned___int64_char
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor();
-};
-
-void std_function_void_BSPlatform_BNetResult_unsigned___int64_char::std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor
+template std::function<void(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor::BSPlatform::BNetResult,
+    unsigned __int64, const char*)>::~function();
+
 
 // @f4 0x140b5b0a0  VC/Memory:1555
 namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_dtor {

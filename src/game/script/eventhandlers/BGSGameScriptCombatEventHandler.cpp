@@ -60,6 +60,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_HitRegistrationList.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include <functional>
+#include "BSTSmartPointer.h"
 
 class BGSProjectile;
 

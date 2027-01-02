@@ -137834,12 +137834,12 @@
 },
 {
 "address":"0x1406a1210",
-"symbol":"?std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor@std_function_float_ActorValueOwner_ActorValueInfo@ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor@@QEAAXXZ",
+"symbol":"??1?$function@$$A6AMPEBVActorValueOwner@ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor@@AEBVActorValueInfo@2@@Z@std@@QEAA@XZ",
 "size":73
 },
 {
 "address":"0x1406a1260",
-"symbol":"?std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor@std_function_void_Actor_ActorValueInfo_float_float_Actor@ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor@@QEAAXXZ",
+"symbol":"??1?$function@$$A6AXPEAVActor@ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor@@AEBVActorValueInfo@2@MM0@Z@std@@QEAA@XZ",
 "size":73
 },
 {

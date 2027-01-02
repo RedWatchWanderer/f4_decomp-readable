@@ -7651,32 +7651,13 @@ void std_function::std_function_dtor_BSTArray_BSUserContent()
 
 // @f4 0x140b77870  VC/functional:637
 namespace ns_std_function_dtor_BSPlatform_BSUserContent {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSPlatform_BSUserContent();
-};
-
-void std_function::std_function_dtor_BSPlatform_BSUserContent()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
+namespace BSPlatform { class BSUserContent; }
 }   // namespace ns_std_function_dtor_BSPlatform_BSUserContent
+template std::function<void(ns_std_function_dtor_BSPlatform_BSUserContent::BSPlatform::BNetResult,
+    unsigned __int64,
+    const ns_std_function_dtor_BSPlatform_BSUserContent::BSPlatform::BSUserContent&)>::~function();
+
 
 // @f4 0x140b778d0
 namespace ns_BSPlatform_BSUserContent_dtor {

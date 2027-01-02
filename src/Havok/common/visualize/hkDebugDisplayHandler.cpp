@@ -712,34 +712,10 @@ hkLocalBuffer<hkMatrix4f>::hkLocalBuffer(int capacity, const char*) {
 
 // @f4 0x1419d0a20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_dtor {
-// src: PC_PDB_2019 0x140060630 (twin 0x1419d0a20)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
+class hkDisplayGeometry;
 }   // namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_dtor::hkDisplayGeometry*, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x1419d0a90  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkDisplayGeometry_1_hkContainerHeapAllocator_dtor {

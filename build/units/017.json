@@ -30892,7 +30892,7 @@
 },
 {
 "address":"0x140239e50",
-"symbol":"?std_function_dtor_GridAdjacencyMapNode@ObjectStub@@QEAAXXZ",
+"symbol":"??1?$function@$$A6A?AW4ForEachResult@BSContainer@ns_std_function_dtor_GridAdjacencyMapNode@@AEAVGridAdjacencyMapNode@PowerUtils@3@@Z@std@@QEAA@XZ",
 "size":73
 },
 {
@@ -60014,12 +60014,12 @@
 },
 {
 "address":"0x14027e450",
-"symbol":"??1?$hkArray@EUhkContainerHeapAllocator@ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_utility@@@ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_utility@@QEAA@XZ",
+"symbol":"??1?$hkArray@EUhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":92
 },
 {
 "address":"0x14027e4b0",
-"symbol":"?hkArray_int_hkContainerHeapAllocator_dtor@ns_hkArray_int_hkContainerHeapAllocator_dtor@@YAXPEAUhkArray_int@1@@Z",
+"symbol":"??1?$hkArray@HUhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
@@ -60029,7 +60029,7 @@
 },
 {
 "address":"0x14027e570",
-"symbol":"?hkArray_hkVector4f_hkContainerHeapAllocator_dtor@ns_hkArray_hkVector4f_hkContainerHeapAllocator_dtor@@YAXPEAUhkArray_hkVector4f@1@@Z",
+"symbol":"??1?$hkArray@UhkVector4f@ns_hkArray_hkVector4f_hkContainerHeapAllocator_dtor@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
@@ -72012,7 +72012,7 @@
 },
 {
 "address":"0x14073dab0",
-"symbol":"?GetParentCell@NavMesh@ns_NavMesh_GetParentCell@@QEAAXXZ",
+"symbol":"?GetParentCell@NavMesh@ns_NavMesh_GetParentCell@@QEAAPEAUTESObjectCELL@2@XZ",
 "size":19
 },
 {
@@ -72382,12 +72382,12 @@
 },
 {
 "address":"0x1407455b0",
-"symbol":"?BSTSmartPointer_operator_assign_BSPathingCell_NavMesh@BSTSmartPointer_BSPathingCell@ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh@@QEAAPEAU12@AEBU12@@Z",
+"symbol":"??4?$BSTSmartPointer@UBSPathingCell@ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {
 "address":"0x1407455f0",
-"symbol":"?BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh@BSTSmartPointer_BSPathingDoor@ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh@@QEAAPEAU12@AEBU12@@Z",
+"symbol":"??4?$BSTSmartPointer@UBSPathingDoor@ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {
@@ -73571,7 +73571,7 @@
 "?PathingDoor_QDoor@LocalPathingDoor@@QEBA?AULocalBSPointerHandle@@XZ":"0x1407789b0",
 "?PathingDoor_QDoor@LocalPathingDoor@ns_NavMesh_CreateDoorConnectionsFromNavmesh@@QEBA?AULocalBSPointerHandle@2@XZ":"0x1407789b0",
 "?Pathing_GetCell@CellStore@ns_NavMesh_CheckNavMeshAgainstNeighbors@@QEAAPEAUCell@2@PEAUCellHandle@2@@Z":"0x14076c840",
-"?Pathing_GetCell@ns_NavMesh_GetParentCell@@YAX_KPEAX@Z":"0x14076c840",
+"?Pathing_GetCell@ns_NavMesh_GetParentCell@@YAPEAUTESObjectCELL@1@_KPEAX@Z":"0x14076c840",
 "?Pathing_GetCell@ns_NavMesh_GetParentSpace@@YA_K_K0@Z":"0x14076c840",
 "?Pathing_GetCell@ns_NavMesh_GetSaveParentCell@@YAX_KPEAX@Z":"0x14076c840",
 "?Pathing_GetPathingCell_TESObjectCELL@ns_NavMesh_SetParentCell@@YAX_K0PEAX@Z":"0x14076c130",
@@ -80256,7 +80256,7 @@
 },
 {
 "address":"0x1407628f0",
-"symbol":"?BSTSmartPointer_operator_assign_NavMeshObstacleManager@BSTSmartPointer_BSNavmesh@ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager@@QEAAPEAU12@PEAURefObject@@@Z",
+"symbol":"??4?$BSTSmartPointer@UBSNavmesh@ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUBSNavmesh@ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager@@@Z",
 "size":59
 },
 {
@@ -83512,7 +83512,7 @@
 },
 {
 "address":"0x140768e70",
-"symbol":"?Pathing_FindClosePoint@ns_Pathing_FindClosePoint@@YAXPEAVCombatState@@PEBQEAUPositionRecord@1@PEAUPoint3@@@Z",
+"symbol":"?Pathing_FindClosePoint@ns_Pathing_FindClosePoint@@YAXPEAUPathing@1@PEBQEAUPositionRecord@1@PEAUPoint3@@@Z",
 "size":226
 },
 {
@@ -85242,7 +85242,7 @@
 "?Pathing_BuildTeleportDoorPath@ns_Pathing_ComputeTeleportDoorPathLength@@YA_NPEAUPathSearch@1@PEAUPathActor@1@PEBUPoint3@1@PEAUPathResult@1@IMPEBUPathFilter@1@I@Z":"0x14076ab60",
 "?Pathing_BuildTeleportDoorPath@ns_Pathing_ComputeTeleportDoorPathLength@@YA_NPEAUPathSearch@1@PEAUPathActor@1@PEBUPoint3@@PEAUPathResult@1@IMPEBUPathFilter@1@I@Z":"0x14076ab60",
 "?Pathing_FindClosePointViaNavMesh@ns_Pathing_FindClosePoint@@YA_NPEAUCombatState@1@PEBQEAUPositionRecord@1@PEAUPoint3@1@@Z":"0x140768f60",
-"?Pathing_FindClosePointViaNavMesh@ns_Pathing_FindClosePoint@@YA_NPEAVCombatState@@PEBQEAUPositionRecord@1@PEAUPoint3@@@Z":"0x140768f60",
+"?Pathing_FindClosePointViaNavMesh@ns_Pathing_FindClosePoint@@YA_NPEAUPathing@1@PEBQEAUPositionRecord@1@PEAUPoint3@@@Z":"0x140768f60",
 "?Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter@@YAX_K0000@Z":"0x140768b50",
 "?Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter@ns_Pathing_FindClosestPointOnNavmesh_Pathfind@@YAX_K0000@Z":"0x140768b50",
 "?Pathing_GetPathingCell_NiPoint3_TESObjectCELL@ns_Pathing_GetNavMeshZForLocation@@YAX_K000PEAX@Z":"0x14076c2b0",
@@ -123629,7 +123629,7 @@
 },
 {
 "address":"0x140658560",
-"symbol":"?GetWeatherOfType@TESClimate@ns_TESClimate_GetWeatherOfType@@QEAAXI@Z",
+"symbol":"?GetWeatherOfType@TESClimate@ns_TESClimate_GetWeatherOfType@@QEAAPEAVTESWeather@@I@Z",
 "size":9
 },
 {
@@ -124310,7 +124310,7 @@
 "?TESRegion_GetWeatherOfType@ns_Sky_FindWeatherOfType@@YAHPEAXI@Z":"0x14028b730",
 "?TESWeatherList_GetWeatherOfType@ns_Sky_FindWeatherOfType@@YAHPEAUSubTarget@1@I@Z":"0x14048f730",
 "?TESWeatherList_GetWeatherOfType@ns_Sky_FindWeatherOfType@@YAHPEAUTESWeatherList@1@I@Z":"0x14048f730",
-"?TESWeatherList_GetWeatherOfType@ns_TESClimate_GetWeatherOfType@@YAXPEAXI@Z":"0x14048f730",
+"?TESWeatherList_GetWeatherOfType@ns_TESClimate_GetWeatherOfType@@YAPEAVTESWeather@@PEAXI@Z":"0x14048f730",
 "?TempLoadGameBuffer_vftable@@3DA":"0x142cc0150",
 "?TempLoadGameBuffer_vftable@ns_TempLoadGameBuffer_ctor@@3DA":"0x142cc0150",
 "?Update@SkyObject@ns_SkyObject_Update@@UEAAXXZ":"0x140658cd0",
@@ -133174,7 +133174,7 @@
 },
 {
 "address":"0x1402a0370",
-"symbol":"?std_function_dtor_BSFlattenedBoneTree@ObjectStub@@QEAAXXZ",
+"symbol":"??1?$function@$$A6A?AW4ForEachResult@BSContainer@ns_std_function_dtor_BSFlattenedBoneTree@@AEBVBSFlattenedBoneTree@3@H@Z@std@@QEAA@XZ",
 "size":73
 },
 {
@@ -133484,12 +133484,12 @@
 },
 {
 "address":"0x1402a1920",
-"symbol":"?BSTObjectArena_QEmpty_BSSubIndexTriShape@NiAVObject@ns_BSTObjectArena_QEmpty_BSSubIndexTriShape@@QEAA_NXZ",
+"symbol":"?BSTObjectArena_QEmpty_BSSubIndexTriShape@BSTObjectArena@ns_BSTObjectArena_QEmpty_BSSubIndexTriShape@@QEAA_NXZ",
 "size":9
 },
 {
 "address":"0x1402a1930",
-"symbol":"?BSTObjectArena_QEmpty_BSDismember@NiAVObject@ns_BSTObjectArena_QEmpty_BSDismember@@QEAA_NXZ",
+"symbol":"?BSTObjectArena_QEmpty_BSDismember@BSTObjectArena@ns_BSTObjectArena_QEmpty_BSDismember@@QEAA_NXZ",
 "size":9
 },
 {

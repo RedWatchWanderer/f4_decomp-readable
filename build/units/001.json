@@ -432,7 +432,7 @@
 },
 {
 "address":"0x141b003e0",
-"symbol":"?BSGameSound_QDebugIDCString@BGSProcedureRangeExecState@ns_BSGameSound_QDebugIDCString@@QEBAPEBDXZ",
+"symbol":"?BSGameSound_QDebugIDCString@BSGameSound@ns_BSGameSound_QDebugIDCString@@QEBAPEBDXZ",
 "size":8
 },
 {
@@ -1809,7 +1809,7 @@
 },
 {
 "address":"0x141b0a9a0",
-"symbol":"?std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor@ObjectStub@@QEAAXXZ",
+"symbol":"??1?$function@$$A6AXPEAE_KAEA_K@Z@std@@QEAA@XZ",
 "size":73
 },
 {
@@ -47228,7 +47228,7 @@
 },
 {
 "address":"0x141dc05d0",
-"symbol":"?ClearAndDeallocate@hkArray_hknpClosestPointsQuery@ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor@@QEAAXXZ",
+"symbol":"??1?$hkArray@UhknpClosestPointsQuery@ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
@@ -47238,12 +47238,12 @@
 },
 {
 "address":"0x141dc0690",
-"symbol":"?hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor@ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor@@YAXPEAUhkArray_hknpShapeCastQuery@1@@Z",
+"symbol":"??1?$hkArray@UhknpShapeCastQuery@ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
 "address":"0x141dc06f0",
-"symbol":"?hkArray_hkRotationf_hkContainerHeapAllocator_dtor@ns_hkArray_hkRotationf_hkContainerHeapAllocator_dtor@@YAXPEAUhkArray_hkRotationf@1@@Z",
+"symbol":"??1?$hkArray@UhkRotationf@ns_hkArray_hkRotationf_hkContainerHeapAllocator_dtor@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
@@ -60507,12 +60507,12 @@
 },
 {
 "address":"0x141d784d0",
-"symbol":"?hkArray_dtor_hknpCharacterProxy@ns_hkArray_dtor_hknpCharacterProxy@@YAXPEAUhkArray_hknpCharacterProxy_ObjectInteraction@1@@Z",
+"symbol":"??1?$hkArray@UObjectInteraction@ns_hkArray_dtor_hknpCharacterProxy@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
 "address":"0x141d78530",
-"symbol":"?hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor@ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor@@YAXPEAUhkArray_hclFullClothJob@1@@Z",
+"symbol":"??1?$hkArray@UhclFullClothJob@ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor@@UhkContainerHeapAllocator@@@@QEAA@XZ",
 "size":96
 },
 {
@@ -66113,7 +66113,7 @@
 },
 {
 "address":"0x141db1f30",
-"symbol":"?hkArray_unsigned_short_hkContainerTempAllocator_dtor@ns_hkArray_unsigned_short_hkContainerTempAllocator_dtor@@YAXPEAUhkArray_unsigned_short_hkContainerTempAllocator@1@@Z",
+"symbol":"??1?$hkArray@GUhkContainerTempAllocator@@@@QEAA@XZ",
 "size":95
 },
 {
@@ -68171,7 +68171,7 @@
 },
 {
 "address":"0x141d66960",
-"symbol":"?BSConnectPoint_Children_IsEqual@@YAXXZ",
+"symbol":"?BSConnectPoint_Children_IsEqual@@YA_NXZ",
 "size":5
 },
 {
@@ -68236,7 +68236,7 @@
 },
 {
 "address":"0x141d67790",
-"symbol":"?BSConnectPoint_Parents_IsEqual@@YAXXZ",
+"symbol":"?BSConnectPoint_Parents_IsEqual@@YA_NXZ",
 "size":5
 },
 {
@@ -68566,12 +68566,12 @@
 },
 {
 "address":"0x141d6b7a0",
-"symbol":"?BSConnectPoint_Children_GetRTTI@BGSProcedureRangeExecState@ns_BSConnectPoint_Children_GetRTTI@@QEBAPEBXXZ",
+"symbol":"?BSConnectPoint_Children_GetRTTI@Children@ns_BSConnectPoint_Children_GetRTTI@@QEBAPEBXXZ",
 "size":8
 },
 {
 "address":"0x141d6b7b0",
-"symbol":"?BSConnectPoint_Parents_GetRTTI@BGSProcedureRangeExecState@ns_BSConnectPoint_Parents_GetRTTI@@QEBAPEBXXZ",
+"symbol":"?BSConnectPoint_Parents_GetRTTI@Parents@ns_BSConnectPoint_Parents_GetRTTI@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -69045,7 +69045,7 @@
 "?NVHBAO_fPowerExponent@ns_atexit_NVHBAO_fPowerExponent@@3V?$SettingT@VINIPrefSettingCollection@@@@A":"0x14384f700",
 "?NVHBAO_fRadius@ns_atexit_NVHBAO_fRadius@@3V?$SettingT@VINIPrefSettingCollection@@@@A":"0x14384f6d0",
 "?NiCollisionObject_ms_RTTI@ns_init_bhkNPCollisionObjectBase_ms_RTTI@@3UTypeInfo@1@A":"0x146736290",
-"?NiExtraData_IsEqual@@YAXXZ":"0x141b964e0",
+"?NiExtraData_IsEqual@@YA_NXZ":"0x141b964e0",
 "?NiExtraData_IsEqual@ns_BSConnectPoint_Children_IsEqual@@YAXXZ":"0x141b964e0",
 "?NiExtraData_IsEqual@ns_BSConnectPoint_Parents_IsEqual@@YAXXZ":"0x141b964e0",
 "?NiExtraData_LinkObject@ns_BSConnectPoint_Parents_LinkObject@@YAXPEAX0@Z":"0x141b96440",
@@ -80289,7 +80289,7 @@
 },
 {
 "address":"0x141cd26c0",
-"symbol":"?BSCullingProcess_GetRTTI@BGSProcedureRangeExecState@ns_BSCullingProcess_GetRTTI@@QEBAPEBXXZ",
+"symbol":"?BSCullingProcess_GetRTTI@BSCullingProcess@ns_BSCullingProcess_GetRTTI@@QEBAPEBXXZ",
 "size":8
 },
 {

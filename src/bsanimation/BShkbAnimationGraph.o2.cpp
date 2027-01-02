@@ -853,75 +853,15 @@ void hkArray_short_hkContainerHeapAllocator_dtor(hkArray_short* self) {
 }   // namespace ns_hkArray_short_hkContainerHeapAllocator_dtor
 
 // @f4 0x141637ae0  Havok/common/base/container/array/hkarray.inl:533
-namespace ns_hkArray_float_hkContainerHeapAllocator_dtor_BShkbAnimationGraph {
-// The heap every buffer's block comes from: an object with a virtual free entry.
-class hkMemoryAllocator {
-public:
-    virtual void Entry00();
-    virtual void Entry08();
-    virtual void Entry10();
-    virtual void Entry18();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
+template hkArray<float, hkContainerHeapAllocator>::~hkArray();
 
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// Frees the buffer's block and marks the buffer empty.
-void hkArray_float_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
-{
-    int32_t count = buffer->m_capacityAndFlags;
-    buffer->m_size = 0;
-    if (count >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->m_data, bytes);
-    }
-    buffer->m_data = 0;
-    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
-}
-}   // namespace ns_hkArray_float_hkContainerHeapAllocator_dtor_BShkbAnimationGraph
 
 // @f4 0x141637b40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator_dtor {
-struct hkMemoryAllocator
-{
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void *block, unsigned int bytes);
-};
-
-extern "C" char hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hkbAnimationBindingWithTriggers_ptr
-{
-    void *m_data;
-    unsigned int m_size;
-    unsigned int m_capacityAndFlags;
-
-    // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
-    void hkArray_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator_dtor();
-};
-
-void hkArray_hkbAnimationBindingWithTriggers_ptr::hkArray_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator_dtor()
-{
-    unsigned int cap = this->m_capacityAndFlags;
-    this->m_size = 0;
-
-    if ((int)cap >= 0) {
-        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
-        this->m_data = 0;
-        this->m_capacityAndFlags = 0x80000000;
-        return;
-    }
-
-    this->m_data = 0;
-    this->m_capacityAndFlags = 0x80000000;
-}
+class hkbAnimationBindingWithTriggers;
 }   // namespace ns_hkArray_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator_dtor::hkbAnimationBindingWithTriggers*, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141637ba0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaSkeleton_LocalFrameOnBone_hkContainerHeapAllocator_dtor {
@@ -1084,24 +1024,13 @@ void hkArray_hkRefPtr_hkbAssetBundle_hkContainerHeapAllocator_dtor(hkArray_hkRef
 
 // @f4 0x141637dc0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_dtor {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkQsTransformf {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkQsTransformf
+{
+    char unknown[0x30];
 };
-
-void hkArray_hkQsTransformf_hkContainerHeapAllocator_dtor(hkArray_hkQsTransformf* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 48);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_dtor::hkQsTransformf, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141637e20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_dtor {

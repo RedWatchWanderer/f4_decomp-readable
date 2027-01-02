@@ -47,6 +47,7 @@
 #include "layout/PlayerCharacter.h"
 #include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include <functional>
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -1961,32 +1962,11 @@ void std_Func_class_dtor_BSContainer_ForEachResult(std__Func_class* self)
 
 // @f4 0x1404dd3b0  VC/functional:637
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor {
-struct std_function_BSContainer_ForEachResult_BSScript_Object
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor();
-};
-
-void std_function_BSContainer_ForEachResult_BSScript_Object::std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSContainer { enum ForEachResult {}; }
+namespace BSScript { class Object; }
 }   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor
+template std::function<ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor::BSContainer::ForEachResult(ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor::BSScript::Object*)>::~function();
+
 
 // @f4 0x1404dd410
 namespace ns_FindAliasWithScript_dtor {

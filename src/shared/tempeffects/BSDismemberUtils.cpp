@@ -4341,31 +4341,13 @@ void std_Func_class_dtor_BSFlattenedBoneTree(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_BSFlattenedBoneTree
 
 // @f4 0x1402a0370  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_BSFlattenedBoneTree {
+namespace BSContainer { enum ForEachResult {}; }
+class BSFlattenedBoneTree;
+}   // namespace ns_std_function_dtor_BSFlattenedBoneTree
+template std::function<ns_std_function_dtor_BSFlattenedBoneTree::BSContainer::ForEachResult(const ns_std_function_dtor_BSFlattenedBoneTree::BSFlattenedBoneTree&,
+    int)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSFlattenedBoneTree();
-};
-
-void ObjectStub::std_function_dtor_BSFlattenedBoneTree()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x1402a03c0  shared/tempeffects/BSDismemberUtils.cpp:675
 namespace ns_BSDismember_ConnectedTRI_dtor {

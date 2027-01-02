@@ -18,6 +18,7 @@
 #include "shared/ThreadScrapAllocatorCopy.h"
 #include "types/BSScript_IObjectHandlePolicy.h"
 #include "layout/BSTSmartPointer_ObjectTypeInfo.h"
+#include <functional>
 
 // @f4 0x1426ebfa0  bsscript/BSScriptObject.cpp:48
 // BSScript_Object_dtor: destructor body of a script struct instance. When its variables were
@@ -1526,31 +1527,11 @@ void std_Func_class_dtor_bool_Object(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_bool_Object
 
 // @f4 0x1426ee540  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_bool_cdecl_BSScript_Object_dtor {
+namespace BSScript { class Object; }
+}   // namespace ns_std_function_bool_cdecl_BSScript_Object_dtor
+template std::function<bool(const ns_std_function_bool_cdecl_BSScript_Object_dtor::BSScript::Object&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_BSScript_Object_dtor();
-};
-
-void ObjectStub::std_function_bool_cdecl_BSScript_Object_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x1426ee5d0
 namespace ns_std_Func_base_scalar_deleting_dtor_bool_Object {

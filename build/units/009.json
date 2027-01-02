@@ -106590,7 +106590,7 @@
 },
 {
 "address":"0x1418b5cb0",
-"symbol":"?hkArray_hkbNode_hkContainerTempAllocator_dtor@hkArray_hkbNode_ptr_hkContainerTempAllocator@ns_hkArray_hkbNode_hkContainerTempAllocator_dtor@@QEAAXXZ",
+"symbol":"??1?$hkArray@PEAVhkbNode@ns_hkArray_hkbNode_hkContainerTempAllocator_dtor@@UhkContainerTempAllocator@@@@QEAA@XZ",
 "size":96
 },
 {

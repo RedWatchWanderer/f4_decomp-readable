@@ -3070,61 +3070,22 @@ void std_Func_class_dtor_Actor(std__Func_class* self)
 
 // @f4 0x1406a1210  VC/functional:637
 namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor {
-struct std_function_float_ActorValueOwner_ActorValueInfo
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor();
-};
-
-void std_function_float_ActorValueOwner_ActorValueInfo::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+class ActorValueOwner;
+class ActorValueInfo;
 }   // namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor
+template std::function<float(const ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor::ActorValueOwner*,
+    const ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor::ActorValueInfo&)>::~function();
+
 
 // @f4 0x1406a1260  VC/functional:637
 namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor {
-struct std_function_void_Actor_ActorValueInfo_float_float_Actor
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor();
-};
-
-void std_function_void_Actor_ActorValueInfo_float_float_Actor::std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+class Actor;
+class ActorValueInfo;
 }   // namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor
+template std::function<void(ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor::Actor*,
+    const ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor::ActorValueInfo&, float,
+    float, ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor::Actor*)>::~function();
+
 
 // @f4 0x1406a12b0  VC/functional:652
 class FuncImpl

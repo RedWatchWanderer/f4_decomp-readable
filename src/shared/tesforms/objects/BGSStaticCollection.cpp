@@ -3758,31 +3758,13 @@ void std_Func_class_dtor_TESBoundObject(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_TESBoundObject
 
 // @f4 0x140302900  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_TESBoundObject {
+class TESBoundObject;
+namespace BGSStaticCollection { class REF_COL_DATA; }
+}   // namespace ns_std_function_dtor_TESBoundObject
+template std::function<void(ns_std_function_dtor_TESBoundObject::TESBoundObject*,
+    const ns_std_function_dtor_TESBoundObject::BGSStaticCollection::REF_COL_DATA&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_TESBoundObject();
-};
-
-void ObjectStub::std_function_dtor_TESBoundObject()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x140302b10
 namespace ns_BSMeshCombiner_dtor {

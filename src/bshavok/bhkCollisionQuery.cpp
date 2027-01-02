@@ -2380,31 +2380,13 @@ void hkArray_hknpShape_hkContainerHeapAllocator_dtor(hkArray_hknpShape_ptr* arra
 
 // @f4 0x141dc05d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor {
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hknpClosestPointsQuery {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // Resets element count to zero and deallocates owned array storage.
-    // src: reasoned name
-    void ClearAndDeallocate();
+struct hknpClosestPointsQuery
+{
+    char unknown[0x38];
 };
-
-void hkArray_hknpClosestPointsQuery::ClearAndDeallocate() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x38);
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    } else {
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    }
-}
 }   // namespace ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor::hknpClosestPointsQuery, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141dc0630  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor {
@@ -2445,45 +2427,23 @@ void hkArray_hknpRayCastQuery::hkArray_hknpRayCastQuery_hkContainerHeapAllocator
 
 // @f4 0x141dc0690  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hknpShapeCastQuery {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hknpShapeCastQuery
+{
+    char unknown[0x80];
 };
-
-void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor(hkArray_hknpShapeCastQuery* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 128);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor::hknpShapeCastQuery, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141dc06f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRotationf_hkContainerHeapAllocator_dtor {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkRotationf {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkRotationf
+{
+    char unknown[0x30];
 };
-
-void hkArray_hkRotationf_hkContainerHeapAllocator_dtor(hkArray_hkRotationf* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 48);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_hkRotationf_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkRotationf_hkContainerHeapAllocator_dtor::hkRotationf, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141dc0750  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpBSCustomCollisionFilter_hkContainerHeapAllocator_dtor {

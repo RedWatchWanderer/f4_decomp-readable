@@ -1456,32 +1456,10 @@ void std_Func_class_dtor_DebrisInstanceNode(std__Func_class* self)
 
 // @f4 0x142838290  VC/functional:637
 namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor {
-struct std_function_BSShaderProperty_RenderPassArray_void
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor();
-};
-
-void std_function_BSShaderProperty_RenderPassArray_void::std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSShaderProperty { class RenderPassArray; }
 }   // namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor
+template std::function<ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor::BSShaderProperty::RenderPassArray*(void)>::~function();
+
 
 // @f4 0x1428382e0  VC/functional:637
 namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
@@ -1542,62 +1520,15 @@ void std_function::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGr
 }   // namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142838380  VC/functional:637
-namespace ns_std_function_void_cdecl_unsigned_int_dtor {
-struct std_function_void_unsigned_int
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<void(unsigned int)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_unsigned_int_dtor();
-};
-
-void std_function_void_unsigned_int::std_function_void_cdecl_unsigned_int_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_void_cdecl_unsigned_int_dtor
 
 // @f4 0x1428383d0  VC/functional:637
 namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor {
-struct std_function_bool_NVFlex_DebrisInstanceNode
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor();
-};
-
-void std_function_bool_NVFlex_DebrisInstanceNode::std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace NVFlex { class DebrisInstanceNode; }
 }   // namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor
+template std::function<bool(ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor::NVFlex::DebrisInstanceNode&)>::~function();
+
 
 // @f4 0x142838420  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign {
