@@ -71,6 +71,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "types/CombatNavmeshSearchNode.h"
 #include "types/MovementActorAvoidanceParameters.h"
+#include "enums/ACTOR_STANCE.h"
 
 // @f4 0x14101f4e0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -1428,10 +1429,10 @@ struct MovementState {
 // The position to use for the current state.
 const NiPoint3* MovementState::CombatCoverLocation_QCurrentCoverLocation() const {
     switch (eActorStance) {
-    case 2:
-    case 3:
-    case 4:
-    case 5:
+    case STANCE_COVER_VERY_LOW:
+    case STANCE_COVER_LOW:
+    case STANCE_COVER_MID:
+    case STANCE_COVER_HIGH:
         return &AttackLocation;
     default:
         return &CoverLocation;

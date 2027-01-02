@@ -10750,25 +10750,25 @@ struct BSInputEventUser {
 void BSInputEventUser::HandleInputEvent(const InputEvent* apEvent) {
     if (InputEventHandlingEnabled && apEvent && apEvent->eHandled != 2 && ShouldHandleEvent(apEvent)) {
         switch (apEvent->eEventType) {
-        case 0:
+        case IET_BUTTON:
             On0(apEvent);
             break;
-        case 3:
+        case IET_CHAR:
             On3(apEvent);
             break;
-        case 1:
+        case IET_MOUSE_MOVE:
             On1(apEvent);
             break;
-        case 2:
+        case IET_CURSOR_MOVE:
             On2(apEvent);
             break;
-        case 4:
+        case IET_THUMBSTICK:
             On4(apEvent);
             break;
-        case 5:
+        case IET_DEVICE_CONNECT:
             On5(apEvent);
             break;
-        case 6:
+        case IET_KINECT:
             On6(apEvent);
             break;
         default:

@@ -3156,7 +3156,7 @@ namespace PowerArmor {
                     if (fHealth >= 0.0f) {
                         fFull = PowerArmor_fNewBatteryCapacity_uValue_str;
                         ActorValue& rValue2 = BSTSingletonImplicit<ActorValue>::QInstance();
-                        arActor.ModActorValue(2, rValue2.index, fFull * fHealth - fFull);
+                        arActor.ModActorValue(AVM_DAMAGE, rValue2.index, fFull * fHealth - fFull);
                     }
                 }
             }
