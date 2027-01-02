@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSStringT.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // @f4 0x14146e7c0  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:770
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -21,14 +22,6 @@ public:
 
 
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
-}
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

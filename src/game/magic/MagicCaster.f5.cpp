@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "AIProcess.h"
+#include "enums/SOUND_LEVEL.h"
 
 // @f4 0x140c66e70  game/magic/MagicCaster.cpp:2287
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -32,7 +33,6 @@ public:
     AIProcess* pCurrentProcess;
 };
 
-enum SOUND_LEVEL { SOUND_LEVEL_LOUD, SOUND_LEVEL_NORMAL, SOUND_LEVEL_SILENT, SOUND_LEVEL_VERY_LOUD, SOUND_LEVEL_QUIET };
 class EffectSetting {
     char effectData[0x160];
 

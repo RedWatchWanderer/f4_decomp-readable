@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSScript_ICachedErrorMessage.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 class BSFixedStringCS
 {
@@ -18,13 +19,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-namespace BSStorageDefs
-{
-    enum ErrorCode
-    {
-        NONE = 0
-    };
-}
 
 class BSStorage : public BSIntrusiveRefCounted
 {

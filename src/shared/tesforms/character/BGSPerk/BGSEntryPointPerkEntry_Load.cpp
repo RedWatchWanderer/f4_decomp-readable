@@ -2,6 +2,7 @@
 #include "types/BGSPerkEntry.h"
 #include "types/TESConditionItem.h"
 #include "types/EntryPointPerkEntryData.h"
+#include "CHUNK_ID.h"
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -32,26 +33,6 @@ inline void operator delete[](void* apMemory, MemoryManager& arManager)
     arManager.Deallocate(apMemory, false);
 }
 
-// A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
-enum CHUNK_ID {
-    DATA_ID = 0x41544144,
-    PRKC_ID = 0x434b5250,
-    CIDA_ID = 0x41445443,
-    EPFT_ID = 0x54465045,
-    EPFD_ID = 0x44465045,
-    EPF2_ID = 0x32465045,
-    EPF3_ID = 0x33465045,
-    EPFB_ID = 0x42465045,
-    SCDA_ID = 0x41444353,
-    SCTX_ID = 0x58544353,
-    QNAM_ID = 0x4d414e51,
-    SCHR_ID = 0x52484353,
-    SCRO_ID = 0x4f524353,
-    SCRV_ID = 0x56524353,
-    SLSD_ID = 0x44534c53,
-    SCVR_ID = 0x52564353,
-    PRKF_ID = 0x464b5250
-};
 
 // The plugin file being read.  src: f4decomp_symbols.json (TESFile), PC_PDB_2019 (m_actualChunkSize)
 class TESFile {

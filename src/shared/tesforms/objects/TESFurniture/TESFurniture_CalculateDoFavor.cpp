@@ -8,6 +8,7 @@
 #include "SEX.h"
 #include "types/BGSDialogueBranch.h"
 #include "BSFixedString.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
 
 namespace BSStringPool
 {
@@ -66,11 +67,6 @@ enum DIALOGUE_TYPE
     DT_FAVORS = 4
 };
 
-enum DIALOGUE_SUBTYPE
-{
-    DST_FAVOR_REFUSE = 0x14,
-    DST_FAVOR_MORALITY_REFUSE = 0x16
-};
 
 
 class BGSAnimationSubGraphDataSingleton

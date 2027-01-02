@@ -28,6 +28,8 @@ void XMScalarSinCos(float *pSin, float *pCos, float Value);
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "types/hknpCollisionQueryType.h"
+#include "enums/DecalCaster_CUSTOM_PICK.h"
+#include "enums/bhkCollisionQuery_ResultsState.h"
 
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 extern float fBS2HkScaleSC_Projectile;
@@ -206,7 +208,6 @@ class bhkCollisionQueryRequest {
 };
 
 namespace bhkCollisionQuery {
-enum ResultsState { RS_INVALID, RS_READY, RS_PENDING, RS_EXPIRED };
 bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest &arRequest);
 ResultsState GetResults(const bhkCollisionQueryResultHandle &arRequestHandle, bhkCollisionQueryResult &arResults,
                         bhkCollisionQueryRequest *apOriginalRequest);
@@ -308,7 +309,6 @@ NiAVObject *GetAVObjectFromBodyID(const hknpBSWorld &arWorld, hknpBodyId aBodyId
 } // namespace bhkUtilFunctions
 
 namespace DecalCaster {
-enum CUSTOM_PICK { CUSTOM_PICK_ACTORS = 0 };
 unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK aeCustomPick, bool abIgnoreActorRagdoll);
 void GetPenetrations(bhkWorld *apWorld, const NiPoint3A &arPos, float afRadius,
                      hknpCollisionQueryCollector &arCollector, unsigned __int64 aCustomCollideLayers);

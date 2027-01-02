@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSSaveLoadFormInfo.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 class BGSSaveLoadStatsMap;
 class SavedFormData;
@@ -15,9 +16,6 @@ struct MiscSaveStat;
 
 enum INITIAL_DATA_TYPE {};
 
-namespace BSContainer {
-    enum ForEachResult { Stop = 0, Continue = 1 };
-}
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);

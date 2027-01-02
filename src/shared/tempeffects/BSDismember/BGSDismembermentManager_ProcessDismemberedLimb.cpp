@@ -12,6 +12,8 @@
 #include <xmmintrin.h>
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
+#include "enums/BGSBodyPartDefs_LIMB_ENUM.h"
+#include "enums/COL_LAYER.h"
 
 class BSFixedString {
 public:
@@ -25,15 +27,7 @@ extern float fCombatDismemberedHomeRunHeadLift_uValue_str;
 extern float fCombatDismemberedHomeRunHeadVelocity_uValue_str;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-namespace BGSBodyPartDefs {
-    enum LIMB_ENUM {
-        LIMB_TORSO = 0
-    };
-}
 
-enum COL_LAYER {
-    L_UNIDENTIFIED = 0
-};
 
 namespace hknpMotionPropertiesId {
     enum Preset {

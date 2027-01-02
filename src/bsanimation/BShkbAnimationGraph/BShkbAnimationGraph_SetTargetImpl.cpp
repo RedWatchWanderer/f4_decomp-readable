@@ -7,6 +7,7 @@
 #include "hkbGeneratorOutput.h"
 #include <float.h>
 #include "types/BSBoneLODSetting.h"
+#include "enums/BSVisit_BSVisitControl.h"
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -70,12 +71,6 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
 
     template <class F>
     inline BSVisitControl TraverseScenegraphAVObjects(NiAVObject* apObject, F& arFunctor)

@@ -28,6 +28,8 @@
 #include "types/BGSBodyPart.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSProjectileData.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 class Actor;
 class PlayerCharacter;
@@ -39,8 +41,6 @@ class MagicItem;
 class VATSCommand;
 class VATS;
 
-enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_NONE = 0 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_NORMAL = 3 };
 namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }
 
 extern SettingT<GameSettingCollection> fAutoAimMaxDegrees;

@@ -6,7 +6,7 @@
 #include "SEX.h"
 #include "types/BaseExtraList.h"
 #include "types/TESContainer.h"
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL = 0 };
+#include "enums/IO_TASK_PRIORITY.h"
 struct EngineAllocated {
 };
 class QueuedFile : public EngineAllocated {

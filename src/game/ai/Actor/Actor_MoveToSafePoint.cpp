@@ -21,6 +21,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/IAITarget.h"
 #include "types/IVisitProcedures.h"
+#include "enums/PACK_LOC_TYPE.h"
 
 extern const __m128 DirectX_g_XMInfinity;   // DirectX::g_XMInfinity
 
@@ -275,7 +276,6 @@ public:
     unsigned char GetFlag9() const { return (unsigned char)(Data_iFlags >> 9) & 1; }
 };
 
-enum PACK_LOC_TYPE { PLT_EDITORLOC = 3 };
 
 class PackageLocation
 {

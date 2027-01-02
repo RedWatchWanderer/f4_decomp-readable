@@ -21,6 +21,8 @@ extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 #include "AIProcess.h"
 #include "hkcdRay.h"
 #include "types/hknpCollisionQueryType.h"
+#include "enums/GUN_STATE.h"
+#include "enums/bhkCollisionQuery_ResultsState.h"
 
 namespace DirectX {
 struct XMVECTORI32 {
@@ -91,7 +93,6 @@ public:
   unsigned short group;
 };
 
-enum GUN_STATE { GUN_STATE_SIGHTED = 6, GUN_STATE_FIRING_SIGHTED = 8 };
 
 struct ActorMethods {
   void *methods[0xc7];
@@ -234,7 +235,6 @@ public:
   char requestTail[0x10];
 };
 namespace bhkCollisionQuery {
-enum ResultsState { RS_INVALID, RS_READY, RS_PENDING, RS_EXPIRED };
 bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest &arRequest);
 ResultsState GetResults(const bhkCollisionQueryResultHandle &arRequestHandle, bhkCollisionQueryResult &arResults,
                         bhkCollisionQueryRequest *apOriginalRequest);

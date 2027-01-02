@@ -4,6 +4,7 @@
 #include "shared/BSTaskManagerTaskCycleComleteEvent.h"
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
+#include "enums/BSTaskManagerWaitAction.h"
 extern "C" __declspec(dllimport) void __stdcall
 InitializeCriticalSection(_RTL_CRITICAL_SECTION *);
 inline void *allocate(size_t size, unsigned align, bool aligned) {
@@ -30,7 +31,6 @@ template <class Event> struct BSTEventSource {
   bool notifying;
   BSTEventSource() : lock(), notifying(false) {}
 };
-enum BSTaskManagerWaitAction { BSTM_WA_CANCEL_TASK };
 template <class T> class BSTAtomicValue {
 public:
   T Value;

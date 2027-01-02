@@ -3,12 +3,13 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "enums/LOCK_LEVEL.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x14030a610  shared/tesforms/objects/DoorLock.cpp:187
 class TESForm;
 class TESBoundObject;
 
-enum PACKAGE_OBJECT_TYPE { POTYPE_NONE = 0 };
 
 class TESObjectCELL {
 public:
@@ -181,7 +182,6 @@ extern Actor* pPlayer;            // PlayerCharacter::pinstanceS
 extern int iLockLevelMaxImpossible_uValue_str;               // highest lock level an alarmed actor may open
 extern TESBoundObject* pLockpick;   // the lockpick item
 
-enum LOCK_LEVEL { LL_REQUIRES_KEY = 4 };
 
 struct REFR_LOCK {
     LOCK_LEVEL GetLockLevel(TESObjectREFR* apRef) const;

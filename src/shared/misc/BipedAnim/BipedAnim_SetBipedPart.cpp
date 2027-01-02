@@ -14,6 +14,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/TESObject.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
+#include "SEX.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -40,7 +41,6 @@ public:
     T* pPtr;
 };
 
-enum SEX { SEX_MALE, SEX_FEMALE };
 enum FormType { kArmor = 0x1d, kLight = 0x22 };
 
 

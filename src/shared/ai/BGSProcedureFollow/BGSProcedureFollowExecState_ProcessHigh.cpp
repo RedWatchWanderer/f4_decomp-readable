@@ -18,6 +18,8 @@
 #include <xmmintrin.h>
 #include "shared/HandleManager.h"
 #include "ENUM_FORM_ID.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/MEM_CONTEXT.h"
 
 class Actor;
 class AIProcess;
@@ -974,7 +976,6 @@ public:
     void QueueAddFollower(ActorHandle ahLeader, ActorHandle ahFollower, float afRadius);
 };
 
-enum DIALOGUE_TYPE { DT_MISCELLANEOUS = 7 };
 enum DIALOGUE_SUBTYPE { DST_MISC_TIME_TO_GO = 0x56 };
 class BGSStoryTeller;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;                // BGSStoryTeller::pInstanceS
@@ -985,7 +986,6 @@ public:
     TESTopicInfo* GetRunningQuestTopicInfo(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR* apSpeaker, TESObjectREFR* apTarget, TESTopic* apTopic, BGSDialogueBranch* apBranch, BGSKeyword* apKeyword);
 };
 
-enum MEM_CONTEXT { MC_NM_PATH = 0x4a };              // the memory context of path requests
 
 // Puts the thread's allocations into a memory context for a scope
 struct AutoMemContext

@@ -6,11 +6,11 @@
 #include "shared/TESCamera.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x141246100  game/ai/camera/FurnitureCameraState.cpp:45
 class Actor;
 
-enum SIT_SLEEP_STATE { SIT_SLEEP_NORMAL = 0 };
 
 class ActorState {
 public:

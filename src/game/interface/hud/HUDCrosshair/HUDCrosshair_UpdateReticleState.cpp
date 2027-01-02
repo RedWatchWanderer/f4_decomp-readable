@@ -2,6 +2,7 @@
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
 #include "Actor.h"
+#include "enums/CrosshairMode.h"
 
 class BSFixedStringCS
 {
@@ -46,18 +47,6 @@ namespace nsFlashCrosshair
     const BSFixedStringCS& QCSDot();
 }
 
-enum CrosshairMode
-{
-    INVALID = 0,
-    HOLSTERED = 1,
-    MELEE = 2,
-    HAND_TO_HAND = 3,
-    GUN = 4,
-    ADS_NO_SCOPE = 5,
-    ADS = 6,
-    COMMAND = 7,
-    ACTIVATE = 8
-};
 
 template <class T>
 class BSTOptional

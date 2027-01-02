@@ -4,6 +4,7 @@
 #include "types/TESRegionData.h"
 #include "types/TESRegionPoint.h"
 #include "types/TESRegionPointList.h"
+#include "enums/REGION_DATA_ID.h"
 
 class BSFixedStringCS {
 public:
@@ -26,9 +27,6 @@ public:
     }
 };
 
-enum REGION_DATA_ID {
-    REGION_DATA_MAP_ID = 4
-};
 
 
 class TESRegionDataMap : public TESRegionData {

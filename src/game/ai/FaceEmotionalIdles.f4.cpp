@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "NewOverloads.h"
 #include "BSFixedString.h"
+#include "enums/BSResource_ErrorCode.h"
 
 // @f4 0x1409c25f0  game/ai/FaceEmotionalIdles.cpp:567
 namespace ns_SetupStateMachineData {
@@ -73,10 +74,6 @@ StateMachineResult SetupStateMachineData(unsigned char* apData, unsigned int aui
 
 namespace BSResource {
 
-// src: PC_PDB_2019 (BSResource::ErrorCode)
-enum ErrorCode {
-    EC_NONE = 0
-};
 
 // src: PC_PDB_2019 (BSResource::Location)
 class Location;

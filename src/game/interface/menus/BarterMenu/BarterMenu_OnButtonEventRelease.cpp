@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "shared/NiRect.h"
 #include "Actor.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/WARNING_TYPES.h"
 
 extern unsigned UserEvents_QCancel_local_static_guard, UserEvents_QXButton_local_static_guard;
 extern BSFixedString UserEvents_QCancel_CancelStr, UserEvents_QXButton_XButtonStr;
@@ -41,7 +43,6 @@ const BSFixedString& QRShoulder();
 }
 
 namespace InterfaceStrings { const BSFixedString& QBarterMenu(); }
-enum UI_MESSAGE_TYPE { UIMT_HIDE = 3 };
 class UIMessageQueue {
 public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
@@ -85,7 +86,6 @@ public:
 };
 }
 
-enum WARNING_TYPES { WARN_INGAME_MESSAGE = 26 };
 class MessageMenuManager {
 public:
     void Create(const char* apHeaderText, const char* apBodyText, IMessageBoxCallback* apCallback,

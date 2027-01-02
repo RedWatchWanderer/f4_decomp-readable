@@ -9,6 +9,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSGeometry.h"
 #include "types/BGSShaderParticleGeometryData.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // @f4 0x140737430  shared/tempeffects/BSTempEffectSPG.cpp:156
 // BSTempEffectSPG::FadeInSPG (0x140737430): starts fading in the particle geometry of a shader particle record, unless
@@ -20,14 +21,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
-}
 
 template <class T1, class T2>
 struct BSTTuple

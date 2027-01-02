@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "NewOverloads.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008a960  shared/extradata/ExtraDataList.cpp:6884
 
@@ -20,9 +21,6 @@ private:
     uint32_t uiPrevious;
 };
 
-enum EXTRA_DATA_TYPE {
-    EXTRA_HEAD_TRACK_TARGET = 0x45
-};
 
 
 

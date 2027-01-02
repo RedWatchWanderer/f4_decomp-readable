@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <new>
 #include "enums/bnet_BNetServer.h"
+#include "enums/bnet_Platform.h"
 
 // @f4 0x14263e490
 // bnet::UgcAddReleaseNoteRequest constructor: sets up the "add release note" UGC
@@ -11,10 +12,6 @@
 
 namespace bnet
 {
-    enum Platform
-    {
-        GOOGLEPLAY
-    };
 
     const char* PlatformEnumToString(Platform platform);
 }

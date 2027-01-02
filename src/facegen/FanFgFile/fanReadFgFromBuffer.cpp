@@ -1,6 +1,7 @@
 #include "NewOverloads.h"
 #include <string>
 #include <vector>
+#include "enums/FutErrorCodeE.h"
 
 template<class T> class FR2MatrixVTC {
 public:
@@ -28,7 +29,6 @@ struct FanFgFileDataS {
     std::vector<unsigned char> detailTexJpeg;
 };
 
-enum FutErrorCodeE { FUTERR_FILE_CORRUPT = 1, FUTERR_FILE_INCORRECT_TYPE = 2 };
 extern void futSetLastError(FutErrorCodeE err, std::string txt);
 typedef std::vector<char>::const_iterator BufferIterator;
 // @f4-second-body 0x142931af0

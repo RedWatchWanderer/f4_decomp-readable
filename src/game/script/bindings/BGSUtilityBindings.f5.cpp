@@ -1,6 +1,7 @@
 // Functions of game/script/bindings/BGSUtilityBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "enums/CALENDAR_MONTH.h"
 
 // @f4 0x141451d10  game/script/bindings/BGSUtilityBindings.cpp:98
 // src: PC_PDB_2019 (BSFixedString)
@@ -12,10 +13,6 @@ public:
     void* pData;
 };
 
-enum CALENDAR_MONTH
-{
-    MONTH_NONE = 0
-};
 
 // src: PC_PDB_2019 (Date)
 class Date

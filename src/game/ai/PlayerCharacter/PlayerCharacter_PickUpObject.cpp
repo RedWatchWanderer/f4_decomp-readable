@@ -10,6 +10,7 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/EXTRA_FLAGS_ENUM.h"
 #include "enums/OBJECT_ACTION.h"
+#include "enums/AQUIRE_TYPE.h"
 class ExtraDataList;
 class TESObjectCELL;
 class TESNPC : public TESForm {};
@@ -156,7 +157,6 @@ public:
         }
     }
 };
-enum AQUIRE_TYPE { AQUIRE_TYPE_STEAL = 1, AQUIRE_TYPE_PICKUP = 4 };
 namespace ItemSteal {
 struct Event {
     int uiNumStolen;

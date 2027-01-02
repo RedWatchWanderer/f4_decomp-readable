@@ -14,6 +14,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSKeywordForm.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 
 class BGSProjectile;
@@ -328,15 +329,6 @@ public:
 };
 
 
-namespace BSContainer
-{
-    // src: reasoned from the traversal result
-    enum ForEachResult : int
-    {
-        Stop,
-        Continue
-    };
-}
 
 // src: PC_PDB_2019 0x1401afbd0 (scoped inventory traversal)
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>

@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "shared/IMenu.h"
+#include "enums/ITEM_REMOVE_REASON.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bcae50  game/interface/menus/TerminalMenu.cpp:2794
 // BSTArrayBase::BSTArrayBase and BSTArrayBase::~BSTArrayBase, called by placeholder as BSTArray.h says.
@@ -88,10 +90,6 @@ class TESBoundObject {
 class BGSNote : public TESBoundObject {
 };
 
-// Why an item leaves an inventory.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
-enum ITEM_REMOVE_REASON {
-    IRR_STORE_IN_CONTAINER = 4,
-};
 
 // A placed object.  src: PC_PDB_2019 (class name and virtual order); slots 1-108 are not used here
 class TESObjectREFR {
@@ -249,10 +247,6 @@ public:
     const char* pData;
 };
 
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    UIMT_USER_EVENT = 6,
-};
 // The data of a UI message.  src: PC_PDB_2019 (class name)
 class BSUIMessageData {
 public:

@@ -6,6 +6,8 @@
 #include "NewOverloads.h"
 #include "Scaleform_GFx_Value.h"
 #include "types/MenuModeChangeEvent.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // src: PC_PDB_2019 MessageBoxMenu::ShowMessage 0x1412adfd0 (MessageBoxMenu.obj)
 
@@ -281,16 +283,7 @@ struct GFxValue : public Scaleform::GFx::Value
     }
 };
 
-enum UI_DEPTH_PRIORITY
-{
-    UIDP_STANDARD = 6
-};
 
-enum UI_MESSAGE_TYPE
-{
-    UIMT_SHOW = 1,
-    UIMT_HIDE = 3
-};
 
 // src: PC_PDB_2019 class MessageBoxData (size 0x68)
 class IMessageBoxCallback;

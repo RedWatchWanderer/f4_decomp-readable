@@ -12,6 +12,7 @@
 #include "types/BGSPerkRankArray.h"
 #include "types/BGSPropertySheet.h"
 #include "types/BGSSkinForm.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140138260  shared/formcomponents/BGSAttackDataForm.cpp:76
 class TESForm;
@@ -26,12 +27,6 @@ public:
 };
 
 
-// form types (only the values used here; enumerator names are guesses)
-enum ENUM_FORM_ID
-{
-    RACE_ID = 0x11,
-    NPC__ID = 0x2D
-};
 
 class TESForm : public BaseFormComponent
 {

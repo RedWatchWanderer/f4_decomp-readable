@@ -1,12 +1,9 @@
 #include "f4_common.h"
 #include "shared/BSStorage.h"
 #include "shared/BSTMessageQueue.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 
-namespace BSContainer
-{
-    enum ForEachResult { Stop = 0, Continue = 1 };
-}
 
 namespace BSScript
 {

@@ -23,6 +23,7 @@
 #include "types/BGSInventoryItem.h"
 #include "types/BGSForcedLocRefType.h"
 #include "NiPointer.h"
+#include "enums/OBJECT_ACTION.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -65,10 +66,6 @@ namespace BGSMod { namespace Template {
 template<class T0, class T1> struct BSTDefaultScatterTable;
 template<class T0, class T1, template<class, class> class T2> class BSTHashMap;
 
-enum OBJECT_ACTION   // src: PC_PDB_2019 (decorated names of ExtraDataList::ToggleAction / GetAction)
-{
-    OBJECT_ACTION_OPEN_BY_DEFAULT = 8   // src: reasoned (the open/close action; its enumerator name is not known)
-};
 
 // shared/formcomponents/tesform.h:263 (flag-only copy of TESForm.h plus the non-virtual members called here)
 class TESForm : public BaseFormComponent

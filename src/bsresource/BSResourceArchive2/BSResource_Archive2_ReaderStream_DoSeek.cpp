@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "enums/BSResource_ErrorCode.h"
+#include "enums/BSResource_SeekMode.h"
 
 namespace BSResource
 {
@@ -18,18 +20,7 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode : unsigned int
-    {
-        EC_NONE = 0,
-        EC_UNSUPPORTED = 8
-    };
 
-    enum SeekMode
-    {
-        SM_SET = 0,
-        SM_CUR = 1,
-        SM_END = 2
-    };
 
     class Stream
     {

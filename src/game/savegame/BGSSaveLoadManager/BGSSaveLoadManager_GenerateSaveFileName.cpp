@@ -10,6 +10,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "types/BGSSaveLoadHeader.h"
+#include "enums/DifficultyLevel.h"
 
 class DynamicMemoryManagementPol
 {
@@ -125,10 +126,6 @@ extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const _FILET
 class TESWorldSpace : public TESForm {};
 class TESObjectCELL : public TESForm {};
 
-enum DifficultyLevel
-{
-    DIFFICULTY_TRUE_SURVIVAL = 6
-};
 
 class TESDataHandler
 {

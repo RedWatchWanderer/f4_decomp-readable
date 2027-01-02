@@ -278,6 +278,9 @@ XMMATRIX DirectX_XMMatrixMultiplyTranspose(CXMMATRIX left, CXMMATRIX right)
 
 #include <float.h>
 #include <math.h>
+#include "enums/BSGraphics_ConstantGroupLevel.h"
+#include "enums/BSGraphics_TextureAddressMode.h"
+#include "enums/BSGraphics_TextureFilterMode.h"
 
 // Short field names, stand-in types and inline helper names are ours unless identified by the symbols.
 // These layouts describe the members used by the geometry pass.
@@ -656,9 +659,6 @@ class BSDFPrePassShader : public BSShader {
     unsigned int uiCurrentDecl;
 };
 namespace BSGraphics {
-enum ConstantGroupLevel { CONSTANT_GROUP_LEVEL_GEOMETRY = 2 };
-enum TextureAddressMode { TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T = 3 };
-enum TextureFilterMode { TEXTURE_FILTER_MODE_NEAREST = 0, TEXTURE_FILTER_MODE_BILERP = 1 };
 
 class ConstantGroup {
 public:

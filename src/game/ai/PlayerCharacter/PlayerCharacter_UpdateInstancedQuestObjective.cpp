@@ -11,6 +11,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/TESQuestTarget.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -25,9 +26,6 @@ public:
     uint32_t previous;
 };
 
-namespace BSContainer {
-enum ForEachResult { Stop, Continue };
-}
 
 extern SettingT<INISettingCollection> iMaxQuestObjectives;
 

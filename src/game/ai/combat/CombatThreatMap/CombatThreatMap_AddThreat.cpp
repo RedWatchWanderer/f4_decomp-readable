@@ -17,6 +17,7 @@
 #include "TESForm.h"
 #include "types/TBO_InstanceData.h"
 #include "types/CombatObjectBase.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 class BGSExplosion;
 
@@ -94,15 +95,6 @@ public:
     float fDamage;   // 0x120  src: reasoned
 };
 
-namespace BSContainer
-{
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
-}
 
 // src: PC_PDB_2019 (MagicItemTraversalFunctor; vftable 0x142c4fc10)
 class MagicItemTraversalFunctor

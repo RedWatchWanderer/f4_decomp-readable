@@ -188,6 +188,7 @@ public:
 #include "BSTEventSource.h"
 #include "NewOverloads.h"
 #include "NiPoint3.h"
+#include "enums/PackageNS_CRIME_TYPE.h"
 
 
 
@@ -686,13 +687,6 @@ class CombatManager
 public:
     CombatGroup* GetCombatGroup(unsigned int auiGroupID);
 };
-namespace PackageNS
-{
-    enum CRIME_TYPE
-    {
-        CRIME_TYPE_NONE = -1
-    };
-}
 class ProcessLists
 {
 public:

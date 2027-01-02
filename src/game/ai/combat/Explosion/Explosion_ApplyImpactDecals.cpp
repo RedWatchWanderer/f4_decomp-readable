@@ -26,6 +26,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "enums/Explosion_Flags.h"
 #include "types/hknpCollisionQueryType.h"
+#include "enums/DecalCaster_CUSTOM_PICK.h"
 
 // Q14: the kit's NiPoint3A declares no alignment: a private subclass, aligned to 16 bytes, for the points used as SIMD values
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -659,10 +660,6 @@ namespace BSRandom
 
 namespace DecalCaster
 {
-    enum CUSTOM_PICK
-    {
-        CUSTOM_PICK_ACTORS = 0
-    };
     unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK ePick, bool bGenerate);
     void GetPenetrations(bhkWorld* apWorld, const NiPoint3A& arPoint, float afRadius, hknpCollisionQueryCollector& arCollector, unsigned __int64 auiLayers);
 }

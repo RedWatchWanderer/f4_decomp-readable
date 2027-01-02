@@ -4,13 +4,13 @@
 #include <stdlib.h>
 #include <new>
 #include "types/ScrapHeap.h"
+#include "enums/BSCRC32_ForceCaseMode.h"
 
 
 void BSFixedString_ctor(BSFixedString* apThis);                 // BSFixedString::BSFixedString
 const char* BSFixedString_QString(const BSFixedString* apThis);    // BSFixedString::QString
 
 namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE = 0, FORCE_CASE_LOWER = 1, FORCE_CASE_UPPER = 2 };
 uint32_t GenerateCRC(uint32_t& arCRC, const char* __restrict apString, ForceCaseMode aeMode, uint32_t auiSeed);
 }
 

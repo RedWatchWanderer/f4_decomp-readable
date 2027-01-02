@@ -2,6 +2,7 @@
 #include "NiPoint3.h"
 #include "types/RagDollBone.h"
 #include "types/FORM.h"
+#include "CHUNK_ID.h"
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -26,11 +27,6 @@ inline void* operator new[](size_t auiSize, MemoryManager& arManager)
     return arManager.Allocate(auiSize, 0, false);
 }
 
-// A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
-enum CHUNK_ID {
-    XRGD_ID = 0x44475258,
-    XRGB_ID = 0x42475258
-};
 
 
 // The thread-safe file map of a plugin file: a BSTHashMap<unsigned int, TESFile*>.  src: PC_PDB_2019 (48 bytes)

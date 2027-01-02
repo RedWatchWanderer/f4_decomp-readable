@@ -17,12 +17,8 @@
 #include "BSTEventSink.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/MEM_CONTEXT.h"
 
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator used here)
-enum MEM_CONTEXT
-{
-    MC_VM_BINDING = 0x16
-};
 
 // the thread-local current memory context
 extern __declspec(thread) MEM_CONTEXT etMemContextS;

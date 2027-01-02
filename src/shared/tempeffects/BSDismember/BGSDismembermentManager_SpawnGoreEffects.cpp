@@ -31,6 +31,7 @@
 #include "types/NiObjectGarbage.h"
 #include "types/TESModel.h"
 #include "types/BGSBodyPart.h"
+#include "enums/BGSBodyPartDefs_CAUSE_OF_DEATH.h"
 
 // src: PC_PDB_2019 0x1402ae970 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -48,10 +49,6 @@ namespace BGSBodyPartDefs
     enum LIMB_ENUM
     {
         LIMB_NONE = -1
-    };
-    enum CAUSE_OF_DEATH
-    {
-        CAUSE_OF_DEATH_NONE = -1
     };
 }
 

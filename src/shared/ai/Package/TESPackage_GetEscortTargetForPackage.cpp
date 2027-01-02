@@ -12,6 +12,7 @@
 #include "types/PACKAGE_DATA.h"
 #include "types/PackageLocation.h"
 #include "enums/PTYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
@@ -84,14 +85,6 @@ public:
     void AddToProcedureIndexRunning(Actor* apActor, int aiIndex);                        // 0x140e2a800
 };
 
-// src: PC_PDB_2019 (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
-    PTT_REFERENCE = 0,
-    PTT_OBJECT = 1,
-    PTT_TYPE = 2,
-    PTT_LINKEDREF = 3
-};
 
 class TESPackage;
 

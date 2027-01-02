@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "enums/BGSConveyorBelt_Errors.h"
 
 class NiAVObject;
 
@@ -54,7 +55,6 @@ public:
 
 namespace BGSConveyorBelt
 {
-enum Errors { ERR_OK = 0, ERR_ALREADY_ADDED = 4 }; // names inferred
 
 class ConveyorBelt : public InitActionI
 {

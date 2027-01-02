@@ -7,11 +7,8 @@
 #include "types/FORM.h"
 #include "types/FORM_GROUP.h"
 #include "types/FILE_HEADER.h"
+#include "enums/TES_RETURN_CODE.h"
 
-enum TES_RETURN_CODE {
-    TES_ERROR_NONE = 0,
-    TES_ERROR_WRITE_FAILURE = 10
-};
 
 
 

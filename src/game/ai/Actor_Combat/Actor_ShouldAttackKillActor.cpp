@@ -12,6 +12,8 @@
 #include <intrin.h>
 #include "shared/BGSAimModel.h"
 #include "enums/HitData_Flag.h"
+#include "enums/BGSBodyPartDefs_LIMB_ENUM.h"
+#include "enums/STAGGER_MAGNITUDE.h"
 
 class AIProcess;
 class Actor;
@@ -64,14 +66,6 @@ namespace ActionPoints {
         ACTION_ATTACK_UNARMED = 0
     };
 }
-namespace BGSBodyPartDefs {
-    enum LIMB_ENUM {
-        LIMB_NONE = -1
-    };
-}
-enum STAGGER_MAGNITUDE {
-    STAGGER_NONE = 0
-};
 
 template <class T, class TAllocator = BSTArrayHeapAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase {};

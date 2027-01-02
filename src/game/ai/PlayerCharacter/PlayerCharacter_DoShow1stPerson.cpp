@@ -16,6 +16,7 @@
 #include "types/CachedValues.h"
 #include "enums/ACTOR_SOUND_HANDLE.h"
 #include "enums/DEFAULT_OBJECT.h"
+#include "enums/FirstThirdPersonSwitch_Perspective.h"
 
 class NiNode;
 class NiLight;
@@ -185,11 +186,6 @@ struct BGSBehaviorRootData
 
 namespace FirstThirdPersonSwitch
 {
-    enum Perspective
-    {
-        First = 0,
-        Third = 1
-    };
 
     struct Event
     {

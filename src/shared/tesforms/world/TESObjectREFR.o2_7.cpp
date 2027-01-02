@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140410140  shared/tesforms/world/TESObjectREFR.cpp:14512
 class TESForm
@@ -51,10 +52,6 @@ public:
     TESObjectCELL* GetTeleportCell();
 };
 
-enum PACKAGE_OBJECT_TYPE
-{
-    POTYPE_NONE = 0
-};
 
 struct OBJ_REFR
 {

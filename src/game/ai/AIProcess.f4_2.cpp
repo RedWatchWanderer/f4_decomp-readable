@@ -10,6 +10,7 @@
 #include "types/ActorPackageData.h"
 #include "types/CachedValues.h"
 #include "ENUM_FORM_ID.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 // @f4 0x140e2bcb0  game/ai/AIProcess.cpp:2388
 class TESPackage;
@@ -162,10 +163,6 @@ public:
     void UpdatePackageData(TESPackage* apPackage);
 };
 
-enum PACKAGE_PROCEDURE_TYPE
-{
-    PACKAGE_PROCEDURE_NONE = -1
-};
 
 class Procedure
 {

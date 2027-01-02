@@ -33,6 +33,9 @@
 #include "shared/HandleManager.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/BSContainer_ForEachResult.h"
+#include "enums/CopyEventDataAction.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 
 class __declspec(align(16)) NiPoint3AAlign : public NiPoint3
@@ -385,14 +388,6 @@ public:
     bool bCriticalAttack : 1;
 };
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
-}
 
 template <class T> class BSTArrayConstIterator
 {
@@ -597,7 +592,6 @@ namespace InterfaceStrings
 {
     const BSFixedString& QVATSMenu();
 }
-enum UI_MESSAGE_TYPE { UIMT_HIDE = 3 };
 class UIMessageQueue;
 extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -672,11 +666,6 @@ private:
     bool hasValue;
 };
 
-enum CopyEventDataAction
-{
-    CLEAR_EVENT_RECEIVED_FLAG = 1,
-    CLEAR_EVENT_VALUE = 2
-};
 
 class HUDPerkVaultBoySwfDisplayEvent
 {

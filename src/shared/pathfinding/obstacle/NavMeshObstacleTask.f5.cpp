@@ -5,6 +5,8 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include "types/BSNavmeshObstacleData.h"
+#include "enums/OBSTACLE_TASK_RESULT.h"
+#include "enums/OBSTACLE_TASK_TYPE.h"
 
 // @f4 0x140766a10  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:238
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -48,20 +50,7 @@ public:
     T* pPtr;
 };
 
-enum OBSTACLE_TASK_TYPE
-{
-    OBSTACLE_TASK_TYPE_ADD_OBSTACLE = 0x10,
-    OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE = 0x11,
-    OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE = 0x20,
-    OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE = 0x21,
-    OBSTACLE_TASK_TYPE_ADD_DOOR = 0x30,
-    OBSTACLE_TASK_TYPE_REMOVE_DOOR = 0x40,
-};
 
-enum OBSTACLE_TASK_RESULT
-{
-    OBSTACLE_TASK_RESULT_SUCCESS = 0
-};
 
 class ObstacleTaskNavMeshOperation
 {

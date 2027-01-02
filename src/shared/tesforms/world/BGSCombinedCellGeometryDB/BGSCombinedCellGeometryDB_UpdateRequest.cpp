@@ -9,6 +9,7 @@
 #include "types/ExtraDataList.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/BSResource_ErrorCode.h"
 
 class QueuedFile {
   public:
@@ -54,7 +55,6 @@ class TESObjectCELL : public TESForm {
 };
 
 namespace BSResource {
-enum ErrorCode { EC_NONE, EC_NOT_EXIST, EC_BUSY = 6, EC_UNSUPPORTED = 8 };
 struct FileID {
     unsigned uiFile, uiExt;
     FileID(unsigned, unsigned);

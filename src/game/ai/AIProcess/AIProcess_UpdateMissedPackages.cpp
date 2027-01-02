@@ -25,6 +25,7 @@
 #include "types/MiddleLowProcessData.h"
 #include "types/ObjectstoAcquire.h"
 #include "shared/BGSPackageDataList.h"
+#include "enums/PTYPE.h"
 
 // src: PC_PDB_2019 0x140e282a0 (function name, parameters and locals)
 // The package layout below is inferred from its use during the update; the visitor layout is the PDB's.
@@ -186,12 +187,6 @@ private:
     ObjectRefHandle GetTargReference() const;
 };
 
-// src: reasoned from the target, location and procedure used for each package type
-enum PTYPE
-{
-    PTYPE_EXPLORE = 0, PTYPE_FOLLOW = 1, PTYPE_EAT = 3, PTYPE_SLEEP = 4,
-    PTYPE_WANDER = 5, PTYPE_TRAVEL = 6, PTYPE_GUARD = 14, PTYPE_CUSTOM = 18
-};
 
 class TESPackage : public TESForm
 {

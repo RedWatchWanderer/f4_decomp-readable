@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "OBJ_REFR.h"
 #include "types/LOADED_REF_DATA.h"
+#include "enums/ITEM_REMOVE_REASON.h"
 
 class TESBoundObject : public TESForm {};
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
@@ -79,7 +80,6 @@ struct StackIndices : StackIndexAllocator, BSTArrayBase {
     }
   }
 };
-enum ITEM_REMOVE_REASON { IRR_NONE, IRR_DROPPING = 3, IRR_STORE_IN_CONTAINER = 4 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm {
 public:

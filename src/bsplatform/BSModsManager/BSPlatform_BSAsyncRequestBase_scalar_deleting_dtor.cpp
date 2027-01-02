@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "NewOverloads.h"
+#include "enums/bnet_BNetError.h"
 
 class BSFixedString
 {
@@ -12,10 +13,6 @@ public:
 
 namespace bnet
 {
-    enum BNetError
-    {
-        Success
-    };
 
     namespace _impl
     {

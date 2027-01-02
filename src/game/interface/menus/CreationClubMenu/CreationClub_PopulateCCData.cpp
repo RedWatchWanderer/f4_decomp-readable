@@ -6,6 +6,7 @@
 #include "NewOverloads.h"
 #include <functional>
 #include <string.h>
+#include "enums/CreationClub_ASYNC_REQUEST_TYPE.h"
 
 // The fixed categories call the one-argument allocator before construction.
 extern void *AllocateDefaultAlignedBytes(size_t aSize);
@@ -247,7 +248,6 @@ extern int BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached(BSP
                          BSTArray<BSString, BSTArrayHeapAllocator> &arCategories);
 
 namespace CreationClub {
-enum ASYNC_REQUEST_TYPE { ART_CATEGORY_REFRESH = 9 };
 struct AsyncModRequest {
   AsyncModRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 auiRequestId, const char *apContentId)
       : uiRequestId(auiRequestId), eType(aType), eResult(0x145), pContentId(apContentId) {}

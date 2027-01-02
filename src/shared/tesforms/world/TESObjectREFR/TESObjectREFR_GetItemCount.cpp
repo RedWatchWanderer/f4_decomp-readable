@@ -32,6 +32,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSListForm.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -66,13 +67,6 @@ template<class T0, template<class> class T1> class BSTSmartPointer
 public:
     T0* pPtr;   // 0x0
 };
-
-namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
-}
 
 
 class BSAutoReadLock   // src: reasoned (scoped read lock)

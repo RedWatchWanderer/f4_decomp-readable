@@ -22,6 +22,7 @@
 #include "TESForm.h"
 #include "types/BGSConstructibleObject.h"
 #include "layout/Workshop_WorkshopMenuNode.h"
+#include "enums/hkcdGsk_GetClosestPointStatus.h"
 
 // @f4 0x1401f9000  shared/misc/Workshop.cpp:15154
 layout::Workshop_WorkshopMenuNode* Workshop_GetSelectedWorkshopMenuNode(uint32_t, uint64_t);
@@ -251,7 +252,6 @@ public:
 };
 
 namespace hkcdGsk {
-    enum GetClosestPointStatus { STATUS_OK_NOT_PENTRATING = 0 };
     struct GetClosestPointInput {
         hkTransformf m_aTb;
         hkPadSpu<uint32_t> m_handlePenetration;

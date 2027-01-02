@@ -11,6 +11,8 @@
 #include "types/ActorMover.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/COL_LAYER.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "enums/PTYPE.h"
 extern BSFixedString fsjumpStateSC;
 extern unsigned int S93_Actor;
 extern void __cdecl atexit_Actor_InitiateDismountPackage_fsjumpStateSC();
@@ -170,8 +172,6 @@ public:
     bool CheckGoodPos(const NiPoint3& arPos, const CheckGoodType& arCheck, bool abTolerant);
 };
 
-enum PTYPE { PTYPE_DISMOUNT_ACTOR = 0x2a };   // package procedure type (only the value used here is named)
-enum PACK_TARG_TYPE { PTT_REFERENCE = 0 };   // package target type (only the value used here is named)
 
 class PackageLocation
 {

@@ -121,13 +121,6 @@ class HandleManager;
 class TESObjectCELL;
 class TESWorldSpace;
 
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_IS_SLEEPING = 7,
-    SIT_SLEEP_COUNT = 9
-};
 
 // The form types this function tells apart
 enum FORM_TYPE
@@ -163,6 +156,8 @@ enum FORM_TYPE
 #include "NiTransform.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 enum ACTOR_LIFE_STATE
 {
     ACTOR_LIFE_STATE_RESTRAINED = 6
@@ -1114,10 +1109,6 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, ucCellFlags) == 0x40, "cell flags");
 
-enum PACK_LOC_TYPE
-{
-    PLT_EDITORLOC = 3
-};
 
 class PackageLocation
 {

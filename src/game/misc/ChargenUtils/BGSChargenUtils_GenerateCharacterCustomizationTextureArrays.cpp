@@ -2,6 +2,7 @@
 #include "NiPointer_NiTexture.h"
 #include "SEX.h"
 #include "Actor.h"
+#include "enums/BSResource_ErrorCode.h"
 
 class NiTexture : public NiRefObject
 {
@@ -39,11 +40,6 @@ class TexturePointer : public NiPointer<NiTexture>
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    EC_NOT_EXIST = 1,
-    EC_UNSUPPORTED = 8
-};
 struct ID
 {
     unsigned uiFile, uiExt, uiDir;

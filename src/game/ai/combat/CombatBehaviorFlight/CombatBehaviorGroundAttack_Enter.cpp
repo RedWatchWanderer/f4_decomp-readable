@@ -22,6 +22,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "BSHandleRefObject.h"
 #include "types/BGSWorldLocation.h"
+#include "enums/LANDING_TYPE.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -745,12 +746,6 @@ public:
     }
 };
 
-// The landing spots a landing path may aim for.
-enum LANDING_TYPE
-{
-    LANDING_TYPE_DEFAULT = 0,
-    LANDING_TYPE_HASTY = 1
-};
 
 class CombatPathUtilities
 {

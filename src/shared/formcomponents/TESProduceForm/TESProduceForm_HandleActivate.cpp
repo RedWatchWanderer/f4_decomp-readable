@@ -19,6 +19,7 @@
 #include "BSExtraData.h"
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSSoundTagComponent.h"
+#include "enums/MEM_CONTEXT.h"
 
 class Actor;
 class NiAVObject;
@@ -37,8 +38,6 @@ struct ActorValueChangedEvent;
 
 void* AllocateDefaultAlignedBytes(size_t auiSize);
 
-// The memory context the thread allocates for (thread-local).  src: PC_PDB_2019 (enum key)
-enum MEM_CONTEXT { MC_GAME_INVENTORY = 0x5f };
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 

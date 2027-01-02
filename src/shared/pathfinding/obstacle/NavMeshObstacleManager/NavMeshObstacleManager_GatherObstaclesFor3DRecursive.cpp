@@ -7,17 +7,9 @@
 #include <new>
 #include "NiPointer.h"
 #include "types/NiRTTI.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 
-namespace BSContainer
-{
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
-}
 
 class NiNode;
 

@@ -2,17 +2,10 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "Actor.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 class ActorValueInfo;
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
-}
 
 class ActorValue
 {

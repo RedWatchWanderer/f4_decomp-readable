@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include "NewOverloads.h"
+#include "enums/FutErrorCodeE.h"
 
 template <class T>
 class FR2MatrixVTC
@@ -45,10 +46,6 @@ struct FanFgFileDataS
 	std::vector<unsigned char> detailTexJpeg;
 };
 
-enum FutErrorCodeE
-{
-	FUTERR_FILE_WRITE_ERROR = 6
-};
 
 void futSetLastError(FutErrorCodeE code, std::string message);
 

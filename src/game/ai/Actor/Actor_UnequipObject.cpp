@@ -8,6 +8,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BGSKeyword.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class Actor;
 class ActorValueInfo;
@@ -34,10 +35,6 @@ namespace MagicSystem
     };
 }
 
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_ENCHANTMENT = 0x9b,
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted

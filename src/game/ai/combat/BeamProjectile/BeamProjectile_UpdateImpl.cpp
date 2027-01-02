@@ -17,6 +17,8 @@
 #include "enums/bhkPickData_COLLECTOR_TYPE.h"
 #include "types/hknpCollisionQueryType.h"
 #include "NiPointer.h"
+#include "enums/BSVisit_BSVisitControl.h"
+#include "enums/bhkCollisionQuery_ResultsState.h"
 
 class hknpCollisionFilter;
 struct hknpCollisionQuery {
@@ -115,7 +117,6 @@ struct bhkCollisionQueryResult {
     unsigned eQueryType;
 };
 namespace bhkCollisionQuery {
-enum ResultsState { RS_READY = 1, RS_EXPIRED = 3 };
 ResultsState GetResults(const bhkCollisionQueryResultHandle& arRequestHandle, bhkCollisionQueryResult& arResults,
                         bhkCollisionQueryRequest* apOriginalRequest);
 }
@@ -342,7 +343,6 @@ struct UpdateGeometryBoundFunc {
 };
 }
 namespace BSVisit {
-enum BSVisitControl { Continue, Stop };
 template <class Functor> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, Functor& visitor);
 }
 extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const NiPoint3& arPoint);

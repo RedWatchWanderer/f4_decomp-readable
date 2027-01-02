@@ -4,6 +4,7 @@
 #include <new>
 #include "BSSimpleList.h"
 #include "BSExtraData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008b010  shared/extradata/ExtraDataList.cpp:6107
 
@@ -51,9 +52,6 @@ public:
     unsigned int uiOwnerActorID;
 };
 
-enum EXTRA_DATA_TYPE {
-    EXTRA_OWNERSHIP = 0x21
-};
 
 // src: PC_PDB_2019 (class and member names)
 class ExtraDataList {

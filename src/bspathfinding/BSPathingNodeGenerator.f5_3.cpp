@@ -12,6 +12,7 @@
 #include <new>
 #include "types/BSPathingNode.h"
 #include "types/BSNavmeshTriangle.h"
+#include "enums/EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x142558eb0  bspathfinding/BSNavmeshRaycast.h:78
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -71,10 +72,6 @@ public:
 
 struct BSFastNavmeshEdgeHandle;
 
-// EDGE_EXTRA_INFO_TYPE (name: PC_PDB_2019 symbols; -1 = no extra info, as GetEdgeType's callers test it; reasoned enumerator name).
-enum EDGE_EXTRA_INFO_TYPE {
-    EIT_INVALID = -1
-};
 
 // The navmesh (name and methods: PC_PDB_2019 symbols; arrays at 0x10 and 0x28 from the bytes).
 class BSNavmesh {

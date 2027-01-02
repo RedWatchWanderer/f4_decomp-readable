@@ -30,6 +30,7 @@
 #include "ActorPackage.h"
 #include "enums/GUN_STATE.h"
 #include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 class TESRace;
 
@@ -494,9 +495,6 @@ static_assert(offsetof(BGSAttackDataMap, AttackDataMap.uiSize) == 0x1c, "attack 
 static_assert(offsetof(BGSAttackDataMap, AttackDataMap.pTable) == 0x38, "attack map table");
 // bstarray.h: iterators and the array walk, as in the matched 0x14011b8c0 and the game's kept copy
 // BSTArray<BGSInventoryItem>::ForEach 0x1401afab0.
-namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
-}
 template <class T, class Allocator> class BSTArrayWithOps : public BSTArray<T, Allocator> {
 public:
   BSTArrayWithOps() {}

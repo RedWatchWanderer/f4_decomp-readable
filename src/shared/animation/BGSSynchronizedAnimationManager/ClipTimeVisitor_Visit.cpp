@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "shared/SubgraphIdentifier.h"
 #include "BSFixedString.h"
+#include "enums/BSAnimGraphVisit_BSVisitControl.h"
 
 namespace BSStringPool { struct Entry; }
 
@@ -100,7 +101,6 @@ public:
 };
 
 namespace BSAnimGraphVisit {
-enum BSVisitControl { Continue = 0, Stop = 1 };
 class BShkbVisitor {
 public:
     virtual ~BShkbVisitor();

@@ -2,6 +2,9 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSReadWriteLock.h"
+#include "enums/COMBAT_WEAPON_TYPE.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/WEAPON_TYPE.h"
 
 class AIProcess;
 class Actor;
@@ -22,9 +25,6 @@ class TESObjectWEAP;
 struct BGSInventoryItem;
 struct RemoveItemData;
 
-enum COMBAT_WEAPON_TYPE { COMBAT_WEAPON_NONE = 7 };
-enum WEAPON_TYPE { WEAPON_NONE = -1 };
-enum ENUM_FORM_ID { ARMO_ID = 0x1d, WEAP_ID = 0x2b, AMMO_ID = 0x2c };
 
 // A handle: 21 bits of entry index, then 5 bits of age.
 template <int I, int J> class BSUntypedPointerHandle {

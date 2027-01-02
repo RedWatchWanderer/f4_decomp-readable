@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
+#include "enums/PACK_LOC_TYPE.h"
 
 // @f4 0x1407283a0  shared/ai/PackageLocation.cpp:759
 
@@ -187,26 +188,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: PC_PDB_2019 (PACK_LOC_TYPE)
-// src: modding-community facts (the values, named after the editor's list of package location types)
-enum PACK_LOC_TYPE
-{
-    PLT_REFERENCE = 0,
-    PLT_CELL = 1,
-    PLT_CURRLOC = 2,
-    PLT_EDITORLOC = 3,
-    PLT_OBJECT = 4,
-    PLT_TYPE = 5,
-    PLT_LINKEDREF = 6,
-    PLT_FIRSTLOC = 7,
-    PLT_REF_ALIAS = 8,
-    PLT_LOC_ALIAS = 9,
-    PLT_INTERRUPT_DATA = 10,
-    PLT_PACK_DATA_TARGET = 11,
-    PLT_SELF = 12,
-    PLT_EDITOR_CELL = 13,
-    PLT_REF_COLLECTION = 14
-};
 
 // src: reasoned name (the handle that stands for no reference, kept as an object of the engine)
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;

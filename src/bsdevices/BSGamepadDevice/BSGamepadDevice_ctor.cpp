@@ -2,6 +2,8 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NiBinaryStream.h"
 #include "types/BSFixedStringCS.h"
+#include "enums/DIRECTION_VAL.h"
+#include "enums/INPUT_DEVICE.h"
 template<class K,class V>struct BSTScatterTableDefaultKVStorage;
 template<class K>struct BSTScatterTableDefaultHashPolicy {};
 template<class K,class V,template<class,class>class Storage>struct BSTScatterTableEntry;
@@ -37,7 +39,6 @@ public:BSTHashMap(void* sentinel):Base(sentinel){}
 };
 extern unsigned int BSTScatterTableKernel_deadbeef_BSInputDevice,BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
 extern float fThumbstickRepeatLong_uValue_str,fThumbstickRepeatShort_uValue_str;
-enum INPUT_DEVICE {ID_NONE=-1,ID_GAMEPAD=2};
 class BSInputDevice {
 public:
     class InputButton;
@@ -47,7 +48,6 @@ public:
     BSTHashMap<BSFixedStringCS,unsigned int,BSTDefaultScatterTable> ButtonNameIDMap;
     BSInputDevice():eDeviceType(ID_NONE),_DeviceID(0),DeviceButtons(&BSTScatterTableKernel_deadbeef_BSInputDevice),ButtonNameIDMap(&BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint){}
 };
-enum DIRECTION_VAL {DV_NONE=0};
 class ThumbstickDirectionHandler {
 public:
     float fRepeatTimer,fLongRepeatRate,fShortRepeatRate;

@@ -19,6 +19,7 @@
 #include "AIProcess.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "enums/ImpactResult.h"
 
 class NiNode;
 class NiTimeController;
@@ -36,14 +37,6 @@ enum LIMB_ENUM
     LIMB_NONE = -1
 };
 
-enum ImpactResult
-{
-    IR_NONE,
-    IR_DESTROY,
-    IR_BOUNCE,
-    IR_IMPALE,
-    IR_STICK
-};
 
 struct hknpMotionPropertiesId { enum Preset { PRESET_KEYFRAMED = 2 }; };
 

@@ -6,10 +6,10 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1427898e0  bsscript/BSScriptByteCode.cpp:702
 namespace BSStorageDefs {
-enum ErrorCode { NONE = 0 };
 struct StreamBuffer {
   size_t Capacity;
   MemoryManager::AutoScrapBuffer Buffer;

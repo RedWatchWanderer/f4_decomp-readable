@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/PipboyRadioMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "types/PipboyRadioController.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 // @f4 0x140b9b250  game/interface/menus/PipboyRadioMenu.cpp:70
 extern __declspec(thread) int32_t etMemContextS;
@@ -18,10 +19,6 @@ struct AllocationContextScope {
     }
 };
 
-enum DEFAULT_OBJECT {
-    DO_ACTION_PIPBOY_RADIO_ON = 0x85,
-    DO_ACTION_PIPBOY_RADIO_OFF = 0x86
-};
 
 namespace ActionInput {
 enum ACTIONPRIORITY {

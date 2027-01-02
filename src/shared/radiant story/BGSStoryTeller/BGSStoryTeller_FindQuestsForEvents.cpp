@@ -8,6 +8,7 @@
 #include <new>
 #include "types/BGSKeyword.h"
 #include "types/TESQuestStageItemDoneEvent.h"
+#include "enums/MEM_CONTEXT.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -56,7 +57,6 @@ static inline void Lock(BSSpinLock &lock) {
 }
 
 extern BSSpinLock FindQuestLock;
-enum MEM_CONTEXT { MC_GAME_QUESTS = 0x6c };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern float fStoryTellerQuestFindTime_uValue_str, BSPrecisionTimer_fFrequencyMS;
 extern bool bUseTimedFind;

@@ -6,6 +6,8 @@
 #include <string.h>
 #include "SEX.h"
 #include "types/LipSynchAnim.h"
+#include "enums/BSFaceGenAnimationUtils_UpdateFromLipResult.h"
+#include "enums/FaceEmotionalIdles_TransitionRequestResult.h"
 
 // @f4 0x140667e50  shared/facegen/BSFaceGenAnimationData.cpp:611
 struct LipResourceEntry {
@@ -29,7 +31,6 @@ namespace FaceEmotionalIdles {
 struct InstanceData {
   unsigned uiInstanceHandle;
 };
-enum TransitionRequestResult { TransitionQueuedSuccessfully };
 TransitionRequestResult TransitionToState(const BSFixedString &arState,
                                           const InstanceData &arData,
                                           float afTransitionTime) throw();
@@ -46,7 +47,6 @@ struct UpdateChannelsFromLipFile {
   const float fBlendOutTime;
   SEX eSex;
 };
-enum UpdateFromLipResult { LipFileNotAvailable = -1, ChannelsChanged, ChannelsUnchanged };
 UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
                                           float afDeltaTime,
                                           const FaceEmotionalIdles::InstanceData &arEmotionalData) throw();

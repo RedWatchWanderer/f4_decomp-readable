@@ -4,6 +4,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
+#include "enums/BSPlatform_EnvironmentType.h"
 
 class BSCriticalSection
 {
@@ -47,7 +48,6 @@ public:
     virtual ~BSTerminatedCallback();
 };
 
-enum EnvironmentType { Unknown };
 
 class BSBNetEnvironment
 {

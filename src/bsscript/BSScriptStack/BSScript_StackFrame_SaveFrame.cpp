@@ -4,6 +4,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 // Papyrus stack frame save: writes the frame size and flags, the owning function's identity (or its
 // unlinked body), the instruction pointer, self, and every frame variable from the stack's pages.
@@ -13,7 +14,6 @@ int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFor
 
 namespace BSStorageDefs
 {
-    enum ErrorCode { NONE = 0 };
     struct StreamBuffer
     {
         char pad00[0x10];

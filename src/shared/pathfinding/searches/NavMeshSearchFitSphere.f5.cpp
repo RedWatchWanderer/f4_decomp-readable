@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x140785bb0  shared/pathfinding/searches/NavMeshSearchFitSphere.cpp:116
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -212,11 +213,6 @@ private:
     Page* pAvailNodes;
 };
 
-enum CREATE_ASTARNODE_RESULT {
-    ASTAR_CREATED_NEW_NODE,
-    ASTAR_MUST_SET_LINKDATA,
-    ASTAR_OLD_COST_IS_BETTER
-};
 
 template<class Location, class Edge, unsigned MaxConnections>
 class AStarSearch {

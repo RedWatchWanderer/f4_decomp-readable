@@ -6,15 +6,10 @@
 #include <string>
 #include <vector>
 #include "NewOverloads.h"
+#include "enums/FutErrorCodeE.h"
 
 // src: PC_PDB_2019 0x141b0efd0
 
-// src: reasoned names for file ID and file access errors
-enum FutErrorCodeE
-{
-    FUTERR_FILE_INCORRECT_TYPE = 2,
-    FUTERR_FILE_NOT_READABLE = 4
-};
 
 // src: PC_PDB_2019 0x14292da50
 void futSetLastError(FutErrorCodeE error, std::string fileName);

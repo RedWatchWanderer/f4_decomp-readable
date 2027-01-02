@@ -17,6 +17,7 @@
 #include "types/TESFileCollection.h"
 #include "types/ShadowSceneNode.h"
 #include "types/TaskQueueInterface.h"
+#include "enums/MEM_CONTEXT.h"
 
 template <class T> class BSScrapArray;
 
@@ -327,9 +328,6 @@ struct FormTypeNameEntry {
 	void* pSignature;
 };
 
-enum MEM_CONTEXT {
-	MC_GAME_SAVELOAD = 0x58
-};
 
 extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;

@@ -4,12 +4,10 @@
 #include "NiPoint3.h"
 #include <new>
 #include "NewOverloads.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14009aac0  shared/extradata/ExtraDataList.cpp:17075
 
-enum EXTRA_DATA_TYPE {
-    EXTRA_MATERIAL_SWAP = 0xB9
-};
 
 // src: PC_PDB_2019 (class name)
 class BSExtraData {

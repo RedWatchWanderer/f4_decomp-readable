@@ -5,6 +5,7 @@
 #include <vector>
 #include <string.h>
 #include <algorithm>
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x1426d1f80
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apBlock);   // the library's deallocator
@@ -47,9 +48,6 @@ bool operator!=(const StdAllocator<T>&, const StdAllocator<U>&) { return false; 
 
 namespace bnet {
 
-enum LoggerSeverity {
-    Warning = 4
-};
 
 class BdkMemoryLogT;
 

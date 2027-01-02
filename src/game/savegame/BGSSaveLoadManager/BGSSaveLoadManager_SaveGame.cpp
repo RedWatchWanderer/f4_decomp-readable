@@ -14,6 +14,7 @@
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "enums/SaveLoadMessageType.h"
 
 extern unsigned BSFixedString_QLength(const BSFixedString*);
 extern const char* BSFixedString_QString(const BSFixedString*);
@@ -37,7 +38,6 @@ public:
     static BSSaveDataSystemUtility& QInstance();
 };
 
-enum SaveLoadMessageType { EndSaveGame = 3, CantSaveNow = 6 };
 
 class SaveLoadMessageTypeEvent {
 public:

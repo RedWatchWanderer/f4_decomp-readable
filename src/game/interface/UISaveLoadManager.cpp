@@ -19,6 +19,7 @@
 #include "types/UISaveLoadManager.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "MemoryManager.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // @f4 0x1412bc0e0  game/interface/UISaveLoadManager.cpp:142
 namespace ns_UISaveLoadManager_Shutdown {
@@ -1207,11 +1208,6 @@ bool UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl(void* entry)
 // Its init state (2 when ready).  src: reasoned
 
 namespace BSContainer {
-// What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    Stop,
-    Continue
-};
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

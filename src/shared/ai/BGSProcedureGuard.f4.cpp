@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "TESForm.h"
 #include "enums/PROCESS_TYPE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x1406e2450  shared/ai/BGSProcedureGuard.cpp:483
 class Actor;
@@ -163,10 +164,6 @@ enum PACK_TARG_TYPE
     PTT_LINKEDREF = 3
 };
 
-enum PACKAGE_OBJECT_TYPE
-{
-    POTYPE_NONE
-};
 
 class PackageTarget
 {

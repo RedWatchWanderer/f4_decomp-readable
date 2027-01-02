@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <type_traits>
+#include "enums/bnet_BNetError.h"
 
 namespace std {
 // src: standard library declaration
@@ -182,11 +183,6 @@ public:
     uint64_t nodeAllocatorState;
 };
 
-// src: RTTI for the request callbacks and the converter result values.
-enum BNetError : unsigned __int64 {
-    Success = 0,
-    DataNotFound = 0x0002000000000005ULL
-};
 
 }  // namespace bnet
 

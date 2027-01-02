@@ -12,6 +12,7 @@
 #include "types/BGSKeyword.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
+#include "enums/BSResource_ErrorCode.h"
 
 // @f4 0x1402f3360  shared/tesforms/objects/BGSMod_Object.cpp:600
 class NiObject;
@@ -20,13 +21,6 @@ class NiNode;
 class NiCloningProcess;
 class TBO_InstanceData;
 
-namespace BSResource
-{
-enum ErrorCode
-{
-    EC_NONE = 0
-};
-}
 
 namespace BSTextureDB
 {

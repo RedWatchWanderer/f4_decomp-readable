@@ -32,6 +32,7 @@
 #include "shared/MagicItemTraversalFunctor.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
+#include "enums/BSContainer_ForEachResult.h"
 class TESBoundObject;
 class TESObjectCELL;
 class AlchemyItem;
@@ -39,14 +40,6 @@ class MagicTarget;
 class Actor;
 class Projectile;
 class EffectItem;
-namespace BSContainer
-{
-  enum ForEachResult
-  {
-    Stop = 0,
-    Continue = 1
-  };
-}
 class MagicItem;
 class BGSProjectile;
 template<> class BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > : public BSUntypedPointerHandle<21,5>

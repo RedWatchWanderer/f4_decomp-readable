@@ -14,6 +14,11 @@
 #include "types/Calendar.h"
 #include "ENUM_FORM_ID.h"
 #include "enums/PROCESS_TYPE.h"
+#include "enums/COMMAND_TYPE.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/PLAYER_ACTION.h"
+#include "enums/PackageNS_CRIME_TYPE.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -34,14 +39,6 @@ class Crime;
 class ProcessLists;
 class TESDataHandler;
 
-namespace PackageNS {
-    enum CRIME_TYPE { CRIME_TYPE_STEAL = 0 };
-}
-
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_NORMAL = 3 };
-enum PLAYER_ACTION { PLAYER_ACTION_Z_KEY_OBJECT = 4 };
-enum DIALOGUE_SUBTYPE { DST_COMBAT_STEAL = 0x2e, DST_COMBAT_STEAL_NC = 0x37 };
-enum COMMAND_TYPE { COMMAND_RETRIEVE = 6 };
 
 template<int V0, int V1> class BSUntypedPointerHandle;
 

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "NewOverloads.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // The engine's array template, cut down to what this function uses.
 template <class T, class Allocator>
@@ -29,7 +30,6 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { Stop = 0, Continue = 1 };   // enumerator names are guesses
 
     template <class K, class V>
     class HashMapDeleter

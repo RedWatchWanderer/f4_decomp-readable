@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayIterator.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 class AIProcess;
 class Actor;
@@ -119,11 +120,6 @@ public:
     ActorHandle_t hCommandedActor;   // 0xb0
 };
 
-namespace BSContainer
-{
-    // src: reasoned (the visitor's result is compared with 1 to go on)
-    enum ForEachResult { Stop = 0, Continue = 1 };
-}
 
 // Smart pointer that holds one reference (NiRefObject style IncRefCount / DecRefCount)
 template <class T> class NiPointer

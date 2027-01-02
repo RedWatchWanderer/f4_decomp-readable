@@ -32,6 +32,7 @@
 #include "types/BSPathingDoor.h"
 #include "types/BGSAction.h"
 #include "types/EVENT_COLLECT_FILTER.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 
 class BSPathingSpace : public BSIntrusiveRefCounted
@@ -405,10 +406,6 @@ public:
     BSTArray<BSPathingGoal, BSTArrayHeapAllocator> GoalsA;
 };
 
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_HOVER_START = 0x4f
-};
 
 namespace PathBuilderFlight
 {

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTSingletonImplicit.h"
 #include "BSFixedString.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 
 // src: PC_PDB_2019 (BSCRC32 is a namespace)
@@ -12,14 +13,6 @@ namespace BSCRC32
 }
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
-}
 
 // src: PC_PDB_2019 (BSPathingStreamRead: a virtual reader; slot 4 reads a 32-bit value, slot 8 a byte)
 class BSPathingStreamRead

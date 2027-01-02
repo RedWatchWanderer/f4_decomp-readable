@@ -1,7 +1,7 @@
 #include "f4_common.h"
+#include "enums/bnet_BNetError.h"
 
 namespace bnet {
-enum BNetError { Success = 0 };
 namespace _impl {
 class AsyncOperation;
 template <class T, class E> class Observable;

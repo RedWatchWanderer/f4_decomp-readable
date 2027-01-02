@@ -9,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include "shared/BSInputEventUser.h"
+#include "enums/UserEvents_INPUT_CONTEXT_ID.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -838,11 +839,6 @@ void SetEnable(bool abEnable);
 void Update();
 }
 
-namespace UserEvents {
-enum INPUT_CONTEXT_ID {
-    ICI_ROBOT_MOD_ADDENDUM = 31
-};
-}
 
 class ControlMap {
 public:

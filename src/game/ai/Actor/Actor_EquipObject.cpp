@@ -18,6 +18,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/BGSKeyword.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 class Actor;
 class ActorValueInfo;
@@ -32,15 +33,6 @@ struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
-}
-
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
 }
 
 

@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/TESQuestTarget in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // @f4 0x1405fad80  shared/tesforms/character/TESQuestTarget.cpp:61
 // src: PDB 1.10.155  TESQuestTarget::~TESQuestTarget
@@ -15,7 +16,6 @@ public:
 
 namespace BSContainer {
 
-enum ForEachResult { Stop, Continue };
 
 template <class T>
 struct ArrayElementDeleter {};

@@ -5,14 +5,9 @@
 #include "shared/BSShader.h"
 #include "types/ImageSpaceEffectParam.h"
 #include "NewOverloads.h"
+#include "enums/BSGraphics_TextureFilterMode.h"
 
 // @f4 0x142871640  bsshader/ImageSpaceEffectMotionBlur.cpp:35
-
-namespace BSGraphics {
-    enum TextureFilterMode {
-        TEXTURE_FILTER_MODE_NEAREST = 0
-    };
-}
 
 
 template <class T, class TAlloc> class NiTArray

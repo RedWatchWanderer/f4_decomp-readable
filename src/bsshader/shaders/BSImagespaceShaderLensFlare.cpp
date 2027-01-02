@@ -19,6 +19,10 @@
 #include "types/ImageSpaceTexture.h"
 #include "NewOverloads.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "enums/BSGraphics_AlphaBlendMode.h"
+#include "enums/BSGraphics_AlphaBlendWriteMode.h"
+#include "enums/BSGraphics_RasterStateCullMode.h"
+#include "enums/BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x142818510  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:75
 namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad {
@@ -413,10 +417,6 @@ void RefreshRenderState()
 
 // @f4 0x14281a010  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:372
 namespace BSGraphics {
-enum SetRenderTargetMode { SRTM_RESTORE = 3 };
-enum AlphaBlendWriteMode { ALPHA_BLEND_WRITE_MODE_DEFAULT = 1 };
-enum RasterStateCullMode { RASTER_STATE_CULL_MODE_DEFAULT = 1 };
-enum AlphaBlendMode { ALPHA_BLEND_MODE_DISABLED = 0 };
 enum ShadowStateDirtyFlags { kRasterStateDirty = 8, kAlphaBlendStateDirty = 16 };
 
 class RenderTargetManager {

@@ -14,6 +14,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "NiAVObject.h"
 #include "ENUM_FORM_ID.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // @f4 0x14030c6b0  shared/tesforms/objects/TESAmmo.cpp:67
 namespace ns_TESAmmo_ctor {
@@ -143,16 +144,6 @@ TESAmmo::TESAmmo() {
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-namespace BSContainer
-{
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
-}
 
 
 template <class T, class Allocator>

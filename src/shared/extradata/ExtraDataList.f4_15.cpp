@@ -7,12 +7,10 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/TBO_InstanceData.h"
 #include "NewOverloads.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140089dc0  shared/extradata/ExtraDataList.cpp:17469
 
-enum EXTRA_DATA_TYPE {
-    EXTRA_TEXTDISPLAY_DATA = 0x99
-};
 
 
 // src: PC_PDB_2019 (class name)

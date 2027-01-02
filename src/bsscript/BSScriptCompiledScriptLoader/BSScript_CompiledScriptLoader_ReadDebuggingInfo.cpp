@@ -9,6 +9,7 @@
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSStorageDefs_SeekMode.h"
 inline BSFixedString::operator const char*() const { return QString(); }
 inline bool operator==(const BSFixedString& lhs, const BSFixedString& rhs) { return lhs.pData == rhs.pData; }
 inline const BSFixedString& BSShaderDataEmptyPath() {
@@ -20,7 +21,6 @@ inline const BSFixedString& BSFixedString::QEmptyString() {
 }
 namespace BSStorageDefs {
 enum ErrorCode { NONE };
-enum SeekMode { BEGIN, CUR, END };
 }
 class BSStorage {
 public:

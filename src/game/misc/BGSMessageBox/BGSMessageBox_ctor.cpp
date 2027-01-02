@@ -2,14 +2,13 @@
 #include "Setting.h"
 #include <stdarg.h>
 #include "types/BSTimer.h"
+#include "enums/WARNING_TYPES.h"
 
 // src: Windows SDK (winuser.h)
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void* hWnd, const char* lpText, const char* lpCaption, unsigned int uType);
 
 // src: PC_PDB_2019 (class name)
 class IMessageBoxCallback;
-// src: PC_PDB_2019 (enum name)
-enum WARNING_TYPES { WARN_DEFAULT = 0 };
 // Shows the game's own message boxes.  src: PC_PDB_2019 (class name)
 class MessageMenuManager {
 public:

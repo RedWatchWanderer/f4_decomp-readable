@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "enums/BSResource_ErrorCode.h"
 
 // @f4 0x14035d330  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1511
 // src: PC_PDB_2019 0x14035d330
@@ -18,12 +19,6 @@ class TESObjectCELL;
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE      = 0,
-        EC_NOT_EXIST = 1,
-        EC_BUSY      = 6
-    };
 
     struct FileID
     {

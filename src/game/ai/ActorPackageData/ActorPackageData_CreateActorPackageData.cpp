@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "enums/PTYPE.h"
 
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -20,7 +21,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-enum PTYPE { PTYPE_EXPLORE };
 
 class TESPackage
 {

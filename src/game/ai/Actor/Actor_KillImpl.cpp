@@ -18,6 +18,7 @@
 #include "types/SpecialRefMetaData.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/PROCESS_TYPE.h"
+#include "enums/SOUND_LEVEL.h"
 
 class Actor;
 class TESObjectREFR;
@@ -488,7 +489,6 @@ extern void UI_CloseAllMenus(void*), bhkNPCollisionObject_ResetSim(void*, bool),
 extern bool VATS_GetCurrentAction(void*, void**), Actor_CanBeDisarmed(Actor*);
 struct StopCollisionVelocityFunctor {};
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_71c87d0d(void*, const StopCollisionVelocityFunctor&);
-enum SOUND_LEVEL { SOUND_LEVEL_SILENT = 2, SOUND_LEVEL_QUIET = 4 };
 class AiFormulas {
 public:
     static int GetSoundLevelValue(SOUND_LEVEL level, float multiplier);

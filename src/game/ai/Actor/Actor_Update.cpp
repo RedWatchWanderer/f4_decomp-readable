@@ -200,6 +200,10 @@ inline void** GetVtable(T* apObject)
 }
 
 #include "NiPointer.h"
+#include "enums/ACTOR_ACTION_TYPE.h"
+#include "enums/ArchetypePendingChangeType.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 template<class Handle>
 class BSPointerHandleManager
@@ -622,11 +626,6 @@ public:
     int Data_eShieldObject;
 };
 
-enum ACTOR_ACTION_TYPE
-{
-    ACTOR_ACTION_DEATH = 0,
-    ACTOR_ACTION_COMBAT = 1,
-};
 
 // src: PC_PDB_2019 (BGSScene)
 class BGSScene
@@ -635,23 +634,9 @@ public:
     void EvaluateOutsideActorAction(const TESObjectREFR* apActor, ACTOR_ACTION_TYPE aeAction, bool abValue);
 };
 
-enum DIALOGUE_SUBTYPE
-{
-    DST_MISC_BREATH_LEAVE_WATER = 0x70,
-};
 enum ACTOR_SOUND_HANDLE
 {
     ACTOR_SOUND_HANDLE_VOICE = 0,
-};
-enum ArchetypePendingChangeType : char
-{
-    None = 0,
-    Flavor = 1,
-    Archetype = 2,
-};
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_IS_SLEEPING = 7,
 };
 
 // The lambdas this update hands to the equipped-item walks.

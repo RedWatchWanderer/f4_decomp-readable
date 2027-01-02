@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "NewOverloads.h"
 #include "types/TESObject.h"
+#include "enums/SCRIPT_OUTPUT.h"
 
 // @f4 0x1405567e0  shared/tesforms/gameplay/TESScriptRunManager.cpp:831
 class ScriptLocals {
@@ -17,7 +18,6 @@ struct SCRIPT_REFERENCED_OBJECT {
     unsigned uiVariableID;
 };
 struct SCRIPT_FUNCTION { const char* pFunctionName; };
-enum SCRIPT_OUTPUT { FLOW_REFERENCE_FUNCTION = 0x1c };
 class Script : public TESForm {
 public:
     char scriptHeader[8];

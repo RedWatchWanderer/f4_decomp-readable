@@ -14,12 +14,12 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSAction.h"
 #include "types/TESConditionItem.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x140dacfa0  game/ai/Actor.cpp:30494
 class TESIdleForm;
 
-// src: reasoned name for the flight state set after a failed hover action.
-enum FLY_STATE { FLY_STATE_HOVERING = 3 };
 
 extern "C" void BSFixedString_ctor(BSFixedString*);
 extern "C" void BSFixedString_dtor(BSFixedString*);
@@ -108,8 +108,6 @@ static_assert(sizeof(TESActionData) == 0x60, "TESActionData layout");
 class BGSDefaultObjectManager;
 
 
-// src: Actor::StopHover, with the start-hover action index inferred from its slot.
-enum DEFAULT_OBJECT { DO_ACTION_HOVER_START = 0x4f, DO_COUNT = 0x18a };
 
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:

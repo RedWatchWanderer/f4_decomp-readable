@@ -31,6 +31,7 @@ static inline __m128 Neg(__m128 v) { return _mm_sub_ps(_mm_setzero_ps(), v); }
 #include "BSTSingletonImplicit.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "enums/ImpactResult.h"
 
 class NiNode;
 class BGSProjectile;
@@ -339,14 +340,6 @@ inline void InvertTransform(const NiTransform& arSource, NiTransform& arDest)
     StoreTranslationAndScale(arDest, kT);
 }
 
-enum ImpactResult
-{
-    IR_NONE,
-    IR_DESTROY,
-    IR_BOUNCE,
-    IR_IMPALE,
-    IR_STICK
-};
 
 class Projectile : public TESObjectREFRVirtuals
 {

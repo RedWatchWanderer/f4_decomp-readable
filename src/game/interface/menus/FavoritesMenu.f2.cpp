@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/FavoritesMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x14126f930  game/interface/menus/FavoritesMenu.cpp:113
 class BSFixedString {
@@ -48,7 +49,6 @@ const BSFixedString& QQuickkeyRight();
 namespace InterfaceStrings { const BSFixedString& QFavoritesMenu(); }
 namespace UIUtils { void PlayMenuSound(const char* sound); }
 
-enum UI_MESSAGE_TYPE { UIMT_SHOW = 1 };
 class BSUIMessageData {
 public:
     static void SendUIMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, unsigned data);

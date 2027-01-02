@@ -30,6 +30,8 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSLocationRefType.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer_ForEachResult.h"
+#include "enums/LeveledListAllBelowForce.h"
 
 class Actor;
 struct BSActiveGraphIfInactiveEvent;
@@ -55,14 +57,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;                        // BSUntypedPointerHandle<21,5>::hNull
 extern __declspec(thread) unsigned int etMemContextS;              // the current thread's memory context
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
-}
 
 namespace BSRandom
 {
@@ -736,10 +730,6 @@ struct CALCED_OBJECT
     INSTANCE_FILTER Filter;             // 0x30
 };
 
-enum LeveledListAllBelowForce
-{
-    DEFAULT = 0
-};
 
 class TESLeveledList
 {

@@ -1,10 +1,10 @@
 #include "f4_common.h"
+#include "enums/bnet_LoggerSeverity.h"
 
 struct StringTable;
 
 namespace bnet {
 
-enum LoggerSeverity { Warning = 4 };
 class BdkMemoryLogT;
 
 class Logger {

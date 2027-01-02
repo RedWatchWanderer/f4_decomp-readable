@@ -14,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "types/BGSSaveLoadReferencesMap.h"
 #include "types/BGSSaveLoadHistory.h"
+#include "enums/INITIAL_DATA_TYPE.h"
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -297,9 +298,6 @@ public:
 
 // ---- change records
 
-enum INITIAL_DATA_TYPE {
-    INITIAL_DATA_NONE = 0,
-};
 
 class BGSChangeFlags {
 public:

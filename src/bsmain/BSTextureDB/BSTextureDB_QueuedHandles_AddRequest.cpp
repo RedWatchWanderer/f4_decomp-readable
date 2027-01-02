@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTSingletonImplicit.h"
+#include "enums/BSResource_ErrorCode.h"
 
 namespace BSResource {
 struct ID {
@@ -11,7 +12,6 @@ namespace SDirectory2 {
 class Cursor;
 }
 using SDirectory2::Cursor;
-enum ErrorCode { EC_NONE, EC_NOT_EXIST, EC_BUSY = 6 };
 struct EntryBase;
 } // namespace BSResource
 using namespace BSResource;

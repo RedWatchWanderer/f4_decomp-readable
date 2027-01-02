@@ -8,6 +8,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESScenePhaseEvent.h"
 #include "enums/TESPackageEvent_PackageEventType.h"
+#include "enums/MEM_CONTEXT.h"
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 class BSHandleRefObject : public NiRefObject {
@@ -33,7 +34,6 @@ class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 
 extern __declspec(thread) unsigned etMemContextS;
-enum MEM_CONTEXT { MC_VM_SYSTEM = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 

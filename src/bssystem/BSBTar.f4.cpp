@@ -1,5 +1,6 @@
 // Functions of bssystem/BSBTar in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141b61c30  bssystem/BSBTar.cpp:331
 class FixedStringBuffer260 {
@@ -20,9 +21,6 @@ public:
   BSFixedString &operator=(const char *apString);
 };
 
-namespace BSStorageDefs {
-enum ErrorCode { NONE = 0 };
-}
 class BSStorage {
 public:
   virtual ~BSStorage();

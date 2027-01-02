@@ -4,6 +4,7 @@
 #include "shared/HandleManager.h"
 #include "BSExtraData.h"
 #include "types/BaseExtraList.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -17,7 +18,6 @@ class BSPointerHandle : public Storage {};
 
 class Actor;
 class RefrInteraction;
-enum SIT_SLEEP_STATE { SIT_SLEEP_NORMAL };
 class AIProcess {
 public:
     BSPointerHandle<TESObjectREFR> GetOccupiedFurniture() const throw();

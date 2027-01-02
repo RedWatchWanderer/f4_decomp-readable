@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
 #include "types/EffectItem.h"
+#include "enums/MagicSystem_SpellType.h"
 
 // src: PC_PDB_2019 0x140bc4880
 
@@ -37,21 +38,6 @@ public:
     ActorValueInfo* RightMobilityCondition; // 0x208
 };
 
-namespace MagicSystem {
-enum SpellType {
-    SPELL = 0,
-    DISEASE = 1,
-    POWER = 2,
-    LESSER_POWER = 3,
-    ABILITY = 4,
-    POISON = 5,
-    ENCHANTMENT = 6,
-    POTION = 7,
-    WORTCRAFT = 8,
-    LEVELED_SPELL = 9,
-    ADDICTION = 10
-};
-}
 
 class MagicItem : public TESForm {
 public:

@@ -22,6 +22,7 @@
 #include <math.h>
 #include "NiObject.h"
 #include "shared/PointerList.h"
+#include "enums/MEM_CONTEXT.h"
 
 using namespace DirectX;
 
@@ -508,7 +509,6 @@ static_assert(sizeof(BSShaderAccumulator) == 0x590, "accumulator size");
 ShadowSceneNode* GetShadowSceneNode(int aiIndex);
 
 extern __declspec(thread) unsigned int etMemContextS;
-enum MEM_CONTEXT { MC_RENDER_SHADOWS = 27 };
 // Q14: CameraMemoryContext is our name for the inline thread context switch.
 // The accumulator uses the out-of-line context constructor and destructor.
 class CameraMemoryContext

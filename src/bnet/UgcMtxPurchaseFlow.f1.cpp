@@ -1,6 +1,7 @@
 // Functions of bnet/UgcMtxPurchaseFlow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x142688800
 
@@ -34,10 +35,6 @@ struct NonThreadSafe;
 struct ErrorPropagation;
 }
 
-enum BNetError
-{
-    Success
-};
 
 template <class T>
 class ArrayView

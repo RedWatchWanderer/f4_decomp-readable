@@ -3,14 +3,12 @@
 #include <new>
 #include "types/BGSLocation.h"
 #include "types/FORM.h"
+#include "enums/MEM_CONTEXT.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
 class IOManager;
 
-enum MEM_CONTEXT {
-    MC_GAME_CELL = 0x67
-};
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 

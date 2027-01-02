@@ -2,16 +2,8 @@
 #include "f4_common.h"
 #include "shared/BSTIteratorBase.h"
 #include "BSFixedString.h"
+#include "enums/BSContainer_ForEachResult.h"
 
-namespace BSContainer
-{
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
-}
 
 namespace BSStringPool
 {

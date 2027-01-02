@@ -2,6 +2,8 @@
 #include "BSTSingletonSDM.h"
 #include "BSTArray_inst.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSContainer_ForEachResult.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 class GameVM {
 public:
@@ -14,9 +16,6 @@ namespace BSScript {
 class IVMSaveLoadInterface;
 }
 
-namespace BSStorageDefs {
-enum ErrorCode { NONE = 0 };
-}
 
 class BSStorage {
 public:
@@ -58,9 +57,6 @@ public:
     }
 };
 
-namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
-}
 
 extern __declspec(thread) unsigned etMemContextS;
 

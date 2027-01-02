@@ -28,6 +28,7 @@
 #include "shared/HandleManager.h"
 #include "types/NiNode.h"
 #include "enums/COL_LAYER.h"
+#include "enums/PLAYER_ACTION.h"
 
 // src: PC_PDB_2019 0x140eaea50 (function name, parameters and locals)
 
@@ -712,10 +713,6 @@ void hknpBSWorld_markForWrite(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);
 
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION_Z_KEY_OBJECT = 4
-};
 
 class PlayerCharacter : public Actor
 {

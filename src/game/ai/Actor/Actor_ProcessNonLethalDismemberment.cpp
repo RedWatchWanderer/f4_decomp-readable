@@ -5,14 +5,11 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "shared/BGSLocalizedString.h"
+#include "ACTOR_VALUE_MODIFIER.h"
 
 class ActorValueInfo;
 class BGSAction;
 
-enum ACTOR_VALUE_MODIFIER
-{
-    AVM_DAMAGE = 2 // src: reasoned from the actor value modifier argument
-};
 
 // src: PC_PDB_2019 vtable and the actor value calls
 class ActorValueOwner

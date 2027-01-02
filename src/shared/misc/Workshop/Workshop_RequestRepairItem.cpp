@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "shared/HandleManager.h"
+#include "enums/WARNING_TYPES.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -219,9 +220,6 @@ public:
 void* TESObjectREFR_GetOriginalObjectReference(const void* apRef);
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
 
-enum WARNING_TYPES {
-    WARN_INGAME_MESSAGE = 0x1a
-};
 
 class IMessageBoxCallback {
 public:

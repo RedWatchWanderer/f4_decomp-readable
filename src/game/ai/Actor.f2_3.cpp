@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/PROCESS_TYPE.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[64];
 
 // @f4 0x140d866a0  game/ai/Actor.cpp:5229
@@ -15,7 +16,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 extern "C" const float fHk2BSScaleSC_Actor;
 
 
-enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1, PROCESS_TYPE_HIGH = 0 };
 
 class AIProcess {
 public:

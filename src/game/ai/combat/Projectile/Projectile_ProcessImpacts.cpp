@@ -31,6 +31,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "TESForm.h"
+#include "enums/PLAYER_ACTION.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -993,10 +994,6 @@ public:
                      float afHeight, bool abTargetCaster, bool abOnlyTarget);
 };
 
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION_DESTROY_OBJECT = 9,
-};
 
 class PlayerCharacter
 {

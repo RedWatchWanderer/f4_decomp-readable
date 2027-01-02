@@ -4,6 +4,7 @@
 #include "shared/SubgraphHandle.h"
 #include "types/BGSKeyword.h"
 #include "enums/MODEL_STATE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 class TES;
 class TESFurniture;
@@ -11,7 +12,6 @@ class TESFurniture;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum SIT_SLEEP_STATE { SIT_SLEEP_IS_SLEEPING = 7 };
 
 
 template <> class BSTSmallArray<SubgraphHandle, 2> {

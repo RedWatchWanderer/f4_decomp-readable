@@ -3,6 +3,7 @@
 #include <vector>
 #include "shared/CbBase.h"
 #include "enums/bnet_LoggerSeverity.h"
+#include "enums/bnet_Platform.h"
 
 // @f4 0x14262d400
 namespace bnet_std { struct void_t; }
@@ -51,7 +52,6 @@ template<class T, bool Copyable = true> struct Optional {
 
 using _impl::FixedString;
 using _impl::FixedVector;
-enum Platform { GOOGLEPLAY, XBOXLIVE, PLAYSTATIONNETWORK, WINDOWS, IOS, LINUX, BNET, NINTENDONETWORK };
 class UgcEditInfo {
 public:
     FixedString<128> m_title;

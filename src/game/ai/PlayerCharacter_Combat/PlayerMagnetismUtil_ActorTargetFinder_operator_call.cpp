@@ -100,12 +100,6 @@ public:
 #include "OBJ_REFR.h"
 #include <intrin.h>
 
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_IS_SLEEPING = 7
-};
 
 enum ACTOR_LIFE_STATE
 {
@@ -828,6 +822,9 @@ public:
 #include <math.h>
 #include <algorithm>
 #include <DirectXMath.h>
+#include "enums/ACTOR_LOS_LOCATION.h"
+#include "enums/SIT_SLEEP_STATE.h"
+#include "enums/bhkCollisionQuery_ResultsState.h"
 
 // src: PDB 1.10.155 (class CFilter: the member, the size, 0x4)
 class CFilter
@@ -1036,25 +1033,11 @@ struct bhkCollisionQueryResult
 
 namespace bhkCollisionQuery
 {
-    enum ResultsState
-    {
-        RS_INVALID = 0,
-        RS_READY = 1,
-        RS_PENDING = 2,
-        RS_EXPIRED = 3
-    };
 
     bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest& arRequest);
     ResultsState GetResults(const bhkCollisionQueryResultHandle& arHandle, bhkCollisionQueryResult& arResult, bhkCollisionQueryRequest* apRequest);
 }
 
-enum ACTOR_LOS_LOCATION
-{
-    ACTOR_LOS_LOCATION_NONE = 0,
-    ACTOR_LOS_LOCATION_EYE = 1,
-    ACTOR_LOS_LOCATION_HEAD = 2,
-    ACTOR_LOS_LOCATION_TORSO = 3
-};
 
 extern SettingT<INISettingCollection> fMagnetismMinActorWidth;
 extern SettingT<INISettingCollection> fMagnetismMaxActorDistance;

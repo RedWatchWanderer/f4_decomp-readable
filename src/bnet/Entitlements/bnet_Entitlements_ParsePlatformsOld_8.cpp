@@ -2,17 +2,13 @@
 #include <ctype.h>
 #include <new>
 #include <vector>
+#include "enums/bnet_Platform.h"
 
 // The free function through which the allocator releases a dynamic buffer.
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 namespace bnet
 {
-// src: PDB 1.10.155 (enum Platform)
-enum Platform
-{
-    UNKNOWN_PLATFORM = 8
-};
 
 namespace _impl
 {

@@ -3,6 +3,7 @@
 #include <vector>
 
 #include <cstdio>
+#include "enums/FutErrorCodeE.h"
 class FutBinaryFileC {
   public:
     explicit FutBinaryFileC(const std::string &fileId);
@@ -47,7 +48,6 @@ extern bool writeCoordData(FutBinaryFileC *, unsigned, unsigned, unsigned, unsig
 extern void fr2Assert(const char *file, int line);
 // This call consumes the samples after quantization and the JPEG bytes in the output file.
 extern bool FutBinaryFileC_write(FutBinaryFileC *, const void *, unsigned, unsigned);
-enum FutErrorCodeE { FUTERR_FILE_WRITE_ERROR = 6 };
 extern void futSetLastError(FutErrorCodeE, std::string);
 
 static inline short quantize(float value) {

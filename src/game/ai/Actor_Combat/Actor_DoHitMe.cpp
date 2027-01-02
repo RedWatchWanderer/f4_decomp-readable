@@ -20,6 +20,10 @@
 #include "stddef.h"
 #include "shared/BGSEquipIndex.h"
 #include "enums/HitData_Flag.h"
+#include "ACTOR_VALUE_MODIFIER.h"
+#include "enums/BGSBodyPartDefs_CAUSE_OF_DEATH.h"
+#include "enums/BGSBodyPartDefs_LIMB_ENUM.h"
+#include "enums/STAGGER_MAGNITUDE.h"
 
 class Actor;
 class ActorValueInfo;
@@ -56,7 +60,6 @@ inline NiPoint3 CrossProduct(const NiPoint3& arLeft, const NiPoint3& arRight) {
 inline AlignedPoint3A operator-(const NiPoint3A& arLeft, const AlignedPoint3A& arRight) {
     return AlignedPoint3A(_mm_sub_ps(_mm_load_ps(&arLeft.x), _mm_load_ps(&arRight.x)));
 }
-enum ACTOR_VALUE_MODIFIER { AVM_PERMANENT, AVM_TEMPORARY, AVM_DAMAGE };
 
 class AIProcess {
 public:
@@ -370,14 +373,7 @@ public:
 };
 
 
-namespace BGSBodyPartDefs {
-    enum LIMB_ENUM { LIMB_NONE = -1, LIMB_TORSO, LIMB_HEAD_1, LIMB_COUNT = 26 };
-    enum CAUSE_OF_DEATH {
-        CAUSE_OF_DEATH_EXPLOSION, CAUSE_OF_DEATH_GUN, CAUSE_OF_DEATH_BLUNT_WEAPON, CAUSE_OF_DEATH_HAND_TO_HAND, CAUSE_OF_DEATH_OBJECT_IMPACT, CAUSE_OF_DEATH_POISON, CAUSE_OF_DEATH_DECAPITATION
-    };
-}
 namespace MagicSystem { enum CastingSource { LEFT_HAND }; }
-enum STAGGER_MAGNITUDE { STAGGER_NONE, STAGGER_SMALL, STAGGER_MEDIUM, STAGGER_LARGE, STAGGER_EXTRA_LARGE };
 
 class VATSCommand;
 class HitData {

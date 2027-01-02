@@ -3,6 +3,7 @@
 #include "BSTArray_inst.h"
 #include <functional>
 #include <vector>
+#include "enums/BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x142584660 (declaration and local name)
 // src: PDB 1.10.155 (class, member and template names)
@@ -136,10 +137,6 @@ typedef bnet::UniquePtr<const BlacklistEntries> BlacklistResponse;
 typedef BSTArray<BSString, BSTArrayHeapAllocator> Blacklist;
 
 
-enum BNetResult
-{
-    BNET_SUCCESS = 0
-};
 
 class BSAsyncRequestBase;
 

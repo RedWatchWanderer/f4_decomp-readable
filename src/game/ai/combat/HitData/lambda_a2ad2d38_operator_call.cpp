@@ -3,6 +3,9 @@
 #include "BSTArray_inst.h"
 #include "ActorValue.h"
 #include "BSTSingletonImplicit.h"
+#include "enums/EffectArchetypes_ArchetypeID.h"
+#include "enums/MagicSystem_CastingType.h"
+#include "enums/MagicSystem_Delivery.h"
 
 class ActorValueInfo;
 class EffectItem;
@@ -16,28 +19,6 @@ namespace BSContainer
     };
 }
 
-namespace MagicSystem
-{
-    enum CastingType
-    {
-        CONSTANT_EFFECT = 0,
-        FIRE_AND_FORGET = 1
-    };
-
-    enum Delivery
-    {
-        SELF = 0,
-        TOUCH = 1
-    };
-}
-
-namespace EffectArchetypes
-{
-    enum ArchetypeID
-    {
-        VALUE_MODIFIER = 0
-    };
-}
 
 template <>
 class BSTArray<EffectItem*, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase

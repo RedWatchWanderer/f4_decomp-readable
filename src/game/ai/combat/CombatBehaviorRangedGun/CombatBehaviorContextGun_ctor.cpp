@@ -27,6 +27,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
+#include "enums/ACTOR_INTELLIGENCE_LEVEL.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -367,12 +368,6 @@ enum GUN_STATE
     GUN_STATE_SIGHTED = 6
 };
 
-// src: PC_PDB_2019 ACTOR_INTELLIGENCE_LEVEL — the enumerator value is the one at the call site
-enum ACTOR_INTELLIGENCE_LEVEL
-{
-    ACTOR_INTELLIGENCE_NONE = 0,
-    ACTOR_INTELLIGENCE_NORMAL = 2
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

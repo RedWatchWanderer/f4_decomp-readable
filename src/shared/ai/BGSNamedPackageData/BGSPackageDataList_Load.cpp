@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
+#include "CHUNK_ID.h"
 
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
@@ -102,12 +103,6 @@ public:
     const char* pData;
 };
 
-// A record field's type.  src: PC_PDB_2019 CHUNK_ID
-enum CHUNK_ID {
-    ANAM_ID = 0x4d414e41,
-    UNAM_ID = 0x4d414e55,
-    XNAM_ID = 0x4d414e58
-};
 
 // A plugin file being read.  src: f4decomp_symbols.json (TESFile members)
 class TESFile {

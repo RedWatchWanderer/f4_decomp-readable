@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include "NewOverloads.h"
 #include "Setting.h"
+#include "ACTOR_VALUE_MODIFIER.h"
 
 class ActorValueInfo;
 class TESObjectBOOK;
@@ -45,10 +46,6 @@ class SpellItem : public TESBoundObject, public TESFullName
 {
 };
 
-enum ACTOR_VALUE_MODIFIER
-{
-    AVM_PERMANENT = 0
-};
 
 class ActorValueOwner
 {

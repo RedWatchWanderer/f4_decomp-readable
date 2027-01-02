@@ -5,15 +5,10 @@
 #include "MemoryManager.h"
 #include "shared/TESCondition.h"
 #include "types/BSIMusicTrack.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x1404b69c0  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:215
 
-// A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
-enum CHUNK_ID {
-    DNAM_ID = 0x4d414e44,
-    SNAM_ID = 0x4d414e53,
-    FLTV_ID = 0x56544c46
-};
 
 // The plugin file being read.  src: f4decomp_symbols.json (TESFile), PC_PDB_2019 (m_actualChunkSize)
 class TESFile {

@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class BSAutoReadLock {
 public:
@@ -23,10 +24,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-enum EXTRA_DATA_TYPE {
-    EXTRA_USEDMARKERS = 0x12,
-    EXTRA_RESERVEDMARKERS = 0x7e
-};
 
 
 class ExtraDataList : public BSIntrusiveRefCounted {

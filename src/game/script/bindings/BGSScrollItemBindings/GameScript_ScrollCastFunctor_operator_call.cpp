@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "BSFixedString.h"
+#include "enums/MagicSystem_CastingSource.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -132,16 +133,6 @@ class TESBoundObject;
 class MagicItem;
 class Actor;
 
-namespace MagicSystem
-{
-    enum CastingSource
-    {
-        LEFT_HAND = 0,
-        RIGHT_HAND,
-        OTHER,
-        INSTANT,
-    };
-}
 
 class MagicCaster
 {

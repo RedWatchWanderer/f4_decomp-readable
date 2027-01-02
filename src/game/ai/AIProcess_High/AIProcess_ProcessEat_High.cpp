@@ -11,6 +11,10 @@
 #include <intrin.h>
 #include "types/BGSEquipSlot.h"
 #include "types/BGSListForm.h"
+#include "enums/ACQUIRE_TYPE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 class ActorEquipManager;
 class PackageLocation;
@@ -46,10 +50,6 @@ public:
   T *m_pObject;
 };
 
-enum SIT_SLEEP_STATE { SIT_SLEEP_NORMAL = 0, SIT_SLEEP_IS_SITTING = 3, SIT_SLEEP_IS_SLEEPING = 7, SIT_SLEEP_COUNT = 9 };
-enum PACK_TARG_TYPE { PTT_OBJECT = 1 };
-enum PACKAGE_OBJECT_TYPE { POTYPE_FOOD = 15 };
-enum ACQUIRE_TYPE { ACQUIRE_TYPE_BUY_NPC = 3 };
 enum PACKAGE_PROCEDURE_TYPE { PACKAGE_PROCEDURE_SANDBOX = 35 };
 
 struct ActorStateMethods {

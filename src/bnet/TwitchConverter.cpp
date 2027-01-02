@@ -1,12 +1,10 @@
 // Functions of bnet/TwitchConverter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1426c4e50
 namespace bnet {
 class ElementNode;
-enum BNetError : unsigned __int64 {
-    Success = 0
-};
 }
 
 struct JsonStringView {

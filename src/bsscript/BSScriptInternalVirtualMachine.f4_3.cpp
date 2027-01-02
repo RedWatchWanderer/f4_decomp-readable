@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "NewOverloads.h"
 #include "BSFixedString.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14274a0c0  bsscript/BSScriptInternalVirtualMachine.cpp:7773
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -21,9 +22,6 @@ void BSScript_ICachedErrorMessage_dtor(void* apThis);
 }
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    NONE = 0
-};
 class StreamBuffer;
 }
 

@@ -20,6 +20,8 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
+#include "enums/BSStorageDefs_SeekMode.h"
 
 // enumeration MEM_CONTEXT: the enumerator used here
 enum MEM_CONTEXT
@@ -441,15 +443,7 @@ namespace BSScript { namespace Internal { class AttachedScript; class EventRelay
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        NONE = 0
-    };
 
-    enum SeekMode
-    {
-        BEGIN = 0
-    };
 
     struct StreamBuffer;
 }

@@ -11,6 +11,8 @@
 #include "shared/ObjectPtr.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSRefAlias.h"
+#include "enums/BSContainer_ForEachResult.h"
+#include "enums/BSEventNotifyControl.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -36,14 +38,10 @@ public:
 };
 } // namespace BSScript
 using BSScript::IObjectHandlePolicy;
-namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
-}
 class IAliasFunctor {
 public:
   virtual BSContainer::ForEachResult operator()(const BGSRefAlias &arRefAlias) = 0;
 };
-enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 class TESHitEvent {
 public:

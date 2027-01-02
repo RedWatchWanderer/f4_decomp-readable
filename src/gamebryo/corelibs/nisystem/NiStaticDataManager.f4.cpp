@@ -3,10 +3,10 @@
 #include <new>
 #include "types/NiAllocator.h"
 #include "NewOverloads.h"
+#include "enums/MEM_CONTEXT.h"
 
 // @f4 0x141b3fa00  gamebryo/corelibs/nisystem/NiStaticDataManager.cpp:37
 
-enum MEM_CONTEXT { MC_GB_SYSTEM = 0x3b };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {

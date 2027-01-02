@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSTMessageQueue.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 struct BSTSmartPointerIntrusiveRefCount;   // src: PC_PDB_2019 class layout BSTSmartPointer
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -78,10 +79,6 @@ namespace BSScript {
             BSTSmartPointer<IFuncCallQuery> pFuncQuery;
         };
     }
-}
-
-namespace BSContainer {
-    enum ForEachResult { Stop = 0, Continue = 1 };   // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned)
 }
 
 

@@ -6,6 +6,7 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/CombatCoverEdge.h"
 #include "NewOverloads.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // The engine's array template, cut down to what this function uses.
 template <class T, class Allocator>
@@ -44,11 +45,6 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop,       // guess: the names are not known; the deleter's own copy returns 1
-        Continue
-    };
 
     template <class K, class V>
     class HashMapDeleter

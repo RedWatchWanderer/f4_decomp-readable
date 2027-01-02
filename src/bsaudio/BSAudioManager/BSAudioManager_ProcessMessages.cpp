@@ -1,5 +1,6 @@
 #include "BSSpinLock.h"
 #include "enums/BSContainer.h"
+#include "enums/MEM_CONTEXT.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
@@ -58,7 +59,6 @@ extern void SoundMessageList_dtor(SoundMessageList *);
 inline SoundMessageList::~SoundMessageList() { SoundMessageList_dtor(this); }
 extern SoundMessageList DeferredMessages;
 extern BSSpinLock MessageSpinLock;
-enum MEM_CONTEXT { MC_AUDIO_SOUND = 47 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern unsigned S11_BSAudioManager;
 extern uint64_t uilastUpdateTime;

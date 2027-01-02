@@ -1,6 +1,7 @@
 #include "f4_common.h"
 
 #include <new>
+#include "enums/bnet_Platform.h"
 
 // src: PDB 1.10.155: the allocator the client allocates its objects with
 extern void* (*bnet_impl_Memory_s_allocator)(size_t uiSize);
@@ -21,11 +22,6 @@ public:
 };
 namespace bnet
 {
-// src: PDB 1.10.155: the platform a session is created for
-enum Platform
-{
-    GOOGLEPLAY
-};
 
 // src: PDB 1.10.155: the owning pointer a job queue takes, {object, deleter}
 template <class T>

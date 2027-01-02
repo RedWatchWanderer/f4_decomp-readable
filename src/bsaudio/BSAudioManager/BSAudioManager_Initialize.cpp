@@ -9,6 +9,8 @@
 #include "NiPoint3.h"
 #include "NiAVObject.h"
 #include "types/BSAudioCallbacks.h"
+#include "enums/MEM_CONTEXT.h"
+#include "enums/SOUND_MSG.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -47,7 +49,6 @@ inline void BSSpinLock::Lock(const char *) {
   }
 }
 
-enum MEM_CONTEXT { MC_AUDIO_SYSTEM = 46 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern BSSpinLock MessageSpinLock;
 
@@ -86,7 +87,6 @@ public:
       m_pObject->IncRefCount();
   }
 };
-enum SOUND_MSG { MINITIALIZE_PLATFORM = 1 };
 class BSSoundMessage {
 public:
   float vector3[3];

@@ -3,8 +3,8 @@
 #include <string>
 #include <vector>
 #include "MemoryManager.h"
+#include "enums/FutErrorCodeE.h"
 
-enum FutErrorCodeE { FUTERR_FILE_CORRUPT = 1, FUTERR_FILE_NOT_READABLE = 4 };
 void futSetLastError(FutErrorCodeE, std::string);
 
 class FutBinaryFileC {

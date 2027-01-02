@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "shared/HandleManager.h"
+#include "enums/COMPILER_NAME.h"
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -97,7 +98,6 @@ extern RefHandle Console_hPickRef;
 class ScriptCompiler;
 extern ScriptCompiler *Console_pCompiler;
 extern bool Main_bGameDataLoaded;
-enum COMPILER_NAME { DEFAULT_COMPILER, SYSTEM_WINDOW_COMPILER };
 class ScriptLocals {
 public:
   ~ScriptLocals() throw();

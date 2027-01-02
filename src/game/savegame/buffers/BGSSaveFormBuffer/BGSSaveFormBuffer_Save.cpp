@@ -5,15 +5,10 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSSaveLoadFile.h"
 #include "types/BGSNumericIDIndex.h"
+#include "enums/SIZE_TYPE.h"
 
 
 
-// src: PC_PDB_2019
-enum SIZE_TYPE {
-    SIZE_CHAR = 0,
-    SIZE_SHORT = 1,
-    SIZE_INT = 2
-};
 
 
 // src: PC_PDB_2019

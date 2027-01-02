@@ -156,6 +156,7 @@ public:
 };
 
 #include "AIProcess.h"
+#include "enums/STAGGER_MAGNITUDE.h"
 bool AIProcess_GetDoNoDamage(const AIProcess*);
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -255,7 +256,6 @@ struct DamageImpactData
     unsigned char unknown000[0x40];
 };
 
-enum STAGGER_MAGNITUDE { STAGGER_NONE = 0 };
 
 class HitData
 {

@@ -16,6 +16,7 @@
 #include "AIProcess.h"
 #include "MagicTarget.h"
 #include "types/Script.h"
+#include "enums/ITEM_REMOVE_REASON.h"
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
@@ -85,7 +86,6 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-enum ITEM_REMOVE_REASON { IRR_NONE = 0 };
 
 class BGSInventoryItem {
 public:

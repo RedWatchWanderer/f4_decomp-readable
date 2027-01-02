@@ -10,6 +10,7 @@
 #include "types/TESRegionSound.h"
 #include "types/TESWeather.h"
 #include "types/TESRegionList.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x140f01e40  game/ai/PlayerRegionState.cpp:74
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -94,7 +95,6 @@ class TESRegionDataSound : public TESRegionData {
     BGSMusicType *pMusicType;
     RegionArray<TESRegionSound *> SoundsA;
 };
-enum REGION_DATA_ID { REGION_DATA_WEATHER_ID = 3, REGION_DATA_SOUND_ID = 7 };
 class TESRegionDataList {
   public:
     TESRegionData *Find(REGION_DATA_ID);

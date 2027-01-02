@@ -14,6 +14,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BGSKeyword.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/LOGIC_OPERATION_VALUE.h"
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -354,7 +355,6 @@ struct RadiatorTest {
 };
 bool Workshop_lambda_58352a7c_operator_call(const RadiatorTest*, TESObjectREFR*);
 bool PowerUtils_ItemGeneratesPower(const TESObjectREFR&);
-enum LOGIC_OPERATION_VALUE : int { LOGIC_NOOP = 0 };
 unsigned PowerUtils_CheckLogicGate(LOGIC_OPERATION_VALUE operation, unsigned inputs, unsigned active);
 
 struct InterruptTest {

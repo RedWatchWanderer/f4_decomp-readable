@@ -3,6 +3,7 @@
 #include <new>
 #include <intrin.h>
 #include <chrono>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x14266f5f0
 extern void *(*bnet_impl_Memory_s_allocator)(size_t);
@@ -30,7 +31,6 @@ class Sequence : public bnet_Composite_bnet_ta_NonThreadSafe_ctor_ {
 public:
   virtual ~Sequence() {}
 };
-enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, class Error> class Observable {

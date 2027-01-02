@@ -8,6 +8,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 #include "NiPointer.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 class PlayerCharacter;
 
@@ -17,11 +18,6 @@ extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer;
 
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_IS_SITTING = 3
-};
 
 
 // src: PC_PDB_2019 (SyncQueueObj)

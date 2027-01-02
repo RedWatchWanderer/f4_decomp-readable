@@ -24,6 +24,7 @@
 #include "types/NiPlane.h"
 #include "types/BSCuller.h"
 #include "types/NiAccumulator.h"
+#include "enums/BSJobs_SyncType.h"
 
 // @f4 0x141cce200  bsmain/BSCullingProcess.cpp:1794
 namespace ns_BSCullingProcess_Process_NiCamera {
@@ -554,7 +555,6 @@ public:
 };
 
 namespace BSJobs {
-enum SyncType { SYNC_NONE = 0, SYNC_SIGNAL = 1, SYNC_SYNCHRONIZE = 2 };
 class JobList {
 public:
   void InsertSyncPoint(SyncType aeSyncType);

@@ -39,6 +39,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "enums/BUMP_TYPE.h"
 #include "ActorValueOwner.h"
+#include "enums/DETECTION_TYPE.h"
 
 // @f4 0x140e3bf70  game/ai/AIProcess_High.cpp:7154
 struct Node
@@ -1787,10 +1788,6 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hShooter;   // 0x1a8
 };
 
-enum DETECTION_TYPE
-{
-    DETECTION_TYPE_EVENT = 2
-};
 
 class CombatUtilities
 {

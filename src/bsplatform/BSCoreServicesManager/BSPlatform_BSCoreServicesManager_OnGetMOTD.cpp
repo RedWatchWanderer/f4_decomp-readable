@@ -1,10 +1,11 @@
 #include "f4_common.h"
 #include <functional>
+#include "enums/BSPlatform_BNetResult.h"
+#include "enums/bnet_BNetError.h"
 
 // src: PC_PDB_2019 0x1425da870
 
 namespace bnet {
-enum class BNetError : unsigned __int64 { Success = 0 };
 namespace _impl {
 template <class T> class StdAllocator { public: int dummy; };
 class FixedString {
@@ -34,7 +35,6 @@ public:
 }
 
 namespace BSPlatform {
-enum class BNetResult : int { BNET_SUCCESS = 0 };
 class BSCoreServicesManager;
 class BSAsyncRequestBase {
 public:

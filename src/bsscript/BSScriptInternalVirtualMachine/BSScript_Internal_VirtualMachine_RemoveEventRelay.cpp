@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "enums/MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140003110
 
@@ -18,10 +19,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-enum MEM_CONTEXT
-{
-	MC_VM_SYSTEM = 0x12
-};
 
 // src: PDB 1.10.155 (class AutoMemContext: the constructor, the destructor, Enter, Leave and iOldMemContext; the PDB leaves Enter's last three parameters unnamed)
 class AutoMemContext

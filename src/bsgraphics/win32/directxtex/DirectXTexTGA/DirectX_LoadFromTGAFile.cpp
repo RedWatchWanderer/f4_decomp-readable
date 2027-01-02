@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <memory>
 #include <dxgiformat.h>
+#include "enums/DirectX_CONVERSION_FLAGS.h"
 
 namespace DirectX {
 
@@ -44,13 +45,6 @@ private:
   uint8_t* _memory;
 };
 
-enum CONVERSION_FLAGS {
-  CONV_FLAGS_NONE = 0x0,
-  CONV_FLAGS_EXPAND = 0x1,
-  CONV_FLAGS_NOALPHA = 0x2,
-  CONV_FLAGS_SWIZZLE = 0x4,
-  CONV_FLAGS_PAL8 = 0x8
-};
 
 enum TEXP_SCANLINE_FLAGS { TEXP_SCANLINE_NONE = 0, TEXP_SCANLINE_SETALPHA = 0x1 };
 

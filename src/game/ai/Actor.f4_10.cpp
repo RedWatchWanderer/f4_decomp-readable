@@ -7,11 +7,11 @@
 #include "types/MiddleLowProcessData.h"
 #include "types/HighProcessData.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140d81990  game/ai/Actor.cpp:12922
 class TESCustomPackageData;
 
-enum PTYPE { PTYPE_CUSTOM = 0x12 };
 
 class TESPackage {
 public:

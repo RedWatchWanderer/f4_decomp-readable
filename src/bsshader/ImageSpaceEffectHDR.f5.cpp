@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "types/BSTriShape.h"
+#include "enums/BSGraphics_TextureFilterMode.h"
 
 // @f4 0x142869130  bsshader/ImageSpaceEffectHDR.cpp:178
 
@@ -12,7 +13,6 @@ public:
 };
 
 namespace BSGraphics {
-enum TextureFilterMode { TEXTURE_FILTER_MODE_NEAREST, TEXTURE_FILTER_MODE_BILERP };
 
 class RenderTargetManager {
 public:

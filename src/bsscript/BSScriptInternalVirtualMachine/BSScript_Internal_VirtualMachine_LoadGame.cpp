@@ -16,6 +16,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
+#include "enums/BSScript_Internal_StringIndexSize.h"
 
 inline void* operator new(size_t, void* apMemory) { return apMemory; }
 inline void operator delete(void*, void*) {}
@@ -398,11 +399,6 @@ namespace BSScript
 
     namespace Internal
     {
-        enum StringIndexSize
-        {
-            Small = 0,
-            Large = 1
-        };
 
         class ReadableStringTable
         {

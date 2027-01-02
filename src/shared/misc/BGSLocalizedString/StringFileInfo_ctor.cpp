@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include "NewOverloads.h"
 #include <intrin.h>
+#include "enums/BSResource_ErrorCode.h"
+#include "enums/MEM_CONTEXT.h"
 
 // Names from the 2019 symbol set for what this constructor calls and reads.
 void BSsprintf_char_uint64(char* apBuffer, uint64_t auiBufferSize, const char* apFormat, ...); // BSsprintf
@@ -18,10 +20,6 @@ extern const char* pStringsFileDirPathC;      // directory the strings files liv
 extern BSFixedString BSFixedString_QEmptyString_empty;    // the shared empty string
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;         // guard of the shared empty string
 
-enum MEM_CONTEXT
-{
-    MC_CORE_SYSTEM = 0
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext
@@ -40,11 +38,6 @@ public:
 // The engine's resource stream, as much of it as the constructor touches.  src: PC_PDB_2019
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1
-    };
 
     enum SeekMode
     {

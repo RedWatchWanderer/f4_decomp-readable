@@ -1,6 +1,7 @@
 // Functions of bnet/SessionQuickCreateRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/CbBase.h"
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x1426c2910
 
@@ -115,9 +116,6 @@ void bnet_BaseHttpRequest_AddBEAMPlatform(void* self);
 
 namespace bnet {
 
-enum LoggerSeverity {
-    Warning = 4
-};
 
 class BdkMemoryLogT {};
 

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1426c2530
 // src: RTTI (??_7AnonymousAuthRequest@bnet@@6B@) + the "/login/anonymous" string.
@@ -15,11 +16,6 @@ namespace bnet
     class Session;
     class AnonymousAuthCallback;
 
-    // bnet::BNetError is 64 bits wide.
-    enum BNetError : __int64
-    {
-        InvalidArgument = 0x1000000000002
-    };
 
     size_t bnet_impl_StringUtil_CodePointLength_char(const char* apString);     // string length
 

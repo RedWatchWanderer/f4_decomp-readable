@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "shared/BGSPackageDataList.h"
 #include "shared/BSTArrayIterator.h"
+#include "SEX.h"
 
 class Actor;
 class TESPackage;
@@ -129,7 +130,6 @@ public:
   bool SetMarkerReserved(unsigned, Actor *, bool, bool);
 };
 class AIProcess { public: ObjectHandle GetOccupiedFurniture() const; };
-enum SEX { SEX_MALE, SEX_FEMALE };
 class Actor : public TESObjectREFR {
 public:
   virtual void Slot74();

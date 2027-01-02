@@ -221,6 +221,8 @@ class TESBoundObject;
 #include <math.h>
 #include "ACTOR_CRITICAL_STAGE.h"
 #include "types/hknpCollisionQueryType.h"
+#include "enums/DecalCaster_CUSTOM_PICK.h"
+#include "enums/ScreenSplatterType.h"
 
 // Q14: private handle type with a user copy constructor: the game copies the handle to memory before the look-up.
 template <class THandleObject, class THandleType>
@@ -649,7 +651,6 @@ public:
     static int GetScreenSplatterCount(float afDamage);
 };
 
-enum ScreenSplatterType { SCREENSPLATTER_BLOOD = 0 };
 class ScreenSplatter
 {
 public:
@@ -1044,11 +1045,6 @@ namespace TESHavokUtilities
 
 namespace DecalCaster
 {
-    enum CUSTOM_PICK
-    {
-        CUSTOM_PICK_ACTORS = 0,
-        CUSTOM_PICK_BIPED = 1
-    };
     unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK ePick, bool bGenerate);
     void GetPenetrations(bhkWorld* apWorld, const NiPoint3A& arPoint, float afRadius, hknpCollisionQueryCollector& arCollector, unsigned __int64 auiLayers);
 }

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NewOverloads.h"
 #include "shared/BGSSaveLoadBuffer.h"
+#include "enums/MEM_CONTEXT.h"
 
 // @f4 0x140d0a110  game/savegame/buffers/BGSSaveGameBuffer.cpp:302
 // The thread's current memory context (the TLS slot AutoMemContext switches).
@@ -35,10 +36,6 @@ public:
     unsigned int iBufferPosition;  // 14
 };
 
-enum MEM_CONTEXT
-{
-    MC_GAME_SAVELOAD = 0x58
-};
 
 // Switches the thread's memory context for the lifetime of the object.  src: PC_PDB_2019 (constructor 0x1400078e0)
 class AutoMemContext

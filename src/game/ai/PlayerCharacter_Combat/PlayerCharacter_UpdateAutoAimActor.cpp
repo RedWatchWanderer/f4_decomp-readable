@@ -33,6 +33,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
 #include "types/hknpCollisionQueryType.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 class Actor;
 class TESAmmo;
@@ -766,7 +767,6 @@ public:
 };
 
 enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_CRITICAL = 5 };
 
 class Actor : public TESObjectREFR
 {

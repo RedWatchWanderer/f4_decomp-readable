@@ -17,6 +17,7 @@
 #include "types/BSInputDeviceManager.h"
 #include "types/BGSMessage.h"
 #include "enums/Scaleform_GFx_Event_EventType.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 class BGSNote;
 class HolotapeMenuItemHandler;
@@ -44,7 +45,6 @@ struct MemoryContextScope {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum UI_MESSAGE_TYPE { UIMT_UPDATE, UIMT_SHOW, UIMT_RESHOW, UIMT_HIDE };
 enum UI_MESSAGE_RESULTS { UIMR_HANDLED, UIMR_IGNORE, UIMR_PASS_ON };
 
 class IUIMessageData {

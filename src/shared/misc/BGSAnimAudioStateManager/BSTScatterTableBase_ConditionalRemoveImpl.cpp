@@ -6,18 +6,10 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 class lambda_0d39bfce63e7ffad3cb80d3f85470f55;
 
-namespace BSContainer
-{
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
-}
 
 namespace BSCRC32
 {

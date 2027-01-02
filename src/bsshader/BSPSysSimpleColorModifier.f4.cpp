@@ -4,16 +4,13 @@
 #include "NewOverloads.h"
 #include "shared/NiColorA.h"
 #include "types/NiCloningProcess.h"
+#include "enums/MEM_CONTEXT.h"
 
 // @f4 0x1428c6b10  bsshader/BSPSysSimpleColorModifier.cpp:260
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
-enum MEM_CONTEXT : int
-{
-    MC_GB_SYSTEM = 0x3b
-};
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 

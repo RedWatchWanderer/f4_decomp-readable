@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include <stdlib.h>
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bca870  game/interface/menus/TerminalMenu.cpp:2648
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -90,7 +91,6 @@ class UI {
 public:
   bool GetMenuOpen(const BSFixedString &aMenuName) throw();
 };
-enum UI_MESSAGE_TYPE { UIMT_UPDATE = 0, UIMT_SHOW = 1, UIMT_HIDE = 3 };
 class UIMessageQueue {
 public:
   void AddMessage(const BSFixedString &arMenu, UI_MESSAGE_TYPE aeType) throw();

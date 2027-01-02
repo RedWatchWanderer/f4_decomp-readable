@@ -8,6 +8,7 @@
 #include <new>
 #include <memory>
 #include "types/BSStorage.h"
+#include "enums/bnet_BNetError.h"
 
 inline void operator delete[](void* apMemory) {
   MemoryManager::Instance().Deallocate(apMemory, false);
@@ -15,7 +16,6 @@ inline void operator delete[](void* apMemory) {
 
 namespace bnet {
 
-enum BNetError : unsigned long long { Success = 0 };
 
 namespace _impl {
 

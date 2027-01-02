@@ -9,6 +9,8 @@
 #include <new>
 #include <string.h>
 #include <stdlib.h>
+#include "enums/BSStorageDefs_ErrorCode.h"
+#include "enums/BSStorageDefs_SeekMode.h"
 
 class BSFixedStringCS {
 public:
@@ -37,10 +39,6 @@ inline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
     return BSFixedStringCS_QEmptyString_empty;
 }
 
-namespace BSStorageDefs {
-enum ErrorCode { NONE = 0 };
-enum SeekMode { BEGIN, CUR, END };
-}
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:

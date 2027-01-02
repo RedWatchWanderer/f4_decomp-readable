@@ -22,6 +22,8 @@
 #include <intrin.h>
 #include <new>
 #include "shared/BSInputEventUser.h"
+#include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140bd78c0  game/interface/menus/VATSMenu.cpp:1730
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -218,7 +220,6 @@ public:
   void QueueShow1stPerson(bool abShow1stPerson);
 };
 
-enum UI_MESSAGE_TYPE { UIMT_SHOW = 1, UIMT_HIDE = 3 };
 class UIMessageQueue;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 class UIMessageQueue : public BSTSingletonSDM<UIMessageQueue, BSTSingletonSDMOpStaticBuffer> {
@@ -237,9 +238,6 @@ namespace VANS {
 void SetShowEffect(bool abShow);
 }
 
-namespace UserEvents {
-enum INPUT_CONTEXT_ID { ICI_VATS = 0xd, ICI_VATS_PLAYBACK = 0xe };
-}
 class ControlMap;
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 class ControlMap {

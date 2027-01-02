@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140411c00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; untouched ranges are gaps named by their offset)
@@ -208,14 +209,6 @@ public:
 
 // src: PDB 1.10.155 (class, the nested class Stack and its members, the members, the size, 0x10)
 // src: PDB 1.10.155 (enum BSContainer::ForEachResult)
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
-}
 
 bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiStackID);
 

@@ -5,6 +5,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSKeyword.h"
 #include "shared/BGSLocalizedString.h"
+#include "enums/LOCK_LEVEL.h"
 
 class Actor;
 class PlayerCharacter;
@@ -35,15 +36,6 @@ public:
     uint32_t uiNumKeywords;
 };
 
-enum LOCK_LEVEL
-{
-    LL_EASY = 0,
-    LL_AVERAGE = 1,
-    LL_HARD = 2,
-    LL_VERYHARD = 3,
-    LL_REQUIRES_KEY = 4,
-    LL_INACCESSIBLE = 5
-};
 
 class TESKey : public TESForm
 {

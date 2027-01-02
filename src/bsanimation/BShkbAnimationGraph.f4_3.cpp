@@ -9,6 +9,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "types/AnimationSpeedInformation.h"
 #include "types/BShkbAnimationGraphSwapData.h"
+#include "enums/BSResource_ErrorCode.h"
 
 // @f4 0x14161ede0  bsanimation/BShkbAnimationGraph.cpp:665
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -233,10 +234,6 @@ namespace BSResource
         EntryType* pEntry;
     };
 
-    enum ErrorCode
-    {
-        EC_NONE = 0
-    };
 
     struct EntryBase;
 

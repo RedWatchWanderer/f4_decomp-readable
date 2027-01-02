@@ -18,6 +18,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/BSNavmeshTriangle.h"
+#include "enums/EDGE_EXTRA_INFO_TYPE.h"
 
 // src: PC_PDB_2019 0x1410b32f0 (function name, parameter and local names, BSPathingLocation layout)
 // Private stand-ins for the navmesh and combat maths types include/ lacks; layouts from the offsets this function reads.
@@ -193,13 +194,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;            // 0x10
 };
 
-enum EDGE_EXTRA_INFO_TYPE
-{
-    EIT_PORTAL = 0,
-    EIT_LEDGE_UP = 1,
-    EIT_LEDGE_DOWN = 2,
-    EIT_ENABLE_DISABLE_PORTAL = 3
-};
 
 class BSNavmesh
 {

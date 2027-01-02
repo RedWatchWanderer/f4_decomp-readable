@@ -39,10 +39,6 @@ struct ObjectstoAcquire;
 struct Owner;
 class TESPackage;
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL = 0 };
-enum PACK_TARG_TYPE { PTT_REFERENCE = 0, PTT_LINKEDREF = 3 };
-enum PACK_LOC_TYPE { PLT_EDITORLOC = 3 };
-enum PROCESS_TYPE { PROCESS_TYPE_LOW = 3 };
 
 // src: PDB 1.10.155 (the typed handle: its copy constructor makes it a class passed and returned through memory)
 template <class THandleObject, class THandleType>
@@ -88,6 +84,10 @@ public:
 
 #include "NiPointer.h"
 #include "enums/PTYPE.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 class HandleManager
 {

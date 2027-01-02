@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string>
 #include <vector>
+#include "enums/FutErrorCodeE.h"
 
 // Q14: the game inlines these std::vector members in the form VS2012 gives without its try/catch blocks.
 namespace std
@@ -26,11 +27,6 @@ inline vector<char>::vector(const vector<char>& _Right)
 }
 }
 
-// src: reasoned (values from the calls in the FutBinaryFileC open functions)
-enum FutErrorCodeE {
-    FUTERR_FILE_INCORRECT_TYPE = 2,
-    FUTERR_FILE_NOT_READABLE = 4
-};
 
 void futSetLastError(FutErrorCodeE aeCode, std::string aMessage);
 

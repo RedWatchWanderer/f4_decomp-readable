@@ -16,6 +16,7 @@
 #include "types/IMovementParameters.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
 #include "enums/PTYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 class BSPathingAvoidNodeArray;
 class TESBoundObject : public TESForm {};
@@ -46,12 +47,6 @@ template <class T> class NiPointer {
     T *m_pObject;
 };
 
-enum SIT_SLEEP_STATE {
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_IS_SLEEPING = 7,
-    SIT_SLEEP_COUNT = 9
-};
 struct HandleEntry {
     unsigned iHandleEntryBits;
     NiPointer<BSHandleRefObject> spPointer;

@@ -20,6 +20,7 @@
 #include "types/BSInputEventReceiver.h"
 #include "types/HUDModeType.h"
 #include "types/MenuModeChangeEvent.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 enum MEM_CONTEXT
 {
@@ -297,11 +298,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T& event, BSTEventSource<T>* eventSource);
 };
 
-enum UI_MESSAGE_TYPE
-{
-    UIMT_SHOW = 1,   // src: reasoned
-    UIMT_HIDE = 3    // src: reasoned
-};
 
 struct TutorialEvent;
 namespace Scaleform { template <class C> class Ptr; }

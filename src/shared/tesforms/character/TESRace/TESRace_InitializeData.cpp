@@ -10,10 +10,11 @@
 #include "types/TESModel.h"
 #include "shared/TESObjectWEAP.h"
 #include "enums/ActorValue_AVType.h"
+#include "enums/BIPED_OBJECT.h"
+#include "enums/RACE_SIZE.h"
+#include "SEX.h"
 
 class BGSExplosion;
-enum RACE_SIZE : int { RACE_SIZE_MEDIUM = 1 };
-enum BIPED_OBJECT : int { BO_NONE = -1 };
 struct RACE_DATA {
   float fHeight[2];
   NiPoint3 kWeight[2];
@@ -88,7 +89,6 @@ class TESNPC {
 public:
   static const NiPoint3 &QDefaultMorphWeight();
 };
-enum SEX : int { SEX_MALE, SEX_FEMALE };
 class BGSVoiceType {
 public:
   static BGSVoiceType *QDefaultVoiceType(SEX aeSex);

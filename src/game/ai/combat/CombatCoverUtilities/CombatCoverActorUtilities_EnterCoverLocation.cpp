@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "shared/CombatBlackboardKey.h"
 #include "NiPointer.h"
+#include "enums/COMBAT_STANCE.h"
 
 class CombatCoverEdge {
 public:
@@ -35,7 +36,6 @@ public:
   template <class T>
   void Set(const CombatBlackboardKey<T> &, const T &);
 };
-enum COMBAT_STANCE { COMBAT_STANCE_COVER = 3 };
 class CombatController {
 public:
   void ForceStance(COMBAT_STANCE);

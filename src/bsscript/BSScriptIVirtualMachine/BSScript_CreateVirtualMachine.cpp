@@ -1,8 +1,8 @@
 #include "NewOverloads.h"
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
+#include "enums/MEM_CONTEXT.h"
 
-enum MEM_CONTEXT { MC_VM_SYSTEM = 0x12 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 class AutoMemContext {
 public:

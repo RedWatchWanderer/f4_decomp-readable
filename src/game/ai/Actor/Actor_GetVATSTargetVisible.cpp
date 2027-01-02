@@ -99,12 +99,6 @@ public:
 #include "OBJ_REFR.h"
 #include <intrin.h>
 
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_IS_SLEEPING = 7
-};
 
 enum ACTOR_LIFE_STATE
 {
@@ -836,6 +830,7 @@ public:
 #include "Setting.h"
 #include <DirectXMath.h>
 #include "types/hknpCollisionQueryType.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // src: PDB 1.10.155 (the collision layers this function names)
 enum COL_LAYER

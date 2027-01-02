@@ -29,16 +29,13 @@
 #include "NiAVObject.h"
 #include "types/TESModel.h"
 #include "types/TESObjectANIO.h"
+#include "enums/BIPED_OBJECT.h"
+#include "enums/UserEvents_SENDER_ID.h"
+#include "enums/UserEvents_USER_EVENT_FLAG.h"
 
 class AnimationObject;
-enum BIPED_OBJECT { BO_NONE = -1 };
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_MID = 3 };
 enum MEM_CONTEXT { MC_GAME_ACTOR = 0x65 };
-
-namespace UserEvents {
-    enum SENDER_ID { SENDER_GAMEPLAY = 1 };
-    enum USER_EVENT_FLAG { UEF_POV_SWITCH = 1u << 5 };
-}
 
 
 

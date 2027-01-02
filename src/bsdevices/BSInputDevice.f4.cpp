@@ -6,20 +6,11 @@
 #include <stdio.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "enums/INPUT_DEVICE.h"
+#include "enums/MEM_CONTEXT.h"
 
 // @f4 0x141b2fcf0  bsdevices/BSInputDevice.cpp:72
-enum INPUT_DEVICE {
-    ID_NONE = -1,
-    ID_KEYBOARD = 0,
-    ID_MOUSE = 1,
-    ID_GAMEPAD = 2,
-    ID_KINECT = 3
-};
 
-enum MEM_CONTEXT {
-    MC_CORE_SYSTEM = 0,
-    MC_GAME_SYSTEM = 0x56
-};
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 

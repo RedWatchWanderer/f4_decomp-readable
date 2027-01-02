@@ -16,6 +16,7 @@
 #include "shared/Member18_Object.h"
 #include "shared/BSEventFlag.h"
 #include "types/BSResource_LocationTraverser.h"
+#include "enums/BSResource_ErrorCode.h"
 
 // @f4 0x141b83b20  bsresource/BSResourceLooseFiles.cpp:37
 namespace ns_BSResource_EnableSignalOnPrefetch {
@@ -105,13 +106,6 @@ void LooseFileLocation::BuildCannonicalNames(const char* apPath, char* apDirName
 // @f4 0x141b840c0  bsresource/BSResourceLooseFiles.cpp:1451
 
 namespace BSResource {
-    enum ErrorCode {
-        // enumerator names after the community CommonLibF4 headers (guess, not from the pdb)
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3
-    };
 
     unsigned int QPathSeparator();
 

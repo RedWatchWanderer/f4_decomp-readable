@@ -4,12 +4,8 @@
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "shared/HasHUDMessagesEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    Continue = 0,
-    Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

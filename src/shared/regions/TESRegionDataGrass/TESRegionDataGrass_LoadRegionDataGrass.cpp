@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "NewOverloads.h"
+#include "CHUNK_ID.h"
 void* operator new[](size_t);
-enum CHUNK_ID { RDGS_ID = 0x53474452 };
 class TESFile { public: char fileState[696]; unsigned m_actualChunkSize; CHUNK_ID GetTESChunk(); bool GetChunkData(void*,unsigned); };
 class TESRegionGrassObject {
     char objectData[16];

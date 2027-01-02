@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "enums/MEM_CONTEXT.h"
 
 extern "C" float BSPrecisionTimer_fFrequencyMS;
 extern "C" __declspec(thread) int etMemContextS;
@@ -17,9 +18,6 @@ struct BSPrecisionTimer {
     static int64_t GetTimer();
 };
 
-enum MEM_CONTEXT {
-    MC_VM_OBJECT = 20
-};
 
 class AutoMemContext {
 public:

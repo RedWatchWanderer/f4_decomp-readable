@@ -17,6 +17,8 @@
 #include <DirectXMath.h>
 #include "ENUM_FORM_ID.h"
 #include "enums/Explosion_Flags.h"
+#include "enums/MagicSystem_CastingSource.h"
+#include "enums/PLAYER_ACTION.h"
 
 class TESObjectREFR;
 class Actor;
@@ -137,16 +139,6 @@ public:
 
 class TESImageSpaceModifier;
 
-namespace MagicSystem
-{
-    enum CastingSource
-    {
-        LEFT_HAND = 0,
-        RIGHT_HAND = 1,
-        OTHER = 2,
-        INSTANT = 3
-    };
-}
 
 class MagicCaster
 {
@@ -567,11 +559,6 @@ public:
     static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* pModifier, float fStrength, NiAVObject* pObject);
 };
 
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION_NONE = 0,
-    PLAYER_ACTION_DESTROY_OBJECT = 9
-};
 
 class PlayerCharacter
 {

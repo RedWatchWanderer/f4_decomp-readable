@@ -59,13 +59,10 @@ public:
 #include <intrin.h>
 #include "enums/PTYPE.h"
 #include "NiPointer.h"
+#include "enums/ACTOR_ACTION_TYPE.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_IS_SLEEPING = 7
-};
 
 enum ACTOR_LIFE_STATE
 {
@@ -953,17 +950,7 @@ enum PACK_INTERRUPT_LOCATION
     PIL_SPECTATOR_THREATREF = 0
 };
 
-enum ACTOR_ACTION_TYPE
-{
-    ACTOR_ACTION_OBSERVE_COMBAT = 3
-};
 
-enum PACKAGE_PROCEDURE_TYPE
-{
-    PACKAGE_PROCEDURE_OBSERVE_COMBAT = 14,
-    PACKAGE_PROCEDURE_FLEE = 17,
-    PACKAGE_PROCEDURE_FLEE_NON_COMBAT = 30
-};
 
 class BGSPackageDataList
 {

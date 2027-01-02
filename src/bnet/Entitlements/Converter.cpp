@@ -2,12 +2,12 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <vector>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1426cb070
 namespace bnet {
 class ElementNode;
 class ErrorMessage;
-enum BNetError : uint64_t { Success = 0, DataNotFound = 0x2000000000005ULL };
 struct JsonSubString {
     const char* text;
     size_t length;

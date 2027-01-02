@@ -3,16 +3,13 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "NewOverloads.h"
+#include "enums/MEM_CONTEXT.h"
 
 // @f4 0x141cfda20  bsmain/BSPSysSubTexModifier.cpp:99
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
-enum MEM_CONTEXT : int
-{
-    MC_GB_SYSTEM = 0x3b
-};
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 

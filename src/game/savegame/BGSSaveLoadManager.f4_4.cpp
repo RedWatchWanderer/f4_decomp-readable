@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <functional>
 #include "types/BGSSaveLoadFileEntry.h"
+#include "enums/SaveLoadMessageType.h"
 
 // @f4 0x140cf14c0  game/savegame/BGSSaveLoadManager.cpp:3839
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -19,7 +20,6 @@ public:
 
 
 namespace SPECIALMenuEvent { struct NameChangedEvent; }
-enum SaveLoadMessageType { AutoSaving, QuickSaving };
 
 class BGSSaveLoadManager : public BSTEventSink<SPECIALMenuEvent::NameChangedEvent> {
 public:

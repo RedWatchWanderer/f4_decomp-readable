@@ -2,16 +2,13 @@
 #include "f4_common.h"
 #include <stdio.h>
 #include <sstream>
+#include "enums/FutErrorCodeE.h"
 
 // @f4 0x14292e470  facegen/binaryFile.cpp:155
 // src: PC_PDB_2019 0x14292e470
 // FutBinaryFileC::openForOverwrite -- reopen the file, discarding its previous contents.
 
 
-enum FutErrorCodeE {
-    FUTERR_NONE = 0,
-    FUTERR_FILE_NOT_WRITEABLE = 5
-};
 
 void futSetLastError(FutErrorCodeE a_code, std::string a_message);
 

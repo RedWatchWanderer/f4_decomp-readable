@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSIntrusiveRefCounted.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x1406a8150  shared/ai/BGSNamedPackageData.cpp:740
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -26,11 +27,6 @@ public:
     const void* pData;
 };
 
-enum CHUNK_ID {
-    UNAM_ID = 0x4d414e55,
-    BNAM_ID = 0x4d414e42,
-    PNAM_ID = 0x4d414e50
-};
 
 // A plugin file being read.  src: f4decomp_symbols.json (TESFile members)
 class TESFile {

@@ -3,6 +3,8 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "enums/MovementLargeDelta_FROM_DIRECTION.h"
+#include "enums/MovementLargeDelta_TO_DIRECTION.h"
 
 // @f4 0x1424f34f0  bspathfinding/MovementLargeDelta.cpp:177
 #pragma push_macro("NI_TWO_PI")
@@ -76,8 +78,6 @@ struct IdleSelectionMovementData
 namespace MovementLargeDelta
 {
     enum SPEED { STANDING, WALKING, RUNNING };
-    enum FROM_DIRECTION { FROM_FACING_FORWARD, FROM_STRAFING_RIGHT, FROM_STRAFING_BACKWARD, FROM_STRAFING_LEFT };
-    enum TO_DIRECTION { TO_FACING_FORWARD, TO_STRAFING_RIGHT, TO_STRAFING_BACKWARD, TO_STRAFING_LEFT, TO_FACING_RIGHT, TO_FACING_BACKWARD, TO_FACING_LEFT };
 
     struct CurrentState
     {

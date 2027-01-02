@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "SEX.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 template<class T>
@@ -57,7 +58,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-enum SIT_SLEEP_STATE { SIT_SLEEP_IS_SITTING = 3, SIT_SLEEP_IS_SLEEPING = 7 };
 
 class TESObjectCELL {
 public:

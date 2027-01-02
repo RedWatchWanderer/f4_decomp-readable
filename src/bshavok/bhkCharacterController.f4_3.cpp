@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "hknpCollisionTypes.h"
 #include "types/BSBound.h"
+#include "enums/SHAPE_TYPES.h"
 
 // @f4 0x141d9c8d0  bshavok/bhkCharacterController.cpp:1419
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -70,7 +71,6 @@ namespace bhkUtilFunctions {
     unsigned GetMaterialForShape(const hknpShape* apShape, unsigned aKey);
 }
 
-enum SHAPE_TYPES { ST_NUMTYPES = 2 };
 class bhkCharacterControllerCinfo {
 public:
     struct Methods {

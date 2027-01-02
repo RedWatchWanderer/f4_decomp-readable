@@ -6,6 +6,7 @@
 #include <new>
 #include "types/ScrapHeap.h"
 #include "BSFixedString.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -14,12 +15,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-
-namespace BSStorageDefs {
-enum ErrorCode {
-    NONE = 0
-};
-}
 
 
 

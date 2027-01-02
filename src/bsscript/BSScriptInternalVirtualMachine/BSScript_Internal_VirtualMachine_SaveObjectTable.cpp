@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSScript_ICachedErrorMessage.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 namespace BSStorageDefs {
 enum ErrorCode { NONE = 0 };
@@ -48,9 +49,6 @@ public:
     bool UseStreamBuffer;                          // +0x18
 };
 
-namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
-}
 
 namespace BSScript {
 class Object;

@@ -17,6 +17,7 @@
 #include "types/BSRenderPass.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "NewOverloads.h"
+#include "enums/BSGraphics_ConstantGroupLevel.h"
 
 // @f4 0x1428ba060  bsshader/shaders/BSUtilityShader.cpp:71
 namespace ns_BSUtilityShader_ctor {
@@ -152,7 +153,6 @@ public:
   char shaderData[0x58];
   unsigned char offsets[16];
 };
-enum ConstantGroupLevel { CONSTANT_GROUP_LEVEL_TECHNIQUE, CONSTANT_GROUP_LEVEL_MATERIAL };
 class Renderer {
 public:
   ConstantGroup *GetShaderConstantGroup(VertexShader *, ConstantGroupLevel);

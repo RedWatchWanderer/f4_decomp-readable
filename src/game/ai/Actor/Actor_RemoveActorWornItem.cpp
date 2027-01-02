@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "shared/BGSEquipIndex.h"
 #include "ActorState.h"
+#include "enums/RESET_3D_FLAGS.h"
 
 class Actor;
 class AIProcess;
@@ -418,12 +419,6 @@ protected:
     AIProcess* pCurrentProcess;
 };
 
-// src: reasoned name from the model update calls.
-enum RESET_3D_FLAGS {
-    RESET_MODEL = 0x01,
-    RESET_SCALE = 0x10,
-    RESET_DISMEMBERMENT = 0x800
-};
 
 class AIProcess {
 public:

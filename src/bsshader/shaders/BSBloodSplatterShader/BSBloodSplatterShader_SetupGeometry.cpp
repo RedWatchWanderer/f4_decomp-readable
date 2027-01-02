@@ -3,6 +3,7 @@
 #include "NiPointer_NiTexture.h"
 #include "types/BSGeometry.h"
 #include "shared/BSShader.h"
+#include "enums/BSGraphics_ConstantGroupLevel.h"
 
 namespace DirectX {
 struct XMMATRIX {
@@ -106,7 +107,6 @@ struct ContextState {
   char cameraMatrices[0x7a0 - 0x6c0];
   DirectX::XMMATRIX viewProjection;
 };
-enum ConstantGroupLevel { CONSTANT_GROUP_LEVEL_GEOMETRY = 2 };
 class Context {
 public:
   char deviceData[0x1b70];

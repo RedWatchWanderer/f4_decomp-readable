@@ -3,12 +3,12 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "enums/BSResource_ErrorCode.h"
 namespace BSResource {
 struct ID {
     unsigned uiFile, uiExt, uiDir;
     ID(const char *);
 };
-enum ErrorCode { EC_NONE, EC_NOT_EXIST, EC_INVALID_PATH, EC_FILE_ERROR };
 }
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer;
