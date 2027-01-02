@@ -1720,7 +1720,7 @@ void BGSProcedureEscortExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
     if (!apLoadGameBuffer->IsFlag5()) {
         Actor* pactor = apLoadGameBuffer->formData.GetActor();
         if (pactor && pactor->pCurrentProcess) {
-            pactor->pCurrentProcess->SetUpdateEditorDeadActorModel(EscortedActorsA.find(hPlayer) != (uint32_t)-1);
+            pactor->pCurrentProcess->SetEscortingPlayer(EscortedActorsA.find(hPlayer) != (uint32_t)-1);
         }
     }
     if (pDestination) {

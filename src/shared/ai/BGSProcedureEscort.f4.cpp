@@ -211,7 +211,7 @@ extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self) throw();
 
 class AIProcess {
 public:
-  void SetUpdateEditorDeadActorModel(bool abVal) throw();
+  void SetEscortingPlayer(bool abVal) throw();
   TESPackage *GetPackageThatIsRunning() throw() { return AIProcess_GetPackageThatIsRunning_2(this); }
   void ClearCurrentPackage(Actor &arActor) throw();
 };
@@ -281,7 +281,7 @@ void BGSProcedureEscortExecState::CleanUp(BGSProcedureCleanUpContext &arContext)
   if (bWaitingForEscortedActors)
     TESObjectREFR_Events::SendEscortWaitStop(spactor);
   if (arContext.rActor->currentProcess)
-    arContext.rActor->currentProcess->SetUpdateEditorDeadActorModel(false);
+    arContext.rActor->currentProcess->SetEscortingPlayer(false);
   for (const BSPointerHandle<Actor> &hActor : EscortedActorsA) {
     NiPointer<Actor> spescortedActor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spescortedActor);

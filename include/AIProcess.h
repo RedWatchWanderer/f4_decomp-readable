@@ -219,6 +219,7 @@ public:
     void SetCurrentActionComplete(bool);
     bool GetCurrentActionComplete() const;
     bool IsEscortingPlayer();
+    void SetEscortingPlayer(bool);
     void ClearTarget();
     void ClearTarget_MiddleHigh();
     void SetUpdateEditorDeadActorModel(bool);
