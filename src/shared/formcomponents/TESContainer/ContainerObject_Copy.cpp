@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x14014e450
 // Shared/FormComponents/TESContainer.cpp
@@ -50,11 +50,6 @@ public:
 private:
     uint32_t m_uiPrevious;
 };
-
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 void ContainerObject::Copy(ContainerObject* apCopy)
 {

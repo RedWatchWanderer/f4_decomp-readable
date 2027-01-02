@@ -20,7 +20,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdexcept>
 #include "shared/CountedList.h"
 #include "shared/DispatchSink.h"
@@ -254,13 +254,13 @@ void BSFaceGenUtils_FaceGenData_Reset(uint64_t self)
     uint64_t loopValue2 = (self + 8);
     uint64_t loopValue3 = static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x4));
     for (;;) {
-        const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue2);
-        if (value531 != 0) {
+        const uint64_t staticTextureIndexed = *reinterpret_cast<const uint64_t*>(loopValue2);
+        if (staticTextureIndexed != 0) {
             *reinterpret_cast<uint64_t*>(loopValue2) = static_cast<uint64_t>(0);
-            const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value531)->value));
+            const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(staticTextureIndexed)->value));
             if (atomicValue641 == 0) {
-                loopValue1 = *reinterpret_cast<const uint64_t*>(value531);
-                const uint64_t callResult731 = reinterpret_cast<NiRefObject*>(value531)->DeleteThis();
+                loopValue1 = *reinterpret_cast<const uint64_t*>(staticTextureIndexed);
+                const uint64_t callResult731 = reinterpret_cast<NiRefObject*>(staticTextureIndexed)->DeleteThis();
                 loopValue1 = callResult731;
             }
         }
@@ -366,9 +366,7 @@ extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSFaceGenDB_TRI_Demand(void* self, void* a, void* b);
 
-struct BSFaceGenModelMeshData {
-    uint8_t unk00[0x18];
-};
+class BSFaceGenModelMeshData;
 
 
 struct BSFaceGenDB_TRI_DBTraits_ArgsType {
@@ -1038,9 +1036,7 @@ namespace BGSCharacterTint {
 struct Entry;
 }
 
-struct Entry {
-    uint8_t data[1];
-};
+struct Entry;
 
 struct BSTArray_BGSCharacterTint_Entry_ptr {
     Entry** pBuffer;
@@ -2067,9 +2063,7 @@ namespace ns_BSFaceGenUtils_RemoveHeadPartOnActor {
 extern "C" void* Actor_GetNPC(void* self);
 extern "C" void BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(void* self, void* args);
 
-struct Actor {
-    void** vtable;
-};
+class Actor;
 
 struct BSFaceGenUtils_RemoveHeadPartFromNodeFunctor {
     void* pNPC;
@@ -3329,25 +3323,25 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
     __int64 v1169;
     __int64 v1171;
     __int64 v1172;
-    __int64 v1173;
+    __int64 layerCount;
     __int64 v1174;
-    __int64 v1175;
+    __int64 uitextureFlags;
     __int64 v1176;
     float morphSliderValue;
-    __int64 v1192;
+    __int64 layerCount2;
     __int64 v1193;
     __int64 v1194;
     __int64 v1195;
     __int64 v1196;
     unsigned char textureFileID;
     unsigned char existsIn2;
-    __int64 v1226;
+    __int64 layerCount3;
     __int64 v1227;
-    __int64 v1228;
+    __int64 uitextureFlags2;
     __int64 v1229;
     __int64 v1230;
     __int64 v1231;
-    __int64 v1232;
+    __int64 uitextureFlags3;
     __int64 v1233;
     unsigned int v1234;
     __int64 v1235;
@@ -3426,15 +3420,15 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
             *(int*)((char*)(v1166)) = (int)((unsigned int)(v1171));
             v1172 = (__int64)((unsigned __int64)(v1171) >> (unsigned char)32);
             *(int*)((char*)(v1166) + 4) = (int)((unsigned int)(v1172));
-            v1173 = *(__int64*)((char*)(self) + 40);
-            v1174 = (unsigned int)(*(int*)((char*)(v1173)));
-            v1175 = *(__int64*)((char*)(self) + 32);
-            v1176 = *(__int64*)((char*)(v1175));
+            layerCount = *(__int64*)((char*)(self) + 40);
+            v1174 = (unsigned int)(*(int*)((char*)(layerCount)));
+            uitextureFlags = *(__int64*)((char*)(self) + 32);
+            v1176 = *(__int64*)((char*)(uitextureFlags));
             *(int*)((char*)(v1176) + (v1174)*4) |= 1;
             morphSliderValue = TESNPC_GetMorphSliderValue((__int64)(self->arNPC), (int)(morphPreset->uiID));
-            v1192 = *(__int64*)((char*)(self) + 40);
+            layerCount2 = *(__int64*)((char*)(self) + 40);
             v1193 = (__int64)&id;
-            v1194 = (unsigned int)(*(int*)((char*)(v1192)));
+            v1194 = (unsigned int)(*(int*)((char*)(layerCount2)));
             v1195 = *(__int64*)((char*)(self) + 48);
             v1196 = *(__int64*)((char*)(v1195));
             *(float*)((char*)(v1196) + (v1194)*4) = morphSliderValue;
@@ -3442,15 +3436,15 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
             if (textureFileID != (unsigned char)0) {
                 existsIn2 = BSTextureDB_ExistsIn((__int64)&id);
                 if (existsIn2 != (unsigned char)0) {
-                    v1226 = *(__int64*)((char*)(self) + 40);
-                    v1227 = (unsigned int)(*(int*)((char*)(v1226)));
-                    v1228 = *(__int64*)((char*)(self) + 32);
-                    v1229 = *(__int64*)((char*)(v1228));
+                    layerCount3 = *(__int64*)((char*)(self) + 40);
+                    v1227 = (unsigned int)(*(int*)((char*)(layerCount3)));
+                    uitextureFlags2 = *(__int64*)((char*)(self) + 32);
+                    v1229 = *(__int64*)((char*)(uitextureFlags2));
                     *(int*)((char*)(v1229) + (v1227)*4) |= 2;
                     v1230 = *(__int64*)((char*)(self) + 40);
                     v1231 = (unsigned int)(*(int*)((char*)(v1230)));
-                    v1232 = *(__int64*)((char*)(self) + 32);
-                    v1233 = *(__int64*)((char*)(v1232));
+                    uitextureFlags3 = *(__int64*)((char*)(self) + 32);
+                    v1233 = *(__int64*)((char*)(uitextureFlags3));
                     *(int*)((char*)(v1233) + (v1231)*4) |= 128;
                     v1234 = (unsigned int)(*(int*)((char*)((__int64)&id) + 8));
                     v1235 = *(__int64*)((char*)(self) + 24);
@@ -5050,7 +5044,7 @@ public:
 
     __forceinline static Entry* AllocEntry(const ID& arID)
     {
-        Entry* p = static_cast<Entry*>(MemoryManager::Instance().Allocate(sizeof(Entry), 0, false));
+        Entry* p = static_cast<Entry*>(operator new(sizeof(Entry)));
         if (p) {
             BSResource_EntryBase_ctor_BSResourceEntryDB(p, arID);
             p->pNext = 0;
@@ -6714,22 +6708,6 @@ class BSGeometry : public NiAVObject {};
 extern const NiRTTI BSFaceGenNiNode_ms_RTTI;  // src: RTTI for BSFaceGenNiNode
 
 
-class TESForm : public BaseFormComponent
-{
-    unsigned char formFields[0x18];
-};
-
-class TESFullName : public BaseFormComponent
-{
-    const char* fullName;
-};
-
-class TESModel : public BaseFormComponent
-{
-    BSFixedString model;
-    unsigned char modelData[0x20];
-};
-
 class TESModelTri : public TESModel {};
 
 
@@ -7452,7 +7430,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_float(size_t _Count)
@@ -7640,15 +7618,15 @@ uint64_t memcmp_2(uint64_t, uint64_t, uint64_t, uint32_t);
 
 bool FR2MatrixVTC_float_operator_eq(FR2MatrixVTC_float* self, FR2MatrixVTC_float* m)
 {
-    const uint32_t value1 = self->nrows;
-    if (m->nrows == value1) {
-        const uint32_t value3 = self->ncols;
-        if (m->ncols == value3) {
-            if (value1 != 0) {
-                if (value3 != 0) {
+    const uint32_t nrows2 = self->nrows;
+    if (m->nrows == nrows2) {
+        const uint32_t ncols2 = self->ncols;
+        if (m->ncols == ncols2) {
+            if (nrows2 != 0) {
+                if (ncols2 != 0) {
                     const uint64_t value5 = reinterpret_cast<uint64_t>(m->data._Myfirst);
                     const uint64_t value6 = reinterpret_cast<uint64_t>(self->data._Myfirst);
-                    const uint64_t callResult1 = memcmp_2(value6, value5, ((static_cast<uint64_t>(value3) * static_cast<uint64_t>(value1)) << 2), value1);
+                    const uint64_t callResult1 = memcmp_2(value6, value5, ((static_cast<uint64_t>(ncols2) * static_cast<uint64_t>(nrows2)) << 2), nrows2);
                     return static_cast<uint32_t>(callResult1) == 0;
                 }
                 return static_cast<bool>(1);
@@ -8233,20 +8211,26 @@ void* NiObjectNET::GetExtraDataAt(uint16_t usExtraDataIndex) {
 
 // @f4 0x140693ef0  gamebryo/corelibs/nimain/NiObjectNET.inl:37
 namespace ns_NiObjectNET_GetExtraDataSize {
+struct NiObjectNET
+{
+    char pad0[0x20];
+    uint64_t pExtra; // +0x20
+};
+
 uint64_t BSReadWriteLock_LockForRead(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 
 uint32_t NiObjectNET_GetExtraDataSize(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     uint32_t result;
-    const uint64_t extra = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t extra = reinterpret_cast<NiObjectNET*>(self)->pExtra;
     if (extra != 0) {
         BSReadWriteLock_LockForRead(extra + 0x18, arg2, arg3, arg4);
-        const uint32_t value321 = *reinterpret_cast<const uint32_t*>(extra + 0x10);
+        const uint32_t extraASize = *reinterpret_cast<const uint32_t*>(extra + 0x10);
         if (extra + 0x18 != 0) {
             BSReadWriteLock_UnlockRead(extra + 0x18);
         }
-        result = static_cast<uint32_t>(static_cast<uint16_t>(value321));
+        result = static_cast<uint32_t>(static_cast<uint16_t>(extraASize));
     } else {
         result = 0;
     }
@@ -8509,17 +8493,6 @@ struct __declspec(dllimport) _Container_base0 {
 __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc();
 }
 
-// The engine's operator new and operator delete: every allocation goes through MemoryManager.
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-inline void operator delete(void* ptr)
-{
-    MemoryManager::Instance().Deallocate(ptr, false);
-}
-
 class FloatVector : public std::_Container_base0
 {
 public:
@@ -8616,7 +8589,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -8648,7 +8621,7 @@ void* std_allocator_float_allocate(void* unused, size_t _Count)
     void* result = 0;
     if (_Count) {
         if (_Count <= 0x3fffffffffffffff) {
-            result = MemoryManager::Instance().Allocate(_Count * 4, 0, false);
+            result = operator new(_Count * 4);
         }
         if (!result) {
             std::_Xbad_alloc();

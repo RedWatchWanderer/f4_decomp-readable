@@ -15,7 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESWeather.h"
 #include "types/TaskQueueInterface.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
@@ -102,7 +102,7 @@ extern __declspec(thread) int32_t etMemContextS; // allocation context of the cu
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -637,7 +637,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -1157,7 +1157,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_BGSTESWeatherBindings(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1172,7 +1172,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_TESWeather(void* apArg1, int
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1187,7 +1187,7 @@ void* BSScript_NativeFunction0_TESWeather_int_scalar_deleting_dtor(void* apArg1,
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1201,7 +1201,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESWeather(void* apArg1, int
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1215,7 +1215,7 @@ void* BSScript_NativeFunction1_TESWeather_void_bool_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1230,7 +1230,7 @@ void* BSScript_NativeFunction2_TESWeather_void_bool_bool_scalar_deleting_dtor(vo
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -138,7 +138,6 @@ struct hknpConstraintAtomSolverSetup
         unsigned short m_sortKey;
         unsigned int m_constraintIndex;
     };
-    struct SortReactivatedConstraintState {};
     struct ConstraintStates : public hkArray<ConstraintState, hkContainerHeapAllocator>
     {
         int m_numActive;
@@ -533,7 +532,7 @@ public:
   void (*m_beginConstraints)();
   hkpConstraintQueryIn() : m_beginConstraints(hknpBeginConstraints) {}
 };
-class hkpJacobianSchema {};
+class hkpJacobianSchema;
 class hkpConstraintQueryOut {
 public:
   hkPadSpu<hkpJacobianSchema *> m_jacobianSchemas;

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "BSTEventSource.h"
@@ -19,18 +20,6 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // enumeration MEM_CONTEXT: the enumerator used here
 enum MEM_CONTEXT

@@ -16,16 +16,7 @@ inline HeapAllocator& containerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    uint64_t field_38;
-};
+struct Element;
 
 struct hclBuffer {
     uint8_t pad[0x30];
@@ -34,14 +25,14 @@ struct hclBuffer {
 
 struct Target {
     uint8_t pad[0xc0];
-    uint8_t field_c0;
+    uint8_t m_meshFromWorld;
 };
 
 struct hclBoneSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
     uint32_t m_inputTrianglesSubset_m_size;
     uint8_t pad_3c[0x4];
-    uint8_t field_40;
+    uint8_t m_boneSpaceDeformer;
 };
 
 struct hkLifoAllocator;
@@ -134,8 +125,8 @@ void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP(hclBoneSpaceMeshM
     if (inputMesh->m_triangles_m_numElements != 0) {
         hkLocalArray_hkMatrix4f triangleTransforms(count);
         triangleTransforms.m_size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent(&owner->field_40, currentBlendValues, triangleTransforms.m_data, outputMesh);
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->m_meshFromWorld, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent(&owner->m_boneSpaceDeformer, currentBlendValues, triangleTransforms.m_data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent
@@ -153,16 +144,7 @@ inline HeapAllocator& containerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    uint64_t field_38;
-};
+struct Element;
 
 struct hclBuffer {
     uint8_t pad[0x30];
@@ -171,14 +153,14 @@ struct hclBuffer {
 
 struct Target {
     uint8_t pad[0xc0];
-    uint8_t field_c0;
+    uint8_t m_meshFromWorld;
 };
 
 struct hclBoneSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
     uint32_t m_inputTrianglesSubset_m_size;
     uint8_t pad_3c[0x4];
-    uint8_t field_40;
+    uint8_t m_boneSpaceDeformer;
 };
 
 struct hkLifoAllocator;
@@ -271,8 +253,8 @@ void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP(hclBoneSpaceMeshM
     if (inputMesh->m_triangles_m_numElements != 0) {
         hkLocalArray_hkMatrix4f triangleTransforms(count);
         triangleTransforms.m_size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent(&owner->field_40, currentBlendValues, triangleTransforms.m_data, outputMesh);
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->m_meshFromWorld, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent(&owner->m_boneSpaceDeformer, currentBlendValues, triangleTransforms.m_data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent
@@ -290,16 +272,7 @@ inline HeapAllocator& containerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    uint64_t field_38;
-};
+struct Element;
 
 struct hclBuffer {
     uint8_t pad[0x30];
@@ -308,14 +281,14 @@ struct hclBuffer {
 
 struct Target {
     uint8_t pad[0xc0];
-    uint8_t field_c0;
+    uint8_t m_meshFromWorld;
 };
 
 struct hclBoneSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
     uint32_t m_inputTrianglesSubset_m_size;
     uint8_t pad_3c[0x4];
-    uint8_t field_40;
+    uint8_t m_boneSpaceDeformer;
 };
 
 struct hkLifoAllocator;
@@ -408,8 +381,8 @@ void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedB
     if (inputMesh->m_triangles_m_numElements != 0) {
         hkLocalArray_hkMatrix4f triangleTransforms(count);
         triangleTransforms.m_size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(&owner->field_40, currentBlendValues, triangleTransforms.m_data, outputMesh);
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->m_meshFromWorld, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(&owner->m_boneSpaceDeformer, currentBlendValues, triangleTransforms.m_data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent
@@ -427,16 +400,7 @@ inline HeapAllocator& containerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    uint64_t field_38;
-};
+struct Element;
 
 struct hclBuffer {
     uint8_t pad[0x30];
@@ -445,14 +409,14 @@ struct hclBuffer {
 
 struct Target {
     uint8_t pad[0xc0];
-    uint8_t field_c0;
+    uint8_t m_meshFromWorld;
 };
 
 struct hclBoneSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
     uint32_t m_inputTrianglesSubset_m_size;
     uint8_t pad_3c[0x4];
-    uint8_t field_40;
+    uint8_t m_boneSpaceDeformer;
 };
 
 struct hkLifoAllocator;
@@ -545,8 +509,8 @@ void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedB
     if (inputMesh->m_triangles_m_numElements != 0) {
         hkLocalArray_hkMatrix4f triangleTransforms(count);
         triangleTransforms.m_size = count;
-        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
-        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(&owner->field_40, currentBlendValues, triangleTransforms.m_data, outputMesh);
+        hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->m_meshFromWorld, &triangleTransforms);
+        hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(&owner->m_boneSpaceDeformer, currentBlendValues, triangleTransforms.m_data, outputMesh);
     }
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent

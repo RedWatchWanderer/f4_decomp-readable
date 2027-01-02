@@ -1,6 +1,6 @@
 // Functions of game/magic/ReferenceEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <stddef.h>
@@ -115,6 +115,12 @@ void* ReferenceEffect_ctor(ReferenceEffect* apArg1)
 
 // @f4 0x140c7bb40  game/magic/ReferenceEffect.cpp:85
 namespace ns_ReferenceEffect_dtor {
+struct ReferenceEffect
+{
+    char pad0[0x30];
+    uint64_t pController; // +0x30
+};
+
 uint64_t BSTempEffect_dtor(uint64_t);
 class ReferenceEffectController {
 public:
@@ -144,7 +150,7 @@ uint64_t ReferenceEffect_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ReferenceEffect_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x38) = BSUntypedPointerHandle_21_5_hNull;
     *reinterpret_cast<uint32_t*>(self + 0x3c) = BSUntypedPointerHandle_21_5_hNull;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t value6 = reinterpret_cast<ReferenceEffect*>(self)->pController;
     if (value6 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
         return BSTempEffect_dtor(self);
@@ -155,7 +161,7 @@ uint64_t ReferenceEffect_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
         return BSTempEffect_dtor(self);
     }
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t value10 = reinterpret_cast<ReferenceEffect*>(self)->pController;
     if (value10 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
         return BSTempEffect_dtor(self);
@@ -1205,10 +1211,6 @@ class ITempEffectFactory
 public:
     virtual ~ITempEffectFactory() throw() {}
 
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 class ReferenceEffect;
@@ -1245,7 +1247,7 @@ void* ScalarDeletingDestructor(ReferenceEffect* object, unsigned int flags)
 {
     ReferenceEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1304,8 +1306,7 @@ public:
 template <>
 // src: PC_PDB_2019 0x140c7cd40
 BSTempEffect* ConcreteTempEffectFactory<ReferenceEffect, 8>::Create() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ReferenceEffect), 0, false);
-    return new (storage) ReferenceEffect;
+    return new ReferenceEffect;
 }
 }   // namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_Create
 

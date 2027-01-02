@@ -10,7 +10,7 @@
 #include "Setting.h"
 #include "NiObject.h"
 #include "NiExtraData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedString.h"
 #include "BSFixedString.h"
 #include "shared/NiBinaryStream.h"
@@ -38,7 +38,7 @@ extern "C" void NiStream_LoadFixedString(void* self, void* out);
 struct Cls {
     uint8_t unk00[0x18];
     uint64_t GraphPath;
-    uint64_t unk20;
+    uint64_t bCtrlBaseSkel;
 };
 
 struct Cls_arg {
@@ -52,7 +52,7 @@ extern "C" void BSBehaviorGraphExtraData_LoadBinary(Cls* self, Cls_arg* arStream
     NiStream_LoadFixedString(arStream, &self->GraphPath);
     void* p = arStream->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(p);
-    uint64_t r = reinterpret_cast<uint64_t(__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, &self->unk20, 1);
+    uint64_t r = reinterpret_cast<uint64_t(__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, &self->bCtrlBaseSkel, 1);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
 }
 
@@ -186,7 +186,7 @@ inline BehaviorGraphExtraData* InitializeGraphData(BehaviorGraphExtraData* data)
 BehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateObject()
 {
     BehaviorGraphExtraData* memory = static_cast<BehaviorGraphExtraData*>(
-        MemoryManager::Instance().Allocate(sizeof(BehaviorGraphExtraData), 0, false));
+        operator new(sizeof(BehaviorGraphExtraData)));
     BehaviorGraphExtraData* data = memory ? InitializeGraphData(memory) : 0;
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
@@ -265,7 +265,7 @@ void NiExtraData_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSBehaviorGraphExtraData_scalar_deleting_dtor(void** self, uint32_t flags) {

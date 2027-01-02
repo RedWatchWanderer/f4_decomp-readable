@@ -18,6 +18,7 @@
 #include "BSScrapArray.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include <windows.h>
@@ -1006,12 +1007,6 @@ int AIProcess_High_lambda_a0e9cc4b_operator_call(Target** slot)
 namespace ns_AIProcessPriv_FindDoorsToSendYellAlarm {
 struct TESBoundObject;
 
-struct TESBoundObject
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
-};
-
 unsigned __int64 TESObjectREFR_GetTeleport(TESObjectREFR*, unsigned __int64, unsigned int);
 void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add(unsigned __int64, void*);
 
@@ -1330,7 +1325,7 @@ extern "C" void ClearAvoidAreas(List* arpAvoidAreas)
         do {
             Node* todelete = pcurr;
             pcurr = pcurr->pNext;
-            MemoryManager::Instance().Deallocate(todelete, false);
+            operator delete(todelete);
         } while (pcurr != nullptr);
         arpAvoidAreas->head = pcurr;
     } else {
@@ -2899,18 +2894,18 @@ extern "C" void ClipGeneratorData_ForEachEvent_lambda_2b9d4475(void* self, void*
 extern "C" void BoundAnimationData_ForEachEvent_lambda_2b9d4475(void* self, void* out);
 
 struct AIProcess_High_lambda_a10c58fc_operator_call_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pClipData;
+    uint64_t pAnimData;
 };
 
 extern "C" int AIProcess_High_lambda_a10c58fc_operator_call(AIProcess_High_lambda_a10c58fc_operator_call_Struct* self, AIProcess_High_lambda_a10c58fc_operator_call_Struct* arData)
 {
-    uint64_t value = self->unk00;
-    void* p = reinterpret_cast<void*>(arData->unk00);
+    uint64_t value = self->pClipData;
+    void* p = reinterpret_cast<void*>(arData->pClipData);
     if (p != nullptr) {
         ClipGeneratorData_ForEachEvent_lambda_2b9d4475(p, &value);
     }
-    void* q = reinterpret_cast<void*>(arData->unk08);
+    void* q = reinterpret_cast<void*>(arData->pAnimData);
     if (q != nullptr) {
         BoundAnimationData_ForEachEvent_lambda_2b9d4475(q, &value);
     }
@@ -5480,7 +5475,7 @@ struct BlockArray
 void BlockArray::ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     for (void* block : *this)
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     clear(abFreeMemory);
 }
 }   // namespace ns_ClearArray_QueuedDialogueType_BSTArrayHeapAllocator
@@ -6202,7 +6197,7 @@ struct BlockArray
 uint32_t BlockArray::BSTArray_ForEach_QueuedDialogueType()
 {
     for (void* block : *this)
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_QueuedDialogueType
@@ -7730,6 +7725,12 @@ extern "C" BSFixedString* AnimationSpeedInformationTypes_AnimationStateAdjustmen
 }   // namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_AIProcess_High
 
 // @f4 0x140e69030  game/ai/AIProcess_High.cpp:6856
+struct Crime
+{
+    char pad0[0xC];
+    uint32_t hCriminal; // +0xC
+};
+
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* a, void* b);
 
 struct FindActorsToRespondCrimeAlarmVisitor {
@@ -7745,7 +7746,7 @@ extern "C" FindActorsToRespondCrimeAlarmVisitor* FindActorsToRespondCrimeAlarmVi
     self->rActor = a;
     self->rCrime = b;
     self->rDoorsA = c;
-    uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(b) + 0xC);
+    uint32_t v = reinterpret_cast<Crime*>(b)->hCriminal;
     self->spCriminal = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&v, &self->spCriminal);
     self->bReported = 0;
@@ -8699,7 +8700,7 @@ long DecrementCounter(volatile long* counter)
 namespace ns_BSContainer_ArrayElementDeleter_QueuedDialogueType_operator_call {
 int BSContainer_ArrayElementDeleter_QueuedDialogueType_operator_call(void* apArg1, void* apThing)
 {
-    MemoryManager::Instance().Deallocate(apThing, false);
+    operator delete(apThing);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_QueuedDialogueType_operator_call
@@ -8725,7 +8726,7 @@ void* BSPathfindingTemporary_PathingRequestCover_scalar_deleting_dtor(BSPathfind
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8750,7 +8751,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BGSEventProcessedEvent>* object, uns
 {
     object->BSTEventSink<BGSEventProcessedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8777,7 +8778,7 @@ void* ScalarDeletingDestructor(BSTEventSink<FirstThirdPersonSwitch::Event>* obje
 {
     object->BSTEventSink<FirstThirdPersonSwitch::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8791,7 +8792,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_AITimeStamp(OwnedObje
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8823,7 +8824,7 @@ BSTTuple_unsigned_int_NiPointer_ActorKnowledge* BSTTuple_unsigned_int_NiPointer_
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -8838,7 +8839,7 @@ void* AnimationSpeedInformationTypes_AnimationStateAdjustment_scalar_deleting_dt
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8856,7 +8857,7 @@ void* CachedValues_scalar_deleting_dtor(void* apArg1, int apArg2)
     CachedValues_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8870,7 +8871,7 @@ void* Crime_scalar_deleting_dtor(void* apArg1, int apArg2)
     Crime_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8894,7 +8895,7 @@ DetectionListener* DetectionListener::DetectionListener_scalar_deleting_dtor(int
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8927,7 +8928,7 @@ void* ScalarDeletingDestructor(HandlePlayerPerspectiveSwitchForEyeTracking* obje
 {
     object->HandlePlayerPerspectiveSwitchForEyeTracking::~HandlePlayerPerspectiveSwitchForEyeTracking();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8942,7 +8943,7 @@ void* HighProcessData_scalar_deleting_dtor(void* apArg1, int apArg2)
     HighProcessData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8957,7 +8958,7 @@ void* MiddleHighProcessData_scalar_deleting_dtor(void* apArg1, int apArg2)
     MiddleHighProcessData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8983,7 +8984,7 @@ namespace AIProcess
 	{
 		this->PendingActorHeadData::~PendingActorHeadData();
 		if (flags & 1) {
-			MemoryManager::Instance().Deallocate(this, false);
+			operator delete(this);
 		}
 		return this;
 	}
@@ -9015,7 +9016,7 @@ void* ScalarDeletingDestructor(RandomDialogueStoryEventProcessor* object, unsign
 {
     object->RandomDialogueStoryEventProcessor::~RandomDialogueStoryEventProcessor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9039,7 +9040,7 @@ StandardDetectionListener* StandardDetectionListener::StandardDetectionListener_
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9252,7 +9253,7 @@ void BSSimpleList_ObjectstoAcquire_ptr::BSSimpleList_ObjectstoAcquire_AddTail(vo
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_ObjectstoAcquire_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_ObjectstoAcquire_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_ObjectstoAcquire_ptr(item) : NULL;
         return;
     }

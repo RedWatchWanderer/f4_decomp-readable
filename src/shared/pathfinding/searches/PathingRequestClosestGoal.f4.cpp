@@ -12,6 +12,7 @@
 #include "shared/BSPathingLockData.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include "BSPathingLocation.h"
 #include "shared/IBSTCreator.h"
@@ -675,10 +676,6 @@ public:
 
 class PathingRequestClosestGoal : public PathingRequest {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     virtual ~PathingRequestClosestGoal();
     PathingRequestClosestGoal()

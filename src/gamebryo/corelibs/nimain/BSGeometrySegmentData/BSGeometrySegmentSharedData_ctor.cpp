@@ -1,9 +1,5 @@
 #include <float.h>
-#include "MemoryManager.h"
-
-inline void *operator new[](size_t aSize) {
-  return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
+#include "NewOverloads.h"
 
 class BSFixedString;
 extern void BSFixedString_ctor(BSFixedString *self) throw();

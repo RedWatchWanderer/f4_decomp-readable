@@ -2644,22 +2644,22 @@ extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
 struct bnet_MediaImageFile_scalar_deleting_dtor_Struct
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_url_m_dynamicBuffer__Myfirst;
+    void* m_url_m_dynamicBuffer__Mylast;
+    void* m_url_m_dynamicBuffer__Myend;
 };
 
 extern "C" bnet_MediaImageFile_scalar_deleting_dtor_Struct* bnet_MediaImageFile_scalar_deleting_dtor(bnet_MediaImageFile_scalar_deleting_dtor_Struct* self, uint32_t flags)
 {
-    void* ptr = self->unk00;
+    void* ptr = self->m_url_m_dynamicBuffer__Myfirst;
     if (ptr != nullptr)
     {
         typedef void (*FreeFunc)(void*);
         FreeFunc freeFunc = reinterpret_cast<FreeFunc>(bnet_impl_detail_ToValue_ctor_helper_address);
         freeFunc(ptr);
-        self->unk00 = nullptr;
-        self->unk08 = nullptr;
-        self->unk10 = nullptr;
+        self->m_url_m_dynamicBuffer__Myfirst = nullptr;
+        self->m_url_m_dynamicBuffer__Mylast = nullptr;
+        self->m_url_m_dynamicBuffer__Myend = nullptr;
     }
     if ((flags & 1) != 0)
     {
@@ -2671,24 +2671,39 @@ extern "C" bnet_MediaImageFile_scalar_deleting_dtor_Struct* bnet_MediaImageFile_
 
 // @f4 0x142622f40
 namespace ns_bnet_MediaLink_scalar_deleting_dtor {
+namespace bnet
+{
+struct MediaLink
+{
+    uint64_t m_name_m_dynamicBuffer__Myfirst; // +0x0
+    uint64_t m_name_m_dynamicBuffer__Mylast; // +0x8
+    uint64_t m_name_m_dynamicBuffer__Myend; // +0x10
+    char pad18[0x58];
+    uint64_t m_url_m_dynamicBuffer__Myfirst; // +0x70
+    uint64_t m_url_m_dynamicBuffer__Mylast; // +0x78
+    uint64_t m_url_m_dynamicBuffer__Myend; // +0x80
+};
+}
+
 uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 uint64_t bnet_MediaLink_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
-    if (value181 != 0) {
-        bnet_impl_detail_ToValue_ctor_helper_address(value181);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x70) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x78) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
+    bnet::MediaLink* pMediaLink = reinterpret_cast<bnet::MediaLink*>(arg1);
+    const uint64_t url = pMediaLink->m_url_m_dynamicBuffer__Myfirst;
+    if (url != 0) {
+        bnet_impl_detail_ToValue_ctor_helper_address(url);
+        pMediaLink->m_url_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
+        pMediaLink->m_url_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
+        pMediaLink->m_url_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (value521 != 0) {
-        bnet_impl_detail_ToValue_ctor_helper_address(value521);
-        *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
+    const uint64_t name = pMediaLink->m_name_m_dynamicBuffer__Myfirst;
+    if (name != 0) {
+        bnet_impl_detail_ToValue_ctor_helper_address(name);
+        pMediaLink->m_name_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
+        pMediaLink->m_name_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
+        pMediaLink->m_name_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
@@ -4174,8 +4189,8 @@ extern CleanupFn bnet_impl_detail_ToValue_ctor_helper_address;
 class Holder {
 public:
     void* object;
-    void* field08;
-    void* field10;
+    void* m_id_m_dynamicBuffer__Mylast;
+    void* m_id_m_dynamicBuffer__Myend;
 
     Holder* destroy(uint32_t flags);
 };
@@ -4185,8 +4200,8 @@ Holder* Holder::destroy(uint32_t flags)
     if (this->object) {
         bnet_impl_detail_ToValue_ctor_helper_address(this->object);
         this->object = nullptr;
-        this->field08 = nullptr;
-        this->field10 = nullptr;
+        this->m_id_m_dynamicBuffer__Mylast = nullptr;
+        this->m_id_m_dynamicBuffer__Myend = nullptr;
     }
     if (flags & 1) {
         FreeDefaultAlignedAllocation(this);
@@ -6766,8 +6781,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 namespace ns_bnet_VerifyLinkRequest_scalar_deleting_dtor {
 void FreeDefaultAlignedAllocation(void* a_ptr);
 
-namespace bnet_std { struct void_t {}; }
-
 namespace bnet
 {
 	class HttpResponseInfo;
@@ -7634,35 +7647,35 @@ extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
 struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_accountId_m_dynamicBuffer__Myfirst;
+    void* m_accountId_m_dynamicBuffer__Mylast;
+    void* m_accountId_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
+    void* m_externalId_m_dynamicBuffer__Myfirst;
+    void* m_externalId_m_dynamicBuffer__Mylast;
+    void* m_externalId_m_dynamicBuffer__Myend;
 };
 
 extern "C" Cls* bnet_ExternalIdAccountInfo_scalar_deleting_dtor(Cls* self, uint32_t flags)
 {
-    void* p48 = self->unk48;
+    void* p48 = self->m_externalId_m_dynamicBuffer__Myfirst;
     if (p48 != nullptr) {
         reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper_address)(p48);
-        self->unk48 = nullptr;
-        self->unk50 = nullptr;
-        self->unk58 = nullptr;
+        self->m_externalId_m_dynamicBuffer__Myfirst = nullptr;
+        self->m_externalId_m_dynamicBuffer__Mylast = nullptr;
+        self->m_externalId_m_dynamicBuffer__Myend = nullptr;
     }
-    void* p00 = self->unk00;
+    void* p00 = self->m_accountId_m_dynamicBuffer__Myfirst;
     if (p00 != nullptr) {
         reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper_address)(p00);
-        self->unk00 = nullptr;
-        self->unk08 = nullptr;
-        self->unk10 = nullptr;
+        self->m_accountId_m_dynamicBuffer__Myfirst = nullptr;
+        self->m_accountId_m_dynamicBuffer__Mylast = nullptr;
+        self->m_accountId_m_dynamicBuffer__Myend = nullptr;
     }
     if ((flags & 1) != 0) {
         operator_delete_BGSAIWorldLocation(self);

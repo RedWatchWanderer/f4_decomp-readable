@@ -14,7 +14,7 @@
 #include "types/ImageSpaceEffectSunbeams.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142870e60  bsshader/ImageSpaceEffectSunbeams.cpp:19
 namespace ns_ImageSpaceEffectSunbeams_ctor {
@@ -97,11 +97,7 @@ public:
     void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
 };
 
-class ImageSpaceTexture {
-public:
-    void SetClampMode(int aeMode);
-    int GetStencilBuffer() const;
-};
+class ImageSpaceTexture;
 
 
 class ImageSpaceEffect {
@@ -228,7 +224,7 @@ void* ImageSpaceEffectSunbeams_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectSunbeams_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

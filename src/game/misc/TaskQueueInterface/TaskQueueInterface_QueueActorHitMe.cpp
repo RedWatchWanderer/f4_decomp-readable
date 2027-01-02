@@ -5,15 +5,9 @@
 #include "shared/BGSObjectInstance.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-// The game's global new: its heap, no failure check (same body as the game's own copy at 0x1400030d0).
-inline void* __cdecl operator new(size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT

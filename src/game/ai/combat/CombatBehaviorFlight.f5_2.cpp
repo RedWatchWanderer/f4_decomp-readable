@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "shared/HandleManager.h"
@@ -198,9 +198,6 @@ class CombatDisableActionController : public NiRefObject {
 public:
   void *actionState;
   CombatDisableActionController(Actor *);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 extern CombatPath *CombatPathUtilities_CreateLandingPath(Actor *, TESObjectREFR *, int,
                                  CombatFlagsT<__int64>);

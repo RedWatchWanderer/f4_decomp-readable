@@ -37,6 +37,7 @@
 #include "BSTArray.inl"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140012980  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -451,14 +452,14 @@ struct BGSProcedurePlayIdleExecState
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t hActorRef;
     TESIdleForm* pCurrentIdle;
     uint32_t uiIdlesPlayed;
 };
 
 void BGSProcedurePlayIdleExecState_LoadGame(BGSProcedurePlayIdleExecState* data, Reader* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->unk10);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &data->hActorRef);
     data->pCurrentIdle = dynamic_cast<TESIdleForm*>(ReadForm(apLoadGameBuffer));
     return BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &data->uiIdlesPlayed);
 }
@@ -1175,7 +1176,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedurePlayIdle_ScalarDeleting
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1199,7 +1200,7 @@ IBSTCreator<IProcedure>* AutoRegisterFactory_BSTDerivedCreator_BGSProcedurePlayI
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1216,7 +1217,7 @@ void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataTargetSelector(
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1233,7 +1234,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedurePlayIdleParamTypes(void* 
     BGSProcedureBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1250,7 +1251,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedurePlayIdleExecState(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1273,7 +1274,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedurePlayIdle_ScalarDeletingDe
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1289,7 +1290,7 @@ void* BSTEventSink_TESPickNewIdleEvent_scalar_deleting_dtor(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1314,7 +1315,7 @@ void* BGSProcedurePlayIdle::BGSProcedurePlayIdle_scalar_deleting_dtor(unsigned i
 {
 	this->BGSProcedurePlayIdle::~BGSProcedurePlayIdle();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1334,7 +1335,7 @@ void* BGSProcedurePlayIdleExecState_scalar_deleting_dtor(void* self, uint32_t fl
     ((BSTEventSink<TESPickNewIdleEvent>*)((char*)self + 8))->BSTEventSink::BSTEventSink();
     ((IProcedureTreeExecState*)self)->IProcedureTreeExecState::IProcedureTreeExecState();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

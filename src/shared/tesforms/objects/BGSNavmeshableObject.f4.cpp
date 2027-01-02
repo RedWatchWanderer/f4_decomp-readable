@@ -6,6 +6,7 @@
 #include "shared/TESChildCell.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402f7940  shared/tesforms/objects/BGSNavmeshableObject.cpp:66
 namespace ns_BGSNavmeshableObject_LoadEmbeddedNavmesh {
@@ -329,7 +330,7 @@ public:
 void BGSNavmeshableObject::LoadEmbeddedNavmesh(TESFile* file)
 {
     if (file && file->GetTESChunk() == NVNM_ID) {
-        BSTSmartPointer<NavMesh> navmesh(new (::MemoryManager::Instance().Allocate(sizeof(NavMesh), 0, false)) NavMesh);
+        BSTSmartPointer<NavMesh> navmesh(new NavMesh);
         uint32_t uisize = file->m_actualChunkSize;
         MemoryManager::AutoScrapBuffer autoBuffer(uisize, 8);
         void* pbuffer = autoBuffer.GetPtr();

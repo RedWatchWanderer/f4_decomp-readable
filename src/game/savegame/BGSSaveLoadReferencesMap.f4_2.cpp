@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140cfd120  game/savegame/BGSSaveLoadReferencesMap.cpp:123
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
@@ -36,7 +36,6 @@ struct BSTArray : BSTArrayHeapAllocatorPart, BSTArrayBasePart {
 
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 template <class Key, class Value>

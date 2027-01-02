@@ -85,21 +85,6 @@ public:
 
 
 
-struct hkMonitorStreamFrameInfo
-{
-    enum AbsoluteTimeCounter {};
-
-    hkStringPtr m_heading;
-    int m_indexOfTimer0;
-    int m_indexOfTimer1;
-    hkEnum<AbsoluteTimeCounter, hkUint32> m_absoluteTimeCounter;
-    float m_timerFactor0;
-    float m_timerFactor1;
-    int m_threadId;
-    int m_frameStreamStart;
-    int m_frameStreamEnd;
-};
-
 namespace hkMonitorStream
 {
     struct Command
@@ -113,11 +98,6 @@ namespace hkMonitorStream
         hkUint32 m_time1;
     };
 
-    struct MultiTimerCommand
-    {
-        TimerCommand m_timerCommand;
-        hkUint32 m_callCount;
-    };
 }
 
 class hkMonitorStreamAnalyzer

@@ -1,6 +1,6 @@
 // Functions of bsdevices/pc/BSPCVirtualKeyboardDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -139,7 +139,7 @@ BSPCVirtualKeyboardDevice* BSPCVirtualKeyboardDevice_scalar_deleting_dtor(BSPCVi
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

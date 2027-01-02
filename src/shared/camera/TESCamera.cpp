@@ -5,7 +5,7 @@
 #include "shared/RefCounted.h"
 #include "shared/InputEvent.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14082e640  shared/camera/TESCamera.cpp:17
 namespace ns_TESCamera_ctor {
@@ -103,7 +103,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* spCameraRoot;
 };
 
 
@@ -112,7 +112,7 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* apCameraRoot)
     RefObject* self = rcx;
     RefObject* other = apCameraRoot;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->spCameraRoot;
 
     if (current_ptr == other)
     {
@@ -124,7 +124,7 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* apCameraRoot)
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->spCameraRoot = other;
 
     if (current_ptr != nullptr)
     {
@@ -323,7 +323,7 @@ void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

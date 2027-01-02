@@ -105,10 +105,6 @@ hclCopyVerticesOperator::hclCopyVerticesOperator()
 
 // @f4 0x141dfb720  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperator.h:33
 namespace ns_hclCopyVerticesOperator_dtor {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hclCopyVerticesOperator
 {

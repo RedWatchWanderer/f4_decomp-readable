@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include <atomic>
@@ -517,7 +517,7 @@ void bhkNPCollisionObjectUnlinked::SetSceneGraphObject(NiAVObject* pkSceneObject
     if (pkSceneObject) {
         LinkExtraData* extra = static_cast<LinkExtraData*>(pkSceneObject->GetExtraData(key));
         if (!extra) {
-            extra = new (MemoryManager::Instance().Allocate(sizeof(LinkExtraData), 0, false)) LinkExtraData;
+            extra = new LinkExtraData;
             m_pkSceneObject->AddExtraData(key, extra);
         }
         IncRefCount();

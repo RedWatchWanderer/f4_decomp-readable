@@ -1,7 +1,7 @@
 // Functions of game/ai/camera/VATSCameraState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -419,7 +419,7 @@ VATSCameraState* VATSCameraState_scalar_deleting_dtor(VATSCameraState* apThis, u
 	apThis->pVtable = BSInputEventUser_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

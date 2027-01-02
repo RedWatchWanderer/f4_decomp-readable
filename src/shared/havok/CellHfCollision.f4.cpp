@@ -10,7 +10,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
@@ -264,7 +264,6 @@ public:
 
 class bhkPhysicsSystem {
 public:
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     bhkPhysicsSystem(hknpPhysicsSystemData& data);
     char systemState[0x28];
 };
@@ -318,7 +317,6 @@ public:
 
 class bhkNPCollisionObject : public NiCollisionObject {
 public:
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     bhkNPCollisionObject(unsigned int systemBodyIndex, bhkPhysicsSystem& system);
 
     char objectState[0x18];
@@ -608,7 +606,7 @@ namespace ns_CellHfCollision_AddCollisionObjForShape {
 // The engine heap allocation of the classes' operator new.
 static inline void* AllocateFromManager(unsigned __int64 size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 

@@ -17,6 +17,7 @@
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <utility>
 #include "BSTArray_inst.h"
 #include "shared/BSInputEventUser.h"
@@ -181,20 +182,6 @@ public:
 };
 
 class Movie;
-
-// A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
-class FunctionHandler {
-public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
-};
 
 }  // namespace GFx
 }  // namespace Scaleform
@@ -3013,7 +3000,7 @@ protected:
 
 class DynamicMemoryManagementPol {
 public:
-    static void Deallocate(void* memory) { ::MemoryManager::Instance().Deallocate(memory, false); }
+    static void Deallocate(void* memory) { operator delete[](memory); }
 };
 
 template <class CharT, int MAXSIZE, class Policy>

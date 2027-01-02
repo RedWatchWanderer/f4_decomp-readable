@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "types/TESRegionGrassObjectList.h"
 #include "enums/REGION_DATA_ID.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14028c5a0  shared/regions/TESRegionDataGrass.cpp:31
 namespace ns_TESRegionDataGrass_ctor {
@@ -35,7 +35,7 @@ public:
 
 TESRegionDataGrass::TESRegionDataGrass() throw()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* memory = operator new(0x20);
     pObjects = memory ? TESRegionGrassObjectList_ctor(memory, true) : 0;
 }
 }   // namespace ns_TESRegionDataGrass_ctor
@@ -96,7 +96,7 @@ extern "C" void* TESRegionDataGrass_ctor_TESRegionData(TESRegionDataGrass* self,
         self->pObjects = TESRegionGrassObjectList_Copy(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(aData) + 0x10), 0);
         return self;
     }
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* mem = operator new(0x20);
     void* result;
     if (mem != nullptr) {
         result = TESRegionGrassObjectList_ctor(mem, true);
@@ -158,7 +158,7 @@ inline TESRegionDataGrass* CopyGrassData(TESRegionDataGrass* data, const TESRegi
 
 TESRegionDataGrass* TESRegionDataGrass_Copy(const TESRegionDataGrass& source)
 {
-    TESRegionDataGrass* pdata = static_cast<TESRegionDataGrass*>(MemoryManager::Instance().Allocate(sizeof(TESRegionDataGrass), 0, false));
+    TESRegionDataGrass* pdata = static_cast<TESRegionDataGrass*>(operator new(sizeof(TESRegionDataGrass)));
     return pdata ? CopyGrassData(pdata, source) : 0;
 }
 }   // namespace ns_TESRegionDataGrass_Copy
@@ -214,7 +214,7 @@ extern "C" void* TESRegionDataGrass_scalar_deleting_dtor(TESRegionDataGrass* sel
     }
     TESRegionData_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

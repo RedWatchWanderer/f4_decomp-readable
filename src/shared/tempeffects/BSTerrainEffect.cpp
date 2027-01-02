@@ -12,7 +12,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <limits.h>
 #include <new>
 #include "BSSpinLock.h"
@@ -845,7 +845,7 @@ BSResource_Entry* BSResource_REntryCache::GetOrInsert(const CacheKey& arID, cons
             }
         }
 
-        BSResource_Entry* storage = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
+        BSResource_Entry* storage = static_cast<BSResource_Entry*>(operator new(sizeof(BSResource_Entry)));
         if (storage) {
             BSResource_EntryBase_ctor_BSResourceEntryDB(&storage->key, arID);
             storage->pNext = nullptr;
@@ -1609,7 +1609,7 @@ void* ConcreteTempEffectFactory_BSTerrainEffect_0_scalar_deleting_dtor(Object* a
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1624,7 +1624,7 @@ void* BSTerrainEffect_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTerrainEffect_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1641,7 +1641,7 @@ void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_dtor(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1675,7 +1675,7 @@ PhysicsWorldHandler* PhysicsWorldHandler_scalar_deleting_dtor(PhysicsWorldHandle
 	apThis->pVtable = BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1726,7 +1726,7 @@ BSTerrainEffect* ConcreteTempEffectFactory<BSTerrainEffect, static_cast<TEMP_EFF
     const int initialized = 2;
 
     const size_t objectSize = 0xb8;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSTerrainEffect_ctor(storage);
     }

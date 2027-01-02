@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ManagedObject.h"
 #include "shared/Member8_Object.h"
 #include "enums/BSCRC32.h"
@@ -712,10 +712,7 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 // @f4 0x1401e1cc0
 namespace ns_MiscStat_dtor {
-struct MiscStat {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct MiscStat;
 
 void BSFixedString_dtor(MiscStat* obj);
 
@@ -784,7 +781,7 @@ MiscStat* MiscStat::MiscStat_scalar_deleting_dtor(unsigned int a_flags)
 	strID.~BSFixedString();
 	if (a_flags & 1)
 	{
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14008a960  shared/extradata/ExtraDataList.cpp:6884
 
@@ -65,7 +65,6 @@ public:
     BSExtraData() : pNext(nullptr) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;

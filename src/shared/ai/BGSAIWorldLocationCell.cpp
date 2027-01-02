@@ -19,7 +19,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "layout/BGSSaveGameBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140007240  bsmain/BSModelDB.h:365
 namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor {
@@ -622,7 +622,7 @@ Object* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationInteriorCell(Object*
     BGSAIWorldLocation_dtor(object);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -638,7 +638,7 @@ void* BGSAIWorldLocation_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -654,7 +654,7 @@ void* BGSAIWorldLocationInteriorCell_scalar_deleting_dtor(void* object, uint32_t
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -2498,7 +2498,7 @@ extern "C" void* CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorAcquireReso
 struct CombatBehaviorTreeNodeObject2 {
     void* vtable;
     uint8_t unk08[0x20];
-    uint64_t unk28;
+    uint64_t Data1;
     uint32_t unk30;
 };
 
@@ -2506,7 +2506,7 @@ extern "C" CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2_ctor_Com
 {
     CombatBehaviorTreeNode_ctor(self);
     self->vtable = &CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorAcquireResource;
-    BSFixedString_ctor_2(&self->unk28, arData1);
+    BSFixedString_ctor_2(&self->Data1, arData1);
     self->unk30 = *arData2;
     return self;
 }
@@ -2958,10 +2958,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextMovementRequest(vo
 
 // @f4 0x140884bb0
 namespace ns_CombatBehaviorTreeNodeObject2_dtor_CombatBehaviorAcquireResource {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void CombatBehaviorTreeNode_dtor(Object* obj);

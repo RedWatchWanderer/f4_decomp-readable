@@ -1,7 +1,7 @@
 // Functions of bsmain/BSWArray in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -280,7 +280,7 @@ extern "C" NiIntegersExtraData* BSWArray_scalar_deleting_dtor(NiIntegersExtraDat
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

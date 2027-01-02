@@ -21,6 +21,7 @@
 #include "layout/VelocityObstacle_ObstaclePolygon.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142563220  bspathfinding/VelocityObstacle.cpp:48
 namespace ns_VelocityObstacle_MovingSphere_Write {
@@ -1451,7 +1452,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_6
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1466,7 +1467,7 @@ void* VelocityObstacle_Utilities_BuildOpenEdgeListsVisitor_scalar_deleting_dtor(
     BSPathing_EdgeFoundVisitor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

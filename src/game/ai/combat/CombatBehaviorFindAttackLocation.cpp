@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <atomic>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <windows.h>
 #include <emmintrin.h>
@@ -2125,7 +2126,7 @@ CombatPath* CombatPathT_ctor_CombatBehaviorFindAttackLocation_7(void* memory, Ac
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation aParameters)
@@ -2487,7 +2488,7 @@ void CombatBehaviorTreeNode_ctor(ConstructedObject*);
 
 Object* CombatBehaviorTree_CreateObject_CombatBehaviorSetBlackboardData(void** arData1, void** arData2)
 {
-    Object* node = (Object*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    Object* node = (Object*)operator new(0x38);
     if (node)
     {
         CombatBehaviorTreeNode_ctor((ConstructedObject*)node);
@@ -3896,9 +3897,7 @@ namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatShared
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_11[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -4731,12 +4730,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
@@ -4753,12 +4746,6 @@ public:
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -4827,36 +4814,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -4970,12 +4927,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
@@ -4992,12 +4943,6 @@ public:
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -5066,36 +5011,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -5217,12 +5132,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
@@ -5239,12 +5148,6 @@ public:
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -5313,36 +5216,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -5450,12 +5323,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
@@ -5472,12 +5339,6 @@ public:
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -5546,36 +5407,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -6714,7 +6545,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatShared
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6791,7 +6622,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatShared
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6866,7 +6697,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatCovere
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6941,7 +6772,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatPath, 
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6963,7 +6794,7 @@ void* DeleteAutoRegisterCombatPathingRequestGenericOfCombatPathingGoalPolicyFind
     vtables[1] = IPathBuilderFactoryBase_vftable;
     vtables[0] = IBSTCreator_BSPathingRequest_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6981,7 +6812,7 @@ void* DeleteAutoRegisterCombatPathingRequestGenericPathOfCombatPathingGoalPolicy
     vtables[1] = IBSTCreator_CombatObjectBase_vftable;
     vtables[0] = IBSTCreator_CombatObjectBase_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7049,7 +6880,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatSharedPathT
 {
     object->AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7117,7 +6948,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatSharedPathT
 {
     object->AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7183,7 +7014,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatCoveredPath
 {
     object->AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7249,7 +7080,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatPath, Comba
 {
     object->AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7309,7 +7140,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathingRequestGeneric<C
 {
     object->AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7368,7 +7199,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7427,7 +7258,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7484,7 +7315,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7541,7 +7372,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7592,7 +7423,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathi
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7621,7 +7452,7 @@ void* ScalarDeletingDestructor(AutoRegisterPathBuilderFactory<CombatPathingReque
 {
     object->AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::~AutoRegisterPathBuilderFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7690,7 +7521,7 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<CombatPath
 {
     object->AutoRegisterSmartPtrDerivedPathingType<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7738,7 +7569,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatSharedPathT<C
 {
     object->BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7786,7 +7617,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatSharedPathT<C
 {
     object->BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7832,7 +7663,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatCoveredPath, 
 {
     object->BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7878,7 +7709,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatPath, CombatP
 {
     object->BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7918,7 +7749,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathingRequestGeneric<Com
 {
     object->BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, BSPathingRequest>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7927,7 +7758,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathingRequestGeneric<Com
 // @f4 0x14110f2e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatNavmeshSearchNode {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatNavmeshSearchNode(void** self, uint32_t flags) {
@@ -7953,7 +7784,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode<CombatBehavio
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7981,7 +7812,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject2<CombatBehaviorSetBl
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8001,7 +7832,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorFindAl
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8021,7 +7852,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorFindAt
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8041,7 +7872,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorFindHo
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8061,7 +7892,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorFindLa
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8081,7 +7912,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFi
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8101,7 +7932,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFi
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8121,7 +7952,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFi
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8141,7 +7972,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFi
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8161,7 +7992,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSe
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8248,7 +8079,7 @@ Object* Object::CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolic
 	unk1D0.CombatPathingGoalPolicyFindAttackLocation_dtor();
 	CombatNavmeshSearch_dtor();
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -8270,7 +8101,7 @@ Object* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyFindAtt
     CombatPathingGoalPolicyFindAttackLocation_dtor(object->pSearch);
     CombatNavmeshSearch_dtor(object);
     if (flags & 1)
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     return object;
 }
 }   // namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard
@@ -8285,7 +8116,7 @@ void* DeleteCombatNavmeshSearchTunnelOfCombatPathingGoalPolicyFindAttackLocation
     CombatPathingGoalPolicyFindAttackLocation_dtor(static_cast<unsigned char*>(object) + 0x1d0);
     CombatNavmeshSearch_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8312,7 +8143,7 @@ Object* Object::CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPolicyF
     CombatPathBuilder_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8348,7 +8179,7 @@ CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestGeneric_GoalPolicyFindAt
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(path, false);
+        operator delete(path);
     }
     return path;
 }
@@ -8384,7 +8215,7 @@ CombatPathT* CombatPathT_SharedPathT_Path_RequestGeneric_GoalPolicyFindAttackLoc
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(path, false);
+        operator delete(path);
     }
     return path;
 }
@@ -8420,7 +8251,7 @@ CombatPathT* CombatPathT_CoveredPath_RequestGeneric_GoalPolicyFindAttackLocation
         delete shared;
     CombatCoveredPath_dtor(path);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(path, false);
+        operator delete(path);
     }
     return path;
 }
@@ -8456,7 +8287,7 @@ CombatPathT* CombatPathT_Path_RequestGeneric_GoalPolicyFindAttackLocation_Search
         delete shared;
     CombatPath_dtor(path);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(path, false);
+        operator delete(path);
     }
     return path;
 }
@@ -8464,10 +8295,6 @@ CombatPathT* CombatPathT_Path_RequestGeneric_GoalPolicyFindAttackLocation_Search
 
 // @f4 0x14110fb90
 namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyFindAttackLocation {
-struct CombatPathingGoalPolicyFindAttackLocation
-{
-	char pSearch[0x8];
-};
 
 struct Object
 {
@@ -8483,7 +8310,7 @@ Object* CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicy
 	CombatPathingRequest_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -8530,7 +8357,7 @@ void* CombatBehaviorContextFindAttackLocation_scalar_deleting_dtor(CombatBehavio
 {
     pContext->~CombatBehaviorContextFindAttackLocation();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(pContext, false);
+        operator delete(pContext);
     return pContext;
 }
 }   // namespace ns_CombatBehaviorContextFindAttackLocation_scalar_deleting_dtor
@@ -8540,7 +8367,7 @@ namespace ns_CombatBehaviorFindAllyAttackLocation_scalar_deleting_dtor {
 struct CombatBehaviorFindAllyAttackLocation { layout::NiPointer_CombatPath spPath; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CombatBehaviorFindAllyAttackLocation_scalar_deleting_dtor(CombatBehaviorFindAllyAttackLocation* self, uint32_t flags) {
@@ -8603,7 +8430,7 @@ void* CombatBehaviorFindAttackLocation_scalar_deleting_dtor(CombatBehaviorFindAt
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8614,7 +8441,7 @@ namespace ns_CombatBehaviorFindHoldPositionAttackLocation_scalar_deleting_dtor {
 struct CombatBehaviorFindHoldPositionAttackLocation { layout::NiPointer_CombatPath spPath; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CombatBehaviorFindHoldPositionAttackLocation_scalar_deleting_dtor(CombatBehaviorFindHoldPositionAttackLocation* self, uint32_t flags) {
@@ -8677,7 +8504,7 @@ void* CombatBehaviorFindLateralAttackLocation_scalar_deleting_dtor(CombatBehavio
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9038,7 +8865,7 @@ struct CombatPathRequest {
 // Allocates a child object of size 0x218, attaches it, and updates the pointer.
 // src: reasoned name
 CombatPathingRequest* AttachNewChild(CombatPathRequest* self) {
-    void* mem = MemoryManager::Instance().Allocate(0x218, 0, false);
+    void* mem = operator new(0x218);
     CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorFindAttackLocation_2(mem) : 0;
     self->spRequest->CopyTo(pnewRequest);
     return self->Assign(pnewRequest);
@@ -9320,7 +9147,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFindAttackLocation_2(void* memo
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x1a8, 0, false);
+    void* memory = operator new(0x1a8);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFindAttackLocation_2(memory);
     }
@@ -9340,7 +9167,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFindAttackLocation_4(void* memo
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x170, 0, false);
+    void* memory = operator new(0x170);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFindAttackLocation_4(memory);
     }
@@ -9357,7 +9184,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFindAttackLocation_6(void* memo
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x150, 0, false);
+    void* memory = operator new(0x150);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFindAttackLocation_6(memory);
     }
@@ -9377,7 +9204,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFindAttackLocation_8(void* memo
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x118, 0, false);
+    void* memory = operator new(0x118);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFindAttackLocation_8(memory);
     }
@@ -9396,7 +9223,7 @@ BSPathingRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorFindAttackLocat
 // engine heap for this creator.
 BSPathingRequest* Create(BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, BSPathingRequest>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x218, 0, false);
+    void* memory = operator new(0x218);
     if (memory) {
         return CombatPathingRequestGeneric_ctor_CombatBehaviorFindAttackLocation_2(memory);
     }
@@ -9484,7 +9311,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     {
     case 0:
         {
-            void* memory = MemoryManager::Instance().Allocate(0x280, 0, false);
+            void* memory = operator new(0x280);
             if (memory)
                 return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation(memory, self, &self->spRequest);
             return 0;
@@ -9493,7 +9320,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     case 2:
     case 3:
         {
-            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x288, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)operator new(0x288);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);
@@ -12689,14 +12516,6 @@ public:
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
 };
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
-
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
 public:
@@ -12779,14 +12598,6 @@ class CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer
 public:
     // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Save  // src: modding community (Buffout 4 PDB)
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
-};
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI

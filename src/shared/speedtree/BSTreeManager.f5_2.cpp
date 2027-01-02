@@ -3,7 +3,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
@@ -90,7 +90,6 @@ public:
   BSTArray<BoneData, BSTArrayHeapAllocator> kBranchBoneData;
   BSTArray<NiMatrix3, BSTArrayHeapAllocator> kParentWorldBoneRotations;
   BaseTreeData(unsigned);
-  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
 };
 class TESObjectTREE {
 public:

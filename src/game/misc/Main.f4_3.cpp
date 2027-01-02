@@ -17,6 +17,7 @@
 #include "MemoryManager.h"
 #include "types/ArchiveManager.h"
 #include "types/TaskQueueInterface.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d35c10  game/misc/Main.cpp:3197
 namespace ns_Main_ctor {
@@ -341,7 +342,6 @@ public:
 class TESPageCache {
 public:
     ~TESPageCache();
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class BGSImpactManager : public BSTEventSink<BGSFootstepEvent> {

@@ -175,14 +175,7 @@ struct hknpMotionPropertiesId
     };
 };
 
-class hknpBSWorld
-{
-public:
-    void markForRead() const;
-    void markForWrite() const;
-    void unmarkForWrite() const;
-    void unmarkForRead() const;
-};
+class hknpBSWorld;
 void __cdecl hknpBSWorld_markForWrite(const hknpBSWorld* apWorld);
 void __cdecl hknpBSWorld_unmarkForWrite(const hknpBSWorld* apWorld);
 void __cdecl hknpBSWorld_unmarkForRead(const hknpBSWorld* apWorld);

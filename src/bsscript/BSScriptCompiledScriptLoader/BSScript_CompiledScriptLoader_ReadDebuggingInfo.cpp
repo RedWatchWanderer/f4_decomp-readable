@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
@@ -325,7 +325,7 @@ namespace {
 template <class T>
 // Q14: The constructors for the published debug records run at the allocation site.
 __forceinline T* AllocateDebugRecord() {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(T), 0, false);
+    void* memory = operator new(sizeof(T));
     return memory ? ::new (memory) T : 0;
 }
 template <class Record>

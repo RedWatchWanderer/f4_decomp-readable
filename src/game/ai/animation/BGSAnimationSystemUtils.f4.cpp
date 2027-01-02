@@ -425,59 +425,6 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 class BGSInventoryList;
 
 
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner,
-                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-{
-public:
-    // Placeholder slots 0x250 to 0x480 (not used here).
-    virtual void UnknownVirtual250(); virtual void UnknownVirtual258(); virtual void UnknownVirtual260();
-    virtual void UnknownVirtual268(); virtual void UnknownVirtual270(); virtual void UnknownVirtual278();
-    virtual void UnknownVirtual280(); virtual void UnknownVirtual288(); virtual void UnknownVirtual290();
-    virtual void UnknownVirtual298(); virtual void UnknownVirtual2A0(); virtual void UnknownVirtual2A8();
-    virtual void UnknownVirtual2B0(); virtual void UnknownVirtual2B8(); virtual void UnknownVirtual2C0();
-    virtual void UnknownVirtual2C8(); virtual void UnknownVirtual2D0(); virtual void UnknownVirtual2D8();
-    virtual void UnknownVirtual2E0(); virtual void UnknownVirtual2E8(); virtual void UnknownVirtual2F0();
-    virtual void UnknownVirtual2F8(); virtual void UnknownVirtual300(); virtual void UnknownVirtual308();
-    virtual void UnknownVirtual310(); virtual void UnknownVirtual318(); virtual void UnknownVirtual320();
-    virtual void UnknownVirtual328(); virtual void UnknownVirtual330(); virtual void UnknownVirtual338();
-    virtual void UnknownVirtual340(); virtual void UnknownVirtual348(); virtual void UnknownVirtual350();
-    virtual void UnknownVirtual358(); virtual void UnknownVirtual360(); virtual void UnknownVirtual368();
-    virtual void UnknownVirtual370(); virtual void UnknownVirtual378(); virtual void UnknownVirtual380();
-    virtual void UnknownVirtual388(); virtual void UnknownVirtual390(); virtual void UnknownVirtual398();
-    virtual void UnknownVirtual3A0(); virtual void UnknownVirtual3A8(); virtual void UnknownVirtual3B0();
-    virtual void UnknownVirtual3B8(); virtual void UnknownVirtual3C0(); virtual void UnknownVirtual3C8();
-    virtual void UnknownVirtual3D0(); virtual void UnknownVirtual3D8(); virtual void UnknownVirtual3E0();
-    virtual void UnknownVirtual3E8(); virtual void UnknownVirtual3F0(); virtual void UnknownVirtual3F8();
-    virtual void UnknownVirtual400(); virtual void UnknownVirtual408(); virtual void UnknownVirtual410();
-    virtual void UnknownVirtual418(); virtual void UnknownVirtual420(); virtual void UnknownVirtual428();
-    virtual void UnknownVirtual430(); virtual void UnknownVirtual438(); virtual void UnknownVirtual440();
-    virtual void UnknownVirtual448(); virtual void UnknownVirtual450(); virtual void UnknownVirtual458();
-    virtual void UnknownVirtual460(); virtual void UnknownVirtual468(); virtual void UnknownVirtual470();
-    virtual void UnknownVirtual478(); virtual void UnknownVirtual480();
-    // Name reasoned: the base version returns the race of the NPC base object,
-    // the Actor version first checks the power armor race.
-    virtual TESRace* GetVisualsRace() const;
-
-    TESObjectCELL* pParentCell;                  // +B8
-    OBJ_REFR data;                               // +C0
-    LOADED_REF_DATA* pLoadedData;                // +F0
-    BGSInventoryList* pInventoryList;            // +F8
-    BSTSmartPointer<ExtraDataList> spExtraList;  // +100
-    unsigned short usRefScale;                   // +108
-    unsigned char eModelState;                   // +10A
-    bool bPredestroyed;                          // +10B
-};
-
-
-
-
 class bhkNonSupportContactEvent;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
@@ -3515,6 +3462,8 @@ template ResponseDictionary::BSTObjectDictionary();
 // @f4 0x140f97cc0  game/ai/animation/BGSAnimationSystemUtils.cpp:488
 namespace ns_SubBehaviorLoadingFunctor_operator_call {
 struct SubgraphIdentifier;
+class ScrapHeap;
+class BShkbAnimationGraph;
 
 namespace BSStringPool {
     class Entry;
@@ -3535,8 +3484,7 @@ enum IO_TASK_PRIORITY {
 };
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(struct SubgraphIdentifier* aIdentifier);   // SubgraphIdentifier::SubgraphIdentifier
-struct SubgraphHandle;
-void SubgraphHandle_ctor_BSSubGraphDataTypes(SubgraphHandle* aHandle);           // SubgraphHandle::SubgraphHandle
+void SubgraphHandle_ctor_BSSubGraphDataTypes(struct SubgraphHandle* aHandle);           // SubgraphHandle::SubgraphHandle
 
 struct SubgraphIdentifier
 {
@@ -3606,16 +3554,10 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<Count * stat
 };
 
 
-class TESForm
+class TESRace : public TESForm
 {
 public:
-    virtual ~TESForm();
-
-    unsigned int GetFormID() const { return formID; }
-
-    uint8_t unknown008[0xc];
-    unsigned int formID;
-    uint8_t unknown018[0x8];
+    uint8_t unknown020[0x6d8 - 0x20];
 };
 
 class TESObjectREFRInterveningBases
@@ -3655,6 +3597,15 @@ public:
     bool InitializeSubGraph(BShkbAnimationGraph& aAnimGraph, const BSFixedString& aGraphName, const BSFixedStringArena& aAnimationPathA, const BSFixedStringArena& aDynamicAnimationsA, const IO_TASK_PRIORITY& aPriority, SubgraphHandle& aHandle);
 };
 
+class BShkbAnimationGraphSwapData;
+
+class BShkbAnimationGraph
+{
+public:
+    uint8_t unknown000[0x3a0];
+    BShkbAnimationGraphSwapData* pSwapData;
+    uint8_t unknown03a8[0x3d0 - 0x3a8];
+};
 
 namespace InteractionUtils {
     bool GatherPreloadAnimations(const TESRace& aRace, const TESObjectREFR& aActor, const SubgraphIdentifier& aIdentifier, SEX aSex, bool aThird, BSFixedStringArena& aDynamicAnimationsA);

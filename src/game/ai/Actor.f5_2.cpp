@@ -27,7 +27,7 @@
 #include "Setting.h"
 #include "WEAPON_STATE.h"
 #include "BSExtraData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <math.h>
 #include "BSTArray.h"
@@ -134,9 +134,9 @@ public:
 };
 struct PlayerControlState_Actor_CanRun {
     uint8_t unk000[0xb48];
-    int32_t unkb48;
+    int32_t GrabSpringA_iSize;
     uint32_t unkb4c, unkb50, unkb54, unkb58, unkb5c;
-    float unkb60;
+    float fGrabObjectWeight;
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
@@ -162,7 +162,7 @@ bool Actor::CanRun() const
 
     if (bretVal)
     {
-        if ((IsOverEncumbered() && foverEncumberedRunAllowed == 0.0f) || (this == TESObjectREFR_pPlayerRefr && pPlayer->unkb48 != 0 && fZKeyHeavyWeight_uValue_str < pPlayer->unkb60))
+        if ((IsOverEncumbered() && foverEncumberedRunAllowed == 0.0f) || (this == TESObjectREFR_pPlayerRefr && pPlayer->GrabSpringA_iSize != 0 && fZKeyHeavyWeight_uValue_str < pPlayer->fGrabObjectWeight))
             bretVal = false;
     }
     if (bretVal)
@@ -1516,7 +1516,6 @@ class TESQuest;
 class DialogueItem {
 public:
     ~DialogueItem() { DialogueItem_dtor(this); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
     char lResponses[0x18];
     TESTopicInfo* pInfo; // 0x18
     TESTopic* pTopic;    // 0x20
@@ -4112,8 +4111,6 @@ public:
     }
     virtual ~MovementParameters();
     unsigned int uiPad0c;
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     float fSpeed[4];   // 0x10
     float fScale[3];   // 0x20
 };
@@ -4131,8 +4128,6 @@ class PathingRequest : public BSPathingRequest
 {
 public:
     PathingRequest();
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     unsigned char pad_0108[0x140 - 0x108];
 };
 

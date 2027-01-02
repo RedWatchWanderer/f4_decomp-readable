@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <string.h>
@@ -79,8 +80,6 @@ struct ILoader {
 
 class CompiledScriptLoader : public ILoader {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     CompiledScriptLoader(ErrorLogger& arErrorHandler, bool abLoadDebugInfo, bool abLoadDocStrings)
         : rErrorHandler(arErrorHandler), ucFileMajorVersion(0), ucFileMinorVersion(0), ucLoadFlags(0)
@@ -903,13 +902,7 @@ namespace BSScript
 {
 class CompiledScriptLoader;
 
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
-    virtual void GetErrorMsg(BSFixedString& arMessage) const = 0;
-};
+class ICachedErrorMessage;
 
 class ErrorLogger
 {

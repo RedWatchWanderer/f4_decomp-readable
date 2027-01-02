@@ -935,11 +935,7 @@ public:
     hkXmlStreamParser::Token m_token;   // 0xb0
 };
 
-// Havok/common/base/system/io/reader/hkstreamreader.h:20  (size 0x10)
-class hkStreamReader : public hkReferencedObject
-{
-public:
-};
+class hkStreamReader;
 
 // src: Havok 2013.2 Common/Serialize/TypeManager/hkTypeManager.h
 class hkTypeManager
@@ -969,16 +965,6 @@ struct hkDataClass_MemberInfo
     const hkDataClassImpl* m_owner;
     hkTypeManager::Type* m_type;
     const void* m_valuePtr;
-};
-
-// src: Havok 2013.2 Common/Serialize/Data/hkDataObjectImpl.h
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
-    mutable hkUint16 m_memSize;
-    mutable hkInt16 m_externalCount;
-    mutable hkInt32 m_count;
 };
 
 class hkDataClassImpl : public hkDataRefCounted
@@ -1304,7 +1290,7 @@ struct hkDataObject;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_object; // +0x0
 };
 
 struct hkResult
@@ -1322,14 +1308,14 @@ Object* Reader_requireReferenceInfo(void*, void*, void*, void*);
 void* Reader_setReferencedObject(void* apArg1, hkResult* apArg2, void* id, hkDataObject* obj)
 {
     Object* result = Reader_requireReferenceInfo(apArg1, id, id, obj);
-    if (result->m0 != 0)
+    if (result->m_object != 0)
     {
         apArg2->m_enum = 1;
         return apArg2;
     }
     void* value2 = obj->m_impl;
     apArg2->m_enum = 0;
-    result->m0 = value2;
+    result->m_object = value2;
     return apArg2;
 }
 }   // namespace ns_Reader_setReferencedObject

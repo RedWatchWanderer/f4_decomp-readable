@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiInterpolator.h"
 
@@ -42,10 +42,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* memory);
 };

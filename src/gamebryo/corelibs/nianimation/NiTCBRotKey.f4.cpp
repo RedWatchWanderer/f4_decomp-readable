@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiTCBRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c54100  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:199
 namespace ns_NiTCBRotKey_CreateFromStream {
@@ -24,7 +24,6 @@ public:
     enum KeyType { NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES };
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-    static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete[](void* pvMem);
     float m_fTime;
 };
@@ -76,10 +75,6 @@ namespace ns_NiTCBRotKey_CreateArray {
 
 class NiMemObject {
 public:
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 class NiQuaternion {
@@ -139,14 +134,6 @@ public:
 
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-
-    static void* operator new[](size_t bytes) {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
-
-    static void operator delete[](void* memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     static bool OkayToInsert(float time, const NiAnimationKey* keys, unsigned int count,
         unsigned int& index, unsigned char keySize);

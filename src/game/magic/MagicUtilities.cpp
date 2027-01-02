@@ -247,6 +247,14 @@ void* MagicUtilities_GetAssociatedResource(MagicItem* apSpell, int aeSource)
 
 // @f4 0x140c736e0  game/magic/MagicUtilities.cpp:96
 namespace ns_MagicUtilities_GetAssociatedResourceReason {
+struct ActorValue
+{
+    char pad0[0x120];
+    int64_t pLEFT_ITEM_CHARGE; // +0x120
+    char pad128[0xD8];
+    int64_t pRIGHT_ITEM_CHARGE; // +0x200
+};
+
 uint64_t MagicUtilities_GetAssociatedResource();
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -255,9 +263,9 @@ uint64_t MagicUtilities_GetAssociatedResourceReason(void)
   int64_t associatedResource = MagicUtilities_GetAssociatedResource();
   int64_t instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  if (associatedResource != *(int64_t *)(instance + 0x200)) {
+  if (associatedResource != reinterpret_cast<ActorValue*>(instance)->pRIGHT_ITEM_CHARGE) {
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    if (associatedResource != *(int64_t *)(instance + 0x120)) {
+    if (associatedResource != reinterpret_cast<ActorValue*>(instance)->pLEFT_ITEM_CHARGE) {
       return MagicSystem::NOCAST_OK;
     }
   }
@@ -382,11 +390,6 @@ struct hknpBody {
     uint8_t flags;              // +0x40
     char unknown41[3];
     uint32_t m_collisionFilterInfo; // +0x44, low 7 bits are the collision layer
-};
-
-struct TESForm {
-    char unknown00[0x1a];
-    uint8_t cFormType;           // +0x1a
 };
 
 extern "C" TESObjectREFR* pcachedREFR;
@@ -829,16 +832,24 @@ float MagicUtilities_GetImmunityThreshold()
 
 // @f4 0x140c73c50  game/magic/MagicUtilities.cpp:344
 namespace ns_MagicUtilities_GetSpellResistance {
+struct ActorValue
+{
+    char pad0[0x188];
+    void* pPOISON_RESISTANCE; // +0x188
+    char pad190[0x168];
+    void* pMAGIC_RESISTANCE; // +0x2F8
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
 extern "C" void* MagicUtilities_GetSpellResistance(void* arSpell)
 {
     if (reinterpret_cast<MagicItem*>(arSpell)->IsPoison()) {
         uint8_t* p = static_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-        return *reinterpret_cast<void**>(p + 0x188);
+        return reinterpret_cast<ActorValue*>(p)->pPOISON_RESISTANCE;
     }
     uint8_t* p = static_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    return *reinterpret_cast<void**>(p + 0x2f8);
+    return reinterpret_cast<ActorValue*>(p)->pMAGIC_RESISTANCE;
 }
 }   // namespace ns_MagicUtilities_GetSpellResistance
 
@@ -1546,10 +1557,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointe
 // @f4 0x140c74480  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CountActorValueEffects {
 struct Entry;
-struct CountActorValueEffects {
-    const void* pActorValue;
-    bool bFound;
-};
+struct CountActorValueEffects;
 
 struct ActiveEffectList {
     Entry** DataA_pBuffer;

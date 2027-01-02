@@ -22,6 +22,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402c0c20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionConversationBase_lambda_3917b636_operator_call {
@@ -1040,7 +1041,7 @@ BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* BSTScatterTableEntry_TESTopic_pt
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1061,7 +1062,7 @@ void* BGSSceneAction_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1097,7 +1098,7 @@ BGSSceneActionConversationBase* BGSSceneActionConversationBase_scalar_deleting_d
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -262,18 +262,34 @@ BSDirectAtModifier::BSDirectAtModifier(hkFinishLoadedObjectFlag flag):hkbModifie
 }   // namespace ns_BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f65ad0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:154
+struct BSDirectAtModifier
+{
+    char pad0[0x98];
+    int m_useCurrentSourceBonePoseEventId; // +0x98
+    char pad9C[0x4];
+    int m_snapToTargetEventId; // +0xA0
+    char padA4[0xD];
+    uint8_t m_active; // +0xB1
+    char padB2[0x6];
+    float m_currentPitchOffset; // +0xB8
+    uint32_t m_currentGain; // +0xBC
+    char padC0[0x10];
+    uint32_t m_sourceBonePoseGain; // +0xD0
+};
+
 float BSDirectAtModifier_activate(uint64_t self)
 {
+    BSDirectAtModifier* pBSDirectAtModifier = reinterpret_cast<BSDirectAtModifier*>(self);
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x50);
     const float value2 = *reinterpret_cast<const float*>(self + 0x84);
     const float value3 = *reinterpret_cast<const float*>(self + 0x88);
-    *reinterpret_cast<uint8_t*>(self + 0xb1) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
+    pBSDirectAtModifier->m_active = static_cast<uint8_t>(static_cast<uint32_t>(value1));
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x8c);
     *reinterpret_cast<float*>(self + 0xc4) = value2;
     *reinterpret_cast<float*>(self + 0xc8) = value3;
     *reinterpret_cast<float*>(self + 0xb4) = value2;
-    *reinterpret_cast<uint32_t*>(self + 0xbc) = value5;
-    *reinterpret_cast<float*>(self + 0xb8) = value3;
+    pBSDirectAtModifier->m_currentGain = value5;
+    pBSDirectAtModifier->m_currentPitchOffset = value3;
     return value3;
 }
 
@@ -361,14 +377,15 @@ extern "C" uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 
 extern "C" void BSDirectAtModifier_handleEvent(uint8_t* self, uint8_t* obj, uint32_t* id)
 {
-    uint32_t a = *reinterpret_cast<uint32_t*>(self + 0x98);
+    BSDirectAtModifier* pBSDirectAtModifier = reinterpret_cast<BSDirectAtModifier*>(self);
+    uint32_t a = pBSDirectAtModifier->m_useCurrentSourceBonePoseEventId;
     if (a != 0xFFFFFFFF && a == *id) {
         self[0xCC] = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xD0) = 0;
+        pBSDirectAtModifier->m_sourceBonePoseGain = 0;
         obj[0x40] |= hkbContextConstants_cEventChangedNodeStateFlagC;
         return;
     }
-    uint32_t b = *reinterpret_cast<uint32_t*>(self + 0xA0);
+    uint32_t b = pBSDirectAtModifier->m_snapToTargetEventId;
     if (b != 0xFFFFFFFF && b == *id) {
         self[0x150] = 1;
     }
@@ -558,11 +575,6 @@ public:
         void setTime() { m_time0 = (unsigned int)__rdtsc(); }
 
         unsigned int m_time0;
-    };
-
-    struct TimerBeginListCommand : public TimerCommand
-    {
-        const char* m_nameOfFirstSplit;
     };
 
     static hkMonitorStream& getInstance() { return *hkMonitorStream_m_instance.getData(); }
@@ -1011,7 +1023,7 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArray_short {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct BSDirectAtModifier{void* vtable;unsigned short field08,size;unsigned field0c;void* m_variableBindingSet;void* m_cachedBindables_m_data;void* field20;void* field28;void* m_userData;void* m_name;void* field40;void* m_nodeInfo;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;hkArray_short m_boneChainIndices;void hkbNode_dtor();BSDirectAtModifier* BSDirectAtModifier_scalar_deleting_dtor(unsigned);};
+struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct BSDirectAtModifier{void* vtable;unsigned short field08,size;unsigned field0c;void* m_variableBindingSet;void* m_cachedBindables_m_data;void* field20;void* field28;void* m_userData;void* m_name;void* field40;void* m_nodeInfo;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;hkArray_short m_boneChainIndices;void hkbNode_dtor();BSDirectAtModifier* BSDirectAtModifier_scalar_deleting_dtor(unsigned);};
 BSDirectAtModifier* BSDirectAtModifier::BSDirectAtModifier_scalar_deleting_dtor(unsigned flags){m_boneChainIndices.release(2);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x1b0:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_BSDirectAtModifier_scalar_deleting_dtor
 

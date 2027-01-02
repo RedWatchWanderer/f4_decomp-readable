@@ -5,13 +5,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
-#include "MemoryManager.h"
-
-// The game routes the global delete to its own heap.
-inline void __cdecl operator delete(void* pMemory)
-{
-    MemoryManager::Instance().Deallocate(pMemory, false);
-}
+#include "NewOverloads.h"
 
 // A reference count kept inside the object.
 class BSIntrusiveRefCounted

@@ -3,7 +3,7 @@
 #include <string>
 #include <stdio.h>
 #include "types/FutBinaryFileC.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 enum MEM_CONTEXT
 {
@@ -22,11 +22,6 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-
-inline void operator delete(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
 
 namespace BSResource { class Stream; }
 struct BSTSmartPointerIntrusiveRefCount;
@@ -65,7 +60,7 @@ TRI::TriData* CreateTRIData(StreamPtr& arspStream, const char* apNameText,
     TRI::TriData* presult = 0;
     BSResourceFaceGenBinaryFile facegenFile(arID);
     if (facegenFile.openForRead(apNameText, arspStream)) {
-        void* memory = MemoryManager::Instance().Allocate(96, 0, false);
+        void* memory = operator new(96);
         presult = new (memory) TRI::TriData(facegenFile, apNameText, arArgs);
     }
     return presult;

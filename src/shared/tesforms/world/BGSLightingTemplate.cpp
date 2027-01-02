@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "TESObjectREFR.h"
 #include "BSScrapArray.h"
@@ -966,10 +966,6 @@ ConcreteFormFactory<BGSLightingTemplate, 112>::ConcreteFormFactory(const char* n
 
 // @f4 0x140379610  shared/tesforms/world/TESObjectCELL.h:288
 namespace ns_INTERIOR_DATA_ctor {
-struct BGSDirectionalAmbientLightingColors
-{
-	char data[0x20];
-};
 
 #pragma pack(push, 1)
 struct INTERIOR_DATA
@@ -1071,7 +1067,7 @@ ConcreteFormFactory<BGSLightingTemplate, 112>* ConcreteFormFactory_BGSLightingTe
 {
     object->ConcreteFormFactory<BGSLightingTemplate, 112>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1102,7 +1098,7 @@ ConcreteFormFactory<BGSLightingTemplate, 112>* ConcreteObjectFormFactory_scalar_
 {
     object->ConcreteFormFactory<BGSLightingTemplate, 112>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1127,7 +1123,7 @@ void* BGSLightingTemplate::BGSLightingTemplate_scalar_deleting_dtor(unsigned int
 {
 	this->BGSLightingTemplate::~BGSLightingTemplate();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1165,7 +1161,7 @@ void BGSDirectionalAmbientLightingColors_ctor(void*);
 
 Result1* ConcreteFormFactory_BGSLightingTemplate_112_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0xd8, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0xd8));
 	if (r1)
 	{
 	TESForm_ctor(r1);

@@ -534,14 +534,14 @@ struct hknpCharacterRigidBody;
 struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
+    unsigned char m_manifold; // +0x68
 };
 
 void hknpCharacterRigidBody_findSupportingContacts_ContactPointInfo(hknpCharacterRigidBody*, void*, void*, void*);
 
 void hknpCharacterRigidBody_findSupportingContacts(hknpCharacterRigidBody* apArg1, void* stepInfo, void* contactIndicesOut)
 {
-    hknpCharacterRigidBody_findSupportingContacts_ContactPointInfo(apArg1, stepInfo, contactIndicesOut, &apArg1->m68);
+    hknpCharacterRigidBody_findSupportingContacts_ContactPointInfo(apArg1, stepInfo, contactIndicesOut, &apArg1->m_manifold);
 }
 }   // namespace ns_hknpCharacterRigidBody_findSupportingContacts
 
@@ -552,14 +552,14 @@ struct hknpCharacterRigidBody;
 struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
+    unsigned char m_manifold; // +0x68
 };
 
 void hknpCharacterRigidBody_getGround_ContactPointInfo(hknpCharacterRigidBody*, void*, void*, void*);
 
 void hknpCharacterRigidBody_getGround(hknpCharacterRigidBody* apArg1, void* contactIndices, void* ground)
 {
-    hknpCharacterRigidBody_getGround_ContactPointInfo(apArg1, contactIndices, ground, &apArg1->m68);
+    hknpCharacterRigidBody_getGround_ContactPointInfo(apArg1, contactIndices, ground, &apArg1->m_manifold);
 }
 }   // namespace ns_hknpCharacterRigidBody_getGround
 
@@ -1004,9 +1004,6 @@ public:
 	hkVector4f m_acceleration;
 	float m_maxForce;
 	hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator> m_manifold;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 struct hknpCollisionDispatchType
 {
@@ -3534,7 +3531,7 @@ struct hknpDeactivationManager
 struct Object5
 {
     uint8_t pad0[0x59];
-    unsigned char m59; // +0x59
+    unsigned char m_isMarkedForActivation; // +0x59
 };
 
 struct hkBool
@@ -3555,7 +3552,7 @@ void* hknpCharacterRigidBody_isActive(hknpCharacterRigidBody* apArg1, hkBool* ap
     if ((value3->m40 & 8) == 0)
     {
         Object5* sub = (Object5*)((void**)apArg1->m_world->m_deactivationManager->m_deactivatedIslands_m_data)[(__int64)value3->m78];
-        if (sub->m59 != 0)
+        if (sub->m_isMarkedForActivation != 0)
         {
             apArg2->m_bool = 1;
             return apArg2;

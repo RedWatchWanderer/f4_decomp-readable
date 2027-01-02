@@ -167,14 +167,6 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
-
-
-
-
 template <class T>
 struct hkPodArray {
     T* m_data;

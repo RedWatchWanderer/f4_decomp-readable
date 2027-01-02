@@ -5,7 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 
@@ -216,7 +216,7 @@ public:
     void Release(char* apString)
     {
         if (apString != nullptr)
-            MemoryManager::Instance().Deallocate(apString, false);
+            operator delete[](apString);
     }
 
     const char* c_str() const { return pString != nullptr ? pString : ""; }

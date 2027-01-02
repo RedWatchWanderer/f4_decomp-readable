@@ -1423,7 +1423,7 @@ struct ShapeMeshProvider
     void* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
-    unsigned char m18; // +0x18
+    unsigned char hKeySet; // +0x18
     uint8_t pad19[0xf];
     void* DrawLayers_Data_Data; // +0x28
     uint8_t pad30[0x10];
@@ -1476,7 +1476,7 @@ void Scaleform_Render_ShapeMeshProvider_dtor(ShapeMeshProvider* apArg1)
     Scaleform_Memory_pGlobalHeap->Free(apArg1->DrawLayers_Data_Data);
     apArg1->m0 = Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase;
     apArg1->m10 = Scaleform_Render_MeshProvider_KeySupport_vftable;
-    Scaleform_Render_MeshKeySetHandle_releaseCache(&apArg1->m18);
+    Scaleform_Render_MeshKeySetHandle_releaseCache(&apArg1->hKeySet);
     apArg1->m10 = Scaleform_Render_MeshProvider_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -3570,18 +3570,18 @@ void Scaleform_Render_Matrix2x4_float_SetInverse(void* self, void* arg);
 struct Transform {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t M_1_0;
     uint32_t unk14;
     uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t M_1_3;
 };
 
 Transform* Scaleform_Render_Matrix2x4_float_GetInverse(void* arg, Transform* self)
 {
     self->unk00 = 0x3f800000;
     self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk1c = 0;
+    self->M_1_0 = 0;
+    self->M_1_3 = 0;
     *(uint64_t*)&self->unk14 = 0x3f800000;
     Scaleform_Render_Matrix2x4_float_SetInverse(self, arg);
     return self;
@@ -5221,26 +5221,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -5501,26 +5482,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 

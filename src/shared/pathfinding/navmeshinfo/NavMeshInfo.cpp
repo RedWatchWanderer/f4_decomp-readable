@@ -19,6 +19,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14074c1b0  shared/pathfinding/navmeshinfo/NavMeshInfo.cpp:33
 void BSNavmeshInfo_ctor(void* apThis);
@@ -39,7 +40,7 @@ struct NavMeshInfo_dtor_Object
 struct NavMeshInfo_dtor_Target
 {
     uint8_t unk00[0x1e8];
-    uint64_t unk1e8;
+    uint64_t pNavmeshInfo;
 };
 
 extern "C" void BSNavmeshInfo_dtor();
@@ -51,7 +52,7 @@ extern "C" void NavMeshInfo_dtor(NavMeshInfo_dtor_Object* rcx)
     if (target != nullptr)
     {
         NavMeshInfo_dtor_Target* obj = (NavMeshInfo_dtor_Target*)target;
-        obj->unk1e8 = 0;
+        obj->pNavmeshInfo = 0;
         return BSNavmeshInfo_dtor();
     }
     else
@@ -333,7 +334,7 @@ void* BSCompressedNavmeshBounds_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSCompressedNavmeshBounds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

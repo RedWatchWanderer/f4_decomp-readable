@@ -4597,6 +4597,33 @@ public:
     }
 };
 
+class BSNavmesh {
+public:
+    virtual ~BSNavmesh();
+    virtual uint32_t GetID() const;
+};
+
+struct BSFastNavmeshTriHandle {
+    const BSNavmesh* pNavMesh;
+    uint16_t usTriangle;
+
+    BSFastNavmeshTriHandle() {}
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arRhs)
+        : pNavMesh(arRhs.pNavMesh), usTriangle(arRhs.usTriangle) {}
+
+    __forceinline uint32_t GetKey() const {
+        return (pNavMesh->GetID() << 16) | usTriangle;
+    }
+};
+
+struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
+    NiPoint3 Location;
+
+    BSFastNavmeshTriLocation() {}
+    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& arRhs)
+        : BSFastNavmeshTriHandle(arRhs), Location(arRhs.Location) {}
+};
+
 struct BSFastNavmeshEdgeHandle {
     uint64_t uiEdgeData[3];
 };
@@ -4659,6 +4686,14 @@ public:
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
 };
 
+class BSPathingRequest {
+public:
+    virtual ~BSPathingRequest();
+    uint64_t aReqPrefix[23];
+    BSPathingActorAttributes ActorAttributes;
+    uint64_t aReqSuffix[12];
+};
+
 class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest {
 public:
@@ -4671,6 +4706,7 @@ public:
     BSPathingSolution* spUpdatingPath;
 };
 
+class CombatPathBuilder;
 
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
@@ -4690,19 +4726,13 @@ public:
     CombatPathingRequest* pRequest;
 };
 
-class CombatPathingSearchPolicyCovered : public CombatPathingSearchPolicyStandard {
+class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
 public:
-    uint64_t aCovFields[2];
-};
-
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aChgFields[2];
-};
-
-class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t uiFlankField;
+    bool bBackwardSearch;
+    bool bLargeActor;
+    bool bCanWalk;
+    bool bCanSwim;
+    bool bCanFloat;
 };
 
 template <class BasePolicy>
@@ -4747,66 +4777,6 @@ public:
 };
 
 class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
-
-class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
-public:
-    float fThreatHeading;
-
-    bool CheckAngle(const NiPoint3& arLocation) const;
-};
-
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? 1536.0f
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
-class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-public:
-    uint64_t aRetreatFields[9];
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat {};
-
-class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
-public:
-    NiPoint3 Location;
-    bool bValid;
-};
-
-class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy {
-public:
-    uint64_t aAttackFields[18];
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode);
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float d = pSearch->pLastSearchedNode->fHeuristic;
-        float h = (d > 0.0f) ? (d * 2.0f + 1024.0f) : 0.0f;
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
 
 struct CombatDirectionalSearchData {
     uint64_t aPrefix[11];
@@ -4984,16 +4954,6 @@ public:
     uint64_t aCovFields[2];
 };
 
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aChgFields[2];
-};
-
-class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t uiFlankField;
-};
-
 template <class BasePolicy>
 class CombatPathingSearchPolicyTunnel : public BasePolicy {
 public:
@@ -5036,66 +4996,6 @@ public:
 };
 
 class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
-
-class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
-public:
-    float fThreatHeading;
-
-    bool CheckAngle(const NiPoint3& arLocation) const;
-};
-
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? 1536.0f
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
-class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-public:
-    uint64_t aRetreatFields[9];
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat {};
-
-class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
-public:
-    NiPoint3 Location;
-    bool bValid;
-};
-
-class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy {
-public:
-    uint64_t aAttackFields[18];
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode);
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float d = pSearch->pLastSearchedNode->fHeuristic;
-        float h = (d > 0.0f) ? (d * 2.0f + 1024.0f) : 0.0f;
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
 
 struct CombatDirectionalSearchData {
     uint64_t aPrefix[11];
@@ -5322,52 +5222,12 @@ public:
 class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
 
 
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? 1536.0f
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
-
-
-
-
 struct CombatDirectionalSearchData {
     uint64_t aPrefix[11];
     uint32_t uiGoalIndex;
 };
 
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicy {
-public:
-    uint64_t aStdFields[4];
-    NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
 
-    bool IsGoal(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatChargingSearchData : public CombatDirectionalSearchData {};
-class CombatFlankingSearchData : public CombatDirectionalSearchData {};
-
-
-class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLocation {
-public:
-    NiPointer<CombatFlankingSearchData> spSearchData;
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {

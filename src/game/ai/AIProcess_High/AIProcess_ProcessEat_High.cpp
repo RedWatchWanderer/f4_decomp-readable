@@ -1,7 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "Actor.h"
@@ -270,7 +270,7 @@ static __forceinline void RemoveAllNodes(BSSimpleList<TESObjectREFR *> *apList) 
     BSSimpleList<TESObjectREFR *> *node = apList->m_pkNext;
     if (node) {
       BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
-      MemoryManager::Instance().Deallocate(node, false);
+      operator delete(node);
     }
     apList->m_pkNext = next;
   }

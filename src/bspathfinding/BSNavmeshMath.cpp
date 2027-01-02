@@ -1369,13 +1369,6 @@ class NiPoint3
     float GetSquaredXYLength() const {return x*x+y*y;}
     void ScaleByInverse(float f) {float inv=1.0f/f; x*=inv; y*=inv; z*=inv;}
 };
-class AngleSinCos
-{
-  public:
-    float fCos, fSin;
-    AngleSinCos operator-(const AngleSinCos&) const;
-    bool FUN_006a06f0(const AngleSinCos&) const;
-};
 class Sphere
 {
   public:

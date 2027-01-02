@@ -1,6 +1,6 @@
 // Functions of shared/distantterrain/BGSTerrainManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -32,9 +32,6 @@ struct MemoryContext {
 class BGSTerrainNode {
 public:
     ~BGSTerrainNode();
-    static void operator delete(void* block) {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 };
 
 template<class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {

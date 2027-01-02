@@ -1,5 +1,6 @@
 #include <map>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class T> class RequestAllocator : public std::allocator<T> {
 public:
@@ -14,7 +15,7 @@ public:
         return block;
     }
     void deallocate(T *block, size_t) {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 

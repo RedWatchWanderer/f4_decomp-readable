@@ -4,7 +4,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 #include "types/ImageSpaceEffectRefraction.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d0320  bsshader/ImageSpaceEffectRefraction.cpp:32
 namespace ns_ImageSpaceEffectRefraction_ctor {
@@ -171,7 +171,7 @@ void* ImageSpaceEffectRefraction_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectRefraction_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

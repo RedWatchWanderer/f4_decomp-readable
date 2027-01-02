@@ -8,6 +8,7 @@
 #include "shared/RefCounted.h"
 #include "shared/TESCamera.h"
 #include "NiPoint3.h"
+#include "fields/NiNode.h"
 
 // @f4 0x1412504e0  game/ai/camera/PlayerCameraTransitionState.cpp:22
 namespace ns_PlayerCameraTransitionState_SetTargets {
@@ -172,10 +173,11 @@ extern "C" void PlayerCameraTransitionState_GetTranslation(const PlayerCameraTra
     void* spcameraRoot = nullptr;
     bool ok = TESCamera_GetCameraRoot(self->rCamera, &spcameraRoot);
     void* rc = spcameraRoot;
+    fields::NiNode* pNiNode = reinterpret_cast<fields::NiNode*>(rc);
     if (ok) {
-        arTranslation.x = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa0);
-        arTranslation.y = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa4);
-        arTranslation.z = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa8);
+        arTranslation.x = pNiNode->m_kWorld_m_Translate_x;
+        arTranslation.y = pNiNode->m_kWorld_m_Translate_y;
+        arTranslation.z = pNiNode->m_kWorld_m_Translate_z;
     } else {
         arTranslation.x = NiPoint3_ZERO;
         arTranslation.y = NiPoint3_ZERO_y;

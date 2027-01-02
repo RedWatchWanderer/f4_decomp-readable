@@ -43,9 +43,7 @@ struct hknpRayCastQuery {
     hkcdRay m_ray;
 };
 
-struct hknpQueryFilterData {
-    uint8_t pad_00[8];
-};
+struct hknpQueryFilterData;
 
 class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
@@ -308,13 +306,6 @@ public:
     __m128 m_quad;
 
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
-};
-
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
 };
 
 class hkAabb {
@@ -779,13 +770,6 @@ public:
     __m128 m_quad;
 
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
-};
-
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
 };
 
 class hkAabb {
@@ -1544,13 +1528,6 @@ public:
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
 };
 
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
-};
-
 class hkAabb {
 public:
     hkVector4f m_min;
@@ -1748,13 +1725,6 @@ public:
     __m128 m_quad;
 
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
-};
-
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
 };
 
 class hkAabb {
@@ -2472,9 +2442,6 @@ public:
 
 template <typename STORAGE>
 struct Tree {
-    struct Slot {
-        hkUint32 m_data;
-    };
     struct NodeContext {
         hkAabb m_aabb;
         hkInt32 m_index;
@@ -2505,8 +2472,6 @@ struct Tree {
 };
 }
 
-struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
-struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -2898,13 +2863,6 @@ public:
     __m128 m_quad;
 
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
-};
-
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
 };
 
 class hkAabb {
@@ -3371,13 +3329,6 @@ public:
     __m128 m_quad;
 
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
-};
-
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
 };
 
 class hkAabb {
@@ -4586,10 +4537,7 @@ namespace hkcdDynamicTree
 // src: PC_PDB_2019 (hknp types/layouts)
 struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::DefaultTree32Storage {};
 
-struct hknpDynamicCompoundShapeData : public hkReferencedObject
-{
-    hknpDynamicCompoundShapeTree m_aabbTree;
-};
+struct hknpDynamicCompoundShapeData;
 
 struct hknpCollisionDispatchType { enum Enum {}; };
 struct hknpShapeType { enum Enum {}; };
@@ -4737,12 +4685,7 @@ struct hknpDynamicCompoundShapeInternals : public hknpDynamicCompoundShape {};
 
 struct hknpShapeKeyMask : public hkBaseObject {};
 struct hknpCompoundShapeKeyMask : public hknpShapeKeyMask {};
-struct hknpCompoundShapeInternalsKeyMask : public hknpCompoundShapeKeyMask
-{
-    const hknpCompoundShape* m_shape;
-    hkArray<hknpShapeKeyMask*, hkContainerHeapAllocator> m_instanceMasks;
-    hkArray<unsigned int, hkContainerHeapAllocator> m_filter;
-};
+struct hknpCompoundShapeInternalsKeyMask;
 
 struct hknpCollisionQueryContext
 {

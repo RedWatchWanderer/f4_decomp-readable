@@ -9,18 +9,18 @@
 // @f4 0x14268bd40
 struct TargetStruct
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_fields__Myfirst;
+    uint64_t m_fields__Mylast;
+    uint64_t m_fields__Myend;
+    uint64_t m_fields_m_size;
 };
 
 extern "C" TargetStruct* bnet_VCCS_Catalog_LocalizationData_ctor(TargetStruct* self)
 {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->m_fields__Myfirst = 0;
+    self->m_fields__Mylast = 0;
+    self->m_fields__Myend = 0;
+    self->m_fields_m_size = 0;
 
     return self;
 }

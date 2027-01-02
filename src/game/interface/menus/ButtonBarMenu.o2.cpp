@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
@@ -264,7 +265,7 @@ void std_unique_ptr_dtor_ButtonHintDataVector(layout::std_unique_ptr_ButtonHintD
     if (arg1 != 0)
     {
         ButtonHintDataVector_dtor(arg1);
-        MemoryManager::Instance().Deallocate(arg1, false);
+        operator delete(arg1);
     }
 }
 
@@ -458,7 +459,7 @@ void std_default_delete_ButtonHintDataVector_operator_call(void* unused, void* _
 
     ButtonHintDataVector_dtor((OwnedObject*)_Ptr);
 
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_default_delete_ButtonHintDataVector_operator_call
 
@@ -504,7 +505,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ButtonBarMenuUpdateEvent>* object, u
 {
     object->BSTEventSink<ButtonBarMenuUpdateEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -529,7 +530,7 @@ void* ScalarDeletingDestructor(BSTEventSink<SaveLoadMessageStringEvent>* object,
 {
     object->BSTEventSink<SaveLoadMessageStringEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -548,7 +549,7 @@ void* DeleteBSTFunctionOfButtonHintDataWithClone(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_ButtonHintDataWithClone_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -565,7 +566,7 @@ void* DeleteEventSourceOfButtonBarMenuUpdateEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -584,8 +585,6 @@ struct ButtonHintData
 
 struct ButtonHintDataWithClone
 {
-	static void operator delete(void* a_block) { MemoryManager::Instance().Deallocate(a_block, false); }
-
 	ButtonHintData first;   // 00
 	ButtonHintData ClonedButton;  // 98
 };
@@ -604,7 +603,7 @@ std_unique_ptr_ButtonHintDataWithClone* std_unique_ptr_ButtonHintDataWithClone::
 {
 	this->~std_unique_ptr_ButtonHintDataWithClone();
 	if (a_flags & 1)
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	return this;
 }
 }   // namespace ns_std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone
@@ -639,7 +638,7 @@ void* ButtonHintDataVector_scalar_deleting_dtor(void* apArg1, int apArg2)
     ButtonHintDataVector_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -660,7 +659,7 @@ ButtonHintDataWithClone* ButtonHintDataWithClone_scalar_deleting_dtor(ButtonHint
 	ButtonHintData_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -826,7 +825,7 @@ void BSTArray_DestructItems_ButtonHintDataWithClone(BSTArray* container, uint32_
         {
             ButtonHintData_dtor(&object->unk98);
             ButtonHintData_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            operator delete(object);
         }
         ++slot;
     }
@@ -1143,7 +1142,7 @@ void std_unique_ptr_Delete_ButtonHintDataVector(layout::std_unique_ptr_ButtonHin
     if (arg1 != 0)
     {
         ButtonHintDataVector_dtor(arg1);
-        MemoryManager::Instance().Deallocate(arg1, false);
+        operator delete(arg1);
     }
 }
 
@@ -1188,7 +1187,7 @@ extern "C" void std_unique_ptr_reset_ButtonHintDataVector(std_unique_ptr_ButtonH
     }
     if (rbx != nullptr) {
         ButtonHintDataVector_dtor(rbx);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete(rbx);
     }
     self->_Myptr = _Ptr;
 }

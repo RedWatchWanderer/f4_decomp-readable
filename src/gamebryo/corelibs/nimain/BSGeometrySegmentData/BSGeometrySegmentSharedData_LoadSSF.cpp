@@ -1,11 +1,6 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
-
-inline void __cdecl operator delete(void* pMemory)
-{
-    MemoryManager::Instance().Deallocate(pMemory, false);
-}
+#include "NewOverloads.h"
 
 
 namespace std

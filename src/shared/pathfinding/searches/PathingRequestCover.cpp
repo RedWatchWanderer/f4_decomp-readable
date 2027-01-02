@@ -18,7 +18,7 @@
 #include "enums/BSCRC32.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140790d60  shared/pathfinding/searches/PathingRequestCover.cpp:75
 namespace ns_PathingRequestCover_ctor {
@@ -787,7 +787,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestCover(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -805,7 +805,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestCover(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -823,7 +823,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -848,7 +848,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestCover_ScalarDelet
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -863,7 +863,7 @@ void* PathingRequestCover_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -891,7 +891,7 @@ PathingRequestCover* BSTDerivedCreator<PathingRequestCover, BSPathingRequest>::C
     const int initialized = 2;
 
     const size_t objectSize = 0x180;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return PathingRequestCover_ctor(storage);
     }

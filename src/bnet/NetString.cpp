@@ -189,9 +189,7 @@ MovableBuffer* MovableBuffer::bnet_NetString_48_1_1_operator_assign(MovableBuffe
 
 // @f4 0x14260c510
 namespace ns_bnet_NetString_2000_1_1_operator_assign {
-struct String
-{
-};
+struct String;
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* s);
 void bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(String* self, const char* s, size_t n);

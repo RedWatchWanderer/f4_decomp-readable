@@ -6,6 +6,7 @@
 #include <new>
 #include "shared/BSPathingLockData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSPathing_DOOR_LOCK_DISPOSITION.h"
@@ -27,9 +28,6 @@ public:
   PathArray() {
     BSTArrayHeapAllocator_ctor(this);
     BSTArrayBase_ctor(this);
-  }
-  void *operator new(size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
   }
   T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
   __forceinline void Resize(unsigned n) {

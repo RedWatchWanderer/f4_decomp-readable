@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <memory>
 #include <stddef.h>
@@ -812,7 +813,7 @@ public:
     ~BSTSmartPointer() {
         T* pHeld = pPtr;
         if (pHeld && pHeld->DecRef() == 0) {
-            MemoryManager::Instance().Deallocate(pHeld, false);
+            operator delete(pHeld);
         }
     }
 
@@ -2949,7 +2950,7 @@ struct EntryTable
 
 inline void FreeEntries(BSTScatterTableEntry_unsigned___int64_bool* entries)
 {
-    MemoryManager::Instance().Deallocate(entries, false);
+    ourFree(entries);
 }
 
 void BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor(EntryTable* table, EntryOwner* aFunctor, bool abFreeMemory)
@@ -3008,19 +3009,19 @@ namespace ns_GameScript_FindActiveEffectFunctor_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GameScript_FindActiveEffectFunctor_operator_call(char* arg0, char* arspEffect)
 {
-    char* value1 = *reinterpret_cast<char**>(arspEffect);
-    if (value1 != 0) {
+    char* activeEffect = *reinterpret_cast<char**>(arspEffect);
+    if (activeEffect != 0) {
         uint16_t value2 = *reinterpret_cast<uint16_t*>(arg0);
-        uint16_t value3 = *reinterpret_cast<uint16_t*>((value1 + 0x8C));
+        uint16_t value3 = *reinterpret_cast<uint16_t*>((activeEffect + 0x8C));
         if (value3 == value2) {
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0x8));
-            if (value1 != value4) {
-                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
-                *reinterpret_cast<char**>((arg0 + 0x8)) = value1;
-                if (value4 != 0) {
-                    long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
+            char* effect = *reinterpret_cast<char**>((arg0 + 0x8));
+            if (activeEffect != effect) {
+                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((activeEffect + 0x8)));
+                *reinterpret_cast<char**>((arg0 + 0x8)) = activeEffect;
+                if (effect != 0) {
+                    long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((effect + 0x8)));
                     if (interlockedDecrement == 0) {
-                        (*reinterpret_cast<void (***)(char*, uint32_t, char*)>(value4))[0](value4, 1, value1);
+                        (*reinterpret_cast<void (***)(char*, uint32_t, char*)>(effect))[0](effect, 1, activeEffect);
                     }
                 }
             }
@@ -3411,7 +3412,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy(OwnedO
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3420,7 +3421,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy(OwnedO
 // @f4 0x1412e7370
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool(void** self, uint32_t flags) {
@@ -3441,7 +3442,7 @@ void* GameScript_BaseHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int a
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3456,7 +3457,7 @@ void* GameScript_DataFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, i
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3471,7 +3472,7 @@ void* BSScript_IHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int apArg2
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3486,7 +3487,7 @@ void* GameScript_SaveFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, i
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

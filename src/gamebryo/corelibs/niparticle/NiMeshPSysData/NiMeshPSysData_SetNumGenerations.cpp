@@ -2,7 +2,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiQuaternion.h"
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
@@ -113,11 +113,6 @@ public:
     unsigned int m_uiDefaultPoolSize;
     NiTPrimitiveArray<Pool*> m_kPools;
 };
-
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 // src: PC_PDB_2019 0x141c66e40
 void NiMeshPSysData::SetNumGenerations(unsigned int uiNumGenerations)

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
@@ -948,16 +948,6 @@ private:
 class BSAnimationGraphChannel : public BSIntrusiveRefCounted {
 public:
     virtual ~BSAnimationGraphChannel();
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
 protected:
     explicit BSAnimationGraphChannel(const BSFixedString& channelName)

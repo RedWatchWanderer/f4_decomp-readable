@@ -111,9 +111,7 @@ template <typename T0, typename T1, typename T2>
 class hknpHybridAabbTree
 {
 public:
-	struct Node
-	{
-	};
+	struct Node;
 };
 
 struct hkArrayUtil
@@ -1032,7 +1030,7 @@ hkResult* hkArrayBase_reserve_hknpHybridAabbTree(hkArrayBase* table, hkResult* s
 
 // @f4 0x1419173c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_PtrPair {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1067,7 +1065,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141917410  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_LeafData {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1102,7 +1100,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141917470  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hknpHybridAabbTree {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1974,7 +1972,7 @@ void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_quickSortAabbs(SubTas
 namespace ns_hknpHybridAabbTree_NodeManager_removeAt {
 struct IntArray {
     int32_t* data;
-    uint32_t unk08;
+    uint32_t m_size;
     uint32_t unk0c;
 };
 
@@ -1997,11 +1995,11 @@ void hknpHybridAabbTree_NodeManager_removeAt(IntArrayOwner* owner, int32_t nodeI
 {
     IntArray* array = (IntArray*)&owner->unk10;
 
-    if (array->unk08 == (array->unk0c & 0x3fffffff))
+    if (array->m_size == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = nodeIdx;
-    array->unk08++;
+    array->data[(int64_t)(int32_t)array->m_size] = nodeIdx;
+    array->m_size++;
 }
 }   // namespace ns_hknpHybridAabbTree_NodeManager_removeAt
 

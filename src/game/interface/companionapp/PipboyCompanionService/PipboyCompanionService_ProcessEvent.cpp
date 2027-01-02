@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "NiPointer_NiTexture.h"
@@ -167,8 +168,8 @@ BSEventNotifyControl PipboyCompanionService::ProcessEvent(const LocalMapPostRend
     }
     else if (pCachedMapMemorySize != memorySizeWithHeader)
     {
-        MemoryManager::Instance().Deallocate(pOldMapData, false);
-        void* newData = MemoryManager::Instance().Allocate(memorySizeWithHeader, 0, false);
+        operator delete(pOldMapData);
+        void* newData = operator new[](memorySizeWithHeader);
         pCachedMapMemorySize = memorySizeWithHeader;
         pCachedMapData = (unsigned char*)newData;
     }

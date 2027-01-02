@@ -15,6 +15,7 @@
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14251a590  bspathfinding/BSNavmeshSearch.cpp:58
 namespace ns_BSNavmeshSearch_ctor {
@@ -163,7 +164,7 @@ uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apA
     StackObj20 tmp;
     BSScrapArray_BSFastNavmeshTriHandle* value = apArg1->arRetTriangles;
     void* navMesh = apNode->NodeData_pNavMesh;
-    unsigned short value3 = apNode->NodeData_usTriangle;
+    unsigned short triangle = apNode->NodeData_usTriangle;
     uint32_t allocSize = value->uiAllocSize;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = value;
@@ -176,7 +177,7 @@ uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apA
         {
             Object4* sub = (Object4*)dst;
             sub->m0 = navMesh;
-            sub->m8 = value3;
+            sub->m8 = triangle;
         }
     }
     return BSContainer::Continue;
@@ -228,12 +229,12 @@ int BSTArray_Add_BSFastNavmeshTriHandle(BSTArray_BSFastNavmeshTriHandle_BSScrapA
     if (iindex != -1)
     {
         void* __restrict value = aP0->pNavMesh;
-        unsigned short value2 = aP0->usTriangle;
+        unsigned short triangle = aP0->usTriangle;
         Object3* dst = (Object3*)((uint8_t*)apArg1->pBuffer + (((uint64_t)iindex) << 4));
         if (dst != 0)
         {
             dst->m0 = value;
-            dst->m8 = value2;
+            dst->m8 = triangle;
         }
     }
     return iindex;
@@ -408,7 +409,7 @@ void* BSNavmeshSearch::BSNavmeshSearch_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSNavmeshSearch::~BSNavmeshSearch();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

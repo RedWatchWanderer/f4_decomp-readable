@@ -5,6 +5,7 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
@@ -226,7 +227,6 @@ public:
 class BSPathingLOSGrid {
 public:
     BSPathingLOSGrid(BSNavmeshInfo* apInfo);
-    __forceinline void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount>& aspLOSMap);
 
     char pad[0x28];
@@ -443,10 +443,6 @@ public:
   BSPathingLOSGrid(const MeshPointer &mesh) : pNavMeshInfo(0) {
     Setup(mesh);
   }
-  // Allocation can return null, in which case construction is skipped.
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 struct GridTable {
@@ -638,7 +634,7 @@ void BSPathingLOSGrid::Setup(const BSTSmartPointer<BSNavmesh>& aspNavMesh)
     uint32_t i = 0;
     if (igridCellCount) {
         do {
-            void* memory = MemoryManager::Instance().Allocate(sizeof(BSPathingLOSGridCell), 0, false);
+            void* memory = operator new(sizeof(BSPathingLOSGridCell));
             LOSGridCells.Add(new (memory) BSPathingLOSGridCell(
                 aspNavMesh->QNavmeshInfo(), i));
         } while (++i < igridCellCount);
@@ -1229,16 +1225,6 @@ public:
         iNavMeshGridCellIndex = UINT32_MAX;
     }
 
-    void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     virtual ~BSPathingLOSGridCell();
     virtual void Read(BSPathingStreamRead& stream);
     virtual void Write(BSPathingStreamWrite& stream) const;
@@ -1443,7 +1429,6 @@ class BSPathingLOSGridCell {
 public:
     virtual ~BSPathingLOSGridCell();
     virtual void Read(BSPathingStreamRead& stream);
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     BSPathingLOSGridCell() { bAllSeen = false; pNavMeshInfo = 0; iNavMeshGridCellIndex = ~0u; }
     bool bAllSeen;
     BSTArray<char, BSTArrayHeapAllocator> SeenTriangleList;

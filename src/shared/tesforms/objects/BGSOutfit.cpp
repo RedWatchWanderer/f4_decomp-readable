@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IFormFactory.h"
 #include "BSTArray.inl"
 
@@ -158,7 +158,7 @@ ConcreteFormFactory<BGSOutfit, 128>* ConcreteFormFactory_BGSOutfit_128_scalar_de
 {
     object->ConcreteFormFactory<BGSOutfit, 128>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -189,7 +189,7 @@ ConcreteFormFactory<BGSOutfit, 128>* ConcreteObjectFormFactory_BGSOutfit_128_83_
 {
     object->ConcreteFormFactory<BGSOutfit, 128>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -206,7 +206,7 @@ void* BGSOutfit_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSOutfit_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -262,7 +262,7 @@ public:
 
 BGSOutfit* ConcreteFormFactory_BGSOutfit_128_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
+    void* memory = operator new(0x38);
     return memory ? new (memory) BGSOutfit() : 0;
 }
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_Create

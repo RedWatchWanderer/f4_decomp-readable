@@ -7,7 +7,7 @@
 #include <new>
 #include "NiPoint3.h"
 
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include "AITimer.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
@@ -284,10 +284,6 @@ public:
   bool IsClear(unsigned bit) const { return ((~(Flags >> bit)) & 1) != 0; }
   // The constructor takes the current controller as an opaque pointer.
   CombatDisableAimController(void *, unsigned, CommandOptions);
-  // Allocation failure skips the constructor.
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 extern float fCombatFleeUseDoorChance_uValue_str, fCombatFleeLastDoorRestrictTime_uValue_str, fCombatFleeDoorDistanceMax_uValue_str, AITimer_fTimer, fCombatFleeDoorTargetCheckDistance_uValue_str;
 extern bool bEncounterZoneTargetRestrict_uValue_str;

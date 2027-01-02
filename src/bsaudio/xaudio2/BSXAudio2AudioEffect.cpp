@@ -18,7 +18,7 @@
 #include "shared/ScatterEntry.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 struct XAPO_REGISTRATION_PROPERTIES;
 
@@ -585,7 +585,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSCXAPOWrapper(OwnedObject* obje
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -609,7 +609,7 @@ void* BSCXAPOWrapper::BSCXAPOWrapper_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -627,7 +627,7 @@ void CXAPOBase_dtor(BSDelayEffect_XAPO* wrapper);
 
 inline void FreeWrapper(BSDelayEffect_XAPO* wrapper)
 {
-    MemoryManager::Instance().Deallocate(wrapper, false);
+    operator delete(wrapper);
 }
 
 BSDelayEffect_XAPO* BSDelayEffect_XAPO_scalar_deleting_dtor(BSDelayEffect_XAPO* wrapper, uint32_t flags)
@@ -659,7 +659,7 @@ void* BSCXAPOWrapper::BSOverdrive_XAPO_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -683,7 +683,7 @@ void* BSCXAPOWrapper::BSStateVariableFilter_XAPO_scalar_deleting_dtor(unsigned i
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -923,17 +923,6 @@ uint64_t BSOverdrive_XAPO_LockForProcess(uint64_t self, uint64_t auiInputParamCo
 
 // @f4 0x141b04a20  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:216
 namespace ns_BSStateVariableFilter_XAPO_LockForProcess {
-// The audio format block of the Windows SDK (the leading fields used here).
-struct tWAVEFORMATEX
-{
-    unsigned short wFormatTag;        // 0x00
-    unsigned short nChannels;         // 0x02
-    unsigned long nSamplesPerSec;     // 0x04
-    unsigned long nAvgBytesPerSec;    // 0x08
-    unsigned short nBlockAlign;       // 0x0c
-    unsigned short wBitsPerSample;    // 0x0e
-    unsigned short cbSize;            // 0x10
-};
 
 // src: PC_PDB_2019 (XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS: the buffer parameters an audio processing object is locked with)
 struct XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS
@@ -1180,7 +1169,7 @@ BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
     }
     if (!pfreebie)
     {
-        pfreebie = (BSOverdrive_XAPO*)MemoryManager::Instance().Allocate(0x50, 0, false);
+        pfreebie = (BSOverdrive_XAPO*)operator new(0x50);
         if (!pfreebie)
             return pfreebie;
 
@@ -1264,7 +1253,7 @@ BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCa
 
     if (p == 0)
     {
-        void* mem = MemoryManager::Instance().Allocate(0x88, 0, false);
+        void* mem = operator new(0x88);
         p = mem != 0 ? (BSCXAPOWrapper*)BSStateVariableFilter_XAPO_ctor(mem) : (BSCXAPOWrapper*)0;
     }
     return p;

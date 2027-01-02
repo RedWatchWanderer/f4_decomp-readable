@@ -56,6 +56,7 @@
 #include "types/bhkCharacterController.h"
 #include "layout/ButtonEvent.h"
 #include "NiPointer.h"
+#include "fields/PlayerControls.h"
 
 // @f4 0x140f42340  game/ai/movement/PlayerControls.cpp:876
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
@@ -305,7 +306,7 @@ void PlayerControls::HandleMovementInput()
         else
             uiNewMoveMode |= 0x20;
 
-        if (BSInputDeviceManager_IsGamepadConnected((void*)BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || *(bool*)((char*)this + 0x89))
+        if (BSInputDeviceManager_IsGamepadConnected((void*)BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || reinterpret_cast<fields::PlayerControls*>(this)->Data_bRunning)
             uiNewMoveMode |= 0x80;
         else
             uiNewMoveMode |= 0x40;
@@ -335,17 +336,6 @@ void PlayerControls::HandleMovementInput()
 // @f4 0x140f458c0  game/ai/movement/PlayerControls.cpp:2852
 namespace ns_PlayerControls_CalculateCameraLockedMovement {
 
-
-class IMovementState {
-public:
-    virtual void V00();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles(NiPoint3A& aOut) const;
-
-    bool CanStrafe() const;
-};
 
 struct ActorPadding {
     uint64_t q00; uint64_t q08; uint64_t q10; uint64_t q18;
@@ -1004,9 +994,7 @@ void AttackBlockHandler::CheckForDualAttackInput(const ButtonEvent* apInputEvent
 namespace ns_AttackBlockHandler_DoRightAttack {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-class TESBoundObject
-{
-};
+class TESBoundObject;
 
 
 

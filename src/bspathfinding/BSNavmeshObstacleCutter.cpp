@@ -31,6 +31,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14255b100  bspathfinding/BSNavmeshObstacleCutter.cpp:117
 namespace ns_BSNavmeshObstacleCutter_ctor {
@@ -2957,7 +2958,7 @@ void* BSNavmeshObstacleUndoData_dtor(BSNavmeshObstacleUndoData* apArg1)
 // @f4 0x142561490
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshEdgeHandle {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshEdgeHandle(void** self, uint32_t flags) {
@@ -2978,7 +2979,7 @@ void* BSNavmeshObstacleUndoData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNavmeshObstacleUndoData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3294,7 +3295,7 @@ void BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(BSTScatterTableBase* self)
                 ++pentry;
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle
@@ -3361,16 +3362,7 @@ bool BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData(ScatterTable* t
 
 // @f4 0x142561d30  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator {
-struct Item {
-    uint32_t* ptr;
-    uint16_t w08;
-    uint16_t pad0a;
-    uint32_t pad0c;
-    uint32_t f10;
-    uint32_t pad14;
-    uint64_t f18;
-    uint64_t pad20;
-};
+struct Item;
 
 struct BSTScatterTableEntry_BSNavmeshEdgeHandle_unsigned_short {
     uint32_t* Key_pNavMeshInfo;

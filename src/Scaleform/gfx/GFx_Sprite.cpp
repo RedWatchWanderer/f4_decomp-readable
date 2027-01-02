@@ -2184,12 +2184,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2299,9 +2294,6 @@ public:
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
@@ -2366,9 +2358,7 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class String
-{
-};
+class String;
 }
 namespace Scaleform { namespace GFx {
 class EventId;
@@ -2440,9 +2430,7 @@ enum FocusMovedType
 };
 }}
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform {
 namespace GFx {
@@ -2509,9 +2497,6 @@ public:
     };
 };
 class TimelineDef : public CharacterDef
-{
-};
-class TimelineIODef : public TimelineDef
 {
 };
 }}

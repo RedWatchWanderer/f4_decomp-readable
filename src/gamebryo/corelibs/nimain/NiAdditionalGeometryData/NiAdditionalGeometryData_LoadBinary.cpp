@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class NiStream {
 public:
@@ -68,10 +68,6 @@ public:
 
     virtual void LoadBinary(NiStream&);
 };
-
-inline void* operator new[](size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-}
 
 // src: PC_PDB_2019 0x141bd8de0
 void NiAdditionalGeometryData::LoadBinary(NiStream& kStream) {

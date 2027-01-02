@@ -102,6 +102,21 @@ void Scaleform_Render_calcMiter_Scaleform_Render_CornerVertex(CornerVertex v0, C
 namespace ns_Scaleform_Render_TextMeshLayer_ctor {
 namespace Scaleform
 {
+namespace Render
+{
+namespace MatrixPoolImpl
+{
+struct DataHeader
+{
+    char pad0[0x8];
+    unsigned long RefCount; // +0x8
+};
+}
+}
+}
+
+namespace Scaleform
+{
     namespace Render
     {
         struct PrimitiveFill
@@ -157,7 +172,7 @@ TextMeshLayer::TextMeshLayer(TextMeshLayer const& __that)
     M = __that.M;
     if (M != Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle) {
         void* ref = *(void**)M;
-        ++*(int*)((uint8_t*)ref + 8);
+        ++reinterpret_cast<Scaleform::Render::MatrixPoolImpl::DataHeader*>(ref)->RefCount;
     }
 
     void* fill = __that.pFill;
@@ -1026,14 +1041,14 @@ void Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
 {
     const uint32_t flags = self->Flags;
     if ((static_cast<uint8_t>(flags) & 6) == 0) {
-        layout::Render_GlyphCache* value2 = self->pCache;
+        layout::Render_GlyphCache* cache = self->pCache;
         self->Flags = (flags | 2);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(&cache->TextInUse);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x8) = value4;
-        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = reinterpret_cast<uint64_t>(value2) + 0x1238;
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = reinterpret_cast<uint64_t>(cache) + 0x1238;
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&cache->TextInUse);
         *reinterpret_cast<uint64_t*>(value7 + 0x10) = reinterpret_cast<uint64_t>(self);
-        *reinterpret_cast<uint64_t*>(&value2->TextInUse) = reinterpret_cast<uint64_t>(self);
+        *reinterpret_cast<uint64_t*>(&cache->TextInUse) = reinterpret_cast<uint64_t>(self);
         return;
     }
 }
@@ -2198,9 +2213,9 @@ struct Arg2
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -2209,8 +2224,8 @@ void Scaleform_Render_TextMeshProvider_GetFillMatrix(void*, void*, Arg2* apArg2)
 	apArg2->u0 = 0x3f800000;
 	apArg2->u14 = 0x3f800000;
 	apArg2->u8 = 0;
-	apArg2->u10 = 0;
-	apArg2->u1c = 0;
+	apArg2->M_1_0 = 0;
+	apArg2->M_1_3 = 0;
 }
 
 // @f4 0x14246c550  Scaleform/render/Render_TextMeshProvider.cpp:283
@@ -2305,11 +2320,23 @@ int Scaleform_Render_VectorGlyphShape_GetLayerCount()
 
 // @f4 0x14246c720  Scaleform/render/Render_TextMeshProvider.cpp:1138
 namespace ns_Scaleform_Render_TextMeshProvider_GetMaskClearBounds {
+namespace Scaleform
+{
+namespace Render
+{
+struct TextMeshProvider
+{
+    char pad0[0xE8];
+    uint64_t ClearBounds; // +0xE8
+};
+}
+}
+
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
 uint64_t Scaleform_Render_TextMeshProvider_GetMaskClearBounds(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe8);
+    const uint64_t value1 = reinterpret_cast<Scaleform::Render::TextMeshProvider*>(arg1)->ClearBounds;
     *reinterpret_cast<uint64_t*>(arg2) = value1;
     if (value1 == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
         return arg2;
@@ -3635,6 +3662,18 @@ namespace Scaleform
 {
 namespace Render
 {
+struct Fence
+{
+    char pad0[0x8];
+    unsigned short RefCount; // +0x8
+};
+}
+}
+
+namespace Scaleform
+{
+namespace Render
+{
 struct TextMeshProvider
 {
     char pad0[0x28];
@@ -3652,7 +3691,7 @@ void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
 {
   int64_t latestFence = Scaleform_Render_TextMeshProvider_GetLatestFence();
   if (latestFence != 0) {
-    ++*(short *)(latestFence + 8);
+    ++reinterpret_cast<Scaleform::Render::Fence*>(latestFence)->RefCount;
   }
   for (uint64_t index = 0; index < reinterpret_cast<Scaleform::Render::TextMeshProvider*>(self)->Notifiers_Data_Size; ++index) {
     Scaleform_Render_GlyphQueue_UnpinSlot(*(uint64_t *)(*(int64_t *)(reinterpret_cast<Scaleform::Render::TextMeshProvider*>(self)->Notifiers_Data_Data + index * 8) + 0x18), (uint64_t)(latestFence));
@@ -4394,12 +4433,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -4574,9 +4608,6 @@ class TextureManager;
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 enum TextLayerType
@@ -4617,9 +4648,7 @@ class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Defaul
     public MeshProvider
 {
 };
-class MeshBase : public RefCountBase<MeshBase, StatRender_MeshCacheMgmt_Mem>, public MeshStagingNode
-{
-};
+class MeshBase;
 class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache_Mem>
 {
 };
@@ -4804,12 +4833,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -4824,9 +4848,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -4972,11 +4993,6 @@ namespace ContextImpl {
 }
 }}
 namespace Scaleform { namespace Render {
-class Fence
-{
-};
-}}
-namespace Scaleform { namespace Render {
 class VertexOutput;
 struct MeshStagingNode : public ListNode<MeshStagingNode>
 {
@@ -4984,13 +5000,7 @@ struct MeshStagingNode : public ListNode<MeshStagingNode>
 class MeshProvider
 {
 };
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
-{
-};
-class MeshBase : public RefCountBase<MeshBase, StatRender_MeshCacheMgmt_Mem>, public MeshStagingNode
-{
-};
+class MeshBase;
 class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache_Mem>
 {
 };
@@ -5367,9 +5377,7 @@ namespace ns_Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshEntry {
 // Computes index = size >> 6, reserves if needed, returns slot address.
 // src: reasoned from the hash table lookup pattern (shift, mask, stride).
 
-struct TmpTextMeshEntry {
-    uint8_t data[0x30];
-};
+struct TmpTextMeshEntry;
 
 struct Scaleform_Render_ArrayPaged {
     uint8_t pad[8];

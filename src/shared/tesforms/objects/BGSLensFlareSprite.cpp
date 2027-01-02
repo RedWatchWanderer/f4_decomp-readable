@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "types/TESTexture.h"
 
@@ -236,7 +236,7 @@ void* BGSLensFlareSprite::DeletingDestructor(uint32_t flags)
     TESTexture_dtor(this + 0x50);
     BSLensFlareSpriteRenderData_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -252,7 +252,7 @@ void* BSLensFlareSpriteRenderData_scalar_deleting_dtor(void* object, uint32_t fl
     BSLensFlareSpriteRenderData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

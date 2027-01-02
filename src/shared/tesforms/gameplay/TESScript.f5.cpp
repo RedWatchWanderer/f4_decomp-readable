@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/gameplay/TESScript in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "TESForm.h"
 
@@ -132,7 +132,7 @@ void Script::InitItem(TESForm* apOwner)
                     pList->m_item = pNext->m_item;
                     pNext->m_pkNext = 0;
                     BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(pNext, 0, 0);
-                    MemoryManager::Instance().Deallocate(pNext, false);
+                    operator delete(pNext);
                 } else {
                     pList->m_item = 0;
                 }

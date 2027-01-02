@@ -13,7 +13,7 @@
 #include "shared/RefObject.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "types/GameScript_DelayFunctor.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
@@ -272,7 +272,7 @@ bool latentMem_Scroll_Cast(BSScript::IVirtualMachine* apVM, unsigned int auiStac
                            ScrollItem* apSelf, TESObjectREFR* arg1, TESObjectREFR* arg2)
 {
     ScrollCastFunctor* functor = static_cast<ScrollCastFunctor*>(
-        MemoryManager::Instance().Allocate(0x28, 0, false));
+        operator new(0x28));
 
     if (functor) {
         unsigned int hArg2, hArg1;
@@ -599,7 +599,7 @@ ScrollCastFunctorFactory* ScrollCastFunctorFactory_ScalarDeletingDestructor(Scro
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SCROLL_CAST);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -621,7 +621,7 @@ ManagedObject* ManagedObject::BSScript_NativeFunction2_scalar_deleting_dtor_Scro
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -636,7 +636,7 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -648,7 +648,7 @@ void GameScript_DelayFunctor_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* GameScript_ScrollCastFunctor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -766,7 +766,7 @@ extern const void* const GameScript_ScrollCastFunctor_vftable[];
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -1023,18 +1023,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:

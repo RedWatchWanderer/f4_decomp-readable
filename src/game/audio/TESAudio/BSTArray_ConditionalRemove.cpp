@@ -4,16 +4,10 @@
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <intrin.h>
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in types; untouched
 // ranges are gaps named by their offset)

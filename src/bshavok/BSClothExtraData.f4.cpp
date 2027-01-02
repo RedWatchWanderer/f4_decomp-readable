@@ -17,6 +17,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "shared/NiQuaternion.h"
 #include "shared/BSTArrayIterator.h"
@@ -308,15 +309,7 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 class NiCloningProcess;

@@ -6,7 +6,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -35,34 +35,6 @@
 namespace ns_CombatBehaviorFindAttackLocation_Enter {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-  TESForm *GetSpace() const;
-  void IncRefCount() { BSHandleRefObject::IncRefCount(); }
-  void DecRefCount() { BSHandleRefObject::DecRefCount(); }
-  unsigned int QRefCount() const { return BSHandleRefObject::GetRefCount(); }
-  char referenceState[0xf8];
-};
-class IMovementState {
-public:
-  virtual ~IMovementState();
-  virtual void DoGetNumericID();
-  virtual void DoGetPathingLocation();
-  virtual void DoGetLocation();
-  virtual void DoGetEulerAngles();
-  virtual void DoGetMovementSpeed();
-  virtual void DoGetAnimationSpeed();
-  virtual void DoGetCurrentSpeed();
-  virtual void DoGetRotationSpeed();
-  virtual void DoGetMovementRotation();
-  virtual void DoGetCurrentMaxSpeeds();
-  virtual void DoGetMovementRadius();
-  virtual void DoGetMovementWidth();
-  virtual void DoGetMovementLength();
-  virtual void DoGetMovementHeight();
-  virtual void DoGetMovementPitch();
-  virtual float DoGetLookingHeight() const;
-};
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned int iBits;
@@ -144,7 +116,6 @@ public:
   virtual void ClearCombatController();
   virtual CombatAimController *Clone() const;
   void ClearAim();
-  void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
   unsigned char IsFlagClear(unsigned int auiBit) const { return ~(unsigned char)(Flags >> auiBit) & 1; }
   void CheckUpdate() {
     if (AITimer_fTimer - UpdateTimer.fStartTime >= UpdateTimer.fTargetTime && IsFlagClear(1))
@@ -166,10 +137,6 @@ public:
   float fDetectionRange;
   float GetMaxRange() const { return Min(fMaxRange, fDetectionRange); }
   float GetClampedOptimalMaxRange() const { return Min(fOptimalMaxRange, fDetectionRange); }
-};
-class CombatState {
-public:
-  bool GetTargetLastSuspectedLocation(NiPoint3 &arLastSuspectedLocation) const;
 };
 class CombatController {
 public:

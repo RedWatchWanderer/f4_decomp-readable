@@ -1,13 +1,7 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 void operator delete(void* apMemory);
-
-// The game replaces the global operator delete with the memory manager's.
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 #include <string>
 

@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
@@ -776,7 +776,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<FaderMenuDispla
 {
     object->BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -790,7 +790,7 @@ void* BSTValueEventSource_FaderMenuDisplayState_scalar_deleting_dtor(void* apArg
     BSTValueEventSource_FaderMenuDisplayState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

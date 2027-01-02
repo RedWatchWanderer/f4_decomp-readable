@@ -41,6 +41,7 @@
 #include "layout/CombatState.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -514,12 +515,6 @@ public:
     bool IsFleeing() const throw();     // IsFleeing
     char pad[0x58];
     CombatBlackboard* pCombatBlackboard;      // 0x58
-};
-
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;                   // 0x1a
 };
 
 class TESBoundObject;
@@ -3331,7 +3326,7 @@ NiPointer_CombatThreat* NiPointer_CombatThreat_scalar_deleting_dtor(NiPointer_Co
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;

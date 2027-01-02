@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
@@ -840,11 +841,11 @@ uint64_t BGSObjectInstance_ctor_TESForm(uint64_t, uint32_t, uint32_t);
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextThrow(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
+    const uint32_t memberSize = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
     const uint32_t size = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 0x20) & 0xfffffffcu) + size));
+    CombatBehaviorStack_CheckBuffer(arg1, (((((memberSize + 3) & 0xfffffffcu) + 0x20) & 0xfffffffcu) + size));
     const uint32_t oldSize = arg1->uiSize;
-    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 0x20) & 0xfffffffcu) + size);
+    arg1->uiSize = (((((memberSize + 3) & 0xfffffffcu) + 0x20) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
@@ -1004,7 +1005,7 @@ struct ConditionalNode : NodeBase {
 // Creates a conditional node for the expression.
 ConditionalNode* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextThrow(const NodeExpression* arCondition, bool abFail)
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(ConditionalNode), 0, false);
+    void* memory = operator new(sizeof(ConditionalNode));
     return memory ? new (memory) ConditionalNode(*arCondition, abFail) : nullptr;
 }
 }   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextThrow
@@ -1038,7 +1039,7 @@ BehaviorNode* CombatBehaviorTreeNode_ctor(BehaviorNode* node);
 ThrowContextNode* CombatBehaviorTree_CreateContext_CombatBehaviorContextThrow(const ThrowContextFactory* arData1)
 {
     ThrowContextNode* result = static_cast<ThrowContextNode*>(
-        MemoryManager::Instance().Allocate(sizeof(ThrowContextNode), 0, false));
+        operator new(sizeof(ThrowContextNode)));
     if (result)
     {
         CombatBehaviorTreeNode_ctor(&result->node);
@@ -1457,7 +1458,7 @@ void* CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorConte
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1472,7 +1473,7 @@ void* CombatBehaviorTreeCreateContextNode1_scalar_deleting_dtor_CombatBehaviorCo
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1487,7 +1488,7 @@ void* CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorCon
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1502,7 +1503,7 @@ void* CombatBehaviorTreeNodeObject_CombatBehaviorThrow_scalar_deleting_dtor(void
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1517,7 +1518,7 @@ void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorThrow(
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1532,7 +1533,7 @@ void* CombatBehaviorContextThrow_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBehaviorContextThrow_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

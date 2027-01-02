@@ -1,12 +1,6 @@
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
-inline void *operator new[](size_t aSize) {
-  return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-inline void operator delete[](void *apMem) {
-  MemoryManager::Instance().Deallocate(apMem, false);
-}
 
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {

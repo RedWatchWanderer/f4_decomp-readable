@@ -50,6 +50,7 @@
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -447,11 +448,6 @@ void BSPathSmootherPOVSearch::AddStartPOV()
 
 // @f4 0x1424ce500  bspathfinding/BSPathSmootherPOV.cpp:212
 namespace ns_BSPathSmootherPOVSearch_AddGoalPOV {
-class ScrapHeap
-{
-public:
-	void* Allocate(size_t aSize, size_t aAlignment) throw();
-};
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
@@ -997,10 +993,7 @@ unsigned int AddUnique_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator(BSTArray<BS
 
 // @f4 0x1424d1880  bscore/BSTObjectArena.h:169
 namespace ns_BSTObjectArena_Allocate_BSPathSmootherPOVNode {
-struct BSPathSmootherPOV
-{
-    unsigned __int64 unk00;
-};
+struct BSPathSmootherPOV;
 
 enum ANGLE_DIRECTION
 {
@@ -1057,11 +1050,7 @@ template <class T, class Alloc, unsigned int Capacity>
 class BSTObjectArena : public Alloc
 {
 private:
-    struct Page
-    {
-        Page* pNext;
-        unsigned __int64 unk08;
-    };
+    struct Page;
 
     void* Reserve();
 
@@ -1157,10 +1146,10 @@ void BSTArrayInternal_SwapElements(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator(BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator* arArray,uint32_t auiStart,uint32_t auiEnd)
 {
-  uint8_t value1 [96];
+  uint8_t tempBuffer [96];
   if (auiStart < auiEnd) {
     do {
-      BSTArrayInternal_SwapElements((uint64_t)auiStart * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)auiEnd * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)(value1),(uint64_t)(0x60));
+      BSTArrayInternal_SwapElements((uint64_t)auiStart * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)auiEnd * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)(tempBuffer),(uint64_t)(0x60));
       ++auiStart;
       --auiEnd;
     } while (auiStart < auiEnd);
@@ -1205,12 +1194,6 @@ void ArrayReverse_BSPathSmootherPOVNode_BSScrapArrayAllocator(EntryArray* arArra
 // @f4 0x1424d1bb0  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator {
 // src: reasoned name unknown; kept as the placeholder.
-
-class ScrapHeap
-{
-public:
-    void Deallocate(void* p);
-};
 
 // A scrap-heap array of scrap-heap blocks.
 struct BlockArray : BSScrapArrayAllocator, BSTArrayBase
@@ -1566,13 +1549,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
 };
-
-// src: PC_PDB_2019 (class and member names)
-class ScrapHeap {
-public:
-    void Deallocate(void* pBlock);
-};
-
 
 namespace BSContainer {
     // Deletes each element it visits.  src: PC_PDB_2019 (class name)
@@ -3470,7 +3446,7 @@ void* AStarNode_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, unsigne
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3485,7 +3461,7 @@ void* AStarSearch_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, int a
     AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3500,7 +3476,7 @@ void* BSPathSmootherPOVSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathSmootherPOVSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3722,10 +3698,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode(Dest* object
 namespace ns_AStarNodeHeap_AllocateNode_BSPathSmootherPOVNode {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-struct BSPathSmootherPOV
-{
-    unsigned __int64 unk00;
-};
+struct BSPathSmootherPOV;
 
 enum ANGLE_DIRECTION
 {
@@ -3782,11 +3755,7 @@ template <class T, class Alloc, unsigned int Capacity>
 class BSTObjectArena : public Alloc
 {
 private:
-    struct Page
-    {
-        Page* pNext;
-        unsigned __int64 unk08;
-    };
+    struct Page;
 
     void* Reserve();
 

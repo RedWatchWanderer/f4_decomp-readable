@@ -182,14 +182,7 @@ class HandleManager;
 template <class T0> class CombatFlagsT;
 template <class T0, class T1> class BSTArray;
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
+struct BSIntrusiveRefCounted;
 
 // src: PDB 1.10.155 (Acquire and Release with their parameters)
 template <class T>

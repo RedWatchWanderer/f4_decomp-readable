@@ -56,9 +56,9 @@ struct Arg4;
 struct Arg2
 {
 	char pad00[0x14];
-	unsigned int u14;
+	unsigned int m_systemActivationSettings;
 	char pad18[0x1b0];
-	unsigned int u1c8;
+	unsigned int m_threadSleepTime;
 };
 
 struct Object
@@ -86,8 +86,8 @@ void bnet_ConnectionInfo_ctor();
 Object* bnet_Network_NetworkLoopArrayAllocator_ctor_ConnectionInfo(Object* apThis, void*, Arg2* apArg2, unsigned __int64 auiArg3, Arg4* apArg4, Arg5* apArg5)
 {
 	bnet_ConnectionInfo_ctor();
-	apThis->ud028 = apArg2->u14;
-	apThis->ud02c = apArg2->u1c8;
+	apThis->ud028 = apArg2->m_systemActivationSettings;
+	apThis->ud02c = apArg2->m_threadSleepTime;
 	apThis->ud030 = auiArg3;
 	apThis->ud038 = apArg5->u0;
 	apThis->ud040 = apArg4->u0;

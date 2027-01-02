@@ -339,12 +339,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    // src: PDB 1.10.155 (class, base)
-                    class Namespace : public GASRefCountBase
-                    {
-                    public:
-                        unsigned char unknown028[0x40];
-                    };
+                    class Namespace;
                 }
             }
 

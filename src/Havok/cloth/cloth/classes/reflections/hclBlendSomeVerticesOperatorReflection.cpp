@@ -92,10 +92,6 @@ hclBlendSomeVerticesOperator::hclBlendSomeVerticesOperator()
 
 // @f4 0x141df5730  Havok/cloth/cloth/operator/hclOperator.h:79
 namespace ns_hclOperator_ctor_hkFinishLoadedObjectFlag {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hclOperator
 {
@@ -215,10 +211,6 @@ void hclBlendSomeVerticesOperator::hclBlendSomeVerticesOperator_dtor()
 
 // @f4 0x141df5850  Havok/cloth/cloth/operator/hclOperator.h:38
 namespace ns_hclOperator_dtor {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hclOperator
 {

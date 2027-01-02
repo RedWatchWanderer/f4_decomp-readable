@@ -12,7 +12,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <memory>
@@ -339,12 +339,6 @@ namespace ns_ContainerMenuBase_ctor {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class NiNode;
 class NiRTTI;
@@ -3657,16 +3651,6 @@ public:
 
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-};
-
-
 template <class T>
 class NiPointer
 {
@@ -3927,16 +3911,6 @@ public:
     T* pPtr;
 };
 
-
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-};
 
 
 template <class T>
@@ -4557,9 +4531,7 @@ namespace BSContainer
 }
 
 
-class TESBoundObject : public TESObject
-{
-};
+class TESBoundObject;
 
 
 struct BSTSmartPointerIntrusiveRefCount

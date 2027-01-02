@@ -1,5 +1,6 @@
 #include "NiPoint2.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include <string.h>
@@ -352,7 +353,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
             LvlDataCellWidthX = ptemp[2];
             LvlDataCellWidthY = ptemp[3];
             unsigned int uiSize = LvlDataCellWidthY * LvlDataCellWidthX;
-            pLvlDataCellA = static_cast<unsigned char *>(MemoryManager::Instance().Allocate(uiSize, 0, false));
+            pLvlDataCellA = static_cast<unsigned char *>(operator new[](uiSize));
             if (TESFile_NextChunk(apFile) && TESFile_GetTESChunk(apFile) == WLEV_ID) {
                 if (apFile->m_actualChunkSize != uiSize)
                     memset(pLvlDataCellA, 0, uiSize);

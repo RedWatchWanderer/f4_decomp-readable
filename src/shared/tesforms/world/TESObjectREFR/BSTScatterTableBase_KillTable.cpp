@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -8,12 +8,6 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (the function template instance, its parameters, and the class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -263,7 +257,7 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
 template <class TEntry>
 struct BSTScatterTableHeapAllocator
 {
-    void Deallocate(TEntry* apBlock) const { MemoryManager::Instance().Deallocate(apBlock, false); }
+    void Deallocate(TEntry* apBlock) const { ourFree(apBlock); }
 };
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)

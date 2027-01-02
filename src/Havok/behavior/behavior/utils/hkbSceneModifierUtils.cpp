@@ -216,9 +216,9 @@ struct hkbSceneCharacters
 
 struct Object5
 {
-    Object6* m0;
-    void* m8;
-    void* m10;
+    Object6* m_character;
+    void* m_generatorOutput;
+    void* m_context;
 };
 
 struct Object6
@@ -230,9 +230,9 @@ struct Object6
 
 struct Object8
 {
-    Object9* m0;
-    void* m8;
-    void* m10;
+    Object9* m_character;
+    void* m_generatorOutput;
+    void* m_context;
 };
 
 struct Object9
@@ -266,9 +266,9 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
             do
             {
                 Object5* sub = (Object5*)(*(void**)((uint8_t*)sceneCharacters.m_characterInfos_m_data + cur));
-                if (sub->m0->m40 != 0)
+                if (sub->m_character->m40 != 0)
                 {
-                    hkbRagdollDriver_driveToPose(sub->m0->m40, timestep, sub->m10, sub->m8);
+                    hkbRagdollDriver_driveToPose(sub->m_character->m40, timestep, sub->m_context, sub->m_generatorOutput);
                 }
                 cur += 8;
                 ++index;
@@ -289,9 +289,9 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
             do
             {
                 Object8* sub2 = (Object8*)(*(void**)((uint8_t*)sceneCharacters.m_characterInfos_m_data + (cur3 * 8)));
-                if (sub2->m0->m40 != 0)
+                if (sub2->m_character->m40 != 0)
                 {
-                    hkbRagdollDriver_postPhysics(sub2->m0->m40, sub2->m10, 0.0f, sub2->m8);
+                    hkbRagdollDriver_postPhysics(sub2->m_character->m40, sub2->m_context, 0.0f, sub2->m_generatorOutput);
                 }
                 ++cur3;
             } while (cur3 < sceneCharacters.m_characterInfos_m_size);
@@ -371,9 +371,9 @@ struct hkbSceneCharacters
 
 struct Object5
 {
-    Object6* m0;
-    void* m8;
-    void* m10;
+    Object6* m_character;
+    void* m_generatorOutput;
+    void* m_context;
 };
 
 struct Object6
@@ -385,9 +385,9 @@ struct Object6
 
 struct Object8
 {
-    hkbCharacter* m0;
-    void* m8;
-    void* m10;
+    hkbCharacter* m_character;
+    void* m_generatorOutput;
+    void* m_context;
 };
 
 struct hkbCharacter
@@ -432,10 +432,10 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
             do
             {
                 driverData = (Object5*)((void**)sceneCharacters.m_characterInfos_m_data)[i];
-                void* hoist0 = driverData->m0->m_characterControllerDriver;
+                void* hoist0 = driverData->m_character->m_characterControllerDriver;
                 if (hoist0 != 0)
                 {
-                    hkbCharacterControllerDriver_drive(hoist0, timestep, driverData->m10, driverData->m8);
+                    hkbCharacterControllerDriver_drive(hoist0, timestep, driverData->m_context, driverData->m_generatorOutput);
                     integrated |= hkbCharacterControllerDriver_isIntegratedWithPhysics(hoist0);
                 }
                 ++i;
@@ -454,9 +454,9 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
             do
             {
                 postData = (Object8*)((void**)sceneCharacters.m_characterInfos_m_data)[j];
-                if (postData->m0->m_characterControllerDriver != 0)
+                if (postData->m_character->m_characterControllerDriver != 0)
                 {
-                    hkbCharacterControllerDriver_postPhysics(postData->m0->m_characterControllerDriver, timestep, postData->m10, postData->m8);
+                    hkbCharacterControllerDriver_postPhysics(postData->m_character->m_characterControllerDriver, timestep, postData->m_context, postData->m_generatorOutput);
                 }
                 ++j;
             } while (j < count);

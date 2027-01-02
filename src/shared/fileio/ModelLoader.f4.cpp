@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSimpleList.h"
 #include "BSHandleRefObject.h"
@@ -113,76 +114,6 @@ NiAVObject* QueuedReference::GetRequestedHandle3D(unsigned int auiIndex) const
 namespace ns_QueuedReference_GetDescription {
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
-
-class TESForm
-{
-public:
-    virtual void vfunc00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vfunc05();
-    virtual void vfunc06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vfunc50();
-    virtual void vfunc51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID() const;
-
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -1973,17 +1904,6 @@ private:
 template <int N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
-
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -2623,9 +2543,6 @@ class BSFaceGenPendingHeadData : public QueuedFile {
 public:
   BSFaceGenPendingHeadData(TESNPC *, ObjectRefHandle, bool, bool, bool,
                            IO_TASK_PRIORITY, QueuedFile *);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 
   TESNPC *pNPC;
   ObjectRefHandle hRef;
@@ -3269,9 +3186,6 @@ struct FilenameNode : FilenameList {
         m_pkNext = 0;
     }
 
-    static void *operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 class ModelLoader {
@@ -3286,7 +3200,7 @@ FilenameList *ModelLoader::CopyFilenameList(FilenameList *apList, FilenameList *
     for (; apList; apList = apList->m_pkNext) {
         const char *pName = apList->m_item;
         size_t uiLen = strlen(pName) + 1;
-        char *pCopy = static_cast<char *>(MemoryManager::Instance().Allocate(uiLen, 0, false));
+        char *pCopy = static_cast<char *>(operator new[](uiLen));
         strcpy_s(pCopy, uiLen, pName);
         if (pCopy) {
             if (dest->m_item) {
@@ -7707,13 +7621,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase() throw();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const throw();
-};
 
 class TESNPC
 {

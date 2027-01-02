@@ -11,6 +11,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
@@ -170,7 +171,7 @@ struct Object2
     uint8_t pad0[0x8];
     unsigned char m8;
     uint8_t pad9[0x7];
-    void* m10;
+    void* pNext;
 };
 
 struct Table
@@ -204,10 +205,10 @@ void BGSAudio_KillSDM()
             do
             {
                 --value2;
-                if ((&cur->m10)[0] != 0)
+                if ((&cur->pNext)[0] != 0)
                 {
                     BSTScatterTableKernel_NoOpFunctor_uint_TESForm(cur, &cur->m8);
-                    cur->m10 = 0;
+                    cur->pNext = 0;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x18);
             } while (value2 != 0);
@@ -1624,7 +1625,7 @@ uint32_t BGSAudio_lambda_e6371a22_operator_call(void* unused, KeywordStringSearc
         }
         BSTArrayBase_dtor(&apNode->base);
         BSTArrayHeapAllocator_dtor(&apNode->allocator);
-        MemoryManager::Instance().Deallocate(apNode, false);
+        operator delete(apNode);
     }
     return BSContainer::Continue;
 }
@@ -2952,7 +2953,7 @@ void* BSTEventSink_BSResource_NameFoundEvent_scalar_deleting_dtor(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2980,7 +2981,7 @@ PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
     BSTArrayBase_dtor(&array->count);
     BSTArrayHeapAllocator_dtor(&array->allocator);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(array, false);
+        operator delete(array);
     }
     return array;
 }
@@ -3008,7 +3009,7 @@ void* LooseAudioRegistrar_scalar_deleting_dtor(LooseAudioRegistrar* apArg1, int 
     apArg1->m0 = BSTEventSink_BSResource_NameFoundEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

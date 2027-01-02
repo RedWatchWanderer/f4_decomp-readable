@@ -8,7 +8,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "types/TBO_InstanceData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14015ac40  shared/formcomponents/TESHealthForm.cpp:41
 struct Object
@@ -165,7 +165,7 @@ void* TESHealthForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

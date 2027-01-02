@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <string>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace BSResource { class Stream; }
 namespace BSFaceGenDB { namespace FG { class CoordData; } }
@@ -24,12 +24,6 @@ public:
 
     uint32_t uiPrevious;
 };
-
-// The game's global delete hands the block back to the memory manager.
-inline void operator delete(void* apMemory) throw()
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 // BSFaceGenDB::`anonymous namespace'::CreateData<CoordData> (name not bound in the symbols).
 BSFaceGenDB::FG::CoordData* BSFaceGenDB_CreateData_BSFaceGenDB_FG_CoordData(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspStream, const char* apNameText, std::string& arMagic);

@@ -867,14 +867,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -917,13 +909,6 @@ class CombatState
 {
 public:
     float GetUnreachableTargetDistance(Actor* apTarget) const;
-};
-
-class CombatAIFormulas
-{
-public:
-    static float CalcRelentDistance(Actor* apAttacker, Actor* apTarget);
-    static float CalcGoCloseIfNotHittingDistance(Actor* apAttacker, Actor* apTarget);
 };
 
 class CombatTargetLocation : public NiRefObject {};
@@ -978,25 +963,6 @@ public:
     }
     T* operator->() const { return pPtr; }
     T* pPtr;
-};
-
-
-class BSPathingStart
-{
-public:
-    BSPathingLocation Location;              // +00
-    float Tangent;                           // +30
-};
-
-class BSPathingGoal
-{
-public:
-    NiPoint3 TargetPoint;                    // +00
-    float fTargetAngleTolerance;             // +0c
-    BSPathingLocation Location;              // +10
-    float fZDelta;                           // +40
-    float fGoalRadius;                       // +44
-    float fNormalizedSpeedAtGoal;            // +48
 };
 
 
@@ -1118,14 +1084,6 @@ public:
     }
 };
 
-
-// shared/tesforms/world/bgsworldlocation.h
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // +00
-    TESForm* pSpace;  // +10
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -1384,14 +1342,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -1429,19 +1379,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-class CombatState
-{
-public:
-    float GetUnreachableTargetDistance(Actor* apTarget) const;
-};
-
-class CombatAIFormulas
-{
-public:
-    static float CalcRelentDistance(Actor* apAttacker, Actor* apTarget);
-    static float CalcGoCloseIfNotHittingDistance(Actor* apAttacker, Actor* apTarget);
-};
 
 class CombatTargetLocation : public NiRefObject {};
 class CombatTargetSelectorPreferred : public NiRefObject

@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
@@ -192,8 +192,6 @@ public:
         return MovementParameters_GetClassType_icrc;
     }
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     NiPoint3 MaxRotationSpeedMult;                  // 10
     float fMaxSpeed;                                // 1c

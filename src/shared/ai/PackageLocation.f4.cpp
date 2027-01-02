@@ -634,7 +634,7 @@ public:
     TESObjectCELL* pParentCell;
 };
 
-class TESQuest : public TESForm {};
+class TESQuest;
 
 class TESPackage : public TESForm {
 public:

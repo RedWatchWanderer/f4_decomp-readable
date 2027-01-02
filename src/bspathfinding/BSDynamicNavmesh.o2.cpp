@@ -415,7 +415,7 @@ struct BSTSmartPointer_NavMesh {
 int Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(const BSTArray_NavMesh_BSScrapArrayAllocator* arArray, const BSTSmartPointer_NavMesh* arValue) {
     uint32_t iSize = arArray->base.size;
     int result = -1;
-    uint32_t v4 = 0;
+    uint32_t i = 0;
     __int64 index = 0;
 
     if (iSize != 0) {
@@ -424,10 +424,10 @@ int Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAl
             if (result != -1)
                 break;
             if (*(void**)((char*)arArray->allocator.data + index) == arValue->pPtr)
-                result = v4;
-            ++v4;
+                result = i;
+            ++i;
             index += 8;
-        } while (v4 < iSize);
+        } while (i < iSize);
     }
     return result;
 }
@@ -931,11 +931,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -946,9 +946,9 @@ void* BSTObjectArena_ctor_NavMesh(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1324,11 +1324,7 @@ struct RefB {
     volatile long refCount;
 };
 
-struct Entry {
-    RefA* first;
-    RefB* second;
-    uint8_t tail[0x10];
-};
+struct Entry;
 
 class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };

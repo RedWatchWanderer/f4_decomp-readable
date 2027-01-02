@@ -91,7 +91,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 void Scaleform_Render_ContextImpl_Context_createEntryHelper(void*, void*);
@@ -99,7 +99,7 @@ void Scaleform_Render_TreeText_NodeData_ctor_2(void*);
 
 void Context::CreateEntry()
 {
-    void* result = pHeap->vf10(0xb0, 0);
+    void* result = pHeap->Alloc(0xb0, 0);
     if (result != 0)
     {
         Scaleform_Render_TreeText_NodeData_ctor_2(result);
@@ -950,21 +950,7 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
 
-    class MemoryHeap
-    {
-    public:
-        virtual void vf00();
-        virtual void vf08();
-        virtual void vf10();
-        virtual void vf18();
-        virtual void vf20();
-        virtual void vf28();
-        virtual void vf30();
-        virtual void vf38();
-        virtual void vf40();
-        virtual void vf48();
-        virtual void* Alloc(UPInt size, unsigned flags);
-    };
+    class MemoryHeap;
 }
 
 // Scaleform::Memory::pGlobalHeap
@@ -1289,21 +1275,7 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
 
-    class MemoryHeap
-    {
-    public:
-        virtual void vf00();
-        virtual void vf08();
-        virtual void vf10();
-        virtual void vf18();
-        virtual void vf20();
-        virtual void vf28();
-        virtual void vf30();
-        virtual void vf38();
-        virtual void vf40();
-        virtual void vf48();
-        virtual void* Alloc(UPInt size, unsigned flags);
-    };
+    class MemoryHeap;
 }
 
 // Scaleform::Memory::pGlobalHeap
@@ -1893,7 +1865,7 @@ struct TextField
     ShadowParams* pShadow;
     void* pImageDescAssoc;
     uint8_t pad128[0x8];
-    unsigned char m130;
+    unsigned char TextDocListener;
 };
 
 struct MemoryHeap
@@ -1977,7 +1949,7 @@ void Scaleform_GFx_TextField_dtor(TextField* apArg1)
         Scaleform_Memory_pGlobalHeap->Free(value6);
         value12 = value6;
     }
-    Scaleform_RefCountNTSImplCore_dtor(&apArg1->m130);
+    Scaleform_RefCountNTSImplCore_dtor(&apArg1->TextDocListener);
     if (apArg1->pCSSData_pObject != 0)
     {
         if (apArg1->pCSSData_Owner != 0)
@@ -2017,7 +1989,7 @@ struct TranslateInfo;
 struct TranslateInfo
 {
     uint8_t pad0[0x840];
-    unsigned char m840; // +0x840
+    unsigned char ResultBuf; // +0x840
     uint8_t pad841[0x1f];
     unsigned char KeyBuf[0x20]; // +0x860
 };
@@ -2027,7 +1999,7 @@ void Scaleform_WStringBuffer_dtor(void*);
 void Scaleform_GFx_TextField_SetTextValue_TranslateInfo_dtor(TranslateInfo* apArg1)
 {
     Scaleform_WStringBuffer_dtor(apArg1->KeyBuf);
-    Scaleform_WStringBuffer_dtor(&apArg1->m840);
+    Scaleform_WStringBuffer_dtor(&apArg1->ResultBuf);
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextValue_TranslateInfo_dtor
 
@@ -6927,6 +6899,18 @@ void* Scaleform_GFx_TextField_GetRectBounds(TextField* apArg1, void* apArg2)
 
 // @f4 0x142294580  Scaleform/gfx/GFx_ResourceHandle.h:299
 namespace ns_Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle {
+namespace Scaleform
+{
+namespace GFx
+{
+struct ResourceHandle
+{
+    char pad0[0x8];
+    unsigned int BindIndex; // +0x8
+};
+}
+}
+
 void Scaleform_GFx_Resource_AddRef(void* payload);
 void Scaleform_GFx_Resource_Release(void* ptr);
 
@@ -6963,7 +6947,7 @@ ResourceBindData* Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle(v
     result->pBinding = 0;
 
     if (h->HType == 1) {
-        Scaleform_GFx_ResourceBinding_GetResourceData_ResourceBindData(a, result, *(int*)((char*)h + 8));
+        Scaleform_GFx_ResourceBinding_GetResourceData_ResourceBindData(a, result, reinterpret_cast<Scaleform::GFx::ResourceHandle*>(h)->BindIndex);
         return result;
     }
 
@@ -8920,9 +8904,7 @@ namespace Scaleform
 namespace GFx
 {
 
-class MovieImpl
-{
-};
+class MovieImpl;
 
 // The object that owns the movie; only the movie pointer this unit reaches is described.
 class MovieContext
@@ -10238,26 +10220,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -11521,12 +11484,12 @@ struct Object3
     int BlurY; // +0x14
     int BlurStrength; // +0x18
     unsigned int ShadowParams_Mode; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    float m30; // +0x30
-    int m34; // +0x34
+    int ShadowParams_Passes; // +0x20
+    int ShadowParams_BlurX; // +0x24
+    int ShadowParams_BlurY; // +0x28
+    int ShadowParams_Offset_x; // +0x2c
+    float ShadowParams_Offset_y; // +0x30
+    int ShadowParams_Strength; // +0x34
     int m38; // +0x38
     int m3c; // +0x3c
     unsigned int ShadowFlags; // +0x40
@@ -11548,13 +11511,13 @@ bool DocView::SetFilters(TextFilter* f)
     sub->BlurY = f->BlurY;
     sub->BlurStrength = f->BlurStrength;
     sub->ShadowParams_Mode = f->ShadowParams_Mode;
-    sub->m20 = f->ShadowParams_Passes;
-    sub->m24 = f->ShadowParams_BlurX;
-    sub->m28 = f->ShadowParams_BlurY;
+    sub->ShadowParams_Passes = f->ShadowParams_Passes;
+    sub->ShadowParams_BlurX = f->ShadowParams_BlurX;
+    sub->ShadowParams_BlurY = f->ShadowParams_BlurY;
     float value2 = f->ShadowParams_Offset_y;
-    sub->m2c = f->ShadowParams_Offset_x;
-    sub->m30 = value2;
-    sub->m34 = f->ShadowParams_Strength;
+    sub->ShadowParams_Offset_x = f->ShadowParams_Offset_x;
+    sub->ShadowParams_Offset_y = value2;
+    sub->ShadowParams_Strength = f->ShadowParams_Strength;
     sub->m38 = f->ShadowParams_Colors_0;
     sub->m3c = f->ShadowParams_Colors_1;
     sub->ShadowFlags = f->ShadowFlags;
@@ -12143,12 +12106,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -12421,9 +12379,6 @@ using Render::PixelsToTwips;
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 class ResourceId
@@ -12474,22 +12429,10 @@ namespace Scaleform { namespace Render {
 class MeshProvider
 {
 };
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
-class Value : public ListNode<Value>
-{
-};
-}}
-namespace Scaleform {
-namespace GFx {
-class ASMovieRootBase : public RefCountBase<ASMovieRootBase, StatMV_Other_Mem>
-{
-};
+class ASMovieRootBase;
 }}
 namespace Scaleform { namespace GFx {
 namespace NumberUtil {
@@ -12530,9 +12473,6 @@ namespace NumberUtil {
 }}
 namespace Scaleform {
 namespace GFx {
-class AvmDisplayObjBase
-{
-};
 class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
                           public LogBase<DisplayObjectBase>
 {
@@ -12542,9 +12482,7 @@ public:
     {
         int     X, Y;
     };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct IndirectTransformDataType;
     struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
     {
     };

@@ -72,15 +72,6 @@ public:
     TESWorldSpace* pWorldSpace;     // 0xc8
 };
 
-// src: PC_PDB_2019 (GridArray: virtual table; slot 2 KillAll, slot 3 SetCenter from the map)
-class GridArray {
-public:
-    virtual ~GridArray();
-    virtual void DetachAll();
-    virtual void KillAll();
-    virtual bool SetCenter(int aiX, int aiY);
-};
-
 // src: PC_PDB_2019
 class GridCellArray : public GridArray {
 public:
@@ -892,12 +883,6 @@ public:
 
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
-
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -1117,12 +1102,6 @@ public:
 };
 
 
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -1344,12 +1323,6 @@ public:
 
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
-
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -1569,12 +1542,6 @@ public:
 };
 
 
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -1796,12 +1763,6 @@ public:
 
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
-
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -2021,12 +1982,6 @@ public:
 };
 
 
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {

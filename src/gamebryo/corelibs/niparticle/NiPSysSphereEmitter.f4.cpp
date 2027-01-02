@@ -2,13 +2,13 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c79410  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:71
 namespace ns_NiPSysSphereEmitter_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies NiPSysSphereEmitter. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
-struct NiCloningProcess;struct Ctor_NiPSysVolumeEmitter_ctor{virtual ~Ctor_NiPSysVolumeEmitter_ctor();void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;Ctor_NiPSysVolumeEmitter_ctor();void NiPSysVolumeEmitter_CopyMembers(Ctor_NiPSysVolumeEmitter_ctor*,NiCloningProcess*);};struct NiPSysSphereEmitter:Ctor_NiPSysVolumeEmitter_ctor{float radius;NiPSysSphereEmitter():radius(0){}virtual ~NiPSysSphereEmitter();NiPSysSphereEmitter* CreateClone(NiCloningProcess&);};NiPSysSphereEmitter* NiPSysSphereEmitter::CreateClone(NiCloningProcess& kCloning){Tag tag(0x3e);void* memory=MemoryManager::Instance().Allocate(sizeof(NiPSysSphereEmitter),0,false);NiPSysSphereEmitter* result=memory?new(memory)NiPSysSphereEmitter:0;NiPSysVolumeEmitter_CopyMembers(result,&kCloning);result->radius=radius;return result;}
+struct NiCloningProcess;struct Ctor_NiPSysVolumeEmitter_ctor{virtual ~Ctor_NiPSysVolumeEmitter_ctor();void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;Ctor_NiPSysVolumeEmitter_ctor();void NiPSysVolumeEmitter_CopyMembers(Ctor_NiPSysVolumeEmitter_ctor*,NiCloningProcess*);};struct NiPSysSphereEmitter:Ctor_NiPSysVolumeEmitter_ctor{float radius;NiPSysSphereEmitter():radius(0){}virtual ~NiPSysSphereEmitter();NiPSysSphereEmitter* CreateClone(NiCloningProcess&);};NiPSysSphereEmitter* NiPSysSphereEmitter::CreateClone(NiCloningProcess& kCloning){Tag tag(0x3e);void* memory=operator new(sizeof(NiPSysSphereEmitter));NiPSysSphereEmitter* result=memory?new(memory)NiPSysSphereEmitter:0;NiPSysVolumeEmitter_CopyMembers(result,&kCloning);result->radius=radius;return result;}
 }   // namespace ns_NiPSysSphereEmitter_CreateClone
 
 // @f4 0x141c79630  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:91
@@ -48,10 +48,6 @@ public:
 NiObject* NiPSysSphereEmitter::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysSphereEmitter), 0, false);
-    if (memory) {
-        return new (memory) NiPSysSphereEmitter;
-    }
-    return 0;
+    return new NiPSysSphereEmitter;
 }
 }   // namespace ns_NiPSysSphereEmitter_CreateObject

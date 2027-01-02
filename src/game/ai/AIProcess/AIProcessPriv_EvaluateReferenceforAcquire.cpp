@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
@@ -38,12 +38,6 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-
-// The game's heap delete (MemoryManager), inline as in its callers.
-inline void __cdecl operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

@@ -1246,7 +1246,7 @@ enum Enum : int;
 
 class hknpCollisionFilter : public hkReferencedObject {
 public:
-    struct FilterInput : hknpQueryFilterData {};
+    struct FilterInput;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, const hknpQueryFilterData&, const hknpBody&) const = 0;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, bool, const FilterInput&, const FilterInput&) const = 0;
 
@@ -1384,7 +1384,7 @@ enum Enum : int;
 
 class hknpCollisionFilter : public hkReferencedObject {
 public:
-    struct FilterInput : hknpQueryFilterData {};
+    struct FilterInput;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, const hknpQueryFilterData&, const hknpBody&) const = 0;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, bool, const FilterInput&, const FilterInput&) const = 0;
 

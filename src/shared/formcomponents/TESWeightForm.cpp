@@ -7,7 +7,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
 #include "BaseFormComponent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14016a140  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWeightForm_lambda_3917b636_operator_call {
@@ -276,7 +276,7 @@ void* TESWeightForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

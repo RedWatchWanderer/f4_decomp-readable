@@ -15,9 +15,6 @@ typedef unsigned __int64    UInt64;
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 class Lock
 {
     CRITICAL_SECTION cs;
@@ -86,14 +83,10 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -136,9 +129,7 @@ public:
     {
         HeapDesc        Desc;
     };
-    struct LimitHandler
-    {
-    };
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -192,7 +183,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static MemoryHeap*  __stdcall GetHeapByAddress(const void* p)  { return Scaleform_Memory_pGlobalHeap->GetAllocHeap(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -395,18 +386,14 @@ class   AcquireInterface
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;

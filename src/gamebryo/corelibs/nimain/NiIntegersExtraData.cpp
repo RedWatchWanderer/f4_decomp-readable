@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -498,7 +499,7 @@ extern "C" NiIntegersExtraData* NiIntegersExtraData_scalar_deleting_dtor(NiInteg
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

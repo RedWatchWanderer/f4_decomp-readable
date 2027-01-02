@@ -444,8 +444,8 @@ void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(uint64_t self,
     CombatPathingSearchPolicyStandard* pThis = reinterpret_cast<CombatPathingSearchPolicyStandard*>(self);
     pThis->pRequest = apRequest;
     const uint64_t callResult1 = BSPathingRequest_GetLargeCreature(apRequest);
-    const uint64_t value3 = pThis->pRequest;
-    fields::CombatPathingRequest* pCombatPathingRequest = reinterpret_cast<fields::CombatPathingRequest*>(value3);
+    const uint64_t request = pThis->pRequest;
+    fields::CombatPathingRequest* pCombatPathingRequest = reinterpret_cast<fields::CombatPathingRequest*>(request);
     pThis->bLargeActor = static_cast<uint8_t>(callResult1);
     const uint8_t value5 = pCombatPathingRequest->ActorAttributes_ucTraversalFlags;
     pThis->bCanWalk = (static_cast<uint8_t>(static_cast<uint32_t>(value5)) & 1);

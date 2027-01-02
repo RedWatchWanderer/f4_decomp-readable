@@ -16,7 +16,7 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include "types/BGSRefCollectionAlias.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b37e0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefCollectionAliasBindings {
@@ -87,7 +87,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -849,12 +849,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {

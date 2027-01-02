@@ -15,7 +15,7 @@ struct Object
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_name; // +0x10
     uint8_t pad11[0x7];
     int m_type; // +0x18
     uint8_t pad1c[0x4];
@@ -33,13 +33,13 @@ void* hclBlendSomeVerticesOperator_ctor(Object* apArg1)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
-    hkStringPtr_ctor_char(&apArg1->m10, 0);
+    hkStringPtr_ctor_char(&apArg1->m_name, 0);
     (&apArg1->m_type)[0] = 0xa;
     apArg1->m0 = hclBlendSomeVerticesOperator_vftable;
     apArg1->m_blendEntries_m_capacityAndFlags = 0x80000000;
     apArg1->m_blendEntries_m_data = 0;
     apArg1->m_blendEntries_m_size = 0;
-    hkStringPtr_operator_assign_char(&apArg1->m10, "Blend Some Vertices");
+    hkStringPtr_operator_assign_char(&apArg1->m_name, "Blend Some Vertices");
     return apArg1;
 }
 

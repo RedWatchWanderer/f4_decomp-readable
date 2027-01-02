@@ -28,6 +28,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "Scaleform_GFx_Value.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a1be10  game/interface/hud/HUDCompass.cpp:123
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -451,14 +452,7 @@ void HUDCompassBase::ProcessCompassMarkerFunctor() {
 namespace ns_HUDCompass_ctor {
 namespace Scaleform {
 namespace GFx {
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    void* pObjectInterface;
-    uint32_t Type;
-    void* pData;
-    uint64_t DataAux;
-};
+class Value;
 }  // namespace GFx
 }  // namespace Scaleform
 
@@ -562,12 +556,7 @@ namespace ns_BSGFxDisplayObject_AddChild_HUDCompassMarker {
 namespace Scaleform {
 namespace GFx {
 
-// A movie.  src: PC_PDB_2019 (class name)
-class Movie {
-public:
-    // Scaleform::GFx::Movie::CreateString  src: PC_PDB_2019 (bound name)
-    void CreateString(class Value* value, const char* string);
-};
+class Movie;
 
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
 class Value {
@@ -652,9 +641,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 // size src: reasoned (BSTSmallArrayHeapAllocator<0x118> holds five)
 class BSGFxObject : public GFxValue {
 public:
-    // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>

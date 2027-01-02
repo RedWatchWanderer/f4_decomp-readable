@@ -870,11 +870,6 @@ struct hknpBody {
 struct hknpBodyId {
     unsigned m_value;
 };
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 class hknpMotionManager;
 struct hknpBodyManager {
     hknpWorld* m_world;

@@ -10,7 +10,7 @@
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -97,14 +97,6 @@ enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
 };
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
 
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
@@ -164,12 +156,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -799,7 +786,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::Instance().Deallocate(string, false);
+            operator delete[](string);
             pString = 0;
         }
     }
@@ -1187,13 +1174,7 @@ namespace Scaleform
     };
 }
 
-class UIMessage
-{
-public:
-    virtual ~UIMessage();
-    BSFixedString Menu;
-    int32_t eType;
-};
+class UIMessage;
 
 
 
@@ -1367,7 +1348,7 @@ PowerArmorHUDMenu::PowerArmorHUDMenu(const UIMessage& __formal)
 
     BSGFxShaderFXTarget* target = shaderTarget.get();
     const Scaleform::GFx::Value& val = target->val;
-    void* mem = MemoryManager::Instance().Allocate(0x568, 0, false);
+    void* mem = operator new(0x568);
     PowerArmorHUDCompass* newCompass = 0;
     if (mem)
         newCompass = new (mem) PowerArmorHUDCompass(val, "CompassWidget_mc");
@@ -2406,12 +2387,7 @@ namespace ns_HUDPowerArmorLowBatterWarningText_ctor {
 namespace Scaleform {
 namespace GFx {
 
-// A movie.  src: PC_PDB_2019 (class name)
-class Movie {
-public:
-    // Scaleform::GFx::Movie::CreateString  src: PC_PDB_2019 (bound name)
-    void CreateString(class Value* value, const char* string);
-};
+class Movie;
 
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
 class Value {
@@ -2516,10 +2492,7 @@ public:
 // movie object at +8)
 class BSGFxDisplayObject : public BSGFxObject {
 public:
-    // How a display object is created inside its parent.  src: PC_PDB_2019 (struct name); size src: reasoned
-    struct DisplayObjectInit {
-        uint8_t pad00[0x110];
-    };
+    struct DisplayObjectInit;
 
     // BSGFxDisplayObject::BSGFxDisplayObject  src: PC_PDB_2019 (bound name)
     BSGFxDisplayObject(const Scaleform::GFx::Value& value);
@@ -2918,7 +2891,6 @@ namespace Scaleform { namespace GFx { class Value {}; } }
 class BSTValueEventSink_DirectionalHitIndicatorResultEvent { public: BSTValueEventSink_DirectionalHitIndicatorResultEvent(); char eventState[56]; };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    static void* operator new(size_t n) throw() { return MemoryManager::Instance().Allocate(n,0,false); }
     static void operator delete(void*);
     char componentState[184];
 };
@@ -2966,7 +2938,6 @@ namespace Scaleform { namespace GFx { class Value {}; } }
 class BSTValueEventSink_ExplosiveIndicatorResultEvent { public: BSTValueEventSink_ExplosiveIndicatorResultEvent(); char eventState[56]; };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    static void* operator new(size_t n) throw() { return MemoryManager::Instance().Allocate(n,0,false); }
     static void operator delete(void*);
     char componentState[184];
 };
@@ -3016,7 +2987,6 @@ struct LocationQueue { void* first; void** tail; void* entries[4]; unsigned coun
 };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    static void* operator new(size_t n) throw() { return MemoryManager::Instance().Allocate(n,0,false); }
     static void operator delete(void*);
     char componentState[184];
 };
@@ -3094,8 +3064,6 @@ private:
 
 class HUDComponentBase : public BSGFxShaderFXTarget {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
 protected:
     virtual bool ProcessHUDMessage(const HUDDataBase&);

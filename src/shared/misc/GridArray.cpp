@@ -1,6 +1,6 @@
 // Functions of shared/misc/GridArray in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
@@ -301,7 +301,7 @@ void* GridArray_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

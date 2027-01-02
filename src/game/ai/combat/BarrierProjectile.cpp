@@ -11,6 +11,7 @@
 #include "BSTEventSink.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -850,7 +851,7 @@ BSXFlags* BarrierProjectile_lambda_5aabf553_operator_call()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -870,7 +871,7 @@ BSXFlags* BarrierProjectile_lambda_5aabf553_helper_func_cdecl()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -1045,7 +1046,7 @@ void* Projectile_ImpactData_scalar_deleting_dtor(void* apArg1, int apArg2)
     Projectile_ImpactData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -427,17 +427,7 @@ namespace BSContainer {
 }
 
 namespace BSScript {
-    class Object {
-    public:
-        uint32_t uiFlags;
-        uint32_t pad04;
-        void* pType;
-        const char* sCurrentState;
-        void* pLockStructure;
-        uint64_t hHandle;
-        uint32_t uiRefCountAndHandleLock;
-        uint32_t pad2C;
-    };
+    class Object;
 }
 
 class GameVM {
@@ -551,17 +541,7 @@ namespace BSContainer {
 }
 
 namespace BSScript {
-    class Object {
-    public:
-        uint32_t uiFlags;
-        uint32_t pad04;
-        void* pType;
-        const char* sCurrentState;
-        void* pLockStructure;
-        uint64_t hHandle;
-        uint32_t uiRefCountAndHandleLock;
-        uint32_t pad2C;
-    };
+    class Object;
 }
 
 class GameVM {

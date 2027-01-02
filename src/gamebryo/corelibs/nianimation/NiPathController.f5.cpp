@@ -8,7 +8,7 @@
 #include "types/NiFloatData.h"
 #include "types/NiTimeController.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c40e20  gamebryo/corelibs/nianimation/NiPathController.cpp:57
 namespace ns_NiPathController_ReplacePathData {
@@ -78,8 +78,6 @@ class NiPosData : public NiObject
 {
 public:
     NiPosData() : m_uiNumKeys(0), m_pkKeys(0), m_eType(NiAnimationKey::NOINTERP), m_ucKeySize(0) {}
-
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
     void ReplaceAnim(NiPosKey* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType);
     NiPosKey* GetAnim(unsigned int& uiNumKeys, NiAnimationKey::KeyType& eType, unsigned char& ucSize) const

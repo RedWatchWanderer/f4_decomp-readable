@@ -6,7 +6,7 @@
 #include "shared/BSShader.h"
 #include "types/ID3D11Buffer.h"
 #include "enums/BSGraphics.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428bee80  bsshader/shaders/BSParticleShader.cpp:48
 uint64_t BSShader_ctor(uint64_t, uint64_t);
@@ -497,7 +497,7 @@ BSParticleShader* BSParticleShader_ScalarDeletingDestructor(BSParticleShader* ob
     BSShader_DeleteShaders(object);
     BSShader_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -280,9 +280,9 @@ private:
 namespace Render
 {
 
-struct HAL { };
-struct Renderer2D { };
-struct TextureManager { };
+class HAL;
+class Renderer2D;
+class TextureManager;
 typedef void* ThreadId;
 
 struct Interfaces
@@ -1034,7 +1034,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -1048,9 +1048,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -1270,10 +1267,6 @@ class ContextCaptureNotify : public ListNode<ContextCaptureNotify>
 };
 }}}
 namespace Scaleform { namespace Render {
-class DrawableImageContext : public RefCountBase<DrawableImageContext, Stat_Default_Mem>,
-                             public ContextCaptureNotify
-{
-};
 class DrawableImage : public Image, public ListNode<DrawableImage>
 {
     friend struct DICommand;

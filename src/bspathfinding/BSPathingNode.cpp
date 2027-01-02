@@ -14,6 +14,7 @@
 #include "types/BSPathingDoor.h"
 #include "types/BSPathingNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1424cac60  bspathfinding/BSPathingNode.cpp:33
 namespace ns_BSPathingNode_ctor {
@@ -130,7 +131,7 @@ BSPathingNode* BSPathingNode_ctor_BSPathingDoor(BSPathingNode* self, const BSPat
 {
     BSPathingLocation_ctor_2(reinterpret_cast<BSPathingLocation*>(self), &arLocation);
 
-    void* owner = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* owner = operator new(0x20);
     BSPathingDoor* created = owner ? MovementMessageActivateDoor_ctor(reinterpret_cast<BSPathingDoor*>(owner), aspDoor) : 0;
 
     self->spActionAtNode.object = created;
@@ -345,11 +346,6 @@ class BSPathingNode
 public:
     BSPathingNode* Copy() const;
 
-    static void* operator new(size_t aSize) throw()
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
     BSPathingLocation Location;
     BSTSmartPointer<MovementMessage> spActionAtNode;
     NiPoint3 Tangent;
@@ -471,7 +467,7 @@ void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
         {
             BSPathingLocation_SetLocation(this, markerLoc);
         }
-        void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+        void* memory = operator new(0 + 0x20);
         Object4* value7 = (Object4*)memory;
         if (memory != 0)
         {

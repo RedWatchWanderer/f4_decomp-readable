@@ -22,7 +22,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "layout/BSTArray_BSPathingGoal.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140793d20  shared/pathfinding/searches/PathingRequestFlyHover.cpp:33
 namespace ns_PathingRequestFlyHover_ctor_2 {
@@ -888,7 +888,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyHover(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -906,7 +906,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyHover(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -924,7 +924,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -948,7 +948,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyHover_BSPathin
 {
     object->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -962,7 +962,7 @@ void* BSPathingGoal_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -989,10 +989,6 @@ public:
 class Owner : public Base_PathingRequest_dtor
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* PathingRequestFlyHover_scalar_deleting_dtor(uint32_t flags);
 
@@ -1070,7 +1066,7 @@ PathingRequestFlyHover* BSTDerivedCreator<PathingRequestFlyHover, BSPathingReque
     const int initialized = 2;
 
     const size_t objectSize = 0x188;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return PathingRequestFlyHover_ctor(storage);
     }

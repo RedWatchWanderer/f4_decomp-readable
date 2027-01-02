@@ -22,6 +22,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <utility>
 #include <float.h>
 #include <stdint.h>
@@ -737,9 +738,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class TESBoundObject : public TESForm
-{
-};
+class TESBoundObject;
 
 // TESForm::GetFormByNumericID (static; the shared TESForm.h does not declare it)
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
@@ -1771,22 +1770,7 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
+    class IVirtualMachine;
 }
 
 
@@ -2035,22 +2019,7 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
+    class IVirtualMachine;
 }
 
 
@@ -2758,22 +2727,6 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
 }
 
 
@@ -3117,22 +3070,6 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
 }
 
 
@@ -4987,17 +4924,6 @@ namespace BSStringPool
 
 namespace BSScript
 {
-    class ErrorLogger
-    {
-    public:
-        enum Severity
-        {
-            kInfo = 0,
-            kWarning,
-            kError,
-            kFatal
-        };
-    };
 
     class ICachedErrorMessage
     {
@@ -5058,22 +4984,7 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
+    class IVirtualMachine;
 }
 
 
@@ -6022,29 +5933,6 @@ namespace BSScript
 class IVirtualMachine;
 }
 
-class TESForm
-{
-public:
-    virtual void vfn00();
-    virtual void vfn01();
-    virtual void vfn02();
-    virtual void vfn03();
-    virtual void vfn04();
-    virtual void vfn05();
-    virtual void vfn06();
-    virtual void vfn07();
-    virtual void vfn08();
-    virtual void vfn09();
-    virtual void vfn10();
-    virtual void vfn11();
-    virtual void vfn12();
-    virtual bool AddChange(uint32_t auiFlags);
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
 class BGSInventoryList;
 class TESObjectREFR : public TESForm
 {
@@ -6913,15 +6801,6 @@ public:
     T* pPtr;
 };
 
-class TESObjectREFR
-{
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
-
 namespace BSScript
 {
     class IVirtualMachine : public BSIntrusiveRefCounted
@@ -6947,11 +6826,6 @@ namespace GameScript
         virtual ~DelayFunctor();
 
         DelayFunctor(uint32_t auiStackID) : uiStackID(auiStackID) {}
-
-        static void* operator new(size_t aSize)
-        {
-            return MemoryManager::Instance().Allocate(aSize, 0, false);
-        }
 
         static void operator delete(void* apPtr)
         {
@@ -7366,14 +7240,6 @@ public:
 class TESFileArray;
 
 
-// src: PC_PDB_2019 (OBJ_REFR)
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
-
 class TESObjectCELL;
 
 
@@ -7699,12 +7565,6 @@ class TESFileArray;
 
 // src: PC_PDB_2019 (OBJ_REFR)
 class TESBoundObject;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 class TESObjectCELL;
 
@@ -8787,15 +8647,6 @@ public:
 
 typedef BSTObjectArena<const BGSKeyword*, BSTObjectArenaScrapAlloc, 32> KeywordArena;
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
-
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {
@@ -8940,13 +8791,7 @@ public:
 
 namespace GameScript
 {
-// src: PC_PDB_2019 (GameScript::RefrOrInventoryObj)
-struct RefrOrInventoryObj
-{
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    unsigned short usUniqueID;
-};
+class RefrOrInventoryObj;
 } // namespace GameScript
 
 
@@ -10644,7 +10489,7 @@ public:
     {
         T* pBuffer = pString;
         if (pBuffer)
-            MemoryManager::Instance().Deallocate(pBuffer, false);
+            operator delete[](pBuffer);
     }
     bool Set(const T* apString, unsigned __int64 auiLength);   // 0x140044040
     unsigned short GetLength() const { return sLen; }
@@ -11569,73 +11414,7 @@ public:
     };
 };
 
-class IVirtualMachine
-{
-public:
-    virtual void Slot00();
-    virtual void SetLoader();
-    virtual void SetLinkedCallback();
-    virtual void Update();
-    virtual void UpdateTasklets();
-    virtual void SetOverstressed();
-    virtual void IsCompletelyFrozen();
-    virtual void RegisterObjectType();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void GetTypeIDForScriptObject();
-    virtual void GetScriptObjectsWithATypeID();
-    virtual void GetParentNativeType();
-    virtual void TypeIsValid();
-    virtual void ReloadType();
-    virtual void TasksToJobs();
-    virtual void CalculateFullReloadList();
-    virtual void GetScriptStructType();
-    virtual void GetScriptStructTypeNoLoad();
-    virtual void GetChildStructTypes();
-    virtual void SlotB0();
-    virtual void SlotB8();
-    virtual void CreateStruct();
-    virtual void SlotC8();
-    virtual void SlotD0();
-    virtual void BindNativeMethod();
-    virtual void SlotE0();
-    virtual void SlotE8();
-    virtual void ForEachBoundObject();
-    virtual void FindBoundObject();
-    virtual void MoveBoundObjects();
-    virtual void ResetAllBoundObjects();
-    virtual void CastObject();
-    virtual void SetPropertyValue();
-    virtual void GetPropertyValue();
-    virtual void Slot128();
-    virtual void Slot130();
-    virtual void HandleImplementsEvent();
-    virtual void AddEventRelay();
-    virtual void RemoveEventRelay();
-    virtual void RemoveAllEventRelays();
-    virtual void SendEvent();
-    virtual void DispatchStaticCall();
-    virtual void Slot168();
-    virtual void Slot170();
-    virtual void DispatchUnboundMethodCall();
-    virtual void IsWaitingOnLatent();
-    virtual void ReturnFromLatent();
-    virtual void GetErrorLogger();
-    virtual void Slot198();
-    virtual void Slot1A0();
-    virtual void Slot1A8();
-    virtual void Slot1B0();
-    virtual void GetSavePatcherInterface();
-    virtual void RegisterForLogEvent();
-    virtual void UnregisterForLogEvent();
-    virtual void RegisterForStatsEvent();
-    virtual void UnregisterForStatsEvent();
-    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
-
-    template <class T> void PostErrorToLogger(const T& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity) const;
-};
+class IVirtualMachine;
 } // namespace BSScript
 
 // src: PC_PDB_2019 (IAnimationGraphManagerHolder)
@@ -11674,12 +11453,6 @@ public:
     char pad050[0xba];
     unsigned char eModelState;
 };
-
-class Actor : public TESObjectREFR
-{
-};
-
-
 
 // src: PC_PDB_2019 (BSStringT)
 template <class T, unsigned int N, class Policy> class BSStringT
@@ -11826,7 +11599,6 @@ public:
 class BSTerrainEffect
 {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     BSTerrainEffect();
@@ -11982,12 +11754,6 @@ void mem_ObjectReference_PlayTerrainEffect(BSScript::IVirtualMachine* apVM, unsi
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_GameScript_mem_ObjectReference_ProcessTrapHit {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x14140ca00 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -12980,9 +12746,7 @@ struct TESObjectREFR {
     ExtraDataList* spExtraList;
 };
 
-struct IVirtualMachine {
-    uint64_t unk00;
-};
+struct IVirtualMachine;
 
 extern bool BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager* self, const DependentManagerPtr& other);
 extern void ExtraDataList_RemoveScriptedAnimDependentRefr(ExtraDataList* self, TESObjectREFR& refr);
@@ -13315,7 +13079,7 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& a_lock) { a_lock.UnlockRead(); }
 };
 
-class TESBoundObject {};
+class TESBoundObject;
 
 class BaseExtraList {
 public:
@@ -13335,7 +13099,7 @@ public:
 
 namespace BGSMod {
 namespace Attachment {
-class Mod {};
+class Mod;
 }
 }
 
@@ -15058,8 +14822,6 @@ public:
 class BSExtraData
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* pVTable;
     BSExtraData* pNext;
@@ -16804,235 +16566,235 @@ void BindTESObjectREFRToScript(const BSTSmartPointer<IVirtualMachine>& apVM)
 
 
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_ctor(storage, "Activate", "ObjectReference", GameScript_mem_ObjectReference_Activate, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_bool_TESObjectREFR_ctor(storage, "AddDependentAnimatedObjectReference", "ObjectReference", GameScript_mem_ObjectReference_AddDependentAnimatedObjectReference, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction3<TESObjectREFR, void, GameScript::FormOrInventoryObj, unsigned, bool>(BSScript_NativeFunction3_ctor_FormOrInventoryObj, "AddItem", "ObjectReference", GameScript_latentMem_ObjectReference_AddItem, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction3<TESObjectREFR, void, GameScript::FormOrInventoryObj, unsigned, bool>(BSScript_NativeFunction3_ctor_FormOrInventoryObj, "AddItem", "ObjectReference", GameScript_latentMem_ObjectReference_AddItem, apVM));
     apVM->SetCallableFromTasklets("ObjectReference", "AddItem", true);
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_ctor_GameScript_RefrOrInventoryObj_BGSKeyword(storage, "AddKeyword", "ObjectReference", GameScript_mem_ObjectReference_AddKeyword, apVM) : 0);
     }
     apVM->SetCallableFromTasklets("ObjectReference", "AddKeyword", true);
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_ctor_GameScript_TESForm(storage, "AddTextReplacementData", "ObjectReference", GameScript_mem_ObjectReference_AddTextReplacementData, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction1<TESObjectREFR, void, bool>("AddToMap", "ObjectReference", GameScript_mem_ObjectReference_AddToMap, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction1<TESObjectREFR, void, bool>("AddToMap", "ObjectReference", GameScript_mem_ObjectReference_AddToMap, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction6_ctor_TESObjectREFR_BSFixedString_float_BGSTESObjectREFRBindings_2(storage, "ApplyConveyorBelt", "ObjectReference", GameScript_mem_ObjectReference_ApplyConveyorBelt, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction4<TESObjectREFR, void, float, float, float, float>(BSScript_NativeFunction4_TESObjectREFR_bool_float_float_float_float_ctor, "ApplyHavokImpulse", "ObjectReference", GameScript_latentMem_ObjectReference_ApplyHavokImpulse, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction4<TESObjectREFR, void, float, float, float, float>(BSScript_NativeFunction4_TESObjectREFR_bool_float_float_float_float_ctor, "ApplyHavokImpulse", "ObjectReference", GameScript_latentMem_ObjectReference_ApplyHavokImpulse, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction6_ctor_TESObjectREFR_BSFixedString_float_BGSTESObjectREFRBindings(storage, "ApplyFanMotor", "ObjectReference", GameScript_mem_ObjectReference_ApplyFanMotor, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, bool>("IsFanMotorOn", "ObjectReference", GameScript_mem_ObjectReference_IsFanMotorOn, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction1<TESObjectREFR, void, bool>("FanMotorOn", "ObjectReference", GameScript_mem_ObjectReference_FanMotorOn, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, bool>("IsFanMotorOn", "ObjectReference", GameScript_mem_ObjectReference_IsFanMotorOn, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction1<TESObjectREFR, void, bool>("FanMotorOn", "ObjectReference", GameScript_mem_ObjectReference_FanMotorOn, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_ctor_GameScript_BGSMod_Attachment_Mod(storage, "AttachMod", "ObjectReference", GameScript_mem_ObjectReference_AttachMod, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_ctor_TESObjectREFR_bool(storage, "AttachModToInventoryItem", "ObjectReference", GameScript_mem_ObjectReference_AttachModToInventoryItem, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_void_TESObjectREFR_ctor(storage, "AttachTo", "ObjectReference", GameScript_mem_ObjectReference_AttachTo, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction2<TESObjectREFR, void, bool, bool>("BlockActivation", "ObjectReference", GameScript_mem_ObjectReference_BlockActivation, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction1<TESObjectREFR, unsigned, unsigned>("CalculateEncounterLevel", "ObjectReference", GameScript_mem_ObjectReference_CalculateEncounterLevel, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, bool>("CanFastTravelToMarker", "ObjectReference", GameScript_mem_ObjectReference_CanFastTravelToMarker, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, bool>("CanProduceForWorkshop", "ObjectReference", GameScript_mem_ObjectReference_CanProduceForWorkshop, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction2<TESObjectREFR, void, bool, bool>("BlockActivation", "ObjectReference", GameScript_mem_ObjectReference_BlockActivation, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction1<TESObjectREFR, unsigned, unsigned>("CalculateEncounterLevel", "ObjectReference", GameScript_mem_ObjectReference_CalculateEncounterLevel, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, bool>("CanFastTravelToMarker", "ObjectReference", GameScript_mem_ObjectReference_CanFastTravelToMarker, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, bool>("CanProduceForWorkshop", "ObjectReference", GameScript_mem_ObjectReference_CanProduceForWorkshop, apVM));
     apVM->SetCallableFromTasklets("ObjectReference", "CanProduceForWorkshop", true);
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction0<TESObjectREFR, void>("ClearDestruction", "ObjectReference", GameScript_latentMem_ObjectReference_ClearDestruction, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction0<TESObjectREFR, void>("ClearDestruction", "ObjectReference", GameScript_latentMem_ObjectReference_ClearDestruction, apVM));
     apVM->SetCallableFromTasklets("ObjectReference", "ClearDestruction", true);
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, void>("ClearFromOldLocations", "ObjectReference", GameScript_mem_ObjectReference_ClearFromOldLocations, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction1<TESObjectREFR, void, bool>("ConveyorBeltOn", "ObjectReference", GameScript_mem_ObjectReference_ConveyorBeltOn, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, void>("ClearFromOldLocations", "ObjectReference", GameScript_mem_ObjectReference_ClearFromOldLocations, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction1<TESObjectREFR, void, bool>("ConveyorBeltOn", "ObjectReference", GameScript_mem_ObjectReference_ConveyorBeltOn, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_TESObjectREFR_int_BGSKeyword_BGSKeyword_ctor(storage, "CountActorsLinkedToMe", "ObjectReference", GameScript_mem_ObjectReference_CountActorsLinkedToMe, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_ctor_TESObjectREFR_BGSKeyword_BGSTESObjectREFRBindings(storage, "CountLinkedRefChain", "ObjectReference", GameScript_mem_ObjectReference_CountLinkedRefChain, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_TESObjectREFR_int_BGSKeyword_BGSKeyword_ctor(storage, "CountRefsLinkedToMe", "ObjectReference", GameScript_mem_ObjectReference_CountRefsLinkedToMe, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_TESObjectREFR_void_Actor_unsigned_int_ctor(storage, "CreateDetectionEvent", "ObjectReference", GameScript_mem_ObjectReference_CreateDetectionEvent, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction1<TESObjectREFR, void, float>("DamageObject", "ObjectReference", GameScript_latentMem_ObjectReference_DamageObject, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction1<TESObjectREFR, void, float>("DamageObject", "ObjectReference", GameScript_latentMem_ObjectReference_DamageObject, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_TESObjectREFR_void_ActorValueInfo_float_ctor(storage, "DamageValue", "ObjectReference", GameScript_mem_ObjectReference_DamageValue, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction0<TESObjectREFR, void>("Delete", "ObjectReference", GameScript_latentMem_ObjectReference_Delete, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction1<TESObjectREFR, void, bool>("Disable", "ObjectReference", GameScript_latentMem_ObjectReference_Disable, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction0<TESObjectREFR, void>("Delete", "ObjectReference", GameScript_latentMem_ObjectReference_Delete, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction1<TESObjectREFR, void, bool>("Disable", "ObjectReference", GameScript_latentMem_ObjectReference_Disable, apVM));
     apVM->SetCallableFromTasklets("ObjectReference", "Disable", true);
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_TESObjectREFR_void_BGSKeyword_bool_ctor(storage, "DisableLinkChain", "ObjectReference", GameScript_mem_ObjectReference_DisableLinkChain, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_void_bool_ctor(storage, "DisableNoWait", "ObjectReference", GameScript_mem_ObjectReference_DisableNoWait, apVM) : 0);
     }
     apVM->SetCallableFromTasklets("ObjectReference", "DisableNoWait", true);
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction1<GameScript::RefrOrInventoryObj, void, bool>(BSScript_NativeFunction1_GameScript_RefrOrInventoryObj_bool_bool_ctor, "Drop", "ObjectReference", GameScript_latentMem_ObjectReference_Drop, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction1<GameScript::RefrOrInventoryObj, void, bool>(BSScript_NativeFunction1_GameScript_RefrOrInventoryObj_bool_bool_ctor, "Drop", "ObjectReference", GameScript_latentMem_ObjectReference_Drop, apVM));
     apVM->SetCallableFromTasklets("ObjectReference", "Drop", true);
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeLatentFunction1_TESObjectREFR_TESObjectREFR_bool_ctor(storage, "DropFirstObject", "ObjectReference", GameScript_latentMem_ObjectReference_DropFirstObject, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeLatentFunction2_ctor(storage, "DropObject", "ObjectReference", GameScript_latentMem_ObjectReference_DropObject, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction1<TESObjectREFR, void, bool>(BSScript_NativeFunction1_TESObjectREFR_bool_bool_ctor, "Enable", "ObjectReference", GameScript_latentMem_ObjectReference_Enable, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction1<TESObjectREFR, void, bool>(BSScript_NativeFunction1_TESObjectREFR_bool_bool_ctor, "Enable", "ObjectReference", GameScript_latentMem_ObjectReference_Enable, apVM));
     apVM->SetCallableFromTasklets("ObjectReference", "Enable", true);
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_void_bool_ctor(storage, "EnableFastTravel", "ObjectReference", GameScript_mem_ObjectReference_EnableFastTravel, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_TESObjectREFR_void_BGSKeyword_bool_ctor(storage, "EnableLinkChain", "ObjectReference", GameScript_mem_ObjectReference_EnableLinkChain, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_void_bool_ctor(storage, "EnableNoWait", "ObjectReference", GameScript_mem_ObjectReference_EnableNoWait, apVM) : 0);
     }
     apVM->SetCallableFromTasklets("ObjectReference", "EnableNoWait", true);
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_ctor_TESForm_float(storage, "FindAllReferencesOfType", "ObjectReference", GameScript_mem_ObjectReference_FindAllReferencesOfType, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_ctor_TESForm_float(storage, "FindAllReferencesWithKeyword", "ObjectReference", GameScript_mem_ObjectReference_FindAllReferencesWithKeyword, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction0<TESObjectREFR, void>("ForceAddRagdollToWorld", "ObjectReference", GameScript_latentMem_ObjectReference_ForceAddRagdollToWorld, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeLatentFunction0<TESObjectREFR, void>("ForceRemoveRagdollFromWorld", "ObjectReference", GameScript_latentMem_ObjectReference_ForceRemoveRagdollFromWorld, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction0<TESObjectREFR, void>("ForceAddRagdollToWorld", "ObjectReference", GameScript_latentMem_ObjectReference_ForceAddRagdollToWorld, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeLatentFunction0<TESObjectREFR, void>("ForceRemoveRagdollFromWorld", "ObjectReference", GameScript_latentMem_ObjectReference_ForceRemoveRagdollFromWorld, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_ctor(storage, "GetActorOwner", "ObjectReference", GameScript_mem_ObjectReference_GetActorOwner, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_ctor(storage, "GetActorRefOwner", "ObjectReference", GameScript_mem_ObjectReference_GetActorRefOwner, apVM) : 0);
     }
     apVM->SetCallableFromTasklets("ObjectReference", "GetActorRefOwner", true);
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_ctor_Actor_BGSKeyword(storage, "GetActorsLinkedToMe", "ObjectReference", GameScript_mem_ObjectReference_GetActorsLinkedToMe, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, float>("GetAngleX", "ObjectReference", GameScript_mem_ObjectReference_GetAngleX, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, float>("GetAngleY", "ObjectReference", GameScript_mem_ObjectReference_GetAngleY, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, float>("GetAngleZ", "ObjectReference", GameScript_mem_ObjectReference_GetAngleZ, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, float>("GetAngleX", "ObjectReference", GameScript_mem_ObjectReference_GetAngleX, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, float>("GetAngleY", "ObjectReference", GameScript_mem_ObjectReference_GetAngleY, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, float>("GetAngleZ", "ObjectReference", GameScript_mem_ObjectReference_GetAngleZ, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_bool_BSFixedString_ctor(storage, "GetAnimationVariableBool", "ObjectReference", GameScript_mem_ObjectReference_GetAnimationVariableBool, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_int_BSFixedString_ctor(storage, "GetAnimationVariableInt", "ObjectReference", GameScript_mem_ObjectReference_GetAnimationVariableInt, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_float_BSFixedString_ctor(storage, "GetAnimationVariableFloat", "ObjectReference", GameScript_mem_ObjectReference_GetAnimationVariableFloat, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_ctor(storage, "GetBaseObject", "ObjectReference", GameScript_mem_ObjectReference_GetBaseObject, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_float_ActorValueInfo_ctor(storage, "GetBaseValue", "ObjectReference", GameScript_mem_ObjectReference_GetBaseValue, apVM) : 0);
     }
     apVM->SetCallableFromTasklets("ObjectReference", "GetBaseValue", true);
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, int>("GetCurrentDestructionStage", "ObjectReference", GameScript_mem_ObjectReference_GetCurrentDestructionStage, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, int>("GetCurrentDestructionStage", "ObjectReference", GameScript_mem_ObjectReference_GetCurrentDestructionStage, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_TESObjectREFR_BGSLocation_ctor(storage, "GetCurrentLocation", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetCurrentLocation_ObjectReference_GetCurrentLocation, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_TESObjectREFR_BGSScene_ctor(storage, "GetCurrentScene", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetCurrentScene_ObjectReference_GetCurrentScene, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_float_TESObjectREFR_ctor(storage, "GetDistance", "ObjectReference", GameScript_mem_ObjectReference_GetDistance, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_TESObjectREFR_BGSLocation_ctor(storage, "GetEditorLocation", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_ObjectReference_GetEditorLocation, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_TESObjectREFR_BGSEncounterZone_ctor(storage, "GetEncounterZone", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_ObjectReference_GetEncounterZone, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESFaction_ctor(storage, "GetFactionOwner", "ObjectReference", GameScript_mem_ObjectReference_GetFactionOwner, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_float_TESObjectREFR_ctor(storage, "GetHeadingAngle", "ObjectReference", GameScript_mem_ObjectReference_GetHeadingAngle, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, float>("GetHeight", "ObjectReference", GameScript_mem_ObjectReference_GetHeight, apVM));
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, int>("GetInventoryValue", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetInventoryValue_ObjectReference_GetInventoryValue, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, float>("GetHeight", "ObjectReference", GameScript_mem_ObjectReference_GetHeight, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, int>("GetInventoryValue", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetInventoryValue_ObjectReference_GetInventoryValue, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_unsigned_int_TESForm_ctor(storage, "GetItemCount", "ObjectReference", GameScript_mem_ObjectReference_GetItemCount, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_unsigned_int_TESForm_ctor(storage, "GetComponentCount", "ObjectReference", GameScript_mem_ObjectReference_GetComponentCount, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_ctor_GameScript(storage, "GetContainer", "ObjectReference", GameScript_mem_ObjectReference_GetContainer, apVM) : 0);
     }
     apVM->SetCallableFromTasklets("ObjectReference", "GetContainer", true);
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, float>("GetItemHealthPercent", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetItemHealthPercent_ObjectReference_GetIte, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, float>("GetItemHealthPercent", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetItemHealthPercent_ObjectReference_GetIte, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_TESObjectREFR_TESKey_ctor(storage, "GetKey", "ObjectReference", GameScript_mem_ObjectReference_GetKey, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, float>("GetLength", "ObjectReference", GameScript_mem_ObjectReference_GetLength, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, float>("GetLength", "ObjectReference", GameScript_mem_ObjectReference_GetLength, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_TESObjectREFR_TESObjectREFR_BGSKeyword_ctor(storage, "GetLinkedRef", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetLinkedRef_ObjectReference_GetLinkedRef, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_ctor_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings(storage, "GetLinkedRefChain", "ObjectReference", GameScript_mem_ObjectReference_GetLinkedRefChain, apVM) : 0);
     }
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction1_ctor_ArrayWrapper_BGSKeyword(storage, "GetLinkedRefChildren", "ObjectReference", GameScript_mem_ObjectReference_GetLinkedRefChildren, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, int>("GetLockLevel", "ObjectReference", GameScript_mem_ObjectReference_GetLockLevel, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, int>("GetLockLevel", "ObjectReference", GameScript_mem_ObjectReference_GetLockLevel, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_ctor_ArrayWrapper(storage, "GetLocRefTypes", "ObjectReference", GameScript_mem_ObjectReference_GetLocRefTypes, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, float>("GetMass", "ObjectReference", GameScript_mem_ObjectReference_GetMass, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, float>("GetMass", "ObjectReference", GameScript_mem_ObjectReference_GetMass, apVM));
     {
-        void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* storage = operator new(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction2_ctor_TESObjectREFR_BGSKeyword_BGSTESObjectREFRBindings_2(storage, "GetNthLinkedRef", "ObjectReference", GameScript_mem_ObjectReference_GetNthLinkedRef, apVM) : 0);
     }
-    apVM->BindNativeMethod(new (MemoryManager::Instance().Allocate(0x58, 0, false)) NativeFunction0<TESObjectREFR, unsigned>("GetOpenState", "ObjectReference", GameScript_mem_ObjectReference_GetOpenState, apVM));
+    apVM->BindNativeMethod(new (operator new(0x58)) NativeFunction0<TESObjectREFR, unsigned>("GetOpenState", "ObjectReference", GameScript_mem_ObjectReference_GetOpenState, apVM));
     {
         void* storage = AllocateFromInstance(0x58);
         apVM->BindNativeMethod(storage ? BSScript_NativeFunction0_TESObjectREFR_TESObjectCELL_ctor(storage, "GetParentCell", "ObjectReference", GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetParentCell_ObjectReference_GetParentCell, apVM) : 0);
@@ -17841,7 +17603,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -17969,7 +17731,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -18097,7 +17859,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -18225,7 +17987,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -18353,7 +18115,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -18481,7 +18243,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -18609,7 +18371,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -18737,7 +18499,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -18865,7 +18627,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -18993,7 +18755,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -21150,9 +20912,7 @@ public:
 class TESBoundObject;
 
 
-class TESBoundObject
-{
-};
+class TESBoundObject;
 
 class TESForm
 {
@@ -21598,9 +21358,7 @@ public:
 class TESBoundObject;
 
 
-class TESBoundObject
-{
-};
+class TESBoundObject;
 
 class TESForm
 {
@@ -21930,11 +21688,6 @@ class Array : public BSIntrusiveRefCounted {
 public:
     ~Array();
 
-    static void operator delete(void* apPtr)
-    {
-        MemoryManager::Instance().Deallocate(apPtr, false);
-    }
-
     TypeInfo ElementType;
     BSSpinLock ElementsLock;
     BSTArray<Variable, BSTArrayHeapAllocator> ElementsA;
@@ -22219,11 +21972,6 @@ private:
 class Array : public BSIntrusiveRefCounted {
 public:
     ~Array();
-
-    static void operator delete(void* apPtr)
-    {
-        MemoryManager::Instance().Deallocate(apPtr, false);
-    }
 
     TypeInfo ElementType;
     BSSpinLock ElementsLock;
@@ -22511,11 +22259,6 @@ private:
 class Array : public BSIntrusiveRefCounted {
 public:
     ~Array();
-
-    static void operator delete(void* apPtr)
-    {
-        MemoryManager::Instance().Deallocate(apPtr, false);
-    }
 
     TypeInfo ElementType;
     BSSpinLock ElementsLock;
@@ -22899,27 +22642,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
 class RefrOrInventoryObj {};
@@ -23167,31 +22889,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -23446,16 +23146,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -23768,15 +23458,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -24038,16 +23719,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -24309,30 +23980,8 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -24686,15 +24335,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
@@ -24957,31 +24597,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -25385,30 +25003,8 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -25764,15 +25360,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -26088,27 +25675,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
 class RefrOrInventoryObj {};
@@ -26411,16 +25977,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -26791,16 +26347,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -27115,15 +26661,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -27387,15 +26924,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
@@ -27660,15 +27188,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -27932,15 +27451,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -28360,30 +27870,8 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -28629,16 +28117,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -28899,15 +28377,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
@@ -29171,31 +28640,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -29496,15 +28943,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -29768,15 +29206,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -30038,16 +29467,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -30307,16 +29726,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -30576,30 +29985,8 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -30845,31 +30232,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -31115,30 +30480,8 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -31384,16 +30727,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -31653,16 +30986,7 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -31925,16 +31249,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -32196,31 +31510,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -32467,31 +31759,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -32739,15 +32009,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -33009,15 +32270,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -33281,30 +32533,8 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -33551,31 +32781,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -33824,15 +33032,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
@@ -34099,16 +33298,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
@@ -34486,31 +33675,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -34761,16 +33928,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -35144,11 +34301,6 @@ namespace BSScript
             uint64_t raw;
             uint32_t type;
         };
-    };
-
-    struct VM
-    {
-        virtual void slot0();
     };
 
     TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* self, ObjectTypeInfoPtr* typeInfo, bool flag) throw();
@@ -36251,12 +35403,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -36698,12 +35844,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -37148,12 +36288,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -37594,12 +36728,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -38044,12 +37172,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -38492,12 +37614,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -38938,12 +38054,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -39389,12 +38499,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -39835,12 +38939,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -40285,12 +39383,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -40733,12 +39825,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -41179,12 +40265,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -41630,12 +40710,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -42078,12 +41152,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -42818,12 +41886,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -43267,12 +42329,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -43791,12 +42847,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -44313,12 +43363,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -44763,12 +43807,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -45209,12 +44247,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -45659,12 +44691,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -46105,12 +45131,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -46629,12 +45649,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -47075,12 +46089,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -47525,12 +46533,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -47971,12 +46973,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -48421,12 +47417,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -48867,12 +47857,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -49317,12 +48301,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -49763,12 +48741,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -50213,12 +49185,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -50659,12 +49625,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -51111,12 +50071,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -51547,12 +50501,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -51997,12 +50945,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -52443,12 +51385,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -52893,12 +51829,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -53339,12 +52269,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -53791,12 +52715,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -54237,12 +53155,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -54687,12 +53599,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -55133,12 +54039,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -55585,12 +54485,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -56033,12 +54927,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -56479,12 +55367,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -56931,12 +55813,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -57381,12 +56257,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -57827,12 +56697,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -58277,12 +57141,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -58715,12 +57573,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -59163,12 +58015,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -60509,12 +59355,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -60959,12 +59799,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -61407,12 +60241,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {

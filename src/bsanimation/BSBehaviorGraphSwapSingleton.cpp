@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -187,7 +188,7 @@ void BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_ReleaseAllSubGra
     if (array)
     {
         DestroyManagedArray(array);
-        MemoryManager::Instance().Deallocate(array, false);
+        operator delete(array);
     }
     arAnimationGraph.pSwapData = 0;
 }
@@ -971,9 +972,7 @@ struct SwapEntry
     uint8_t pad42[6];
 };
 
-struct BShkbAnimationGraph
-{
-};
+class BShkbAnimationGraph;
 
 struct SwapArray : BSTArray<SwapEntry, BSTArrayHeapAllocator>
 {
@@ -1259,7 +1258,7 @@ struct hkbStateMachine
 struct Object2
 {
     uint8_t pad0[0x68];
-    int32_t m68;
+    int32_t m_stateId;
 };
 
 struct Object3
@@ -1269,7 +1268,7 @@ struct Object3
 
 struct Object4
 {
-    void* m0;
+    void* pBuffer;
     uint8_t pad8[0x8];
     unsigned int iSize;
 };
@@ -1293,7 +1292,7 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
             do
             {
                 Object2* sub = (Object2*)(*(void**)((uint8_t*)apStateMachineCloneC->m_states_m_data + cur2));
-                value6 = sub->m68;
+                value6 = sub->m_stateId;
                 if (value6 > 0)
                 {
                     int value4 = value6;
@@ -1316,8 +1315,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
         {
             do
             {
-                Object5* sub2 = (Object5*)(((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]);
-                if ((((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]) != 0 && sub2->mc0)
+                Object5* sub2 = (Object5*)(((void**)arSubA->pBuffer)[((unsigned __int64)cur3) * 9 + 1]);
+                if ((((void**)arSubA->pBuffer)[((unsigned __int64)cur3) * 9 + 1]) != 0 && sub2->mc0)
                 {
                     Object3* result2 = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(arIndexLookupA);
                     if (result2 != 0)
@@ -3990,7 +3989,7 @@ void* BSTTuple_hkbBehaviorGraph_SymbolMapCollection_scalar_deleting_dtor(void* a
     SymbolMapCollection_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4005,7 +4004,7 @@ void* CleanupQueue_scalar_deleting_dtor_GlobalTransitionDataQueuePolicy(void* ap
     CleanupQueue_dtor_GlobalTransitionDataQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4056,7 +4055,7 @@ BSBehaviorGraphSwapSingleton* BSBehaviorGraphSwapSingleton_ScalarDeletingDestruc
     IBehaviorGraphSymbolSwapSingleton_dtor(&object->vtableIBehaviorGraphSymbolSwapSingleton);
     IBehaviorGraphSwapSingleton_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4071,7 +4070,7 @@ void* BShkbAnimationGraphSwapData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BShkbAnimationGraphSwapData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4084,7 +4083,7 @@ struct BehaviorGraphSwapData;
 struct BehaviorGraphSwapData
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char SymbolMapA; // +0x10
     uint8_t pad11[0x2f];
     unsigned char ucUseCount; // +0x40
     unsigned char bWaitingForRemove; // +0x41
@@ -4100,7 +4099,7 @@ BehaviorGraphSwapData* BehaviorGraphSwapData_scalar_deleting_dtor(BehaviorGraphS
     {
         BSSubBehaviorGraphSingleton_RemoveSubGraph(BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton, apArg1);
     }
-    BSTArray_dtor_hkbBehaviorGraph(&apArg1->m10);
+    BSTArray_dtor_hkbBehaviorGraph(&apArg1->SymbolMapA);
     if ((apArg2 & 1) != 0)
     {
         MemoryManager::Instance().Deallocate(apArg1, false);
@@ -4145,7 +4144,7 @@ void* IBehaviorGraphSwapSingleton_scalar_deleting_dtor(void* apArg1, int apArg2)
     IBehaviorGraphSwapSingleton_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4159,7 +4158,7 @@ void* IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor(void* apArg1, int a
     IBehaviorGraphSymbolSwapSingleton_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -106,7 +106,7 @@ struct hknpHybridBroadPhase
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -125,7 +125,7 @@ void* hknpHybridBroadPhase_buildTaskGraph(hknpHybridBroadPhase* apArg1, void* ap
     if (apArg1->m_taskContext == 0)
     {
         Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, world, simulationContext);
-        void* memory = result->m58->blockAlloc(0x100);
+        void* memory = result->m_heap->blockAlloc(0x100);
         void* value4 = memory;
         if (memory != 0)
         {
@@ -255,7 +255,7 @@ template <class T>
 class hkBlockStream
 {
 public:
-    class Writer { };
+    class Writer;
 };
 
 // The simulation context; only the world pointer is needed here.

@@ -11,6 +11,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "TESObjectREFR.h"
 #include "BSScrapArray.h"
@@ -232,7 +233,6 @@ extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIt
 namespace ns_FindObjectIterator_ctor_TESBoundObject {
 // plain data here: this function runs the constructors or destructors itself
 struct BSTArrayBase { uint32_t size; };
-class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 
 class TESForm {
 public:
@@ -445,11 +445,6 @@ struct Membere0
 };
 
 
-struct LoadedReferenceMap
-{
-	char data[0x38];
-};
-
 struct Member188
 {
 	char data[0x38];
@@ -528,7 +523,7 @@ void BGSLoadedReferenceCollection_Destroy()
     void* value = pLoadedReferenceCollection;
     if (value != 0) {
         BGSLoadedReferenceCollection_dtor(value);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
     }
     pLoadedReferenceCollection = 0;
 }
@@ -1591,6 +1586,23 @@ void BGSInventoryList::BGSInventoryList_ForEach_FindObjectIterator(void* arFunct
 
 // @f4 0x14037b810  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_c66ea436 {
+struct BGSInventoryItem
+{
+    void* pObject; // +0x0
+};
+
+struct TESBoundObject
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
+struct FindObjectIterator
+{
+    char pad0[0x8];
+    void* pObject; // +0x8
+};
+
 extern "C" bool BGSInventoryItem_CanBePickedUp(void*);
 extern "C" void BGSInventoryItem_ForEachStack_lambda_abbeec9d(void*, void*);
 
@@ -1637,9 +1649,9 @@ extern "C" unsigned int TESContainer_ForEachContainerObject_lambda_c66ea436(TESC
         void* other = arFunc->arFunctor;
         if (!BGSInventoryItem_CanBePickedUp(inv))
             continue;
-        void* cmp = *(void**)((char*)other + 8);
-        void* key = *(void**)inv;
-        if (!((signed char)(cmp ? key == cmp : *(unsigned char*)((char*)key + 0x1a) == *(unsigned int*)other)))
+        void* cmp = reinterpret_cast<FindObjectIterator*>(other)->pObject;
+        void* key = reinterpret_cast<BGSInventoryItem*>(inv)->pObject;
+        if (!((signed char)(cmp ? key == cmp : reinterpret_cast<TESBoundObject*>(key)->cFormType == *(unsigned int*)other)))
             continue;
         char flag = 0;
         CallArg arg = { &flag, other, inv };
@@ -1856,11 +1868,6 @@ struct BSPointerHandle_TESObjectREFR {
 struct Item {
     char pad[0x18];
     void* field18;
-};
-
-struct Node {
-    Item* item;   // 0x00 (unused here)
-    Node* next;
 };
 
 void* ExtraDataList_GetInstanceData(void* field) throw();
@@ -2097,7 +2104,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2113,7 +2120,7 @@ void* BGSLoadedReferenceCollection_scalar_deleting_dtor(void* object, uint32_t f
     BGSLoadedReferenceCollection_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2141,7 +2148,7 @@ extern "C" ObjectData* FindObjectIterator_ObjectData_scalar_deleting_dtor(Object
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

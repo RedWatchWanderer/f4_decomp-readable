@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSLoadFormData.h"
@@ -30,19 +31,13 @@ private:
 };
 
 
-// Releases a block that came from the general heap.
-inline void BSFree(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
-
 // Plain heap buffer owned by a save or load object.
 class BGSSaveLoadBuffer
 {
 public:
     void Free()
     {
-        BSFree(pBuffer);
+        operator delete[](pBuffer);
         pBuffer = 0;
     }
 

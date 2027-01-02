@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "BSSimpleList.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
@@ -129,7 +129,7 @@ inline void ReleaseActorLink(BSSimpleList_BSPointerHandle_Actor_BSUntypedPointer
     if (link)
     {
         link->~BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5();
-        MemoryManager::Instance().Deallocate(link, false);
+        operator delete(link);
     }
 }
 
@@ -243,10 +243,6 @@ public:
 
     explicit EscortedActorNode(const ActorHandle& arItem) : m_item(arItem), m_pkNext(0) {}
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
 class EscortActorPackageData : public ActorPackageData
@@ -462,7 +458,7 @@ void* ScalarDeletingDestructor(EscortActorPackageData* object, unsigned int flag
 {
     EscortActorPackageData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

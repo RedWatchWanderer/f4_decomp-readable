@@ -50,7 +50,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406febf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -193,18 +193,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Unk00();
-    virtual void CleanUp();
-    virtual void RecycleChildren();
-    virtual void GetDialogueTopicSelection();
-    virtual void GetHoldPositionLocation();
-    virtual void QType();
-    virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
-};
+class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -640,18 +629,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Unk00();
-    virtual void CleanUp();
-    virtual void RecycleChildren();
-    virtual void GetDialogueTopicSelection();
-    virtual void GetHoldPositionLocation();
-    virtual void QType();
-    virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
-};
+class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -1441,19 +1419,6 @@ public:
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
-// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
-struct PathingStreamSaveGame
-{
-    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
-    void PathingStreamSaveGame_dtor();                                         // destructor
-
-    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSSaveGameBuffer* m_buffer;    // 08
-};
-
-
 // stand-in: the base of IAITarget ahead of its IPackageData part
 class IAITargetBase
 {
@@ -1470,10 +1435,6 @@ public:
     void* m_vtable;                     // 00 (ActorPackageData)
     BGSPackageDataList PackageData;     // 08
     IProcedureTreeExecState* pProcedureExecState;          // 20
-};
-
-class TESBoundObject : public TESForm
-{
 };
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
@@ -2498,7 +2459,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureSit_BSTCreateFactoryMan
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2515,7 +2476,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSleep(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2533,7 +2494,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSit(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2551,7 +2512,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSleep(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2567,7 +2528,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureSitParamTypes(void* apArg
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2582,7 +2543,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureSleepParamTypes(void* apA
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2599,7 +2560,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureSitSleepExecState(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2624,7 +2585,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureSit_ScalarDeletingDestruc
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2648,7 +2609,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureSleep_ScalarDeletingDestr
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2672,7 +2633,7 @@ void* BGSProcedureSit::BGSProcedureSit_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BGSProcedureSit::~BGSProcedureSit();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2708,7 +2669,7 @@ extern "C" BGSProcedureSitSleepExecState* BGSProcedureSitSleepExecState_scalar_d
     }
     self->vtable = &IProcedureTreeExecState_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2732,7 +2693,7 @@ void* BGSProcedureSleep::BGSProcedureSleep_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSProcedureSleep::~BGSProcedureSleep();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

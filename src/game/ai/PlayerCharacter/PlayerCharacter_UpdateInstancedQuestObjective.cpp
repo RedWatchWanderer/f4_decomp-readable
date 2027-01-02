@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <new.h>
 #include <string.h>
@@ -129,8 +129,6 @@ class QuestTargetArray : public BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>
 public:
     QuestTargetArray(const BSScrapArray<TESQuestTarget*>& arTargets);
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint64_t uiNextRepath;
 };

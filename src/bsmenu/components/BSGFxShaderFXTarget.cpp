@@ -17,6 +17,7 @@
 #include "shared/NiRect.h"
 #include "shared/UIShaderColors.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
@@ -1012,11 +1013,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -1027,9 +1028,9 @@ void* BSTObjectArena_ctor_BSGFxShaderFXTarget(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1212,7 +1213,7 @@ void* BSTEventSink<ApplyColorUpdateEvent>::BSTEventSink_ApplyColorUpdateEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1291,7 +1292,7 @@ void* BSGFxShaderFXTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGFxShaderFXTarget_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
@@ -186,8 +187,6 @@ public:
     template <class T>
     struct TTargetHandles
     {
-        static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-        static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 
         TTargetHandles() : pHandles(0) {}
 
@@ -297,10 +296,6 @@ namespace BSGraphics
     struct DepthStencilGroup
     {
         DepthStencilGroup() : TargetHandleL(0) {}
-        void* operator new(size_t aSize)
-        {
-            return MemoryManager::Instance().Allocate(aSize, 0, false);
-        }
 
         DepthStencilTargetProperties Properties;
         void* TargetHandleL;
@@ -8396,7 +8391,7 @@ public:
             for (BSTListNode<T>* node = sentinel->pNext; node != sentinel;)
             {
                 BSTListNode<T>* next = node->pNext;
-                MemoryManager::Instance().Deallocate(node, false);
+                ourFree(node);
                 node = next;
             }
             sentinel->pPrev = sentinel;
@@ -9238,20 +9233,6 @@ template void BSGraphics::RenderTargetManager::AcquireTarget<BSGraphics::CubeMap
 namespace ns_BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties {
 namespace BSGraphics
 {
-struct RenderTargetProperties
-{
-    unsigned int uiWidth;
-    unsigned int uiHeight;
-    int eFormat;
-    unsigned int uiMultiSample;
-    bool bCopyable;
-    bool bSupportUnorderedAccess;
-    bool bAllowMipGeneration;
-    bool bForceLinear;
-    int iMipLevel;
-    unsigned int uiTextureTarget;
-    bool bEnableFastClear;
-};
 
 // src: PC_PDB_2019 for the name; only its size (0x18) matters here, as the stride to the handle list.
 struct DepthStencilTargetProperties
@@ -9919,7 +9900,7 @@ void BSTList_dtor_BSGraphics(layout::BSTList_TargetHandle* apArg1)
     void* obj = apArg1->pList;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pList = nullptr;
     }
 }
@@ -10076,7 +10057,7 @@ namespace RenderTargetManager {
 
 struct BSTListHeapAllocator {
     static void* Allocate(uint64_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
+        return ourMalloc(size);
     }
 };
 
@@ -10122,7 +10103,7 @@ bool BSTList<BSGraphics::RenderTargetManager::TargetHandle*, BSTListHeapAllocato
 namespace ns_BSTListHeapAllocator_Allocate {
 void* BSTListHeapAllocator_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return ourMalloc(24);
 }
 }   // namespace ns_BSTListHeapAllocator_Allocate
 
@@ -10237,7 +10218,7 @@ void BSTList_Clear_BSGraphics(BSTList* owner)
         while (pcurrent != owner->pList)
         {
             BSTListNode_BSGraphics_RenderTargetManager_TargetHandle_ptr* pnext = pcurrent->pNext;
-            MemoryManager::Instance().Deallocate(pcurrent, false);
+            ourFree(pcurrent);
             pcurrent = pnext;
         }
         owner->pList->pPrev = owner->pList;
@@ -10299,7 +10280,7 @@ struct NodeList
 
 BSTListNode_BSGraphics_RenderTargetManager_TargetHandle_ptr* NodeList::BSTList_CreateNode_BSGraphics(const NodeValue& aP0)
 {
-    BSTListNode_BSGraphics_RenderTargetManager_TargetHandle_ptr* node = static_cast<BSTListNode_BSGraphics_RenderTargetManager_TargetHandle_ptr*>(MemoryManager::Instance().Allocate(sizeof(BSTListNode_BSGraphics_RenderTargetManager_TargetHandle_ptr), 0, false));
+    BSTListNode_BSGraphics_RenderTargetManager_TargetHandle_ptr* node = static_cast<BSTListNode_BSGraphics_RenderTargetManager_TargetHandle_ptr*>(ourMalloc(sizeof(BSTListNode_BSGraphics_RenderTargetManager_TargetHandle_ptr)));
     if (node)
         new (&node->Data) NodeValue(aP0);
     return node;
@@ -10316,7 +10297,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 
 void BSTListHeapAllocator_Deallocate_BSGraphics(void*, void* apNode)
 {
-    MemoryManager::Instance().Deallocate(apNode, false);
+    ourFree(apNode);
 }
 
 // @f4 0x141d34ab0  bscore/bstlist.inl:1077
@@ -10324,7 +10305,7 @@ namespace ns_BSTList_DestroyList_BSGraphics {
 void BSTList_DestroyList_BSGraphics(layout::BSTList_TargetHandle* apArg1)
 {
     void* lValue = apArg1->pList;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    ourFree(lValue);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_DestroyList_BSGraphics
@@ -12465,10 +12446,7 @@ struct Inner {
     uint64_t slots[64];
 };
 
-struct Context {
-    uint8_t pad0[0x1b70];
-    Inner inner;
-};
+struct Context;
 
 extern Context* BSGraphics_pDefaultContext;
 extern __declspec(thread) Context* BSGraphics_pCurContext;

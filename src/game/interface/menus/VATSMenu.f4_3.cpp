@@ -6,7 +6,7 @@
 #include "NiPoint2.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <memory>
@@ -42,11 +42,19 @@ struct BSTSmartPointerIntrusiveRefCount {
     static void Release(T* apObj);
 };
 
+class BSInputEnableLayer {
+public:
+    uint32_t DecRef();
+
+    uint32_t uiLayerID;
+    uint32_t uiRefCount;
+};
+
 template <>
 struct BSTSmartPointerIntrusiveRefCount<BSInputEnableLayer> {
     static void Release(BSInputEnableLayer* apObj) {
         if (apObj && apObj->DecRef() == 0) {
-            MemoryManager::Instance().Deallocate(apObj, false);
+            operator delete(apObj);
         }
     }
 };
@@ -227,6 +235,13 @@ public:
 
 class BSGFxFunctionBase;
 
+class UsesBSGFXFunctionHandler {
+public:
+    ~UsesBSGFXFunctionHandler();
+
+    BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> pFunctionsA;
+};
+
 class BSGFxObject
     : public Scaleform::GFx::Value
     , public UsesBSGFXFunctionHandler {
@@ -238,6 +253,13 @@ struct TESContainerChangedEvent;
 class HUDPerkVaultBoySwfDisplayEvent;
 class ShowingVATSCritAnim;
 class QuickContainerStateEvent;
+class TESObjectREFR;
+class TESBoundObject;
+class QueuedFile;
+class NiAVObject;
+class NiNode;
+class VatsEffectTarget;
+class ImageSpaceModifierInstance;
 class VATSCommand;
 
 namespace BGSInventoryListEvent {
@@ -309,14 +331,13 @@ public:
 };
 
 
-class __declspec(align(16)) NiPoint4 {
-public:
-    float x;
-    float y;
-    float z;
-    float w;
+struct UIShaderColors {
+    NiRect<float> BackgroundQuad;
+    NiColorA BackgroundColor;
+    NiColorA ColorMultipliers;
+    float ColorBrightness;
+    int32_t EnabledStates;
 };
-
 
 class BSGFxShaderFXTarget
     : public BSGFxDisplayObject
@@ -330,11 +351,31 @@ public:
     int32_t eBackgroundColorType;
 };
 
+class BSInputEventReceiver {
+public:
+    virtual ~BSInputEventReceiver();
+
+    uint32_t uiCurrInputTimeCount;
+};
+
 class BSInputEventUser {
 public:
     virtual ~BSInputEventUser() {}
 
     bool InputEventHandlingEnabled;
+};
+
+class BSInputEventSingleUser
+    : public BSInputEventReceiver
+    , public BSInputEventUser {
+};
+
+struct HUDPerkVaultBoyData {
+    BSFixedString SwfName;
+    const BGSSoundDescriptorForm* pSoundForm;
+    bool VATSCritAppliedAnim;
+    bool VATSCritFilledAnim;
+    bool DialogueSpeechChallengeAnim;
 };
 
 extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
@@ -381,6 +422,9 @@ public:
     BSSpinLock DataLock;
 };
 
+class ImageSpaceModifierInstance : public NiRefObject {
+};
+
 namespace VATSCamera {
     class BaseState;
     class IStateTransitionCallback;
@@ -412,6 +456,11 @@ namespace VATSCamera {
         CameraData* pData;
     };
 }
+
+class TaskQueueInterface {
+public:
+    void QueueVATSEffectDisable();
+};
 
 class VATS {
 public:

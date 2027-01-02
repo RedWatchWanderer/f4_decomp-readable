@@ -410,20 +410,7 @@ struct hknpCollisionResult
     hkPadSpu<hkUint32> m_hitResult;
 };
 
-// src: PDB 1.10.155 (class, nested struct, members)
-class hknpCollisionFilter
-{
-public:
-    struct FilterInput
-    {
-        hknpQueryFilterData m_filterData;
-        const hknpBody* m_body;
-        const hknpShape* m_rootShape;
-        const hknpShape* m_parentShape;
-        unsigned int m_shapeKey;
-        const hknpShape* m_shape;
-    };
-};
+class hknpCollisionFilter;
 
 // src: PDB 1.10.155 (members and layout); a private stand-in until include/ has it
 struct hknpClosestPointsQuery : public hknpCollisionQuery

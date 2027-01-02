@@ -222,7 +222,7 @@ void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch
 int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(__int64 self, __int64 aiKey, float afCost, __int64 arHelper, __int64 arpRetNode)
 {
     __int64 v1007;
-    unsigned char bSNavmeshInfo;
+    unsigned char found;
     __int64 v1026;
     unsigned int v1027;
     __int64 v1028;
@@ -238,8 +238,8 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
     __int64 v1050;
     __int64 v1053;
     v1007 = self + (__int64)80;
-    bSNavmeshInfo = (unsigned char)BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(v1007, (__int64)&aiKey, arpRetNode);
-    if (bSNavmeshInfo != (unsigned char)0) {
+    found = (unsigned char)BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(v1007, (__int64)&aiKey, arpRetNode);
+    if (found != (unsigned char)0) {
         v1026 = *(__int64*)((char*)(arpRetNode));
         if (!(afCost < *(float*)((char*)(v1026)))) {
             v1027 = (unsigned int)(2);

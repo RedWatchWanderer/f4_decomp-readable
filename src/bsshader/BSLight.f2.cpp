@@ -100,10 +100,6 @@ struct NiLight : NiAVObject {
     NiPoint3 color;
     float m_kSpec_r;
 };
-struct NiCamera : NiAVObject {
-    char projection[0x194 - 0x110];
-    float m_fLODAdjust;
-};
 struct NiPlane {
     NiPoint3 m_kNormal;
     float m_fConstant;

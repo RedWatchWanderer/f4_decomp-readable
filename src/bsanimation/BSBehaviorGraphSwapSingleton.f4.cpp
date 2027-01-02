@@ -745,13 +745,6 @@ public:
     hkbBehaviorGraph* m_behaviorGraph;   // 80
 };
 
-class hkbNodeInfo
-{
-public:
-    char m_pad00[0x38];                   // 00
-    unsigned __int64 m_name;              // 38
-};
-
 class hkbGenerator;
 
 class hkbNode : public hkReferencedObject

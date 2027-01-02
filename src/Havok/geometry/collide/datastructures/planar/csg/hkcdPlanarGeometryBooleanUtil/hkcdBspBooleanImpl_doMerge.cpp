@@ -300,45 +300,7 @@ public:
     hkRefPtr<hkcdPlanarGeometry> m_cells;   // 0x18
     hkRefPtr<hkcdPlanarGeometry> m_mesh;   // 0x20
 };
-// Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree2d.h:17  (size 0x30)
-class hkcdConvexCellsTree2D : public hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon,hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>,hkcdPlanarGeometry>
-{
-public:
-    typedef hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> CellId;
-    hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> m_supportPlaneId;   // 0x28
-    typedef hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> PlaneId;
-    // 2014 SDK hkcdConvexCellsTree2D.inl:12-45
-    __forceinline void splitCell(hkcdPlanarSolid* solid, CellId cellId, PlaneId splitPlaneId, CellId& insideCellIdOut, CellId& outsideCellIdOut)
-    {
-        const hkcdPlanarGeometryPredicates::Orientation orientation = m_cells->classify(cellId, splitPlaneId);
-        switch (orientation)
-        {
-        case hkcdPlanarGeometryPredicates::BEHIND:
-            {
-                insideCellIdOut = cellId;
-                outsideCellIdOut = CellId::invalid();
-            }
-            break;
-        case hkcdPlanarGeometryPredicates::IN_FRONT_OF:
-            {
-                insideCellIdOut = CellId::invalid();
-                outsideCellIdOut = cellId;
-            }
-            break;
-        case hkcdPlanarGeometryPredicates::ON_PLANE:
-            {
-                insideCellIdOut = CellId::invalid();
-                outsideCellIdOut = CellId::invalid();
-            }
-            break;
-        default:
-            {
-                m_cells->split(cellId, splitPlaneId, insideCellIdOut, outsideCellIdOut);
-            }
-            break;
-        }
-    }
-};
+class hkcdConvexCellsTree2D;
 // Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h:21  (size 0x40)
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {

@@ -47,6 +47,7 @@
 #include "layout/NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
@@ -793,11 +794,6 @@ protected:
 
 
 
-// src: PDB 1.10.155 (struct, the discriminant, the base)
-struct hknpMaterialIdBaseDiscriminant {};
-struct hknpMaterialId : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
-{
-};
 
 // src: PDB 1.10.155 (class, the lock calls, the size, 0x38)
 class hknpThreadSafetyCheck
@@ -867,14 +863,6 @@ struct hknpCollisionResult
     BodyInfo m_hitBodyInfo;
     hknpCollisionQueryType::Enum m_queryType;
     hkPadSpu<unsigned int> m_hitResult;
-};
-
-// src: PDB 1.10.155 (struct, the base, the size, 0x60)
-struct hknpShapeCastQueryResult : hknpCollisionResult
-{
-    __forceinline hknpBodyId getHitBodyId() const { return m_hitBodyInfo.m_bodyId; }
-    __forceinline unsigned int getHitShapeKey() const { return m_hitBodyInfo.m_shapeKey.val(); }
-    __forceinline const hkVector4f& getHitShapeContactNormal() const { return m_normal; }
 };
 
 // src: PDB 1.10.155 (struct, the base, the size, 0x60)
@@ -3631,10 +3619,7 @@ bool BSTScatterTableKernel_GetAt_MaterialData(HashTable* table, HashEntry* apTab
 namespace ns_BSTBTreePolicy_IterateNode_lambda_352b0f28 {
 int bhkUtilFunctions_lambda_352b0f28_operator_call(void* a, uint32_t b);
 
-struct Node {
-    uint32_t Entries[8];
-    Node* kids[1];
-};
+struct Node;
 
 int BSTBTreePolicy_IterateNode_lambda_352b0f28(Node* apNode, void** arFunctor)
 {
@@ -3732,21 +3717,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_MaterialData_ushort_bhk
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30 {
 struct NiAVObject;
 struct NiNode;
-
-// Reference-counted base: the count follows the vtable and slot 1 frees the object.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 // The object attached to a scene object at 0x100; it points back at its owner.
 struct NiCollisionObject : NiRefObject
@@ -5526,8 +5496,8 @@ void AllocatorArray::BSTArray_AVLevel_BSScrapArrayAllocator_dtor()
 namespace ns_BSTScatterTableBase_dtor_MaterialData {
 struct Entry {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct Table {
@@ -5549,9 +5519,9 @@ void BSTScatterTableBase_dtor_MaterialData(Table* table)
     Entry* entry = table->pTable;
     if (entry) {
         for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_MaterialData(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_MaterialData(entry, &entry->Value);
+                entry->pNext = 0;
             }
             ++entry;
         }
@@ -5869,7 +5839,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MaterialData {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MaterialData(BSTScatterTableEntry* self, uint32_t flags) {

@@ -4,6 +4,7 @@
 #include "BaseFormComponent.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "BSTArray.h"
@@ -1974,7 +1975,7 @@ BGSEquipSlot* BGSEquipSlot_scalar_deleting_dtor(BGSEquipSlot* slot, uint32_t del
     BGSEquipSlot_dtor(slot);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(slot, false);
+        operator delete(slot);
     }
     return slot;
 }

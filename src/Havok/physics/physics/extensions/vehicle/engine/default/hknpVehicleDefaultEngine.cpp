@@ -164,41 +164,7 @@ class hknpUnaryAction : public hknpAction
 public:
 	hknpBodyId m_bodyId;
 };
-class hknpVehicleInstance : public hknpUnaryAction
-{
-public:
-	struct WheelInfo;
-	hknpWorld* m_world;
-	hknpVehicleData* m_data;
-	hknpVehicleDriverInput* m_driverInput;
-	hknpVehicleSteering* m_steering;
-	hknpVehicleEngine* m_engine;
-	hknpVehicleTransmission* m_transmission;
-	hknpVehicleBrake* m_brake;
-	hknpVehicleSuspension* m_suspension;
-	hknpVehicleAerodynamics* m_aerodynamics;
-	hknpVehicleWheelCollide* m_wheelCollide;
-	hknpTyremarksInfo* m_tyreMarks;
-	hknpVehicleVelocityDamper* m_velocityDamper;
-	hkArray<hknpVehicleInstance::WheelInfo,hkContainerHeapAllocator> m_wheelsInfo;
-	hkpVehicleFrictionStatus m_frictionStatus;
-	hknpVehicleDriverInputStatus* m_deviceStatus;
-	hkArray<hkBool,hkContainerHeapAllocator> m_isFixed;
-	float m_wheelsTimeSinceMaxPedalInput;
-	hkBool m_tryingToReverse;
-	float m_torque;
-	float m_rpm;
-	float m_mainSteeringAngle;
-	float m_mainSteeringAngleAssumingNoReduction;
-	hkArray<float,hkContainerHeapAllocator> m_wheelsSteeringAngle;
-	hkBool m_isReversing;
-	char m_currentGear;
-	hkBool m_delayed;
-	float m_clutchDelayCountdown;
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
+class hknpVehicleInstance;
 // ref: Havok vehicle default engine, the game's flow (hkpVehicleDefaultEngine::calcEngineInfo)
 
 void hknpVehicleDefaultEngine::calcEngineInfo(float deltaTime, hknpVehicleInstance const * vehicle, hknpVehicleDriverInput::FilteredDriverInputOutput const & filteredDriverInputInfo, hknpVehicleTransmission::TransmissionOutput const & transmissionInfo, hknpVehicleEngine::EngineOutput & engineOutput)

@@ -1,6 +1,6 @@
 // Functions of bsdevices/BSInputDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <new>
 #include <stdio.h>
@@ -180,7 +180,7 @@ void BSInputDevice::ParseFileLine(const char* apLineA, unsigned int auiFileLine)
     // Q14: separate address-taken and register-held pointers match the original home-slot spill and rdi lifetime
     InputButton* pnewButton;
     InputButton* pButton;
-    if (InputButton* pAlloc = static_cast<InputButton*>(MemoryManager::Instance().Allocate(sizeof(InputButton), 0, false))) {
+    if (InputButton* pAlloc = static_cast<InputButton*>(operator new(sizeof(InputButton)))) {
         ::new (pAlloc) InputButton();
         pnewButton = pAlloc;
         pAlloc->fHeldDownSecs = 0.0f;

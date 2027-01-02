@@ -16,7 +16,7 @@
 #include "types/TESModel.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/Explosion.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402eca60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -328,15 +328,6 @@ public:
     void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
 
     uint8_t pad08[0x30 - 0x08];
-};
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
 };
 
 class TESFullName
@@ -1080,7 +1071,7 @@ ConcreteFormFactory<BGSExplosion, 90>* ConcreteFormFactory_BGSExplosion_90_scala
 {
     object->ConcreteFormFactory<BGSExplosion, 90>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1111,7 +1102,7 @@ ConcreteFormFactory<BGSExplosion, 90>* ConcreteObjectFormFactory_BGSExplosion_90
 {
     object->ConcreteFormFactory<BGSExplosion, 90>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1128,7 +1119,7 @@ void* BGSExplosion_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSExplosion_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1156,7 +1147,7 @@ BGSExplosion* ConcreteFormFactory<BGSExplosion, static_cast<ENUM_FORM_ID>(90)>::
     const int initialized = 2;
 
     const size_t formSize = 0x148;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSExplosion_ctor(storage);
     }

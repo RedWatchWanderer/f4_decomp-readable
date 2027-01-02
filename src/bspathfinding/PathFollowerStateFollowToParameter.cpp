@@ -16,6 +16,7 @@
 #include "fields/PathFollowerStateFollowPathToParameter.h"
 #include "types/ICheckEndReachedFunctor.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1425680a0  bspathfinding/PathFollowerStateFollowToParameter.cpp:56
 namespace ns_PathFollowerStateFollowPathToParameter_ctor {
@@ -80,7 +81,7 @@ struct TargetData;
 class PathIdleData;
 struct PathFollowerStateFollowPathToParameter {
     uint8_t unk00[0x10];
-    uint8_t unk10[0x10];
+    uint8_t GoalPosition[0x10];
     uint64_t pEndReachedFunctor;
     PathIdleData* spAnimationAtEndParameter;
     float fNextNodeSpeed;
@@ -111,7 +112,7 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_flo
     obj->fNextNodeSpeed = afNextNodeSpeed;
     obj->pEndReachedFunctor = arCheckEndReachedFunctorC;
     obj->fNextNodeParameter = afNextNodeParameter;
-    found = abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, afNextNodeParameter, obj->unk10);
+    found = abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, afNextNodeParameter, obj->GoalPosition);
     obj->bNextNodeSpeedNormalized = flags;
     obj->bPassedParameterIsGoal = found;
     obj->bActorVectorToPathContributing = 0;
@@ -191,7 +192,7 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParame
 class Writer {
 public:
     virtual void unk00();
-    virtual void unk08(float value);
+    virtual void DoWrite(float value);
     virtual void unk10();
     virtual void unk18();
     virtual void unk20(int value);
@@ -226,16 +227,16 @@ struct PathFollowerStateFollowPathToParameter {
 
 void PathFollowerStateFollowPathToParameter_SaveGame(PathFollowerStateFollowPathToParameter* self, Writer* arStream, Reader* arFunctorMapper)
 {
-    arStream->unk08(self->fNextNodeSpeed);
+    arStream->DoWrite(self->fNextNodeSpeed);
     arStream->unk50(self->bNextNodeSpeedNormalized);
-    arStream->unk08(self->fNextNodeParameter);
+    arStream->DoWrite(self->fNextNodeParameter);
     unsigned int uifunctorIndex = arFunctorMapper->GetCheckEndReachedFunctorIndex(self->pEndReachedFunctor);
     arStream->unk20(uifunctorIndex);
     arStream->unk50(self->bActorVectorToPathContributing);
     arStream->unk50(self->bPassedParameterIsGoal);
-    arStream->unk08(self->GoalPosition_x);
-    arStream->unk08(self->GoalPosition_y);
-    arStream->unk08(self->GoalPosition_z);
+    arStream->DoWrite(self->GoalPosition_x);
+    arStream->DoWrite(self->GoalPosition_y);
+    arStream->DoWrite(self->GoalPosition_z);
 }
 
 // @f4 0x142568910  bspathfinding/PathFollowerStateFollowToParameter.cpp:419
@@ -701,7 +702,7 @@ PathFollowerStateFollowPathToParameter::PathFollowerStateFollowPathToParameter_s
     PathFollowerStateFollowPathToParameter_dtor();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

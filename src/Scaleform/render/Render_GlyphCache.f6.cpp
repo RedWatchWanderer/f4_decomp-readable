@@ -16,9 +16,6 @@ typedef UInt8               UByte;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -62,9 +59,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
 class Memory
@@ -72,7 +67,7 @@ class Memory
 public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 ;
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -469,9 +464,6 @@ struct VertexFormat
 };
 }}
 namespace Scaleform { namespace Render {
-class MeshProvider
-{
-};
 enum PrimitiveFillType
 {
     PrimFill_None,
@@ -650,9 +642,6 @@ typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -720,12 +709,10 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -908,9 +895,7 @@ public:
 };
 }
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 template <class T>
@@ -925,9 +910,7 @@ class Rect : public RectData<T>
 namespace Scaleform { namespace Render {
 class LinearHeap
 {
-    struct PageType
-    {
-    };
+    struct PageType;
 public:
     void ClearAndRelease();
 private:
@@ -1394,12 +1377,8 @@ enum PathEdgeType
     Edge_EndPath = 0,
     Edge_MaxCoord = 6
 };
-struct FillStyleType
-{
-};
-struct StrokeStyleType
-{
-};
+struct FillStyleType;
+struct StrokeStyleType;
 class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
 {
 public:
@@ -1419,12 +1398,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -1461,9 +1436,7 @@ class CacheBase
 public:
     virtual ~CacheBase() ;
 };
-class RQCacheInterface
-{
-};
+class RQCacheInterface;
 }}
 namespace Scaleform { namespace Render {
 struct PathDataPackerTypes

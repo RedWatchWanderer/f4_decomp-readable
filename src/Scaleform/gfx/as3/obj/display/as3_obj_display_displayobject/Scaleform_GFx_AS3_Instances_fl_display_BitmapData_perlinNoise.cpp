@@ -54,12 +54,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -240,9 +238,6 @@ class RefCountImpl : public RefCountImplCore
 class RefCountVImpl : public RefCountImplCore
 {
 };
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -415,10 +410,7 @@ enum BuiltinType
     AS3Builtin_scroll,
     AS3BuiltinConst_Count_
 };
-class StringManager
-    : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
-{
-};
+class StringManager;
 }}}
 namespace Scaleform
 {
@@ -797,9 +789,7 @@ public:
     }
     VM& GetVM() const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -876,9 +866,7 @@ namespace Instances { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class FlashUI
-{
-};
+class FlashUI;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -893,9 +881,7 @@ protected:
 class ValueStack : public VSBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     Page*   pCurrentPage;
     Page*   pReserved;
@@ -911,9 +897,7 @@ protected:
 class ValueRegisterFile : public VRFBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     UInt16      MaxReservedPageSize;
     Page*       pCurrentPage;

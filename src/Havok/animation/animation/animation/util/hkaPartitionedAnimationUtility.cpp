@@ -218,11 +218,7 @@ short hkaPartitionedAnimationUtility_getNumMappedPartitionBones(const short* aTo
 namespace ns_hkaPartitionedAnimationUtility_getMappedPartitionIndices {
 void hkAlgorithm_insertionSort_short(short*, int);
 
-class hkaSkeleton
-{
-public:
-    uint8_t pad0[0x88];
-};
+class hkaSkeleton;
 
 // src: PC_PDB_2019 0x1419895e0
 void hkaPartitionedAnimationUtility_getMappedPartitionIndices(short const* aToBPartitionMap, short const* partitionIndicesSkeletonA, int numPartitionIndicesSkeletonA, hkaSkeleton const* skelB, short* partitionIndicesBOut)

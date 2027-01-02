@@ -16,6 +16,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/EffectSetting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESConditionItem.h"
 #include "types/ScrapHeap.h"
 #include "shared/DynamicMemoryManagementPol.h"
@@ -217,7 +218,6 @@ EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* apEffect)
 
 // @f4 0x14006cce0  shared/magic/EffectItem.cpp:83
 namespace ns_EffectItem_ctor_EffectSetting {
-struct TESCondition { char pad00[0x8]; };   // the members used here
 
 extern "C" {
 void TESCondition_ctor(void* state);
@@ -864,7 +864,7 @@ void EffectItem_GetDescription(Message* message, GameString* arBuffer, const For
     ReplaceTagsWithText_EffectItemReplaceTagsFunc(arBuffer, &func);
     if (void* scratch = func.scratch)
     {
-        MemoryManager::Instance().Deallocate(scratch, false);
+        operator delete[](scratch);
     }
     scope.Leave();
 }
@@ -1280,7 +1280,7 @@ void BSStringT_char_1_DynamicMemoryManagementPol_dtor(BSStringT_char_1* object)
     void* resource = object->pString;
     if (resource != NULL)
     {
-        MemoryManager::Instance().Deallocate(resource, false);
+        operator delete[](resource);
         object->pString = NULL;
     }
 }
@@ -1302,7 +1302,7 @@ void EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc_dtor()
     void* memory = cBuffer_pString;
     if (memory)
     {
-        MemoryManager::Instance().Deallocate(memory, false);
+        operator delete[](memory);
         cBuffer_pString = 0;
     }
 }

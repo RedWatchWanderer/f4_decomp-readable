@@ -10,7 +10,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AutoRegisterFactory.h"
 #include "shared/ChainTarget.h"
 #include "shared/DispatchSink.h"
@@ -4598,11 +4598,6 @@ void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::BSTArray_dtor_BGSProc
 
 // @f4 0x1406b93e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_IProcedureTreeExecState {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 struct Entry {
     BSFixedString key;
@@ -4807,7 +4802,7 @@ IBSTCreator<IAIWorldLocation>* AutoRegisterCreator_BGSAIWorldLocationInteriorCel
 {
     creator->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4830,7 +4825,7 @@ Cls* Cls::AutoRegisterCreator_scalar_deleting_dtor_BGSAIWorldLocationPointRadius
 {
     vtbl = &IBSTCreator_IAIWorldLocation_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4854,7 +4849,7 @@ IBSTCreator<IAIWorldLocation>* AutoRegisterCreator_BGSAIWorldLocationPrimitive_S
 {
     creator->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4878,7 +4873,7 @@ IBSTCreator<IAIWorldLocation>* AutoRegisterCreator_BGSAIWorldLocationRefRadius_S
 {
     creator->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4902,7 +4897,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureAcquireExe
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4926,7 +4921,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureActivateEx
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4950,7 +4945,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureDialogueAc
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4974,7 +4969,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureDialogueEx
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5002,7 +4997,7 @@ ProcedureTreeExecStateCreator* AutoRegisterCreator_scalar_deleting_dtor_BGSProce
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5024,7 +5019,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_scalar_deleting_dtor_B
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5048,7 +5043,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureEscortExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5072,7 +5067,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureFindExecSt
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5096,7 +5091,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureFleeExecSt
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5120,7 +5115,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureFlightGrab
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5144,7 +5139,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureFollowExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5168,7 +5163,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureGuardExecS
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5192,7 +5187,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureHeadtrackE
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5216,7 +5211,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureHoldPositi
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5239,7 +5234,7 @@ IBSTCreator<IProcedureTreeExecState>* HoverExecStateCreator_ScalarDeletingDestru
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5263,7 +5258,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureKeepAnEyeO
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5287,7 +5282,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureLockUnlock
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5311,7 +5306,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureOrbitExecS
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5335,7 +5330,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedurePatrolExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5359,7 +5354,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedurePlayIdleEx
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5376,7 +5371,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureRangeExecState(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5401,7 +5396,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureSandboxExe
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5425,7 +5420,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureSayExecSta
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5448,7 +5443,7 @@ IBSTCreator<IProcedureTreeExecState>* SitSleepExecStateCreator_ScalarDeletingDes
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5472,7 +5467,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureStayAwayEx
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5496,7 +5491,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTravelExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5520,7 +5515,7 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeProcedure_S
 {
     creator->IBSTCreator<IProcedureTreeItem>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5544,7 +5539,7 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeRandom_Scal
 {
     creator->IBSTCreator<IProcedureTreeItem>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5568,7 +5563,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTreeRandom
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5592,7 +5587,7 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeSequence_Sc
 {
     creator->IBSTCreator<IProcedureTreeItem>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5616,7 +5611,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTreeSequen
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5640,7 +5635,7 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeSimultaneou
 {
     creator->IBSTCreator<IProcedureTreeItem>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5664,7 +5659,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTreeSimult
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5688,7 +5683,7 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeStacked_Sca
 {
     creator->IBSTCreator<IProcedureTreeItem>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5712,7 +5707,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTreeStacke
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5736,7 +5731,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureUseIdleMar
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5758,7 +5753,7 @@ void *CreatorStub::IBSTCreatorDestructor_IProcedureTreeExecState(unsigned char f
     *(void **)this = &IBSTCreator_IProcedureTreeExecState_vftable;
 
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -5783,7 +5778,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureUseWeaponE
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5805,7 +5800,7 @@ ProcedureStateCreator* ProcedureStateCreator::AutoRegisterCreator_scalar_deletin
     dispatch = IBSTCreator_IProcedureTreeExecState_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5829,7 +5824,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureWanderExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5851,7 +5846,7 @@ void *CreatorStub::IBSTCreatorDestructor_IAIWorldLocation(unsigned char flag)
     *(void **)this = &IBSTCreator_IAIWorldLocation_vftable;
 
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -5876,7 +5871,7 @@ IBSTCreator<IAIWorldLocation>* AutoRegisterFactory_BSTDerivedCreator_BGSAIWorldL
 {
     object->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5902,7 +5897,7 @@ WorldLocationCreator* WorldLocationCreator::AutoRegisterFactory_scalar_deleting_
     IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5926,7 +5921,7 @@ IBSTCreator<IAIWorldLocation>* AutoRegisterFactory_BSTDerivedCreator_BGSAIWorldL
 {
     object->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5938,7 +5933,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureAcquireExecSta
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -5988,7 +5983,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6012,7 +6007,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6036,7 +6031,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6060,7 +6055,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6084,7 +6079,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6108,7 +6103,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6132,7 +6127,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6149,7 +6144,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFleeExecState(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6174,7 +6169,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6198,7 +6193,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6222,7 +6217,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6246,7 +6241,7 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 {
     object->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6263,7 +6258,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoldPositionExecState
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6281,7 +6276,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoverExecState(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6299,7 +6294,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureKeepAnEyeOnExecState(
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6317,7 +6312,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureLockUnlockExecState(P
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6335,7 +6330,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureOrbitExecState(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6353,7 +6348,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedurePatrolExecState(Polym
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6371,7 +6366,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedurePlayIdleExecState(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6389,7 +6384,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureRangeExecState(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6407,7 +6402,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSandboxExecState(Poly
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6425,7 +6420,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSayExecState(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6444,7 +6439,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSitSleepExecState(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6463,7 +6458,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureStayAwayExecState(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6482,7 +6477,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTravelExecState(Polym
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6501,7 +6496,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeProcedure(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6520,7 +6515,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeRandom(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6539,7 +6534,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeRandomExecState(P
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6560,7 +6555,7 @@ ProcedureTreeFactory* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeS
     factory->dispatch = IBSTCreator_IProcedureTreeItem_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -6577,7 +6572,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeSequenceExecState
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6595,7 +6590,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeSimultaneous(Poly
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6613,7 +6608,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeSimultaneousExecS
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6636,7 +6631,7 @@ ProcedureTreeCreator* ProcedureTreeCreator::AutoRegisterFactory_scalar_deleting_
     vtable = IBSTCreator_IProcedureTreeItem_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6653,7 +6648,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeStackedExecState(
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6671,7 +6666,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecStat
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6689,7 +6684,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseMagicExecState(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6707,7 +6702,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(Po
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6725,7 +6720,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWaitExecState(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6743,7 +6738,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWanderExecState(Polym
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6761,7 +6756,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureDialogueExecState(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6780,7 +6775,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureDoneExecState(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6799,7 +6794,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureEatExecState(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6818,7 +6813,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFindExecState(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6837,7 +6832,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoldPositionExecState(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6856,7 +6851,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureKeepAnEyeOnExecState(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6875,7 +6870,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureSayExecState(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6893,7 +6888,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeRandom(void* object, uin
     BGSProcedureTreeBranch_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6922,7 +6917,7 @@ PooledObject* PooledObject::BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeRa
 {
 	BGSProcedureTreeOneChildExecState_dtor();
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6938,7 +6933,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeSequence(void* object, u
     BGSProcedureTreeBranch_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6954,7 +6949,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeSequenceExecState(void* 
     BGSProcedureTreeOneChildExecState_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6970,7 +6965,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeSimultaneous(void* objec
     BGSProcedureTreeBranch_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6987,7 +6982,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeSimultaneousExecState(Po
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7005,7 +7000,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeStacked(void* object, ui
     BGSProcedureTreeBranch_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7021,7 +7016,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeStackedExecState(void* o
     BGSProcedureTreeOneChildExecState_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7038,7 +7033,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureWaitExecState(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7063,7 +7058,7 @@ IBSTCreator<IAIWorldLocation>* BSTDerivedCreator_BGSAIWorldLocationInteriorCell_
 {
     creator->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7086,7 +7081,7 @@ IBSTCreator<IAIWorldLocation>* BSTDerivedCreator_BGSAIWorldLocationPointRadius_S
 {
     creator->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7109,7 +7104,7 @@ IBSTCreator<IAIWorldLocation>* BSTDerivedCreator_BGSAIWorldLocationPrimitive_Sca
 {
     creator->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7132,7 +7127,7 @@ IBSTCreator<IAIWorldLocation>* BSTDerivedCreator_BGSAIWorldLocationRefRadius_Sca
 {
     creator->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7155,7 +7150,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureAcquireExecS
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7178,7 +7173,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureActivateExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7201,7 +7196,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureDialogueActi
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7224,7 +7219,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureDialogueExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7247,7 +7242,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureDoneExecStat
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7270,7 +7265,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureEatExecState
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7293,7 +7288,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureEscortExecSt
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7316,7 +7311,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureFindExecStat
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7339,7 +7334,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureFleeExecStat
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7363,7 +7358,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureFlightGrabEx
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7387,7 +7382,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureFollowExecSt
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7411,7 +7406,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureGuardExecSta
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7435,7 +7430,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureHeadtrackExe
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7459,7 +7454,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureHoldPosition
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7483,7 +7478,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureHoverExecSta
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7507,7 +7502,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureKeepAnEyeOnE
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7531,7 +7526,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureLockUnlockEx
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7555,7 +7550,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureOrbitExecSta
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7579,7 +7574,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedurePatrolExecSt
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7603,7 +7598,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedurePlayIdleExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7627,7 +7622,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureRangeExecSta
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7651,7 +7646,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureSandboxExecS
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7662,7 +7657,7 @@ namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureSayExecState {
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 template <class T>
@@ -7703,7 +7698,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureSitSleepExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7727,7 +7722,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureStayAwayExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7751,7 +7746,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTravelExecSt
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7775,7 +7770,7 @@ IBSTCreator<IProcedureTreeItem>* BSTDerivedCreator_BGSProcedureTreeProcedure_Sca
 {
     creator->IBSTCreator<IProcedureTreeItem>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7798,7 +7793,7 @@ RandomProcedureCreator* RandomProcedureCreator::BSTDerivedCreator_scalar_deletin
     dispatch = &IBSTCreator_IProcedureTreeItem_vftable;
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7822,7 +7817,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTreeRandomEx
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7846,7 +7841,7 @@ IBSTCreator<IProcedureTreeItem>* BSTDerivedCreator_BGSProcedureTreeSequence_Scal
 {
     creator->IBSTCreator<IProcedureTreeItem>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7870,7 +7865,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTreeSequence
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7894,7 +7889,7 @@ IBSTCreator<IProcedureTreeItem>* BSTDerivedCreator_BGSProcedureTreeSimultaneous_
 {
     creator->IBSTCreator<IProcedureTreeItem>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7918,7 +7913,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTreeSimultan
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7942,7 +7937,7 @@ IBSTCreator<IProcedureTreeItem>* BSTDerivedCreator_BGSProcedureTreeStacked_Scala
 {
     creator->IBSTCreator<IProcedureTreeItem>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7966,7 +7961,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTreeStackedE
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7990,7 +7985,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_scalar_deleting_dtor_BGS
 {
     creator->vtable = IBSTCreator_IProcedureTreeExecState_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -8014,7 +8009,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureUseMagicExec
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -8038,7 +8033,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureUseWeaponExe
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -8062,7 +8057,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureWaitExecStat
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -8086,7 +8081,7 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureWanderExecSt
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -8102,7 +8097,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IProcedureTreeExecState(void* ap
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8126,7 +8121,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_IProcedureTreeIt
 	BSFixedString_dtor(entry);
 	if (flags & 1)
 	{
-		MemoryManager::Instance().Deallocate(entry, false);
+		operator delete(entry);
 	}
 	return entry;
 }
@@ -8148,7 +8143,7 @@ IBSTCreator<IAIWorldLocation>* IBSTCreator_IAIWorldLocation_ScalarDeletingDestru
 {
     creator->IBSTCreator<IAIWorldLocation>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -8170,7 +8165,7 @@ IBSTCreator<IProcedureTreeExecState>* IBSTCreator_IProcedureTreeExecState_Scalar
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -8189,7 +8184,7 @@ void *IBSTCreator_IProcedureTreeItem_scalar_deleting_dtor(IBSTCreator_IProcedure
 {
     thisPtr->vftable = &IBSTCreator_IProcedureTreeItem_vftable;
     if (a2 & 1) {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -8205,7 +8200,7 @@ void* BGSProcedureDialogueExecState_scalar_deleting_dtor(void* object, uint32_t 
     BGSProcedureDialogueExecState_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8222,7 +8217,7 @@ void* BGSProcedureDoneExecState_scalar_deleting_dtor(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8238,7 +8233,7 @@ void* BGSProcedureEatExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureEatExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8253,7 +8248,7 @@ void* BGSProcedureFindExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureFindExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8273,7 +8268,7 @@ BGSProcedureHoldPositionExecState* BGSProcedureHoldPositionExecState::BGSProcedu
     BGSProcedureHoldPositionExecState_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8288,7 +8283,7 @@ void* BGSProcedureKeepAnEyeOnExecState_scalar_deleting_dtor(void* apArg1, int ap
     BGSProcedureKeepAnEyeOnExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8303,7 +8298,7 @@ void* BGSProcedureSayExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureSayExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8318,7 +8313,7 @@ void* BGSProcedureTreeBranch_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureTreeBranch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8336,7 +8331,7 @@ void* DeleteBGSProcedureTreeConditionalItem(void* object, uint32_t flags) {
     TESCondition_dtor(static_cast<unsigned char*>(object) + 8);
     *static_cast<const void* const**>(object) = IProcedureTreeItem_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8347,7 +8342,7 @@ namespace ns_BGSProcedureTreeOneChildExecState_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Execution state of a one-child procedure tree node (BGSProcedureTreeOneChildExecState).
@@ -8384,7 +8379,7 @@ BGSProcedureTreeRandom* BGSProcedureTreeRandom::BGSProcedureTreeRandom_scalar_de
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8419,7 +8414,7 @@ BGSProcedureTreeRandomExecState* BGSProcedureTreeRandomExecState_scalar_deleting
     BGSProcedureTreeOneChildExecState_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8434,7 +8429,7 @@ void* BGSProcedureTreeSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureTreeBranch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8449,7 +8444,7 @@ void* BGSProcedureTreeSequenceExecState_scalar_deleting_dtor(void* apArg1, int a
     BGSProcedureTreeOneChildExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8464,7 +8459,7 @@ void* BGSProcedureTreeSimultaneous_scalar_deleting_dtor(void* apArg1, int apArg2
     BGSProcedureTreeBranch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8503,7 +8498,7 @@ void* BGSProcedureTreeSimultaneousExecState_scalar_deleting_dtor(BGSProcedureTre
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8518,7 +8513,7 @@ void* BGSProcedureTreeStacked_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureTreeBranch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8529,7 +8524,7 @@ namespace ns_BGSProcedureTreeStackedExecState_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class BGSProcedureTreeStackedExecState
@@ -8559,7 +8554,7 @@ void* BGSProcedureWaitExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureWaitExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8576,7 +8571,7 @@ void* IProcedureTreeItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8829,7 +8824,7 @@ BGSAIWorldLocationInteriorCell* BSTDerivedCreator<BGSAIWorldLocationInteriorCell
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSAIWorldLocationInteriorCell_ctor(storage);
     }
@@ -8860,7 +8855,7 @@ BGSAIWorldLocationPointRadius* BSTDerivedCreator<BGSAIWorldLocationPointRadius, 
     const int initialized = 2;
 
     const size_t objectSize = 0x38;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSAIWorldLocationPointRadius_ctor(storage);
     }
@@ -8891,7 +8886,7 @@ BGSAIWorldLocationPrimitive* BSTDerivedCreator<BGSAIWorldLocationPrimitive, IAIW
     const int initialized = 2;
 
     const size_t objectSize = 0x80;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSAIWorldLocationPrimitive_ctor(storage);
     }
@@ -8922,7 +8917,7 @@ BGSAIWorldLocationRefRadius* BSTDerivedCreator<BGSAIWorldLocationRefRadius, IAIW
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSAIWorldLocationRefRadius_ctor(storage);
     }
@@ -8936,7 +8931,7 @@ void BGSProcedureAcquireExecState_ctor(void*);
 
 void BSTDerivedCreator_Create_BGSProcedureAcquireExecState()
 {
-    void* result = MemoryManager::Instance().Allocate(72, 0, false);
+    void* result = operator new(72);
     if (result != 0) {
         BGSProcedureAcquireExecState_ctor(result);
     }
@@ -8966,7 +8961,7 @@ BGSProcedureActivateExecState* BSTDerivedCreator<BGSProcedureActivateExecState, 
     const int initialized = 2;
 
     const size_t objectSize = 0x68;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureActivateExecState_ctor(storage);
     }
@@ -8997,7 +8992,7 @@ BGSProcedureDialogueActivateExecState* BSTDerivedCreator<BGSProcedureDialogueAct
     const int initialized = 2;
 
     const size_t objectSize = 0x40;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureDialogueActivateExecState_ctor(storage);
     }
@@ -9012,7 +9007,7 @@ namespace ns_BSTDerivedCreator_Create_BGSProcedureDoneExecState {
 IProcedureTreeExecState *CreateProcedureDoneExecState(void *creator) {
   (void)creator;
   void *memory =
-      MemoryManager::Instance().Allocate(sizeof(BGSProcedureDoneExecState), 0, false);
+      operator new(sizeof(BGSProcedureDoneExecState));
   return new (memory) BGSProcedureDoneExecState();
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureDoneExecState
@@ -9042,7 +9037,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1406bd6e0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -9072,7 +9067,7 @@ BGSProcedureEscortExecState* BSTDerivedCreator<BGSProcedureEscortExecState, IPro
     const int initialized = 2;
 
     const size_t objectSize = 0x80;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureEscortExecState_ctor(storage);
     }
@@ -9104,8 +9099,7 @@ struct FindExecStateCreator
 // Virtual slot 1: creates a new find state.
 IProcedureTreeExecState* FindExecStateCreator::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BGSProcedureFindExecState), 0, false);
-    return new (memory) BGSProcedureFindExecState();
+    return new BGSProcedureFindExecState();
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureFindExecState
 
@@ -9132,7 +9126,7 @@ BGSProcedureFleeExecState* BSTDerivedCreator<BGSProcedureFleeExecState, IProcedu
     const int initialized = 2;
 
     const size_t objectSize = 0x68;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureFleeExecState_ctor(storage);
     }
@@ -9163,7 +9157,7 @@ BGSProcedureFlightGrabExecState* BSTDerivedCreator<BGSProcedureFlightGrabExecSta
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureFlightGrabExecState_ctor(storage);
     }
@@ -9194,7 +9188,7 @@ BGSProcedureFollowExecState* BSTDerivedCreator<BGSProcedureFollowExecState, IPro
     const int initialized = 2;
 
     const size_t objectSize = 0x70;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureFollowExecState_ctor(storage);
     }
@@ -9225,7 +9219,7 @@ BGSProcedureGuardExecState* BSTDerivedCreator<BGSProcedureGuardExecState, IProce
     const int initialized = 2;
 
     const size_t objectSize = 0x30;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureGuardExecState_ctor(storage);
     }
@@ -9256,7 +9250,7 @@ BGSProcedureHeadtrackExecState* BSTDerivedCreator<BGSProcedureHeadtrackExecState
     const int initialized = 2;
 
     const size_t objectSize = 0x10;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureHeadtrackExecState_ctor(storage);
     }
@@ -9326,7 +9320,7 @@ BGSProcedureHoverExecState* BSTDerivedCreator<BGSProcedureHoverExecState, IProce
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureHoverExecState_ctor(storage);
     }
@@ -9366,8 +9360,7 @@ public:
 template <>
 IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState, IProcedureTreeExecState>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);  // sizeof(BGSProcedureKeepAnEyeOnExecState)
-    return memory ? new (memory) BGSProcedureKeepAnEyeOnExecState : 0;
+    return new BGSProcedureKeepAnEyeOnExecState;
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureKeepAnEyeOnExecState
 
@@ -9385,7 +9378,7 @@ LockUnlockExecState* BGSProcedureLockUnlockExecState_ctor(void* memory);
 
 LockUnlockExecState* BSTDerivedCreator_Create_BGSProcedureLockUnlockExecState()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(LockUnlockExecState), 0, false);
+    void* memory = operator new(sizeof(LockUnlockExecState));
     return memory ? BGSProcedureLockUnlockExecState_ctor(memory) : nullptr;
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureLockUnlockExecState
@@ -9413,7 +9406,7 @@ BGSProcedureOrbitExecState* BSTDerivedCreator<BGSProcedureOrbitExecState, IProce
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureOrbitExecState_ctor(storage);
     }
@@ -9427,7 +9420,7 @@ void BGSProcedurePatrolExecState_ctor(void*);
 
 void BSTDerivedCreator_Create_BGSProcedurePatrolExecState()
 {
-    void* result = MemoryManager::Instance().Allocate(128, 0, false);
+    void* result = operator new(128);
     if (result != 0) {
         BGSProcedurePatrolExecState_ctor(result);
     }
@@ -9457,7 +9450,7 @@ BGSProcedurePlayIdleExecState* BSTDerivedCreator<BGSProcedurePlayIdleExecState, 
     const int initialized = 2;
 
     const size_t objectSize = 0x28;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedurePlayIdleExecState_ctor(storage);
     }
@@ -9474,7 +9467,7 @@ extern "C" void* BGSProcedureRangeExecState_ctor(void* object);
 
 void* CreateVBGSProcedureRangeExecState()
 {
-    void* object = MemoryManager::Instance().Allocate(0x100, 0, false);
+    void* object = operator new(0x100);
     if (object)
         return BGSProcedureRangeExecState_ctor(object);
     return nullptr;
@@ -9486,7 +9479,7 @@ namespace ns_BSTDerivedCreator_Create_BGSProcedureSandboxExecState {
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 class IProcedureTreeExecState;
@@ -9519,11 +9512,7 @@ public:
 };
 
 void* BSTDerivedCreator_Create_BGSProcedureSayExecState() {
-    void* mem = MemoryManager::Instance().Allocate(0x10, 0, false);
-    if (mem != nullptr) {
-        return new (mem) BGSProcedureSayExecState();
-    }
-    return nullptr;
+    return new BGSProcedureSayExecState();
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureSayExecState
 
@@ -9550,7 +9539,7 @@ BGSProcedureSitSleepExecState* BSTDerivedCreator<BGSProcedureSitSleepExecState, 
     const int initialized = 2;
 
     const size_t objectSize = 0x28;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureSitSleepExecState_ctor(storage);
     }
@@ -9581,7 +9570,7 @@ BGSProcedureStayAwayExecState* BSTDerivedCreator<BGSProcedureStayAwayExecState, 
     const int initialized = 2;
 
     const size_t objectSize = 0x40;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureStayAwayExecState_ctor(storage);
     }
@@ -9612,7 +9601,7 @@ BGSProcedureTravelExecState* BSTDerivedCreator<BGSProcedureTravelExecState, IPro
     const int initialized = 2;
 
     const size_t objectSize = 0x30;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureTravelExecState_ctor(storage);
     }
@@ -9643,7 +9632,7 @@ struct BSTDerivedCreator {
 template <>
 IProcedureTreeItem* BSTDerivedCreator<BGSProcedureTreeProcedure, IProcedureTreeItem>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);  // sizeof(BGSProcedureTreeProcedure)
+    void* memory = operator new(0x18);  // sizeof(BGSProcedureTreeProcedure)
     if (memory) {
         return static_cast<BGSProcedureTreeProcedure*>(memory)->BGSProcedureTreeProcedure_ctor();
     }
@@ -9674,7 +9663,7 @@ struct BSTDerivedCreator {
 template <>
 IProcedureTreeItem* BSTDerivedCreator<BGSProcedureTreeRandom, IProcedureTreeItem>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);  // sizeof(BGSProcedureTreeRandom)
+    void* memory = operator new(0x38);  // sizeof(BGSProcedureTreeRandom)
     if (memory) {
         return static_cast<BGSProcedureTreeRandom*>(memory)->BGSProcedureTreeRandom_ctor();
     }
@@ -9705,7 +9694,7 @@ BGSProcedureTreeRandomExecState* BSTDerivedCreator<BGSProcedureTreeRandomExecSta
     const int initialized = 2;
 
     const size_t objectSize = 0x30;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureTreeRandomExecState_ctor(storage);
     }
@@ -9719,7 +9708,7 @@ void BGSProcedureTreeSequence_ctor(void*);
 
 void BSTDerivedCreator_BGSProcedureTreeSequence_IProcedureTreeItem_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         BGSProcedureTreeSequence_ctor(result);
     }
@@ -9758,8 +9747,7 @@ public:
 template <>
 IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureTreeSequenceExecState, IProcedureTreeExecState>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);  // sizeof(BGSProcedureTreeSequenceExecState)
-    return memory ? new (memory) BGSProcedureTreeSequenceExecState : 0;
+    return new BGSProcedureTreeSequenceExecState;
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeSequenceExecState
 
@@ -9772,7 +9760,7 @@ extern "C" {
 // BSTDerivedCreator<VBGSProcedureTreeSimultaneous, IProcedureTreeItem>::Create (virtual slot 1).
 // src: RTTI owner class; sibling ?Create@@... BSTDerivedCreator symbols in the shared symbol map.
 void* Create() {
-    void* object = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* object = operator new(0x40);
     if (object) {
         return BGSProcedureTreeSimultaneous_ctor(object);
     }
@@ -9786,7 +9774,7 @@ void BGSProcedureTreeStacked_ctor(void*);
 
 void BSTDerivedCreator_BGSProcedureTreeStacked_IProcedureTreeItem_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         BGSProcedureTreeStacked_ctor(result);
     }
@@ -9798,7 +9786,7 @@ namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeStackedExecState {
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 class IProcedureTreeExecState
@@ -9852,7 +9840,7 @@ BGSProcedureUseIdleMarkerExecState* BSTDerivedCreator<BGSProcedureUseIdleMarkerE
     const int initialized = 2;
 
     const size_t objectSize = 0x48;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureUseIdleMarkerExecState_ctor(storage);
     }
@@ -9883,7 +9871,7 @@ BGSProcedureUseMagicExecState* BSTDerivedCreator<BGSProcedureUseMagicExecState, 
     const int initialized = 2;
 
     const size_t objectSize = 0x60;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureUseMagicExecState_ctor(storage);
     }
@@ -9914,7 +9902,7 @@ BGSProcedureUseWeaponExecState* BSTDerivedCreator<BGSProcedureUseWeaponExecState
     const int initialized = 2;
 
     const size_t objectSize = 0x50;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureUseWeaponExecState_ctor(storage);
     }
@@ -9936,11 +9924,7 @@ public:
 
 BGSProcedureWaitExecState* BSTDerivedCreator_Create_BGSProcedureWaitExecState()
 {
-    void* mem = MemoryManager::Instance().Allocate(0x10, 0, false);
-    if (mem != 0) {
-        return new (mem) BGSProcedureWaitExecState();
-    }
-    return 0;
+    return new BGSProcedureWaitExecState();
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureWaitExecState
 
@@ -9967,7 +9951,7 @@ BGSProcedureWanderExecState* BSTDerivedCreator<BGSProcedureWanderExecState, IPro
     const int initialized = 2;
 
     const size_t objectSize = 0x30;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSProcedureWanderExecState_ctor(storage);
     }

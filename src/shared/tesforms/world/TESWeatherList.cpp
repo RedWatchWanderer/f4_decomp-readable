@@ -9,6 +9,7 @@
 #include "types/TESWeather.h"
 #include "types/TESWeatherList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14048f3c0  shared/tesforms/world/TESWeatherList.cpp:39
 extern "C" {
@@ -234,9 +235,6 @@ struct WeatherEntry {
   unsigned uiChance;
   TESGlobal *pChanceVar;
   WeatherEntry() : pWeather(0), uiChance(0), pChanceVar(0) {}
-  static void *operator new(size_t size) throw() {
-    return ::MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct WeatherListNode : BSSimpleList<WeatherEntry *> {
   explicit WeatherListNode(WeatherEntry *const &item) {
@@ -310,7 +308,7 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
       }
     }
     BSSimpleList_WeatherEntry_Sort(apWeatherList, TESWeatherList_SortCompare);
-    ::MemoryManager::Instance().Deallocate(tmpArray, false);
+    operator delete[](tmpArray);
   }
 }
 }   // namespace ns_TESWeatherList_LoadWeatherListChunk
@@ -402,7 +400,7 @@ void BSSimpleList_WeatherEntry_ptr::BSSimpleList_WeatherEntry_AddTail(void* cons
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_WeatherEntry_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_WeatherEntry_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_WeatherEntry_ptr(item) : NULL;
         return;
     }
@@ -531,7 +529,7 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
             WeatherList* pOld = apList->m_pkNext;
             if (pOld) {
                 BSSimpleList_WeatherEntry_RemoveAll(pOld, nullptr, nullptr);
-                MemoryManager::Instance().Deallocate(pOld, false);
+                operator delete(pOld);
             }
             apList->m_pkNext = pNext;
         }
@@ -541,7 +539,7 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
         pNode = apList;
         for (i = 0; i < count; ++i) {
             if (i > 0) {
-                pNode = (WeatherList*)MemoryManager::Instance().Allocate(0x10, 0, false);
+                pNode = (WeatherList*)operator new(0x10);
                 if (!pNode) {
                     pNode = nullptr;
                 } else {

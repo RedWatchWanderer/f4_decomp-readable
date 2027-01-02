@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "types/BGSLocationRefType.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ScrapHeap;
 class BGSLocation;
@@ -161,11 +162,6 @@ private:
 class Array : public BSIntrusiveRefCounted {
 public:
     ~Array();
-
-    static void operator delete(void* apPtr)
-    {
-        MemoryManager::Instance().Deallocate(apPtr, false);
-    }
 
     TypeInfo ElementType;
     BSSpinLock ElementsLock;

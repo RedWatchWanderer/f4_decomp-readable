@@ -6,7 +6,7 @@
 #include "types/BGSStoryEventManager.h"
 #include "types/BGSStoryManagerNodeBase.h"
 #include "types/BGSStoryManagerTreeForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407ee5b0  shared/radiant story/BGSStoryManager.cpp:50
 namespace ns_BGSStoryManager_ctor {
@@ -54,8 +54,6 @@ class BGSStoryManagerQuestFinder {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSStoryManagerQuestFinder();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     char unk00[0xc0];
 };
 
@@ -89,9 +87,6 @@ extern int iStoryManagerLoggingEvent_uValue_str;
 class BSLog {
   char logStorage[0x58];
 public:
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   BSLog(const char *, const char *, bool, unsigned, unsigned);
   bool WriteEntry(const char *, bool);
 };

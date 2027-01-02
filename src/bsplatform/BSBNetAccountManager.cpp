@@ -13,7 +13,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include <type_traits>
 #include <typeinfo>
@@ -256,9 +256,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -512,9 +509,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSLegalDocument; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -1187,7 +1181,7 @@ struct FuncClass : FuncBase {
 // src: PC_PDB_2019 0x1425b7b30
 FuncClass::FuncClass(Lambda&& func)
 {
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x28, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x28);
     if (!impl)
         std::_Xbad_alloc();
     impl->vtbl = &std_Func_impl_vftable_lambda_fb41d256;
@@ -2207,12 +2201,6 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bool_BSBNetAccoun
 
 // bnet's allocation function.
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-
-namespace bnet_std {
-struct void_t
-{
-};
-}
 
 namespace bnet {
 
@@ -3699,12 +3687,6 @@ namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bool_BSBNetAccountManage
 // bnet's allocation function.
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
-namespace bnet_std {
-struct void_t
-{
-};
-}
-
 namespace bnet {
 
 class HttpResponseInfo;
@@ -3753,20 +3735,7 @@ public:
     static __forceinline T* New(A1 arg1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(arg1); }
 };
 
-class UniquePtrFactory
-{
-public:
-    template <class T>
-    static UniquePtr<T> Create(T* p);
-};
 }
-
-class CallbackFactory
-{
-public:
-    template <class T, class A1>
-    static UniquePtr<T> Create(A1 a1);
-};
 
 }
 
@@ -4510,7 +4479,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_fb41d256(size_t _Count)
@@ -4546,7 +4515,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_BSEntitlement(size_t _Count)
@@ -4582,7 +4551,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_BSBNetAccountManager_BSLegalDocument(size_t _Count)
@@ -4616,7 +4585,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_Bind_BSBNetAccountManager(size_t _Count)
@@ -4716,7 +4685,7 @@ struct Host {
 };
 
 void std_Func_class_Do_alloc_BSEntitlement(Host* self, Src* _Val) {
-    Node* n = (Node*)MemoryManager::Instance().Allocate(0x48, 0, false);
+    Node* n = (Node*)operator new(0x48);
     if (!n) {
         std::_Xbad_alloc();
     }
@@ -4839,7 +4808,7 @@ struct FunctionObject {
 
 void std_Func_class_Do_alloc_Pmf_wrap_BSBNetAccountManager(FunctionObject* target, BoundCall* _Val)
 {
-    CallImpl* impl = (CallImpl*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    CallImpl* impl = (CallImpl*)operator new(0x38);
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
@@ -4880,7 +4849,7 @@ extern const CallbackOperations std_Func_impl_vftable_BSEntitlement;
 
 inline void* AllocateCallback(size_t size)
 {
-    void* memory = MemoryManager::Instance().Allocate(size, 0, false);
+    void* memory = operator new(size);
     if (!memory)
         std::_Xbad_alloc();
     return memory;
@@ -5020,7 +4989,7 @@ struct std__Func_class {
 
 void std_Func_class_Reset_Bind_BSBNetAccountManager(std__Func_class* target, BoundCall* _Val)
 {
-    CallImpl* impl = (CallImpl*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    CallImpl* impl = (CallImpl*)operator new(0x38);
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
@@ -5065,7 +5034,7 @@ struct Host {
 };
 
 void std_Func_class_Reset_alloc_BSEntitlement(Host* self, Src* _Val) {
-    Node* n = (Node*)MemoryManager::Instance().Allocate(0x48, 0, false);
+    Node* n = (Node*)operator new(0x48);
     if (!n) {
         std::_Xbad_alloc();
     }
@@ -5112,7 +5081,7 @@ struct Host {
 };
 
 void std_Func_class_Reset_alloc_BSLegalDocument(Host* self, Src* _Val) {
-    Node* n = (Node*)MemoryManager::Instance().Allocate(0x48, 0, false);
+    Node* n = (Node*)operator new(0x48);
     if (!n) {
         std::_Xbad_alloc();
     }
@@ -5152,7 +5121,7 @@ extern const CallbackOperations std_Func_impl_vftable_Pmf_wrap_BSBNetAccountMana
 
 inline void* AllocateCallback(size_t size)
 {
-    void* memory = MemoryManager::Instance().Allocate(size, 0, false);
+    void* memory = operator new(size);
     if (!memory)
         std::_Xbad_alloc();
     return memory;
@@ -8503,7 +8472,7 @@ struct BSStringT
         char* p = pString;
         if (p)
         {
-            MemoryManager::Instance().Deallocate(p, false);
+            operator delete[](p);
             pString = 0;
         }
     }
@@ -8657,14 +8626,14 @@ struct System {
     void* m_serverMessage_m_dynamicBuffer__Mylast;
     void* m_serverMessage_m_dynamicBuffer__Myend;
     uint8_t unk30[0x108];
-    void* unk138;
+    void* m_additionalInformation;
     void* m_additionalInformation_m_dynamicBuffer__Mylast;
     void* m_additionalInformation_m_dynamicBuffer__Myend;
 };
 
 extern "C" void bnet_AccountAuthenticationStatus_System_dtor(System* self)
 {
-    void* rbx = &self->unk138;
+    void* rbx = &self->m_additionalInformation;
     void* rdi = self;
     if (*reinterpret_cast<void**>(rbx) != nullptr) {
         reinterpret_cast<void(*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(rbx);
@@ -8982,7 +8951,7 @@ void BSPlatform_BSAsyncRequest_dtor_BSEntitlement(AsyncRequest* model);
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class AsyncRequest
@@ -9012,7 +8981,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSLegalDocument(void* apArg
     BSPlatform_BSAsyncRequest_dtor_BSLegalDocument(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9033,7 +9002,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9054,7 +9023,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9075,7 +9044,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9122,11 +9091,6 @@ class BaseCallback
 public:
     virtual ~BaseCallback() {}
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     uint64_t m_operationId;     // 0x08
     bool m_dataSet;             // 0x10
 };
@@ -9169,7 +9133,7 @@ extern uint8_t bnet_BaseCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* bnet_Callback_bool_bnet_HttpResponseInfo_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -9188,7 +9152,7 @@ extern uint8_t bnet_BaseCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* bnet_CallbackBind_scalar_deleting_dtor_bnet_std_void_t(void** self, uint32_t flags) {
@@ -9215,7 +9179,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9236,7 +9200,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9257,7 +9221,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9306,11 +9270,6 @@ class BaseCallback
 public:
     virtual ~BaseCallback() {}
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     uint64_t m_operationId;     // 0x08
     bool m_dataSet;             // 0x10
 };
@@ -9357,7 +9316,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* bnet_CallbackBind_scalar_deleting_dtor_bool(void** self, uint32_t flags) {
@@ -9375,7 +9334,7 @@ extern uint8_t std_Func_base_vftable_BSEntitlement[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSEntitlement(void** self, uint32_t flags) {
@@ -9394,7 +9353,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_17[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSBNetAccountManager(void** self, uint32_t flags) {
@@ -9427,7 +9386,7 @@ void* __thiscall std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64
 
 
     // then call Deallocate
-    MemoryManager::Instance().Deallocate(thisptr, false);
+    operator delete(thisptr);
     return thisptr;
 }
 }   // namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_char_BSBNetAccountManager
@@ -9439,7 +9398,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_16[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_fb41d256(void** self, uint32_t flags) {
@@ -9458,7 +9417,7 @@ extern uint8_t std_Func_base_vftable_BSEntitlement[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_BSEntitlement(void** self, uint32_t flags) {
@@ -9477,7 +9436,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_17[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_BSBNetAccountManager_BSLegalDocument(void** self, uint32_t flags) {
@@ -9496,7 +9455,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Pmf_wrap_BSBNetAccountManager(void** self, uint32_t flags) {
@@ -9520,7 +9479,7 @@ void* BSPlatform_BSEntitlement_scalar_deleting_dtor(void* self, int flags)
     BSPlatform_BSEntitlement_dtor(self);
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -9528,7 +9487,7 @@ void* BSPlatform_BSEntitlement_scalar_deleting_dtor(void* self, int flags)
 
 // @f4 0x1425bf3d0
 namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor {
-extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct ExternalAuthInfo{void* vtable;void* field8;Buffer m_payload_m_dynamicBuffer;~ExternalAuthInfo(){vtable=bnet_ExternalAuthInfo_vftable;}ExternalAuthInfo* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};ExternalAuthInfo* ExternalAuthInfo::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~ExternalAuthInfo();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct ExternalAuthInfo{void* vtable;void* field8;Buffer m_payload_m_dynamicBuffer;~ExternalAuthInfo(){vtable=bnet_ExternalAuthInfo_vftable;}ExternalAuthInfo* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};ExternalAuthInfo* ExternalAuthInfo::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~ExternalAuthInfo();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor
 
 // @f4 0x1425bf460
@@ -9538,7 +9497,7 @@ struct std_vector_char_bnet__impl_StdAllocator_char;extern void (*imp_Orphan_all
 
 struct std_vector_char_bnet__impl_StdAllocator_char{void* _Myfirst;void* _Mylast;void* _Myend;void clear(){if(_Myfirst){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(_Myfirst);_Myfirst=0;_Mylast=0;_Myend=0;}}};
 struct SteamExternalAuthInfo{const void* vptr;void* field8;std_vector_char_bnet__impl_StdAllocator_char m_payload_m_dynamicBuffer;SteamExternalAuthInfo* bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned);};
-SteamExternalAuthInfo* SteamExternalAuthInfo::bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned flags){vptr=bnet_ExternalAuthInfo_vftable;m_payload_m_dynamicBuffer.clear();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+SteamExternalAuthInfo* SteamExternalAuthInfo::bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned flags){vptr=bnet_ExternalAuthInfo_vftable;m_payload_m_dynamicBuffer.clear();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_bnet_SteamExternalAuthInfo_scalar_deleting_dtor
 
 // @f4 0x1425bf4f0  bscore/BSTArray.inl:602
@@ -12649,7 +12608,7 @@ Object* std_Func_impl_Copy_lambda_fb41d256(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
+		_Where = operator new(0x28);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -12685,7 +12644,7 @@ Object* std_Func_impl_Copy_BSEntitlement(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -12722,7 +12681,7 @@ Object* std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument(Object* apThis, 
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -12758,7 +12717,7 @@ Object* std_Func_impl_Copy_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x38, 0, false);
+		_Where = operator new(0x38);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -12782,7 +12741,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -12819,7 +12778,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -12856,7 +12815,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -12893,7 +12852,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -13491,7 +13450,7 @@ Object* std_Func_impl_Move_lambda_fb41d256(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
+		_Where = operator new(0x28);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -13527,7 +13486,7 @@ Object* std_Func_impl_Move_BSEntitlement(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -13566,7 +13525,7 @@ struct FuncImpl {
 
 FuncImpl* std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument(FuncImpl* self, FuncImpl* _Where) {
     if (!_Where) {
-        _Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x48, 0, false);
+        _Where = (FuncImpl*)operator new(0x48);
         if (!_Where) std::_Xbad_alloc();
     }
     _Where->vtable = &std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
@@ -13600,7 +13559,7 @@ Object* std_Func_impl_Move_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x38, 0, false);
+		_Where = operator new(0x38);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -13925,7 +13884,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -13966,7 +13925,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -14007,7 +13966,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -14046,7 +14005,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.

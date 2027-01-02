@@ -18,6 +18,7 @@
 #include "shared/ScrapBuffer.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IFormFactory.h"
 #include "NiAVObject.h"
 #include "shared/FixedString.h"
@@ -414,32 +415,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 // src: symbol map (TESCondition::Load)
 class TESConditionItem;
@@ -1044,14 +1019,14 @@ struct Type;
 struct Type
 {
 	char pad00[0x12c];
-	unsigned char u12c;
+	unsigned char bEnableFOVChange;
 };
 
 extern Type* BGSCameraShot_rContext;
 
 void BGSCameraShot_SetEnableFOVChange(bool abEnable)
 {
-	BGSCameraShot_rContext->u12c = (unsigned char)abEnable;
+	BGSCameraShot_rContext->bEnableFOVChange = (unsigned char)abEnable;
 }
 }   // namespace ns_BGSCameraShot_SetEnableFOVChange
 
@@ -1489,7 +1464,7 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteFormFactory_BGSCameraShot_99_sca
 {
     object->ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1520,7 +1495,7 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteObjectFormFactory_BGSCameraShot_
 {
     object->ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1538,7 +1513,7 @@ BGSCameraShot* BGSCameraShot_scalar_deleting_dtor(BGSCameraShot* shot, unsigned 
     BGSCameraShot_dtor(shot);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(shot, false);
+        operator delete(shot);
     }
     return shot;
 }
@@ -1567,7 +1542,7 @@ BGSCameraShot* ConcreteFormFactory<BGSCameraShot, static_cast<ENUM_FORM_ID>(99)>
     const int initialized = 2;
 
     const size_t formSize = 0xa8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSCameraShot_ctor(storage);
     }

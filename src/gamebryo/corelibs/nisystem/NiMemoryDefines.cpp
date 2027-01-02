@@ -2317,14 +2317,6 @@ enum NiMemEventType {
     NI_MALLOC
 };
 
-// Gamebryo's allocator interface: slot 1 allocates.  src: Gamebryo NiAllocator
-class NiAllocator {
-public:
-    virtual ~NiAllocator();
-    virtual void* Allocate(size_t& sizeInBytes, size_t& alignment, NiMemEventType eventType, bool provideAccurateSizeOnDeallocate,
-                           const char* file, int line, const char* function);
-};
-
 // Gamebryo's memory manager: its allocator first.  src: Gamebryo NiMemManager
 class NiMemManager {
 public:
@@ -2454,15 +2446,6 @@ enum NiMemEventType {
     NI_ALIGNEDFREE
 };
 
-// Gamebryo's allocator interface: slot 2 releases memory.  src: Gamebryo NiAllocator
-class NiAllocator {
-public:
-    virtual ~NiAllocator();
-    virtual void* Allocate(size_t& sizeInBytes, size_t& alignment, NiMemEventType eventType, bool provideAccurateSizeOnDeallocate,
-                           const char* file, int line, const char* function);
-    virtual void Deallocate(void* memory, NiMemEventType eventType, size_t sizeInBytes);
-};
-
 // Gamebryo's memory manager: its allocator first.  src: Gamebryo NiMemManager
 class NiMemManager {
 public:
@@ -2514,9 +2497,7 @@ struct NiAllocator {
     virtual void* AllocateExternal(uint64_t& stSizeInBytes, uint64_t& stAlignment, int32_t eEventType, bool bProvideAccurateSizeOnDeallocate, const char* pcFile, int32_t iLine, const char* pcFunction);
 };
 
-struct NiMemManager {
-    NiAllocator* m_pkAllocator;
-};
+class NiMemManager;
 
 extern NiMemManager* __restrict NiMemManager_ms_pkMemManager;
 

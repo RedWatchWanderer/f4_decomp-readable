@@ -745,7 +745,7 @@ struct hkbNamedStringEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_name; // +0x10
     uint8_t pad11[0x7];
     void* m_data; // +0x18
 };
@@ -756,7 +756,7 @@ void hkStringPtr_dtor(void*);
 void* hkbNamedStringEventPayload_dtor(hkbNamedStringEventPayload* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m_data);
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_name);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

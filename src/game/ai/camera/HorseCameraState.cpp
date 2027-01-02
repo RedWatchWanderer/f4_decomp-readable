@@ -12,7 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/HorseCameraState.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
@@ -993,7 +993,7 @@ namespace ns_HorseCameraState_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Reference-counted scene object (NiRefObject: count at 0x08, slot 1 deletes it).

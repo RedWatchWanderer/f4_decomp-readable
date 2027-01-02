@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -512,7 +512,7 @@ struct WarpTarget {
 struct MovementPlannerAgentWarpView {
     uint8_t unk00[0x28];
     uint8_t unk28[0x30];    // 28 (a saved location)
-    uint8_t unk58[0x30];    // 58 (a saved location)
+    uint8_t WarpLocation[0x30];    // 58 (a saved location)
     float fWarpTimer;            // 88
     uint32_t unk8C;
     WarpTarget* pActor;     // 90
@@ -528,7 +528,7 @@ void BSPathingLocation_Write(void* location, BSPathingStreamWrite* stream);  // 
 void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, BSPathingStreamWrite* arStream)
 {
     BSPathingLocation_Write(agent->unk28, arStream);
-    BSPathingLocation_Write(agent->unk58, arStream);
+    BSPathingLocation_Write(agent->WarpLocation, arStream);
     arStream->WriteFloat(agent->fWarpTimer);
     arStream->DoWriteNumericID(agent->pActor ? agent->pActor->iFormID : 0);
     arStream->WriteUInt32(agent->eState);
@@ -944,15 +944,15 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0x24);
 	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
+	if (ploc)
 	{
-	v2->u0 = aP0->x;
-	v2->u4 = aP0->y;
-	v2->u8 = aP0->z;
-	v2->f18 = aP1;
-	v2->f1c = aP2;
-	v2->u20 = aP3;
+	ploc->u0 = aP0->x;
+	ploc->u4 = aP0->y;
+	ploc->u8 = aP0->z;
+	ploc->f18 = aP1;
+	ploc->f1c = aP2;
+	ploc->u20 = aP3;
 	}
 	}
 	return r0;
@@ -1207,7 +1207,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementPlannerAgentWarp, BST
 {
     object->AutoRegisterCreator<MovementPlannerAgentWarp, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1256,7 +1256,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPla
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1323,7 +1323,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementPlannerA
 {
     object->AutoRegisterMovementAgentCreator<MovementPlannerAgentWarp>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1359,7 +1359,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementPlannerAgentWarp, Movem
 {
     object->BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1383,7 +1383,7 @@ void* IMovementSetWarp::IMovementSetWarp_scalar_deleting_dtor(unsigned int flags
 {
 	this->IMovementSetWarp::~IMovementSetWarp();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1401,7 +1401,7 @@ void* ScalarDeletingDestructor(MovementPlannerAgentWarp* object, unsigned int fl
 {
     MovementPlannerAgentWarp_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1440,7 +1440,7 @@ MovementPlannerAgentWarp* BSTDerivedCreator<MovementPlannerAgentWarp, MovementAg
     const int initialized = 2;
 
     const size_t objectSize = 0xc8;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return MovementPlannerAgentWarp_ctor(storage);
     }

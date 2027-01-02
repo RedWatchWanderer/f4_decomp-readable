@@ -23,18 +23,12 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "shared/BGSEquipIndex.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "NiPointer.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140fd3e90 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -664,19 +658,7 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
-
-// src: PDB 1.10.155 (class, the base, the size, 0x30)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-    uint8_t unknown018[0x18];
-};
+class BGSSaveFormBuffer;
 
 // src: PDB 1.10.155 (class, the member at its offset, the size, 0x8)
 struct bhkCollisionQueryResultHandle
@@ -698,23 +680,11 @@ namespace CELLJobs
     struct AnimatedRefJobData;
 }
 
-// src: PDB 1.10.155 (class, the base, the size, 0x148)
-class BGSExplosion : public TESForm
-{
-    uint8_t unknown020[0x128];
-};
+class BGSExplosion;
 
-// src: PDB 1.10.155 (class, the base, the size, 0xd0)
-class MagicItem : public TESForm
-{
-    uint8_t unknown020[0xb0];
-};
+class MagicItem;
 
-// src: PDB 1.10.155 (class, the base, the size, 0x1b0)
-class TESAmmo : public TESForm
-{
-    uint8_t unknown020[0x190];
-};
+class TESAmmo;
 
 
 // src: PDB 1.10.155 (enumeration, the enumerator the code sets)

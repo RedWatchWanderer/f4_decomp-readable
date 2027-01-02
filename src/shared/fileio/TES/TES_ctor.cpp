@@ -2,6 +2,7 @@
 #include "BSTArray_inst.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <new>
@@ -92,10 +93,6 @@ class IOManager {
 public:
     char ioState[0x1480];
     IOManager();
-    void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 class ModelLoader {
 public:
@@ -225,10 +222,6 @@ extern float bhkCharacterController_fMoveLimitMass, bhkCharacterController_fMult
 
 extern float BSFadeNode_pfFadeOutMultiplierA_6, BSFadeNode_pfFadeOutMultiplierA_7, BSFadeNode_fFadeInAlphaThreshold, BSFadeNode_fFadeOutAlphaThreshold, BSFadeNode_fFadeInTime, BSFadeNode_fFadeOutTime,
     BSFadeNode_fDistanceMultiplier;
-inline void* operator new[](size_t size) throw()
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 // src: PC_PDB_2019 0x1400f4700
 TES::TES(

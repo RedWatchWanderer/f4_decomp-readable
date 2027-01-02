@@ -25,13 +25,7 @@ struct AllocContextGuard
 
 extern void* operator_new(size_t size);
 
-class CombatGroup
-{
-public:
-    bool AddTarget(class Actor* apTarget);
-    bool AddMember(class Actor* apActor);
-    void RemoveAllMembers();
-};
+class CombatGroup;
 
 class CombatController
 {

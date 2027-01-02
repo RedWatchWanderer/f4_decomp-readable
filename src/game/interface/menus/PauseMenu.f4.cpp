@@ -6,7 +6,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/IMenu.h"
@@ -267,13 +267,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 class IMenu;
 
-// Loads the menus' movies.  src: PC_PDB_2019 (class name)
-class BSScaleformManager {
-public:
-    // src: PC_PDB_2019 (bound name)
-    bool LoadMovie(IMenu& menu, Scaleform::Ptr<Scaleform::GFx::Movie>& movie, const char* name, const char* rootPath,
-        Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
-};
+class BSScaleformManager;
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
 extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
@@ -284,12 +278,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -894,16 +883,6 @@ private:
     MEM_CONTEXT previous;
 };
 
-class UIMessage {
-public:
-    virtual ~UIMessage();
-
-private:
-    BSFixedString menu;
-    UI_MESSAGE_TYPE type;
-};
-
-
 class BSUIMessageData : public IUIMessageData {
 public:
     virtual ~BSUIMessageData();
@@ -1301,7 +1280,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage
 namespace ns_UIMessageDataFactory_CreateT_BSUIMessageData {
 static inline void* HeapAllocate(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 class UIMessageBase_UIMessage_ctor {

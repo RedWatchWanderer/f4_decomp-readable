@@ -1149,10 +1149,10 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
     int64_t *v3;
     int64_t *v4;
     struct { uint8_t *v; } w_v5;
-    int64_t v6;
+    int64_t i;
 
     w_v5.v = a1 + 0x10;
-    for (v6 = 3; v6 != 0; --v6) {
+    for (i = 3; i != 0; --i) {
         v2 = *(int64_t *)w_v5.v;
         v1 = (int *)(v2 + 0x30);
         --*v1;
@@ -1188,32 +1188,32 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
         }
         w_v5.v += 8;
     }
-    v6 = *(int64_t *)a1;
+    i = *(int64_t *)a1;
     v3 = *(int64_t **)(a1 + 8);
-    if (v6 != 0) {
-        *(int64_t **)(v6 + 8) = v3;
+    if (i != 0) {
+        *(int64_t **)(i + 8) = v3;
     }
     if (v3 != nullptr) {
-        *v3 = v6;
+        *v3 = i;
     }
     else {
-        *(int64_t *)(self + 0x48) = v6;
+        *(int64_t *)(self + 0x48) = i;
     }
     --*(int *)(self + 0x50);
-    v6 = *(int64_t *)(a1 + 0x70);
-    v1 = (int *)(v6 + 0x1018);
+    i = *(int64_t *)(a1 + 0x70);
+    v1 = (int *)(i + 0x1018);
     --*v1;
     if (*v1 == 0) {
-        if (*(int64_t *)(v6 + 0x1008) != 0) {
-            *(uint64_t *)(*(int64_t *)(v6 + 0x1008) + 0x1010) = *(uint64_t *)(v6 + 0x1010);
+        if (*(int64_t *)(i + 0x1008) != 0) {
+            *(uint64_t *)(*(int64_t *)(i + 0x1008) + 0x1010) = *(uint64_t *)(i + 0x1010);
         }
         else {
-            *(uint64_t *)(self + 0x40) = *(uint64_t *)(v6 + 0x1010);
+            *(uint64_t *)(self + 0x40) = *(uint64_t *)(i + 0x1010);
         }
-        if (*(int64_t *)(v6 + 0x1010) != 0) {
-            *(uint64_t *)(*(int64_t *)(v6 + 0x1010) + 0x1008) = *(uint64_t *)(v6 + 0x1008);
+        if (*(int64_t *)(i + 0x1010) != 0) {
+            *(uint64_t *)(*(int64_t *)(i + 0x1010) + 0x1008) = *(uint64_t *)(i + 0x1008);
         }
-        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockFree(reinterpret_cast<void *>(v6), 0x1020);
+        reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->blockFree(reinterpret_cast<void *>(i), 0x1020);
     }
 }
 

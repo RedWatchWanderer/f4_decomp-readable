@@ -340,6 +340,18 @@ hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer(int memorySize, int numThreads,
 
 // @f4 0x141a9ee80  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:427
 namespace ns_hkMonitorStreamAnalyzer_captureFrameDetails {
+struct hkBool
+{
+    char m_bool; // +0x0
+};
+
+struct hkMonitorStreamAnalyzer
+{
+    char pad0[0x18];
+    int m_data_m_size; // +0x18
+    int m_data_m_capacityAndFlags; // +0x1C
+};
+
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkStringPtr_operator_assign(__int64, __int64);
 void hkArrayUtil_reserveMore(__int64, __int64, int);
@@ -348,13 +360,13 @@ void hkMonitorStreamFrameInfo_ctor_hkMonitorStreamAnalyzer(__int64);
 
 __int64 hkMonitorStreamAnalyzer_captureFrameDetails(__int64 obj, __int64 obj2, __int64 monitorStreamBegin, __int64 monitorStreamEnd, __int64 info)
 {
-    unsigned int value3 = (unsigned int)*(int*)(obj + 0x1c) & 1073741823;
+    unsigned int value3 = (unsigned int)reinterpret_cast<hkMonitorStreamAnalyzer*>(obj)->m_data_m_capacityAndFlags & 1073741823;
     unsigned int value4 = (unsigned int)monitorStreamEnd - (unsigned int)monitorStreamBegin;
-    if ((int)(value3 - *(int*)(obj + 0x18)) < (int)value4) {
-        *(unsigned char*)obj2 = 0;
+    if ((int)(value3 - reinterpret_cast<hkMonitorStreamAnalyzer*>(obj)->m_data_m_size) < (int)value4) {
+        reinterpret_cast<hkBool*>(obj2)->m_bool = 0;
         return obj2;
     }
-    __int64 ptr = ((__int64)*(int*)(info + 0x1c) << 4) + *(__int64*)obj;
+    __int64 ptr = ((__int64)reinterpret_cast<fields::hkMonitorStreamFrameInfo*>(info)->m_threadId << 4) + *(__int64*)obj;
     if (*(int*)(ptr + 8) == (int)((unsigned int)*(int*)(ptr + 0xc) & 1073741823)) {
         hkArrayUtil_reserveMore((__int64)hkContainerHeapAllocator_s_alloc, ptr, 40);
     }
@@ -367,13 +379,13 @@ __int64 hkMonitorStreamAnalyzer_captureFrameDetails(__int64 obj, __int64 obj2, _
     __int64 ptr2 = *(__int64*)ptr + ((value7 + (value7 << 2)) << 3);
     *(int*)(ptr + 8) = (unsigned int)value7 + 1;
     hkStringPtr_operator_assign(ptr2, info);
-    unsigned int value10 = *(int*)(info + 8);
-    *(int*)(ptr2 + 8) = value10;
+    unsigned int value10 = reinterpret_cast<fields::hkMonitorStreamFrameInfo*>(info)->m_indexOfTimer0;
+    reinterpret_cast<fields::hkMonitorStreamFrameInfo*>(ptr2)->m_indexOfTimer0 = value10;
     *(int*)(ptr2 + 0xc) = (unsigned int)*(int*)(info + 0xc);
     *(int*)(ptr2 + 0x10) = (unsigned int)*(int*)(info + 0x10);
     *(int*)(ptr2 + 0x14) = (unsigned int)*(int*)(info + 0x14);
     *(int*)(ptr2 + 0x18) = (unsigned int)*(int*)(info + 0x18);
-    *(int*)(ptr2 + 0x1c) = (unsigned int)*(int*)(info + 0x1c);
+    *(int*)(ptr2 + 0x1c) = (unsigned int)reinterpret_cast<fields::hkMonitorStreamFrameInfo*>(info)->m_threadId;
     *(int*)(ptr2 + 0x20) = (unsigned int)*(int*)(info + 0x20);
     *(int*)(ptr2 + 0x24) = (unsigned int)*(int*)(info + 0x24);
     unsigned int value12 = *(int*)(obj + 0x18);
@@ -985,21 +997,6 @@ typedef uint16_t hkUint16;
 
 
 
-struct hkMonitorStreamFrameInfo
-{
-    enum AbsoluteTimeCounter {};
-
-    hkStringPtr m_heading;
-    int m_indexOfTimer0;
-    int m_indexOfTimer1;
-    hkEnum<AbsoluteTimeCounter, hkUint32> m_absoluteTimeCounter;
-    float m_timerFactor0;
-    float m_timerFactor1;
-    int m_threadId;
-    int m_frameStreamStart;
-    int m_frameStreamEnd;
-};
-
 namespace hkMonitorStream
 {
     struct Command
@@ -1013,11 +1010,6 @@ namespace hkMonitorStream
         hkUint32 m_time1;
     };
 
-    struct MultiTimerCommand
-    {
-        TimerCommand m_timerCommand;
-        hkUint32 m_callCount;
-    };
 }
 
 class hkMonitorStreamAnalyzer
@@ -1090,11 +1082,6 @@ class hkMonitorStream
 		struct TimerBeginListCommand : public hkMonitorStream::TimerCommand
 		{
 			const char* m_nameOfFirstSplit;
-		};
-
-		struct TimerBeginObjectNameCommand : public hkMonitorStream::TimerCommand
-		{
-			const char* m_objectName;
 		};
 
 		struct MemoryCommand : public hkMonitorStream::Command
@@ -2179,10 +2166,7 @@ void* hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_Node(hkMemoryAllocator*
 namespace ns_hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_TimerCollector {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkMonitorStreamAnalyzer_TimerCollector
-{
-    uint8_t unknown000[0xb0];
-};
+struct hkMonitorStreamAnalyzer_TimerCollector;
 
 struct hkMemoryAllocator
 {
@@ -4055,9 +4039,7 @@ namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_insertAt {
 class hkMonitorStreamAnalyzer
 {
 public:
-	struct Node
-	{
-	};
+	struct Node;
 };
 
 template <class T>
@@ -4083,16 +4065,12 @@ namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_insertAt_2 {
 // hkArrayBase<hkMonitorStreamAnalyzer::Node*>::_insertAt
 // Inserts count elements at the given index through the splice path.
 
-class hkMemoryAllocator
-{
-};
+class hkMemoryAllocator;
 
 class hkMonitorStreamAnalyzer
 {
 public:
-	struct Node
-	{
-	};
+	struct Node;
 };
 
 template <class T>
@@ -4255,7 +4233,7 @@ template hkResult hkArrayBase<ns_hkArrayBase_hkMonitorStream_TimerCommand_reserv
 
 // @f4 0x141aa7b40  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkMonitorStreamFrameInfo {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -4307,7 +4285,7 @@ hkResult hkArrayBase_hkMonitorStreamAnalyzer_Node_ptr::hkArrayBase_hkMonitorStre
 
 // @f4 0x141aa7c00  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_setSize {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

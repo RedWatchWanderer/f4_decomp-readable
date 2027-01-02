@@ -16,6 +16,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
@@ -422,11 +423,6 @@ public:
 class CombatController : public CombatEventSource
 {
 };
-
-inline void operator delete(void* pMemory)
-{
-    MemoryManager::Instance().Deallocate(pMemory, false);
-}
 
 // Only the parts this function needs.
 class BSPathingSolution : public BSIntrusiveRefCounted
@@ -1950,11 +1946,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
-
 class BGSLoadGameBuffer;
 class CombatObject;
 class CombatObjectSaveLoadManager;
@@ -2366,10 +2357,6 @@ public:
 class PathingLockData : public BSPathingLockData
 {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     PathingLockData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, bool abRespectMinUse);
     virtual unsigned int GetType() const;
     virtual bool CanTraverse(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>& arDoor) const;
@@ -5887,15 +5874,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 struct BSIntrusiveRefCounted
 {

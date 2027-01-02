@@ -204,17 +204,17 @@ Item* Slots::bnet_TwitchAccountInfoResult_GetTwitchUserEmail()
 
 // @f4 0x14265e420
 struct StandInStruct {
-    void* field0;
+    void* m_userId_m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_userId_m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_TwitchAccountInfoResult_GetTwitchUserId(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_userId_m_dynamicBuffer__Myfirst;
+    if (obj->m_userId_m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;

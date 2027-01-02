@@ -1,6 +1,6 @@
 // Functions of game/magic/DamageEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -256,7 +256,7 @@ void* ScalarDeletingDestructor(DamageEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

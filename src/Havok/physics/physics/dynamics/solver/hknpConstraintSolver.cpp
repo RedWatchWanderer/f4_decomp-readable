@@ -55,14 +55,7 @@ struct hknpCsJacRange
     uint8_t m_solverId;
 };
 
-struct hknpConstraintSolver
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual hknpCsJacRange* allocateTemps(hknpCsJacRange* jacRange, hknpCsUint8Writer** writers);
-};
+class hknpConstraintSolver;
 
 hknpCsJacRange* hknpConstraintSolver_allocateTemps(hknpConstraintSolver* object, hknpCsJacRange* jacRange, hknpCsUint8Writer** writers)
 {

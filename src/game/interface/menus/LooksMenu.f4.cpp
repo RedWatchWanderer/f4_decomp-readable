@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include <new>
 #include <string.h>
@@ -524,7 +525,7 @@ namespace ns_LooksMenu_dtor {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 static inline void MemoryFree(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
+    operator delete(apMem);
 }
 
 class SWFToCodeFunctionHandler {
@@ -1889,18 +1890,6 @@ public:
     bool bUnknown08;  // meaning unknown
 };
 
-namespace Scaleform
-{
-class RefCountVImpl
-{
-public:
-    virtual ~RefCountVImpl();
-
-    unsigned long uiUnknown08;  // meaning unknown
-};
-}
-
-
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
 protected:
@@ -1929,14 +1918,6 @@ public:
     const NiPoint3& GetWeight() const;
     static bool ConvertWeightToTriangleCoord(NiPoint2& arCoord, const NiPoint3& arWeight);
     static float GetBodyMorphOffsetFromTriangleCoord(NiPoint2& arCoord);
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-
-    bool SetGraphVariable(const BSFixedString& arName, float afValue);
 };
 
 struct BSActiveGraphIfInactiveEvent;

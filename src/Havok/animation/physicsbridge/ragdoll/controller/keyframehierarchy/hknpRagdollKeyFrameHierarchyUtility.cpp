@@ -32,13 +32,7 @@ struct hknpBodyId
 };
 
 class hknpBody;
-struct hknpWorld
-{
-    char pad00[0x20];
-    hknpBody* m_bodyManager_m_bodies_m_data;
-    char pad28[0xb8];
-    hknpMotion* m_motionManager_m_motions_m_data;
-};
+class hknpWorld;
 
 struct hknpRagdollKeyFrameHierarchyUtility
 {

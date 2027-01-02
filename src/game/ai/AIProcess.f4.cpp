@@ -14,7 +14,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "Actor.h"
@@ -1229,6 +1229,8 @@ extern "C" BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apPro
 
 
 
+class TESForm;
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
@@ -1296,6 +1298,7 @@ public:
     EquippedItemArray EquippedItems;     // +0x288
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -1906,7 +1909,7 @@ static inline bool Empty(const LocationList &list) {
 static __forceinline void Push(LocationList &list, TESObjectREFR *const &item) {
   TESObjectREFR *newItem = item;
   if (list.m_item) {
-    void *memory = MemoryManager::Instance().Allocate(sizeof(LocationList), 0, false);
+    void *memory = operator new(sizeof(LocationList));
     LocationList *node = new (memory) LocationNode(list.m_item);
     node->m_pkNext = list.m_pkNext;
     list.m_pkNext = node;
@@ -1922,7 +1925,7 @@ static __forceinline TESObjectREFR *Pop(LocationList &list) {
     list.m_item = next->m_item;
     next->m_pkNext = 0;
     BSSimpleList_TESObjectREFR_dtor(next);
-    MemoryManager::Instance().Deallocate(next, false);
+    operator delete(next);
   } else {
     list.m_item = 0;
   }
@@ -2410,6 +2413,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
 
 // @f4 0x140e2ee10  game/ai/AIProcess.cpp:1762
 namespace ns_AIProcess_ProcessFollow_Low {
+class TESWorldSpace;
 
 
 
@@ -2417,9 +2421,27 @@ namespace ns_AIProcess_ProcessFollow_Low {
 
 
 
+class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
+class TESObjectCELL;
 
+class TESObjectREFR : public TESForm,
+                      public BSHandleRefObject,
+                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>,
+                      public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder,
+                      public IKeywordFormBase,
+                      public ActorValueOwner,
+                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
+{
+public:
+    TESWorldSpace* GetWorldspace();
+    float GetDistanceSqFromReference(const TESObjectREFR*, bool, bool, bool) const;
+    TESObjectCELL* pParentCell;                  // +B8
+    OBJ_REFR data;                               // +C0
+};
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -2476,6 +2498,12 @@ public:
     }
 };
 
+class BSPathingAvoidNodeArray;
+class Actor : public TESObjectREFR
+{
+public:
+    bool SetPathfindingGoal(const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, BSPathingAvoidNodeArray*);
+};
 class PlayerCharacter
 {
 public:
@@ -2484,6 +2512,31 @@ public:
 };
 
 
+class TESPackage : public TESForm
+{
+public:
+    virtual bool IsActorAtLocation(Actor*, bool, float, bool);
+    bool GetIsCreated();
+    void SetWaiting(bool);
+    float GetPackageRadiusActorToRefTarget(Actor*, bool);
+    PACKAGE_DATA PackData;
+    class TESPackageData* pPackData;
+    class PackageLocation* pPackLoc;
+};
+class ActorPackage
+{
+public:
+    void Clear(Actor&);
+    BSSpinLock PackageLock;
+    TESPackage* pPackage;
+    class ActorPackageData* pData;
+    BSPointerHandle<TESObjectREFR> hTarget;
+    int iCurrentProcedureIndex;
+    float fPackageStartTime;
+    unsigned int iModifiedPackageFlag;
+    unsigned short iModifiedInterruptFlag;
+    unsigned char ucActorPackageFlags, ucPreferredSpeed;
+};
 
 class AIProcess
 {
@@ -2553,15 +2606,15 @@ void AIProcess::ProcessFollow_Low(Actor* apActor)
     {
         float distance = CurrentPackage.pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
         bool sameWorld = true;
-        TESWorldSpace* pws1 = apActor->GetWorldSpace();
-        if (pws1 != sptarget->GetWorldSpace())
+        TESWorldSpace* pws1 = apActor->GetWorldspace();
+        if (pws1 != sptarget->GetWorldspace())
             sameWorld = false;
         if (!Actor_IsPathing(apActor) && sptarget &&
             (!sameWorld || apActor->GetDistanceSqFromReference(sptarget, false, false, true) > distance * distance))
         {
             TESObjectCELL* cell = sptarget->pParentCell;
             apActor->SetPathfindingGoal(sptarget->data.Location, cell,
-                                        sptarget->GetWorldSpace(), distance, 0);
+                                        sptarget->GetWorldspace(), distance, 0);
         }
     }
 }
@@ -2786,16 +2839,6 @@ public:
 class PathingRequest : public BSPathingRequest {
 public:
     PathingRequest();
-
-    static __forceinline void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
 private:
     char followingFlags[0x140 - sizeof(BSPathingRequest)];

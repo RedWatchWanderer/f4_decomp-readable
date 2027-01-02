@@ -6,20 +6,9 @@
 extern "C" float __cdecl fmodf(float, float);
 
 namespace Scaleform {
-namespace GFx {
-class Value {
-public:
-  void *pObjectInterface;
-  unsigned Type;
-  void *mValue;
-  unsigned __int64 DataAux;
-};
-} // namespace GFx
+ // namespace GFx
 } // namespace Scaleform
 
-class BSGFxObject : public Scaleform::GFx::Value {
-  char handler[24];
-};
 class BSGFxDisplayObjectScopedUpdate {
   __declspec(align(16)) char displayInfo[464];
 

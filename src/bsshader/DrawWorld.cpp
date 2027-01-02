@@ -36,6 +36,7 @@
 #include "shared/Viewport.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObjectNET.h"
 #include "shared/NiFrustum.h"
 #include "shared/Point3.h"
@@ -222,7 +223,7 @@ public:
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    void* unk150;
+    void* pPortalGraphEntry;
 };
 
 
@@ -255,7 +256,7 @@ void DrawWorld::Shutdown()
     DrawWorld_spCombatDebugAccum = 0;
     DrawWorld_spLookAtDebugAccum = 0;
     DrawWorld_spScreenSplatterAccum = 0;
-    DrawWorld_pDrawWorldGeomListCullProc1->unk150 = 0;
+    DrawWorld_pDrawWorldGeomListCullProc1->pPortalGraphEntry = 0;
     if (DrawWorld_pDrawWorldGeomListCullProc0)
         DrawWorld_pDrawWorldGeomListCullProc0->Unk18(1);
     if (DrawWorld_pDrawWorldGeomListCullProc1)
@@ -4790,11 +4791,7 @@ Object& Object::BSTArrayIterator_BSCullingGroup_operator_inc()
 namespace ns_NiPointer_BSShadowFrustumLight_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {
@@ -4852,7 +4849,7 @@ void* BSGeometryListCullingProcess_scalar_deleting_dtor(void* apArg1, int apArg2
     BSGeometryListCullingProcess_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4873,7 +4870,7 @@ void* ImageSpaceEffectParam::BSImagespaceShaderCopyParam_scalar_deleting_dtor(un
 {
 	this->ImageSpaceEffectParam::~ImageSpaceEffectParam();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6132,7 +6129,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -6162,10 +6159,10 @@ void atexit_DrawWorld_Additional1stPersonGeom()
             unsigned __int64 cur2 = (unsigned int)DrawWorld_Additional1stPersonGeom_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -6224,7 +6221,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -6254,10 +6251,10 @@ void atexit_DrawWorld_kAccumNonShadowA()
             unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumNonShadowA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -6284,7 +6281,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -6314,10 +6311,10 @@ void atexit_DrawWorld_kAccumOneA()
             unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumOneA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -6344,7 +6341,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -6374,10 +6371,10 @@ void atexit_DrawWorld_kAccumTwoA()
             unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumTwoA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

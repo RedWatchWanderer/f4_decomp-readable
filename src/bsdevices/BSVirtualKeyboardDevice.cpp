@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "shared/DispatchObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b32460  bsdevices/BSVirtualKeyboardDevice.cpp:14
 extern const char BSVirtualKeyboardDevice_vftable[];
@@ -36,7 +36,7 @@ BSVirtualKeyboardDevice* BSVirtualKeyboardDevice_scalar_deleting_dtor(BSVirtualK
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

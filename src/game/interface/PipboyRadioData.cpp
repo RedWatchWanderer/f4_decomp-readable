@@ -5,7 +5,7 @@
 #include <new>
 #include <windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Counts.h"
 #include "shared/PipboyDataGroup.h"
 #include "BSTEventSource.h"
@@ -572,7 +572,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call(cha
 // @f4 0x140c4c560
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_float_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -613,7 +613,7 @@ PipboyRadioData* PipboyRadioData_scalar_deleting_dtor(PipboyRadioData* object, u
     BSTEventSource_PipboyValueChangedEvent_dtor(&object->unk08);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
+        operator delete((OwnedObject*)object);
     }
     return object;
 }

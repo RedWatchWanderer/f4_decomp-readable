@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -318,8 +318,7 @@ struct BSTSmartPointerIntrusiveRefCount<ExtraDataList> {
     }
     static void Release(ExtraDataList* p) {
         if (_InterlockedDecrement(&p->uiRefCount) == 0) {
-            p->~ExtraDataList();
-            MemoryManager::Instance().Deallocate(p, false);
+            delete p;
         }
     }
 };

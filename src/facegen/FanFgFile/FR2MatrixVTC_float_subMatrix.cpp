@@ -1,12 +1,8 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 
 // src: PC_PDB_2019 0x140003110
-inline void __cdecl operator delete(void* p)
-{
-    MemoryManager::Instance().Deallocate(p, false);
-}
 
 #include <vector>
 

@@ -568,9 +568,7 @@ struct TraitBool
 class hkTrackerScanSnapshot
 {
 public:
-	struct Block
-	{
-	};
+	struct Block;
 };
 
 struct hkArrayUtil

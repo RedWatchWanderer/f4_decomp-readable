@@ -2205,7 +2205,7 @@ struct ContainerStruct
 struct DataStruct
 {
     uint8_t unk00[0xdc];
-    uint8_t unkdc;
+    uint8_t ActorAttributes_ucTraversalFlags;
 };
 
 extern "C" uint8_t CombatCoverSearch_QTraversalFlags(ContainerStruct* self)
@@ -2215,7 +2215,7 @@ extern "C" uint8_t CombatCoverSearch_QTraversalFlags(ContainerStruct* self)
     if (data_ptr != nullptr)
     {
         DataStruct* data = (DataStruct*)data_ptr;
-        return data->unkdc;
+        return data->ActorAttributes_ucTraversalFlags;
     }
 
     return 1;
@@ -2739,11 +2739,6 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicyFindCover_CombatPathDestination
 // @f4 0x1410213e0  game/ai/combat/combatpathingrequestgeneric.inl:62
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover {
 struct Object;
-
-struct CombatPathingSearchPolicyStandard
-{
-	char pSearch[0x8];
-};
 
 struct Object
 {

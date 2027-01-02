@@ -6,6 +6,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include <Windows.h>
@@ -64,7 +65,6 @@ public:
 
 struct FinalizeDismembermentData {
     ~FinalizeDismembermentData();
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
 namespace {
@@ -462,8 +462,7 @@ void BGSDismembermentManager::AddFinalizeDismembermentObject(
   if (map.contains(ahActor)) {
     map.get(ahActor, pfinalizeData);
   } else {
-    void *mem = MemoryManager::Instance().Allocate(sizeof(FinalizeDismembermentData), 0, false);
-    pfinalizeData = mem ? new (mem) FinalizeDismembermentData : 0;
+    pfinalizeData = new FinalizeDismembermentData;
     map.set(ahActor, pfinalizeData);
   }
   if (abDetach) {
@@ -610,7 +609,6 @@ struct FinalizePartEntry {
 };
 
 struct FinalizeDismembermentData {
-    static void* operator new(size_t sz) { return MemoryManager::Instance().Allocate(sz, 0, false); }
     BSTObjectArena<FinalizeObjectEntry, BSTObjectArenaHeapAlloc, 16> DetachObjects;
     BSTObjectArena<FinalizePartEntry, BSTObjectArenaHeapAlloc, 16> UncullObjects;
     BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaHeapAlloc, 16> CachedHavokPhysicsSaveLoadData;
@@ -1166,8 +1164,6 @@ public:
     enum GEOMETRY_TYPE { };
 
     BSDismembermentLimbExtraData(int aiLimb, GEOMETRY_TYPE aeType);
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     unsigned char pad00[0x20];
 };

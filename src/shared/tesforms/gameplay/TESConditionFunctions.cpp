@@ -2106,12 +2106,6 @@ bool Script::GetVampireFeedConditionFunction(ConditionCheckParams& arData, void*
 
 // @f4 0x1404c85b0  shared/tesforms/gameplay/TESConditionFunctions.cpp:1151
 namespace ns_Script_GetClothingValueConditionFunction {
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -4696,14 +4690,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: TESNPC (only the class is used here)
-class TESNPC : public TESForm {
-public:
-    uint8_t pad20[0x240 - 0x20];
-    TESClass* m_class;                  // 240
-};
-
-
 // stand-in: TESObjectREFR (only the fields used here)
 class TESObjectREFR : public TESForm {
 public:
@@ -5069,13 +5055,6 @@ bool Cmd_GetIsCreatureType_Eval(ConditionCheckParams& arData, void* apParam1, vo
 
 // @f4 0x1404cac00  shared/tesforms/gameplay/TESConditionFunctions.cpp:2749
 namespace ns_Script_GetIsSexConditionFunction {
-
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESNPC (the actor base)
 class TESNPC : public TESForm {
@@ -5551,139 +5530,6 @@ namespace ns_Script_GetIsChildConditionFunction {
 // executable ("IsChild >> %0.2f")
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
-
-class TESObjectREFR
-{
-public:
-	virtual void Unk00();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual void GetFormEditorIDLength();
-	virtual void GetFormEditorID();
-	virtual void SetFormEditorID();
-	virtual void IsParentForm();
-	virtual void IsParentFormTree();
-	virtual void IsFormTypeChild();
-	virtual void LoopingActivate();
-	virtual void Activate();
-	virtual void SetFormID();
-	virtual void GetObjectTypeName();
-	virtual void QAvailableInGame();
-	virtual void GetObjectTemplate();
-	virtual void GetPreviewTransform();
-	virtual void GetSoundTagComponent();
-	virtual void GetFilledSlots();
-	virtual void GetFilledSlotsImpl();
-	virtual void GetDesirability();
-	virtual void Predestroy();
-	virtual void PreModelLoaderQueueing();
-	virtual void Unk4C();
-	virtual void Unk4D();
-	virtual void IsTalking();
-	virtual void ForceEditorLocation();
-	virtual void Update3DPosition();
-	virtual void UpdateSoundCallBack();
-	virtual void SetDialoguewithPlayer();
-	virtual void AddDynamicIdleCRC();
-	virtual void GetPreviousDynamicIdleCRCS();
-	virtual void GetFullLODRef();
-	virtual void SetFullLODRef();
-	virtual void GetSequencer();
-	virtual void QCanUpdateSync();
-	virtual void GetAllowPromoteToPersistent();
-	virtual void DoesFloat();
-	virtual void CheckForCurrentAliasPackage();
-	virtual void GetCurrentScene();
-	virtual void SetCurrentScene();
-	virtual void UpdateInDialogue();
-	virtual void GetExclusiveBranch();
-	virtual void SetExclusiveBranch();
-	virtual void StopCurrentDialogue();
-	virtual void FadeCurrentDialogue();
-	virtual void PauseCurrentDialogue();
-	virtual void ResumeCurrentDialogue();
-	virtual void SetActorCause();
-	virtual void GetActorCause();
-	virtual void GetActorWidthOrRefDiameter();
-	virtual void GetActorHeightOrRefBound();
-	virtual void GetStartingAngle();
-	virtual void GetStartingLocation();
-	virtual void SetStartingPosition();
-	virtual void UpdateRefLight();
-	virtual void RemoveItem();
-	virtual void AddWornOutfitImpl();
-	virtual void AddWornItem();
-	virtual void Unk70();
-	virtual void Unk71();
-	virtual void SetEquipStateLocked();
-	virtual void SendContainerChangedEvent();
-	virtual void UnequipArmorFromSlot();
-	virtual void RemoveAllObjectsWorn();
-	virtual void PostRemoveWornObject();
-	virtual void Set3DUpdateFlag();
-	virtual void ClearAll3DUpdateFlags();
-	virtual void AdjustItemWeight();
-	virtual void AddObjecttoContainer();
-	virtual void GetLookingAtLocation();
-	virtual void GetMagicCaster();
-	virtual void GetMagicTarget();
-	virtual bool IsChild();  // 3F0
-};
-
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -6649,13 +6495,6 @@ struct BGSObjectInstance {
 
     TESForm* pObject;                  // 00
     TBO_InstanceData* spInstanceData;   // 08
-};
-
-// stand-in: the attack data key returned by GetWeaponEquipIndex
-struct BGSEquipIndex {
-    BGSEquipIndex(const BGSEquipIndex& other);
-
-    uint32_t uiIndex;                   // 00
 };
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -7804,156 +7643,6 @@ struct BSXFlags {
 
 BSXFlags* BSXFlags_Find(NiAVObject* object);   // the flame data of a 3D model
 
-
-// stand-in: TESObjectREFR
-class TESObjectREFR {
-public:
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
-    virtual ~TESObjectREFR();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf028();
-    virtual void vf030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vf190();
-    virtual void vf198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void vf260();
-    virtual void vf268();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void vf380();
-    virtual void vf388();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void vf458();
-    virtual NiAVObject* Get3D();        // 460: the reference's 3D
-
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -13551,24 +13240,6 @@ class BGSInventoryListEvent;
 
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* data) const;   // slot 01
-};
-
-class TESObjectREFR :
-    public TESForm,
-    public BSHandleRefObject,
-    public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-    public BSTEventSink<BSAnimationGraphEvent>,
-    public BSTEventSink<BGSInventoryListEvent>,
-    public IAnimationGraphManagerHolder,
-    public IKeywordFormBase
-{
-};
-
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
@@ -13776,26 +13447,6 @@ namespace ns_Script_LocationHasKeywordConditionFunction {
 // FormComponents.h.
 class TBO_InstanceData;
 
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    unsigned char unknown008[0x8];
-};
-
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* data) const;   // slot 01
-};
-
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-};
 
 // src: RTTI (BGSLocation)
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
@@ -18386,31 +18037,6 @@ bool Script_ShouldAttackKillConditionFunction(ConditionCheckParams& arData, TESF
 
 // @f4 0x1404d67e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11155
 namespace ns_Script_GetGraphVariableIntConditionFunction {
-// stand-in: IAnimationGraphManagerHolder (what owns animation graphs)
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual void NotifyAnimationGraphImpl();
-    virtual void EventSuccessfullyProcessed();
-    virtual void ModifyInitialAnimationStateImpl();
-    virtual void GetAnimationGraphManagerImpl();
-    virtual void SetAnimationGraphManagerImpl();
-    virtual void PopulateGraphNodesToTarget();
-    virtual void ConstructAnimationGraph();
-    virtual void InitializeAnimationGraphVariables();
-    virtual void SetupAnimEventSinks();
-    virtual void DoFailedToLoadGraph();
-    virtual void CreateAnimationChannels();
-    virtual void PostCreateAnimationGraphManager();
-    virtual void PostChangeAnimationManager();
-    virtual void ShouldUpdateAnimation();
-    virtual void GetGraphVariableCacheSize();
-    virtual void vf080();
-    virtual void vf088();
-    virtual void vf090();
-    virtual void vf098();
-    virtual bool GetGraphVariableImpl(const BSFixedString& name, int32_t& value) const;   // a0
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -18675,62 +18301,6 @@ bool Cmd_SpellHasCastingPerk_Eval(ConditionCheckParams& arData, const void* apPa
 
 // @f4 0x1404d69c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11266
 namespace ns_Script_EPMagic_SpellHasKeywordConditionFunction {
-
-// stand-in: TESForm (virtuals up to 0x180)
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf028();
-    virtual void vf030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual bool IsMagicItem();               // 180: whether the form is a magic item
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BGSKeywordForm (the keywords of a form)
 class BGSKeywordForm {
@@ -19986,11 +19556,6 @@ bool Cmd_GetRealHoursPassed_Eval(ConditionCheckParams& arData, void* apParam1, v
 
 // @f4 0x1404d7f20  shared/tesforms/gameplay/TESConditionFunctions.cpp:12295
 namespace ns_Script_IsUnlockedDoorConditionFunction {
-// A form's type byte; +0x1a is the record type.  src: PDB 1.10.155 (name) (TESForm layout)
-struct TESForm {
-    uint8_t pad00[0x1a];
-    uint8_t cFormType; // +0x1a
-};
 
 // A placed reference and the base form it instances.  src: reasoned name (TESObjectREFR layout)
 struct TESObjectREFR {
@@ -20885,10 +20450,7 @@ union ConditionResult {
     uint32_t bits;
 };
 
-// What a condition function is run on.
-struct ConditionCheckParams {
-    TESForm* reference;
-};
+struct ConditionCheckParams;
 
 Actor* PlayerCharacter_GetActorDoingPlayerCommand(Actor* commander);
 float TESObjectREFR_GetDistanceFromReference(Actor* from, Actor* to, bool flag0, bool flag1);
@@ -21058,13 +20620,6 @@ struct BGSObjectInstance {
 
     TESForm* pObject;                  // 00
     TBO_InstanceData* spInstanceData;   // 08
-};
-
-// stand-in: the attack data key returned by GetWeaponEquipIndex
-struct BGSEquipIndex {
-    BGSEquipIndex(const BGSEquipIndex& other);
-
-    uint32_t uiIndex;                   // 00
 };
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -21579,7 +21134,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(lastTarget, v1034);
         v1050 = *(__int64*)((char*)((__int64)&sptar));
         if (v1050 != (__int64)0) {
-            v1051 = (*(unsigned char*)((char*)(v1050) + 26) == (unsigned char)65) ? v1050 : v1035;
+            v1051 = (reinterpret_cast<TESObjectREFR*>(v1050)->cFormType == (unsigned char)65) ? v1050 : v1035;
             if (v1051 != (__int64)0) {
                 *(int*)((char*)(afReturnValue)) = 1065353216;
             }

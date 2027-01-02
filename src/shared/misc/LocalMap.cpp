@@ -13,6 +13,7 @@
 #include "NiTransform.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
@@ -1288,10 +1289,7 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-struct AccumulateSceneFunctor
-{
-    char Renderer[8];
-};
+struct AccumulateSceneFunctor;
 
 class TESObjectCELL
 {
@@ -1349,10 +1347,7 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-struct BuildOverlayFunctor
-{
-    char pparent[8];
-};
+class BuildOverlayFunctor;
 
 class TESObjectCELL
 {
@@ -1875,7 +1870,7 @@ void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1893,7 +1888,7 @@ void* LocalMapCamera_DefaultState_scalar_deleting_dtor(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1955,7 +1950,7 @@ void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
     TESCamera_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1972,7 +1967,7 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2677,7 +2672,7 @@ EffectManager* BSDistantObjectInstanceRenderer_ctor(void* memory);
 
 inline void* AllocateEffectManager()
 {
-    return MemoryManager::Instance().Allocate(0x80, 0, false);
+    return operator new(0x80);
 }
 
 struct AllocationContextScope

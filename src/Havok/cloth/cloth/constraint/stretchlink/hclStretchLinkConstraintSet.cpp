@@ -64,12 +64,7 @@ unsigned int hclStretchLinkConstraintSet_spuElfsSupported(const hclStretchLinkCo
 
 // @f4 0x141f8c500  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSet.cpp:43
 namespace hclSimClothData {
-struct ParticleData {
-	float m_mass;
-	float m_invMass;
-	float m_radius;
-	float m_friction;
-};
+struct ParticleData;
 }
 
 struct StretchLink {

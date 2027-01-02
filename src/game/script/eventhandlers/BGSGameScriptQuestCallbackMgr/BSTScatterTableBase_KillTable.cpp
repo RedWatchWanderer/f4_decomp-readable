@@ -2,7 +2,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // The engine's dynamic array.  src: PC_PDB_2019
 template <class T, class Allocator>
@@ -28,7 +28,7 @@ struct BSTScatterTableEntry {
 // src: PC_PDB_2019
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
 };
@@ -116,7 +116,6 @@ namespace {
 // The scripts waiting on one quest stage item.  src: PC_PDB_2019 (class name)
 class WaitingOnQuestStageItemScripts : public BSIntrusiveRefCounted {
 public:
-    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     BSTArray<SuspendedScript, BSTArrayHeapAllocator> scripts; // src: reasoned name
     uint64_t unk20;                                           // src: reasoned name

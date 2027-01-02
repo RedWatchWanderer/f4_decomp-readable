@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <stdlib.h>
@@ -115,10 +115,6 @@ public:
     BSReference() throw() : target(0) {}
     virtual ~BSReference();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     static BSReference* BSReference_CreateObject();
@@ -144,11 +140,11 @@ struct BSReference {
 // Replaces the block's name with a heap copy of text.
 void BSReference::BSReference_SetName(const char* apName) {
     char* old = pName;
-    MemoryManager::Instance().Deallocate(old, false);
+    operator delete[](old);
     pName = 0;
     if (apName) {
         size_t uinameLen = strlen(apName);
-        pName = static_cast<char*>(MemoryManager::Instance().Allocate(uinameLen + 1, 0, false));
+        pName = static_cast<char*>(operator new[](uinameLen + 1));
         if (pName) {
             strcpy_s(pName, uinameLen + 1, apName);
         }
@@ -334,7 +330,7 @@ public:
 
 BSNodeReferences* BSNodeReferences_CreateObject()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSNodeReferences), 0, false);
+    void* memory = operator new(sizeof(BSNodeReferences));
     if (memory)
         return new (memory) BSNodeReferences;
     return 0;

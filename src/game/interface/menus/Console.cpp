@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <type_traits>
 #include "BSTArray_inst.h"
@@ -350,7 +351,7 @@ void Console::InitSDM()
         BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer = ConsoleHotkeyManager_vftable;
         BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
     }
-    void* p = MemoryManager::Instance().Allocate(1, 0, false);
+    void* p = operator new(1);
     Console_pCompiler = p ? ScriptCompiler_ctor(p) : nullptr;
 }
 
@@ -1188,7 +1189,7 @@ struct NiRefObject;
 struct Object
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a;
+    unsigned char cFormType;
     uint8_t pad1b[0x5];
     unsigned char m20;
 };
@@ -1211,7 +1212,7 @@ unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, v
     unsigned char result;
     if (spref != 0)
     {
-        if ((spref->m1a == 0x41 ? spref : 0) == 0)
+        if ((spref->cFormType == 0x41 ? spref : 0) == 0)
         {
             goto L_35;
         }
@@ -1824,7 +1825,7 @@ struct Item
     uint64_t unk18;
     uint32_t unk20;
     uint32_t unk24;
-    uint32_t unk28;
+    uint32_t uiFlags;
     uint32_t unk2c;
 };
 
@@ -1872,7 +1873,7 @@ uint32_t Find_ConsoleHotkey_lambda_678e5328_BSTArrayHeapAllocator_int(Object* ar
     {
         const Item* item = &arArray->pBuffer[index];
         if (item->unk24 == arValue->value &&
-            item->unk28 == arFunctor->uiflags->value &&
+            item->uiFlags == arFunctor->uiflags->value &&
             item->unk20 == arFunctor->pcurrentEvent->deep->value)
         {
             found = index;
@@ -3069,7 +3070,7 @@ void* Rumble_AutoRumblePause_scalar_deleting_dtor(void* apArg1, int apArg2)
     Rumble_AutoRumblePause_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3128,10 +3129,6 @@ public:
 class Pair
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* ConsoleCommand_scalar_deleting_dtor(uint32_t flags);
 
@@ -3157,7 +3154,7 @@ void* ConsoleHotkey_scalar_deleting_dtor(void* apArg1, int apArg2)
     ConsoleHotkey_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3193,7 +3190,7 @@ namespace ns_ConsoleLogPrinter_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Receiver of forwarded text.  src: RTTI
@@ -3232,7 +3229,7 @@ void* ConsoleMacro_scalar_deleting_dtor(void* apArg1, int apArg2)
     ConsoleMacro_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3253,7 +3250,7 @@ void* IStringForwarder::IStringForwarder_scalar_deleting_dtor(unsigned int flags
 {
 	this->IStringForwarder::~IStringForwarder();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

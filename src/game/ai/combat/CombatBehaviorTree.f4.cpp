@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1410c95f0  game/ai/combat/CombatBehaviorTree.cpp:77
 
@@ -25,10 +25,6 @@ public:
     CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor();
     virtual ~CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x28 - 0x8];

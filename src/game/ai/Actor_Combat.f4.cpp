@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -1475,7 +1476,6 @@ class CombatController
 {
 public:
     ~CombatController();
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class CombatManager
@@ -2051,6 +2051,11 @@ private:
     T* m_pObject;
 };
 
+struct BSIntrusiveRefCounted
+{
+    long uiRefCount;
+};
+
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
@@ -2059,13 +2064,19 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement((long*)&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
             delete pObject;
     }
     T* pPtr;
 };
 
-struct TESFileContainer { TESFile** pFiles; };
+class TBO_InstanceData : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~TBO_InstanceData();
+};
+
+class TESFile;
 
 class TESBoundObject : public TESForm {};
 class TESObjectWEAP : public TESBoundObject {};
@@ -2122,8 +2133,32 @@ public:
     bool cNotifying;
 };
 
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+
+
+class BSActiveGraphIfInactiveEvent;
+class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+
+struct OBJ_REFR
+{
+    uint64_t uiUnknown00;  // meaning unknown
+    uint64_t uiUnknown08;  // meaning unknown
+    uint64_t uiUnknown10;  // meaning unknown
+    uint64_t uiUnknown18;  // meaning unknown
+    uint64_t uiUnknown20;  // meaning unknown
+    uint64_t uiUnknown28;  // meaning unknown
+};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -2148,7 +2183,26 @@ public:
 
 
 
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();
+};
+
+class BSMovementDataChangedEvent;
+class BSTransformDeltaEvent;
+class BSSubGraphActivationUpdate;
+class bhkCharacterMoveFinishEvent;
+class bhkNonSupportContactEvent;
+class bhkCharacterStateChangeEvent;
+class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
+class ActorCPMEvent;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class SpellItem;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -2199,6 +2253,7 @@ public:
     BSPointerHandle<Actor> hCurrentCombatTarget;         // +380
 };
 
+class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle

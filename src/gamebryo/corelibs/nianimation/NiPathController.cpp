@@ -1060,7 +1060,7 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
     NiFloatData* pctData;
     unsigned char ucSize;
     __int64 v1098;
-    unsigned int v1099;
+    unsigned int time;
     unsigned int v1100;
     __int64 v1102;
     unsigned int v1103;
@@ -1117,9 +1117,9 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
         v1098 = v1007;
         ucSize = (unsigned char)0;
     }
-    v1099 = (unsigned int)(*(int*)((char*)(v1098)));
+    time = (unsigned int)(*(int*)((char*)(v1098)));
     v1100 = (unsigned int)(v1007) + (unsigned int)(-1);
-    *reinterpret_cast<int*>(&v1010->m_fLoKeyTime) = (int)(v1099);
+    *reinterpret_cast<int*>(&v1010->m_fLoKeyTime) = (int)(time);
     v1102 = v1100 * (unsigned int)(ucSize);
     v1103 = (unsigned int)(*(int*)((char*)(v1102) + v1098));
     *reinterpret_cast<int*>(&v1010->m_fHiKeyTime) = (int)(v1103);

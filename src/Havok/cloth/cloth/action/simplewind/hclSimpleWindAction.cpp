@@ -164,12 +164,12 @@ struct hclSimpleWindAction {
     long long unk18;
     long long unk20;
     long long unk28;
-    char unk30;
+    char m_airVelocity;
 };
 
 void* hclSimpleWindAction_getCurrentAirVelocity(hclSimpleWindAction* self)
 {
-    return &self->unk30;
+    return &self->m_airVelocity;
 }
 
 // @f4 0x141e24ee0  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.cpp:52

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "shared/SavedContext.h"
 #include "types/NiCamera.h"
@@ -54,7 +55,7 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x3B;
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* memory = operator new(0x50);
     NiBackToFrontAccumulator* clone = memory ? static_cast<NiBackToFrontAccumulator*>(memory)->Construct() : 0;
     NiAccumulator_CopyMembers(clone, kCloning);
     etMemContextS = saved.value;
@@ -369,7 +370,7 @@ void* ScalarDeletingDestructor(NiBackToFrontAccumulator* object, unsigned int fl
 {
     NiBackToFrontAccumulator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

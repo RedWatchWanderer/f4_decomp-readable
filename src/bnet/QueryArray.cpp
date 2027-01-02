@@ -52,19 +52,19 @@ extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_he
 
 struct Object
 {
-    void* field1;
-    void* field2;
-    void* field3;
+    void* m_array_m_dynamicBuffer__Myfirst;
+    void* m_array_m_dynamicBuffer__Mylast;
+    void* m_array_m_dynamicBuffer__Myend;
 };
 
 void bnet_QueryArray_dtor(Object* apArg1)
 {
-    void* ptr = apArg1->field1;
+    void* ptr = apArg1->m_array_m_dynamicBuffer__Myfirst;
     if (ptr) {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        apArg1->field1 = nullptr;
-        apArg1->field2 = nullptr;
-        apArg1->field3 = nullptr;
+        apArg1->m_array_m_dynamicBuffer__Myfirst = nullptr;
+        apArg1->m_array_m_dynamicBuffer__Mylast = nullptr;
+        apArg1->m_array_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_bnet_QueryArray_dtor
@@ -96,7 +96,7 @@ namespace ns_bnet_QueryArray_Open {
 struct Writer {
     char pad00[0x218];
     size_t depth;   // 218
-    char pad220;
+    char m_firstElement;
     bool pretty;    // 221
 };
 void bnet_impl_detail_FixedString_Append_500_uint64(Writer* writer, const char* text, uint32_t count);
@@ -105,14 +105,14 @@ void bnet_impl_detail_FixedString_Append_500_uint64(Writer* writer, const char* 
 void bnet_QueryArray_Open(Writer* writer)
 {
     if (writer->pretty) {
-        if (writer->pad220) {
+        if (writer->m_firstElement) {
             bnet_impl_detail_FixedString_Append_500_uint64(writer, "[", 1);
         } else {
             bnet_impl_detail_FixedString_Append_500_uint64(writer, ",[", 2);
         }
     }
     ++writer->depth;
-    writer->pad220 = 1;
+    writer->m_firstElement = 1;
 }
 }   // namespace ns_bnet_QueryArray_Open
 
@@ -256,7 +256,7 @@ namespace ns_bnet_QueryArray_Push_NoQuotesT {
 struct Writer {
     char pad00[0x218];
     size_t depth;   // 218
-    char pad220;
+    char m_firstElement;
     bool pretty;    // 221
 };
 void bnet_impl_detail_FixedString_Append_500_uint64(Writer* writer, const char* text, uint32_t count);
@@ -266,10 +266,10 @@ void bnet_impl_StringUtil_PercentEncode_500(void* value, Writer* writer);
 void bnet_QueryArray_Push_NoQuotesT(Writer* writer, void* value)
 {
     if (writer->depth && value) {
-        if (!writer->pad220) {
+        if (!writer->m_firstElement) {
             bnet_impl_detail_FixedString_Append_500_uint64(writer, ",", 1);
         }
-        writer->pad220 = 0;
+        writer->m_firstElement = 0;
         bnet_impl_StringUtil_PercentEncode_500(value, writer);
     }
 }
@@ -282,8 +282,8 @@ struct Object;
 struct Object
 {
 	char pad00[0x218];
-	unsigned __int64 u218;
-	unsigned char u220;
+	unsigned __int64 m_currentDepth;
+	unsigned char m_firstElement;
 };
 
 void bnet_impl_detail_FixedString_Append_500_uint64(Object*, void*, unsigned int);
@@ -291,15 +291,15 @@ void bnet_impl_StringUtil_PercentEncode_500(unsigned __int64, Object*);
 
 void bnet_QueryArray_Push_bool(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
 {
-	if (apThis->u218)
+	if (apThis->m_currentDepth)
 	{
 	if (auiArg1)
 	{
-	if (!apThis->u220)
+	if (!apThis->m_firstElement)
 	{
 	bnet_impl_detail_FixedString_Append_500_uint64(apThis, ",", 1);
 	}
-	apThis->u220 = 0;
+	apThis->m_firstElement = 0;
 	if (auiArg2)
 	{
 	bnet_impl_detail_FixedString_Append_500_uint64(apThis, "\"", 1);

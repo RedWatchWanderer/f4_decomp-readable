@@ -701,7 +701,7 @@ struct Lock;
 struct DICommandQueue
 {
     uint8_t pad0[0x70];
-    void* m70;
+    void* QueueLock;
 };
 
 struct DICommand
@@ -730,7 +730,7 @@ void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void
 
 bool Scaleform_Render_DICommandQueue_AddCommand_DICommand_Merge(DICommandQueue* apArg1, DICommand_Merge* src)
 {
-    void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(apArg1, 0x40, &apArg1->m70);
+    void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(apArg1, 0x40, &apArg1->QueueLock);
     if (result != 0)
     {
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result, src);
@@ -5653,9 +5653,7 @@ namespace Scaleform
 namespace Render
 {
 
-class DrawableImage
-{
-};
+class DrawableImage;
 
 template <typename T>
 class Rect
@@ -5837,7 +5835,7 @@ namespace Render {
 
 struct DICommand_Threshold {};
 
-class DrawableImage {};
+class DrawableImage;
 
 template<class T> class Point {
 public:
@@ -6330,7 +6328,7 @@ struct DICommand_Compare
     void* volatile m18;
     volatile int SourceRect_x2;
     volatile int SourceRect_y2;
-    void* volatile m28;
+    void* volatile DestPoint;
     void* volatile pImageCompare1;
 
     DICommand_Compare* Scaleform_Render_DICommand_Compare_ctor_DrawableImage(DrawableImage* apArg2, Object4* apArg3, Object5* apArg4);
@@ -6359,7 +6357,7 @@ DICommand_Compare* DICommand_Compare::Scaleform_Render_DICommand_Compare_ctor_Dr
     this->SourceRect_x2 = value2;
     this->m18 = 0;
     this->SourceRect_y2 = value3;
-    this->m28 = 0;
+    this->DestPoint = 0;
     this->m0 = Scaleform_Render_DICommand_Compare_vftable;
     if (cmp1 != 0)
     {
@@ -8682,7 +8680,7 @@ struct DrawableImageContext
     uint8_t pad38[0x110];
     void* pControlContext; // +0x148
     uint8_t pad150[0x8];
-    unsigned char m158; // +0x158
+    unsigned char TreeRootKillListLock; // +0x158
     uint8_t pad159[0x27];
     void* TreeRootKillList_Data_Data; // +0x180
     uint8_t pad188[0x10];
@@ -8736,7 +8734,7 @@ void Scaleform_Render_DrawableImageContext_dtor(DrawableImageContext* apArg1)
         Scaleform_RefCountImpl_Release(apArg1->Queue);
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->TreeRootKillList_Data_Data);
-    Scaleform_Lock_dtor(&apArg1->m158);
+    Scaleform_Lock_dtor(&apArg1->TreeRootKillListLock);
     Scaleform_Render_ContextImpl_ContextCaptureNotify_dtor(&apArg1->m10);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }

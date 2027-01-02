@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSTSmallArrayHeapAllocator_112.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <new>
@@ -411,7 +411,7 @@ template <> void CombatSharedPathT<CombatPath>::BuildPartnerPath() throw()
     }
 
     CombatMovementRequestFollowActor* pMemory = static_cast<CombatMovementRequestFollowActor*>(
-        MemoryManager::Instance().Allocate(sizeof(CombatMovementRequestFollowActor), 0, false));
+        operator new(sizeof(CombatMovementRequestFollowActor)));
     spMovementRequest =
         pMemory ? CombatMovementRequestFollowActor_ctor_CombatPath(pMemory, partner(), GetActorHandle(), fCombatSharedPathPartnerFollowDistance_uValue_str, spPartnerFollowPath,
                                 CombatMovementRequest::VERY_LOW)

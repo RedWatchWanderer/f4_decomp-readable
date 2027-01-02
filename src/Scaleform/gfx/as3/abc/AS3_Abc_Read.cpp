@@ -18,26 +18,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -162,26 +143,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -306,26 +268,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -450,26 +393,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -594,26 +518,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -738,26 +643,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -882,26 +768,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -1474,26 +1341,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -1635,26 +1483,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -1840,16 +1669,6 @@ public:
     static void* AllocInHeap(MemoryHeap* heap, UPInt size, const AllocInfo& info) { return heap->Alloc(size, &info); }
     static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
 };
 
 template <class C>
@@ -2161,26 +1980,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -2375,26 +2175,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -2739,9 +2520,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo {
 struct State;
 
-struct Reader {
-    uint64_t unk00;
-};
+struct Reader;
 
 struct ExceptionInfo {
     uint32_t values[5];
@@ -2778,19 +2557,19 @@ struct File
     unsigned short MinorVersion;
     unsigned short MajorVersion;
     uint8_t pad24[0x4];
-    unsigned char m28;
+    unsigned char Const_Pool;
     uint8_t pad29[0xb7];
-    unsigned char me0;
+    unsigned char Methods;
     uint8_t pade1[0x17];
-    unsigned char mf8;
+    unsigned char Metadata;
     uint8_t padf9[0x17];
-    unsigned char m110;
+    unsigned char Traits;
     uint8_t pad111[0x17];
-    unsigned char m128;
+    unsigned char AS3_Classes;
     uint8_t pad129[0x17];
-    unsigned char m140;
+    unsigned char Scripts;
     uint8_t pad141[0x17];
-    unsigned char m158;
+    unsigned char MethodBodies;
 };
 
 extern "C" unsigned short Scaleform_GFx_AS3_Abc_Read16_unsigned_char(void*);
@@ -2810,17 +2589,17 @@ bool Reader::Read(File* obj)
     (&obj->MajorVersion)[0] = minor;
     if (minor == 0x2e && obj->MinorVersion == 0x10)
     {
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(this, &obj->m28))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(this, &obj->Const_Pool))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(this, &obj->me0))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(this, &obj->Methods))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(this, &obj->m28, &obj->mf8))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(this, &obj->Const_Pool, &obj->Metadata))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(this, &obj->m110, &obj->m128))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(this, &obj->Traits, &obj->AS3_Classes))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(this, &obj->m110, &obj->m140))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(this, &obj->Traits, &obj->Scripts))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(this, &obj->m110, &obj->me0, &obj->m158))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(this, &obj->Traits, &obj->Methods, &obj->MethodBodies))
             goto fail;
         return true;
     }
@@ -3198,7 +2977,7 @@ struct MethodBodyInfo
     int max_scope_depth; // +0x28
     uint8_t pad2c[0xc];
     void* code_code; // +0x38
-    unsigned char m40; // +0x40
+    unsigned char exception; // +0x40
 };
 
 int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*);
@@ -3215,7 +2994,7 @@ unsigned char Reader::Read(void* t, MethodBodyInfo* obj)
     obj->code_code = CP;
     (*(__int64*)&CP) += (__int64)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
     unsigned char result;
-    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(this, &obj->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(this, t, obj)) != 0) && obj->method_info_ind >= 0)
+    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(this, &obj->exception)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(this, t, obj)) != 0) && obj->method_info_ind >= 0)
     {
         result = 1;
     }
@@ -3249,11 +3028,7 @@ namespace GFx { namespace AS3 { namespace Abc {
 
 template <class T> int ReadU30(const T*& pos);
 
-class TraitTable : public NewOverrideBase<338>
-{
-public:
-    char TraitInfos[0x18];
-};
+class TraitTable;
 
 class HasCode
 {
@@ -4231,26 +4006,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 

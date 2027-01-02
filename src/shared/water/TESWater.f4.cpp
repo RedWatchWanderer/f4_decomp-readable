@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "Setting.h"
@@ -257,6 +258,14 @@ struct NiColorA
 
 
 
+// src: PC_PDB_2019 (NiPlane)
+class NiPlane
+{
+public:
+    NiPoint3 m_kNormal;
+    float m_fConstant;
+};
+
 // src: PC_PDB_2019 (NiTFlags<unsigned __int64, NiAVObject>); Gamebryo's bit helpers
 template <class T, class OWNER>
 class NiTFlags
@@ -294,6 +303,7 @@ public:
 class NiNode;
 
 // src: PC_PDB_2019 (NiAVObject layout); only the virtual this function calls is named, the other slots are placeholders
+class NiCollisionObject;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -721,6 +731,7 @@ public:
     NiColor SkyColor[19];   // 0xa8
 };
 
+class TESWorldSpace;
 
 // src: PC_PDB_2019 (TES layout: pSky at 0x98)
 class TES
@@ -732,12 +743,10 @@ public:
     Sky* pSky;   // 0x98
 };
 
-// src: reasoned layout (the water object's scene node at 0x20)
-class TESWaterObject
+class TESWorldSpace
 {
 public:
-    char pad_000[0x20];
-    NiPointer<NiAVObject> spWaterObject;   // 0x20
+    BGSTerrainManager* GetTerrainManager(bool bCreate);   // map 0x140493070
 };
 
 // src: PC_PDB_2019 (TESWaterSystem layout: WaterObjects at 0x18, pCustomWorldSpace at 0xa0, bWaterVisible at 0xb2)
@@ -786,6 +795,12 @@ public:
 extern Renderer gRenderer;
 }
 
+class BSPrecisionTimer
+{
+public:
+    static __int64 GetTimer();   // map 0x141b158f0
+};
+
 extern TES* tes;
 extern NiPointer<PlayerCharacter> pPlayer;
 // Q14: the scene-graph root (no map name) is a NiPointer<NiNode> read through operator->, as in 0x140d3b800
@@ -809,6 +824,7 @@ NiCamera* Main_WorldRootCamera();   // src: PC_PDB_2019 Main::MenuRootCamera (no
 int SortCubeMapSides(const void* pA, const void* pB);   // qsort comparator of the sides (no map name)
 
 // src: PC_PDB_2019 (TESWaterReflections layout)
+class BSShaderAccumulator;
 class TESWaterReflections : public NiRefObject
 {
 public:
@@ -1266,10 +1282,6 @@ namespace BSStringPool {
 class BSFixedString {
 public:
     explicit BSFixedString(const char* apString);
-
-    static void* operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     BSStringPool::Entry* pData;
 };

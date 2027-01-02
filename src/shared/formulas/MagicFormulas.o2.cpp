@@ -25,6 +25,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "ActorValue.h"
 
 // @f4 0x140665b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicFormulas_lambda_3917b636_operator_call {
@@ -322,8 +323,8 @@ extern float fMagicWardPowerMaxBase_uValue_str;
 float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arActorValue, float afMaximum, float afSkillLevel)
 {
     const float value1 = fMagicDefaultAccumulatingModifierEffectRate_uValue_str;
-    const uint64_t callResult1 = BSTSingletonImplicit_ActorValue_QInstance();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x270);
+    ActorValue* callResult1 = reinterpret_cast<ActorValue*>(BSTSingletonImplicit_ActorValue_QInstance());
+    const uint64_t value3 = reinterpret_cast<uint64_t>(callResult1->pWARD_POWER);
     if (arActorValue == value3) {
         return (((fMagicWardPowerMaxMult_uValue_str * afSkillLevel) + fMagicWardPowerMaxBase_uValue_str) * afMaximum);
     }

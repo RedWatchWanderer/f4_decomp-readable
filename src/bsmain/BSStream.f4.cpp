@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
@@ -243,11 +243,6 @@ class BSNodeReferences : public NiObject
 {
 public:
     virtual ~BSNodeReferences();
-
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 
     BSNodeReferences() : RefNodeA(0, 1) {}
 

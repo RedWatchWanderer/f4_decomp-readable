@@ -7,7 +7,7 @@
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include <math.h>
 #include "shared/DispatchObject.h"
@@ -340,7 +340,7 @@ void* DeletebhkBipedOrientationController(void* object, uint32_t flags) {
     BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController = nullptr;
     bhkICharOrientationController_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

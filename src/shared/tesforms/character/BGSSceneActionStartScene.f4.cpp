@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -93,7 +94,7 @@ protected:
   void *Allocate(unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
 
 public:
-  static void *Allocate(unsigned __int64 aSize) { return ::MemoryManager::Instance().Allocate(aSize, 0, false); }
+  static void *Allocate(unsigned __int64 aSize) { return operator new(aSize); }
 };
 
 class TESCondition {

@@ -10,7 +10,7 @@
 #include "BSTArray_inst.h"
 #include "types/BSFixedStringCS.h"
 #include "types/HUDInventoryChangeMessageEvent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140ae1160  game/interface/hud/ScopedHUDInventoryChangeMessageHelper.cpp:43
 namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded {
@@ -547,7 +547,7 @@ void* HUDInventoryChangeMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
     BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

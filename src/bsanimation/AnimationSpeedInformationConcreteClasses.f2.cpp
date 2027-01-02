@@ -696,15 +696,9 @@ bool CollectionAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(
 namespace ns_CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper {
 namespace AnimationSpeedInformationTypes
 {
-    struct RequestedSpeed
-    {
-        float fRequestedSpeed;
-    };
+    struct RequestedSpeed;
 
-    struct GraphSpeedInput
-    {
-        float fGraphSpeedInput;
-    };
+    struct GraphSpeedInput;
 
     enum class GraphSpeedInputResponse
     {

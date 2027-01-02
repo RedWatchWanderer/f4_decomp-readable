@@ -28,55 +28,18 @@ public:
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
 };
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
     virtual ~TESFullName();
     BGSLocalizedString fullName;   // +08
 };
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
-};
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 class BGSLocationRefType;
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // A form's menu display object.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
 class BGSMenuDisplayObject : public BaseFormComponent {

@@ -31,6 +31,7 @@
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140780b80  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:87
 namespace ns_NavMeshSearchClosePoint_ctor {
@@ -423,8 +424,8 @@ struct Object3
 {
     float m0;
     uint8_t pad4[0x4c];
-    Object4* m50;
-    Object5* m58;
+    Object4* ppPrevNode;
+    Object5* pNextNode;
 };
 
 struct Object4
@@ -460,16 +461,16 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
         else
         {
             Object3* value3 = apArg5->m0;
-            if (value3->m50 != 0)
+            if (value3->ppPrevNode != 0)
             {
-                value3->m50->m0 = value3->m58;
+                value3->ppPrevNode->m0 = value3->pNextNode;
             }
-            if (value3->m58 != 0)
+            if (value3->pNextNode != 0)
             {
-                value3->m58->m50 = value3->m50;
+                value3->pNextNode->m50 = value3->ppPrevNode;
             }
-            value3->m50 = 0;
-            value3->m58 = 0;
+            value3->ppPrevNode = 0;
+            value3->pNextNode = 0;
             apArg5->m0->m0 = arHelper;
             result = 1;
         }
@@ -2102,7 +2103,7 @@ void* AStarNode_scalar_deleting_dtor_BSFastNavmeshTriLocation(void* apArg1, unsi
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2117,7 +2118,7 @@ void* AStarSearch_scalar_deleting_dtor_BSFastNavmeshTriLocation(void* apArg1, in
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2134,7 +2135,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_6
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2165,7 +2166,7 @@ extern "C" NavMeshSearchClosePoint* NavMeshSearchClosePoint_scalar_deleting_dtor
     }
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
     if (f & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

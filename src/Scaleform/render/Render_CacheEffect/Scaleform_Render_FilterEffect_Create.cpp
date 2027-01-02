@@ -103,7 +103,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -334,9 +334,6 @@ public:
     enum {
         Has_TableSize = 1 << Element_Last_Index,
         Has_TableMask = Has_TableSize - 1
-    };
-    struct ElementsInfo
-    {
     };
 };
 struct EntryHandle

@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <emmintrin.h>
@@ -782,12 +783,12 @@ void TESQuestStageItem::Resolve(bool abAlwaysPass)
     }
     if (m_bHasLogEntry) {
         ((PlayerCharacter*)pPlayer)->AddQuestStageItem(this);
-        m_pOwner->SetCurrentJournalText(*(unsigned short*)((char*)pOwningStage + 0x18), ucIndex);
+        m_pOwner->SetCurrentJournalText(reinterpret_cast<TESQuestStage*>(pOwningStage)->m_Data.usIndex, ucIndex);
     }
 
     if (m_pOwner && pOwningStage) {
         unsigned int uiquestID = m_pOwner->iFormID;
-        unsigned short usstageID = *(unsigned short*)((char*)pOwningStage + 0x18);
+        unsigned short usstageID = pOwningStage->m_Data.usIndex;
         unsigned char ucitemID = ucIndex;
 
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -809,7 +810,7 @@ void TESQuestStageItem::Resolve(bool abAlwaysPass)
 done:
         if (m_pOwner && pOwningStage)
             TESObjectREFR_Events::SendQuestStageItemDone(m_pOwner->iFormID,
-                *(unsigned short*)((char*)pOwningStage + 0x18), ucIndex);
+                reinterpret_cast<TESQuestStage*>(pOwningStage)->m_Data.usIndex, ucIndex);
     }
 }
 }   // namespace ns_TESQuestStageItem_Resolve
@@ -898,7 +899,7 @@ extern "C" int TESQuestStage_lambda_fd7e2e76_operator_call(Cls* self, TESQuestSt
     if (self->bspecial != 0) {
         void* p = self->__this;
         uint32_t r9 = apItem->ucIndex;
-        uint32_t r8 = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(p) + 0x18);
+        uint32_t r8 = reinterpret_cast<TESQuestStage*>(p)->m_Data.usIndex;
         void* p2 = self->apQuest;
         uint32_t edx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p2) + 0x14);
         BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, edx, r8, r9);
@@ -1158,11 +1159,6 @@ namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_aac
 class TESFile;
 
 
-// src: RTTI
-class TESQuest : public TESForm {};
-
-
-
 // src: reasoned from the traversal result
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
@@ -1260,7 +1256,6 @@ BSContainer::ForEachResult BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::
 // @f4 0x1405fa010  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76 {
 struct TESQuestStage { char pad[0x18]; unsigned short m_Data_usIndex; };
-struct TESQuest { char pad[0x14]; unsigned int iFormID; };
 struct TESQuestStageItem { char pad[0x15]; unsigned char ucIndex; };
 
 struct Args {
@@ -1461,7 +1456,7 @@ int BSContainer_ArrayElementDeleter_TESQuestStageItem_operator_call(void* apArg1
     if (apThing != 0)
     {
         TESCondition_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1502,7 +1497,7 @@ void* DeleteConcreteEventCallbackFactoryOfStageItemFinishedCallback(void* object
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1518,7 +1513,7 @@ void* StageItemFinishedCallback_scalar_deleting_dtor(void* object, uint32_t flag
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1534,7 +1529,7 @@ void* TESQuestStageItem_scalar_deleting_dtor(void* object, uint32_t flags)
     TESCondition_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1574,9 +1569,6 @@ public:
 struct StageItemFinishedCallback : public IEventCallback {
     uint64_t unk10;
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     StageItemFinishedCallback() {
@@ -2189,7 +2181,7 @@ void atexit_LogEntryS()
     void* object = LogEntryS;
     if (object != NULL)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete[](object);
         LogEntryS = NULL;
     }
 }

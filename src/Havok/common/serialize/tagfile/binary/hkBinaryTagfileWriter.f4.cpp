@@ -140,18 +140,6 @@ struct hkContainerHeapAllocator
 };
 
 
-// src: Havok (hkMemoryRouter, one per thread, found through a TLS slot)
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    hkLifoAllocator m_stack;        // 00
-    hkMemoryAllocator* m_temp;      // 50
-    hkMemoryAllocator* m_heap;      // 58
-};
-
 // src: Havok (hkDataRefCounted)
 class hkDataRefCounted
 {
@@ -1243,20 +1231,6 @@ class hkDataClassImpl : public hkDataRefCounted
 		virtual void getAllMemberInfo(hkArrayBase<hkDataClass_MemberInfo>& infos) const = 0;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.h (the members used)
-class hkDataWorld : public hkReferencedObject
-{
-	public:
-
-		virtual hkDataClassImpl* newClass() = 0;
-		virtual hkDataClassImpl* newObject() const = 0;
-		virtual hkDataClassImpl* newArray() const = 0;
-		virtual int getType() const = 0;
-		virtual hkDataClassImpl* getContents() const = 0;
-		virtual void findAllClasses() const = 0;
-		virtual hkDataClassImpl* findClass(const char* name) const = 0;
-};
-
 struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef int hkDataObject_Iterator;
@@ -1463,46 +1437,6 @@ class hkDataClass
 		hkDataClassImpl* m_impl;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.h and hkDataObject.inl (the members used)
-class hkDataObject_Value
-{
-	public:
-
-		hkTypeManager::Type* getType() const;
-
-		int asInt() const
-		{
-			return (int)asInt64();
-		}
-		hkInt64 asInt64() const
-		{
-			return m_impl->asInt(m_handle);
-		}
-		hkReal asReal() const
-		{
-			return m_impl->asReal(m_handle);
-		}
-		const char* asString() const
-		{
-			return m_impl->asString(m_handle);
-		}
-		hkDataArray asArray() const
-		{
-			return hkDataArray(m_impl->asArray(m_handle));
-		}
-		hkDataObject asObject() const
-		{
-			return hkDataObject( m_impl->asObject(m_handle) );
-		}
-		const hkReal* asVec(int n) const
-		{
-			return m_impl->asVec(m_handle, n);
-		}
-
-		hkDataObjectImpl* m_impl;
-		hkDataObject_MemberHandle m_handle;
-};
-
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.inl (its const_cast is the SDK's own)
 inline hkDataClass hkDataArray::getClass() const
 {
@@ -1551,22 +1485,6 @@ namespace
 	// function are from the compiled debug library, the member names are ours)
 	struct Writer : public hkOArchive
 	{
-		struct MemberWriteFlags
-		{
-			MemberWriteFlags(int numMembers);
-
-			hkUint8& memberInteresting(int idx)
-			{
-				return m_flags[idx];
-			}
-			int getNumBytes() const
-			{
-				return ((m_flags.getSize() + 7) & ~7) / 8;
-			}
-			void toBytes(hkUint8* out);
-
-			hkArray<hkUint8, hkContainerTempAllocator> m_flags;
-		};
 
 		struct HandleOps
 		{

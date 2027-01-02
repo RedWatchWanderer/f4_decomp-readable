@@ -20,7 +20,7 @@
 #include "enums/BSGraphics.h"
 #include "enums/Movie_PLAYING_STATE.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142485000  bsmovie/win32/MoviePlayer_Win32.cpp:851
 namespace ns_Movie_OpenBink {
@@ -825,7 +825,7 @@ void Close_RAD_3D_image_pow2(BINKTEXTURESET* rad_image)
         }
         rad_image->d3d_textures = 0;
         rad_image->ShapesA.Clear();
-        MemoryManager::Instance().Deallocate(rad_image, false);
+        ourFree(rad_image);
     }
 }
 }   // namespace ns_Close_RAD_3D_image_pow2

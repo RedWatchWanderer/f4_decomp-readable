@@ -685,24 +685,11 @@ template<class T, class Accessor> class List2
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -868,9 +855,6 @@ public:
     inline const EntryData* GetReadOnlyDataBase() const;
     inline Entry*       GetParent() const { return pParent; }
 };
-struct EntryListAccessor
-{
-};
 class EntryData
 {
 public:
@@ -950,11 +934,6 @@ namespace Scaleform { namespace Render {
         static Matrix3x4    Identity;
     };
     typedef Matrix3x4<float> Matrix3F;
-}}
-namespace Scaleform { namespace Render {
-class StateData
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <typename T>

@@ -1,6 +1,6 @@
 // Functions of shared/regions/TESRegionDataManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -89,9 +89,7 @@ public:
     bool TESRegionDataMap_LoadRegionDataMap(TESFile* file);                            // loads the RDMP map name
 };
 
-class TESRegionDataObjects : public TESRegionData
-{
-};
+class TESRegionDataObjects;
 
 class TESRegionDataManager
 {
@@ -117,31 +115,31 @@ TESRegionData* TESRegionDataManager::CreateData(uint32_t aType)
     TESRegionData* data = 0;
     switch (aType) {
     case REGION_DATA_WEATHER_ID: {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         if (memory)
             data = static_cast<TESRegionDataWeather*>(memory)->TESRegionDataWeather_ctor();
         break;
     }
     case REGION_DATA_MAP_ID: {
-        void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
+        void* memory = operator new(0x18);
         if (memory)
             data = static_cast<TESRegionDataMap*>(memory)->TESRegionDataMap_ctor();
         break;
     }
     case REGION_DATA_LANDSCAPE_ID: {
-        void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
+        void* memory = operator new(0x18);
         if (memory)
             data = static_cast<TESRegionDataLandscape*>(memory)->TESRegionDataLandscape_ctor();
         break;
     }
     case REGION_DATA_GRASS_ID: {
-        void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
+        void* memory = operator new(0x18);
         if (memory)
             data = static_cast<TESRegionDataGrass*>(memory)->TESRegionDataGrass_ctor();
         break;
     }
     case REGION_DATA_SOUND_ID: {
-        void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
+        void* memory = operator new(0x30);
         if (memory)
             data = static_cast<TESRegionDataSound*>(memory)->TESRegionDataSound_ctor();
         break;
@@ -340,9 +338,7 @@ public:
     bool TESRegionDataMap_LoadRegionDataMap(TESFile* file);                            // loads the RDMP map name
 };
 
-class TESRegionDataObjects : public TESRegionData
-{
-};
+class TESRegionDataObjects;
 
 // stand-in: BSSimpleList<TESRegionData*>
 class TESRegionDataList
@@ -352,7 +348,6 @@ public:
     {
         Node(TESRegionData* item) : m_item(item), m_next(0) {}
 
-        void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
         void operator delete(void* memory);
 
         TESRegionData* m_item;
@@ -470,7 +465,7 @@ void* TESRegionDataManager_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

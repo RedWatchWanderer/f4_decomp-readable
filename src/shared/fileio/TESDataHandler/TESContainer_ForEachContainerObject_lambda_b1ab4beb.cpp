@@ -48,7 +48,7 @@ public:
     T* get() const { return pPtr; }
 };
 
-class TESBoundObject : public TESForm {};
+class TESBoundObject;
 
 
 class BGSInventoryItem {

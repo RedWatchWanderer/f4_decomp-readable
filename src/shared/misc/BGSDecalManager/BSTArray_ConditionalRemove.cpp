@@ -13,7 +13,7 @@
 #include "types/BSTempEffect.h"
 #include "types/BGSParticleObjectCloneTask.h"
 #include "types/NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace BSContainer
 {
@@ -22,11 +22,6 @@ namespace BSContainer
         Stop = 0,
         Continue = 1
     };
-}
-
-inline void operator delete(void* p)
-{
-    MemoryManager::Instance().Deallocate(p, false);
 }
 
 

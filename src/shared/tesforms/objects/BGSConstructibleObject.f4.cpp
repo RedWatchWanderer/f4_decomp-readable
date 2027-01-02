@@ -8,6 +8,7 @@
 #include "enums/BSContainer.h"
 #include "types/BGSKeyword.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402e8810  shared/tesforms/objects/BGSConstructibleObject.cpp:503
 namespace ns_ListHasItem {
@@ -316,9 +317,6 @@ public:
 struct BGSTypedKeywordValue_9 {
     uint16_t KeywordIndex;
     __forceinline BGSTypedKeywordValue_9() : KeywordIndex(0xFFFF) {}
-    void* operator new[](size_t auiSize) {
-        return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
 static __forceinline BGSKeyword* ResolveKeyword(uint32_t auiFormID, TESForm* apForm) {

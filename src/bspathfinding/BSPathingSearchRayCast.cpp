@@ -21,6 +21,7 @@
 #include "BSTArray.inl"
 #include "types/BSPathingCell.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142555620  bspathfinding/BSPathingSearchRayCast.cpp:53
 namespace ns_BSPathingSearchRayCast_ctor {
@@ -136,7 +137,7 @@ bool InitializeCompanionConfiguration(BSPathingSearchRayCast* owner) {
     if (!instance) {
         return false;
     }
-    void* storage = MemoryManager::Instance().Allocate(0xE0, 16, true);
+    void* storage = ourMemalign(16, 0xE0);
     unsigned char* configuration = storage ? bhkPickData_ctor_BGSProcedureRange(storage) : nullptr;
     reinterpret_cast<unsigned char*&>(owner->pPickData) = configuration;
     *reinterpret_cast<uint32_t*>(configuration + 0x0C) = 0x6002A;
@@ -159,7 +160,7 @@ extern "C" void BSPathingSearchRayCast_CleanUpRayCasts(BSPathingSearchRayCast* s
     bhkPickData_dtor(ptr);
     void* p = self->pPickData;
     if (p != nullptr) {
-        MemoryManager::Instance().Deallocate(p, true);
+        ourMemalignFree(p);
     }
     self->pPickData = nullptr;
 }
@@ -992,7 +993,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_576(void** self, uint32_t flags) {
@@ -1043,7 +1044,7 @@ void* BSPathingSearchRayCast_scalar_deleting_dtor(BSPathingSearchRayCast* apArg1
     BSPathingLocation_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

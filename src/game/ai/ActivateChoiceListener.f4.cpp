@@ -59,10 +59,6 @@ public:
 
 
 
-class TESBoundObject : public TESForm {
-};
-
-
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();

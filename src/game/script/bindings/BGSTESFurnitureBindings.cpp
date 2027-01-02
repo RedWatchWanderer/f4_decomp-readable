@@ -9,7 +9,7 @@
 #include "shared/Sink.h"
 #include "BSFixedString.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f0220  game/script/bindings/BGSTESFurnitureBindings.cpp:20
 struct Holder {
@@ -126,7 +126,7 @@ void* BSScript_NativeFunction0_TESFurniture_TESForm_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

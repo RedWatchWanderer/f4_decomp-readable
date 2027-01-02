@@ -21,7 +21,7 @@
 #include "types/NiTimeController.h"
 #include "layout/NiPointer_NiTimeController.h"
 #include "layout/NiTimeController.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141ba6410  gamebryo/corelibs/nimain/NiTimeController.cpp:425
 namespace ns_NiTimeController_CopyMembers {
@@ -503,11 +503,7 @@ extern "C" void* NiTimeController_vftable;
 extern "C" void* NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiTimeController {
-    void* vtable;
-    long m_uiRefCount;
-    uint32_t pad0c;
-};
+class NiTimeController;
 
 struct NiTimeController_141ba6950 {
     void* vtable;
@@ -1075,7 +1071,7 @@ extern "C" void* NiTimeController_scalar_deleting_dtor(NiTimeController_141ba708
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -440,7 +440,7 @@ struct PointQueryVisitor;
 struct PointQueryVisitor
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_queryTriangle; // +0x10
     uint8_t pad11[0xef];
     unsigned char m_targetTriangle[0xf0]; // +0x100
     
@@ -459,10 +459,10 @@ struct PointQueryVisitor
 void hknpInplaceTriangleShape_ctor(void*, float) throw();
 PointQueryVisitor* PointQueryVisitor_ctor(PointQueryVisitor* __restrict apArg1, void* query, void* bodies, void* intSpaceUtil, void* __restrict collector)
 {
-    hknpInplaceTriangleShape_ctor(&apArg1->m10, 0.0f);
+    hknpInplaceTriangleShape_ctor(&apArg1->m_queryTriangle, 0.0f);
     hknpInplaceTriangleShape_ctor(apArg1->m_targetTriangle, 0.0f);
     apArg1->m_queryContext_m_targetTriangle = apArg1->m_targetTriangle;
-    apArg1->m_queryContext_m_queryTriangle = &apArg1->m10;
+    apArg1->m_queryContext_m_queryTriangle = &apArg1->m_queryTriangle;
     (&apArg1->m_queryContext_m_externallyAllocatedTriangles)[0] = 1;
     apArg1->m_queryContext_m_dispatcher = 0;
     (&apArg1->m_queryContext_m_shapeTagCodec)[0] = 0;
@@ -740,9 +740,7 @@ template <typename T0, typename T1, typename T2>
 class hknpHybridAabbTree
 {
 public:
-	struct Node
-	{
-	};
+	struct Node;
 };
 
 template <typename T, typename Allocator>

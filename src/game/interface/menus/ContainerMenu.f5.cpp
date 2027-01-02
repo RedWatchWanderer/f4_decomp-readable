@@ -13,7 +13,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "OBJ_REFR.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "BSFixedString.h"
 #include "shared/BGSEquipIndex.h"
@@ -701,10 +701,6 @@ public:
 };
 
 // src: PDB 1.10.155 (bases); private stand-ins until include/ has them
-class TESFullName : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class TESRaceForm : public BaseFormComponent
@@ -755,12 +751,6 @@ class TESDescription : public BaseFormComponent
 };
 
 
-
-// src: PDB 1.10.155 (class, base)
-class TESIcon : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class TESValueForm : public BaseFormComponent
@@ -1308,10 +1298,6 @@ extern BGSKeyword* ShowWornItemsKeyword_DO_pForm;
 
 // The engine's global deallocation, through its memory manager
 // src: PC_PDB_2019 0x140003110 (the parameter apPtr)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x1412692b0
 bool nsContainerMenu::ValidFunc::operator()(const BGSInventoryItem& arItem, unsigned int auiStackID) const

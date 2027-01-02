@@ -20,6 +20,7 @@
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14250e270  bspathfinding/BSNavmeshInfo.cpp:49
 namespace ns_BSNavmeshInfo_ctor {
@@ -130,7 +131,7 @@ void BSNavmeshInfo::BSNavmeshInfo_dtor()
     if (object)
     {
         object->BSCompressedNavmeshBounds_dtor();
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     BSPathingCell* reference = spCell;
     if (reference && _InterlockedDecrement((long*)&reference->uiRefCount) == 0)

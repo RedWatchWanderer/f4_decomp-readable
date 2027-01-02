@@ -13,10 +13,7 @@
 namespace ns_BSLeafAnimNode_CreateClone {
 class NiCloningProcess;
 
-// src: RTTI (.?AVBSLeafAnimNode@@); the fields this function copies
-struct BSLeafAnimNode {
-    uint8_t unk00[8];
-};
+class BSLeafAnimNode;
 
 void* BSLeafAnimNode_ctor(void* memory);   // the constructor; returns the object
 void BSFadeNode_CopyMembers(BSLeafAnimNode* object, BSLeafAnimNode* clone, NiCloningProcess& process);  // copies the members

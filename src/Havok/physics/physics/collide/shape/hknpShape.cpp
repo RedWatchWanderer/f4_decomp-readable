@@ -34,13 +34,6 @@ extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 }
 
-// src: Havok allocator vtable - deallocate is the third virtual method.
-struct hkMemoryAllocator {
-    virtual void reserve0() = 0;
-    virtual void reserve1() = 0;
-    virtual void blockFree(void* block, unsigned long size) = 0;
-};
-
 // src: Havok thread memory - the allocator lives at offset 0x58.
 struct hkThreadMemory {
     void* unk00;

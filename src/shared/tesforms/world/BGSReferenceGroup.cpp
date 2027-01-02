@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/world/BGSReferenceGroup in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <atomic>
 #include "BSTArray.h"
@@ -481,7 +481,7 @@ ConcreteFormFactory<BGSReferenceGroup, 140>* ConcreteFormFactory_BGSReferenceGro
 {
     object->ConcreteFormFactory<BGSReferenceGroup, 140>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -512,7 +512,7 @@ ConcreteFormFactory<BGSReferenceGroup, 140>* ConcreteObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<BGSReferenceGroup, 140>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -537,7 +537,7 @@ void* BGSReferenceGroup::BGSReferenceGroup_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSReferenceGroup::~BGSReferenceGroup();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -564,7 +564,7 @@ void TESForm_ctor(BGSReferenceGroup* a_form);
 
 BGSReferenceGroup* ConcreteFormFactory_BGSReferenceGroup_140_Create()
 {
-	BGSReferenceGroup* form = static_cast<BGSReferenceGroup*>(MemoryManager::Instance().Allocate(sizeof(BGSReferenceGroup), 0, false));
+	BGSReferenceGroup* form = static_cast<BGSReferenceGroup*>(operator new(sizeof(BGSReferenceGroup)));
 	if (form)
 	{
 		TESForm_ctor(form);

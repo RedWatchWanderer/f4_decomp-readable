@@ -3,9 +3,7 @@
 // src: PC_PDB_2019 and the related generic-key assignment function.
 namespace hkbInternal {
 struct lua_State;
-struct hksInstruction {
-    unsigned int code;
-};
+struct hksInstruction;
 
 namespace hks {
 class HashTable;

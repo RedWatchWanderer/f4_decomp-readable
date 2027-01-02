@@ -7,26 +7,26 @@ namespace ns_bnet_impl_PooledBuffer_clear {
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
 struct bnet_impl_PooledBuffer_clear_Struct {
-    void* unk00;
-    void* unk08;
+    void* m_pool;
+    void* m_buffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint8_t unk20;
+    uint8_t m_usingPool;
 };
 
 extern "C" void bnet_impl_PooledBuffer_clear(bnet_impl_PooledBuffer_clear_Struct* self)
 {
-    if (self->unk20 != 0) {
-        void* obj = self->unk00;
-        void* arg = self->unk08;
+    if (self->m_usingPool != 0) {
+        void* obj = self->m_pool;
+        void* arg = self->m_buffer;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*, void*);
         Fn fn = reinterpret_cast<Fn>(vtable[1]);
         fn(obj, arg);
-        self->unk20 = 0;
+        self->m_usingPool = 0;
         return;
     }
-    void* p = self->unk08;
+    void* p = self->m_buffer;
     if (p != nullptr) {
         typedef void (*FreeFn)(void*);
         FreeFn fn = reinterpret_cast<FreeFn>(bnet_impl_detail_ToValue_ctor_helper);

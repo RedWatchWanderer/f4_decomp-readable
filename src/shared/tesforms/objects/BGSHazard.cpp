@@ -20,7 +20,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402ee370  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -416,11 +416,7 @@ struct TESModel
 };
 
 
-// src: PDB 1.10.155
-struct Items
-{
-    char reserved00[0x10];
-};
+struct Items;
 
 // src: PDB 1.10.155
 struct AutoScrapBuffer
@@ -984,7 +980,7 @@ ConcreteFormFactory<BGSHazard, 52>* ConcreteFormFactory_BGSHazard_52_scalar_dele
 {
     object->ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1015,7 +1011,7 @@ ConcreteFormFactory<BGSHazard, 52>* ConcreteObjectFormFactory_BGSHazard_52_92_6_
 {
     object->ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1040,7 +1036,7 @@ BGSHazard* BGSHazard::BGSHazard_scalar_deleting_dtor(unsigned int a_flags)
 {
     BGSHazard_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1068,7 +1064,7 @@ BGSHazard* ConcreteFormFactory<BGSHazard, static_cast<ENUM_FORM_ID>(52)>::Create
     const int initialized = 2;
 
     const size_t formSize = 0x108;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSHazard_ctor(storage);
     }

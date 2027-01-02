@@ -1,7 +1,7 @@
 // Functions of bspathfinding/MovementAvoidBoxManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <cstdint>
@@ -271,11 +271,7 @@ public:
     float fZAngle;                                          // +0x38
 };
 
-class MovementAvoidBoxResultSignal
-{
-public:
-    unsigned char m_pad_0000[24];
-};
+class MovementAvoidBoxResultSignal;
 
 class MovementAvoidBoxOperation
 {
@@ -459,7 +455,7 @@ void* MovementAvoidBoxOperation_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

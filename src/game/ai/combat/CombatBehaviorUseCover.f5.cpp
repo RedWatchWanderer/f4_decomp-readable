@@ -890,13 +890,6 @@ public:
   char targetAndPriority[0x24];
   unsigned Flags;
 };
-class CombatInventory {
-public:
-  char itemsAndEquipment[0x1b0];
-  float fMaxRange, fOptimalMinRange, fOptimalMaxRange, fActorExtents;
-  char offensiveRanges[0x1c];
-  float fDetectionRange;
-};
 class CombatState;
 class CombatController {
 public:
@@ -1277,23 +1270,6 @@ public:
 
     float fStartTime;
     float fTargetTime;
-};
-
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
-};
-
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
 };
 
 
@@ -1895,23 +1871,6 @@ public:
 
     float fStartTime;
     float fTargetTime;
-};
-
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
-};
-
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
 };
 
 
@@ -2768,13 +2727,6 @@ public:
 };
 
 
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
-
-
 // src: PC_PDB_2019 Actor  (game/ai/actor.h)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -3325,17 +3277,6 @@ public:
         const CombatCoverLocation* apCoverLocation, CombatCoverSearch* apSearch, float afRadius,
         BSTSmallArray<CombatConnectedCoverLocation, 16>& arArray);                 // 0x14100ce70
     static unsigned int GetCoverOffsetDirection(float afCoverOffset);              // 0x14100dab0
-};
-
-// src: PC_PDB_2019 CombatInventory  (game/ai/combat/combatinventory.h)
-class CombatInventory
-{
-public:
-    std::aligned_storage<0x1b0, 8>::type InventoryData;   // +0x000
-    float fMaxRange;                                      // +0x1b0
-    float fOptimalMinRange;                               // +0x1b4
-    float fOptimalMaxRange;                               // +0x1b8
-    float fActorExtents;                                  // +0x1bc
 };
 
 // src: PC_PDB_2019 CombatState  (game/ai/combat/combatstate.h)

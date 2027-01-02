@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <xutility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "BSTArray.h"
 #include <new>
@@ -330,7 +330,7 @@ void* BSShaderMaterial::BSShaderMaterial_scalar_deleting_dtor(unsigned int flags
 {
 	this->BSShaderMaterial::~BSShaderMaterial();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

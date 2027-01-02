@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x140140fd0
 // Shared/FormComponents/BGSKeywordForm.cpp
@@ -21,11 +21,6 @@ public:
     BGSKeyword** pKeywordsA;    // 0x10
     unsigned int uiNumKeywords; // 0x18
 };
-
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 void BGSKeywordForm::CopyComponent(BaseFormComponent* apCopyFC)
 {

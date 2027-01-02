@@ -18,7 +18,7 @@
 #include "types/TESLeveledList.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14031e180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLevSpell_lambda_3917b636_operator_call {
@@ -199,7 +199,7 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
 
                     if (pResult == nullptr)
                     {
-                        void* pMemory = MemoryManager::Instance().Allocate(0x10, 0, false);
+                        void* pMemory = operator new(0x10);
                         if (pMemory != nullptr)
                         {
                             pResult = (BSSimpleList<SpellItem*>*)pMemory;
@@ -295,7 +295,7 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
             SpellItem* pSpell = dynamic_cast<SpellItem*>(pCurrentForm);
             if (pSpell != nullptr)
             {
-                void* pMemory = MemoryManager::Instance().Allocate(0x10, 0, false);
+                void* pMemory = operator new(0x10);
                 if (pMemory != nullptr)
                 {
                     pResult = (BSSimpleList<SpellItem*>*)pMemory;
@@ -799,7 +799,7 @@ void BSSimpleList_SpellItem_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SpellItem_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -842,7 +842,7 @@ void* BSSimpleList_SpellItem_scalar_deleting_dtor(void* object, uint32_t flags)
     BSSimpleList_SpellItem_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -872,7 +872,7 @@ ConcreteFormFactory<TESLevSpell, 85>* ConcreteFormFactory_TESLevSpell_85_scalar_
 {
     object->ConcreteFormFactory<TESLevSpell, 85>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -903,7 +903,7 @@ ConcreteFormFactory<TESLevSpell, 85>* ConcreteObjectFormFactory_TESLevSpell_85_2
 {
     object->ConcreteFormFactory<TESLevSpell, 85>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -930,7 +930,7 @@ extern "C" void* TESLevSpell_scalar_deleting_dtor(void* self, uint32_t flags)
     TESLeveledList_dtor(p + 0x68);
     TESBoundObject_dtor(p);
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -953,7 +953,7 @@ void BSSimpleList_SpellItem_AddHead(ValueChainNode* head, void** item, ValueChai
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -1001,11 +1001,6 @@ public:
         vtable = &TESLevSpell_vftable_TESLeveledList;
         formType = 0x55;
         TESForm_SetInitialized(this, true);
-    }
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual void Slot0();

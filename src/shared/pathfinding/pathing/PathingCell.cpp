@@ -20,7 +20,7 @@
 #include "types/PathingCell.h"
 #include "shared/ScatterEntry.h"
 #include "types/TESObjectCELL.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSCRC32.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell.h"
@@ -955,7 +955,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingCell(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -973,7 +973,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingCell(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -991,7 +991,7 @@ void* BSTDerivedCreator_PathingCell_BSPathingCell_scalar_deleting_dtor(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1016,7 +1016,7 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* BSTScatterTabl
 {
     pNext = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1038,7 +1038,7 @@ IBSTCreator<BSPathingCell>* IBSTCreator_BSPathingCell_ScalarDeletingDestructor(I
 {
     creator->IBSTCreator<BSPathingCell>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1055,7 +1055,7 @@ void* BSPathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1073,7 +1073,7 @@ void* PathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1097,10 +1097,6 @@ struct PathingCellInfo {
 
 class PathingCell : public BSPathingCell {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     PathingCell() {}
     virtual ~PathingCell();
     PathingCellInfo Info;

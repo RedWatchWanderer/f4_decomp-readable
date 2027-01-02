@@ -16,7 +16,7 @@
 #include "shared/IMovementTweenerAgent.h"
 #include "shared/MovementAgent.h"
 #include "shared/IMovementControllerRegisterInterface.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 #include "Setting.h"
 #include "IMovementState.h"
@@ -530,10 +530,7 @@ struct MovementCorrectionData
     float values[5];                // 0x60
 };
 
-struct MovementTweenerAgentTargetPosAndVel
-{
-    char pad00[0x20];
-};
+class MovementTweenerAgentTargetPosAndVel;
 
 void MovementTweenerAgentTargetPosAndVel_SetCorrection(MovementTweenerAgentTargetPosAndVel* self, MovementCorrectionData* params, NiPoint3* position,
                    NiPoint3* velocity, NiPoint3* target,
@@ -941,7 +938,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementTweenerAgentTargetPosAnd
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -964,7 +961,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -983,7 +980,7 @@ MovementAgentCreator* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_Move
 {
     creator->dispatch = &IBSTCreator_MovementAgent_vftable;
     if (deleteFlags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1007,7 +1004,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementTweenerAgentTargetPosAndVe
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1022,7 +1019,7 @@ void* MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor(void* apArg1, int
     MovementTweenerAgentTargetPosAndVel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1039,7 +1036,7 @@ MovementAgent* MovementTweenerAgentTargetPosAndVel_ctor(void* memory);  // Movem
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
+    void* memory = operator new(0xa0);
     if (memory) {
         return MovementTweenerAgentTargetPosAndVel_ctor(memory);
     }

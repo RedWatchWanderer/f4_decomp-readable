@@ -93,25 +93,6 @@ namespace Scaleform
             RenderEvent& EventObj;
         };
 
-        // src: PDB 1.10.155 (class TextureManager, EndScene at slot 12; the other slots are named by their offset)
-        class TextureManager
-        {
-        public:
-            virtual ~TextureManager();
-            virtual void unknown008();
-            virtual void unknown010();
-            virtual void unknown018();
-            virtual void unknown020();
-            virtual void unknown028();
-            virtual void unknown030();
-            virtual void unknown038();
-            virtual void unknown040();
-            virtual void unknown048();
-            virtual void unknown050();
-            virtual void unknown058();
-            virtual void unknown060();
-        };
-
         // src: PDB 1.10.155 (class RefCountImplCore, vptr and RefCount)
         class RefCountImplCore
         {

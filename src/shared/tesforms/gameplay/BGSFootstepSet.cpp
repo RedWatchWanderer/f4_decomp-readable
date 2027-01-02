@@ -19,7 +19,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "types/BGSFootstepSet.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404aa6d0  shared/tesforms/gameplay/BGSFootstepSet.cpp:25
 namespace ns_BGSFootstepSet_ctor {
@@ -178,7 +178,7 @@ int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 self, __int64 apEntrySt
     __int64 formByNumericID;
     __int64 v1050;
 
-    __int64 v1066;
+    __int64 initArray;
     __int64 v1067;
     __int64 v1068;
     unsigned int v1069;
@@ -203,16 +203,16 @@ int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 self, __int64 apEntrySt
             if (v1057 == (__int64)0) goto LocalL;
         }
     }
-    v1066 = *(__int64*)((char*)(self));
+    initArray = *(__int64*)((char*)(self));
     v1067 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     v1068 = (__int64)&lframe;
-    v1069 = (unsigned int)(*(int*)((char*)(v1066) + 8));
+    v1069 = (unsigned int)(*(int*)((char*)(initArray) + 8));
     *(__int64*)((char*)((__int64)&lframe)) = v1067;
-    *(__int64*)((char*)((__int64)&lframe) + 8) = v1066;
-    addUninitialized = BSTArrayBase_AddUninitialized(v1066 + (__int64)16, v1068, (int)(v1069), (int)(8));
+    *(__int64*)((char*)((__int64)&lframe) + 8) = initArray;
+    addUninitialized = BSTArrayBase_AddUninitialized(initArray + (__int64)16, v1068, (int)(v1069), (int)(8));
     if (addUninitialized != (unsigned int)(-1)) {
         v1085 = addUninitialized;
-        v1086 = *(__int64*)((char*)(v1066));
+        v1086 = *(__int64*)((char*)(initArray));
         t19 = v1085 << 3;
         v1087 = v1086 + t19;
         v1088 = (unsigned int)(1);
@@ -505,7 +505,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteFormFactory_BGSFootstepSet_115
 {
     object->ConcreteFormFactory<BGSFootstepSet, 115>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -536,7 +536,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteObjectFormFactory_BGSFootstepS
 {
     object->ConcreteFormFactory<BGSFootstepSet, 115>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -553,7 +553,7 @@ void* BGSFootstepSet_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSFootstepSet_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -591,7 +591,7 @@ BGSFootstepSet* ConcreteFormFactory<BGSFootstepSet, static_cast<ENUM_FORM_ID>(11
     const int initialized = 2;
 
     const size_t formSize = 0x98;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSFootstepSet_ctor(storage);
     }

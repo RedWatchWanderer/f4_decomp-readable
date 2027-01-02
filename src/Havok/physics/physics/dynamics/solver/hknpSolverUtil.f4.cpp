@@ -92,14 +92,7 @@ class hknpSolverData;
 class hknpSolverSumVelocity;
 struct hknpSpaceSplitterData;
 
-class hknpSolverVelocity
-{
-public:
-    float m_linearVelocity[3];
-    float m_angularVelocity[3];
-    hkHalf m_invInertiaTensor[3];
-    hkHalf m_invMassIntertia;
-};
+class hknpSolverVelocity;
 
 
 class hknpThreadSafetyCheck

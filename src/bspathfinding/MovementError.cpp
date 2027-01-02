@@ -672,9 +672,7 @@ namespace ns_BSPathingStream_Trait_Read_MovementErrorFrame {
 extern "C" void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void MovementErrorFrame_Read(void* item, void* arg);
 
-struct BSPathingStreamRead {
-    void* vtable;
-};
+class BSPathingStreamRead;
 
 struct BSTArray_MovementErrorFrame {
     void* pBuffer;

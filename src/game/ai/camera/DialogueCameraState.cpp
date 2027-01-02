@@ -44,7 +44,7 @@
 #include "enums/BSContainer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/UserEvents.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140838f30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
@@ -1930,7 +1930,7 @@ void DialogueCameraState::DialogueCameraState_ClearData() {
   if (shot) {
     spInputLayer = 0;
     if (!BSInputEnableLayer_DecRef(shot)) {
-      MemoryManager::Instance().Deallocate(shot, false);
+      operator delete(shot);
     }
   }
   iInputLayerID = 0x7fffffff;
@@ -2365,7 +2365,7 @@ void* DialogueCameraState_scalar_deleting_dtor(void* apArg1, int apArg2)
     DialogueCameraState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2412,7 +2412,7 @@ void* ThirdPersonState_scalar_deleting_dtor(ThirdPersonState* apArg1, int apArg2
     apArg1->m0 = BSInputEventUser_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2953,7 +2953,7 @@ void atexit_spInputLayer_DialogueCameraState()
     void* value = spInputLayer;
     if (value != 0) {
         if (BSInputEnableLayer_DecRef(value) == 0) {
-            MemoryManager::Instance().Deallocate(value, false);
+            operator delete(value);
         }
     }
 }

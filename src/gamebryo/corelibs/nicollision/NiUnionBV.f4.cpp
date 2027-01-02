@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/NiBoundingVolume.h"
 #include "NiTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bf1e90  gamebryo/corelibs/nicollision/NiUnionBV.cpp:348
 namespace ns_NiUnionBV_CreateFromStream {
@@ -12,7 +12,6 @@ class NiStream;
 
 class NiMemObject {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 };
 
@@ -209,10 +208,6 @@ public:
 class NiBoundingVolume
 {
 public:
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     virtual ~NiBoundingVolume();
     // Slots 0x08-0x28 are not used here: placeholders.

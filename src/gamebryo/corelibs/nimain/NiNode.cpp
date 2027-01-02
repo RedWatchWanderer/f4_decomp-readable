@@ -49,6 +49,7 @@
 #include "types/NiCamera.h"
 #include "types/NiCullingProcess.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b984c0  gamebryo/corelibs/nimain/NiNode.cpp:845
 namespace ns_NiNode_CopyMembers {
@@ -752,7 +753,7 @@ struct NiNode {
     uint64_t m_uFlags;
     uint64_t uiUserData;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t m_kChildren;
     NiAVObject** m_kChildren_m_pBase;
     uint16_t m_kChildren_m_usMaxSize;
     uint16_t m_kChildren_m_usSize;
@@ -784,7 +785,7 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* pkChild, NiAVObject** aspAV
             NiAVObject_DetachParent(child);
 
             NiPointerConv_141b98ba0 removed;
-            NiTArray_RemoveAt_NiAVObject_NiTNewInterface(&self->unk120, &removed.m_pObject, index);
+            NiTArray_RemoveAt_NiAVObject_NiTNewInterface(&self->m_kChildren, &removed.m_pObject, index);
             if (removed && _InterlockedDecrement(&removed->m_uiRefCount) == 0)
                 removed->DeleteThis();
 
@@ -1287,15 +1288,6 @@ struct NiAVObject
     virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
     virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual void Accept(NiUpdateData* v);
-};
-
-struct Node
-{
-    char pad00[0x18];
-    NiTimeController* children;    // 0x18
-    char pad20[0x108];
-    NiAVObject** items;           // 0x128
-    uint16_t itemCount;               // 0x130 (+0x132 in original layout)
 };
 
 struct NiNode
@@ -2706,7 +2698,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface(void** self, uint32_t flags) {
@@ -2726,7 +2718,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {

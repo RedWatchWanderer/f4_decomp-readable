@@ -5,7 +5,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <stdlib.h>
@@ -339,7 +339,7 @@ BSContainer::ForEachResult BSContainer::HashMapDeleter<BSPointerHandle<Actor>, R
     if (item)
     {
         item->~RangeLeaderInfo();
-        MemoryManager::Instance().Deallocate(item, false);
+        operator delete(item);
     }
     return Continue;
 }

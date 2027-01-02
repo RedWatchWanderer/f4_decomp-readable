@@ -7,6 +7,7 @@
 #include "shared/NiColor.h"
 #include "types/ImageSpaceLUTData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403995e0  shared/tesforms/world/TESImageSpace.cpp:31
 namespace ns_TESImageSpace_ctor {
@@ -119,7 +120,7 @@ struct TESImageSpace
 {
     void* m0; // +0x0
     uint8_t pad8[0x70];
-    unsigned char m78; // +0x78
+    unsigned char LutTexture; // +0x78
     uint8_t pad79[0xf];
     NiTexture* spLutTexture; // +0x88
 };
@@ -159,7 +160,7 @@ void TESImageSpace_dtor(TESImageSpace* apArg1)
             oldLutTexture->DeleteThis();
         }
     }
-    TESTexture_dtor(&apArg1->m78);
+    TESTexture_dtor(&apArg1->LutTexture);
     TESForm_dtor(apArg1);
 }
 }   // namespace ns_TESImageSpace_dtor
@@ -336,7 +337,7 @@ uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
         t2 = *strfilename;
         BSFixedString_ctor_char(a1, (uint8_t*)((t2 != (uint64_t)0) ? t2 : (uint64_t)""));
         if (t2 != (uint64_t)0) {
-            MemoryManager::Instance().Deallocate((uint8_t*)t2, false);
+            operator delete[]((uint8_t*)t2);
             v0 = t2;
         } else {
             v0 = (uint64_t)0;
@@ -439,7 +440,7 @@ TESImageSpaceFormFactory* TESImageSpaceFormFactory_DeletingDestructor(TESImageSp
     IFormFactory_UnregisterFormFactory(0x5c);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -469,7 +470,7 @@ ConcreteFormFactory<TESImageSpace, 92>* ConcreteObjectFormFactory_TESImageSpace_
 {
     object->ConcreteFormFactory<TESImageSpace, 92>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -486,7 +487,7 @@ void* TESImageSpace_scalar_deleting_dtor(void* object, uint32_t flags)
     TESImageSpace_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -499,7 +500,7 @@ void TESImageSpace_ctor(void* entry);
 // Allocates a 0xC0-byte cache entry and hands it to the initializer.
 void ConcreteFormFactory_TESImageSpace_92_Create()
 {
-    void* entry = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* entry = operator new(0x90);
     if (entry)
         TESImageSpace_ctor(entry);
 }

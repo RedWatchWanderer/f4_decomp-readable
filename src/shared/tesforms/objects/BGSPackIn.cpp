@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "ENUM_FORM_ID.h"
@@ -220,7 +220,7 @@ ConcreteFormFactory<BGSPackIn, 139>* ConcreteFormFactory_BGSPackIn_139_scalar_de
 {
     object->ConcreteFormFactory<BGSPackIn, 139>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -251,7 +251,7 @@ ConcreteFormFactory<BGSPackIn, 139>* ConcreteObjectFormFactory_BGSPackIn_139_103
 {
     object->ConcreteFormFactory<BGSPackIn, 139>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -276,7 +276,7 @@ void* BGSPackIn::BGSPackIn_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BGSPackIn::~BGSPackIn();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -298,7 +298,7 @@ void TESForm_ctor(TESForm*);
 
 TESForm* ConcreteFormFactory_BGSPackIn_139_Create()
 {
-	TESForm* r1 = static_cast<TESForm*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	TESForm* r1 = static_cast<TESForm*>(operator new(0x20));
 	if (r1)
 	{
 	TESForm_ctor(r1);

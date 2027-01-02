@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "Actor.h"
@@ -593,13 +594,6 @@ bool TESObjectREFR::ActorUtils_HasRepairKits()
 namespace ns_ActorUtils_HasHealObject {
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
 class TESForm
 {
 public:
@@ -746,13 +740,6 @@ namespace ns_ActorUtils_IsIncorrectHealObject {
 
 class TESBoundObject;
 
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
-};
 
 class TESObjectREFR
 {
@@ -1209,12 +1196,6 @@ namespace ns_ActorUtils_ChangeAnimFlavor {
 class Actor;
 class AIProcess;
 
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const;
-};
 
 enum ArchetypePendingChangeType : unsigned char {};
 
@@ -1915,6 +1896,12 @@ uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void
 
 // @f4 0x140ca7600  game/misc/ActorUtils.cpp:662
 namespace ns_ActorUtils_lambda_f91bca49_operator_call {
+struct EquippedItem
+{
+    char pad0[0x10];
+    void* pEquipSlot; // +0x10
+};
+
 extern "C" bool BGSEquipSlot_ConditionRequired(void* self, void* arg);
 extern "C" void ActorEquipManager_UnequipSlot(void* a, void* b, void* c, bool d, bool e);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -1926,7 +1913,7 @@ struct Cls {
 
 extern "C" uint32_t ActorUtils_lambda_f91bca49_operator_call(Cls* self, void* arEquippedItem)
 {
-    void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arEquippedItem) + 0x10);
+    void* rdi = reinterpret_cast<EquippedItem*>(arEquippedItem)->pEquipSlot;
     void* rdx = self->arCondition;
     if (BGSEquipSlot_ConditionRequired(rdi, rdx)) {
         ActorEquipManager_UnequipSlot(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, self->arActor, rdi, true, false);
@@ -4155,7 +4142,7 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
 // @f4 0x140ca9cc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType(void** self, uint32_t flags) {

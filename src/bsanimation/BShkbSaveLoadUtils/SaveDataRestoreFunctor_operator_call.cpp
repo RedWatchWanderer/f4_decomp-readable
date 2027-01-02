@@ -305,17 +305,7 @@ namespace BShkbUtils
         unsigned short NumActiveTransitions;
     };
 
-    // src: PDB 1.10.155 (struct, members at their offsets and the size, 0xc)
-    struct RecursionParameters
-    {
-        RecursionParameters(bool abUseNodeMap);
-
-        float fBlendWeight;
-        float fMotionWeight;
-        unsigned short usUserData;
-        unsigned char InactiveAndDepth;
-        bool bUseNodeMap;
-    };
+    struct RecursionParameters;
 
     // src: PDB 1.10.155 (struct, the constructors, the reference members at their offsets and the size, 0x90)
     struct DataToLoad

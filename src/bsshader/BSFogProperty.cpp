@@ -2,14 +2,14 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 
 // @f4 0x14289a650  bsshader/BSFogProperty.cpp:86
 namespace ns_BSFogProperty_CreateClone {
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 NiObject* BSFogProperty_ctor(NiObject* self);
@@ -118,7 +118,7 @@ void* BSFogProperty::BSFogProperty_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSFogProperty::~BSFogProperty();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

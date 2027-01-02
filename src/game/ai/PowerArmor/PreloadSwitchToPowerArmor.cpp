@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
@@ -77,7 +77,6 @@ void ForEachElement(const BSTArray<T, Allocator>& array, F& functor)   // src: r
 class QueuedFile
 {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     QueuedFile(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abInitial);
     virtual ~QueuedFile();
     void QueueMe();
@@ -133,7 +132,6 @@ public:
 class BSExtraData
 {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     virtual ~BSExtraData();
 
     BSExtraData* pNext;

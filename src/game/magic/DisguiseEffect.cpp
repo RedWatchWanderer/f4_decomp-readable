@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <type_traits>
 #include "shared/ManagedObject.h"
@@ -265,7 +265,7 @@ void DisguiseEffect::InitiateDetectionCheck()
 {
 	Local8 initiateDetection;
 	eState = 0;
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x40, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x40);
 	Result2* v0;
 	if (r1)
 	{
@@ -892,7 +892,7 @@ void* DisguiseEffect_DetectionChecker_scalar_deleting_dtor(void* apArg1, int apA
     DetectionCollector_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -910,7 +910,7 @@ void* ScalarDeletingDestructor(DisguiseEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

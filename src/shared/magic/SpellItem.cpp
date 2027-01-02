@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ManagedObject.h"
 #include "shared/MatchContext.h"
 #include "shared/PointerList.h"
@@ -1489,7 +1489,7 @@ bool SpellItem_IsTwoHanded(char* self)
 namespace ns_SpellItem_InitFromChunk {
 class SpellItem;
 extern "C" void TESFile_GetChunkDataStructStream_SpellItem_Data(void* a, void* b);
-struct TESFile { char pad[0x108]; };
+class TESFile;
 
 void SpellItem_InitFromChunk(SpellItem* a, TESFile* apFile)
 {
@@ -2049,7 +2049,7 @@ ConcreteFormFactory<SpellItem, 25>* ConcreteFormFactory_SpellItem_25_scalar_dele
 {
     object->ConcreteFormFactory<SpellItem, 25>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2080,7 +2080,7 @@ ConcreteFormFactory<SpellItem, 25>* ConcreteObjectFormFactory_SpellItem_25_15_2_
 {
     object->ConcreteFormFactory<SpellItem, 25>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2100,7 +2100,7 @@ void* SpellItem::SpellItem_scalar_deleting_dtor(unsigned int flags)
 {
     SpellItem_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2128,7 +2128,7 @@ SpellItem* ConcreteFormFactory<SpellItem, static_cast<ENUM_FORM_ID>(25)>::Create
     const int initialized = 2;
 
     const size_t formSize = 0x130;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return SpellItem_ctor(storage);
     }

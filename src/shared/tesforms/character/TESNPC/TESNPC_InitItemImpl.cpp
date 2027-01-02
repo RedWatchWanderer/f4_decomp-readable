@@ -3,7 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "BSScrapArray.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "ActorValueOwner.h"
 #include "types/BGSKeyword.h"
@@ -228,7 +228,6 @@ struct PlayerSingleton {
 extern PlayerSingleton pPlayer;
 
 struct NPCListNode : BSSimpleList<TESNPC*> {
-    void* operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     NPCListNode(TESNPC* apItem) { m_item = apItem; m_pkNext = 0; }
 };
 
@@ -408,7 +407,7 @@ soundDone:;
     BGSHeadPart** ppOldParts = pHeadPartsA;
     unsigned int ucNumParts = uiNumHeadParts;
     if (ppOldParts) {
-        MemoryManager::Instance().Deallocate(ppOldParts, false);
+        operator delete[](ppOldParts);
         pHeadPartsA = 0;
         ucNumParts = 0;
     }

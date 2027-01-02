@@ -169,9 +169,7 @@ namespace ns_hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask {
 // addr: 0x1418fb330
 // src: reasoned name
 
-struct ExistingPairsSubTask
-{
-};
+struct ExistingPairsSubTask;
 
 extern "C" void hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask(ExistingPairsSubTask* arr, int low, int high, Less comp);
 
@@ -691,25 +689,25 @@ struct hknpNarrowPhaseWriters
 struct ThreadData
 {
     uint8_t pad0[0x100];
-    unsigned char m100; // +0x100
+    unsigned char m_jacMovingStream; // +0x100
     uint8_t pad101[0xff];
-    unsigned char m200; // +0x200
+    unsigned char m_jacFixedStream; // +0x200
 };
 
 struct ThreadOutput
 {
     uint8_t pad0[0x100];
-    unsigned char m100; // +0x100
+    unsigned char m_childCacheStream; // +0x100
     uint8_t pad101[0xff];
-    unsigned char m200; // +0x200
+    unsigned char m_inactiveCacheStream; // +0x200
     uint8_t pad201[0xff];
-    unsigned char m300; // +0x300
+    unsigned char m_inactiveChildCacheStream; // +0x300
     uint8_t pad301[0xff];
-    unsigned char m400; // +0x400
+    unsigned char m_crossGridCacheStream; // +0x400
     uint8_t pad401[0xff];
-    unsigned char m500; // +0x500
+    unsigned char m_crossGridChildCacheStream; // +0x500
     uint8_t pad501[0xff];
-    unsigned char m600; // +0x600
+    unsigned char m_crossGridJacobianStream; // +0x600
 };
 
 void* hkBlockStreamBase_Writer_setToEndOfStream(void*, void*, void*);
@@ -717,17 +715,17 @@ void* hkBlockStreamBase_Writer_setToEndOfStream(void*, void*, void*);
 void hknpNarrowPhaseWriters::init(const hknpSimulationThreadContext& threadContext, ThreadData* threadData, ThreadOutput* threadOutput, int inputType)
 {
     hkBlockStreamBase_Writer_setToEndOfStream(&m100, threadContext.m_tempAllocator, threadData);
-    hkBlockStreamBase_Writer_setToEndOfStream(&ma0, threadContext.m_jacobianAllocator, &threadData->m100);
-    hkBlockStreamBase_Writer_setToEndOfStream(&md0, threadContext.m_jacobianAllocator, &threadData->m200);
+    hkBlockStreamBase_Writer_setToEndOfStream(&ma0, threadContext.m_jacobianAllocator, &threadData->m_jacMovingStream);
+    hkBlockStreamBase_Writer_setToEndOfStream(&md0, threadContext.m_jacobianAllocator, &threadData->m_jacFixedStream);
     hkBlockStreamBase_Writer_setToEndOfStream(this, threadContext.m_heapAllocator, threadOutput);
-    hkBlockStreamBase_Writer_setToEndOfStream(&m28, threadContext.m_heapAllocator, &threadOutput->m100);
-    hkBlockStreamBase_Writer_setToEndOfStream(&m50, threadContext.m_heapAllocator, &threadOutput->m200);
-    hkBlockStreamBase_Writer_setToEndOfStream(&m78, threadContext.m_heapAllocator, &threadOutput->m300);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m28, threadContext.m_heapAllocator, &threadOutput->m_childCacheStream);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m50, threadContext.m_heapAllocator, &threadOutput->m_inactiveCacheStream);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m78, threadContext.m_heapAllocator, &threadOutput->m_inactiveChildCacheStream);
     if (inputType == 1)
     {
-        hkBlockStreamBase_Writer_setToEndOfStream(&m178, threadContext.m_jacobianAllocator, &threadOutput->m600);
-        hkBlockStreamBase_Writer_setToEndOfStream(&m128, threadContext.m_heapAllocator, &threadOutput->m400);
-        hkBlockStreamBase_Writer_setToEndOfStream(&m150, threadContext.m_heapAllocator, &threadOutput->m500);
+        hkBlockStreamBase_Writer_setToEndOfStream(&m178, threadContext.m_jacobianAllocator, &threadOutput->m_crossGridJacobianStream);
+        hkBlockStreamBase_Writer_setToEndOfStream(&m128, threadContext.m_heapAllocator, &threadOutput->m_crossGridCacheStream);
+        hkBlockStreamBase_Writer_setToEndOfStream(&m150, threadContext.m_heapAllocator, &threadOutput->m_crossGridChildCacheStream);
     }
 }
 }   // namespace ns_hknpNarrowPhaseWriters_init

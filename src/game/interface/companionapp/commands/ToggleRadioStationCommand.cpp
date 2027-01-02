@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -127,7 +127,7 @@ void* PipboyRadioData_GetRadioStation(void*, int);
 void* ToggleRadioStationCommand_DoValidate(const ToggleRadioStationCommand* apArg1)
 {
     void* result = PipboyRadioData_GetRadioStation(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->ma28, apArg1->uiRadioStationId);
-    void* memory = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
+    void* memory = operator new(0 + 0x10);
     if (memory != 0)
     {
         return PipboyCommandResult_ctor(memory, apArg1->uiId, (result != 0), 0);
@@ -500,7 +500,7 @@ void* ToggleRadioStationCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -5,23 +5,15 @@
 #include "f4_common.h"
 #include <wchar.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "shared/NiBinaryStream.h"
 #include "types/BSStreamParserData.h"
 #include "types/BSTranslator.h"
 
 // src: PC_PDB_2019 0x140042ee0 (the parameter aSize)
-inline void* operator new[](size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x140021bd0 (the parameter apPtr)
-inline void operator delete[](void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 
 // The parsers' thread-local delimiter bit table (the PDB's uiMatchTableG, src: PDB 1.10.155): one bit per character

@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
@@ -55,12 +56,7 @@ public:
 __forceinline void* AllocateInContext(uint32_t auiSize, uint32_t auiContext)
 {
     MemoryContextScope context(auiContext);
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
-
-inline void FreeMemory(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
+    return operator new[](auiSize);
 }
 
 // A heap block that holds save data. It has no destructor of its own: its owner frees it.
@@ -70,7 +66,7 @@ struct BGSSaveLoadBuffer
 
     __forceinline void Free()
     {
-        FreeMemory(pBuffer);
+        operator delete[](pBuffer);
         pBuffer = 0;
     }
 
@@ -404,12 +400,10 @@ public:
         SetNoSorter(false);
         SetTestRef(0);
     }
-    static void *operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 };
 class SkyObject {
 public:
     virtual ~SkyObject();
-    static void *operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 };
 class BSFogProperty;
 class Atmosphere : public SkyObject {
@@ -781,7 +775,7 @@ public:
     ~BSStringT()
     {
         if (pString)
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
     }
 
     bool Set(const T* apString, unsigned __int64 auiMaxLen = 0);
@@ -1178,7 +1172,7 @@ public:
     ~BSStringT()
     {
         if (pString)
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
     }
 
     bool Set(const T* apString, unsigned __int64 auiMaxLen = 0);
@@ -1815,12 +1809,6 @@ public:
     }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;
-class BGSStoryEvent {
-public:
-    unsigned int uiID,uiIndex;
-    unsigned __int64 MemberArray[6];
-    ObjectRefHandle QRef(unsigned int) const;
-};
 template<class A,class B> struct BSTTuple { A first; B second; };
 template<class T,class Allocator> class BSTArray : public Allocator,public BSTArrayBase { public: template<class A> unsigned int Add(A aP0); T& operator[](unsigned int index){return static_cast<T*>(data)[index];} };
 class Sky {
@@ -1855,11 +1843,6 @@ class TESBoundObject;
 class ExtraDataList;
 class BGSInventoryList;
 struct LOADED_REF_DATA;
-
-// A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-};
-
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>

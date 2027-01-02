@@ -852,8 +852,8 @@ struct hkNativeResource
 
 struct Object2
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* m_data; // +0x0
+    int m_size; // +0x8
     unsigned int mc; // +0xc
 };
 
@@ -866,8 +866,8 @@ hkNativeResource* LOCALNAMESPACE_hkNativeResource_ctor(hkNativeResource* apArg1,
     apArg1->m0 = LOCALNAMESPACE_hkNativeResource_vftable;
     Object2* sub = (Object2*)&apArg1->m10;
     sub->mc = 0x80000000;
-    sub->m0 = 0;
-    sub->m8 = 0;
+    sub->m_data = 0;
+    sub->m_size = 0;
     apArg1->m_contents = contents;
     apArg1->m_contentsTypeName = contentsTypeName;
     hkArray_char_hkContainerHeapAllocator_swap(sub, buf, contents, contentsTypeName);
@@ -1165,13 +1165,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

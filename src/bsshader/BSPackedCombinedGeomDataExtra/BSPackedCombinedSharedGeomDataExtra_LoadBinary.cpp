@@ -1,7 +1,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "NiExtraData.h"
 #include "NiTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -115,7 +115,6 @@ struct ElementArray {
         if (index != 0xffffffff)
             new (&static_cast<GeomData*>(data)[index]) GeomData(value);
     }
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 struct ShapeData {
@@ -151,7 +150,6 @@ struct CpuBuffer;
 struct ShapeID {
     unsigned FileID;
     unsigned Offset;
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 }
 // The resource error code is tested as a 32-bit integer against zero.

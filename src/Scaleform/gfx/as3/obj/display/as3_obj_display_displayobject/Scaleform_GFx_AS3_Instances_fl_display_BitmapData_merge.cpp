@@ -55,15 +55,6 @@ namespace Scaleform
             }
         };
 
-        class Color
-        {
-        public:
-            Color(unsigned raw) : Raw(raw) {}
-            Color(const Color& c) : Raw(c.Raw) {}
-
-            unsigned Raw;
-        };
-
         template <class T>
         class Point
         {

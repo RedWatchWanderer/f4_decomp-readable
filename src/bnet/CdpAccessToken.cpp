@@ -14,19 +14,19 @@ extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_he
 
 struct Object
 {
-    void* field1;
-    void* field2;
-    void* field3;
+    void* m_content_m_dynamicBuffer__Myfirst;
+    void* m_content_m_dynamicBuffer__Mylast;
+    void* m_content_m_dynamicBuffer__Myend;
 };
 
 void bnet_CdpAccessToken_dtor(Object* apArg1)
 {
-    void* ptr = apArg1->field1;
+    void* ptr = apArg1->m_content_m_dynamicBuffer__Myfirst;
     if (ptr) {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        apArg1->field1 = nullptr;
-        apArg1->field2 = nullptr;
-        apArg1->field3 = nullptr;
+        apArg1->m_content_m_dynamicBuffer__Myfirst = nullptr;
+        apArg1->m_content_m_dynamicBuffer__Mylast = nullptr;
+        apArg1->m_content_m_dynamicBuffer__Myend = nullptr;
     }
 }
 

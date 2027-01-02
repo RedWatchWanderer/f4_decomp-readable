@@ -2,7 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
@@ -226,8 +226,6 @@ class BGSConstructFormsMap : public BSTHashMap<unsigned int, TESForm*> {
 public:
     BGSConstructFormsMap() : BSTHashMap<unsigned int, TESForm*>(BSTScatterTableKernel_deadbeef_ConstructFormData), iFlags(0) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddForm(TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
@@ -461,8 +459,6 @@ class BGSConstructCellsMap : public BSTHashMap<unsigned int, BGSConstructFormsMa
 public:
     BGSConstructCellsMap() : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructFormsMap) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 };
@@ -693,8 +689,6 @@ class BGSConstructCellsMap : public BSTHashMap<unsigned int, BGSConstructFormsMa
 public:
     BGSConstructCellsMap() : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructFormsMap) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 };
@@ -998,8 +992,6 @@ class BGSConstructCellSubBlocksMap : public BSTHashMap<unsigned int, BGSConstruc
 public:
     BGSConstructCellSubBlocksMap() : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructCellsMap) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 };
@@ -1318,8 +1310,6 @@ class BGSConstructCellSubBlocksMap : public BSTHashMap<unsigned int, BGSConstruc
 public:
     BGSConstructCellSubBlocksMap() : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructCellsMap) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 };
@@ -1577,8 +1567,6 @@ class BGSConstructCellBlocksMap : public BSTHashMap<unsigned int, BGSConstructFo
 public:
     BGSConstructCellBlocksMap(bool exteriors) : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructCellSubBlocksMap), pPersistentCell(0), bExteriors(exteriors) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
@@ -1813,8 +1801,6 @@ class BGSConstructCellBlocksMap : public BSTHashMap<unsigned int, BGSConstructFo
 public:
     BGSConstructCellBlocksMap(bool exteriors) : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructCellSubBlocksMap), pPersistentCell(0), bExteriors(exteriors) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
@@ -2147,8 +2133,7 @@ public:
     NiPoint3 location;
 };
 
-class TESWorldSpace : public TESForm {
-};
+class TESWorldSpace;
 
 class TESObjectCELL : public TESForm {
 public:
@@ -2959,8 +2944,6 @@ class BGSConstructFormsInFileMap : public BSTHashMap<unsigned int, BGSConstructF
 public:
     BGSConstructFormsInFileMap() : pInteriorCells(0), pWorldSpaces(0), iCount(0) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddForm(TESForm* apForm, unsigned int aiFlags);
 
@@ -3202,8 +3185,6 @@ class BGSConstructFormsInFileMap : public BSTHashMap<unsigned int, BGSConstructF
 public:
     BGSConstructFormsInFileMap() : pInteriorCells(0), pWorldSpaces(0), iCount(0) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 

@@ -2,12 +2,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
-
-inline void operator delete(void* p)
-{
-    MemoryManager::Instance().Deallocate(p, false);
-}
+#include "NewOverloads.h"
 
 namespace BSStringPool { class Entry; }
 

@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <atomic>
 #include <windows.h>
@@ -322,10 +322,6 @@ bool NiExtraData::NiExtraData_IsEqual(NiObject* pObject)
 
 // @f4 0x141b965e0  gamebryo/corelibs/nimain/NiExtraData.cpp:257
 namespace ns_NiExtraData_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct NiExtraData
 {
@@ -760,7 +756,7 @@ extern "C" NiExtraData* NiExtraData_scalar_deleting_dtor(NiExtraData* self, uint
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

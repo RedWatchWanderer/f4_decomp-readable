@@ -17,6 +17,7 @@
 #include "layout/PathingRequestClosePoint.h"
 #include "fields/PathingRequestClosePoint.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078e5e0  shared/pathfinding/searches/PathingRequestClosePoint.cpp:35
 namespace ns_PathingRequestClosePoint_ctor {
@@ -103,7 +104,7 @@ extern "C" void* PathingRequestClosePoint_vftable;
 struct Cls {
     uint8_t unk00[0x140];
     void* spValidGoalFunc;
-    uint8_t unk148[0x30];
+    uint8_t MinDistLoc[0x30];
     float fMinDistance;
     float fMaxDistance;
     uint8_t bPreferredTrisOnly;
@@ -121,7 +122,7 @@ extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* other)
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
-    BSPathingLocation_ctor_2(&self->unk148, &other->unk148);
+    BSPathingLocation_ctor_2(&self->MinDistLoc, &other->MinDistLoc);
     self->fMinDistance = other->fMinDistance;
     self->fMaxDistance = other->fMaxDistance;
     self->bPreferredTrisOnly = other->bPreferredTrisOnly;
@@ -667,7 +668,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosePoint(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -685,7 +686,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosePoint(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -703,7 +704,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -727,7 +728,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestClosePoint_Scalar
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -759,7 +760,7 @@ extern "C" void* PathingRequestClosePoint_scalar_deleting_dtor(layout::PathingRe
     PathingRequest_dtor(self);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -789,7 +790,7 @@ PathingRequestClosePoint* BSTDerivedCreator<PathingRequestClosePoint, BSPathingR
     const int initialized = 2;
 
     const size_t objectSize = 0x188;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return PathingRequestClosePoint_ctor(storage);
     }

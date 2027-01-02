@@ -48,11 +48,6 @@ private:
     T* pV;
 };
 
-struct AllocInfo
-{
-    unsigned int StatId;
-};
-
 class MemoryHeap
 {
 public:
@@ -570,11 +565,6 @@ private:
     T* pV;
 };
 
-struct AllocInfo
-{
-    unsigned int StatId;
-};
-
 class MemoryHeap
 {
 public:
@@ -909,11 +899,6 @@ private:
     T* pV;
 };
 
-struct AllocInfo
-{
-    unsigned int StatId;
-};
-
 class MemoryHeap
 {
 public:
@@ -1215,11 +1200,6 @@ private:
     T* pV;
 };
 
-struct AllocInfo
-{
-    unsigned int StatId;
-};
-
 class MemoryHeap
 {
 public:
@@ -1389,11 +1369,6 @@ public:
 
 private:
     T* pV;
-};
-
-struct AllocInfo
-{
-    unsigned int StatId;
 };
 
 class MemoryHeap
@@ -1596,11 +1571,6 @@ public:
 
 private:
     T* pV;
-};
-
-struct AllocInfo
-{
-    unsigned int StatId;
 };
 
 class MemoryHeap
@@ -3598,25 +3568,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 
 }
 
@@ -3956,25 +3908,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
@@ -4572,25 +4506,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
@@ -5387,11 +5303,6 @@ namespace ns_Scaleform_GFx_AS3_DefArgs3_ctor_ASString_bool_AS3_Obj_Net_All_2 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    char pad[0x18];
-    unsigned int RefCount;
-};
-
 class ASConstString {
 public:
     ASStringNode* pNode;
@@ -5892,12 +5803,6 @@ struct Scaleform_GFx_AS3_DefArgs1_unsigned_long
 };
 
 
-struct StringManager
-{
-    char pad[0x208];
-    ASStringNode EmptyStringNode;
-};
-
 struct VM
 {
     char pad[0x10];
@@ -6015,12 +5920,7 @@ struct CheckResult
     bool Result;                            // +0x00
 };
 
-class VM
-{
-public:
-    unsigned char m_pad_0000[0xa8];         // +0x00
-    bool HandleException;                   // +0xa8
-};
+class VM;
 
 template <class T>
 struct StoredArg
@@ -6739,9 +6639,7 @@ namespace Instances
 {
 namespace fl_utils
 {
-class ByteArray
-{
-};
+class ByteArray;
 }
 }
 
@@ -7369,12 +7267,7 @@ struct CheckResult
     bool Result;                            // +0x00
 };
 
-class VM
-{
-public:
-    unsigned char m_pad_0000[0xa8];         // +0x00
-    bool HandleException;                   // +0xa8
-};
+class VM;
 
 template <class T>
 struct StoredArg
@@ -7601,9 +7494,7 @@ namespace Instances
 {
 namespace fl_utils
 {
-class ByteArray
-{
-};
+class ByteArray;
 }
 }
 
@@ -7650,24 +7541,6 @@ namespace GFx
 {
 class StringManager;
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-
-    unsigned char m_pad_0000[8];            // +0x00
-    StringManager* pManager;                // +0x08
-    unsigned char m_pad_0010[8];            // +0x10
-    int RefCount;                           // +0x18
-};
-
-class StringManager
-{
-public:
-    unsigned char m_pad_0000[0x68];         // +0x00
-    ASStringNode EmptyStringNode;           // +0x68
-};
-
 class ASString
 {
 public:
@@ -7700,11 +7573,6 @@ public:
     int Flags;                              // +0x00
     Extra Bonus;                            // +0x08
     VU value;                               // +0x10
-};
-
-struct CheckResult
-{
-    bool Result;                            // +0x00
 };
 
 class VM
@@ -7836,24 +7704,6 @@ namespace Scaleform
 namespace GFx
 {
 class StringManager;
-
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-
-    unsigned char m_pad_0000[8];            // +0x00
-    StringManager* pManager;                // +0x08
-    unsigned char m_pad_0010[8];            // +0x10
-    int RefCount;                           // +0x18
-};
-
-class StringManager
-{
-public:
-    unsigned char m_pad_0000[0x68];         // +0x00
-    ASStringNode EmptyStringNode;           // +0x68
-};
 
 class ASString
 {
@@ -8025,24 +7875,6 @@ namespace GFx
 {
 class StringManager;
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-
-    unsigned char m_pad_0000[8];            // +0x00
-    StringManager* pManager;                // +0x08
-    unsigned char m_pad_0010[8];            // +0x10
-    int RefCount;                           // +0x18
-};
-
-class StringManager
-{
-public:
-    unsigned char m_pad_0000[0x68];         // +0x00
-    ASStringNode EmptyStringNode;           // +0x68
-};
-
 class ASString
 {
 public:
@@ -8075,11 +7907,6 @@ public:
     int Flags;                              // +0x00
     Extra Bonus;                            // +0x08
     VU value;                               // +0x10
-};
-
-struct CheckResult
-{
-    bool Result;                            // +0x00
 };
 
 class VM
@@ -8234,24 +8061,6 @@ namespace GFx
 {
 class StringManager;
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-
-    unsigned char m_pad_0000[8];            // +0x00
-    StringManager* pManager;                // +0x08
-    unsigned char m_pad_0010[8];            // +0x10
-    int RefCount;                           // +0x18
-};
-
-class StringManager
-{
-public:
-    unsigned char m_pad_0000[0x68];         // +0x00
-    ASStringNode EmptyStringNode;           // +0x68
-};
-
 class ASString
 {
 public:
@@ -8284,11 +8093,6 @@ public:
     int Flags;                              // +0x00
     Extra Bonus;                            // +0x08
     VU value;                               // +0x10
-};
-
-struct CheckResult
-{
-    bool Result;                            // +0x00
 };
 
 class VM
@@ -8937,7 +8741,7 @@ struct RefCounted
 struct Inner
 {
     uint8_t unk00[0x208];
-    RefCounted* unk208;
+    RefCounted* pStringManager;
 };
 
 struct Mid
@@ -8987,7 +8791,7 @@ URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor(URLLoader* object, 
     Outer* outer = base->pTraits;
     Mid* mid = outer->unk80;
     Inner* inner = mid->unk10;
-    RefCounted* ref = (RefCounted*)((uint8_t*)inner->unk208 + 0x40);
+    RefCounted* ref = (RefCounted*)((uint8_t*)inner->pStringManager + 0x40);
 
     object->dataFormat = ref;
     ++ref->unk18;
@@ -9075,6 +8879,29 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_ctor(URLRequest* apArg1
 
 // @f4 0x1421c3100  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.cpp:94
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_net
+{
+struct URLRequest
+{
+    char pad0[0x48];
+    unsigned long DataObj_Flags; // +0x48
+    char pad4C[0x4];
+    __int64 DataObj_Bonus; // +0x50
+};
+}
+}
+}
+}
+}
+
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLRequest_vftable[];
 __int64 Scaleform_GFx_AS3_VM_MakeArray(__int64, __int64);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
@@ -9088,8 +8915,8 @@ __int64 Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(__int64 obj)
     __int64 ptr = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208) + 64;
     *(__int64*)(obj + 0x40) = ptr;
     *(int*)(ptr + 0x18) += 1;
-    *(int*)(obj + 0x48) = 0;
-    *(__int64*)(obj + 0x50) = 0;
+    reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_net::URLRequest*>(obj)->DataObj_Flags = 0;
+    reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_net::URLRequest*>(obj)->DataObj_Bonus = 0;
     __int64 value = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208);
     layout::ASStringNode* stringNode = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)"GET");
     *(__int64*)(obj + 0x68) = reinterpret_cast<__int64>(stringNode);
@@ -15037,9 +14864,7 @@ struct Level3 {
     ASStringNode* field2a0;        // +0x2a0
 };
 
-struct Object {
-    char opaque;
-};
+struct Object;
 
 struct Event {
     char reserved0[0x20];
@@ -16266,11 +16091,7 @@ namespace GFx {
 namespace AS3 {
 class Object;
 
-struct Value
-{
-    void* vtable;
-    char gap[0x18];
-};
+class Value;
 
 struct Traits
 {
@@ -16976,7 +16797,6 @@ template<class T> class AutoPtr {
 };
 
 namespace GFx {
-struct ASStringNode { const char* pData; };
 class ASConstString {
 public:
     ASStringNode* pNode;
@@ -18475,9 +18295,7 @@ struct ASString
 }}
 
 namespace Scaleform { namespace GFx { namespace AS3 {
-struct Value
-{
-};
+class Value;
 }}}
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_net {
@@ -18966,7 +18784,7 @@ struct URLRequest
 struct Traits
 {
     uint8_t pad0[0x80];
-    VM* m80; // +0x80
+    VM* pVM; // +0x80
 };
 
 struct VM
@@ -18984,7 +18802,7 @@ struct FlashUI
 
 void URLRequest::followRedirectsGet()
 {
-    m28->m80->m20->Output(2, "The method URLRequest::followRedirectsGet() is not implemented\012");
+    m28->pVM->m20->Output(2, "The method URLRequest::followRedirectsGet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsGet
 
@@ -19005,7 +18823,7 @@ struct URLRequest
 struct Object2
 {
     uint8_t pad0[0x80];
-    Object3* m80; // +0x80
+    Object3* pVM; // +0x80
 };
 
 struct Object3
@@ -19023,7 +18841,7 @@ struct FlashUI
 
 void URLRequest::followRedirectsSet()
 {
-    m28->m80->m20->Output(2, "The method URLRequest::followRedirectsSet() is not implemented\012");
+    m28->pVM->m20->Output(2, "The method URLRequest::followRedirectsSet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_followRedirectsSet
 
@@ -19044,7 +18862,7 @@ struct SharedObject
 struct Object2
 {
     uint8_t pad0[0x80];
-    Object3* m80; // +0x80
+    Object3* pVM; // +0x80
 };
 
 struct Object3
@@ -19062,7 +18880,7 @@ struct FlashUI
 
 void SharedObject::fpsSet()
 {
-    m28->m80->m20->Output(2, "The method instance::SharedObject::fpsSet() is not implemented\012");
+    m28->pVM->m20->Output(2, "The method instance::SharedObject::fpsSet() is not implemented\012");
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_fpsSet
 
@@ -19379,9 +19197,7 @@ public:
 
 namespace AS3 {
 
-class Value
-{
-};
+class Value;
 
 namespace Instances {
 namespace fl_net {
@@ -20430,12 +20246,6 @@ public:
     static uint64_t __cdecl BernsteinHashFunction(const void* pdataIn, uint64_t size, uint64_t seed);
     static uint64_t __cdecl BernsteinHashFunctionCIS(const void* pdataIn, uint64_t size, uint64_t seed);
 
-    struct NoCaseHashFunctor {
-        __forceinline uint64_t operator()(const String& s) const {
-            StringDataDesc* d = s.GetData();
-            return String::BernsteinHashFunctionCIS(d->Data, d->Size & 0x7fffffffffffffffULL, 5381);
-        }
-    };
 };
 
 class StringLH : public String {};
@@ -20556,7 +20366,7 @@ private:
 };
 
 namespace GFx { namespace AS3 { namespace Instances { namespace fl {
-class Object {};
+class Object;
 }}}}
 
 typedef GFx::AS3::Instances::fl::Object* ObjPtr;

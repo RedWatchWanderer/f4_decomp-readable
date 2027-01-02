@@ -125,7 +125,7 @@ struct Copy
 struct Object3
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* original; // +0x8
     void* klass; // +0x10
 };
 
@@ -141,7 +141,7 @@ void hkArrayBase_Copy_pushBack(Object* apArg1, void* alloc, Copy* t)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24);
         sub->m0 = t->m0;
-        sub->m8 = t->original;
+        sub->original = t->original;
         sub->klass = t->klass;
     }
     ++apArg1->m_size;

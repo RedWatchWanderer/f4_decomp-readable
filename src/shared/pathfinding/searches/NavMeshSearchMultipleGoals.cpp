@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078cd80  shared/pathfinding/searches/NavMeshSearchMultipleGoals.cpp:21
 // Stand-in for the search base class; its constructor is BSNavmeshSearch_ctor.
@@ -122,7 +123,7 @@ void* LocalNavMeshSearchMultipleGoals::ScalarDtor(uint32_t flags) {
     GoalNodeKeys.~ScrapArr();
     BSNavmeshSearch_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

@@ -478,7 +478,7 @@ struct State
 struct CodeGenerator
 {
     uint8_t unk000[0x50];
-    uint8_t unk050;
+    uint8_t m_tableConstructors;
     uint8_t unk051[0x46f];
     State* m_tableConstructors_m_bufferCurrentPlace;
 };
@@ -522,7 +522,7 @@ void hkbInternal_hks_CodeGenerator_onConstructorEnd(CodeGenerator* owner)
     combined ^= stored;
     *result = combined;
 
-    hkbInternal_hks_HksDynamicVector_decrement_ConstructorState(&owner->unk050);
+    hkbInternal_hks_HksDynamicVector_decrement_ConstructorState(&owner->m_tableConstructors);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onConstructorEnd
 
@@ -3995,7 +3995,7 @@ struct hkbInternal_hks_CodeGenerator_BlockState;
 struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x260];
-    unsigned char m260; // +0x260
+    unsigned char m_localBlocks; // +0x260
     uint8_t pad261[0x12f];
     hkbInternal_hks_CodeGenerator_BlockState* m_localBlocks_m_bufferCurrentPlace; // +0x390
     uint8_t pad398[0x8ac];
@@ -4028,7 +4028,7 @@ void CodeGenerator::leaveBlock()
 {
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(this);
     hkbInternal_hks_CodeGenerator_BlockState* bufferCurrentPlace = result->m_localBlocks_m_bufferCurrentPlace;
-    hkbInternal_hks_HksDynamicVector_decrement_BlockState(&result->m260);
+    hkbInternal_hks_HksDynamicVector_decrement_BlockState(&result->m_localBlocks);
     hkbInternal_hks_CodeGenerator_removeBlockVars(this, bufferCurrentPlace->m_numActVars);
     if (bufferCurrentPlace->m_hasUpvals != 0)
     {
@@ -4644,10 +4644,7 @@ public:
 
 namespace hks {
 
-class InternString {
-public:
-    unsigned char m_opaque[56];
-};
+class InternString;
 
 template <class T, int N, int M>
 class HksDynamicVector {
@@ -7484,7 +7481,7 @@ struct ExpDescription {
   int m_kind; int pad4;
   union { unsigned int m_data; float m_number; };
 };
-struct CodeGenerator { char pad[1]; };
+class CodeGenerator;
 unsigned int& hkbInternal_hks_CodeGenerator_getTopFunInst(CodeGenerator* cg, unsigned int pc);                 // getTopFunInst
 unsigned int hkbInternal_hks_CodeGenerator_appendCodeABC(CodeGenerator* cg, int op, int a, int b, int c);      // appendCodeABC
 unsigned int hkbInternal_hks_CodeGenerator_appendCodeABx(CodeGenerator* cg, int op, int a, unsigned int bx);   // appendCodeABx
@@ -9942,17 +9939,6 @@ unsigned int* CodeGenerator::getJumpControlInstruction(unsigned int pc)
 namespace ns_hkbInternal_hks_CodeGenerator_invertJump {
 namespace hkbInternal
 {
-    // Value slot of the Havok Script VM: type tag (low 4 bits) + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        union
-        {
-            void* ptr;
-            float number;
-            int boolean;
-        } v;
-    };
 
     struct lua_State;
 
@@ -10767,9 +10753,7 @@ public:
     const char* getBuffer() const;
 };
 
-class CompilerLexer {
-public:
-};
+class CompilerLexer;
 
 class CompilerStateInterface {
 public:
@@ -11337,9 +11321,7 @@ namespace ns_hkbInternal_hks_Preprocessor_setStateInterface {
 namespace hkbInternal {
 namespace hks {
 
-class CompilerStateInterface
-{
-};
+class CompilerStateInterface;
 
 class Context
 {
@@ -13624,9 +13606,7 @@ namespace ns_hkbInternal_hks_vm_call_internal {
 namespace hkbInternal {
 
 struct lua_State;
-struct hksInstruction {
-    unsigned int code;
-};
+struct hksInstruction;
 
 enum HksObjectType {
     TNIL = 0,
@@ -16278,10 +16258,7 @@ namespace hkbInternal
         HksValue v;
     };
 
-    struct hksInstruction
-    {
-        unsigned int code;
-    };
+    struct hksInstruction;
 
     namespace hks
     {
@@ -16409,7 +16386,7 @@ namespace ns_hkbInternal_hks_gettable_event_outofline_tail {
 
 namespace hkbInternal {
 struct lua_State;
-struct hksInstruction { unsigned int code; };
+struct hksInstruction;
 int hksi_luaL_error(lua_State* state, const char* message, ...);
 
 namespace hks {
@@ -16730,10 +16707,7 @@ namespace hkbInternal
         HksValue v;
     };
 
-    struct hksInstruction
-    {
-        unsigned int code;
-    };
+    struct hksInstruction;
 
     namespace hks
     {
@@ -17029,10 +17003,7 @@ struct HksObject
 extern HksObject hkbInternal_hks_NilValue;   // the nil object
 
 struct lua_State;
-struct hksInstruction
-{
-    unsigned int code;
-};
+struct hksInstruction;
 
 namespace hks {
 
@@ -17121,10 +17092,7 @@ namespace hkbInternal
         HksValue v;
     };
 
-    struct hksInstruction
-    {
-        unsigned int code;
-    };
+    struct hksInstruction;
 
     namespace hks
     {
@@ -17260,9 +17228,7 @@ enum HksObjectType {
     HKS_TSTRUCT = 12
 };
 
-struct hksInstruction {
-    unsigned int code;
-};
+struct hksInstruction;
 
 struct lua_State;
 
@@ -17642,9 +17608,7 @@ enum HksObjectType {
     HKS_TSTRUCT = 12
 };
 
-struct hksInstruction {
-    unsigned int code;
-};
+struct hksInstruction;
 
 struct lua_State;
 
@@ -20686,7 +20650,7 @@ namespace ns_hkbInternal_hks_Serializer_persistMethod {
 struct LuaFunction {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_function;
 };
 
 struct HksObject {
@@ -20731,7 +20695,7 @@ void Serializer::persistMethod()
     lua_State* state = this->m_state;
     HksObject* slot = state->m_apistack_top;
     LuaFunction* function = static_cast<LuaFunction*>(slot[-1].v);
-    void* payload = function->unk10;
+    void* payload = function->m_function;
     slot->t = 2;
     slot->v = payload;
     state->m_apistack_top = slot + 1;
@@ -22031,7 +21995,7 @@ struct Visitor;
 struct UpValue
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_storage; // +0x10
     uint8_t pad11[0xf];
     void* loc; // +0x20
 };
@@ -22185,7 +22149,7 @@ struct Visitor
 void hkbInternal_hks_Visitor_visit_children_UpValue(Visitor* apArg1, UpValue* obj)
 {
     void* value2 = obj->loc;
-    if (obj->loc == &obj->m10)
+    if (obj->loc == &obj->m_storage)
     {
         void* value = obj->loc;
         apArg1->target(obj->loc);
@@ -23639,18 +23603,7 @@ namespace hkbInternal {
 	};
 }
 namespace hkbInternal { namespace hks {
-	struct HashTable : public hkbInternal::hks::ChunkHeader
-	{
-		class Node;
-		hkbInternal::hks::Metatable* m_meta;
-		unsigned int m_version;
-		unsigned int m_mask;
-		hkbInternal::hks::HashTable::Node* m_hashPart;
-		hkbInternal::HksObject* m_arrayPart;
-		unsigned int m_arraySize;
-		hkbInternal::hks::HashTable::Node* m_freeNode;
-		hkbInternal::hks::HashTable::Node* m_lastNode;
-	};
+	struct HashTable;
 }}
 namespace hkbInternal { namespace hks {
 	class StructInst : public hkbInternal::hks::ChunkHeader
@@ -23660,13 +23613,7 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal { namespace hks {
-	class InternString : public hkbInternal::hks::GenericChunkHeader
-	{
-	public:
-		unsigned __int64 m_lengthbits;
-		unsigned int m_hash;
-		char m_data[30];
-	};
+	class InternString;
 }}
 namespace hkbInternal { namespace hks {
 	enum StructSlotType {};
@@ -23902,13 +23849,13 @@ struct Visitor
 struct HksGlobal
 {
     uint8_t pad0[0x58];
-    unsigned char m58; // +0x58
+    unsigned char m_collector; // +0x58
     uint8_t pad59[0x14f];
-    unsigned char m1a8; // +0x1a8
+    unsigned char m_stringTable; // +0x1a8
     uint8_t pad1a9[0x1f];
-    unsigned char m1c8; // +0x1c8
+    unsigned char m_registry; // +0x1c8
     uint8_t pad1c9[0xf];
-    unsigned char m1d8; // +0x1d8
+    unsigned char m_protoList; // +0x1d8
     uint8_t pad1d9[0x9];
     unsigned short m_protoList_m_protoAllocSize; // +0x1e2
     uint8_t pad1e4[0x4];
@@ -23932,27 +23879,27 @@ void Visitor::visit_children(HksGlobal* obj)
     this->pre(obj);
     this->vf26(obj);
     this->post(obj);
-    this->vf64(&obj->m58);
-    this->vf103(&obj->m58);
-    this->vf25(&obj->m58);
-    this->vf142(&obj->m58);
-    this->vf61(&obj->m1a8);
-    this->vf100(&obj->m1a8);
-    this->vf22(&obj->m1a8);
-    this->vf139(&obj->m1a8);
-    this->vf62(&obj->m1c8);
-    this->vf101(&obj->m1c8);
-    this->vf23(&obj->m1c8);
-    this->vf140(&obj->m1c8);
+    this->vf64(&obj->m_collector);
+    this->vf103(&obj->m_collector);
+    this->vf25(&obj->m_collector);
+    this->vf142(&obj->m_collector);
+    this->vf61(&obj->m_stringTable);
+    this->vf100(&obj->m_stringTable);
+    this->vf22(&obj->m_stringTable);
+    this->vf139(&obj->m_stringTable);
+    this->vf62(&obj->m_registry);
+    this->vf101(&obj->m_registry);
+    this->vf23(&obj->m_registry);
+    this->vf140(&obj->m_registry);
     hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_UserData(this, obj->m_userDataList_m_head_m_next);
     hkbInternal_hks_Visitor_visit_item_hkbInternal_lua_State(this, obj->m_root);
     hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_HashTable(this, obj->m_structProtoByName);
     if (obj->m_protoList_m_protoAllocSize > 0)
     {
-        this->vf41(&obj->m1d8);
-        this->vf80(&obj->m1d8);
-        this->vf2(&obj->m1d8);
-        this->vf119(&obj->m1d8);
+        this->vf41(&obj->m_protoList);
+        this->vf80(&obj->m_protoList);
+        this->vf2(&obj->m_protoList);
+        this->vf119(&obj->m_protoList);
     }
     hkbInternal_hks_Visitor_visit_item_hkbInternal_LuaPlus_LuaObject(this, obj->m_luaplusObjectList);
 }
@@ -24710,36 +24657,10 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal {
-	struct lua_State : public hkbInternal::hks::ChunkHeader
-	{
-		enum Status {};
-		hkbInternal::hks::HksGlobal* m_global;
-		hkbInternal::hks::CallStack m_callStack;
-		hkbInternal::hks::ApiStack m_apistack;
-		hkbInternal::hks::UpValue* pending;
-		hkbInternal::HksObject globals;
-		hkbInternal::HksObject m_cEnv;
-		hkbInternal::hks::CallSite* m_callsites;
-		int m_numberOfCCalls;
-		void* m_context;
-		hkbInternal::hks::InternString* m_name;
-		hkbInternal::lua_State* m_next;
-		hkbInternal::lua_State* m_nextStateStack;
-		hkbInternal::lua_State::Status m_status;
-		hkbInternal::HksError m_error;
-		hkbInternal::hks::DebugHook m_debugHook;
-	};
+	struct lua_State;
 }
 namespace hkbInternal { namespace hks {
-	struct cclosure : public hkbInternal::hks::ChunkHeader
-	{
-		void* m_function;
-		hkbInternal::hks::HashTable* m_env;
-		short m_numUpvalues;
-		short m_flags;
-		hkbInternal::hks::InternString* m_name;
-		hkbInternal::HksObject m_upvalues[1];
-	};
+	struct cclosure;
 }}
 namespace hkbInternal { namespace hks {
 	struct HksClosure : public hkbInternal::hks::ChunkHeader
@@ -24761,42 +24682,16 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal { namespace hks {
-	struct UserData : public hkbInternal::hks::ChunkHeader
-	{
-		hkbInternal::hks::HashTable* m_env;
-		hkbInternal::hks::Metatable* m_meta;
-		char m_data[8];
-	};
+	struct UserData;
 }}
 namespace hkbInternal { namespace hks {
-	struct HashTable : public hkbInternal::hks::ChunkHeader
-	{
-		class Node;
-		hkbInternal::hks::Metatable* m_meta;
-		unsigned int m_version;
-		unsigned int m_mask;
-		hkbInternal::hks::HashTable::Node* m_hashPart;
-		hkbInternal::HksObject* m_arrayPart;
-		unsigned int m_arraySize;
-		hkbInternal::hks::HashTable::Node* m_freeNode;
-		hkbInternal::hks::HashTable::Node* m_lastNode;
-	};
+	struct HashTable;
 }}
 namespace hkbInternal { namespace hks {
-	class StructInst : public hkbInternal::hks::ChunkHeader
-	{
-	public:
-		hkbInternal::HksValue m_slotStorage[2];
-	};
+	class StructInst;
 }}
 namespace hkbInternal { namespace hks {
-	class InternString : public hkbInternal::hks::GenericChunkHeader
-	{
-	public:
-		unsigned __int64 m_lengthbits;
-		unsigned int m_hash;
-		char m_data[30];
-	};
+	class InternString;
 }}
 namespace hkbInternal { namespace hks {
 void Visitor::visit_children(HksObject& obj)
@@ -24833,10 +24728,7 @@ void Visitor::visit_children(HksObject& obj)
 
 // @f4 0x141a35700  Havok/script/vm/virtualmachine/visitors/HeapVisitor.cpp:300
 namespace ns_hkbInternal_hks_Visitor_visit_children_StringTable {
-struct InternString
-{
-    uint64_t dummy;
-};
+struct InternString;
 
 struct StringTable
 {
@@ -25092,9 +24984,7 @@ namespace hkbInternal {
 namespace hks {
 
 struct CallStack {
-    struct ActivationRecord {
-        // src: PC_PDB_2019 0x141a359b0
-    };
+    struct ActivationRecord;
 };
 
 class Visitor {
@@ -26073,6 +25963,15 @@ void hkbInternal_hks_HeapVisualizer_pre_UserData(HeapVisualizer* self, UserData*
 namespace ns_hkbInternal_hks_HeapVisualizer_pre_cclosure {
 namespace hkbInternal
 {
+struct HksObject
+{
+    char pad0[0x8];
+    __int64 v; // +0x8
+};
+}
+
+namespace hkbInternal
+{
 namespace hks
 {
 struct HeapVisualizer
@@ -26116,7 +26015,7 @@ void hkbInternal_hks_HeapVisualizer_pre_cclosure(__int64 obj, __int64 obj2)
         do {
             if (cursor != 0) {
                 if (hkbInternal_hks_heavy(cursor) != 0) {
-                    hkbInternal_hks_HeapVisualizer_print_field_link(obj, index + 1, *(__int64*)(cursor + 8), 0);
+                    hkbInternal_hks_HeapVisualizer_print_field_link(obj, index + 1, reinterpret_cast<hkbInternal::HksObject*>(cursor)->v, 0);
                 }
             }
             value = pCclosure->m_numUpvalues;
@@ -29382,10 +29281,7 @@ namespace hkbInternal {
 
 // @f4 0x141a38e80  Havok/script/vm/virtualmachine/lib/lib-coroutine.cpp:165
 namespace ns_hkbInternal_hks_coroutine_wrap {
-struct lua_State
-{
-    uint64_t m_flags;
-};
+struct lua_State;
 
 
 extern "C" void hkbInternal_hks_coroutine_create(lua_State* context);

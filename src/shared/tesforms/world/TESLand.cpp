@@ -21,6 +21,7 @@
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
@@ -817,7 +818,7 @@ struct Local {
     long long tail1; long long tail2;
 };
 
-struct TESObjectLAND { void* unused; };
+class TESObjectLAND;
 
 #ifdef __clang__
 void* TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* arg)
@@ -3358,10 +3359,10 @@ extern "C" void TESObjectLAND_SetVertex(void* self, int32_t x, int32_t y, void* 
 // @f4 0x1403a7000  shared/tesforms/world/TESLand.cpp:835
 void TESObjectLAND_SetNormal_CHAR_NORM(layout::TESObjectLAND* self, uint64_t aiBlock, uint64_t index, CHAR_NORM* arNorm)
 {
-    layout::TESObjectLAND_LoadedLandData* value1 = self->pLoadedData;
-    if (value1 != 0) {
+    layout::TESObjectLAND_LoadedLandData* loadedData = self->pLoadedData;
+    if (loadedData != 0) {
         const uint8_t cX = arNorm->cX;
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + reinterpret_cast<uint64_t>(value1) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(cX));
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + reinterpret_cast<uint64_t>(loadedData) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(cX));
         layout::TESObjectLAND_LoadedLandData* value4 = self->pLoadedData;
         const uint8_t cY = arNorm->cY;
         *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value4) + 0x55ed) = static_cast<uint8_t>(static_cast<uint32_t>(cY));
@@ -3579,9 +3580,6 @@ public:
     LoadedLandData *pNext;
 
     static void Release(LoadedLandData *apLoadedLandData) throw();
-    static void operator delete(void *p) throw() {
-      MemoryManager::Instance().Deallocate(p, false);
-    }
 
   private:
     ~LoadedLandData() throw();
@@ -4599,7 +4597,7 @@ ConcreteFormFactory<TESObjectLAND, 75>* ConcreteFormFactory_TESObjectLAND_75_sca
 {
     object->ConcreteFormFactory<TESObjectLAND, 75>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4636,7 +4634,7 @@ void* TESObjectLAND_LoadedLandData_scalar_deleting_dtor(void* object, uint32_t f
     TESObjectLAND_LoadedLandData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4653,7 +4651,7 @@ void* TESChildCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4670,7 +4668,7 @@ void* TESObjectLAND_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectLAND_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4740,7 +4738,7 @@ struct LandFormFactory
 
 TESObjectLAND* LandFormFactory::ConcreteFormFactory_TESObjectLAND_75_Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x48, 0, false);
+    void* storage = operator new(0x48);
     return storage ? TESObjectLAND_ctor(storage) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_Create

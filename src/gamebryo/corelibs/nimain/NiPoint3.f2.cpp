@@ -51,8 +51,8 @@ float NiPoint3::GetUnclampedZAngleFromVector() const
 {
     uint8_t *self = (uint8_t *)this;
 
-    float v2 = *(float *)self;
-    float v1 = *(float *)(self + 4);
+    float v2 = reinterpret_cast<NiPoint3*>(self)->x;
+    float v1 = reinterpret_cast<NiPoint3*>(self)->y;
     if (v1 != 0.0f) {
         v2 = atanf(v2 / v1);
         if (!(0.0f <= v1)) {

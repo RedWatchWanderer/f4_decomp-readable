@@ -3,7 +3,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "enums/BSGraphics.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d8e50  bsshader/ImageSpaceEffectUpsampleDynamicResolution.cpp:30
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_Setup {
@@ -16,7 +16,6 @@ namespace BSGraphics {
 class ImageSpaceShaderParam {
 public:
     ImageSpaceShaderParam();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void ResizeConstantGroup(int aiGroup, int aiCount);
 

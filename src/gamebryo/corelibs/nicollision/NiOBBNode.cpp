@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <string.h>
 #include "NiAVObject.h"
@@ -61,7 +62,7 @@ struct SceneData
     uintptr_t unk58;
     uintptr_t unk60;
     uintptr_t unk68;
-    uintptr_t unk70;
+    uintptr_t m_kWorld;
 };
 
 struct OBBContext
@@ -124,13 +125,13 @@ bool OBBNode::TestCollision(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pk
 
     if (uiChangeStamp0 != this->m_uiChangeStamp)
     {
-        this->context.NiOBBox_Transform(&pkObj0->unk70);
+        this->context.NiOBBox_Transform(&pkObj0->m_kWorld);
         this->m_uiChangeStamp = uiChangeStamp0;
     }
 
     if (uiChangeStamp1 != pTestNode->m_uiChangeStamp)
     {
-        pTestNode->context.NiOBBox_Transform(&pkObj1->unk70);
+        pTestNode->context.NiOBBox_Transform(&pkObj1->m_kWorld);
         pTestNode->m_uiChangeStamp = uiChangeStamp1;
     }
 
@@ -366,8 +367,7 @@ namespace ns_NiOBBNode_CreateRecursive {
 struct Leaf_NiOBBLeaf_ctor;
 struct NiOBBNode{
 void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* m_box_m_pRoot;NiOBBNode* m_pLeft;NiOBBNode* m_pRight;void* field98;
-NiOBBNode() throw();static void* operator new(size_t size) throw(){return MemoryManager::Instance().Allocate(size,0,false);}
-void NiOBBNode_ComputeOBB(void*,const unsigned short*,const NiPoint3*,float*,NiPoint3*,int,int,int*);
+NiOBBNode() throw();void NiOBBNode_ComputeOBB(void*,const unsigned short*,const NiPoint3*,float*,NiPoint3*,int,int,int*);
 void NiOBBNode_DivideTriangles(NiPoint3*,int,int,int*,int*,int*,int*);
 void NiOBBNode_CreateRecursive(NiOBBRoot*,const unsigned short*,const NiPoint3*,const NiPoint3*,float*,NiPoint3*,int,int,int*,int*,int);
 };

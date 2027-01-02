@@ -269,11 +269,7 @@ struct BSTTuple {
     T2 second;
 };
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t align);
-    void Deallocate(void* p);
-};
+class ScrapHeap;
 
 class BSTObjectArenaScrapAllocBase {
 public:

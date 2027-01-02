@@ -626,7 +626,7 @@ public:
     static void dumpType(const hkTrackerTypeTreeNode* node, hkOstream& os);
 };
 
-class hkTrackerTypeTreeCache {};
+class hkTrackerTypeTreeCache;
 
 class hkTrackerTypeTreeParser {
 public:

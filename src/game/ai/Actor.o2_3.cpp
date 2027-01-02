@@ -19,6 +19,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <cstdint>
@@ -5712,7 +5713,7 @@ struct Object2
 
 struct Object3
 {
-    TBO_InstanceData* m0; // +0x0
+    TBO_InstanceData* pPtr; // +0x0
     uint8_t pad8[0x10];
     NiRefObject* m18; // +0x18
 };
@@ -5756,10 +5757,10 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_dtor(BSTArray_EquippedWeapon_
                         value5->DeleteThis();
                     }
                 }
-                if (cur->m0 != 0)
+                if (cur->pPtr != 0)
                 {
-                    TBO_InstanceData* value6 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
+                    TBO_InstanceData* value6 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->uiRefCount) == 0)
                     {
                         value6->vf0(1);
                     }
@@ -7519,9 +7520,7 @@ struct BSPointerHandleSmartPointer {
     Actor* m_pObject;
 };
 
-struct Handle {
-    uint32_t iBits;
-};
+struct Handle;
 
 extern "C" void __fastcall BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(Handle* handle, BSPointerHandleSmartPointer* out);
 ActorKnowledge* AIProcess_GetActorKnowledge(Manager* manager, uint64_t key);
@@ -8383,20 +8382,20 @@ extern "C" void BGSInventoryItem_ForEachExtraList_FindObjRefIDFunctor(void* self
 
 struct FindObjRefIDFunctor_operator_call_BGSInventoryItem_Struct {
     uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
+    uint32_t iID;
+    uint8_t bFound;
 };
 
 extern "C" bool FindObjRefIDFunctor_operator_call_BGSInventoryItem(FindObjRefIDFunctor_operator_call_BGSInventoryItem_Struct* self, FindObjRefIDFunctor_operator_call_BGSInventoryItem_Struct* arItem)
 {
     if (arItem->unk00 == self->unk00) {
-        if (self->unk08 != 0) {
+        if (self->iID != 0) {
             BGSInventoryItem_ForEachExtraList_FindObjRefIDFunctor(arItem, self);
         } else {
-            self->unk0c = 1;
+            self->bFound = 1;
         }
     }
-    return self->unk0c == 0;
+    return self->bFound == 0;
 }
 }   // namespace ns_FindObjRefIDFunctor_operator_call_BGSInventoryItem
 
@@ -8822,7 +8821,7 @@ void* DeleteBSTAnimationGraphDataChannelOfActor(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSAnimationGraphChannel_vftable;
     BSFixedString_dtor(static_cast<unsigned char*>(object) + 0x10);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8836,7 +8835,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorCCNormDotUpChannel(void** self, uint32_t flags) {
@@ -8857,7 +8856,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorDirectionChannel(void** self, uint32_t flags) {
@@ -8878,7 +8877,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorDirectionDegreesChannel(void** self, uint32_t flags) {
@@ -8899,7 +8898,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorLeftWeaponSpeedChannel(void** self, uint32_t flags) {
@@ -8920,7 +8919,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorPitchChannel(void** self, uint32_t flags) {
@@ -8941,7 +8940,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorPitchDeltaChannel(void** self, uint32_t flags) {
@@ -8962,7 +8961,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorRollChannel(void** self, uint32_t flags) {
@@ -8983,7 +8982,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorSpeedChannel(void** self, uint32_t flags) {
@@ -9023,7 +9022,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel_scalar_deleting_dtor_
     self->vftable = BSAnimationGraphChannel_vftable;
     BSFixedString_dtor(&self->ChannelName);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -9037,7 +9036,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorTimeDeltaChannel(void** self, uint32_t flags) {
@@ -9058,7 +9057,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorTurnDeltaChannel(void** self, uint32_t flags) {
@@ -9094,7 +9093,7 @@ extern "C" void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorTurnDelt
     self->vtable = &BSAnimationGraphChannel_vftable;
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -9108,7 +9107,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorWeaponSpeedChannel(void** self, uint32_t flags) {
@@ -9129,7 +9128,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorCCOnStairsChannel(void** self, uint32_t flags) {
@@ -9150,7 +9149,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorCCSuportChannel(void** self, uint32_t flags) {
@@ -9182,7 +9181,7 @@ void* BSTEventSink<BSMovementDataChangedEvent>::BSTEventSink_BSMovementDataChang
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9207,7 +9206,7 @@ void* BSTEventSink<BSSubGraphActivationUpdate>::BSTEventSink_BSSubGraphActivatio
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9232,7 +9231,7 @@ void* BSTEventSink<bhkCharacterMoveFinishEvent>::BSTEventSink_bhkCharacterMoveFi
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9257,7 +9256,7 @@ void* BSTEventSink<bhkCharacterStateChangeEvent>::BSTEventSink_bhkCharacterState
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9282,7 +9281,7 @@ void* BSTEventSink<bhkNonSupportContactEvent>::BSTEventSink_bhkNonSupportContact
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9295,7 +9294,7 @@ extern uint8_t BSTFreeList_vftable_ActorMovementMessageMap[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTFreeList_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -9315,7 +9314,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTFreeListElem(OwnedObject* obj
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9328,7 +9327,7 @@ extern uint8_t BSTFreeList_vftable_ActorMovementMessageMap[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTStaticFreeList_scalar_deleting_dtor_ActorMovementMessageMap(void** self, uint32_t flags) {
@@ -9362,7 +9361,7 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_BSPathingRequest(BSTTuple* a_this, unsig
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         object->DeleteThis(1);
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_this, false);
+        operator delete(a_this);
     }
     return a_this;
 }
@@ -9438,7 +9437,7 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_IMovementPlayIdleResult(BSTTuple* apArg1
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9453,7 +9452,7 @@ void* BSTTuple_BSFixedString_float_scalar_deleting_dtor(void* apArg1, int apArg2
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9485,7 +9484,7 @@ CombatQueuedAnimationEvent* CombatQueuedAnimationEvent::CombatQueuedEventT_Comba
     vtable = CombatQueuedEvent_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9498,7 +9497,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_CombatPathMovementMessage(void** self, uint32_t flags) {
@@ -9517,7 +9516,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageActivateDoor(void** self, uint32_t flags) {
@@ -9536,7 +9535,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageActorCollision(void** self, uint32_t flags) {
@@ -9555,7 +9554,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageApproachingDoor(void** self, uint32_t flags) {
@@ -9574,7 +9573,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageBlocked(void** self, uint32_t flags) {
@@ -9593,7 +9592,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageFreezeDirection(void** self, uint32_t flags) {
@@ -9612,7 +9611,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageJump(void** self, uint32_t flags) {
@@ -9631,7 +9630,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageNewPath(void** self, uint32_t flags) {
@@ -9650,7 +9649,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessagePathComplete(void** self, uint32_t flags) {
@@ -9669,7 +9668,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessagePathFailed(void** self, uint32_t flags) {
@@ -9688,7 +9687,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessagePlayIdle(void** self, uint32_t flags) {
@@ -9718,7 +9717,7 @@ EventSink* EventSink::ActorMovementMessageMap_MessageHandlerWrapper_scalar_delet
     vftable = ActorMovementMessageMap_IMessageHandlerWrapper_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9731,7 +9730,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageUpdateRequestImmediate(void** self, uint32_t flags) {
@@ -9750,7 +9749,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageWarpToLocation(void** self, uint32_t flags) {
@@ -9769,7 +9768,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageWarpToMultiple(void** self, uint32_t flags) {
@@ -9818,7 +9817,7 @@ void* ScalarDeletingDestructor(AliasAddPackagesToListFunc* object, unsigned int 
 {
     object->AliasAddPackagesToListFunc::~AliasAddPackagesToListFunc();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9833,7 +9832,7 @@ void* CombatController_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9854,7 +9853,7 @@ void* CombatQueuedEvent::CombatQueuedEvent_scalar_deleting_dtor(unsigned int fla
 {
 	this->CombatQueuedEvent::~CombatQueuedEvent();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9882,7 +9881,7 @@ void* ScalarDeletingDestructor(DeathItemAdder* object, unsigned int flags)
 {
     object->DeathItemAdder::~DeathItemAdder();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9910,7 +9909,7 @@ void* DefaultMessageMap_scalar_deleting_dtor(DefaultMessageMap* apArg1, int apAr
     apArg1->m0 = BSTFreeList_vftable_ActorMovementMessageMap;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9925,7 +9924,7 @@ void* DialogueItem_scalar_deleting_dtor(void* apArg1, int apArg2)
     DialogueItem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9953,7 +9952,7 @@ void* ScalarDeletingDestructor(EnsureAliasCanBePickpocketedFunc* object, unsigne
 {
     object->EnsureAliasCanBePickpocketedFunc::~EnsureAliasCanBePickpocketedFunc();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10008,7 +10007,7 @@ void* EquippedWeapon_scalar_deleting_dtor(EquippedWeapon* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10021,7 +10020,7 @@ extern uint8_t ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorMovementMessageMap_IMessageHandlerWrapper_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -10051,7 +10050,7 @@ void* IMovementState::IMovementState_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IMovementState::~IMovementState();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -10066,7 +10065,7 @@ void* IPostAnimationChannelUpdateFunctor_scalar_deleting_dtor(void* apArg1, int 
     IPostAnimationChannelUpdateFunctor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10084,7 +10083,7 @@ SaveLoadMagicCasterVisitor* SaveLoadMagicCasterVisitor::LoadGameMagicCasterVisit
 {
     SaveLoadMagicCasterVisitor::~SaveLoadMagicCasterVisitor();
     if (deleteFlags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -10099,7 +10098,7 @@ void* Perks_scalar_deleting_dtor(void* apArg1, int apArg2)
     Perks_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10120,7 +10119,7 @@ void* SaveLoadMagicCasterVisitor::RevertSelectedSpellFunctor_scalar_deleting_dto
 {
 	this->SaveLoadMagicCasterVisitor::~SaveLoadMagicCasterVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -10141,7 +10140,7 @@ void* SaveLoadMagicCasterVisitor::SaveGameMagicCasterVisitor_scalar_deleting_dto
 {
 	this->SaveLoadMagicCasterVisitor::~SaveLoadMagicCasterVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -10162,7 +10161,7 @@ void* SaveLoadMagicCasterVisitor::SaveLoadMagicCasterVisitor_scalar_deleting_dto
 {
 	this->SaveLoadMagicCasterVisitor::~SaveLoadMagicCasterVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -10865,7 +10864,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_BSResponse(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResponse
 
@@ -11819,7 +11818,7 @@ void* CreateByName(const BSFixedString& arIdentifier)
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResponse {
 void BSTScatterTableHeapAllocator_Deallocate_BSResponse(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResponse
 
@@ -11975,10 +11974,6 @@ void BSPathingSolution_dtor(SharedData* data) throw();   // ~SharedData
 struct SharedData
 {
     ~SharedData() { BSPathingSolution_dtor(this); }
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     long refCount;   // 00
 };

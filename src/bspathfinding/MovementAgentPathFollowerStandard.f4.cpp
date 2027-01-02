@@ -31,6 +31,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142504a60  bspathfinding/MovementAgentPathFollowerStandard.cpp:497
 namespace ns_MovementAgentPathFollowerStandard_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta {
@@ -858,11 +859,7 @@ public:
     virtual bool GetCurrentGoalAndRadius(NiPoint3& arRetGoal, float& arfRetRadius) const;
     virtual bool IterateOverNextNodes(IMovementQueryPathFollowing::INodeVisitor& arVisitor) const;
 
-    struct INodeVisitor
-    {
-        virtual ~INodeVisitor();
-        virtual BSContainer::ForEachResult operator()(const BSPathingNode& arNode, float afParameter, float afDistance);
-    };
+    struct INodeVisitor;
 };
 
 struct IMovementSetPathFollowing
@@ -1573,9 +1570,6 @@ public:
   char idleData[396];
   PathIdleData() throw();
   void Read(BSPathingStreamRead &) throw();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData *) throw();
 struct BSTSmartPointer_PathIdleData {

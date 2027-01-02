@@ -23,6 +23,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "shared/ArrayCount.h"
 #include "shared/DispatchObject.h"
@@ -1868,6 +1869,12 @@ uint32_t BSDismemberUtils_lambda_b23c6cc7_operator_call(lambda_b23c6cc7* self, l
 
 // @f4 0x14029dc00  shared/tempeffects/BSDismemberUtils.cpp:1274
 namespace ns_BSDismemberUtils_lambda_7f50d6b8_operator_call {
+struct BSSubIndexTriShape
+{
+    char pad0[0x28];
+    uint64_t m_pkParent; // +0x28
+};
+
 class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1897,7 +1904,7 @@ uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t 
 {
     const uint64_t psitri = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
     if (psitri != 0) {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(psitri + 0x28);
+        const uint64_t value301 = reinterpret_cast<BSSubIndexTriShape*>(psitri)->m_pkParent;
         const uint64_t skinnedDecalNode = FixedStrings_strSkinnedDecalNode;
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value301 + 0x10);
         if (value411 != skinnedDecalNode) {
@@ -1915,6 +1922,12 @@ uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t 
 
 // @f4 0x14029dc80  shared/tempeffects/BSDismemberUtils.cpp:1282
 namespace ns_BSDismemberUtils_lambda_c15769e4_operator_call {
+struct BSGeometrySegmentData
+{
+    char pad0[0x10];
+    uint64_t spSharedData; // +0x10
+};
+
 struct lambda_c15769e4 { bool* abRecalculate; Actor** apActor; };   // the members used here
 
 uint64_t BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(uint64_t);
@@ -1928,23 +1941,23 @@ uint32_t BSDismemberUtils_lambda_c15769e4_operator_call(lambda_c15769e4* self, l
 {
     const uint8_t value191 = *reinterpret_cast<const uint8_t*>(self->abRecalculate);
     if (value191 != 0) {
-        BSSubIndexTriShape* value241 = arShape->m_pObject;
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value241);
-        const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(reinterpret_cast<uint64_t>(value241));
+        BSSubIndexTriShape* subIndexTriShape = arShape->m_pObject;
+        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(subIndexTriShape);
+        const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(reinterpret_cast<uint64_t>(subIndexTriShape));
         if (callResult301 != 0) {
-            BSSubIndexTriShape* value411 = arShape->m_pObject;
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value411);
-            const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(reinterpret_cast<uint64_t>(value411));
-            const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult471 + 0x10);
+            BSSubIndexTriShape* subIndexTriShape2 = arShape->m_pObject;
+            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(subIndexTriShape2);
+            const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(reinterpret_cast<uint64_t>(subIndexTriShape2));
+            const uint64_t value531 = reinterpret_cast<BSGeometrySegmentData*>(callResult471)->spSharedData;
             if (value531 != 0) {
                 BSGeometrySegmentSharedData_ClearValidCutOffsets(value531);
             }
-            BSSubIndexTriShape* value671 = arShape->m_pObject;
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value671);
-            const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(reinterpret_cast<uint64_t>(value671));
-            const uint64_t value791 = *reinterpret_cast<const uint64_t*>(callResult731 + 0x10);
+            BSSubIndexTriShape* subIndexTriShape3 = arShape->m_pObject;
+            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(subIndexTriShape3);
+            const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(reinterpret_cast<uint64_t>(subIndexTriShape3));
+            const uint64_t value791 = reinterpret_cast<BSGeometrySegmentData*>(callResult731)->spSharedData;
             if (value791 != 0) {
-                *reinterpret_cast<uint8_t*>(value791 + 0x60) = 0;
+                reinterpret_cast<BSGeometrySegmentSharedData*>(value791)->bProcessedCutOffsets = 0;
             }
         }
     }
@@ -3134,9 +3147,7 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96ea360c {
 extern "C" void BSDismember_CalculateBoneOriginOffset_BSGeometry(void* a, void* g);
 
 struct NiNode;
-struct BSGeometry {
-
-};
+class BSGeometry;
 struct NiAVObject {
     virtual void v0();
     virtual void DeleteThis();
@@ -3187,6 +3198,14 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 
 // @f4 0x14029f1f0  bsmain/bsnodevisitation.h:92
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7 {
+struct NiNode
+{
+    char pad0[0x100];
+    void* m_spCollisionObject; // +0x100
+    char pad108[0x2A];
+    unsigned short m_kChildren_m_usSize; // +0x132
+};
+
 void BSDismemberUtils_lambda_2a0e6c0b_operator_call(void* arg1, void* arg2, uint32_t arg3);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(void* ap3D, void* visitor)
@@ -3196,11 +3215,11 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(void* ap3D, void* visit
     if (ap3D != 0) {
         void* node = ((void* (__fastcall**)(void*))*(void**)ap3D)[4](ap3D);
         if (node != 0) {
-            if (*(void**)((char*)node + 0x100) != 0) {
+            if (reinterpret_cast<NiNode*>(node)->m_spCollisionObject != 0) {
                 BSDismemberUtils_lambda_2a0e6c0b_operator_call(*(void**)visitor, node, **(uint32_t**)((char*)visitor + 8));
             }
 
-            uint32_t count = *(uint16_t*)((char*)node + 0x132);
+            uint32_t count = reinterpret_cast<NiNode*>(node)->m_kChildren_m_usSize;
             uint32_t index = 0;
             if (count != 0) {
                 uintptr_t offset = 0;
@@ -3531,11 +3550,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3546,9 +3565,9 @@ void* BSTObjectArena_ctor_BSSubIndexTriShape(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3562,11 +3581,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3577,9 +3596,9 @@ void* BSTObjectArena_ctor_BSDismember(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -4769,7 +4788,7 @@ NiRefObject** NiPointer_BSSubIndexTriShape_scalar_deleting_dtor(NiRefObject** ob
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4787,7 +4806,7 @@ void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4873,7 +4892,7 @@ void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t 
     BSDismember_DismembermentData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

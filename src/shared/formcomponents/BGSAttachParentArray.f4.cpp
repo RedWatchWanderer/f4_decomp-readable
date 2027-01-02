@@ -4,6 +4,7 @@
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -44,10 +45,6 @@ public:
         }
     }
 
-    static void operator delete(void* apMemory)
-    {
-        MemoryManager::Instance().Deallocate(apMemory, false);
-    }
 };
 
 typedef BSTArray<BSTTuple<BGSKeyword*, unsigned int>, BSTArrayHeapAllocator> AttachParentGroups;
@@ -163,7 +160,7 @@ public:
                     ++pEntry;
                 }
                 entry_type* pBlock = pTable;
-                MemoryManager::Instance().Deallocate(pBlock, false);
+                ourFree(pBlock);
                 pTable = 0;
             }
             uiCapacity = 0;
@@ -454,9 +451,6 @@ public:
 struct BGSTypedKeywordValue_2 {
     uint16_t KeywordIndex;
     __forceinline BGSTypedKeywordValue_2() : KeywordIndex(0xFFFF) {}
-    void* operator new[](size_t auiSize) {
-        return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
 static __forceinline BGSKeyword* ResolveKeyword(uint32_t auiFormID, TESForm* apForm) {

@@ -15,9 +15,7 @@
 // @f4 0x141f8b310  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpBallGun.cpp:189
 extern "C" void hknpWorld_removeBodies(void*, void*, int, int);
 
-struct hknpWorld
-{
-};
+class hknpWorld;
 
 struct hknpBodyQueue
 {
@@ -456,14 +454,14 @@ void hkQueue_hknpBodyId_setCapacity(hkQueue_hknpBodyId* obj, int n)
     unsigned int newCapacity;
     __int64 memory;
     hknpBodyId* value7;
-    unsigned int value8;
+    unsigned int elementsInUse;
     unsigned int tail;
     __int64 oldHead;
     unsigned int value11;
     __int64 value12;
     __int64 value13;
     unsigned int value14;
-    unsigned int value15;
+    unsigned int elementsInUse2;
     unsigned int oldCapacity;
     unsigned int value17;
     hknpBodyId* value18;
@@ -476,8 +474,8 @@ void hkQueue_hknpBodyId_setCapacity(hkQueue_hknpBodyId* obj, int n)
         if (memory != 0) {
             value7 = obj->m_data;
             if (value7 != 0) {
-                value8 = obj->m_elementsInUse;
-                if (value8 != 0) {
+                elementsInUse = obj->m_elementsInUse;
+                if (elementsInUse != 0) {
                     tail = obj->m_tail;
                     oldHead = obj->m_head;
                     if ((int)tail <= (int)(unsigned int)oldHead) {
@@ -488,14 +486,14 @@ void hkQueue_hknpBodyId_setCapacity(hkQueue_hknpBodyId* obj, int n)
                         value14 = tail << 2;
                     } else {
                         value12 = reinterpret_cast<__int64>(value7) + (oldHead << 2);
-                        value14 = value8 << 2;
+                        value14 = elementsInUse << 2;
                         value13 = memory;
                     }
                     hkString_memCpy(value13, value12, value14);
                 }
-                value15 = obj->m_elementsInUse;
+                elementsInUse2 = obj->m_elementsInUse;
                 obj->m_head = 0;
-                obj->m_tail = value15;
+                obj->m_tail = elementsInUse2;
             }
         }
         oldCapacity = obj->m_capacity;

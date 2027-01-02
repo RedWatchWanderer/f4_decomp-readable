@@ -2,7 +2,7 @@
 #include "BSExtraData.h"
 #include "types/ExtraRunOncePacks.h"
 #include "types/TESPackage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ExtraDataList;
 class ExtraDataList {
@@ -33,7 +33,7 @@ void ExtraDataList::SetRunOnceExtraPackage(::TESPackage * apPack, char acDay)
     MemoryContextScope ctx0(0x5e);
     this_00 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData('\x1b')));
     if (this_00 == (uint8_t *)0x0) {
-        this_01 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
+        this_01 = ((uint8_t *)(operator new(0x20)));
         if (this_01 != (uint8_t *)0x0) {
             this_00 = (uint8_t *)ExtraRunOncePacks_ctor(this_01);
         }

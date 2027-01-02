@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "BSTSingletonSDM.h"
@@ -394,11 +395,6 @@ class DynamicIdleDataSingletonHelper : public BSTSingletonSDM<DynamicIdleDataSin
 public:
     virtual ~DynamicIdleDataSingletonHelper();
 
-    struct FileInfo
-    {
-        char pad00[0x10];
-    };
-
     struct FileInfoArray
     {
         ~FileInfoArray() { DestroyArrayStorage((ArrayStorage*)this); }
@@ -687,7 +683,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     BSTArray() {}
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     uint32_t Find(const T& item) const
     {

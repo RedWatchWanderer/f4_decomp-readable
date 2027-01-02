@@ -16,16 +16,12 @@ typedef unsigned long       UInt32;
 namespace Scaleform {
 struct AtomicOpsRawBase
 {
-    struct ReleaseSync {  };
 };
 struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
 {
     typedef LONG T;
     typedef T* InterlockTPtr;
     inline static T     ExchangeAdd_NoSync(T* p, T val)         { return _InterlockedExchangeAdd((InterlockTPtr)p, val); }
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
 };
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
@@ -106,25 +102,17 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
-    struct HeapDesc
-    {
-    };
-    struct LimitHandler
-    {
-    };
+    struct HeapDesc;
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -153,7 +141,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase

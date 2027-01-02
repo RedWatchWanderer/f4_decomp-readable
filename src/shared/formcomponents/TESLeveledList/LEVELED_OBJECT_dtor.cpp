@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 void LEVELED_OBJECT_dtor(uint8_t *self);
 
@@ -20,7 +20,7 @@ void LEVELED_OBJECT_dtor(uint8_t *self)
     this_00 = *(uint8_t **)(self + 8);
     if (this_00 != (uint8_t *)0x0) {
         ContainerItemExtra_dtor(this_00);
-        MemoryManager::Instance().Deallocate((void *)(this_00), false);
+        operator delete((void *)(this_00));
     }
     return;
 }

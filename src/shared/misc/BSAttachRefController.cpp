@@ -5,7 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -624,7 +624,7 @@ void* BSAttachRefController_scalar_deleting_dtor(BSAttachRefController* apArg1, 
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -128,13 +128,13 @@ struct Object
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void modify();
 };
 
 
 void BSRootTwistModifier_predictiveModify(Object* apArg1)
 {
-    apArg1->vf23();
+    apArg1->modify();
 }
 
 // @f4 0x141f759b0  Havok/behavior/custom/modifier/bsroottwist/BSRootTwistModifier.cpp:47

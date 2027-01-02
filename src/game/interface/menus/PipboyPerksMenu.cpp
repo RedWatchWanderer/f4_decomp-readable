@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
@@ -499,7 +499,7 @@ void* ScalarDeletingDestructor(PipboyPerksMenu* object, unsigned int flags)
 {
     object->PipboyPerksMenu::~PipboyPerksMenu();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

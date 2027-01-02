@@ -160,14 +160,7 @@ public:
 class hknpVehicleDriverInput
 {
 public:
-    struct FilteredDriverInputOutput
-    {
-        float m_acceleratorPedalInput;
-        float m_brakePedalInput;
-        float m_steeringWheelInput;
-        bool m_handbrakeOn;
-        bool m_tryingToReverse;
-    };
+    struct FilteredDriverInputOutput;
 };
 
 class hknpVehicleDefaultAnalogDriverInput
@@ -292,13 +285,6 @@ struct hkContactPoint {
   hkVector4f m_position, m_separatingNormal;
 };
 
-struct hknpVehicleSuspension : hkReferencedObject {
-  struct SuspensionWheelParameters {
-    hkVector4f m_hardpointChassisSpace, m_directionChassisSpace;
-    float m_length;
-  };
-  hkArray<SuspensionWheelParameters> m_wheelParams;
-};
 class hknpUnaryAction : public hknpAction {
 public:
   hknpBodyId m_bodyId;
@@ -409,13 +395,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

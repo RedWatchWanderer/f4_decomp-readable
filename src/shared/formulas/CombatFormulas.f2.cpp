@@ -497,14 +497,6 @@ class TESFileArray;
 
 
 
-// src: PC_PDB_2019 (IAnimationGraphManagerHolder)
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-
 // src: PC_PDB_2019 (ActorValueOwner; the first three virtual slots)
 class ActorValueOwner
 {

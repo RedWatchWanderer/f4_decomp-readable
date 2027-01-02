@@ -209,9 +209,7 @@ public:
 };
 
 namespace Movement {
-struct MaxSpeeds {
-    float Speeds[7][4];
-};
+struct MaxSpeeds;
 }  // namespace Movement
 
 namespace MovementUtils {

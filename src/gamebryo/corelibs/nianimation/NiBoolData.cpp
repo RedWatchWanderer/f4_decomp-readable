@@ -8,6 +8,7 @@
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c33500  gamebryo/corelibs/nianimation/NiBoolData.cpp:103
 namespace ns_NiBoolData_LoadBinary {
@@ -359,20 +360,20 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiB
     }
     if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m_pObject;
+        Object5* ptmp = apArg4->m_pObject;
         if (value8 != 0)
         {
             void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
-            value10 = (Object5*)value9;
+            ptmp = (Object5*)value9;
         }
         (&apArg4->m_pObject)[0] = (Object5*)value8;
-        if (value10 != 0)
+        if (ptmp != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
+            long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }
@@ -478,7 +479,7 @@ void* NiBoolData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBoolData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

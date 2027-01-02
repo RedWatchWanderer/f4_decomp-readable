@@ -248,13 +248,7 @@ public:
 		unsigned char m_data[sizeof(T)];
 		__declspec(align(16)) void* m_pool;
 	};
-	struct Pool
-	{
-		Item m_items[Count];
-		Item* m_free;
-		Pool* m_links[2];
-		int m_used;
-	};
+	struct Pool;
 
 	Pool* m_firstPool;
 	PoolAllocator() : m_firstPool(0) {}

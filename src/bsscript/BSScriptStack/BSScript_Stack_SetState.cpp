@@ -1,12 +1,7 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
-
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 class BSIntrusiveRefCounted
 {
@@ -65,6 +60,8 @@ namespace BSScript
     {
     public:
         ~Object();
+        // The class has an operator delete of its own, over ourFree.
+        static void operator delete(void* memory) { ourFree(memory); }
         void IncRef();
         unsigned int DecRef();
     };

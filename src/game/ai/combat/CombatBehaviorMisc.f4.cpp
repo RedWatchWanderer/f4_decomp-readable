@@ -12,6 +12,7 @@
 #include "AITimeStamp.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -410,23 +411,10 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 
-class ActionInput
-{
-public:
-	struct Data
-	{
-		BGSEquipIndex kEquipIndex;
-		Data(BGSEquipIndex akEquipIndex) { kEquipIndex = akEquipIndex; }
-	};
-};
-
-
 class CombatAimController
 {
 public:
 	enum PRIORITY { LOW = 2 };
-	void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 	CombatAimController(CombatController* apController, PRIORITY aePriority);
 	virtual ~CombatAimController();
 	virtual void DeleteThis();
@@ -1292,12 +1280,6 @@ void CombatBehaviorReturnToCombatArea::Enter()
 
 // @f4 0x14116f0f0  game/ai/combat/CombatBehaviorMisc.cpp:828
 namespace ns_CombatBehaviorFindValidLocation_Enter {
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x18];
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class NiRefObject {
 public:
   virtual ~NiRefObject();
@@ -1578,7 +1560,6 @@ class BSTArray : public Allocator, public BSTArrayBase {};
 
 // Actor bases from the 2019 symbols; only the members this function needs are named.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 template <class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
@@ -3796,7 +3777,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyFindValidLocation(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -3856,7 +3837,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPoin
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
 bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
@@ -4747,15 +4728,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
-
 struct BSIntrusiveRefCounted
 {
     long uiRefCount;
@@ -4919,15 +4891,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 struct BSIntrusiveRefCounted
 {

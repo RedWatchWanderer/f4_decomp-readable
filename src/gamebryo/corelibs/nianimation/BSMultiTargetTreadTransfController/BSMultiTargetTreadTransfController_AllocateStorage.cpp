@@ -1,6 +1,6 @@
 #include <intrin.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
 #include "types/NiQuatTransform.h"
@@ -10,9 +10,7 @@ extern void* NiMalloc_uint64(unsigned __int64 stSizeInBytes);  // NiMalloc
 
 class NiMemObject {
 public:
-    static void* operator new(unsigned __int64 stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 };
-inline void* operator new[](unsigned __int64 stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
 
 

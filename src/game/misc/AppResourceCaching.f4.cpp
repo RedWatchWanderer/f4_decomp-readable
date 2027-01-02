@@ -4,7 +4,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <string.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <ctype.h>
 #include "BSTArray.h"
@@ -199,18 +199,13 @@ public:
 namespace BSResource {
     unsigned int QPathSeparator();
 
-    class Location {
-    public:
-        void* pVTable;
-        bool bMounted;
-    };
+    class Location;
 
     namespace CacheDrive {
         class Op {
         public:
             Op(const BSFixedString& arName, Location& arLocation);
             virtual ~Op();
-            void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
             long uiRefCount;
         };
@@ -219,7 +214,6 @@ namespace BSResource {
         public:
             Task(const char* apName);
             virtual ~Task();
-            void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
             void AddOp(const BSTSmartPointer<Op>& arspOp, unsigned int auiPriority);
 
             long uiRefCount;
@@ -354,11 +348,7 @@ namespace BSResource {
 
     unsigned int QPathSeparator();
 
-    class Location {
-    public:
-        virtual ~Location();
-        bool bMounted;
-    };
+    class Location;
 
     class ICacheDriveOp : public BSIntrusiveRefCounted {
     public:
@@ -371,12 +361,6 @@ namespace BSResource {
             Op(const BSFixedString& arPath, Location& arLocation);
             virtual ~Op();
 
-            static void* operator new(size_t auiSize) {
-                return MemoryManager::Instance().Allocate(auiSize, 0, false);
-            }
-            static void operator delete(void* apMem) {
-                MemoryManager::Instance().Deallocate(apMem, false);
-            }
 
             unsigned __int64 uiFileSize;
             BSFixedString Path;
@@ -392,12 +376,6 @@ namespace BSResource {
             virtual ~Task();
             Task(const char* apCleanFilesList);
 
-            static void* operator new(size_t auiSize) {
-                return MemoryManager::Instance().Allocate(auiSize, 0, false);
-            }
-            static void operator delete(void* apMem) {
-                MemoryManager::Instance().Deallocate(apMem, false);
-            }
 
             void AddOp(
                 const BSTSmartPointer<Op, BSTSmartPointerIntrusiveRefCount>& arOp,

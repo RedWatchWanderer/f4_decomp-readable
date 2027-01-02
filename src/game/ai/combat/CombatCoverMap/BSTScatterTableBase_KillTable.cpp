@@ -5,12 +5,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/CombatCoverEdge.h"
-#include "MemoryManager.h"
-
-inline void __cdecl operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
+#include "NewOverloads.h"
 
 // The engine's array template, cut down to what this function uses.
 template <class T, class Allocator>
@@ -83,7 +78,7 @@ struct BSTScatterTableHeapAllocator
 {
     void Deallocate(Entry* apMemory) const
     {
-        MemoryManager::Instance().Deallocate(apMemory, false);
+        ourFree(apMemory);
     }
 };
 

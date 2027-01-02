@@ -138,8 +138,7 @@ public:
     void Release() const;
 };
 
-// src: Kernel/SF_Memory.h:162
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 
 // src: Kernel/SF_Memory.h:165 (placement form at Kernel/SF_Memory.h:172)

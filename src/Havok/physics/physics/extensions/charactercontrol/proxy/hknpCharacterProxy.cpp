@@ -220,16 +220,9 @@ extern void* imp_TlsGetValue;
 
 
 class hkAabb16;
-struct hknpWorld
-{
-    uint8_t pad0[0x38];
-    hkAabb16* m_bodyManager_m_previousAabbs_m_data;
-};
+class hknpWorld;
 
-struct hknpCharacterProxyInternals
-{
-    uint8_t pad0[1];
-};
+class hknpCharacterProxyInternals;
 
 struct ProfileScope
 {
@@ -543,9 +536,6 @@ public:
 	float m_penetrationRecoverySpeed;
 	int m_maxCastIterations;
 	hkBool m_refreshManifoldInCheckSupport;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
@@ -2511,12 +2501,7 @@ struct hkContainerHeapAllocator : hkMemoryAllocator
 	static hkContainerHeapAllocator s_alloc;
 };
 
-// A character-proxy contact record; the buffer is freed in 64-byte blocks.
-// src: PDB 1.10.155
-struct Contact
-{
-	unsigned char m_pad[0x40];
-};
+struct Contact;
 
 // src: PDB 1.10.155
 struct hkArray_hknpCharacterProxy_Contact

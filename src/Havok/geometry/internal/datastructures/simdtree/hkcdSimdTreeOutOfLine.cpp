@@ -67,7 +67,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int m_cpuFeatures; // +0x14
 };
 
 extern Object* hkSingleton_hkHardwareInfo_s_instance;
@@ -76,7 +76,7 @@ void hkcdSimdTreeUtils_treeOverlaps_hkcdSimdTreeUtils_CompactAndCount_SSE42(void
 
 void hkcdSimdTree_treeOverlaps(void* treeA, void* treeB, void* collector, void* rootA, unsigned int rootB)
 {
-    if ((hkSingleton_hkHardwareInfo_s_instance->m14 & 0x820040) == 0x820040)
+    if ((hkSingleton_hkHardwareInfo_s_instance->m_cpuFeatures & 0x820040) == 0x820040)
     {
         hkcdSimdTreeUtils_treeOverlaps_hkcdSimdTreeUtils_CompactAndCount_SSE42(treeA, treeB, collector, rootA, rootB);
         return;
@@ -95,10 +95,6 @@ void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAa
 
 // @f4 0x14184bf40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1177
 namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct hkAabb
 {

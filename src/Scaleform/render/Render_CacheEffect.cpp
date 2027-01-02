@@ -1746,12 +1746,7 @@ struct HMatrix
     void* pHandle;
 };
 
-struct SortKeyInterface
-{
-    virtual void vf0();
-    virtual void AddRef();
-    virtual void* Release(void*);
-};
+struct SortKeyInterface;
 
 struct Object7
 {

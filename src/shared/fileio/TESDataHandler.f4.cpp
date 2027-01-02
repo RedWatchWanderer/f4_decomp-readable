@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stdlib.h>
 #include <functional>
@@ -91,11 +92,11 @@ struct TESDataHandler
     uint8_t pad9[0xf];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    unsigned char m20; // +0x20
+    unsigned char pPendingRegistersA; // +0x20
     uint8_t pad21[0xf];
     unsigned char m30; // +0x30
     uint8_t pad31[0x7];
-    unsigned char m38; // +0x38
+    unsigned char pPendingUnregistersA; // +0x38
     uint8_t pad39[0xf];
     unsigned char m48; // +0x48
     uint8_t pad49[0x7];
@@ -123,11 +124,11 @@ struct TESDataHandler
     TESFile* pActiveFile; // +0xfa8
     TESFile* listFiles_m_item; // +0xfb0
     void* listFiles_m_pkNext; // +0xfb8
-    unsigned char mfc0; // +0xfc0
+    unsigned char CompiledFileCollection; // +0xfc0
     uint8_t padfc1[0xf];
     unsigned char mfd0; // +0xfd0
     uint8_t padfd1[0x7];
-    unsigned char mfd8; // +0xfd8
+    unsigned char CompiledFileCollection_SmallFileA; // +0xfd8
     uint8_t padfd9[0xf];
     unsigned char mfe8; // +0xfe8
     uint8_t padfe9[0x7];
@@ -201,9 +202,9 @@ TESDataHandler::TESDataHandler()
     mLock;
     BSTArrayHeapAllocator_ctor(&this->m8);
     BSTArrayBase_ctor(&this->m18);
-    BSTArrayHeapAllocator_ctor(&this->m20);
+    BSTArrayHeapAllocator_ctor(&this->pPendingRegistersA);
     BSTArrayBase_ctor(&this->m30);
-    BSTArrayHeapAllocator_ctor(&this->m38);
+    BSTArrayHeapAllocator_ctor(&this->pPendingUnregistersA);
     BSTArrayBase_ctor(&this->m48);
     unsigned char* singletonPtr = &this->m58;
     (&this->cNotifying)[0] = 0;
@@ -231,9 +232,9 @@ TESDataHandler::TESDataHandler()
     this->listBadForms_m_pkTail = 0;
     this->listFiles_m_item = 0;
     this->listFiles_m_pkNext = 0;
-    BSTArrayHeapAllocator_ctor(&this->mfc0);
+    BSTArrayHeapAllocator_ctor(&this->CompiledFileCollection);
     BSTArrayBase_ctor(&this->mfd0);
-    BSTArrayHeapAllocator_ctor(&this->mfd8);
+    BSTArrayHeapAllocator_ctor(&this->CompiledFileCollection_SmallFileA);
     BSTArrayBase_ctor(&this->mfe8);
     BSTArrayHeapAllocator_ctor(&this->mff0);
     Object2* sub = (Object2*)&this->mff0;
@@ -250,7 +251,7 @@ TESDataHandler::TESDataHandler()
     this->bHasDesiredFiles = 1;
     this->bDontRemoveIDs = 0;
     this->ucGameSettingsLoadState = 0;
-    void* result16 = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+    void* result16 = operator new(0 + 0x20);
     void* value23;
     if (result16 != 0)
     {
@@ -262,7 +263,7 @@ TESDataHandler::TESDataHandler()
     }
     this->pRegionList = value23;
     *(unsigned short*)((uint8_t*)this + 0xf6e) = 100;
-    void* result19 = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
+    void* result19 = operator new(0 + 0x10);
     void* value27;
     if (result19 != 0)
     {
@@ -273,7 +274,7 @@ TESDataHandler::TESDataHandler()
         value27 = 0;
     }
     this->pRegionDataManager = value27;
-    void* result22 = MemoryManager::Instance().Allocate(0 + 0x40, 0, false);
+    void* result22 = operator new(0 + 0x40);
     if (result22 != 0)
     {
         pCameraPathManager = BGSCameraPathManager_ctor(result22);
@@ -656,8 +657,7 @@ TESObjectCELL* TESDataHandler::NewCell(const char* apName)
 {
     BSMemoryContext context(kContextCellCreate);
 
-    void* pMemory = MemoryManager::Instance().Allocate(sizeof(TESObjectCELL), 0, false);
-    TESObjectCELL* pCell = pMemory ? new (pMemory) TESObjectCELL() : 0;
+    TESObjectCELL* pCell = new TESObjectCELL();
 
     pCell->SetFormEditorID(apName);
     pCell->SetInterior(true);
@@ -2446,12 +2446,6 @@ public:
   TES_RETURN_CODE LoadTESInfo(TESFile *);
   bool CloseTES(bool);
   void SetChecked(bool);
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete(void *memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
-  }
 };
 
 typedef BSSimpleList<TESFile *> FileListNode;
@@ -2464,14 +2458,11 @@ struct FileNode : FileListNode {
     m_item = file;
     m_pkNext = 0;
   }
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 
 __forceinline void DeleteNode(FileListNode *node) {
   BSSimpleList_TESFile_RemoveAll(node, 0, 0);
-  MemoryManager::Instance().Deallocate(node, false);
+  operator delete(node);
 }
 
 __forceinline void RemoveHead(FileListNode *list) {
@@ -3722,7 +3713,7 @@ void TESDataHandler::AddDownloadedContentToFileList()
 
         if (!pfile)
         {
-            pfile = new (MemoryManager::Instance().Allocate(sizeof(TESFile), 0, false)) TESFile(pdlcDirectory, pdlcFilename, 0x800, NiFile::READ_ONLY, 0);
+            pfile = new TESFile(pdlcDirectory, pdlcFilename, 0x800, NiFile::READ_ONLY, 0);
             if (pfile)
             {
                 pfile->CloseTES(false);
@@ -3732,7 +3723,7 @@ void TESDataHandler::AddDownloadedContentToFileList()
                     pLast = pLast->m_pkNext;
                 if (pLast->m_item)
                 {
-                    BSSimpleList<TESFile*>* pNode = (BSSimpleList<TESFile*>*)MemoryManager::Instance().Allocate(sizeof(BSSimpleList<TESFile*>), 0, false);
+                    BSSimpleList<TESFile*>* pNode = (BSSimpleList<TESFile*>*)operator new(sizeof(BSSimpleList<TESFile*>));
                     // BSSimpleList::AddTail: the new node holds the file and ends the list.
                     pLast->m_pkNext = pNode ? (pNode->m_item = pfile, pNode->m_pkNext = 0, pNode) : 0;
                 }
@@ -4779,12 +4770,6 @@ namespace ns_TESDataHandler_CloseAllRegisteredArchives {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (class BSNonReentrantSpinLock, member uiLock, the methods Lock and Unlock with their bodies, the size, 0x4)
 class BSNonReentrantSpinLock
@@ -5909,8 +5894,6 @@ class TESFile
 public:
     TESFile(const char* apPath, const char* apFilename, unsigned int auiFlags, NiFile::OpenMode aeMode, TESFile* apParent);
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-
     bool CloseTES(bool abForce);
     void AddToDataHandler();
 
@@ -6185,7 +6168,7 @@ namespace ns_BSTScatterTableBase_KillTable_Stream {
 extern void BSFixedString_dtor(void* str);
 
 __forceinline void BSFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    ourFree(p);
 }
 
 struct BSFixedString {
@@ -6353,7 +6336,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Stream(StreamEntry* pEntry, unsi
 {
     pEntry->~StreamEntry();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(pEntry, false);
+        operator delete(pEntry);
     return pEntry;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Stream
@@ -6482,12 +6465,6 @@ struct InitJobList : BSJobs::JobList {
         : BSJobs::JobList(name, 1, 4, 0x800, 8, false, nullptr, false)
         , owner(o) {}
 
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
-    static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
 };
 
 struct UniqueInitJobList {

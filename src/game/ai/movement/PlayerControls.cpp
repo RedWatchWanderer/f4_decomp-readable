@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include <stddef.h>
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include <cstdint>
@@ -877,10 +877,6 @@ void PlayerControls::PlayerControls_ResetRightAttackHeldSeconds()
 
 // @f4 0x140f43c10  game/ai/movement/PlayerControls.cpp:2827
 namespace ns_PlayerControls_GetRightAttackHeldSeconds {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
@@ -905,10 +901,6 @@ float PlayerControls::PlayerControls_GetRightAttackHeldSeconds() const
 
 // @f4 0x140f43c40  game/ai/movement/PlayerControls.cpp:2833
 namespace ns_PlayerControls_GetRightAttackLastHeldSeconds {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
@@ -1311,9 +1303,6 @@ struct INISettingCollection {
         settings.next = 0;
         methods = &INISettingCollection_vftable;
     }
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void*);
     static INISettingCollection* GetSingleton();
 };
@@ -1548,10 +1537,6 @@ unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, int);
 struct PlayerInputHandler {
     uint64_t unk0;
     uint8_t InputEventHandlingEnabled;
-};
-
-struct HeldStateHandler {
-    uint64_t unk0;
 };
 
 class PtrArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3442,7 +3427,7 @@ extern "C" void ActivateHandler_dtor(ActivateHandler* self)
     void* ptr = self->spInputLayer;
     if (ptr != nullptr) {
         if (BSInputEnableLayer_DecRef(ptr) == 0) {
-            MemoryManager::Instance().Deallocate(ptr, false);
+            operator delete(ptr);
         }
     }
     self->vtable = &BSInputEventUser_vftable;
@@ -3483,7 +3468,7 @@ extern "C" void TogglePOVHandler_dtor(TogglePOVHandler* self)
     void* ptr = self->spInputLayer;
     if (ptr != nullptr) {
         if (BSInputEnableLayer_DecRef(ptr) == 0) {
-            MemoryManager::Instance().Deallocate(ptr, false);
+            operator delete(ptr);
         }
     }
     self->vtable = &BSInputEventUser_vftable;
@@ -3502,7 +3487,7 @@ void* ScalarDeletingDestructor(ActivateHandler* object, unsigned int flags)
 {
     ActivateHandler_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3540,7 +3525,7 @@ AttackBlockHandler* AttackBlockHandler::AttackBlockHandler_scalar_deleting_dtor(
     this->BSInputEventUser::~BSInputEventUser();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3574,7 +3559,7 @@ void* AutoMoveHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->AutoMoveHandler::~AutoMoveHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3614,7 +3599,7 @@ void* GrabRotationHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->GrabRotationHandler::~GrabRotationHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3635,7 +3620,7 @@ void* BSInputEventUser::HeldStateHandler_scalar_deleting_dtor(unsigned int flags
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3653,7 +3638,7 @@ void* ScalarDeletingDestructor(IMovementPlayerControls* object, unsigned int fla
 {
     IMovementInterface_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3687,7 +3672,7 @@ void* JumpHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->JumpHandler::~JumpHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3721,7 +3706,7 @@ void* LookHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->LookHandler::~LookHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3761,7 +3746,7 @@ void* MeleeThrowHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->MeleeThrowHandler::~MeleeThrowHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3795,7 +3780,7 @@ void* MovementHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->MovementHandler::~MovementHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3810,7 +3795,7 @@ void* PlayerControls_scalar_deleting_dtor(void* apArg1, int apArg2)
     PlayerControls_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3838,7 +3823,7 @@ void* PlayerInputHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->PlayerInputHandler::~PlayerInputHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3872,7 +3857,7 @@ void* ReadyWeaponHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ReadyWeaponHandler::~ReadyWeaponHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3912,7 +3897,7 @@ void* RunHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->RunHandler::~RunHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3946,7 +3931,7 @@ void* SneakHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->SneakHandler::~SneakHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3986,7 +3971,7 @@ void* SprintHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->SprintHandler::~SprintHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4004,7 +3989,7 @@ void* ScalarDeletingDestructor(TogglePOVHandler* object, unsigned int flags)
 {
     TogglePOVHandler_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4038,7 +4023,7 @@ void* ToggleRunHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ToggleRunHandler::~ToggleRunHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5113,7 +5098,7 @@ extern "C" void ActivateHandler_ReenableInput(ActivateHandler* self)
     if (BSInputEnableLayer_DecRef(p) != 0) {
         return;
     }
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_ActivateHandler_ReenableInput
 
@@ -6343,7 +6328,7 @@ template void BSTEventSource<SpellAttack::Event>::UnregisterSink(BSTEventSink<Sp
 struct TargetStruct
 {
     uint8_t unk00[0x20];
-    uint8_t unk20;
+    uint8_t bHeldStateActive;
     uint8_t unk21[0x51];
 };
 
@@ -6351,11 +6336,11 @@ extern "C" void AttackBlockHandler_UpdateHeldStateActive(TargetStruct* self)
 {
     if (self->unk21[0x51] == 0 && self->unk21[0x52] == 0)
     {
-        self->unk20 = 0;
+        self->bHeldStateActive = 0;
     }
     else
     {
-        self->unk20 = 1;
+        self->bHeldStateActive = 1;
     }
 }
 

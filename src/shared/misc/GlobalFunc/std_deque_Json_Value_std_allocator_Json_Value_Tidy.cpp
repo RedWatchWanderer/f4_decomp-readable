@@ -1,12 +1,6 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <deque>
-
-// The engine routes the global heap operators through its memory manager.
-inline void operator delete(void* memory)
-{
-	MemoryManager::Instance().Deallocate(memory, false);
-}
 
 namespace Json
 {

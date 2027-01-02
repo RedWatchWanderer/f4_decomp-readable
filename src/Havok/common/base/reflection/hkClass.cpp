@@ -941,12 +941,7 @@ extern "C" void* hkCrc32StreamWriter_vftable;
 extern "C" void hkClass_writeSignature(void* self, void* state);
 extern "C" void* hkClass_getParent(void* self);
 
-struct hkClass {
-    void* m_name;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t m_objectSize;
-};
+class hkClass;
 
 struct hkCrc32StreamWriter {
     void* vtable;

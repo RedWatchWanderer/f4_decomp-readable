@@ -3,7 +3,7 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "types/BSShaderMaterial.h"
@@ -771,7 +771,7 @@ BSEffectShader* BSEffectShader_ScalarDeletingDestructor(BSEffectShader* object, 
     BSEffectShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

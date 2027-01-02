@@ -127,15 +127,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 struct Block;
 
-// Per-thread handler of blocks.
-class hkMemoryAllocator
-{
-public:
-    virtual void Slot00();
-    virtual void blockAlloc();
-    virtual void blockFree(Block* block, uint32_t tag);
-};
-
 // Thread-local context: handler at 0x58.
 struct ThreadContext
 {

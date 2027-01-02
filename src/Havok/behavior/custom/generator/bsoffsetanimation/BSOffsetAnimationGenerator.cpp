@@ -384,9 +384,9 @@ struct Object3
 struct BSOffsetAnimationGenerator
 {
     uint8_t pad0[0xb8];
-    unsigned char mb8; // +0xb8
+    unsigned char m_BoneOffsetA; // +0xb8
     uint8_t padb9[0xf];
-    unsigned char mc8; // +0xc8
+    unsigned char m_BoneIndexA; // +0xc8
 };
 
 
@@ -409,7 +409,7 @@ void BSOffsetAnimationGenerator_generate(BSOffsetAnimationGenerator* apArg1, voi
     {
         hkbGeneratorOutputUtils_copyGeneratorOutput(apActiveChildrenOutput->m0, arOutput, result);
     }
-    BSOffsetAnimationGeneratorUtils_generateInternal(apArg1, &apArg1->mb8, &apArg1->mc8, apActiveChildrenOutput, arOutput);
+    BSOffsetAnimationGeneratorUtils_generateInternal(apArg1, &apArg1->m_BoneOffsetA, &apArg1->m_BoneIndexA, apActiveChildrenOutput, arOutput);
     Object* monitorStream = TlsGetValue(hkMonitorStream_m_instance);
     if (monitorStream->m8 < monitorStream->m18)
     {

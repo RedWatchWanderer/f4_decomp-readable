@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -267,7 +268,7 @@ TESCustomPackageData::TESCustomPackageData(TESFile* apFile, PACK_CUSTOM_DATA aCu
     pTemplateParent = (TESPackage*)(uintptr_t)aCustomData.iTemplateParentFormID;
     if (!aCustomData.iTemplateParentFormID) {
         pProcedureTree = LoadProcedureTreeItem(apFile);
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSPackageDataNameMap), 0, false);
+        void* pMemory = operator new(sizeof(BGSPackageDataNameMap));
         spNameMap = pMemory ? ((BGSPackageDataNameMap*)pMemory)->Construct() : 0;
         spNameMap.pPtr->Load(apFile);
     }
@@ -280,11 +281,6 @@ namespace ns_TESCustomPackageData_dtor {
 struct TESCustomPackageData;
 class IProcedureTreeItem;
 struct BGSPackageDataNameMap;
-
-struct BGSPackageDataList
-{
-	char data[0x18];
-};
 
 struct TESCustomPackageData
 {
@@ -763,13 +759,6 @@ public:
     void SetProcedure(IProcedure* apProcedure);
 };
 
-// src: symbol map (BGSProcedureTreeBranch)
-class BGSProcedureTreeBranch : public IProcedureTreeItem
-{
-public:
-    virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
-};
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit> ProcedureFactory;
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;
 
@@ -974,13 +963,6 @@ class BGSProcedureTreeProcedure : public IProcedureTreeItem
 {
 public:
     void SetProcedure(IProcedure* apProcedure);
-};
-
-// src: symbol map (BGSProcedureTreeBranch)
-class BGSProcedureTreeBranch : public IProcedureTreeItem
-{
-public:
-    virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
 };
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit> ProcedureFactory;
@@ -1637,7 +1619,7 @@ void TESCustomPackageData::InitWaitForDialoguePackageData()
     PackageDataFlags* pFlags = static_cast<PackageDataFlags*>(CreatePackageData(kPackageDataBoolTypeName));
     pFlags->uiFlags |= 2;
     BGSPackageDataLocation* phere = static_cast<BGSPackageDataLocation*>(CreatePackageData(kPackageDataLocationTypeName));
-    void* pMemory = MemoryManager::Instance().Allocate(sizeof(PackageLocation), 0, false);
+    void* pMemory = operator new(sizeof(PackageLocation));
     PackageLocation* phereLoc = pMemory ? static_cast<PackageLocation*>(pMemory)->PackageLocation_ctor() : 0;
     phereLoc->SetLocType((PACK_LOC_TYPE)PLT_CURRLOC);
     phere->pLocation = phereLoc;
@@ -1793,14 +1775,6 @@ class PackageDataTarget : public PackageDataTargetBase, public IPackageData
 public:
     uint8_t pad10[0x18 - 0x10];
     PackageTarget* pTarget;             // 18
-};
-
-// src: PC_PDB_2019 (PACKAGE_DATA)
-struct PACKAGE_DATA
-{
-    uint32_t iPackFlags;                // 00
-    char cPackType;                     // 04
-    uint8_t pad05[0x10 - 0x05];
 };
 
 // src: PC_PDB_2019 (TESPackage)
@@ -2787,7 +2761,7 @@ void* BGSPackageDataNameMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSPackageDataNameMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2802,7 +2776,7 @@ void* TESCustomPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
     TESCustomPackageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

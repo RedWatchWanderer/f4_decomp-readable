@@ -2,7 +2,7 @@
 // not take the editor id), and records the pair in the copy map when one is given.
 #include "f4_common.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
@@ -326,7 +326,7 @@ TESForm* TESForm::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm*
             char* pEditorID = tempstr.pString;
             SetFormEditorID(pEditorID ? pEditorID : "");
             if (pEditorID)
-                MemoryManager::Instance().Deallocate(pEditorID, false);
+                operator delete[](pEditorID);
         }
         if (apCopyMap)
             apCopyMap->SetAt(this, pdupform);

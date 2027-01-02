@@ -3,7 +3,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 
 // @f4 0x141c7d070  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:148
@@ -35,10 +35,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* memory);
 };
@@ -125,11 +121,7 @@ public:
 NiObject* BSStripPSysData::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSStripPSysData), 0, false);
-    if (memory) {
-        return new (memory) BSStripPSysData;
-    }
-    return 0;
+    return new BSStripPSysData;
 }
 }   // namespace ns_BSStripPSysData_CreateObject
 

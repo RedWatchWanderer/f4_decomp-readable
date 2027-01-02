@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stddef.h>
 #include <intrin.h>
@@ -294,32 +295,6 @@ public:
 };
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
@@ -506,7 +481,7 @@ void BGSBodyPartData::BGSBodyPartData_ClearParts()
         if (entry)
         {
             BGSBodyPart_dtor(entry);
-            MemoryManager::Instance().Deallocate(entry, false);
+            operator delete(entry);
         }
         pPartArray[i] = 0;
     }
@@ -779,7 +754,7 @@ void BGSBodyPartData_GenerateDefaultBodyPartData()
 {
     BGSBodyPartData_pDefaultBodyPartData = dynamic_cast<BGSBodyPartData*>(TESForm_GetFormByNumericID(0x1D));
     if (!BGSBodyPartData_pDefaultBodyPartData) {
-        void* memory = MemoryManager::Instance().Allocate(0x150, 0, false);
+        void* memory = operator new(0x150);
         BGSBodyPartData_pDefaultBodyPartData = memory ? BGSBodyPartData_ctor(memory) : 0;
         BGSBodyPartData_pDefaultBodyPartData->SetFormID(0x1D, true);
         BGSBodyPartData_pDefaultBodyPartData->SetFormEditorID("DefaultBodyPartData");
@@ -789,7 +764,7 @@ void BGSBodyPartData_GenerateDefaultBodyPartData()
 
     BGSBodyPartData_pPlayerBodyPartData = dynamic_cast<BGSBodyPartData*>(TESForm_GetFormByNumericID(0x1C));
     if (!BGSBodyPartData_pPlayerBodyPartData) {
-        void* memory = MemoryManager::Instance().Allocate(0x150, 0, false);
+        void* memory = operator new(0x150);
         BGSBodyPartData_pPlayerBodyPartData = memory ? BGSBodyPartData_ctor(memory) : 0;
         BGSBodyPartData_pPlayerBodyPartData->SetFormID(0x1C, true);
         BGSBodyPartData_pPlayerBodyPartData->SetFormEditorID("PlayerBodyPartData");
@@ -1075,7 +1050,7 @@ BGSBodyPartDataFormFactory* ConcreteObjectFormFactory_BGSBodyPartData_ScalarDele
     IFormFactory_UnregisterFormFactory(0x60);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1091,7 +1066,7 @@ void* BGSBodyPart_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSBodyPart_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1107,7 +1082,7 @@ void* BGSBodyPartData_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSBodyPartData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1139,7 +1114,7 @@ BGSBodyPartData* ConcreteFormFactory<BGSBodyPartData, static_cast<ENUM_FORM_ID>(
     const int initialized = 2;
 
     const size_t objectSize = 0x150;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSBodyPartData_ctor(storage);
     }

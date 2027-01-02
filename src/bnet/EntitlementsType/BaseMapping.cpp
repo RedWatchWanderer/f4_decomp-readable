@@ -71,35 +71,35 @@ struct Object
     uint8_t pad4[0x4];
     int m8; // +0x8
     int mc; // +0xc
-    void* m10; // +0x10
+    void* m_publisher_m_name_m_dynamicBuffer__Myfirst; // +0x10
     uint8_t pad18[0x8];
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* m_publisher_m_name_m_dynamicBuffer__Myend; // +0x20
+    void* m_publisher_m_name_m_length; // +0x28
     unsigned char m30; // +0x30
     uint8_t pad31[0x37];
     unsigned char m68; // +0x68
     uint8_t pad69[0x4cf];
-    void* m538; // +0x538
+    void* m_buid_m_dynamicBuffer__Myfirst; // +0x538
     uint8_t pad540[0x8];
-    void* m548; // +0x548
-    void* m550; // +0x550
+    void* m_buid_m_dynamicBuffer__Myend; // +0x548
+    void* m_buid_m_length; // +0x550
     unsigned char m558; // +0x558
     uint8_t pad559[0x27];
     int m580; // +0x580
     uint8_t pad584[0x4];
-    void* m588; // +0x588
+    void* m_creationDate_m_dynamicBuffer__Myfirst; // +0x588
     uint8_t pad590[0x8];
-    void* m598; // +0x598
-    void* m5a0; // +0x5a0
+    void* m_creationDate_m_dynamicBuffer__Myend; // +0x598
+    void* m_creationDate_m_length; // +0x5a0
     unsigned char m5a8; // +0x5a8
     uint8_t pad5a9[0x27];
-    void* m5d0; // +0x5d0
+    void* m_modifyDate_m_dynamicBuffer__Myfirst; // +0x5d0
     uint8_t pad5d8[0x8];
-    void* m5e0; // +0x5e0
-    void* m5e8; // +0x5e8
+    void* m_modifyDate_m_dynamicBuffer__Myend; // +0x5e0
+    void* m_modifyDate_m_length; // +0x5e8
     unsigned char m5f0; // +0x5f0
     uint8_t pad5f1[0x2f];
-    void* m620; // +0x620
+    void* m_annotation_m_length; // +0x620
     unsigned char m628; // +0x628
 };
 
@@ -113,24 +113,24 @@ struct Object2
     uint8_t pad11[0x57];
     unsigned char m68; // +0x68
     uint8_t pad69[0x4cf];
-    unsigned char m538; // +0x538
+    unsigned char m_buid; // +0x538
     uint8_t pad539[0x47];
     int m580; // +0x580
     uint8_t pad584[0x4];
-    unsigned char m588; // +0x588
+    unsigned char m_creationDate; // +0x588
     uint8_t pad589[0x47];
-    unsigned char m5d0; // +0x5d0
+    unsigned char m_modifyDate; // +0x5d0
     uint8_t pad5d1[0x47];
-    unsigned char m618; // +0x618
+    unsigned char m_annotation; // +0x618
 };
 
 struct Object3
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_dynamicBuffer__Myfirst; // +0x0
+    void* m_dynamicBuffer__Mylast; // +0x8
     uint8_t pad10[0x8];
-    void* m18; // +0x18
-    unsigned char m20; // +0x20
+    void* m_length; // +0x18
+    unsigned char m_buffer_0; // +0x20
 };
 
 struct Object4
@@ -179,51 +179,51 @@ Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Obje
     apArg1->m8 = apArg2->m8;
     apArg1->mc = apArg2->mc;
     Object3* sub = (Object3*)&apArg1->m10;
-    sub->m18 = 0;
-    sub->m20 = 0;
-    sub->m8 = (&sub->m0)[0];
-    void* value3 = apArg2->m10;
-    if (apArg2->m20 == apArg2->m10)
+    sub->m_length = 0;
+    sub->m_buffer_0 = 0;
+    sub->m_dynamicBuffer__Mylast = (&sub->m_dynamicBuffer__Myfirst)[0];
+    void* value3 = apArg2->m_publisher_m_name_m_dynamicBuffer__Myfirst;
+    if (apArg2->m_publisher_m_name_m_dynamicBuffer__Myend == apArg2->m_publisher_m_name_m_dynamicBuffer__Myfirst)
     {
         value3 = &apArg2->m30;
     }
-    bnet_impl_detail_FixedString_Append_50_0(sub, value3, apArg2->m28);
+    bnet_impl_detail_FixedString_Append_50_0(sub, value3, apArg2->m_publisher_m_name_m_length);
     bnet_EntitlementsType_Entitlement_operator_assign(&apArg1->m68, &apArg2->m68);
-    Object4* sub2 = (Object4*)&apArg1->m538;
+    Object4* sub2 = (Object4*)&apArg1->m_buid;
     sub2->m18 = 0;
     sub2->m20 = 0;
     sub2->m8 = (&sub2->m0)[0];
-    void* value5 = apArg2->m538;
-    if (apArg2->m548 == apArg2->m538)
+    void* value5 = apArg2->m_buid_m_dynamicBuffer__Myfirst;
+    if (apArg2->m_buid_m_dynamicBuffer__Myend == apArg2->m_buid_m_dynamicBuffer__Myfirst)
     {
         value5 = &apArg2->m558;
     }
-    bnet_impl_detail_FixedString_Append_40_uint64(sub2, value5, apArg2->m550);
+    bnet_impl_detail_FixedString_Append_40_uint64(sub2, value5, apArg2->m_buid_m_length);
     apArg1->m580 = apArg2->m580;
-    Object5* sub3 = (Object5*)&apArg1->m588;
+    Object5* sub3 = (Object5*)&apArg1->m_creationDate;
     sub3->m18 = 0;
     sub3->m20 = 0;
     sub3->m8 = (&sub3->m0)[0];
-    void* value8 = apArg2->m588;
-    if (apArg2->m598 == apArg2->m588)
+    void* value8 = apArg2->m_creationDate_m_dynamicBuffer__Myfirst;
+    if (apArg2->m_creationDate_m_dynamicBuffer__Myend == apArg2->m_creationDate_m_dynamicBuffer__Myfirst)
     {
         value8 = &apArg2->m5a8;
     }
-    bnet_impl_detail_FixedString_Append_33_uint64(sub3, value8, apArg2->m5a0);
-    Object6* sub4 = (Object6*)&apArg1->m5d0;
+    bnet_impl_detail_FixedString_Append_33_uint64(sub3, value8, apArg2->m_creationDate_m_length);
+    Object6* sub4 = (Object6*)&apArg1->m_modifyDate;
     sub4->m18 = 0;
     sub4->m20 = 0;
     sub4->m8 = (&sub4->m0)[0];
-    void* value10 = apArg2->m5d0;
-    if (apArg2->m5e0 == apArg2->m5d0)
+    void* value10 = apArg2->m_modifyDate_m_dynamicBuffer__Myfirst;
+    if (apArg2->m_modifyDate_m_dynamicBuffer__Myend == apArg2->m_modifyDate_m_dynamicBuffer__Myfirst)
     {
         value10 = &apArg2->m5f0;
     }
-    bnet_impl_detail_FixedString_Append_33_uint64(sub4, value10, apArg2->m5e8);
-    Object7* sub5 = (Object7*)&apArg1->m618;
+    bnet_impl_detail_FixedString_Append_33_uint64(sub4, value10, apArg2->m_modifyDate_m_length);
+    Object7* sub5 = (Object7*)&apArg1->m_annotation;
     sub5->m8 = 0;
     sub5->m10 = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub5, &apArg2->m628, apArg2->m620);
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub5, &apArg2->m628, apArg2->m_annotation_m_length);
     return apArg1;
 }
 }   // namespace ns_bnet_EntitlementsType_BaseMapping_operator_assign

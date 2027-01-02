@@ -5,7 +5,7 @@
 #include <math.h>
 #include "shared/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSGraphics.h"
 #include "NiPoint3.h"
 
@@ -293,7 +293,7 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffectFullScreenBlur*, unsigned index,
 extern const float fDownSample1024[];
 
 static inline ShaderPass* NewShaderPass() {
-    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -578,7 +578,7 @@ void* ImageSpaceEffectBlur_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectBlur_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -591,7 +591,7 @@ void* ImageSpaceEffectFullScreenBlur_scalar_deleting_dtor(void* apArg1, int apAr
     ImageSpaceEffectFullScreenBlur_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

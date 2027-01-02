@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include <new>
 #include "NiRefObject.h"
@@ -1494,8 +1494,6 @@ class TESObjectLIGH : public TESForm {
 
 class CombatInventoryItem {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* pVtable;                   // 0x0
     unsigned int uiRefCount;         // 0x8
@@ -2225,7 +2223,6 @@ public:
 };
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 template <class Event>
 class BSTEventSink
@@ -2375,21 +2372,6 @@ class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;
 class TESCombatStyle;
-
-// Partial layout: the event map at +0x00 is not modelled.
-class CombatEventSource
-{
-public:
-    uint64_t uiUnknown00;  // Map (BSTHashMap), not used here
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-    uint64_t Map_pTerminator;
-    uint64_t uiUnknown20;
-    uint64_t Map_pTable;
-    BSSpinLock Lock;                  // +0x30
-    unsigned int uiRegisteredEvents;  // +0x38
-    unsigned int uiModifiedCount;     // +0x3C
-};
 
 class CombatAimController;
 class CombatViewController;

@@ -12,7 +12,7 @@
 #include "shared/FixedString.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140f30bb0  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:63
 namespace ns_LoadedSetForHighActorDescription_ctor {
@@ -2276,7 +2276,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_256(void** self, uint32_t flags) {
@@ -2302,7 +2302,7 @@ void* BSPathingStreamWrite::BSPathingStreamSimpleBufferWrite_scalar_deleting_dto
 {
 	this->BSPathingStreamWrite::~BSPathingStreamWrite();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2323,7 +2323,7 @@ void* BSPathingStreamWrite::BSPathingStreamWrite_scalar_deleting_dtor(unsigned i
 {
 	this->BSPathingStreamWrite::~BSPathingStreamWrite();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -46,28 +46,6 @@ public:
     iterator end() { return iterator(!size ? 0 : static_cast<T*>(data) + size); }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (((uint32_t)_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
-
-
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
-
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle {
 public:

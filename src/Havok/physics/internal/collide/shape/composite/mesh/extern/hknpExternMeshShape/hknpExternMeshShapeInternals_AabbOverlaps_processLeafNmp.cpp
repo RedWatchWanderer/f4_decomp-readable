@@ -184,15 +184,6 @@ struct hknpCollisionResult
     int m_hitResult;
 };
 
-class hknpCollisionQueryCollector
-{
-public:
-    virtual ~hknpCollisionQueryCollector();
-    virtual void vf01();
-    virtual void reset() = 0;
-    virtual void addHit(const hknpCollisionResult& hit) = 0;
-};
-
 class hknpCompositeShape : public hknpShape
 {
 public:

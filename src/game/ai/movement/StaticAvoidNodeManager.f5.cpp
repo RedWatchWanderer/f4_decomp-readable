@@ -8,7 +8,7 @@
 #include <new>
 #include "types/BSNavmeshInfo.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140f4d4a0  game/ai/movement/StaticAvoidNodeManager.cpp:120
 namespace ns_StaticAvoidNodeManager_AddAvoidNode {
@@ -95,7 +95,7 @@ void StaticAvoidNodeManager::AddAvoidNode(BSPathingLocation &arLocation, float a
     if (found)
         cached = parray;
     else {
-        void *memory = MemoryManager::Instance().Allocate(sizeof(StaticAvoidNodeArray), 0, false);
+        void *memory = operator new(sizeof(StaticAvoidNodeArray));
         StaticAvoidNodeArray *fresh = static_cast<StaticAvoidNodeArray *>(memory);
         if (fresh) {
             BSTArrayHeapAllocator_ctor(&fresh->allocator);

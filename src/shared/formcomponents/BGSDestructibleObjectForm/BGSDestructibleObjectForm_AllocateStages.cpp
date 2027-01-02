@@ -4,15 +4,10 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/DestructibleObjectStage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 struct BSStringPoolEntry;  // src: PDB 1.10.155
 struct BGSExplosion;       // src: PDB 1.10.155
-
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 
 void BSFixedString_ctor(BSFixedString* self);  // BSFixedString::BSFixedString  // src: PDB 1.10.155
@@ -28,7 +23,7 @@ DestructibleObjectStage**BGSDestructibleObjectForm::AllocateStages(unsigned __in
 
     for (unsigned int i = 0; i < acStagesCount; ++i)
     {
-        DestructibleObjectStage* stage = (DestructibleObjectStage*)MemoryManager::Instance().Allocate(sizeof(DestructibleObjectStage), 0, false);
+        DestructibleObjectStage* stage = (DestructibleObjectStage*)operator new(sizeof(DestructibleObjectStage));
         if (stage != nullptr)
         {
             stage->cModelDamageStage = 0;

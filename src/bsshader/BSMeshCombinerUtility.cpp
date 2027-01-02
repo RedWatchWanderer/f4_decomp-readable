@@ -56,19 +56,7 @@ namespace BSGraphics
 
 	class VertexBuffer;
 
-	class StructuredBuffer
-	{
-	public:
-		ID3D11Buffer*              pBuffer;
-		ID3D11ShaderResourceView*  pShaderResource;
-		ID3D11UnorderedAccessView* pUnorderedAccess;
-		ID3D11Buffer*              pReadBackBuffer;
-		ID3D11Query*               pQuery;
-		BSEventFlag*               pRequestEventToWait;
-		unsigned int               PendingRequests;
-		unsigned int               uiElements;
-		unsigned int               uiRefCount;
-	};
+	class StructuredBuffer;
 
 	// Per-thread render context (class name from the symbol map, Context::Context at 0x141d09960).
 	// Only the first field is used here.

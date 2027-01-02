@@ -4239,13 +4239,13 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 struct std_Alloc_destroy_Fn_AssociatedMedia_Struct
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_tag_m_dynamicBuffer__Myfirst;
+    uint64_t m_tag_m_dynamicBuffer__Mylast;
+    uint64_t m_tag_m_dynamicBuffer__Myend;
     uint64_t unk20[0x1a];
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t m_url_m_dynamicBuffer__Myfirst;
+    uint64_t m_url_m_dynamicBuffer__Mylast;
+    uint64_t m_url_m_dynamicBuffer__Myend;
 };
 
 extern "C" void std_Alloc_destroy_Fn_AssociatedMedia(std_Alloc_destroy_Fn_AssociatedMedia_Struct* self, void* param_rdx, std_Alloc_destroy_Fn_AssociatedMedia_Struct* param_r8)
@@ -4253,21 +4253,21 @@ extern "C" void std_Alloc_destroy_Fn_AssociatedMedia(std_Alloc_destroy_Fn_Associ
     if (param_r8 == nullptr)
         return;
 
-    uint64_t ptr = param_r8->unkF0;
+    uint64_t ptr = param_r8->m_url_m_dynamicBuffer__Myfirst;
     if (ptr != 0)
     {
         bnet_impl_detail_ToValue_ctor_helper_address(reinterpret_cast<void*>(ptr));
-        param_r8->unkF0 = 0;
-        param_r8->unkF8 = 0;
-        param_r8->unk100 = 0;
+        param_r8->m_url_m_dynamicBuffer__Myfirst = 0;
+        param_r8->m_url_m_dynamicBuffer__Mylast = 0;
+        param_r8->m_url_m_dynamicBuffer__Myend = 0;
     }
 
-    if (param_r8->unk08 != 0)
+    if (param_r8->m_tag_m_dynamicBuffer__Myfirst != 0)
     {
-        bnet_impl_detail_ToValue_ctor_helper_address(reinterpret_cast<void*>(param_r8->unk08));
-        param_r8->unk08 = 0;
-        param_r8->unk10 = 0;
-        param_r8->unk18 = 0;
+        bnet_impl_detail_ToValue_ctor_helper_address(reinterpret_cast<void*>(param_r8->m_tag_m_dynamicBuffer__Myfirst));
+        param_r8->m_tag_m_dynamicBuffer__Myfirst = 0;
+        param_r8->m_tag_m_dynamicBuffer__Mylast = 0;
+        param_r8->m_tag_m_dynamicBuffer__Myend = 0;
     }
 }
 
@@ -4304,9 +4304,9 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
 struct std_Alloc_destroy_Fn_MediaLink_Struct
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name_m_dynamicBuffer__Myfirst;
+    uint64_t m_name_m_dynamicBuffer__Mylast;
+    uint64_t m_name_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -4318,9 +4318,9 @@ struct std_Alloc_destroy_Fn_MediaLink_Struct
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
+    uint64_t m_url_m_dynamicBuffer__Myfirst;
+    uint64_t m_url_m_dynamicBuffer__Mylast;
+    uint64_t m_url_m_dynamicBuffer__Myend;
 };
 
 extern "C" void std_Alloc_destroy_Fn_MediaLink(std_Alloc_destroy_Fn_MediaLink_Struct* self, void* param_rdx, std_Alloc_destroy_Fn_MediaLink_Struct* param_r8)
@@ -4328,22 +4328,22 @@ extern "C" void std_Alloc_destroy_Fn_MediaLink(std_Alloc_destroy_Fn_MediaLink_St
     if (param_r8 == nullptr)
         return;
 
-    void* p70 = reinterpret_cast<void*>(param_r8->unk70);
+    void* p70 = reinterpret_cast<void*>(param_r8->m_url_m_dynamicBuffer__Myfirst);
     if (p70 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper_address(p70);
-        param_r8->unk70 = 0;
-        param_r8->unk78 = 0;
-        param_r8->unk80 = 0;
+        param_r8->m_url_m_dynamicBuffer__Myfirst = 0;
+        param_r8->m_url_m_dynamicBuffer__Mylast = 0;
+        param_r8->m_url_m_dynamicBuffer__Myend = 0;
     }
 
-    void* p00 = reinterpret_cast<void*>(param_r8->unk00);
+    void* p00 = reinterpret_cast<void*>(param_r8->m_name_m_dynamicBuffer__Myfirst);
     if (p00 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper_address(p00);
-        param_r8->unk00 = 0;
-        param_r8->unk08 = 0;
-        param_r8->unk10 = 0;
+        param_r8->m_name_m_dynamicBuffer__Myfirst = 0;
+        param_r8->m_name_m_dynamicBuffer__Mylast = 0;
+        param_r8->m_name_m_dynamicBuffer__Myend = 0;
     }
 }
 
@@ -6745,10 +6745,7 @@ void std_vector_Xlen_JsonSubString()
 
 // @f4 0x142630950
 namespace ns_std_vector_erase_FixedString_64 {
-struct Entry {
-    void* m_dynamicBuffer__Myfirst;
-    void (*m_dynamicBuffer__Mylast)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -7452,10 +7449,7 @@ void std_vector_Xlen_FixedString_32()
 
 // @f4 0x142632c60
 namespace ns_std_vector_erase_FixedString_32 {
-struct Entry {
-    void* m_dynamicBuffer__Myfirst;
-    void (*m_dynamicBuffer__Mylast)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -8353,10 +8347,7 @@ void std_vector_Xlen_FixedString_128()
 
 // @f4 0x1426369c0
 namespace ns_std_vector_erase_FixedString_128 {
-struct Entry {
-    void* m_dynamicBuffer__Myfirst;
-    void (*m_dynamicBuffer__Mylast)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 

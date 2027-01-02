@@ -1,6 +1,6 @@
 // Functions of game/ai/animation/BGShkMatFadeController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "shared/BShkNonTransformController.h"
@@ -179,7 +179,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BGShkMatFadeController, BSTCr
 {
     object->AutoRegisterCreator<BGShkMatFadeController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -228,7 +228,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BGShkMatFad
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -264,7 +264,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BGShkMatFadeController, BShkNon
 {
     object->BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -298,7 +298,7 @@ BGShkMatFadeController* BGShkMatFadeController_scalar_deleting_dtor(BGShkMatFade
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -321,7 +321,6 @@ public:
     float fLastFade;
     BGShkMatFadeController() : fLastFade(3.402820018375656e+38f) {}
     virtual ~BGShkMatFadeController();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 template <class T, class B>

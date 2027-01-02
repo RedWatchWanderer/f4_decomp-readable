@@ -3,7 +3,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/NiFloatKey.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c1d490  gamebryo/corelibs/nianimation/NiFloatData.cpp:105
 namespace ns_NiFloatData_CreateObject {
@@ -49,11 +49,7 @@ public:
 NiObject* NiFloatData::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiFloatData), 0, false);
-    if (memory) {
-        return new (memory) NiFloatData;
-    }
-    return 0;
+    return new NiFloatData;
 }
 }   // namespace ns_NiFloatData_CreateObject
 

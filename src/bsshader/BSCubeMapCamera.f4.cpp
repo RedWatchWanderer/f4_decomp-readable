@@ -8,6 +8,7 @@
 #include <math.h>
 #include "shared/NiTObjectArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "shared/NiFrustum.h"
 #include "NiAVObject.h"
@@ -30,9 +31,6 @@ public:
       DeleteThis();
   }
   void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct NiColorA {
   float r, g, b, a;

@@ -10,7 +10,7 @@
 #include "NiExtraData.h"
 #include "types/BSFurnitureMarker.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cc6bf0  bsmain/BSFurnitureMarker.cpp:207
 namespace ns_BSFurnitureMarkerNode_CreateObject {
@@ -39,7 +39,7 @@ public:
 };
 // src: PC_PDB_2019 0x141cc6bf0
 NiObject* BSFurnitureMarkerNode::CreateObject() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BSFurnitureMarkerNode), 0, false);
+    void* storage = operator new(sizeof(BSFurnitureMarkerNode));
     BSFurnitureMarkerNode* node = storage ? new(storage) BSFurnitureMarkerNode : 0;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;

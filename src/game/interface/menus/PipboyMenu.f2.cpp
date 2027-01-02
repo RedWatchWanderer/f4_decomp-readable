@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/PipboyMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include <new>
 #include "types/BSInputDeviceManager.h"
@@ -732,7 +733,7 @@ public:
             pPtr = 0;
         }
         if (pOld && pOld->DecRef() == 0)
-            MemoryManager::Instance().Deallocate(pOld, false);
+            operator delete(pOld);
     }
     T* operator->() const { return pPtr; }
 

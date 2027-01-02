@@ -3,7 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "f4_common.h"
 #include <chrono>
 #include <functional>
@@ -35,7 +35,7 @@ public:
         do {
           char *text = s->pString;
           if (text) {
-            MemoryManager::Instance().Deallocate(text, false);
+            operator delete[](text);
             s->pString = 0;
           }
         } while (++s, --left);
@@ -91,7 +91,7 @@ extern void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_b
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(void *, size_t);
 
 namespace bnet_std {
-struct void_t {};
+struct void_t;
 } // namespace bnet_std
 struct UpdateCallback;
 namespace BSPlatform {
@@ -129,12 +129,6 @@ struct Operation {
 };
 class BSAsyncRequestBase {
 public:
-  static void *operator new(size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
   virtual ~BSAsyncRequestBase();
   Operation operation;
   int64_t startTime;

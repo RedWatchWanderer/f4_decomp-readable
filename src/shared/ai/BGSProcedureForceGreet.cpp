@@ -29,7 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406e0c10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -158,18 +158,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Unk00();
-    virtual void CleanUp();
-    virtual void RecycleChildren();
-    virtual void GetDialogueTopicSelection();
-    virtual void GetHoldPositionLocation();
-    virtual void QType();
-    virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
-};
+class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -1131,7 +1120,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureForceGreet_ScalarDeleti
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1148,7 +1137,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureForceGreet(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1164,7 +1153,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureForceGreetParamTypes(void
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1187,7 +1176,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Sca
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1210,7 +1199,7 @@ void* BGSProcedureForceGreet::BGSProcedureForceGreet_scalar_deleting_dtor(unsign
 {
 	this->BGSProcedureForceGreet::~BGSProcedureForceGreet();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

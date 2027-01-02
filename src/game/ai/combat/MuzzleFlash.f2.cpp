@@ -3,6 +3,19 @@
 #include "fields/TESObjectREFR.h"
 
 // @f4 0x140fc7b50  game/ai/combat/MuzzleFlash.cpp:280
+struct BGSProjectile
+{
+    char pad0[0xF8];
+    int Data_fMuzzleFlashDuration; // +0xF8
+};
+
+struct MuzzleFlash
+{
+    char pad0[0x4];
+    float fEnableTimer; // +0x4
+    int fDurationTimer; // +0x8
+};
+
 extern __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern __int64 TESObjectREFR_pPlayerRefr;
 extern __int64 pPlayer;
@@ -26,11 +39,11 @@ void MuzzleFlash_SpawnMuzzleFlash(__int64 apParentRef, __int64 apProjectile)
                 if (value2 == 0) return;
                 ptr2 = AIProcess_CreateMuzzleFlash(value2, apProjectile, apParentRef);
                 if (ptr2 == 0) return;
-                if ((float)0 < *(float*)(ptr2 + 4)) return;
+                if ((float)0 < reinterpret_cast<MuzzleFlash*>(ptr2)->fEnableTimer) return;
                 ptr3 = *(__int64*)(ptr2 + 0x28);
                 *(unsigned char*)ptr2 = 1;
                 *(unsigned char*)(ptr2 + 2) = 1;
-                *(int*)(ptr2 + 8) = (unsigned int)*(int*)(ptr3 + 0xf8);
+                reinterpret_cast<MuzzleFlash*>(ptr2)->fDurationTimer = (unsigned int)reinterpret_cast<BGSProjectile*>(ptr3)->Data_fMuzzleFlashDuration;
                 return;
             }
             ProcessLists_SpawnReferenceMuzzleFlash(BSTSingletonSDMBase_pinstanceS_ProcessLists, apProjectile, apParentRef);

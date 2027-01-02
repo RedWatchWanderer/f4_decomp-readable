@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <windows.h>
 #include "shared/BSEventFlag.h"
@@ -137,11 +138,6 @@ enum ErrorCode {
     RC_OK = 0,
     RC_NOT_EXIST = 1,
     RC_UNSUPPORTED = 8
-};
-
-class Stream {
-public:
-    virtual ~Stream();
 };
 
 class AsyncStream {
@@ -714,7 +710,7 @@ namespace BSResource
                 ScopedMemoryContext kHeapContext(MEMORY_CONTEXT_FILES);
                 uibuffersize = arStream.pLocation->DoQBufferHint();
                 const unsigned __int64 uiAllocSize = uibuffersize + sizeof(Buffer);   // Q14: 64-bit size local, as the game keeps it
-                pMemory = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
+                pMemory = ourMalloc(uiAllocSize);
             }
             arStream.pBuffer = static_cast<Buffer*>(pMemory);
             if (pMemory)

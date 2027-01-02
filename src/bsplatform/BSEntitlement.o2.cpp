@@ -42,41 +42,54 @@ void std_Alloc_construct_Fn_ExternalIdAccountInfo(std::_Wrap_int, ElementAllocat
 
 // @f4 0x142663b10
 namespace ns_std_Med3_bnet_ExternalIdAccountInfo {
+namespace bnet
+{
+struct ExternalIdAccountInfo
+{
+    char pad0[0x48];
+    int64_t m_externalId_m_dynamicBuffer__Myfirst; // +0x48
+    char pad50[0x8];
+    int64_t m_externalId_m_dynamicBuffer__Myend; // +0x58
+};
+}
+
 uint64_t bnet_impl_StringUtil_Compare_char(uint64_t, uint64_t);
 void std_swap_bnet_ExternalIdAccountInfo(uint64_t, uint64_t);
 
 void std_Med3_bnet_ExternalIdAccountInfo(int64_t argument1,int64_t argument2,int64_t argument3)
 
 {
-  int64_t value3 = *(int64_t *)(argument1 + 0x48);
-  if (*(int64_t *)(argument1 + 0x58) == value3) {
+  bnet::ExternalIdAccountInfo* pExternalIdAccountInfo = reinterpret_cast<bnet::ExternalIdAccountInfo*>(argument1);
+  bnet::ExternalIdAccountInfo* pExternalIdAccountInfo2 = reinterpret_cast<bnet::ExternalIdAccountInfo*>(argument2);
+  int64_t value3 = pExternalIdAccountInfo->m_externalId_m_dynamicBuffer__Myfirst;
+  if (pExternalIdAccountInfo->m_externalId_m_dynamicBuffer__Myend == value3) {
     value3 = argument1 + 0x68;
   }
-  int64_t value2 = *(int64_t *)(argument2 + 0x48);
-  if (*(int64_t *)(argument2 + 0x58) == value2) {
+  int64_t value2 = pExternalIdAccountInfo2->m_externalId_m_dynamicBuffer__Myfirst;
+  if (pExternalIdAccountInfo2->m_externalId_m_dynamicBuffer__Myend == value2) {
     value2 = argument2 + 0x68;
   }
   int value1 = (int)(bnet_impl_StringUtil_Compare_char((uint64_t)(value2),(uint64_t)(value3)));
   if (value1 < 0) {
     std_swap_bnet_ExternalIdAccountInfo((uint64_t)(argument2),(uint64_t)(argument1));
   }
-  value3 = *(int64_t *)(argument2 + 0x48);
-  if (*(int64_t *)(argument2 + 0x58) == value3) {
+  value3 = pExternalIdAccountInfo2->m_externalId_m_dynamicBuffer__Myfirst;
+  if (pExternalIdAccountInfo2->m_externalId_m_dynamicBuffer__Myend == value3) {
     value3 = argument2 + 0x68;
   }
-  value2 = *(int64_t *)(argument3 + 0x48);
-  if (*(int64_t *)(argument3 + 0x58) == value2) {
+  value2 = reinterpret_cast<bnet::ExternalIdAccountInfo*>(argument3)->m_externalId_m_dynamicBuffer__Myfirst;
+  if (reinterpret_cast<bnet::ExternalIdAccountInfo*>(argument3)->m_externalId_m_dynamicBuffer__Myend == value2) {
     value2 = argument3 + 0x68;
   }
   value1 = (int)(bnet_impl_StringUtil_Compare_char((uint64_t)(value2),(uint64_t)(value3)));
   if (value1 < 0) {
     std_swap_bnet_ExternalIdAccountInfo((uint64_t)(argument3),(uint64_t)(argument2));
-    value3 = *(int64_t *)(argument1 + 0x48);
-    if (*(int64_t *)(argument1 + 0x58) == value3) {
+    value3 = pExternalIdAccountInfo->m_externalId_m_dynamicBuffer__Myfirst;
+    if (pExternalIdAccountInfo->m_externalId_m_dynamicBuffer__Myend == value3) {
       value3 = argument1 + 0x68;
     }
-    value2 = *(int64_t *)(argument2 + 0x48);
-    if (*(int64_t *)(argument2 + 0x58) == value2) {
+    value2 = pExternalIdAccountInfo2->m_externalId_m_dynamicBuffer__Myfirst;
+    if (pExternalIdAccountInfo2->m_externalId_m_dynamicBuffer__Myend == value2) {
       value2 = argument2 + 0x68;
     }
     value1 = (int)(bnet_impl_StringUtil_Compare_char((uint64_t)(value2),(uint64_t)(value3)));
@@ -797,18 +810,18 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_accountId_m_dynamicBuffer__Myfirst;
+    void* m_accountId_m_dynamicBuffer__Mylast;
+    void* m_accountId_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
+    void* m_externalId_m_dynamicBuffer__Myfirst;
+    void* m_externalId_m_dynamicBuffer__Mylast;
+    void* m_externalId_m_dynamicBuffer__Myend;
 };
 
 extern "C" void std_allocator_traits_destroy_ExternalIdAccountInfo(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
@@ -816,22 +829,22 @@ extern "C" void std_allocator_traits_destroy_ExternalIdAccountInfo(std_Wrap_allo
     if (obj == nullptr)
         return;
 
-    void* p48 = obj->unk48;
+    void* p48 = obj->m_externalId_m_dynamicBuffer__Myfirst;
     if (p48 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p48);
-        obj->unk48 = nullptr;
-        obj->unk50 = nullptr;
-        obj->unk58 = nullptr;
+        obj->m_externalId_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_externalId_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_externalId_m_dynamicBuffer__Myend = nullptr;
     }
 
-    void* p00 = obj->unk00;
+    void* p00 = obj->m_accountId_m_dynamicBuffer__Myfirst;
     if (p00 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p00);
-        obj->unk00 = nullptr;
-        obj->unk08 = nullptr;
-        obj->unk10 = nullptr;
+        obj->m_accountId_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_accountId_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_accountId_m_dynamicBuffer__Myend = nullptr;
     }
 }
 

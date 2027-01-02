@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <stdint.h>
@@ -415,7 +416,7 @@ void BSInputDevice::ClearButtonMap()
                 if (button)
                 {
                     button->name.~BSFixedStringCS();
-                    MemoryManager::Instance().Deallocate(button, false);
+                    operator delete(button);
                 }
                 entry->next = 0;
             }
@@ -685,7 +686,7 @@ void BSInputDevice_InputButtonClearFunctor_operator_call(void*, void*, void* obj
 {
     if (object != 0) {
         BSFixedStringCS_dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 }
 
@@ -699,7 +700,7 @@ FixedString* BSInputDevice_InputButton_scalar_deleting_dtor(FixedString* string,
     BSFixedStringCS_dtor(string);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(string, false);
+        operator delete(string);
     }
     return string;
 }

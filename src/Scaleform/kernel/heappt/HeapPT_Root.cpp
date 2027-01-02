@@ -11,11 +11,11 @@ struct Object2;
 struct HeapRoot
 {
     uint8_t pad0[0x168];
-    unsigned char m168; // +0x168
+    unsigned char AllocStarter; // +0x168
     uint8_t pad169[0xc7];
-    unsigned char m230; // +0x230
+    unsigned char AllocBookkeeper; // +0x230
     uint8_t pad231[0x657];
-    unsigned char m888; // +0x888
+    unsigned char RootLock; // +0x888
     uint8_t pad889[0x27];
     void* pArenas; // +0x8b0
     void* NumArenas; // +0x8b8
@@ -23,7 +23,7 @@ struct HeapRoot
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pStarter; // +0x0
 };
 
 extern Object2* Scaleform_HeapPT_GlobalPageTable;
@@ -36,12 +36,12 @@ void Scaleform_HeapPT_Bookkeeper_ctor(void*, void*, int);
 void* Scaleform_HeapPT_HeapRoot_ctor(HeapRoot* apArg1)
 {
     Scaleform_HeapPT_SysAllocWrapper_ctor(apArg1);
-    Scaleform_HeapPT_Starter_ctor(&apArg1->m168, apArg1, 0x8000, 0x2000);
-    Scaleform_HeapPT_Bookkeeper_ctor(&apArg1->m230, apArg1, 0x8000);
-    Scaleform_Lock_ctor(&apArg1->m888, 0);
+    Scaleform_HeapPT_Starter_ctor(&apArg1->AllocStarter, apArg1, 0x8000, 0x2000);
+    Scaleform_HeapPT_Bookkeeper_ctor(&apArg1->AllocBookkeeper, apArg1, 0x8000);
+    Scaleform_Lock_ctor(&apArg1->RootLock, 0);
     apArg1->pArenas = 0;
     apArg1->NumArenas = 0;
-    Scaleform_HeapPT_GlobalPageTable->m0 = &apArg1->m168;
+    Scaleform_HeapPT_GlobalPageTable->pStarter = &apArg1->AllocStarter;
     Scaleform_HeapPT_GlobalRoot = apArg1;
     return apArg1;
 }

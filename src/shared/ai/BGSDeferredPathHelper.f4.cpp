@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
@@ -76,9 +76,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 
 class BSActorPathingMessageQueue {
 public:
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef() {
         if (_InterlockedDecrement(&uiRefCount) == 0)
@@ -298,7 +295,7 @@ public:
     void DecRef() {
         if (_InterlockedDecrement(&uiRefCount) == 0) {
             BSPathingSolution_dtor(this);
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
     }
 };

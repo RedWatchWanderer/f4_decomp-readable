@@ -8,7 +8,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "Actor.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f0b00  game/script/bindings/BGSTESGlobalBindings.cpp:43
 namespace ns_GameScript_BindTESGlobalToScript {
@@ -56,10 +56,7 @@ class TESGlobal;
 
 namespace BSScript {
 
-class ObjectTypeInfo : public BSIntrusiveRefCounted {
-public:
-    virtual ~ObjectTypeInfo();
-};
+class ObjectTypeInfo;
 
 class TypeInfo {
 public:
@@ -97,7 +94,6 @@ class IFunction : public BSIntrusiveRefCounted {
 public:
     virtual ~IFunction();
 
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 };
 
@@ -449,12 +445,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {

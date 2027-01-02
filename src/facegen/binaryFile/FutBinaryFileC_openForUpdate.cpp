@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdio.h>
 #include <string>
 #include <vector>
@@ -24,16 +24,6 @@ inline vector<char>::vector(const vector<char>& _Right)
     if (_Buy(_Right.size()))
         this->_Mylast = _Ucopy(_Right.begin(), _Right.end(), this->_Myfirst);
 }
-}
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
-
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 // src: reasoned (values from the calls in the FutBinaryFileC open functions)

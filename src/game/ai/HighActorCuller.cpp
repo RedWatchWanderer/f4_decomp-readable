@@ -6,7 +6,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
@@ -420,7 +420,7 @@ void* ScalarDeletingDestructor(HighActorCuller* object, unsigned int flags)
 {
     HighActorCuller_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

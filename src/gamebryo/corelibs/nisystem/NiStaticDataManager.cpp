@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nisystem/NiStaticDataManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 
@@ -32,7 +32,7 @@ extern "C" void NiStaticDataManager_Shutdown()
         void* ptr = NiStaticDataManager_ms_pkInitOptions;
         if (ptr != nullptr) {
             NiInitOptions_dtor(ptr);
-            MemoryManager::Instance().Deallocate(ptr, false);
+            operator delete(ptr);
         }
     }
     NiStaticDataManager_ms_bInitialized = 0;
@@ -117,7 +117,7 @@ void* NiInitOptions_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiInitOptions_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

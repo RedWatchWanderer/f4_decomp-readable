@@ -53,7 +53,7 @@ struct hkDisplayPlane;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -81,13 +81,13 @@ struct hkDisplayPlane
     uint8_t pad0[0x10];
     void* m_geometry; // +0x10
     uint8_t pad18[0x58];
-    unsigned char m70; // +0x70
+    unsigned char m_normal; // +0x70
     uint8_t pad71[0xf];
-    unsigned char m80; // +0x80
+    unsigned char m_center; // +0x80
     uint8_t pad81[0xf];
-    unsigned char m90; // +0x90
+    unsigned char m_perpToNormal; // +0x90
     uint8_t pad91[0xf];
-    unsigned char ma0; // +0xa0
+    unsigned char m_extent; // +0xa0
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -98,7 +98,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hkDisplayPlane_buildGeometry(hkDisplayPlane* apArg1)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object3* result2 = result->m58->blockAlloc(0x30);
+    Object3* result2 = result->m_heap->blockAlloc(0x30);
     Object3* value3;
     if (result2 != 0)
     {
@@ -117,7 +117,7 @@ void hkDisplayPlane_buildGeometry(hkDisplayPlane* apArg1)
         value3 = 0;
     }
     apArg1->m_geometry = value3;
-    hkGeometryUtils_createPlaneGeometry(&apArg1->m70, &apArg1->m90, &apArg1->m80, &apArg1->ma0, value3);
+    hkGeometryUtils_createPlaneGeometry(&apArg1->m_normal, &apArg1->m_perpToNormal, &apArg1->m_center, &apArg1->m_extent, value3);
 }
 }   // namespace ns_hkDisplayPlane_buildGeometry
 

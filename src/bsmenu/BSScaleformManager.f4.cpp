@@ -1,6 +1,7 @@
 // Functions of bsmenu/BSScaleformManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "Setting.h"
@@ -143,7 +144,7 @@ public:
     ~BSStringT()
     {
         if (pString) {
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
             pString = 0;
         }
     }
@@ -213,8 +214,6 @@ public:
     virtual void End();
     virtual BSResource::Stream* GetStream();
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 template <class T>
@@ -668,7 +667,7 @@ struct BSTScatterTableEntry {
 // src: PC_PDB_2019
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
 };

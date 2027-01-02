@@ -335,9 +335,7 @@ void BSFadeNode::OnVisible(const NiCamera &aCamera, bool abLockLightAdd) {
 
 // @f4 0x1427d1370  bsshader/BSFadeNode.cpp:486
 namespace ns_BSFadeNode_UpdateFadeAmount {
-struct FadeUpdateData {
-  float Pos[3], fFadeAdjust;
-};
+struct FadeUpdateData;
 extern float BSFadeNode_fFadeInTime, BSFadeNode_fFadeOutTime, BSFadeNode_fFadeInAlphaThreshold, BSFadeNode_fFadeOutAlphaThreshold,
     BSFadeNode_maxFadeIncrement;
 extern float BSShaderManager_St_fTimerValues_1, BSFadeNode_fActorAlphaFadeSeconds;

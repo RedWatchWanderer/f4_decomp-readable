@@ -16,6 +16,7 @@
 #include "types/BSScript_IStackCallbackFunctor.h"
 #include "types/BSScript_IVMSaveLoadInterface.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412e8940  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:30
 namespace ns_GameScript_Internal_BroadcastEventManager_ctor {
@@ -392,6 +393,15 @@ void BroadcastEventManager::UnregisterImpl(const BSTSmartPointer_BSScript_Object
 
 // @f4 0x1412e9290  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:55
 namespace ns_BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call {
+namespace BSStorageDefs
+{
+struct StreamBuffer
+{
+    char pad0[0x10];
+    uint8_t* pHead; // +0x10
+};
+}
+
 extern "C" int BSStorage_PrepareStreamBuffer(void* self, int a);
 
 struct Cls {
@@ -420,7 +430,7 @@ extern "C" bool BGSGameScriptBroadcastEventMgr_lambda_54439b4d_operator_call(Cls
             void* rcx = local;
             void** rdx2 = *reinterpret_cast<void***>(r8 + 0x10);
             *rdx2 = rcx;
-            *reinterpret_cast<uint8_t**>(r8 + 0x10) += 8;
+            reinterpret_cast<BSStorageDefs::StreamBuffer*>(r8)->pHead += 8;
         }
     } else {
         void** vtbl2 = *reinterpret_cast<void***>(rbx);
@@ -1221,7 +1231,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1247,7 +1257,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

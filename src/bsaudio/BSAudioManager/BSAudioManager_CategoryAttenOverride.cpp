@@ -4,11 +4,9 @@
 #include "shared/BSISoundCategory.h"
 #include "shared/BSISoundOutputModel.h"
 #include "shared/BSIAudioEffectChain.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace BSCRC32 { void GenerateCRC(unsigned&, unsigned, unsigned); }
-
-inline void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

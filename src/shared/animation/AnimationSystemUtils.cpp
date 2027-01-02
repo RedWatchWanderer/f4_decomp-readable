@@ -564,12 +564,7 @@ struct BoundAnimationData {  // src: PDB 1.10.155
     float Duration;
 };
 
-struct UtilsClipData {  // src: PDB 1.10.155
-    AnimationData* pClipData;
-    BoundAnimationData* pAnimData;
-    float fPlaybackSpeed;
-    char pad1[0x0C];
-};
+struct UtilsClipData;
 
 struct BSScrapArray_AnimationSystemUtils_UtilsClipData {  // src: PDB 1.10.155
     char pad0[8];
@@ -3026,11 +3021,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3041,9 +3036,9 @@ void* BSTObjectArena_ctor_AnimationGraphData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3381,7 +3376,7 @@ struct Object3;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Object2* rFunctor; // +0x0
 };
 
 struct Object2
@@ -3404,7 +3399,7 @@ unsigned char AnimationClipDataSingleton_QueueSubgraphAndOffsetData(void*, void*
 // lambda, which has no name a source can spell, so the placeholder stays
 int BSTScrapSet_SetForEachConstShimFunctor_lambda_d21a29df_operator_call(Object* apArg1, void* akKey)
 {
-    Object2* value = apArg1->m0;
+    Object2* value = apArg1->rFunctor;
     if ((AnimationClipDataSingleton_ContainsSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, akKey)) == 0)
     {
         int value2;

@@ -11,7 +11,7 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include "MagicTarget.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/TESMagicTargetForm.h"
 #include "types/BSAnimationGraphEvent.h"
@@ -98,7 +98,7 @@ MagicTarget* TESObjectREFR::GetMagicTarget()
         ptarget = dynamic_cast<NonActorMagicTarget*>(spExtraList.pPtr->GetByType(EXTRA_MAGIC_TARGET));
         if (!ptarget) {
             // NonActorMagicTarget is 0x58 bytes; its fields are not in a shared header yet.
-            void* pMemory = MemoryManager::Instance().Allocate(0x58, 0, false);
+            void* pMemory = operator new(0x58);
             ptarget = new (pMemory) NonActorMagicTarget(this);
             spExtraList.pPtr->AddExtra(ptarget);
             AddChange(0x80000000);

@@ -53,11 +53,7 @@ namespace hkcdStaticTree
         unsigned char m_xyz[3];
     };
 
-    struct Codec3Axis6 : public Codec3Axis
-    {
-        unsigned char m_hiData;
-        unsigned short m_loData;
-    };
+    struct Codec3Axis6;
 
     class DynamicStorage6;
     template<class T0> class Tree;
@@ -204,11 +200,7 @@ namespace hkcdStaticTree
         unsigned char m_xyz[3];
     };
 
-    struct Codec3Axis6 : public Codec3Axis
-    {
-        unsigned char m_hiData;
-        unsigned short m_loData;
-    };
+    struct Codec3Axis6;
 
     class DynamicStorage6;
     template<class T0> class Tree;

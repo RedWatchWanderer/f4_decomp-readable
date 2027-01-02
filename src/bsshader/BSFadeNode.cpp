@@ -16,6 +16,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleOwner.h"
 #include "Setting.h"
 #include "BSFixedString.h"
@@ -615,7 +616,7 @@ void BSFadeNode_KillSDM()
     {
         void* oldFadeNodeAnimName = BSFadeNode_pFadeNodeAnimName;
         BSFixedString_dtor(BSFadeNode_pFadeNodeAnimName);
-        MemoryManager::Instance().Deallocate(oldFadeNodeAnimName, false);
+        operator delete(oldFadeNodeAnimName);
         value7 = oldFadeNodeAnimName;
     }
     BSFadeNode_pFadeNodeAnimName = 0;
@@ -1448,7 +1449,7 @@ FlattenedGeometryData* BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor(Fla
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1501,22 +1502,22 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = aValue->kBound_m_kCenter_x;
-	v2->u4 = aValue->kBound_m_kCenter_y;
-	v2->u8 = aValue->kBound_m_kCenter_z;
-	v2->uc = aValue->uc;
-	v2->uc = aValue->uc;
-	v2->p10 = aValue->spGeometry;
+	ploc->u0 = aValue->kBound_m_kCenter_x;
+	ploc->u4 = aValue->kBound_m_kCenter_y;
+	ploc->u8 = aValue->kBound_m_kCenter_z;
+	ploc->uc = aValue->uc;
+	ploc->uc = aValue->uc;
+	ploc->p10 = aValue->spGeometry;
 	BSGeometry* p102 = aValue->spGeometry;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->m_uiRefCount);
 	}
-	v2->p10 = p102;
-	v2->u18 = aValue->uiFlags;
+	ploc->p10 = p102;
+	ploc->u18 = aValue->uiFlags;
 	}
 	}
 	return iindex;

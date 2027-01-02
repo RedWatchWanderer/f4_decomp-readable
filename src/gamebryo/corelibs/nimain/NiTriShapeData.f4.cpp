@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd5e70  gamebryo/corelibs/nimain/NiTriShapeData.cpp:197
 
@@ -42,9 +42,5 @@ public:
 NiObject* NiTriShapeData::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiTriShapeData), 0, false);
-    if (memory) {
-        return new (memory) NiTriShapeData;
-    }
-    return 0;
+    return new NiTriShapeData;
 }

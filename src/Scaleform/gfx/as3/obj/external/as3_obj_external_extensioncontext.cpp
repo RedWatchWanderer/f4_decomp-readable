@@ -1041,11 +1041,11 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dtor(Ex
 {
     self->vtable = &Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_vftable;
     void* p60 = self->ContextID;
-    if (--*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p60) + 0x18) == 0) {
+    if (--reinterpret_cast<Scaleform::GFx::ASStringNode*>(p60)->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(p60);
     }
     void* p58 = self->ExtensionID;
-    if (--*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p58) + 0x18) == 0) {
+    if (--reinterpret_cast<Scaleform::GFx::ASStringNode*>(p58)->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(p58);
     }
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(self);

@@ -8,7 +8,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -356,7 +356,7 @@ void* BSTEventSink<BlurEvent>::BSTEventSink_BlurEvent_scalar_deleting_dtor(unsig
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -383,7 +383,7 @@ void* ScalarDeletingDestructor(BSTEventSink<DefaultObjectsReadyEvent::Event>* ob
 {
     object->BSTEventSink<DefaultObjectsReadyEvent::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -416,7 +416,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_BlurEvent_scalar_
     BSTSingletonSDMBase_pinstanceS_BlurEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -432,7 +432,7 @@ UIBlurManager* UIBlurManager_scalar_deleting_dtor(UIBlurManager* manager, uint32
     UIBlurManager_dtor(manager);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(manager, false);
+        operator delete(manager);
     }
     return manager;
 }

@@ -21,7 +21,7 @@
 #include "layout/hknpBodyId.h"
 #include "BSTArray.inl"
 #include "NiPoint4.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14026b180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_3917b636_operator_call {
@@ -1942,12 +1942,12 @@ Instance* NVFlex_Simulation_Instance_operator_assign(Instance* arg1, Instance* a
     *reinterpret_cast<uint32_t*>(&arg1->translation.x) = *reinterpret_cast<uint32_t*>(&arg2->translation.x);
     *reinterpret_cast<uint32_t*>(&arg1->translation.y) = *reinterpret_cast<uint32_t*>(&arg2->translation.y);
     *reinterpret_cast<uint32_t*>(&arg1->translation.z) = *reinterpret_cast<uint32_t*>(&arg2->translation.z);
-    const uint32_t value561 = arg2->group;
-    arg1->group = value561;
-    const uint32_t value621 = arg2->particleOffset;
-    arg1->particleOffset = value621;
-    const uint32_t value681 = arg2->sleepCounter;
-    arg1->sleepCounter = value681;
+    const uint32_t group2 = arg2->group;
+    arg1->group = group2;
+    const uint32_t particleOffset2 = arg2->particleOffset;
+    arg1->particleOffset = particleOffset2;
+    const uint32_t sleepCounter2 = arg2->sleepCounter;
+    arg1->sleepCounter = sleepCounter2;
     *reinterpret_cast<uint32_t*>(&arg1->lifetime) = *reinterpret_cast<uint32_t*>(&arg2->lifetime);
     NiAVObject* oldNode = arg1->node.m_pObject;
     NiAVObject* value841 = arg2->node.m_pObject;
@@ -1979,7 +1979,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2008,7 +2008,7 @@ void* NVFlex_Simulation_Instance_scalar_deleting_dtor(Instance* object, unsigned
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

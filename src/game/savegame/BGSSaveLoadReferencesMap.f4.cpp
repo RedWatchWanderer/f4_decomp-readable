@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -33,7 +34,6 @@ public:
 
     static void* operator new(size_t, void* memory) { return memory; }
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint32_t Add(const T& item)
     {
@@ -547,8 +547,6 @@ public:
 
 class BGSCellNumericIDArrayMap : public BSTHashMap<unsigned int, BSTArray<unsigned int, BSTArrayHeapAllocator>*, BSTDefaultScatterTable> {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddReference(unsigned int aiCellID, unsigned int aiReferenceID);
 };

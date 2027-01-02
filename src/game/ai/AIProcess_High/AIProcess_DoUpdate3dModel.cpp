@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
 #include "Setting.h"
@@ -316,7 +317,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
     {
         bool allowBackground = !BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str || apActor == TESObjectREFR_pPlayerRefr || Actor_GetNPC(apActor) == GetPlayerNPC();
         PendingActorHeadData* head = static_cast<PendingActorHeadData*>(
-            MemoryManager::Instance().Allocate(sizeof(PendingActorHeadData), 0, false));
+            operator new(sizeof(PendingActorHeadData)));
         if (head)
         {
             bool faceFlag = GetFaceFlag(apActor);

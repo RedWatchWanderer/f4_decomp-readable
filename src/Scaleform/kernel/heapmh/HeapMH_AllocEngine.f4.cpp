@@ -185,9 +185,7 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAlloc : public SysAllocBase
-{
-};
+class SysAlloc;
 }
 namespace Scaleform {
 template<class T, class Accessor> class RadixTree
@@ -200,9 +198,7 @@ class MemoryHeap : public ListNode<MemoryHeap>
 };
 }
 namespace Scaleform {
-class MemoryHeapMH : public MemoryHeap
-{
-};
+class MemoryHeapMH;
 }
 namespace Scaleform { namespace HeapMH {
 struct PageMH : public ListNode<PageMH>
@@ -218,15 +214,7 @@ struct PageMH : public ListNode<PageMH>
         MaxBytes    = 512
     };
 };
-struct NodeMH
-{
-};
-struct TreeNodeAccessor
-{
-};
-struct PageInfoMH
-{
-};
+struct PageInfoMH;
 class RootMH
 {
 public:
@@ -630,15 +618,8 @@ template<class T, class Accessor> class RadixTree
 };
 }
 namespace Scaleform { namespace HeapMH {
-struct NodeMH
-{
-};
-struct TreeNodeAccessor
-{
-};
-struct PageInfoMH
-{
-};
+struct NodeMH;
+struct PageInfoMH;
 class RootMH
 {
 public:

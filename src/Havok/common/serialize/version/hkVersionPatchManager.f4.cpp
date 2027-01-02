@@ -1347,12 +1347,6 @@ public:
 
     typedef void (*Function)(hkDataObject& o);
 
-    struct DependsPatch
-    {
-        const char* name;
-        hkInt32 version;
-    };
-
     struct MemberRenamedPatch
     {
         const char* oldName;

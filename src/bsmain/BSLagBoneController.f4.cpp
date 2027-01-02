@@ -1,6 +1,6 @@
 // Functions of bsmain/BSLagBoneController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -37,15 +37,7 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 
@@ -108,7 +100,7 @@ public:
 NiObject* BSLagBoneController::CreateObject()
 {
     MemoryContextScope context(116);
-    void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);  // sizeof(BSLagBoneController)
+    void* memory = operator new(0x70);  // sizeof(BSLagBoneController)
     if (memory) {
         return static_cast<BSLagBoneController*>(memory)->BSLagBoneController_ctor();
     }

@@ -119,10 +119,6 @@ class SpellItem;
 class TESAmmo;
 class TESLevItem;
 // src: PC_PDB_2019 TESObjectWEAP base classes through WeaponData
-class BSFixedStringCS {
-public:
-  BSStringPool::Entry *pData;
-};
 class TESFullName : public BaseFormComponent {
 public:
   BGSLocalizedString strFullName;

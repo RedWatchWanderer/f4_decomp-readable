@@ -1136,7 +1136,7 @@ struct BSTempEffectParticle
     BGSParticleObjectCloneTask* spCloneTask_m_pObject;
     void* ModelHandle_pEntry;
     void* spParentNode_m_pObject;
-    float m50[4];
+    float Rotation_m_pEntry_0[4];
     float m60[4];
     float m70[4];
     NiPoint3 Position;
@@ -1144,7 +1144,7 @@ struct BSTempEffectParticle
     unsigned int uiFlags;
     uint8_t pad94[0x4];
     NiAVObject* spFollowObject_m_pObject;
-    unsigned char ma0;
+    unsigned char kFollowOffset;
     uint8_t pada1[0x3b];
     int kFollowOffset_m_fScale;
     BGSImpactData* pDecalImpactData;
@@ -1211,7 +1211,7 @@ void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, TESObjectCELL* apC
     {
         _InterlockedIncrement((long*)&value5->m_uiRefCount);
     }
-    _mm_store_ps(apThis->m50, _mm_load_ps(arRotation.m0));
+    _mm_store_ps(apThis->Rotation_m_pEntry_0, _mm_load_ps(arRotation.m0));
     _mm_store_ps(apThis->m60, _mm_load_ps(arRotation.m10));
     _mm_store_ps(apThis->m70, _mm_load_ps(arRotation.m20));
     apThis->Position = arPosition;
@@ -1229,7 +1229,7 @@ void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, TESObjectCELL* apC
     (&apThis->mf4)[0] = 0;
     apThis->Sound2_iSoundID = 0xffffffff;
     apThis->mfc = 0;
-    NiTransform_MakeIdentity(&apThis->ma0);
+    NiTransform_MakeIdentity(&apThis->kFollowOffset);
     return apThis;
 }
 }   // namespace ns_BSTempEffectParticle_ctor

@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include <new>
 #include <string.h>
@@ -24,9 +25,6 @@
 #include "enums/QUEST_OBJECTIVE_STATE.h"
 #include "types/QUEST_STAGE_DATA.h"
 
-// The engine routes every heap allocation through its memory manager.
-inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-inline void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
 class TESQuest;
 

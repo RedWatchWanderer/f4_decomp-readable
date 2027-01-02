@@ -1526,10 +1526,6 @@ struct ClipGeneratorSaveData
     BSFixedString name;
     unsigned int value;
 };
-struct SavedPoseMatchingGenData
-{
-    unsigned int data[5];
-};
 }
 
 template <class T1, class T2>
@@ -1637,11 +1633,6 @@ namespace ns_BSTObjectArena_Add_SavedPoseMatchingGenData {
 
 namespace BShkbUtils
 {
-struct ClipGeneratorSaveData
-{
-    BSFixedString name;
-    unsigned int value;
-};
 struct SavedPoseMatchingGenData
 {
     unsigned int data[5];

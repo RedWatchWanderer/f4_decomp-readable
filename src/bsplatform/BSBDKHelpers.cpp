@@ -33,7 +33,7 @@
 #include "enums/bnet_UgcType_AbuseType.h"
 #include "enums/bnet_UgcType_Sort.h"
 #include "BSTScatterTable.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14259bba0
 namespace ns_FormatWideStringV {
@@ -4757,7 +4757,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bnet(OwnedObject* object, uint32
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4767,7 +4767,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult {
 struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr { char pad00[0x10]; BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* self, uint32_t flags) {

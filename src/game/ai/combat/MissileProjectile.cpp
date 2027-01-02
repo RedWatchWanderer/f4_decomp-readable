@@ -660,7 +660,7 @@ struct Object3;
 struct MissileProjectile
 {
     uint8_t pad0[0x270];
-    unsigned char m270;
+    unsigned char DismemberedLimbRotation;
     uint8_t pad271[0x2f];
     float DismemberedLimbOffset_x;
     float DismemberedLimbOffset_y;
@@ -692,7 +692,7 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(void*, void*, unsigned int, uns
 void MissileProjectile_SaveGame(MissileProjectile* apArg1, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     Projectile_SaveGame(apArg1, apSaveGameBuffer);
-    BGSSaveGameBuffer_SaveData_NiMatrix3(apSaveGameBuffer, &apArg1->m270, 0x30, 0);
+    BGSSaveGameBuffer_SaveData_NiMatrix3(apSaveGameBuffer, &apArg1->DismemberedLimbRotation, 0x30, 0);
     unsigned int newSize = apSaveGameBuffer->iBufferPosition + 0xc;
     float x = apArg1->DismemberedLimbOffset_x;
     float y = apArg1->DismemberedLimbOffset_y;

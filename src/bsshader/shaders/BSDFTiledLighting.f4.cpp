@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14286dc90  bsshader/shaders/BSDFTiledLighting.cpp:74
 class BSIStream;
@@ -16,9 +16,6 @@ class BSComputeShader {
 public:
   BSComputeShader(const char *);
   unsigned int LoadTechniquesFromStream(BSIStream *);
-  static void *operator new(unsigned __int64 size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   static void operator delete(void *) {}
   char data[0x50];
 };

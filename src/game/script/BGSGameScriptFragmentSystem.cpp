@@ -4433,18 +4433,18 @@ void GameScript_FragmentSystem_PackageFragments_dtor(PackageFragments* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(p102, false);
 	}
 	}
-	Type3_8* v2 = apThis->pBeginFragment;
-	if (v2)
+	Type3_8* beginFragment = apThis->pBeginFragment;
+	if (beginFragment)
 	{
-	if (!_InterlockedDecrement(&v2->uiRefCount))
+	if (!_InterlockedDecrement(&beginFragment->uiRefCount))
 	{
-	v2->sFunctionName.~BSFixedString();
-	v2->sObjectName.~BSFixedString();
+	beginFragment->sFunctionName.~BSFixedString();
+	beginFragment->sObjectName.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v2, false);
+	MemoryManager_Instance_cbuffer.Deallocate(beginFragment, false);
 	}
 	}
 }
@@ -4518,18 +4518,18 @@ void GameScript_FragmentSystem_SceneFragments_dtor(SceneFragments* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(p102, false);
 	}
 	}
-	GameScript_FragmentSystem_Fragment* v1 = apThis->pBeginFragment;
-	if (v1)
+	GameScript_FragmentSystem_Fragment* beginFragment = apThis->pBeginFragment;
+	if (beginFragment)
 	{
-	if (!_InterlockedDecrement(&v1->uiRefCount))
+	if (!_InterlockedDecrement(&beginFragment->uiRefCount))
 	{
-	v1->sFunctionName.~BSFixedString();
-	v1->sObjectName.~BSFixedString();
+	beginFragment->sFunctionName.~BSFixedString();
+	beginFragment->sObjectName.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate(beginFragment, false);
 	}
 	}
 }

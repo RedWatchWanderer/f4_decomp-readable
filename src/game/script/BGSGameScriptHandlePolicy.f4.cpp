@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <string.h>
 #include <new>
@@ -609,7 +610,6 @@ class BSInputEnableLayer
 public:
     unsigned int IncRef();
     unsigned int DecRef();   // 0x141b22460
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     unsigned int uiRefCount;   // 0x00
 };
@@ -2713,7 +2713,7 @@ template <class T, class RefPolicy = BSTSmartPointerIntrusiveRefCount> class BST
     }
     static void Release(T *p) {
         if (p && !p->DecRef())
-            MemoryManager::Instance().Deallocate(p, false);
+            operator delete(p);
     }
     T *ptr;
 };

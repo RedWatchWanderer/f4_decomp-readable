@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <windows.h>
@@ -297,7 +297,7 @@ NiStringExtraData* NiStringExtraData_ScalarDelete(NiStringExtraData* data, unsig
     BSFixedString_dtor(&data->m_kString);
     NiExtraData_dtor(data);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
     return data;
 }

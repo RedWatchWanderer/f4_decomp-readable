@@ -446,35 +446,6 @@ class hkLocalFrame : public hkReferencedObject
 public:
 	void getTransformToRoot(hkTransformf & transform) const;
 };
-class hkbCharacter : public hkReferencedObject
-{
-public:
-	hkArray<hkbCharacter *,hkContainerHeapAllocator> m_nearbyCharacters;
-	unsigned __int64 m_userData;
-	short m_currentLod;
-	short m_numTracksInLod;
-	hkbGeneratorOutput* m_generatorOutput;
-	hkStringPtr m_name;
-	hkRefPtr<hkbRagdollDriver> m_ragdollDriver;
-	hkRefPtr<hkbRagdollInterface> m_ragdollInterface;
-	hkRefPtr<hkbCharacterControllerDriver> m_characterControllerDriver;
-	hkRefPtr<hkbFootIkDriver> m_footIkDriver;
-	hkRefPtr<hkbHandIkDriver> m_handIkDriver;
-	hkRefPtr<hkbDockingDriver> m_dockingDriver;
-	hkRefPtr<hkReferencedObject> m_aiControlDriver;
-	hkRefPtr<hkbCharacterSetup> m_setup;
-	hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
-	hkRefPtr<hkbProjectData> m_projectData;
-	hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
-	hkbSpatialQueryInterface* m_spatialQueryInterface;
-	hkbWorld* m_world;
-	hkArray<hkaBoneAttachment *,hkContainerHeapAllocator> m_boneAttachments;
-	hkbEventQueue* m_eventQueue;
-	void* m_characterLuaState;
-	hkbProjectAssetManager* m_assetManager;
-	int m_capabilities;
-	int m_effectiveCapabilities;
-};
 class hkRootLevelContainer;
 class hkbCharacterController;
 struct hkbCharacterControllerSetup;
@@ -497,20 +468,7 @@ public:
     virtual void setRigidBodyTransformImpl(hkReferencedObject* rigidBody, const hkQsTransformf& transform) const = 0;
     virtual void getRigidBodyTransformImpl(hkReferencedObject* rigidBody, hkQsTransformf& transform) const = 0;
 };
-class hkbCharacterSetup : public hkReferencedObject
-{
-public:
-	hkArray<hkRefPtr<hkaSkeletonMapper const >,hkContainerHeapAllocator> m_retargetingSkeletonMappers;
-	hkRefPtr<hkaSkeleton const > m_animationSkeleton;
-	hkRefPtr<hkaSkeletonMapper const > m_ragdollToAnimationSkeletonMapper;
-	hkRefPtr<hkaSkeletonMapper const > m_animationToRagdollSkeletonMapper;
-	hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
-	hkRefPtr<hkbCharacterData> m_data;
-	hkRefPtr<hkaSkeleton const > m_unscaledAnimationSkeleton;
-	hkRefPtr<hkaMirroredSkeleton> m_mirroredSkeleton;
-	hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;
-	hkCriticalSection* m_criticalSection;
-};
+class hkbCharacterSetup;
 struct hkbSceneCharacters
 {
 	struct SceneCharacterInfo;
@@ -932,7 +890,7 @@ struct hkReferencedObject
 struct hkbAttachmentInstance
 {
     uint64_t m_setup;
-    uint64_t unk08;
+    uint64_t m_targets;
     uint64_t unk10;
     uint64_t m_targets_m_attacherHandle_m_frame;
     uint64_t m_targets_m_attacherHandle_m_rigidBody;
@@ -968,7 +926,7 @@ void hkbAttachmentInstance_dtor(hkbAttachmentInstance* holder)
             object->deleteThisReferencedObject();
     }
 
-    void* target = &holder->unk08;
+    void* target = &holder->m_targets;
     holder->m_constraint = 0;
     hkbAttachmentTargets_dtor(target);
 }
@@ -1109,7 +1067,7 @@ struct hkMemoryAllocator;
 struct hkbAttachmentInstance
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char m_targets; // +0x8
     uint8_t pad9[0x67];
     hkReferencedObject* m_constraint; // +0x70
 };
@@ -1157,7 +1115,7 @@ hkbAttachmentInstance* hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentI
         HkRemoveReference(apArg1->m_constraint);
     }
     apArg1->m_constraint = 0;
-    hkbAttachmentTargets_dtor(&apArg1->m8);
+    hkbAttachmentTargets_dtor(&apArg1->m_targets);
     if ((apArg2 & 1) != 0)
     {
         Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);

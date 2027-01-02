@@ -44,7 +44,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatGroup.h"
 #include "types/CombatAimController.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140fef110  game/ai/combat/CombatAimController.cpp:125
 namespace ns_CombatAimController_ctor {
@@ -1039,14 +1039,6 @@ class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
-
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates;  // name and value type inferred
-    BSSpinLock Lock;            // name inferred
-    unsigned int uiUnknown38;  // meaning unknown
-    unsigned int uiUnknown3C;  // meaning unknown
-};
 
 enum COMBAT_STANCE : unsigned int;
 
@@ -2062,14 +2054,6 @@ template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates;  // name and value type inferred
-    BSSpinLock Lock;            // name inferred
-    unsigned int uiUnknown38;  // meaning unknown
-    unsigned int uiUnknown3C;  // meaning unknown
-};
-
 enum COMBAT_STANCE : unsigned int;
 
 class CombatController : public CombatEventSource
@@ -2318,16 +2302,6 @@ public:
 template<class K, class V> struct BSTDefaultScatterTable : public BSTScatterTableBase<K, V> {};
 template<class K, class V, template<class, class> class S> class BSTHashMap : public BSTHashMapTraits<K, V>, public S<K, V>
 {
-};
-
-// src: PC_PDB_2019 CombatEventSource (64 bytes)
-class CombatEventSource
-{
-public:
-    BSTHashMap<unsigned int, BSTSmallArray<CombatDelegateBase,2>*, BSTDefaultScatterTable> Map;   // 0x0
-    BSSpinLock Lock;                    // 0x30
-    unsigned int uiRegisteredEvents;    // 0x38
-    unsigned int uiModifiedCount;       // 0x3c
 };
 
 class CombatAimController;
@@ -2876,14 +2850,6 @@ class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
-
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates;  // name and value type inferred
-    BSSpinLock Lock;            // name inferred
-    unsigned int uiUnknown38;  // meaning unknown
-    unsigned int uiUnknown3C;  // meaning unknown
-};
 
 enum COMBAT_STANCE : unsigned int;
 
@@ -3513,8 +3479,6 @@ class CombatProjectileDebugData {
 public:
     // One projectile's recorded path.  src: PC_PDB_2019 (class name).  Reasoned fields.
     struct ProjectileData {
-        static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
-
         BSTArray2<void*> LocationArray;
         NiPointerMember<Projectile> spProjectile;
     };

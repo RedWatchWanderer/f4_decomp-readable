@@ -22,7 +22,7 @@
 #include "enums/UserEvents.h"
 #include "types/NiFile.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b27830  bsdevices/ControlMap.cpp:51
 namespace ns_ControlMap_ctor {
@@ -197,15 +197,7 @@ bool ControlMap::ControlMap_RemapButton(Source* aEventID, uint32_t pass, int aiB
 
 // @f4 0x141b28080  bsdevices/ControlMap.cpp:494
 namespace ns_ControlMap_LoadRemappingsFromFile {
-struct UserEventMapping
-{
-    BSFixedString EventID;             // +0x00
-    int iInputKey;                     // +0x08
-    unsigned __int8 byIndexInContext;  // +0x0C
-    bool bRemappable;                  // +0x0D
-    bool bLinked;                      // +0x0E
-    int eUserEventGroupFlag;           // +0x10
-};
+struct UserEventMapping;
 
 // BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator>: the allocator block first, then the element count.
 struct UserEventMappingArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -795,7 +787,7 @@ void ControlMap_ClearControlMap(int64_t self)
   int64_t value2;
   uint64_t value4;
 
-  int64_t value3 = 0x21;
+  int64_t i = 0x21;
   int64_t *value5 = (int64_t *)(self + 8);
   do {
     value1 = (int64_t *)*value5;
@@ -823,8 +815,8 @@ void ControlMap_ClearControlMap(int64_t self)
       }
     }
     ++value5;
-    --value3;
-  } while (value3 != 0);
+    --i;
+  } while (i != 0);
   memset((void *)((int64_t *)(self + 8)), 0, (size_t)(0x108));
 }
 
@@ -1999,7 +1991,7 @@ void* ControlMap_InputContext_scalar_deleting_dtor(void* apArg1, int apArg2)
     ControlMap_InputContext_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2016,7 +2008,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ControlMap_LinkedMapping_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -2053,7 +2045,7 @@ UserEventMapping* UserEventMapping::ControlMap_UserEventMapping_scalar_deleting_
     EventID.BSFixedString_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

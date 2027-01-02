@@ -22,7 +22,7 @@
 #include "types/HUDSubtitleDisplayEvent.h"
 #include "types/HUDComponentBase.h"
 #include "Scaleform_GFx_Value.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140ad5170  game/interface/hud/HUDSubtitleText.cpp:53
 namespace ns_HUDSubtitleText_ctor {
@@ -982,7 +982,7 @@ void* BSTValueEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor(BSTValueEve
 {
     p->BSTValueEventSink<HUDSubtitleDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor

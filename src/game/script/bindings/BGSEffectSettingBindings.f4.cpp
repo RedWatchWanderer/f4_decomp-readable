@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "shared/EffectSetting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413bece0  game/script/bindings/BGSEffectSettingBindings.cpp:27
 namespace ns_GameScript_latentMem_MagicEffect_GetAssociatedSkill {
@@ -226,10 +226,7 @@ struct BSAutoMemContext {
 
 namespace BSScript {
 
-class ObjectTypeInfo : public BSIntrusiveRefCounted {
-public:
-    virtual ~ObjectTypeInfo();
-};
+class ObjectTypeInfo;
 
 class TypeInfo {
 public:
@@ -267,7 +264,6 @@ class IFunction : public BSIntrusiveRefCounted {
 public:
     virtual ~IFunction();
 
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 };
 

@@ -84,11 +84,7 @@ namespace BSScript
 {
     namespace Internal
     {
-        class ReadableStringTable
-        {
-        public:
-            uint8_t unk00[0x18];
-        };
+        class ReadableStringTable;
 
         class VirtualMachine
         {

@@ -9,7 +9,7 @@
 #include "ActorValueOwner.h"
 #include "BSTEventSource.h"
 #include "BSPointerHandle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <math.h>
@@ -20,10 +20,6 @@
 #include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140003110
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 namespace BSStringPool { class Entry; }
 template <class TInstance> class BSTSingletonImplicit;
@@ -282,21 +278,6 @@ public:
     static TESObjectREFR* pPlayerRefr;
 
     unsigned char unknown0b8[0x58];
-};
-
-// src: PDB 1.10.155 (enumeration IMovementState::CHARACTER_STATE, its enumerators)
-struct IMovementState
-{
-    enum CHARACTER_STATE
-    {
-        CS_ON_GROUND = 0,
-        CS_JUMPING = 1,
-        CS_IN_AIR = 2,
-        CS_CLIMBING = 3,
-        CS_FLYING = 4,
-        CS_SWIMMING = 5,
-        CS_FLOATING = 6
-    };
 };
 
 // src: PDB 1.10.155 (class, virtual slots 198 to 272, the methods used with their parameter names, the size,
@@ -723,19 +704,6 @@ public:
 
 // The default object ActionLegsCritical (src: PDB 1.10.155), read through its placeholder.
 extern BGSDefaultObject ActionLegsCritical;
-
-namespace BGSBodyPartDefs
-{
-    // src: PDB 1.10.155 (struct BGSBodyPartDefs::HitReactionData, the size, 0x28)
-    struct HitReactionData
-    {
-        BSFixedString ChainStart;
-        BSFixedString ChainEnd;
-        BSFixedString VariableX;
-        BSFixedString VariableY;
-        BSFixedString VariableZ;
-    };
-}
 
 // src: PDB 1.10.155 (struct, the members used at their offsets, the size, 0xa8; the other members are gaps
 // named by their offset)

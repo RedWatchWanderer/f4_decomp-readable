@@ -3,6 +3,7 @@
 #include "NiBound.h"
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -330,7 +331,7 @@ inline Parents::Parents() : NiExtraData(BSConnectPoint_Parents_TagS) {}
 void NiExtraData_SetName(NiExtraData*, const BSFixedString&);
 // src: PC_PDB_2019 0x141d677a0
 NiObject* BSConnectPoint::Parents::CreateObject() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Parents), 0, false);
+    void* storage = operator new(sizeof(Parents));
     Parents* node = storage ? new(storage) Parents : 0;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -380,10 +381,6 @@ namespace BSConnectPoint {
 // A point a part attaches to its parent at.  src: PC_PDB_2019 BSConnectPoint::Parent
 class Parent {
 public:
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* block);
 
     Parent(const Parent& arParent);

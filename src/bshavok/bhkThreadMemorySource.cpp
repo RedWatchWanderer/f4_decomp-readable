@@ -638,9 +638,9 @@ struct Node {
 struct List {
     Node* head;
     Node* tail;
-    uint32_t unk10;
+    uint32_t iTotalFreeBlocks;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t iTotalBytes;
     uint32_t unk1c;
     uint32_t unk20;
     uint32_t unk24;
@@ -667,8 +667,8 @@ extern "C" void bhkThreadMemorySource_Row_RemoveFullPage(List* self, Node* node)
     uint32_t size = node->usTotalElem;
     node->pRight = nullptr;
     node->pLeft = nullptr;
-    self->unk10 -= size;
-    self->unk18 += 0xFFFFE000U;
+    self->iTotalFreeBlocks -= size;
+    self->iTotalBytes += 0xFFFFE000U;
 }
 
 // @f4 0x141e22a40  bshavok/bhkThreadMemorySource.cpp:230

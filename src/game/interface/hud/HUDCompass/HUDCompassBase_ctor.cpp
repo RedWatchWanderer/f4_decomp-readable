@@ -2,7 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
 #include <new>
@@ -14,18 +14,6 @@
 
 // src: PC_PDB_2019 0x140a1b760 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 namespace Scaleform
 {
@@ -209,14 +197,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (class, member)
-class HUDModeType
-{
-private:
-    BSFixedString ModeString;
-};
-
 
 // src: PC_PDB_2019 0x140a22a70 (the constructor); src: PDB 1.10.155 (base, size)
 class HUDComponentBase : public BSGFxShaderFXTarget

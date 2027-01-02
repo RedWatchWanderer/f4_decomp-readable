@@ -104,6 +104,13 @@ bool DebugText::GetDebugText(char* apBuf, float afX, float afY, int aiJustify)
 }   // namespace ns_DebugText_GetDebugText_char
 
 // @f4 0x14211b8e0  bsmenu/DebugText.cpp:751
+struct DebugTextData
+{
+    float fX; // +0x0
+    float fY; // +0x4
+    int iJustify; // +0x8
+};
+
 extern unsigned char pDebugTextList_0_fY[];
 extern unsigned char pDebugTextList_at_18[];
 extern unsigned char DebugText_GetDebugText_data[];
@@ -124,7 +131,8 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
         cursor = ptr;
         do {
             ptr2 = *(__int64*)*(__int64*)cursor;
-            if (x == *(float*)ptr2 && afY == *(float*)(ptr2 + 4) && *(int*)(ptr2 + 8) == (int)(unsigned int)value) {
+            DebugTextData* pDebugTextData = reinterpret_cast<DebugTextData*>(ptr2);
+            if (x == pDebugTextData->fX && afY == pDebugTextData->fY && pDebugTextData->iJustify == (int)(unsigned int)value) {
                 value3 = *(__int64*)((char*)*(__int64*)*(__int64*)(ptr + (__int64)iprintItemCt * 8) + 0x18);
                 return value3 != 0 ? value3 : (__int64)"";
             }

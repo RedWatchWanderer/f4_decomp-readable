@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include "shared/DispatchObject.h"
 #include "types/NiPSysGravityModifier.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c73510  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:61
 namespace ns_NiPSysGravityStrengthCtlr_CreateClone {
@@ -36,7 +36,7 @@ struct NiPSysGravityStrengthCtlr
 NiObject* NiPSysGravityStrengthCtlr_CreateClone(NiPSysGravityStrengthCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysGravityStrengthCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysGravityStrengthCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysGravityStrengthCtlr));
 	NiPSysGravityStrengthCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -229,7 +229,7 @@ void* NiPSysGravityStrengthCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -29,6 +29,7 @@
 #include "types/bhkCharacterRigidBody.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -782,9 +783,7 @@ void hknpBSWorld_unmarkForWrite(hknpBSWorld* a_world);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* a_world);
 hknpBSWorld* bhkNPCollisionObject_AccessWorld(bhkCharRigidBodyController* a_object);
 
-class hknpBSWorld
-{
-};
+class hknpBSWorld;
 
 class hknpBSCharacterRigidBody
 {
@@ -1186,7 +1185,7 @@ void bhkCharRigidBodyController::RemoveFromWorld()
 
 // @f4 0x141dca7d0  bshavok/bhkCharRigidBodyController.cpp:105
 namespace ns_bhkCharRigidBodyController_Init {
-class hknpBSWorld {};
+class hknpBSWorld;
 struct hknpBodyId { unsigned int m_id; };
 
 class bhkWorld;
@@ -2072,7 +2071,7 @@ struct Motion {
     void* f48;
     void* f50;
     void* f58;
-    void* f60;
+    void* spWorldNP;
 };
 
 // bhkCharRigidBodyController, virtual slot 53. Vtable slots 0..65 are declared
@@ -2157,7 +2156,7 @@ void bhkCharRigidBodyController::GetPredictedPositionImpl(hkVector4f* arPos) {
         float scale = bhkWorld_fPhysicsUpdateRemainderS;
         GetBodyIdImpl(&state);
         Motion* motion = GetWorldImpl();
-        float* src = hknpWorld_getBodyLinearVelocity(motion->f60, state);
+        float* src = hknpWorld_getBodyLinearVelocity(motion->spWorldNP, state);
         arPos->v = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(scale), *(__m128*)src), arPos->v);
     }
 }
@@ -3956,7 +3955,7 @@ void* bhkCharacterRigidBody_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharacterRigidBody_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4048,7 +4047,7 @@ struct Object3;
 
 struct Object
 {
-    void* m0;
+    void* pBuffer;
     uint32_t iAllocSize;
     uint8_t padc[0x4];
     uint8_t m10;
@@ -4089,7 +4088,7 @@ uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* a
     if (iindex != 0xFFFFFFFF)
     {
         uint64_t offset = ((uint64_t)iindex + (uint64_t)iindex * 2) * 16;
-        void* dst = (uint8_t*)aValue->m0 + offset;
+        void* dst = (uint8_t*)aValue->pBuffer + offset;
         if (dst != 0)
         {
             Object3* sub = (Object3*)dst;

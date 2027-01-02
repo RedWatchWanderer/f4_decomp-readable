@@ -1,5 +1,5 @@
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "types/BGSLocation.h"
 #include "types/FORM.h"
@@ -129,10 +129,6 @@ public:
     bool LoadTempDataFromFile(TESFile* apFile);
     bool GetHasTempData();
     void SetHasTempData(bool abHasTempData);
-
-    void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 
     uint64_t CellField20;
     uint64_t strFullName;

@@ -47,6 +47,7 @@
 #include "BSTArray.inl"
 #include "BSTSet.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406364b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
@@ -1597,7 +1598,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_hknpBodyId_BSTSe
     thisptr->pNext = nullptr;
     if (a2 & 1)
     {
-        MemoryManager::Instance().Deallocate(thisptr, false);
+        operator delete(thisptr);
     }
     return thisptr;
 }

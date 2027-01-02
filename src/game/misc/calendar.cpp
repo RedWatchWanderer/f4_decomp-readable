@@ -271,10 +271,6 @@ extern "C" int32_t Calendar_GetDay(Calendar_GetDay_Struct* self) {
 
 // @f4 0x140d1dae0  game/misc/Calendar.cpp:289
 namespace ns_Calendar_GetHour {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct TESGlobal {
@@ -326,10 +322,6 @@ int64_t Calendar::Calendar_GetDaysPassed() const
 
 // @f4 0x140d1db20  game/misc/Calendar.cpp:305
 namespace ns_Calendar_GetDaysPassedExact {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct TESGlobal {

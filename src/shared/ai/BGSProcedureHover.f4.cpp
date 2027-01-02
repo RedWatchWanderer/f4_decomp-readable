@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "AIProcess.h"
 #include "shared/BGSPackageDataList.h"
 #include "types/BGSAIOperationsMeter.h"
@@ -895,10 +895,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

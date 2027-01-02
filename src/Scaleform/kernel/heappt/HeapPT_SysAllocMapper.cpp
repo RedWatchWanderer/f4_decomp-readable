@@ -424,9 +424,7 @@ protected:
 class SysAllocPaged : public SysAllocBase
 {
 public:
-    struct Info
-    {
-    };
+    struct Info;
     virtual void    GetInfo(Info* i) const = 0;
     virtual void*   Alloc(UPInt size, UPInt align) = 0;
     virtual bool    Free(void* ptr, UPInt size, UPInt align) = 0;

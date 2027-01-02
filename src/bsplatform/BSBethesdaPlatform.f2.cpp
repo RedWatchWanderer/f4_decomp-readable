@@ -59,11 +59,7 @@ class BSModsManager;
 class BSCreationClubManager;
 class BSCoreServicesManager;
 
-class BSTerminatedCallback
-{
-public:
-    virtual void UnknownVirtual0();
-};
+class BSTerminatedCallback;
 
 enum EnvironmentType { ENV_UNKNOWN };
 

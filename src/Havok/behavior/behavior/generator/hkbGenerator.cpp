@@ -48,7 +48,7 @@ struct hkbGenerator
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -77,7 +77,7 @@ void* hkbGenerator_updateSync(hkbGenerator* apArg1)
     if (apArg1->m_syncInfo == 0)
     {
         Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* memory = result->m58->blockAlloc(0xa8);
+        void* memory = result->m_heap->blockAlloc(0xa8);
         void* value4 = memory;
         if (memory != 0)
         {

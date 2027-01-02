@@ -480,10 +480,10 @@ struct Object2
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* m_sessionId_m_dynamicBuffer__Myfirst; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_sessionId_m_dynamicBuffer__Myend; // +0x10
+    void* m_sessionId_m_length; // +0x18
     unsigned char m20; // +0x20
     uint8_t pad21[0x7cf];
     void* m7f0; // +0x7f0
@@ -498,12 +498,12 @@ void bnet_InternalUser_SetSessionToken_bnet_Session_Token(Object* apArg1, Object
     sub->m18 = 0;
     (&sub->m20)[0] = 0;
     sub->m8 = sub->m0;
-    void* value2 = apArg2->m0;
-    if (apArg2->m10 == apArg2->m0)
+    void* value2 = apArg2->m_sessionId_m_dynamicBuffer__Myfirst;
+    if (apArg2->m_sessionId_m_dynamicBuffer__Myend == apArg2->m_sessionId_m_dynamicBuffer__Myfirst)
     {
         value2 = &apArg2->m20;
     }
-    bnet_impl_detail_FixedString_Append_2000_uint64(sub, value2, apArg2->m18);
+    bnet_impl_detail_FixedString_Append_2000_uint64(sub, value2, apArg2->m_sessionId_m_length);
     sub->m7f0 = apArg2->m7f0;
     sub->m7f8 = apArg2->m7f8;
 }

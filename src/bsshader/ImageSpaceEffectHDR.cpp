@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceTexture.h"
 
@@ -21,14 +21,14 @@ struct ImageSpaceEffectHDR {
     void* vtable;
     uint8_t bIsActive;
     uint8_t unk09[0x37];
-    uint8_t unk40[0x10];
+    uint8_t pTextures[0x10];
 };
 
 extern "C" ImageSpaceEffectHDR* ImageSpaceEffectHDR_ctor(ImageSpaceEffectHDR* self)
 {
     ImageSpaceEffect_ctor(self);
     self->vtable = &ImageSpaceEffectHDR_vftable;
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&self->unk40, 3);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&self->pTextures, 3);
     self->bIsActive = (bHDRinCS_uValue_str == 0) ? 1 : 0;
     return self;
 }
@@ -135,7 +135,7 @@ extern const float fDownSample1024[];
 extern const float fDownSample1024NoFiltering[];
 
 static inline ShaderPass* NewShaderPass() {
-    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -348,7 +348,7 @@ void* ImageSpaceEffectHDR_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectHDR_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

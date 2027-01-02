@@ -3,7 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include "types/TESShout.h"
@@ -33,12 +33,6 @@ union SpellSlot {
     return new SpellSlot[count];
   }
   static T *Cast(TESForm *form) { return dynamic_cast<T *>(form); }
-  static void *operator new[](size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete[](void *memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
-  }
 };
 
 template<class T>

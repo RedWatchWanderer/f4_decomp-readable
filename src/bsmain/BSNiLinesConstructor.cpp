@@ -7,6 +7,7 @@
 #include "types/BSNiLinesConstructor.h"
 #include "types/NiNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141d03510  bsmain/BSNiLinesConstructor.cpp:25
 namespace ns_BSNiLinesConstructor_ctor {
@@ -45,7 +46,7 @@ public:
 };
 
 void* MemoryManager::AllocateChecked(size_t size) {
-    return ::MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new[](size);
 }
 
 static inline NiColorA* InitColors(NiColorA* colors) {

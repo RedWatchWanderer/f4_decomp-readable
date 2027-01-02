@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include <cmath>
 #include "shared/NiBinaryStream.h"
@@ -21,7 +21,7 @@ struct NiStream
 };
 
 static inline void* HeapAlloc(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new[](size);
 }
 
 struct NiColorA

@@ -52,6 +52,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140314140  bsmain/BSModelDB.h:365
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -1427,13 +1428,19 @@ void TESFurniture_SetCanSleepOn(uint32_t* fields, bool enabled) {
 
 // @f4 0x140316d00  shared/tesforms/objects/TESFurniture.cpp:800
 namespace ns_TESFurniture_SetupSpecial {
+struct BGSDefaultObjectManager
+{
+    char pad0[0x708];
+    uint64_t pObjectArray_221; // +0x708
+};
+
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 void TESFurniture_SetupSpecial(int64_t self)
 
 {
   int64_t instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  bool bval = (reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
+  bool bval = (reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(reinterpret_cast<BGSDefaultObjectManager*>(instance)->pObjectArray_221), nullptr));
   if (bval) {
     ((fields::TESFurniture *)self)->iFurnFlags |= 0x20000000;
     return;
@@ -1608,23 +1615,23 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint32_t TESFurniture_lambda_cfdfa0f9_operator_call(uint64_t self, uint64_t arMarker)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arMarker + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t actorMustHaveKeyword = *reinterpret_cast<const uint64_t*>(arMarker + 0x10);
+    const uint64_t uitempint = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint32_t*>(value2) = static_cast<uint32_t>(value1);
-    if (static_cast<uint32_t>(value1) != 0) {
+    *reinterpret_cast<uint32_t*>(uitempint) = static_cast<uint32_t>(actorMustHaveKeyword);
+    if (static_cast<uint32_t>(actorMustHaveKeyword) != 0) {
         if (value3 != 0) {
             const uint64_t callResult1 = TESForm_GetFile(value3, (static_cast<uint32_t>(arMarker) | 0xffffffffu));
-            TESForm_AddCompileIndex(value2, callResult1);
-            const uint64_t callResult3 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(value2));
+            TESForm_AddCompileIndex(uitempint, callResult1);
+            const uint64_t callResult3 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(uitempint));
             const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSKeyword_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(arMarker + 0x10) = callResult4;
             return 1;
         }
-        *reinterpret_cast<uint64_t*>(arMarker + 0x10) = value1;
+        *reinterpret_cast<uint64_t*>(arMarker + 0x10) = actorMustHaveKeyword;
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arMarker + 0x10) = value1;
+    *reinterpret_cast<uint64_t*>(arMarker + 0x10) = actorMustHaveKeyword;
     return 1;
 }
 
@@ -3298,7 +3305,7 @@ BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* BSTScatterTableEntry_TES
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3328,7 +3335,7 @@ ConcreteFormFactory<TESFurniture, 42>* ConcreteBoundObjectFormFactory_TESFurnitu
 {
     object->ConcreteFormFactory<TESFurniture, 42>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3355,7 +3362,7 @@ FurnitureFormFactory* ConcreteFormFactory_TESFurniture_42_scalar_deleting_dtor(F
     IFormFactory_dtor(factory);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -3385,7 +3392,7 @@ ConcreteFormFactory<TESFurniture, 42>* ConcreteObjectFormFactory_TESFurniture_42
 {
     object->ConcreteFormFactory<TESFurniture, 42>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3401,7 +3408,7 @@ ManagedObject* BSFurnitureMarker_scalar_deleting_dtor(ManagedObject* object, uin
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3418,7 +3425,7 @@ void* ServeJailTimeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3435,7 +3442,7 @@ void* TESFurniture_scalar_deleting_dtor(void* object, uint32_t flags)
     TESFurniture_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3687,7 +3694,7 @@ TESFurniture* ConcreteFormFactory<TESFurniture, static_cast<ENUM_FORM_ID>(42)>::
     const int initialized = 2;
 
     const size_t formSize = 0x1a0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESFurniture_ctor(storage);
     }
@@ -4512,10 +4519,6 @@ void* BGSMod_Property_Bridge_Entry_QDisplayNameGS(BGSMod_Property_Bridge_TESFurn
 
 // @f4 0x14031a140  shared/tesforms/objects/BGSMod_Bridge.h:287
 namespace ns_BGSMod_Property_Bridge_Entry_QDisplayScale {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0x8.  src: reasoned name
 struct Part {

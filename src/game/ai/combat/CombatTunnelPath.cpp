@@ -13,7 +13,7 @@
 #include "TESForm.h"
 #include <type_traits>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/CombatBlackboardMemberBase.h"
@@ -1582,7 +1582,7 @@ void* AutoRegisterCombatObject_CombatTunnelPathController_scalar_deleting_dtor(P
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1600,7 +1600,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1617,7 +1617,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPathController(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1641,7 +1641,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatTunnelPathController_Scal
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1656,7 +1656,7 @@ void* CombatBlackboardKey_AITimer_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1671,7 +1671,7 @@ void* CombatBlackboardMember_scalar_deleting_dtor_AITimer(void* apArg1, int apAr
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1697,7 +1697,7 @@ CombatPathController* CombatPathController_scalar_deleting_dtor(CombatPathContro
     }
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1712,7 +1712,7 @@ void* CombatTunnelPathController_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatTunnelPathController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1819,8 +1819,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);  // sizeof(CombatTunnelPathController)
-    return memory ? new (memory) CombatTunnelPathController : 0;
+    return new CombatTunnelPathController;
 }
 }   // namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Create
 

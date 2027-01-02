@@ -37,7 +37,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiBlendInterpolator.h"
 #include "layout/NiPointer_NiInterpolator.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c29d10  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:831
 void NiInterpolator_LinkObject();
@@ -200,7 +200,7 @@ NiBlendInterpolator::~NiBlendInterpolator()
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
     NiInterpolator_dtor(this);
 }
@@ -908,9 +908,9 @@ void NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t kStr
             }
         }
     }
-    const uint64_t value661 = reinterpret_cast<const uint64_t&>(pNiStream->m_pkIstr);
-    const uint64_t callResult891 = reinterpret_cast<NiBinaryStream*>(value661)->DoRead(self + 0x8, 4);
-    *reinterpret_cast<uint64_t*>(value661 + 0x8) = (*reinterpret_cast<const uint64_t*>(value661 + 0x8) + callResult891);
+    const uint64_t istr = reinterpret_cast<const uint64_t&>(pNiStream->m_pkIstr);
+    const uint64_t callResult891 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self + 0x8, 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult891);
     const uint64_t value1061 = reinterpret_cast<const uint64_t&>(pNiStream->m_pkIstr);
     const uint64_t callResult1191 = reinterpret_cast<DispatchInterface_77*>(value1061)->DoRead(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value1061 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1061 + 0x8) + callResult1191);
@@ -984,9 +984,9 @@ public:
 void NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
 {
     reinterpret_cast<NiStream*>(kStream)->SaveLinkID(*reinterpret_cast<const uint64_t*>(self));
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value4)->DoWrite(self + 0x8, 4);
-    *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult2);
+    const uint64_t ostr = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self + 0x8, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult2);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_56*>(value8)->DoWrite(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
@@ -1408,7 +1408,7 @@ void* NiBlendInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBlendInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

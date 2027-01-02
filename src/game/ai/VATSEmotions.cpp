@@ -13,7 +13,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
@@ -339,7 +339,7 @@ extern uint8_t BSTEventSink_VATSEvents_ModeChange_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_VATSEvents_ModeChange_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -370,7 +370,7 @@ void* BSTEventSink<VATSCommand>::BSTEventSink_VATSCommand_scalar_deleting_dtor(u
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -384,7 +384,7 @@ extern uint8_t BSTEventSink_VATSCommand_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* VATSFaceEmotionManager_scalar_deleting_dtor(void** self, uint32_t flags) {

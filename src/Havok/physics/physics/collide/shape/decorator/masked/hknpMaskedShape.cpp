@@ -19,6 +19,12 @@
 
 // @f4 0x141e14310  Havok/physics/physics/collide/shape/decorator/masked/hknpMaskedShape.cpp:18
 namespace ns_hknpMaskedShape_ctor_hknpShape {
+struct hknpMaskedShape
+{
+    char pad0[0x30];
+    uint64_t m_coreShape; // +0x30
+};
+
 typedef uint64_t code_t(...);
 
 
@@ -52,7 +58,7 @@ uint64_t * hknpMaskedShape_ctor_hknpShape(uint64_t * __restrict self)
   int64_t l2 = self[6];
   HkAddReference((void *)l2);
   *(uint8_t *)(0x12 + (int64_t)self) = 0;
-  auto t1 = *(self + 6);
+  auto t1 = reinterpret_cast<hknpMaskedShape*>(self)->m_coreShape;
   uint64_t u3 = (**(code_t **)(*(int64_t *)self[6] + 0x98))(t1);
   *(self + 10) = (uint64_t)(self);
   *(uint32_t *)(self + 7) = 0;
@@ -378,11 +384,7 @@ public:
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
 };
 
-class hkAabb {
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
+class hkAabb;
 
 
 template <typename T>
@@ -496,17 +498,7 @@ struct hknpShapeQueryInfo {
     }
 };
 
-struct hknpCollisionQuery {
-    uint64_t m_filter;
-    uint64_t m_word1;
-    uint64_t m_filterData_m_userData;
-    uint8_t m_levelOfDetail;
-    uint8_t m_flagsAndPad[7];
-};
-
-struct hknpAabbQuery : public hknpCollisionQuery {
-    hkAabb m_aabb;
-};
+struct hknpAabbQuery;
 
 class hknpDecoratorShape : public hknpShape {
 public:
@@ -662,17 +654,7 @@ struct hknpShapeQueryInfo {
     }
 };
 
-struct hknpCollisionQuery {
-    uint64_t m_filter;
-    uint64_t m_word1;
-    uint64_t m_filterData_m_userData;
-    uint8_t m_levelOfDetail;
-    uint8_t m_flagsAndPad[7];
-};
-
-struct hknpAabbQuery : public hknpCollisionQuery {
-    hkAabb m_aabb;
-};
+struct hknpAabbQuery;
 
 class hknpDecoratorShape : public hknpShape {
 public:
@@ -814,9 +796,7 @@ hknpShapeSignals* hknpMaskedShape::getMutationSignals()
 namespace ns_hknpMaskedShape_buildSurfaceGeometry {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct BuildSurfaceGeometryConfig {
-    uint8_t unknown000[0x18];
-};
+struct BuildSurfaceGeometryConfig;
 
 struct hkGeometry {
     uint64_t unknown000;

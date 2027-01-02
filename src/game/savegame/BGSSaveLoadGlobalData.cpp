@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/DatabaseHandles.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
@@ -40,6 +41,7 @@
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
 #include "types/BGSSaveLoadGlobalData.h"
+#include "types/TES.h"
 #include "types/TES.h"
 
 // @f4 0x140ce4470  bsmain/BSQueuedResourceCollection.h:216
@@ -1225,19 +1227,12 @@ public:
     unsigned transformFlags;
     Position position;
 };
-struct TES {
-    char state[0x48];
-    int iCurrentGridX, iCurrentGridY;
-    char gridState[8];
-    void* pInteriorCell;
-};
 struct SaveGameManager { char state[0x360]; unsigned flags; };
 struct CellEvent { unsigned playerHandle, cellId, flags; };
 struct BGSPlayerMusicChanger {
     virtual void Destroy();
     virtual void ProcessEvent(CellEvent* event, unsigned flags);
 };
-struct BGSLoadGameBuffer;
 struct DataHandler;
 struct LocationManager;
 extern TES* tes;
@@ -2347,7 +2342,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESGlobal_bool(void** self, uint32_t flags) {

@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
 #include <intrin.h>
@@ -127,7 +127,7 @@ void ReleaseInternalHandleData()
             if (pInstanceData != nullptr)
             {
                 NMFM_InternalInstanceData_dtor(pInstanceData);
-                MemoryManager::Instance().Deallocate(pInstanceData, false);
+                operator delete(pInstanceData);
             }
         }
         else

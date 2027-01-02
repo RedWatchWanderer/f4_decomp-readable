@@ -8,7 +8,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/BSGFxFunctionBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14210cf40  bsmenu/components/BSGFxDisplayObject.cpp:34
 namespace ns_BSGFxDisplayObject_DisplayObjectInit_ctor {
@@ -364,6 +364,17 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor_DisplayObjectInit(BSGFxDisplayObject
 // @f4 0x14210d4d0  bsmenu/components/BSGFxDisplayObject.cpp:155
 // src: PC_PDB_2019 0x14210d4d0 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+namespace GFx
+{
+struct Value
+{
+    uint64_t pObjectInterface; // +0x0
+};
+}
+}
+
 bool Scaleform_GFx_Value_ObjectInterface_AttachMovie(uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, int32_t, uint8_t*);
 bool Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(uint8_t*, uint8_t*, uint8_t*);
 uint8_t* BSFixedStringCS_QString(uint8_t*);
@@ -374,11 +385,11 @@ uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, u
     uint64_t t3;
     uint64_t t4;
     bool setDisplayInfo;
-    *(uint64_t*)(a0) = (uint64_t)0;
+    reinterpret_cast<Scaleform::GFx::Value*>(a0)->pObjectInterface = (uint64_t)0;
     *(uint32_t*)(a0 + 0x8) = 0;
     uint8_t* string = BSFixedStringCS_QString((a2 + 0xe8));
     uint8_t* string2 = BSFixedStringCS_QString((a2 + 0xe0));
-    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)*(uint64_t*)(a1), (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, string, (int32_t)*(uint32_t*)(a2 + 0xf0), a2 + 0xf8);
+    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)reinterpret_cast<Scaleform::GFx::Value*>(a1)->pObjectInterface, (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, string, (int32_t)*(uint32_t*)(a2 + 0xf0), a2 + 0xf8);
     uint16_t t2 = *(uint16_t*)(a2 + 0xd4);
     if ((uint16_t)0x0 != (uint16_t)(t2 & (uint16_t)0xfff)) {
         t3 = *(uint64_t*)(a0 + 0x10);
@@ -1010,7 +1021,7 @@ void* BSGFxDisplayObject::Destroy(unsigned int flags)
     value.Reset();
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }

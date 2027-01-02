@@ -15,7 +15,7 @@
 #include "NiPoint3.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407d1020  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -64,7 +64,7 @@ struct NiRefObject;
 struct BGSAutoWater
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char MultiBoundsA; // +0x8
     uint8_t pad9[0x17];
     NiAVObject* spDefaultCellWaterObject; // +0x20
     NiRefObject* spDefaultCellWaterRipplesObject; // +0x28
@@ -125,7 +125,7 @@ void BGSAutoWater_dtor(BGSAutoWater* apArg1)
             oldDefaultCellWaterObject->DeleteThis();
         }
     }
-    BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(&apArg1->MultiBoundsA);
     BSTSingletonSDMBase_pinstanceS_BGSAutoWater = 0;
 }
 }   // namespace ns_BGSAutoWater_dtor
@@ -543,7 +543,7 @@ void BoundBuilder_dtor(BoundBuilder* self)
 // @f4 0x1407d2500
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSMultiBoundAABB_scalar_deleting_dtor(void** self, uint32_t flags) {

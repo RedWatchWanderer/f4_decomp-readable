@@ -376,11 +376,7 @@ public:
 };
 extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
-class CombatThreatMap
-{
-public:
-	bool CheckLocationForThreats(BSPointerHandle<Actor> ahActor, const NiPoint3& arLocation, float afRadius, float afTime) const throw();
-};
+class CombatThreatMap;
 extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 class AITimer
@@ -2541,51 +2537,6 @@ public:
 
 class CombatCoverSearch;
 
-class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {
-public:
-    NiPointer<CombatCoverSearch> spCoverSearch;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetGoalHeuristic(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
-
-
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? 1536.0f
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
-
-
-
 class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy {
 public:
     uint64_t aAttackFields[18];
@@ -2609,22 +2560,7 @@ struct CombatDirectionalSearchData {
     uint32_t uiGoalIndex;
 };
 
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicy {
-public:
-    uint64_t aStdFields[4];
-    NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
 
-    bool IsGoal(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatChargingSearchData : public CombatDirectionalSearchData {};
-class CombatFlankingSearchData : public CombatDirectionalSearchData {};
-
-
-class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLocation {
-public:
-    NiPointer<CombatFlankingSearchData> spSearchData;
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <time.h>
 #include <windows.h>
 #include "BSTArray.h"
@@ -79,7 +80,7 @@ BSLog::BSLog(const char* asLogName, const char* asLogSubdir, bool abAddTimestamp
 {
     if (auiBufferSize)
     {
-        pBuffer = static_cast<char*>(MemoryManager::Instance().Allocate(auiBufferSize, 0, false));
+        pBuffer = static_cast<char*>(operator new[](auiBufferSize));
         pWritePos = pBuffer;
     }
     MakeLogPath(asLogSubdir, sLogPath);

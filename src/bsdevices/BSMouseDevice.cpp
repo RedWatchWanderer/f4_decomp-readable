@@ -1,7 +1,7 @@
 // Functions of bsdevices/BSMouseDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b32360  bsdevices/BSMouseDevice.cpp:19
 extern char BSTScatterTableKernel_deadbeef_BSInputDevice;
@@ -86,7 +86,7 @@ Obj* BSMouseDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

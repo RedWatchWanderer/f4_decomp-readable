@@ -104,7 +104,7 @@ struct hknpExternMeshShape
     ~hknpExternMeshShape();
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    unsigned char m30; // +0x30
+    unsigned char m_edgeWeldingMap; // +0x30
     uint8_t pad31[0x2f];
     hknpExternMeshShapeGeometry* m_geometry; // +0x60
     hknpExternMeshShapeData* m_boundingVolumeData; // +0x68
@@ -159,7 +159,7 @@ hknpExternMeshShape::~hknpExternMeshShape()
         HkRemoveReference(this->m_boundingVolumeData);
         this->m_boundingVolumeData = 0;
     }
-    hknpSparseCompactMap_unsigned_short_dtor(&this->m30);
+    hknpSparseCompactMap_unsigned_short_dtor(&this->m_edgeWeldingMap);
     hknpShape_dtor(this);
 }
 }   // namespace ns_hknpExternMeshShape_dtor

@@ -20,6 +20,12 @@
 
 // @f4 0x1419e0750  Havok/physics/internal/dynamics/solver/scheduler/hknpSolverScheduler.cpp:491
 namespace ns_hknpSolverSchedulerTask_process {
+struct hknpSolverStepInfo
+{
+    char pad0[0x10];
+    __int64 m_simulationContext; // +0x10
+};
+
 typedef __int64 (*Callback)(int);
 extern __int64 imp_TlsGetValue;
 extern int hkMonitorStream_m_instance;
@@ -50,7 +56,7 @@ void hknpSolverSchedulerTask_process(__int64 obj)
         }
     }
     __int64 ptr5 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
-    hknpSolverScheduler_executeTask((__int64)(int)value * 992 + (*(__int64*)(ptr5 + 0x10) + 16), ptr5, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_subStep, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_microStep, (int)value, obj + 24);
+    hknpSolverScheduler_executeTask((__int64)(int)value * 992 + (reinterpret_cast<hknpSolverStepInfo*>(ptr5)->m_simulationContext + 16), ptr5, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_subStep, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_microStep, (int)value, obj + 24);
     __int64 ptr6 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
     unsigned int oldMicroStep = ((fields::hknpSolverSchedulerTask *)obj)->m_microStep;
     __int64 result = (unsigned int)*(int*)((char*)*(__int64*)(ptr6 + 0x28) + 0xbc) - 1;

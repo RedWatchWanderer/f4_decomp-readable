@@ -380,9 +380,6 @@ class hknpVehicleRayCastWheelCollide : public hknpVehicleWheelCollide
 public:
 	virtual void castSingleWheel(hknpVehicleInstance::WheelInfo const & wheelInfo, hknpWorld * const world, hknpCollisionQueryCollector * collector) const;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
 	hkArray<unsigned int,hkContainerHeapAllocator> m_words;
@@ -430,19 +427,6 @@ public:
 	struct PropertyBuffer;
 	struct ScheduledBodyChange;
 	enum ScheduledBodyFlagsEnum {};
-	struct PropertyBuffer
-	{
-		int m_bufferSize;
-		int m_propertySize;
-		hkBitField m_occupancy;
-		void* m_properties;
-	};
-	struct ScheduledBodyChange
-	{
-		hknpBodyId m_bodyId;
-		hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum,unsigned short> m_scheduledBodyFlags;
-		unsigned int m_pendingAddIndex;
-	};
 	hknpWorld* m_world;
 	hknpMotionManager* m_motionManager;
 	hkArray<hknpBody,hkContainerHeapAllocator> m_bodies;
@@ -484,10 +468,6 @@ class hknpMotionManager
 {
 public:
 	struct CellData;
-	struct CellData
-	{
-		hkArray<hknpMotionId,hkContainerHeapAllocator> m_solverIdToMotionId;
-	};
 	hknpBodyManager* m_bodyManager;
 	hkArray<hknpMotion,hkContainerHeapAllocator> m_motions;
 	hkBool m_motionBufferIsUserOwned;
@@ -1787,20 +1767,6 @@ struct hknpBody {
   unsigned char m_qualityAndMotionProperties[22];
   hkUlong m_userData;
 };
-struct hknpMotion {
-  void getPointVelocity(const hkVector4f &, hkVector4f &) const;
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkUint16 m_inverseInertia[4];
-  hknpBodyId m_firstAttachedBodyId;
-  unsigned m_solverId;
-  hkUint16 m_linearVelocityCage[3], m_integrationFactor, m_motionPropertiesId;
-  hkUint16 m_maxLinearAccelerationDistancePerStep,
-      m_maxRotationToPreventTunneling;
-  unsigned char m_cellIndex, m_spaceSplitterWeight;
-  hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
-      m_previousStepAngularVelocity;
-};
 struct hknpMaterialLibrary {
   char m_signals[40];
   hkArray<hknpMaterial> m_entries;
@@ -2042,7 +2008,7 @@ struct BoneRecord
     uint8_t unk00[0x40];
     __m128 unk40;
     uint8_t unk50[0x10];
-    __m128 unk60;
+    __m128 m_suspensionDirectionWs;
     uint8_t unk70[0x50];
 };
 
@@ -2079,7 +2045,7 @@ void hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit(void* unused, I
     __m128 zero = _mm_setzero_ps();
     __m128i bits = _mm_insert_epi16(_mm_castps_si128(zero), 0x8000, 1);
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(bits, 0));
-    __m128 negated = _mm_xor_ps(signMask, bone->unk60);
+    __m128 negated = _mm_xor_ps(signMask, bone->m_suspensionDirectionWs);
     __m128 swapped = _mm_unpackhi_ps(negated, (&out->m_contactPoint_m_separatingNormal)[0]);
     out->m_contactPoint_m_separatingNormal = _mm_shuffle_ps(negated, swapped, 0xC4);
 

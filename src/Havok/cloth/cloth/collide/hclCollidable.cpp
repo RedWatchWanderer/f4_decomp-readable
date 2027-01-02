@@ -136,7 +136,7 @@ struct hclCollidable
     void* m0;
     unsigned int m_memSizeAndRefCount;
     uint8_t padc[0x4];
-    unsigned char m10;
+    unsigned char m_name;
     uint8_t pad11[0xf];
     __m128 m_transform_m_rotation_m_col0;
     __m128 m_transform_m_rotation_m_col1;
@@ -192,7 +192,7 @@ void* hclCollidable_ctor(hclCollidable* apArg1, Object2* other)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclCollidable_vftable;
-    hkStringPtr_ctor(&apArg1->m10);
+    hkStringPtr_ctor(&apArg1->m_name);
     void* handle = other->m_shape;
     apArg1->m_shape = handle;
     HkAddReference(handle);
@@ -202,7 +202,7 @@ void* hclCollidable_ctor(hclCollidable* apArg1, Object2* other)
     apArg1->m_transform_m_translation = other->m_transform_m_translation;
     apArg1->m_linearVelocity = other->m_linearVelocity;
     apArg1->m_angularVelocity = other->m_angularVelocity;
-    hkStringPtr_operator_assign(&apArg1->m10, &other->m10);
+    hkStringPtr_operator_assign(&apArg1->m_name, &other->m10);
     apArg1->m_pinchDetectionEnabled = other->m_pinchDetectionEnabled;
     apArg1->m_pinchDetectionPriority = other->m_pinchDetectionPriority;
     apArg1->m_pinchDetectionRadius = other->m_pinchDetectionRadius;

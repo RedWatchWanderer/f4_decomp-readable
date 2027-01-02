@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 
 // @f4 0x14284d1a0  bsshader/DrawWorld.cpp:346
@@ -33,7 +34,6 @@ public:
         return *this;
     }
     T* operator->() const { return pObject; }
-    void* operator new[](size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     T* pObject;
 };
@@ -48,7 +48,6 @@ class BSShaderAccumulator : public NiRefObject
 {
 public:
     BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeMode);
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     unsigned char pad_0010[0xb0 - 0x10];
     bool bByteB0;
@@ -62,7 +61,6 @@ class BSPortalGraphEntry
 {
 public:
     BSPortalGraphEntry();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     unsigned char pad_0000[0x148];
 };
@@ -71,7 +69,6 @@ class BSGeometryListCullingProcess
 {
 public:
     BSGeometryListCullingProcess(NiVisibleArray* apVisibleSet);
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     unsigned char pad_0000[0x11c];
     bool m_bCameraRelatedUpdates;

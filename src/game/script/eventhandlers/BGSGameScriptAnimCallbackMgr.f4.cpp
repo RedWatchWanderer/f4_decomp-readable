@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <functional>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
@@ -1389,7 +1390,6 @@ namespace Internal {
 
 class LatentAnimationCallback : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     LatentAnimationCallback() : uiRemainingEvents(0), uiStackID(0) {}
@@ -1402,7 +1402,6 @@ public:
 
 class AnimationEventCallback : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     AnimationEventCallback(unsigned int auiSenderFormID, const BSFixedString& asEventName)
@@ -1745,7 +1744,7 @@ void AnimationCallbacks::AddLatent(
     BSTScatterTableBase<CallbackTableTraits>* pMap = &kCallbackList;
     if (!pMap->GetAt(asEventName, klist) || !klist) {
         MemoryContextTracker tracker(0x12);
-        CallbackList* pMem = static_cast<CallbackList*>(MemoryManager::Instance().Allocate(sizeof(CallbackList), 0, false));
+        CallbackList* pMem = static_cast<CallbackList*>(operator new(sizeof(CallbackList)));
         CallbackList* pNew = pMem ? new (pMem) CallbackList(uiFormID, asEventName) : 0;
         klist = pNew;
         pMap->Insert(asEventName, klist);
@@ -2043,7 +2042,7 @@ void AnimationCallbacks::AddEvent(
     BSTScatterTableBase<CallbackTableTraits>* pMap = &kCallbackList;
     if (!pMap->GetAt(asEventName, klist) || !klist) {
         MemoryContextTracker tracker(0x12);
-        CallbackList* pMem = static_cast<CallbackList*>(MemoryManager::Instance().Allocate(sizeof(CallbackList), 0, false));
+        CallbackList* pMem = static_cast<CallbackList*>(operator new(sizeof(CallbackList)));
         CallbackList* pNew = pMem ? new (pMem) CallbackList(uiFormID, asEventName) : 0;
         klist = pNew;
         pMap->Insert(asEventName, klist);
@@ -2972,8 +2971,6 @@ class AnimationEventCallback;
 
 class CallbackList : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     CallbackList(unsigned int auiSenderFormID) : uiSenderFormID(auiSenderFormID) {}
     bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arDataValid);
@@ -3117,12 +3114,6 @@ public:
         BSTSmartPointerIntrusiveRefCount<BSScript::IVirtualMachine>::Release(pVM.pPtr);
     }
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
-    static void operator delete(void* apMemory) {
-        MemoryManager::Instance().Deallocate(apMemory, false);
-    }
 
     uint32_t uiRefCount;
     uint32_t uiRemainingEvents;
@@ -3656,7 +3647,7 @@ void UpdateTarget::UpdateResourceState(const BSTSmartPointer_BSScript_Object& ap
     BSScript::Object* resource = functor.spTargetObj;
     if (resource && BSScript_Object_DecRef(resource) == 0) {
         BSScript_Object_dtor(resource);
-        MemoryManager::Instance().Deallocate(resource, false);
+        ourFree(resource);
     }
     BSTObjectArena_dtor_GameScript(&functor);
     memoryContext.Restore();
@@ -3906,17 +3897,6 @@ struct GetEventSourcePointersFunctor {
 }
 
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual bool NotifyAnimationGraphImpl(const BSFixedString& aEventName);
-    virtual void EventSuccessfullyProcessed();
-    virtual void ModifyInitialAnimationStateImpl(bool abUnk);
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
-};
-
-
-
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
     static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
@@ -4142,8 +4122,6 @@ namespace Internal {
 
 class AnimationCallbacks : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     AnimationCallbacks() : uiFormID(0) {}
     virtual ~AnimationCallbacks();
@@ -4972,8 +4950,6 @@ namespace Internal {
 
 class AnimationCallbacks : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     AnimationCallbacks(unsigned int auiFormID, BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*>& arSources) : uiFormID(auiFormID)
     {
@@ -5111,7 +5087,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -5632,7 +5608,6 @@ public:
 
 class AnimationEventCallback : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     AnimationEventCallback(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apObject, unsigned int auiSenderFormID, const BSFixedString& asEventName)

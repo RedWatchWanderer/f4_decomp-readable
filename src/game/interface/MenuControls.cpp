@@ -1,7 +1,7 @@
 // Functions of game/interface/MenuControls in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <functional>
 #include <memory>
@@ -48,6 +48,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "fields/PipboyManager.h"
+#include "types/UI.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BGSAppPausedEvent;
@@ -264,7 +266,7 @@ void MenuControls_ForcePauseGame(__int64 self)
     __int64 v1005;
     __int64 faderMenu;
     __int64 v1019;
-    unsigned char bSFixedString;
+    unsigned char menuOpen;
     __int64 v1034;
     __int64 v1035;
     unsigned int v1036;
@@ -292,8 +294,8 @@ void MenuControls_ForcePauseGame(__int64 self)
     if ((unsigned int)*(int*)((char*)(v1005) + 480) <= (unsigned int)0) {
         faderMenu = InterfaceStrings_QFaderMenu();
         v1019 = v1005;
-        bSFixedString = UI_GetMenuOpen_BSFixedString(v1019, faderMenu);
-        if (bSFixedString == (unsigned char)0) {
+        menuOpen = UI_GetMenuOpen_BSFixedString(v1019, faderMenu);
+        if (menuOpen == (unsigned char)0) {
             v1034 = (unsigned int)0;
             v1035 = (__int64)IDEvent_vftable;
             *(int*)((char*)((__int64)&pauseEvent) + 8) = -1;
@@ -1720,7 +1722,7 @@ namespace ns_CameraZoomHandler_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct SharedHandler;
@@ -1832,7 +1834,7 @@ void* BSTEventSink<BlockPipboyOpeningEvent>::BSTEventSink_BlockPipboyOpeningEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1857,7 +1859,7 @@ void* DeleteBSTValueEventSinkOfBlockPipboyOpeningEvent(void* object, uint32_t fl
     }
     *static_cast<const void* const**>(object) = BSTEventSink_BlockPipboyOpeningEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1875,7 +1877,7 @@ void* DeleteEventSourceOfBGSAppPausedEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1890,7 +1892,7 @@ void* CameraZoomHandler_scalar_deleting_dtor(void* apArg1, int apArg2)
     CameraZoomHandler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1911,7 +1913,7 @@ void* BSInputEventUser::ClickHandler_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1932,7 +1934,7 @@ void* BSInputEventUser::DisconnectHandler_scalar_deleting_dtor(unsigned int flag
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1953,7 +1955,7 @@ void* BSInputEventUser::GFxConvertHandler_scalar_deleting_dtor(unsigned int flag
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1974,7 +1976,7 @@ void* BSInputEventUser::MenuOpenHandler_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2021,7 +2023,7 @@ void* PipboyHandler_scalar_deleting_dtor(PipboyHandler* apArg1, int apArg2)
     apArg1->m0 = BSInputEventUser_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2042,7 +2044,7 @@ void* BSInputEventUser::QuickSaveLoadHandler_scalar_deleting_dtor(unsigned int f
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2063,7 +2065,7 @@ void* BSInputEventUser::ScreenshotHandler_scalar_deleting_dtor(unsigned int flag
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2162,7 +2164,7 @@ namespace ns_GFxConvertHandler_HandleEvent_CharacterEvent {
 namespace Scaleform {
 namespace GFx {
 class Event {};
-class CharEvent : public Event {};
+class CharEvent;
 }
 }
 
@@ -3166,7 +3168,7 @@ struct InputEvent
 struct Type
 {
 	char pad00[0x140];
-	unsigned char u140;
+	unsigned char byTextEntryCount;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -3174,7 +3176,7 @@ extern Type* BSTSingletonSDMBase_pinstanceS_ControlMap;
 unsigned char GFxConvertHandler_ShouldHandleEvent(void*, InputEvent* apEvent)
 {
 	unsigned int u102 = apEvent->eEventType;
-	if (u102 != 3 || BSTSingletonSDMBase_pinstanceS_ControlMap->u140 <= 0)
+	if (u102 != 3 || BSTSingletonSDMBase_pinstanceS_ControlMap->byTextEntryCount <= 0)
 	{
 	if (u102 & 0xfffffffb)
 	{
@@ -3310,7 +3312,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     unsigned char pipboyActive;
     __int64 v1059;
     __int64 vATSMenu;
-    unsigned char bSFixedString;
+    unsigned char menuOpen;
     __int64 v1088;
     __int64 v1089;
     unsigned char cameraEquals;
@@ -3341,17 +3343,17 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
             validPipboyOpenEvent = PipboyHandler_IsValidPipboyOpenEvent(self, userEvent);
             if (validPipboyOpenEvent != (unsigned char)0) {
                 v1045 = *(__int64*)BSTSingletonSDMBase_pinstanceS_PipboyManager;
-                if (*(unsigned char*)((char*)(v1045) + 454) == (unsigned char)0) {
-                    if (*(unsigned char*)((char*)(v1045) + 455) == (unsigned char)0) {
+                if (reinterpret_cast<fields::PipboyManager*>(v1045)->bPipboyOpening == (unsigned char)0) {
+                    if (reinterpret_cast<fields::PipboyManager*>(v1045)->bPipboyClosing == (unsigned char)0) {
                         if (*(int*)((char*)(v1045) + 424) == 0) {
                             pipboyActive = (unsigned char)PipboyManager_QPipboyActive(v1045);
                             if (pipboyActive == (unsigned char)0) {
                                 v1059 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                                 vATSMenu = InterfaceStrings_QVATSMenu();
-                                bSFixedString = (unsigned char)UI_GetMenuOpen_BSFixedString(v1059, vATSMenu);
-                                if (bSFixedString == (unsigned char)0) {
+                                menuOpen = (unsigned char)UI_GetMenuOpen_BSFixedString(v1059, vATSMenu);
+                                if (menuOpen == (unsigned char)0) {
                                     v1088 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-                                    if ((unsigned int)*(int*)((char*)(v1088) + 480) <= (unsigned int)0) {
+                                    if ((unsigned int)reinterpret_cast<UI*>(v1088)->uiMenuMode <= (unsigned int)0) {
                                         v1089 = *(__int64*)BSTSingletonSDMBase_pinstanceS_PlayerCamera;
                                         cameraEquals = PlayerCamera_QCameraEquals(v1089, (int)(12));
                                         if (cameraEquals == (unsigned char)0) {
@@ -3381,7 +3383,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x1e0];
-    unsigned int m1e0; // +0x1e0
+    unsigned int uiMenuMode; // +0x1e0
 };
 
 struct InputEvent
@@ -3411,7 +3413,7 @@ void atexit_UserEvents_QQuicksave_QuicksaveStr();
 
 bool QuickSaveLoadHandler_ShouldHandleEvent(QuickSaveLoadHandler* apArg1, InputEvent* apEvent)
 {
-    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m1e0 <= 0)
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode <= 0)
     {
         if ((UserEvents_QQuicksave_local_static_guard & 1) == 0)
         {

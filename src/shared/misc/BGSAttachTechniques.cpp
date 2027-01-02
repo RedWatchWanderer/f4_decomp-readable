@@ -11,6 +11,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
@@ -695,9 +696,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
   ~BSTArray();
-  static void operator delete(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
 };
 
 namespace BSCRC32 {
@@ -1572,7 +1570,7 @@ void* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_scalar_deleting_dtor(v
     BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1606,7 +1604,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTAr
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1622,7 +1620,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSAttachTechniques(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1631,7 +1629,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSAttachTechniques(void* apArg1,
 // @f4 0x140174280
 namespace ns_NiPointer_NiAVObject_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_NiAVObject_scalar_deleting_dtor(layout::NiPointer_NiAVObject* self, uint32_t flags) {
@@ -1657,7 +1655,7 @@ void* BGSHavokGeometryAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1675,7 +1673,7 @@ void* BGSMultiTechniqueAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1693,7 +1691,7 @@ void* BGSNamedNodeAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1711,7 +1709,7 @@ void* BGSHavokGeometryAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1735,7 +1733,7 @@ BGSMultiTechniqueAttach::ActionPolicy* BGSMultiTechniqueAttach::ActionPolicy::BG
     this->ActionPolicy::~ActionPolicy();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1752,7 +1750,7 @@ void* BGSNamedNodeAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1782,7 +1780,7 @@ BGSAttachTechniquesUtil::AttachTechniquesFunctor* BGSAttachTechniquesUtil_Attach
     functor->BGSAttachTechniquesUtil::ProcessTechniquesFunctor::~ProcessTechniquesFunctor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(functor, false);
+        operator delete(functor);
     }
     return functor;
 }
@@ -1798,7 +1796,7 @@ void* BGSHavokGeometryAttach_scalar_deleting_dtor(void* object, uint32_t flags)
     BSAttachTechniques_BSAttachTechnique_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1823,7 +1821,7 @@ ExtraDataStub::ExtraDataStub(unsigned int mode)
     BSAttachTechniques_BSAttachTechnique_dtor(this);
 
     if (mode & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_BGSMultiTechniqueAttach_scalar_deleting_dtor
@@ -1838,7 +1836,7 @@ void* BGSNamedNodeAttach_scalar_deleting_dtor(void* object, uint32_t flags)
     BSAttachTechniques_BSAttachTechnique_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1854,7 +1852,7 @@ void* BGSParticleArrayAttach_scalar_deleting_dtor(void* object, uint32_t flags)
     BSAttachTechniques_BSAttachTechnique_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1870,7 +1868,7 @@ void* BSAttachTechniques_BSAttachTechnique_scalar_deleting_dtor(void* object, ui
     BSAttachTechniques_BSAttachTechnique_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1887,7 +1885,7 @@ void* BGSParticleArrayAttach_ClearEmitterPolicy_scalar_deleting_dtor(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1909,7 +1907,7 @@ CollectEmitterPolicy::BGSParticleArrayAttach* BGSParticleArrayAttach_CollectEmit
     BGSParticleArrayAttach_CollectEmitterPolicy_dtor(attachment);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(attachment, false);
+        operator delete(attachment);
     }
     return attachment;
 }
@@ -1926,7 +1924,7 @@ void* BGSHavokGeometryAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1944,7 +1942,7 @@ void* BGSMultiTechniqueAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1962,7 +1960,7 @@ void* BGSNamedNodeAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1980,7 +1978,7 @@ void* BGSAttachTechniquesUtil_DetachTechniquesFunctor_scalar_deleting_dtor(Polym
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2001,7 +1999,7 @@ EmitterPolicy* BGSParticleArrayAttach_EmitterPolicy_scalar_deleting_dtor(Emitter
     policy->dispatch = BGSParticleArrayAttach_EmitterPolicy_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(policy, false);
+        operator delete(policy);
     }
     return policy;
 }
@@ -2018,7 +2016,7 @@ void* BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_dtor(Poly
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2455,11 +2453,17 @@ namespace BSAttachTechniques { class BSAttachTechnique; }
 template void BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::NoOpFunctor(const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&);
 
 // @f4 0x140175620  shared/misc/BGSAttachTechniques.cpp:704
+struct RefAttachTechniqueInput
+{
+    char pad0[0x30];
+    uint64_t pHavokWorld; // +0x30
+};
+
 uint64_t bhkWorld_AddObjects(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint8_t, uint64_t);
 
 uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arData)
 {
-    const uint64_t havokWorld = *reinterpret_cast<const uint64_t*>(arData + 0x30);
+    const uint64_t havokWorld = reinterpret_cast<RefAttachTechniqueInput*>(arData)->pHavokWorld;
     if (havokWorld != 0) {
         const uint64_t attaching = *reinterpret_cast<const uint64_t*>(arData + 0x10);
         bhkWorld_AddObjects(havokWorld, attaching, 1, 0, *reinterpret_cast<const uint32_t*>(arData + 0x38), 0, 0);
@@ -2471,7 +2475,7 @@ uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arDa
 // @f4 0x140175660  shared/misc/BGSAttachTechniques.cpp:1084
 namespace ns_BGSMultiTechniqueAttach_AttachPolicy_Process {
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct OwnerInfo;
@@ -3083,7 +3087,7 @@ void BGSMultiTechniqueAttach::Shutdown()
             }
         }
         void* pMemory = table.pTable;
-        MemoryManager::Instance().Deallocate(pMemory, false);
+        ourFree(pMemory);
         table.uiSize = 0;
         table.pTable = 0;
     }

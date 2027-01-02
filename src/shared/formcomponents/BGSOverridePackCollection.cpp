@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "types/BGSListForm.h"
@@ -547,7 +547,7 @@ BGSOverridePackCollection* BGSOverridePackCollection::BGSOverridePackCollection_
     vtable = &BaseFormComponent_vftable;
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

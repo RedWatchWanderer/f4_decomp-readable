@@ -298,12 +298,7 @@ class MsgFormat;
 class FmtResource
 {
 public:
-    struct TAttrs
-    {
-        TAttrs() : Num(0), Attrs(NULL) {}
-        unsigned Num;
-        UPInt*   Attrs;
-    };
+    struct TAttrs;
     virtual ~FmtResource();
     virtual unsigned Reflect(const TAttrs*& attrs) const;
 };
@@ -369,9 +364,7 @@ private:
 class FormatterFactory
 {
 };
-class LocaleProvider : public FormatterFactory
-{
-};
+class LocaleProvider;
 
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.h:36,597-600 (FmtInfo primary and unsigned int specialization)
 template <typename T> struct FmtInfo;
@@ -844,12 +837,6 @@ public:
             : Flags(flags)
             , Name(name)
         {}
-
-        struct HashFunctor
-        {
-            UPInt operator()(const DynAttrsKey& key) const
-            { return key.Name.GetHash(); }
-        };
 
         const ASString& GetName() const { return Name; }
 

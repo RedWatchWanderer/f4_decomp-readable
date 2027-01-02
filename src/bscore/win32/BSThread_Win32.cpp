@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/CriticalSection.h"
 #include "types/BSCriticalSection.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b15970  bscore/win32/BSThread_Win32.cpp:56
 // Does nothing (an empty override or callback).
@@ -51,7 +51,7 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 
 struct BSThread {
     void* vtable;
-    uint8_t unk08[0x28];
+    uint8_t CriticalSection[0x28];
     void* m_ThreadHandle;
     uint8_t unk38[0x10];
     uint8_t bThreadIsActive;
@@ -62,12 +62,12 @@ extern "C" void BSThread_dtor(BSThread* self)
     self->vtable = &BSThread_vftable;
     if (self->m_ThreadHandle != nullptr) {
         self->bThreadIsActive = 0;
-        EnterCriticalSection(&self->unk08);
+        EnterCriticalSection(&self->CriticalSection);
         CloseHandle(self->m_ThreadHandle);
         self->m_ThreadHandle = nullptr;
-        LeaveCriticalSection(&self->unk08);
+        LeaveCriticalSection(&self->CriticalSection);
     }
-    DeleteCriticalSection(&self->unk08);
+    DeleteCriticalSection(&self->CriticalSection);
 }
 }   // namespace ns_BSThread_dtor
 
@@ -249,7 +249,7 @@ BSThread* BSThread_scalar_deleting_dtor(BSThread* apArg1, int apArg2)
     DeleteCriticalSection(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

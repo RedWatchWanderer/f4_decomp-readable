@@ -11,6 +11,7 @@
 #include <limits.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "Setting.h"
@@ -305,12 +306,6 @@ public:
 
 class VatsEffectTarget : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-    static void operator delete(void* apPtr) {
-        MemoryManager::Instance().Deallocate(apPtr, false);
-    }
 
     VatsEffectTarget(NiAVObject* apObject);
     ~VatsEffectTarget();

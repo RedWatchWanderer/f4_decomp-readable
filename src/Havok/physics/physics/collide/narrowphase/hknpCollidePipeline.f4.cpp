@@ -27,11 +27,6 @@ struct hknpBody {
   unsigned m_indexIntoActiveListOrDeactivatedIslandId;
   hkHalf m_radiusOfComCenteredBoundingSphere;
 };
-class hknpMotion {
-public:
-  char m_integrationState[0x60];
-  hkVector4f m_previousStepLinearVelocity;
-};
 struct hknpCdBodyBase {
   const hknpBody *m_body;
   const hknpBodyQuality *m_quality;

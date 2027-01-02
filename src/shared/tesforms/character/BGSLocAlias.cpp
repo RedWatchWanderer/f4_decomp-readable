@@ -5,7 +5,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -116,7 +116,7 @@ BGSLocAlias* BGSLocAlias_ctor(BGSLocAlias* alias)
     alias->unk48 = -1;
     alias->unk50 = -1;
     alias->uiClosestToAlias = -1;
-    void* memory = MemoryManager::Instance().Allocate(8, 0, false);
+    void* memory = operator new(8);
     alias->pConditions = memory ? TESCondition_ctor(memory) : 0;
     return alias;
 }
@@ -183,7 +183,7 @@ BGSLocAlias::BGSLocAlias(TESQuest* apQuest, uint32_t aiID)
     this->pForcedFromAliasFilter = nullptr;
     this->pExternalQuest = nullptr;
 
-    void* mem = MemoryManager::Instance().Allocate(8, 0, false);
+    void* mem = operator new(8);
     if (mem != nullptr) {
         this->pConditions = TESCondition_ctor((TESCondition*)mem);
     } else {
@@ -249,7 +249,7 @@ public:
 BGSLocAlias::BGSLocAlias(TESQuest* apQuest, uint32_t aiID, const BSFixedString& aName)
     : BGSBaseAlias(apQuest, aiID, aName), pForcedLoc(0), pForcedFromAliasFilter(0), pExternalQuest(0), unk48(-1), unk50(-1), uiClosestToAlias(-1)
 {
-    void* memory = MemoryManager::Instance().Allocate(8, 0, false);
+    void* memory = operator new(8);
     pConditions = memory ? TESCondition_ctor(static_cast<AliasConditions*>(memory)) : 0;
 }
 }   // namespace ns_BGSLocAlias_ctor_BSFixedString
@@ -815,7 +815,7 @@ void* BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -838,7 +838,7 @@ BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* BSTScatterTableEntry_scalar_
     entry->pNext = nullptr;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(entry, false);
+        operator delete(entry);
     }
     return entry;
 }
@@ -852,7 +852,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTArray(OwnedObjec
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -877,7 +877,7 @@ void* BGSBaseAlias_scalar_deleting_dtor(BGSBaseAlias* p, unsigned int flags)
     BSFixedString_dtor(base + 8);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -887,7 +887,7 @@ void* BGSBaseAlias_scalar_deleting_dtor(BGSBaseAlias* p, unsigned int flags)
 namespace ns_BGSLocAlias_scalar_deleting_dtor {
 inline void ReleaseMemory(void* allocation)
 {
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete(allocation);
 }
 
 class BGSLocAlias;
@@ -1136,9 +1136,6 @@ struct LinkedAliasArray {
     }
     BSTArrayBase_dtor(&b);
     BSTArrayHeapAllocator_dtor(&a);
-  }
-  static void operator delete(void *p) throw() {
-    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 

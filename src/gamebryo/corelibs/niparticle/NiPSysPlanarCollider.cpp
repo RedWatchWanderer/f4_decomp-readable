@@ -198,7 +198,7 @@ struct NiPSysPlanarCollider
     int m_kYAxis_z; // +0x64
     int m_fHalfSqScaledWidth; // +0x68
     int m_fHalfSqScaledHeight; // +0x6c
-    unsigned char m70; // +0x70
+    unsigned char m_kPlane; // +0x70
     uint8_t pad71[0xf];
     float m_kPosition_x; // +0x80
     float m_kPosition_y; // +0x84
@@ -207,10 +207,10 @@ struct NiPSysPlanarCollider
     __m128 m_kRotation_m_pEntry_0; // +0x90
     __m128 m_kRotation_m_pEntry_1; // +0xa0
     __m128 m_kRotation_m_pEntry_2; // +0xb0
-    unsigned char mc0; // +0xc0
+    unsigned char m_kLastColliderTransform; // +0xc0
     uint8_t padc1[0x3b];
     int m_kLastColliderTransform_m_fScale; // +0xfc
-    unsigned char m100; // +0x100
+    unsigned char m_kLastPSysTransform; // +0x100
     uint8_t pad101[0x3b];
     int m_kLastPSysTransform_m_fScale; // +0x13c
 };
@@ -256,7 +256,7 @@ void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* fBounce, voi
     (&apArg1->m_kYAxis_z)[0] = kYAxis->z;
     apArg1->m_fHalfSqScaledWidth = 0x3f000000;
     apArg1->m_fHalfSqScaledHeight = 0x3f000000;
-    NiPlane_ctor_float(&apArg1->m70, &NiPoint3_ZERO, 0.0f);
+    NiPlane_ctor_float(&apArg1->m_kPlane, &NiPoint3_ZERO, 0.0f);
     apArg1->m_kPosition_x = NiPoint3_ZERO;
     apArg1->m_kPosition_y = NiPoint3_ZERO_y;
     apArg1->m_kPosition_z = NiPoint3_ZERO_z;
@@ -265,8 +265,8 @@ void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* fBounce, voi
     (&apArg1->m_kRotation_m_pEntry_2)[0] = NiMatrix3_IDENTITY_m_pEntry_2_v_x;
     apArg1->m_kLastColliderTransform_m_fScale = 0x3f800000;
     apArg1->m_kLastPSysTransform_m_fScale = 0x3f800000;
-    NiTransform_MakeIdentity(&apArg1->mc0);
-    NiTransform_MakeIdentity(&apArg1->m100);
+    NiTransform_MakeIdentity(&apArg1->m_kLastColliderTransform);
+    NiTransform_MakeIdentity(&apArg1->m_kLastPSysTransform);
     return apArg1;
 }
 }   // namespace ns_NiPSysPlanarCollider_ctor

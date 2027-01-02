@@ -44,7 +44,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406d1a50  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -237,9 +237,7 @@ void BGSProcedureFind::InitActorLocation(BGSProcessContext* arContext)
 
 // @f4 0x1406d1c10  shared/ai/BGSProcedureFind.cpp:182
 namespace ns_BGSProcedureFind_InitActorAnimPose {
-struct BGSProcedureFind {
-    void* vtable;
-};
+class BGSProcedureFind;
 
 extern "C" void BGSProcedureFind_InitActorAnimPose(BGSProcedureFind* self, layout::BGSProcessContext* arContext)
 {
@@ -1531,7 +1529,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFind(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1549,7 +1547,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFind(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1567,7 +1565,7 @@ void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataObjectList(Poly
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1583,7 +1581,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFindParamTypes(void* apAr
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1607,7 +1605,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFind_ScalarDeletingDestru
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1631,7 +1629,7 @@ void* BGSProcedureFind::BGSProcedureFind_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSProcedureFind::~BGSProcedureFind();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

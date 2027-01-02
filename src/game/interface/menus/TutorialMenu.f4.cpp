@@ -11,7 +11,7 @@
 #include "types/IUIMessageData.h"
 #include "types/TESFullName.h"
 #include "types/BGSLoadGameBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412b5300  game/interface/menus/TutorialMenu.cpp:65
 #pragma push_macro("SF_INLINE")
@@ -179,15 +179,7 @@ class Movie;
 // A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
 class FunctionHandler {
 public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
+    struct Params;
 };
 
 }  // namespace GFx
@@ -237,7 +229,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::Instance().Deallocate(string, false);
+            operator delete[](string);
             pString = 0;
         }
     }

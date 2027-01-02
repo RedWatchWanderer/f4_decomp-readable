@@ -24,9 +24,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -133,7 +130,7 @@ public:
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size)                                     ;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -144,9 +141,6 @@ protected:
 public:
     inline RefCountImplCore() : RefCount(1) { }
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -250,9 +244,7 @@ struct ImagePlane
     ImagePlane()
         : Width(0), Height(0), Pitch(0), DataSize(0), pData(0) { }
 };
-class Palette
-{
-};
+class Palette;
 class ImageData
 {
 public:

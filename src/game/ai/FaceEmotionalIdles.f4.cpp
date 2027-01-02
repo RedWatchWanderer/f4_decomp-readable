@@ -5,7 +5,7 @@
 #include <new>
 #include "Setting.h"
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 
 // @f4 0x1409c25f0  game/ai/FaceEmotionalIdles.cpp:567
@@ -194,7 +194,7 @@ void FaceEmotionalIdles::ReadFromFilename(const char* fileName)
         FreeRawData();
         if (stream->Open() == BSResource::kNone) {
             uint32_t size = stream->totalSize;
-            pRawData = static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false));
+            pRawData = static_cast<char*>(operator new[](size));
             size = stream->totalSize;
             uint64_t totalRead = 0;
             if (!(stream->flags & 1) && stream->DoRead(pRawData, size, totalRead) == BSResource::kNone) {

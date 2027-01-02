@@ -127,31 +127,6 @@ public:
     uint8_t unknown010[0xd0];
 };
 
-// src: PDB 1.10.155 (the constructor, members at their offsets, the size, 0x4)
-class BSSafeSleep
-{
-public:
-    BSSafeSleep() : uiCounter(0) {}
-
-    void Sleep()
-    {
-        if (uiCounter < 10000)
-        {
-            ++uiCounter;
-            ::Sleep(0);
-        }
-        else
-        {
-            ::Sleep(1);
-        }
-    }
-
-    unsigned int uiCounter;
-};
-
-
-
-
 // src: PDB 1.10.155 (struct template BSTSingletonSDMBase)
 template <class TTraits>
 struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
@@ -160,13 +135,7 @@ struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
 
 
 
-// src: PDB 1.10.155 (bases, members, the size, 0x70)
-class TESObjectANIO : public TESForm, public BGSModelMaterialSwap
-{
-public:
-    BSFixedString cFormEditorID;    // 60
-    BSFixedString UnloadEventName;  // 68
-};
+class TESObjectANIO;
 
 // src: PDB 1.10.155 (class, virtual slots 0 to 15, the protected SetAnimationGraphTargets with its
 // parameters; the size, 0x8)

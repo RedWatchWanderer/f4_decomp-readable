@@ -1,6 +1,6 @@
 // Functions of game/ai/animation/BSDirectAtModifierInterface in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include "NiPoint3.h"
@@ -289,7 +289,7 @@ void* DeleteBSDirectAtModifierInterface(void* object, uint32_t flags) {
     BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface = nullptr;
     BSIDirectAtModifierSingleton_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

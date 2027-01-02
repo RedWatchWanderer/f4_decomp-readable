@@ -16,7 +16,7 @@
 #include "BSTSmallArrayHeapAllocator_8.h"
 #include <intrin.h>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
@@ -51,7 +51,7 @@ public:
     uint8_t pad08[0x1a];
     uint8_t cFormType;
 };
-class TESIdleForm : public TESForm {};
+class TESIdleForm;
 struct IdleMovementData;
 
 class IMovementSelectIdle
@@ -746,12 +746,6 @@ class MovementMessagePlayIdle : public MovementMessage {
 public:
   MovementMessagePlayIdle();
   char idleData[0xb8 - 0x10];
-  static void *operator new(size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete(void *ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
-  }
 };
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T,

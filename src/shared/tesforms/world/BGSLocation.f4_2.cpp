@@ -8,7 +8,7 @@
 #include "types/BGSKeywordForm.h"
 #include "types/BGSMusicType.h"
 #include "types/BGSEncounterZone.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14037d8e0  shared/tesforms/world/BGSLocation.cpp:170
 namespace ns_BGSLocation_dtor {
@@ -139,10 +139,6 @@ public:
         char pad18[8];
         BSTSet<unsigned int> RemovedSet;
 
-        void operator delete(void* apMemory)
-        {
-            MemoryManager::Instance().Deallocate(apMemory, false);
-        }
     };
 
     BGSLocation* pParentLoc;                        // 50

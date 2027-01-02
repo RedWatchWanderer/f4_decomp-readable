@@ -15,6 +15,7 @@
 #include "enums/BSStorageDefs.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413580b0  game/script/BGSGameScriptStore.cpp:222
 namespace ns_GameScript_Store_dtor {
@@ -517,7 +518,7 @@ namespace BSScript
 	{
 		this->IStore::~IStore();
 		if (flags & 1) {
-			MemoryManager::Instance().Deallocate(this, false);
+			operator delete(this);
 		}
 		return this;
 	}
@@ -532,7 +533,7 @@ void* GameScript_Store_scalar_deleting_dtor(void* apArg1, int apArg2)
     GameScript_Store_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

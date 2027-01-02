@@ -101,11 +101,7 @@ public:
 		HK_REFERENCE_POSE_ANIMATION,
 	};
 
-	struct DataChunk
-	{
-		const hkUint8* m_data;
-		hkUint32 m_size;
-	};
+	struct DataChunk;
 
 	struct TrackAnnotation;
 

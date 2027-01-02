@@ -159,11 +159,7 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;       // thread i
 extern float bhkWorld_fPhysicsUpdateTimeS;                         // frame delta time
 
 class bhkWorld;
-class hknpBSWorld {
-public:
-    char worldState[0x6d0];
-    bhkWorld* m_userData;
-};
+class hknpBSWorld;
 class bhkWorld {
 public:
     char worldState[0x60];

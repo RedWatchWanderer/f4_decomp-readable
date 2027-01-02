@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -511,7 +512,7 @@ void* DeleteBGSDefaultObjectManager(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BGSDefaultObjectManager_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

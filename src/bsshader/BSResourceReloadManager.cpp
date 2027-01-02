@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSFixedString.h"
 #include <stdint.h>
@@ -60,7 +61,7 @@ struct Res { void* p; void BSDirectoryMonitor_StopMonitoring(); void BSDirectory
 template <class T> inline void FreeField(T& f) {
     void* p = f.p;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        ourFree(p);
         f.p = 0;
     }
 }
@@ -378,7 +379,7 @@ void BSTList_NiAVObject_BSTListHeapAllocator_dtor(BSTList_NiAVObject_ptr_BSTList
     void* obj = apArg1->pList;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pList = nullptr;
     }
 }
@@ -397,7 +398,7 @@ void BSTList_dtor_BSResourceReloadManager(BSTList* apArg1)
     void* obj = apArg1->pList;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pList = nullptr;
     }
 }
@@ -416,7 +417,7 @@ void BSTList_BSFixedString_BSTListHeapAllocator_dtor(BSTList_BSFixedString_BSTLi
     void* obj = apArg1->pList;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pList = nullptr;
     }
 }
@@ -431,7 +432,7 @@ void* BSResourceReloadManager_MaterialReloadData_scalar_deleting_dtor(void* apAr
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -476,7 +477,7 @@ protected:
     static BSTListNode<T>* AllocateNode() // src: Reasoned name for allocating node storage.
     {
         return static_cast<BSTListNode<T>*>(
-            MemoryManager::Instance().Allocate(sizeof(BSTListNode<T>), 0, false));
+            ourMalloc(sizeof(BSTListNode<T>)));
     }
 };
 
@@ -534,7 +535,7 @@ class BSTListHeapAllocator {
 protected:
     static void* Allocate(size_t size)
     {
-        return MemoryManager::Instance().Allocate(size, 0, false);
+        return ourMalloc(size);
     }
 };
 
@@ -592,7 +593,7 @@ bool BSTList<NiAVObject*, BSTListHeapAllocator>::AddFront(NiAVObject* const& aVa
 namespace ns_BSTListHeapAllocator_NiAVObject_Allocate {
 void* BSTListHeapAllocator_NiAVObject_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return ourMalloc(24);
 }
 }   // namespace ns_BSTListHeapAllocator_NiAVObject_Allocate
 
@@ -600,7 +601,7 @@ void* BSTListHeapAllocator_NiAVObject_Allocate()
 namespace ns_BSTListHeapAllocator_BSResourceReloadManager_MaterialReloadData_Allocate {
 void* BSTListHeapAllocator_BSResourceReloadManager_MaterialReloadData_Allocate()
 {
-    return MemoryManager::Instance().Allocate(48, 0, false);
+    return ourMalloc(48);
 }
 }   // namespace ns_BSTListHeapAllocator_BSResourceReloadManager_MaterialReloadData_Allocate
 
@@ -608,7 +609,7 @@ void* BSTListHeapAllocator_BSResourceReloadManager_MaterialReloadData_Allocate()
 namespace ns_BSTListHeapAllocator_BSFixedString_Allocate {
 void* BSTListHeapAllocator_BSFixedString_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return ourMalloc(24);
 }
 }   // namespace ns_BSTListHeapAllocator_BSFixedString_Allocate
 
@@ -635,7 +636,7 @@ void BSTList_NiAVObject_BSTListHeapAllocator_Clear(BSTList_NiAVObject_ptr_BSTLis
         while (pcurrent != owner->pList)
         {
             BSTListNode_NiAVObject_ptr* pnext = pcurrent->pNext;
-            MemoryManager::Instance().Deallocate(pcurrent, false);
+            ourFree(pcurrent);
             pcurrent = pnext;
         }
         owner->pList->pPrev = owner->pList;
@@ -667,7 +668,7 @@ extern "C" void BSTList_Clear_BSResourceReloadManager(BSTList* self)
             do {
                 BSTListNode_BSResourceReloadManager_MaterialReloadData* next = pcurrent->pNext;
                 BSFixedString_dtor(&pcurrent->unk10);
-                MemoryManager::Instance().Deallocate(pcurrent, false);
+                ourFree(pcurrent);
                 pcurrent = next;
             } while (pcurrent != self->pList);
         }
@@ -701,7 +702,7 @@ extern "C" void BSTList_BSFixedString_BSTListHeapAllocator_Clear(BSTList_BSFixed
             do {
                 BSTListNode_BSFixedString* pnext = pcurrent->pNext;
                 BSFixedString_dtor(&pcurrent->unk10);
-                MemoryManager::Instance().Deallocate(pcurrent, false);
+                ourFree(pcurrent);
                 pcurrent = pnext;
             } while (pcurrent != self->pList);
         }
@@ -783,7 +784,7 @@ struct ListNode {
 
 // Allocates an empty circular list head; true on success.
 bool BSTList_CreateList_BSResourceReloadManager(ListNode** head) {
-    *head = static_cast<ListNode*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+    *head = static_cast<ListNode*>(ourMalloc(0x30));
     if (*head) {
         (*head)->pNext = *head;
         (*head)->pPrev = *head;
@@ -845,7 +846,7 @@ struct NodeList
 
 BSTListNode_NiAVObject_ptr* NodeList::BSTList_NiAVObject_BSTListHeapAllocator_CreateNode(const NodeValue& aP0)
 {
-    BSTListNode_NiAVObject_ptr* node = static_cast<BSTListNode_NiAVObject_ptr*>(MemoryManager::Instance().Allocate(sizeof(BSTListNode_NiAVObject_ptr), 0, false));
+    BSTListNode_NiAVObject_ptr* node = static_cast<BSTListNode_NiAVObject_ptr*>(ourMalloc(sizeof(BSTListNode_NiAVObject_ptr)));
     if (node)
         new (&node->Data) NodeValue(aP0);
     return node;
@@ -908,7 +909,7 @@ struct Cls {
 
 extern "C" Cls* BSTList_BSFixedString_BSTListHeapAllocator_CreateNode(void* self, const void* aP0)
 {
-    Cls* obj = static_cast<Cls*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+    Cls* obj = static_cast<Cls*>(ourMalloc(0x18));
     if (obj != nullptr) {
         void* str = &obj->str;
         if (str != nullptr) {
@@ -924,7 +925,7 @@ extern "C" Cls* BSTList_BSFixedString_BSTListHeapAllocator_CreateNode(void* self
 namespace ns_BSTListHeapAllocator_NiAVObject_Deallocate {
 void BSTListHeapAllocator_NiAVObject_Deallocate(void*, void* apNode)
 {
-    MemoryManager::Instance().Deallocate(apNode, false);
+    ourFree(apNode);
 }
 }   // namespace ns_BSTListHeapAllocator_NiAVObject_Deallocate
 
@@ -932,7 +933,7 @@ void BSTListHeapAllocator_NiAVObject_Deallocate(void*, void* apNode)
 namespace ns_BSTListHeapAllocator_Deallocate_BSResourceReloadManager {
 void BSTListHeapAllocator_Deallocate_BSResourceReloadManager(void*, void* apNode)
 {
-    MemoryManager::Instance().Deallocate(apNode, false);
+    ourFree(apNode);
 }
 }   // namespace ns_BSTListHeapAllocator_Deallocate_BSResourceReloadManager
 
@@ -940,7 +941,7 @@ void BSTListHeapAllocator_Deallocate_BSResourceReloadManager(void*, void* apNode
 namespace ns_BSTListHeapAllocator_BSFixedString_Deallocate {
 void BSTListHeapAllocator_BSFixedString_Deallocate(void*, void* apNode)
 {
-    MemoryManager::Instance().Deallocate(apNode, false);
+    ourFree(apNode);
 }
 }   // namespace ns_BSTListHeapAllocator_BSFixedString_Deallocate
 
@@ -952,7 +953,7 @@ struct BSTList_NiAVObject_ptr_BSTListHeapAllocator { BSTListNode_NiAVObject* pLi
 void BSTList_NiAVObject_BSTListHeapAllocator_DestroyList(BSTList_NiAVObject_ptr_BSTListHeapAllocator* apArg1)
 {
     void* lValue = apArg1->pList;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    ourFree(lValue);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_DestroyList
@@ -965,7 +966,7 @@ struct BSTList { BSTListNode_MaterialReloadData* pList; };   // the members used
 void BSTList_DestroyList_BSResourceReloadManager(BSTList* apArg1)
 {
     void* lValue = apArg1->pList;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    ourFree(lValue);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_DestroyList_BSResourceReloadManager
@@ -978,7 +979,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSTList_BSFixedString_BSTListHeapAllocator_DestroyList(void* apArg1)
 {
     void* lValue = *(void**)apArg1;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    ourFree(lValue);
     *(void**)apArg1 = 0;
 }
 
@@ -1010,7 +1011,7 @@ void BSTList_NiAVObject_BSTListHeapAllocator_RemoveFirst(BSTList_NiAVObject_ptr_
     pnode->pPrev = NULL;
     pnode->pNext = NULL;
 
-    MemoryManager::Instance().Deallocate(pnode, false);
+    ourFree(pnode);
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_RemoveFirst
 

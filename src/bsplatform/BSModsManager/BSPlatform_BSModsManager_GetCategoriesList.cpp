@@ -2,13 +2,11 @@
 #include <cstddef>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #define _VARIADIC_MAX 10
 
 extern void BSTArray_CopyTo_BSStringT(const void* src, void* dst);
 
-__forceinline void* __cdecl operator new(size_t sz) {
-    return MemoryManager::Instance().Allocate(sz, 0, false);
-}
 void __cdecl operator delete(void* p) throw();
 
 #include <functional>

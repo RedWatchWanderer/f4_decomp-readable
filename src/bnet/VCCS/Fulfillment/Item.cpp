@@ -122,10 +122,10 @@ struct Object3;
 struct Object
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_deliverableId_m_dynamicBuffer__Myfirst; // +0x8
     uint8_t pad10[0x8];
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_deliverableId_m_dynamicBuffer__Myend; // +0x18
+    void* m_deliverableId_m_length; // +0x20
     unsigned char m28; // +0x28
     uint8_t pad29[0xf];
     unsigned char m38; // +0x38
@@ -134,7 +134,7 @@ struct Object
     unsigned char m280; // +0x280
     uint8_t pad281[0x7];
     void* m288; // +0x288
-    unsigned char m290; // +0x290
+    unsigned char m_displayPriority_m_hasData; // +0x290
 };
 
 struct Object2
@@ -148,16 +148,16 @@ struct Object2
     unsigned char m280; // +0x280
     uint8_t pad281[0x7];
     void* m288; // +0x288
-    unsigned char m290; // +0x290
+    unsigned char m_displayPriority_m_hasData; // +0x290
 };
 
 struct Object3
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_dynamicBuffer__Myfirst; // +0x0
+    void* m_dynamicBuffer__Mylast; // +0x8
     uint8_t pad10[0x8];
-    void* m18; // +0x18
-    unsigned char m20; // +0x20
+    void* m_length; // +0x18
+    unsigned char m_buffer_0; // +0x20
 };
 
 void bnet_VCCS_Fulfillment_Details_operator_assign_2(void*, void*);
@@ -167,32 +167,32 @@ void* bnet_VCCS_Fulfillment_Item_operator_assign(Object2* apArg1, Object* apArg2
 {
     apArg1->m0 = apArg2->m0;
     Object3* sub = (Object3*)&apArg1->m8;
-    sub->m18 = 0;
-    (&sub->m20)[0] = 0;
-    sub->m8 = sub->m0;
-    void* value3 = apArg2->m8;
-    if (apArg2->m18 == apArg2->m8)
+    sub->m_length = 0;
+    (&sub->m_buffer_0)[0] = 0;
+    sub->m_dynamicBuffer__Mylast = sub->m_dynamicBuffer__Myfirst;
+    void* value3 = apArg2->m_deliverableId_m_dynamicBuffer__Myfirst;
+    if (apArg2->m_deliverableId_m_dynamicBuffer__Myend == apArg2->m_deliverableId_m_dynamicBuffer__Myfirst)
     {
         value3 = &apArg2->m28;
     }
-    bnet_impl_detail_FixedString_Append_16_0(sub, value3, apArg2->m20);
+    bnet_impl_detail_FixedString_Append_16_0(sub, value3, apArg2->m_deliverableId_m_length);
     bnet_VCCS_Fulfillment_Details_operator_assign_2(&apArg1->m38, &apArg2->m38);
     apArg1->m278 = apArg2->m278;
     (&apArg1->m280)[0] = apArg2->m280;
-    if (apArg1->m290 != 0)
+    if (apArg1->m_displayPriority_m_hasData != 0)
     {
-        if (apArg2->m290 != 0)
+        if (apArg2->m_displayPriority_m_hasData != 0)
         {
             apArg1->m288 = apArg2->m288;
             return apArg1;
         }
-        apArg1->m290 = 0;
+        apArg1->m_displayPriority_m_hasData = 0;
         return apArg1;
     }
-    if (apArg2->m290 != 0)
+    if (apArg2->m_displayPriority_m_hasData != 0)
     {
         (&apArg1->m288)[0] = apArg2->m288;
-        apArg1->m290 = 1;
+        apArg1->m_displayPriority_m_hasData = 1;
     }
     return apArg1;
 }

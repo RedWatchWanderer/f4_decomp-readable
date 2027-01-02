@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSScrapArray.h"
 #include "shared/BGSTypedItem.h"
@@ -1623,16 +1624,6 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
 namespace ns_BGSProcedurePatrol_StartUsingQueuedBuiltPath {
 class HandleManager;
 
-// Reference-counted base of the game's objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
-
 // Base of the objects held by BSTSmartPointer.
 class BSIntrusiveRefCounted {
 public:
@@ -1730,13 +1721,7 @@ public:
     void SetTarget(Actor* apActor, BSPointerHandle<TESObjectREFR> ahTarget);
 };
 
-class BSPathingSolution : public BSIntrusiveRefCounted {};
 class PathingRequest : public BSPathingRequest {};
-
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementSetGoal : public IMovementInterface {
 public:
@@ -2003,7 +1988,7 @@ BGSProcedurePatrolExecState::BGSProcedurePatrolExecState()
     struct Saved { unsigned int value; } saved;
     saved.value = etMemContextS;
     etMemContextS = 0x70;
-    void* raw = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* raw = operator new(0x40);
     PatrolActorPackageData* data = nullptr;
     if (raw)
         data = new (raw) PatrolActorPackageData();
@@ -2175,8 +2160,6 @@ public:
 class BSActorPathingMessageQueue {
 public:
     BSActorPathingMessageQueue() : uiRefCount(0) {}
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
@@ -2269,8 +2252,6 @@ public:
 class PatrolActorPackageData : public ActorPackageData {
 public:
     PatrolActorPackageData();
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* unresolved_08;
     void* unresolved_10;

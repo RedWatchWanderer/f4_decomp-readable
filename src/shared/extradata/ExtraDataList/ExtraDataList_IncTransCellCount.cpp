@@ -3,16 +3,10 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 
 // Private stand-ins until include/ has the types.
-
-// src: PDB 1.10.155 (the game's global new over the memory manager, and its parameter)
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
 enum EXTRA_DATA_TYPE

@@ -331,8 +331,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 class CombatObjectBase : public NiRefObject {};
 template<class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public CombatObjectBase {};
-class CombatObject : public CombatObjectT<CombatObject, class CombatObjectSaveLoadManager,
-                                          class BGSSaveGameBuffer, class BGSLoadGameBuffer> {};
 class CombatAimController : public CombatAimControllerBase
 {
 public:

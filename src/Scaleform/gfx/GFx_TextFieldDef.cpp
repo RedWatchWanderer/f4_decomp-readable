@@ -618,7 +618,7 @@ struct Clipboard {
     void* vftable;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t PlainText;
     uint64_t PlainText_Length;
     uint64_t PlainText_Reserved_pBuffer;
     uint64_t PlainText_Reserved_Size;
@@ -634,7 +634,7 @@ void Scaleform_GFx_Clipboard_dtor(Clipboard* object)
         object->pStyledText = 0;
     }
 
-    Scaleform_WStringBuffer_dtor(reinterpret_cast<Object*>(&object->unk18));
+    Scaleform_WStringBuffer_dtor(reinterpret_cast<Object*>(&object->PlainText));
 
     object->vftable = &Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(object);

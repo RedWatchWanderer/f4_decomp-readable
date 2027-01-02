@@ -15,6 +15,7 @@
 #include "BSTEventSource.h"
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
@@ -27,11 +28,6 @@
 #include "shared/ArrayEqualFunctor.h"
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryManagerTreeForm.h"
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 inline int BSstrcpy(char* apDest, size_t auiSize, const char* apSrc)
 {
@@ -1968,7 +1964,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
                         if (!pActor->pCurrentProcess)
                         {
                             // Q14: Spell out allocation and the constructor call for the shared data-only class.
-                            void* pMem = MemoryManager::Instance().Allocate(sizeof(AIProcess), 0, false);
+                            void* pMem = operator new(sizeof(AIProcess));
                             static_cast<ActorHelper*>(pActor)->SetCurrentAIProcess(pMem ? AIProcess_ctor(static_cast<AIProcess*>(pMem)) : 0);
                         }
                         ProcessLists::QInstance()->AddActorToTempChangeList(pActor);

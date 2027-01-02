@@ -15,6 +15,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiAVObject.h"
@@ -556,7 +557,6 @@ struct BSDecalGeometry
 class BSTempEffect : public NiRefObject
 {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     BSTempEffect();
     virtual void TempEffect10();
     virtual void TempEffect18();
@@ -1685,24 +1685,104 @@ template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::Conditio
 
 // @f4 0x140184460  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_1a4c5243 {
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiControllerManager;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObjectGroup;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiStream;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+struct bhkBlendCollisionObject;
+struct bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+struct bhkNiCollisionObject;
+struct bhkRigidBody;
 
+class NiObject : public NiRefObject
+{
+public:
+    virtual ~NiObject();
+    virtual NiRTTI const * GetRTTI() const;
+    virtual NiNode const * IsNode() const;
+    virtual NiNode * IsNode();
+    virtual NiSwitchNode * IsSwitchNode();
+    virtual BSFadeNode * IsFadeNode();
+    virtual BSMultiBoundNode * IsMultiBoundNode();
+    virtual BSGeometry * IsGeometry();
+    virtual NiTriStrips * IsTriStrips();
+    virtual BSTriShape * IsTriShape();
+    virtual BSDynamicTriShape * IsDynamicTriShape();
+    virtual BSSegmentedTriShape * IsSegmentedTriShape();
+    virtual BSSubIndexTriShape * IsSubIndexTriShape();
+    virtual NiGeometry * IsNiGeometry();
+    virtual NiTriBasedGeom * IsNiTriBasedGeom();
+    virtual NiTriShape * IsNiTriShape();
+    virtual NiParticles * IsParticlesGeom();
+    virtual NiParticleSystem * IsParticleSystem();
+    virtual BSLines * IsLinesGeom();
+    virtual NiLight * IsLight();
+    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
+    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
+    virtual bhkRigidBody * IsBhkRigidBody() const;
+    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
+    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
+    virtual NiObject * CreateClone(NiCloningProcess & __formal);
+    virtual void LinkObject(NiStream & __formal);
+    virtual void unresolved_vfunc_28();
+    virtual bool RegisterStreamables(NiStream & stream);
+    virtual void SaveBinary(NiStream & __formal);
+    virtual bool IsEqual(NiObject * pObject);
+    virtual void ProcessClone(NiCloningProcess & kCloning);
+    virtual unsigned int GetBlockAllocationSize() const;
+    virtual void PostLinkObject(NiStream & __formal);
+    virtual NiRTTI const * GetStreamableRTTI() const;
+    virtual void SetGroup(NiObjectGroup * __formal);
+    virtual NiObjectGroup * GetGroup() const;
+    virtual NiControllerManager * IsNiControllerManager();
+    virtual void unresolved_vfunc_39();
+};
+class TESObjectCELL;
+class NiUpdateData;
+class PerformOpFunc;
+class NiAlphaProperty;
 enum TEMP_EFFECT_TYPE { TEMP_EFFECT_PARTICLE = 4 };
 
 // src: PC_PDB_2019 0x140f15030
-
-
-class BSTempEffectParticle : public BSTempEffect {
+class BSTempEffect : public NiObject {
 public:
-    NiPointer<NiAVObject> spParticleObject;
-    NiPointer<BGSParticleObjectCloneTask> spCloneTask;
-    void* ModelHandle;
-    NiPointer<NiNode> spParentNode;
-    NiMatrix3 Rotation;
-    NiPoint3 Position;
-    float fScale;
-    unsigned uiFlags;
-    NiPointer<NiAVObject> spFollowObject;
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual bool Update(float);
+    virtual NiAVObject* Get3D() const;
+    virtual bool GetManagerHandlesSaveLoad() const;
+    virtual bool GetClearWhenCellIsUnloaded() const;
+    virtual TEMP_EFFECT_TYPE GetType() const;
+
+    float fLifetime;
+    TESObjectCELL* pCell;
+    float fAge;
+    bool bInitialized;
+    unsigned uiEffectID;
 };
+
+
+class BGSParticleObjectCloneTask;
 
 extern "C" char BSTempEffectScreenSpaceDecal_ms_RTTI[];   // the RTTI object of the decal temp effect
 
@@ -1805,11 +1885,43 @@ namespace ns_BSTArray_ConditionalRemove_lambda_5b5d2d1a {
 // src: PC_PDB_2019 0x1401845f0
 
 
+class TESObjectCELL;
+class BGSImpactData;
 class BGSDecalEmitter;
+class BGSParticleObjectCloneTask;
 
 
 
 
+
+// src: PC_PDB_2019 BSTempEffect
+class BSTempEffect : public NiObject {
+public:
+    float fLifetime;
+    TESObjectCELL* pCell;
+    float fAge;
+    bool bInitialized;
+    uint32_t uiEffectID;
+};
+
+// src: PC_PDB_2019 BSTempEffectParticle
+class BSTempEffectParticle : public BSTempEffect {
+public:
+    NiPointer<NiAVObject> spParticleObject;
+    NiPointer<BGSParticleObjectCloneTask> spCloneTask;
+    void* ModelHandle;
+    NiPointer<NiNode> spParentNode;
+    NiMatrix3 Rotation;
+    NiPoint3 Position;
+    float fScale;
+    uint32_t uiFlags;
+    NiPointer<NiAVObject> spFollowObject;
+    NiTransform kFollowOffset;
+    BGSImpactData* pDecalImpactData;
+    BGSDecalEmitter* pDecalEmitter;
+    BSSoundHandle Sound1;
+    BSSoundHandle Sound2;
+};
 
 // src: PC_PDB_2019 BGSDecalEmitter
 class BGSDecalEmitter {
@@ -2075,24 +2187,104 @@ template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Conditio
 
 // @f4 0x140184bd0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_c8617226 {
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiControllerManager;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObjectGroup;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiStream;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+struct bhkBlendCollisionObject;
+struct bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+struct bhkNiCollisionObject;
+struct bhkRigidBody;
 
+class NiObject : public NiRefObject
+{
+public:
+    virtual ~NiObject();
+    virtual NiRTTI const * GetRTTI() const;
+    virtual NiNode const * IsNode() const;
+    virtual NiNode * IsNode();
+    virtual NiSwitchNode * IsSwitchNode();
+    virtual BSFadeNode * IsFadeNode();
+    virtual BSMultiBoundNode * IsMultiBoundNode();
+    virtual BSGeometry * IsGeometry();
+    virtual NiTriStrips * IsTriStrips();
+    virtual BSTriShape * IsTriShape();
+    virtual BSDynamicTriShape * IsDynamicTriShape();
+    virtual BSSegmentedTriShape * IsSegmentedTriShape();
+    virtual BSSubIndexTriShape * IsSubIndexTriShape();
+    virtual NiGeometry * IsNiGeometry();
+    virtual NiTriBasedGeom * IsNiTriBasedGeom();
+    virtual NiTriShape * IsNiTriShape();
+    virtual NiParticles * IsParticlesGeom();
+    virtual NiParticleSystem * IsParticleSystem();
+    virtual BSLines * IsLinesGeom();
+    virtual NiLight * IsLight();
+    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
+    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
+    virtual bhkRigidBody * IsBhkRigidBody() const;
+    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
+    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
+    virtual NiObject * CreateClone(NiCloningProcess & __formal);
+    virtual void LinkObject(NiStream & __formal);
+    virtual void unresolved_vfunc_28();
+    virtual bool RegisterStreamables(NiStream & stream);
+    virtual void SaveBinary(NiStream & __formal);
+    virtual bool IsEqual(NiObject * pObject);
+    virtual void ProcessClone(NiCloningProcess & kCloning);
+    virtual unsigned int GetBlockAllocationSize() const;
+    virtual void PostLinkObject(NiStream & __formal);
+    virtual NiRTTI const * GetStreamableRTTI() const;
+    virtual void SetGroup(NiObjectGroup * __formal);
+    virtual NiObjectGroup * GetGroup() const;
+    virtual NiControllerManager * IsNiControllerManager();
+    virtual void unresolved_vfunc_39();
+};
+class TESObjectCELL;
+class NiUpdateData;
+class PerformOpFunc;
+class NiAlphaProperty;
 enum TEMP_EFFECT_TYPE { TEMP_EFFECT_PARTICLE = 4 };
 
 // src: PC_PDB_2019 0x140f15030
-
-
-class BSTempEffectParticle : public BSTempEffect {
+class BSTempEffect : public NiObject {
 public:
-    NiPointer<NiAVObject> spParticleObject;
-    NiPointer<BGSParticleObjectCloneTask> spCloneTask;
-    void* ModelHandle;
-    NiPointer<NiNode> spParentNode;
-    NiMatrix3 Rotation;
-    NiPoint3 Position;
-    float fScale;
-    unsigned uiFlags;
-    NiPointer<NiAVObject> spFollowObject;
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual bool Update(float);
+    virtual NiAVObject* Get3D() const;
+    virtual bool GetManagerHandlesSaveLoad() const;
+    virtual bool GetClearWhenCellIsUnloaded() const;
+    virtual TEMP_EFFECT_TYPE GetType() const;
+
+    float fLifetime;
+    TESObjectCELL* pCell;
+    float fAge;
+    bool bInitialized;
+    unsigned uiEffectID;
 };
+
+
+class BGSParticleObjectCloneTask;
 
 extern "C" char BSTempEffectScreenSpaceDecal_ms_RTTI[];   // the RTTI object of the decal temp effect
 
@@ -2193,7 +2385,6 @@ class BGSDecalEmitter {
 public:
     int iDecalsToEmit;bool bFinished;BGSImpactData* pDecalImpactData;NiPointer<BSTempEffectParticle> spParticleData;
     ~BGSDecalEmitter(){spParticleData=0;}
-    static void operator delete(void* memory){MemoryManager::Instance().Deallocate(memory,false);}
 };
 namespace BSContainer {
     enum ForEachResult { Stop,Continue };

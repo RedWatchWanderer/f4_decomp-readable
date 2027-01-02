@@ -38,7 +38,7 @@
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14000b220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -336,15 +336,6 @@ namespace ns_BGSAIWorldLocationRefRadius_Clone {
 
 extern __declspec(thread) int etMemContextS;
 
-struct BSHandleRefObject
-{
-    virtual void V00() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-};
-
-
-
 struct BGSAIWorldLocationRefRadius;
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** out) throw();
@@ -617,6 +608,12 @@ void* BGSAIWorldLocationRefRadius_GetLocationCoord(void* self)
 
 // @f4 0x14000b8c0  shared/ai/BGSAIWorldLocationRefRadius.cpp:263
 namespace ns_BGSAIWorldLocationRefRadius_GetParentCell {
+struct TESObjectREFR
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 
 struct Cls {
@@ -631,7 +628,7 @@ extern "C" void* BGSAIWorldLocationRefRadius_GetParentCell(Cls* self)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(self->unk08, &result);
     void* ptr = result;
     if (ptr != nullptr) {
-        void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0xb8);
+        void* rbx = reinterpret_cast<TESObjectREFR*>(ptr)->pParentCell;
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return rbx;
@@ -1330,7 +1327,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationRefRadius(void* object
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1346,7 +1343,7 @@ void* BGSAIWorldLocationRefRadius_scalar_deleting_dtor(void* object, uint32_t fl
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

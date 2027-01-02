@@ -963,21 +963,6 @@ public:
 	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
 	hknpThreadSafetyCheck m_threadSafetyCheck;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
-};
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -1279,9 +1264,9 @@ struct hknpWorld
 struct Object2
 {
     uint8_t pad0[0x40];
-    int32_t m40;
+    int32_t m_flags;
     uint8_t pad44[0x24];
-    int m68;
+    int m_motionId;
 };
 
 struct Object3
@@ -1309,13 +1294,13 @@ void hknpWorld::applyBodyLinearImpulse(hknpBodyId bodyId, const void* linearImpu
     hknpThreadSafetyCheck_acquireReadAccess(check);
     Object2* value5 = (Object2*)((uint8_t*)m_bodyManager_m_bodies_m_data + (int64_t)bodyId.m_value * 144);
     hknpThreadSafetyCheck_releaseReadAccess(check);
-    if (((&value5->m40)[0] & 2) != 0)
+    if (((&value5->m_flags)[0] & 2) != 0)
     {
-        if (0 == (value5->m40 & 9u))
+        if (0 == (value5->m_flags & 9u))
         {
             hknpWorld_activateBody(this, bodyId);
         }
-        auto t1 = (&value5->m68)[0];
+        auto t1 = (&value5->m_motionId)[0];
         hknpThreadSafetyCheck_acquireWriteAccess(check);
         auto t3 = (uint8_t*)m_motionManager_m_motions_m_data;
         Object3* value10 = (Object3*)(t3 + ((__int64)t1 << 7));
@@ -2208,21 +2193,6 @@ public:
 	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
 	hknpThreadSafetyCheck m_threadSafetyCheck;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
-};
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -3091,15 +3061,6 @@ public:
 	hkRefCountedProperties* m_properties;
 	unsigned char pad_0028[0x8];
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
 struct hknpMotionPropertiesIdBaseDiscriminant
 {
 };
@@ -3431,13 +3392,13 @@ struct hknpWorld {
     uint8_t pad28[0x158];
     uint8_t field180;
     uint8_t pad181[0x5f];
-    uint8_t field1e0;
+    uint8_t m_collisionTolerance;
     uint8_t pad1e1[0x14f];
     uint8_t field330;
     uint8_t pad331[0x2a7];
     hknpBodyQualityLibrary* m_qualityLibrary;
     uint8_t pad5e0[0xb0];
-    uint8_t field690;
+    uint8_t m_threadSafetyCheck;
     uint8_t pad691[0x14f];
 };
 
@@ -3448,15 +3409,15 @@ void hknpMotionUtil_calcSweptBodyAabb(hknpBody* body, hknpMotion const* motion, 
 // src: PC_PDB_2019 0x1414b7050
 void hknpWorld_updateBodyAabbOfAcceleratedMotion(hknpWorld* world, hknpBodyId bodyId, hknpMotion const& motion)
 {
-    hknpThreadSafetyCheck_acquireReadAccess(&world->field690, (int32_t)bodyId.m_value, (void*)&motion);
+    hknpThreadSafetyCheck_acquireReadAccess(&world->m_threadSafetyCheck, (int32_t)bodyId.m_value, (void*)&motion);
     void* qualityTable = world->m_qualityLibrary;
-    hknpThreadSafetyCheck_releaseReadAccess(&world->field690);
+    hknpThreadSafetyCheck_releaseReadAccess(&world->m_threadSafetyCheck);
 
     int32_t current = (int32_t)bodyId.m_value;
     do {
         hknpBody* body = &world->m_bodyManager_m_bodies_m_data[current];
         hknpMotionUtil_calcSweptBodyAabb(body, &motion, (uint8_t*)qualityTable + ((uint64_t)body->m_qualityId + 2) * 16,
-                      &world->field1e0, &world->field330, &world->field180);
+                      &world->m_collisionTolerance, &world->field330, &world->field180);
         current = body->m_nextAttachedBodyId;
     } while (current != (int32_t)bodyId.m_value);
 }
@@ -4366,11 +4327,7 @@ float hkQuaternionf::getAngle() const {
 // @f4 0x1414b8cb0  Havok/physics/physics/dynamics/world/hknpWorld.inl:364
 namespace ns_hknpWorld_getBodyQualityLibrary {
 
-class hknpBodyQualityLibrary
-{
-public:
-    unsigned char m_pad_0000[544];
-};
+class hknpBodyQualityLibrary;
 
 class hknpWorld
 {
@@ -4642,25 +4599,7 @@ namespace ns_hknpDeactivationManager_markIslandForActivation {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long long SpinCount;
-};
 
 class hkCriticalSection
 {
@@ -4993,25 +4932,7 @@ namespace ns_hknpDeactivationManager_setBodyDeactivation {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long long SpinCount;
-};
 
 class hkCriticalSection
 {

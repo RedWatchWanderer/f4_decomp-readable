@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
@@ -84,7 +85,6 @@ public:
     struct FaceRelatedData
     {
         FaceRelatedData();                                                                   // 0x14060c450
-        void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
         BGSCharacterTint::Template::Groups* pTintingTemplate;                                // 0x00
         BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>* pFaceDetailsTextureSetsA;           // 0x08
@@ -335,7 +335,7 @@ bool TESRace::AddDefaultHeadPartSimple(SEX aeSex, BGSHeadPart* apPart)
             FaceRelatedData* pData = pFaceRelatedData[aeSex];
             if (!pData->pHeadPartsA)
             {
-                void* pMemory = MemoryManager::Instance().Allocate(sizeof(BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>), 0, false);
+                void* pMemory = operator new(sizeof(BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>));
                 pData->pHeadPartsA = pMemory ? new (pMemory) BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>() : 0;
             }
             AddToArray(*pData->pHeadPartsA, apPart);
@@ -386,10 +386,6 @@ namespace BGSCharacterMorph
             return uiUniqueID;
         }
 
-        static void* operator new(size_t auiSize) throw()
-        {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
     };
 }
 
@@ -1274,7 +1270,7 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
                 bCleared = true;
             }
             if (!pBodyMorphData[aeSex]) {
-                void* memory = MemoryManager::Instance().Allocate(sizeof(BodyMorphData), 0, false);
+                void* memory = operator new(sizeof(BodyMorphData));
                 pBodyMorphData[aeSex] = memory ? new (memory) BodyMorphData : 0;
             }
             for (unsigned j = 0; j < kdata.size(); ++j) {
@@ -1283,7 +1279,7 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
                 BoneBaseScales* pScales;
                 if (!pBodyMorphData[aeSex]->BoneBaseScalesMap.GetAt(cbone, pScales)) {
 
-                    pScales = static_cast<BoneBaseScales*>(MemoryManager::Instance().Allocate(sizeof(BoneBaseScales), 0, false));
+                    pScales = static_cast<BoneBaseScales*>(operator new(sizeof(BoneBaseScales)));
                     pBodyMorphData[aeSex]->BoneBaseScalesMap.SetAt(cbone, pScales);
                 }
                 const Json::Value& kscale = kentry["Scale"];
@@ -1295,8 +1291,7 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
         } else {
             BodyMorphData* pData = pBodyMorphData[aeSex];
             if (pData && pData->BoneModifiers.Empty() && pData->BoneBaseScalesMap.Empty()) {
-                pData->~BodyMorphData();
-                MemoryManager::Instance().Deallocate(pData, false);
+                delete pData;
                 pBodyMorphData[aeSex] = 0;
             }
         }

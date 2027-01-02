@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stddef.h>
 #include "Setting.h"
@@ -425,6 +425,14 @@ bool CheckedThing_Check(ActiveEffectFactory_CheckTargetArgs* arArgs)
 
 // @f4 0x140c88290  game/magic/TargetValueModifierEffect.cpp:247
 namespace ns_BanishEffect_Start {
+struct BanishEffect
+{
+    char pad0[0x58];
+    void* pTarget; // +0x58
+    char pad60[0x20];
+    uint32_t fMagnitude; // +0x80
+};
+
 class BanishEffect;
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void* Actor_CheckSummonedActor(void* self, uint8_t flag);
@@ -433,7 +441,7 @@ extern "C" void TargetValueModifierEffect_Start(void* self);
 extern "C" void BanishEffect_Start(BanishEffect* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* obj = *reinterpret_cast<void**>(p + 0x58);
+    void* obj = reinterpret_cast<BanishEffect*>(p)->pTarget;
     void* ptargetActor;
     if (obj != nullptr) {
         ptargetActor = MagicTarget_GetTargetAsActor(obj);
@@ -442,7 +450,7 @@ extern "C" void BanishEffect_Start(BanishEffect* self)
     }
     void* found = Actor_CheckSummonedActor(ptargetActor, 1);
     if (found != nullptr) {
-        *reinterpret_cast<uint32_t*>(p + 0x80) = 0;
+        reinterpret_cast<BanishEffect*>(p)->fMagnitude = 0;
         return;
     }
     TargetValueModifierEffect_Start(self);
@@ -575,273 +583,6 @@ public:
     Actor* GetTargetAsActor();
 };
 
-
-class TESForm {
-public:
-    virtual void VFunc0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void VFunc5();
-    virtual void VFunc6();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void VFunc50();
-    virtual void VFunc51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void VFunc76();
-    virtual void VFunc77();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void VFunc112();
-    virtual void VFunc113();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void VFunc139();
-    virtual void VFunc140();
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-    virtual void VFunc161();
-    virtual void VFunc162();
-    virtual void GetCurrentBiped();
-    virtual void SetBiped();
-    virtual void AttachWeapon();
-    virtual void RemoveWeapon();
-    virtual void CreateInventoryList();
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow();
-    virtual void SetObjectReference();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void ApplyMovementDelta();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetCurrent3D();
-    virtual void VFunc179();
-    virtual void VFunc180();
-    virtual void VFunc181();
-    virtual void VFunc182();
-    virtual void OnAddCellPerformQueueReference();
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual void TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry();
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual void GetSaveParentCell();
-    virtual void SetParentCell();
-    virtual void IsDead();
-    virtual void ProcessInWater();
-    virtual void ApplyCurrent();
-    virtual void GetDecalGroup();
-    virtual void InitDefaultWornImpl();
-    virtual void HasKeywordHelper();
-    virtual void PlayPickUpSound();
-    virtual void GetHeading();
-    virtual void SetAvoidanceDisabled();
-    virtual void DrawWeaponMagicHands();
-    virtual void SetPosition();
-    virtual void KillDying();
-    virtual void Resurrect();
-    virtual void PutActorInChairBedQuick();
-    virtual void PutActorOnMountQuick();
-    virtual void Update();
-    virtual void UpdateNoAI();
-    virtual void UpdateMotionDrivenState();
-    virtual void UpdateCharacterControllerSimulationSettings();
-    virtual void PotentiallyFixRagdollState();
-    virtual void UpdateNonRenderSafe();
-    virtual void ShouldHandleEquipNow();
-    virtual void SetCrimeGoldValue();
-    virtual void ModCrimeGoldValue();
-    virtual void RemoveCrimeGoldValue();
-    virtual void GetCrimeGoldValue();
-    virtual void GoToPrison();
-    virtual void ServePrisonTime();
-    virtual void PayFine();
-    virtual void GetCurrentEyeLevel();
-    virtual void SetInDialoguewithPlayer();
-    virtual void GetCannibal();
-    virtual void SetCannibal();
-    virtual void GetVampireFeed();
-    virtual void SetVampireFeed();
-    virtual void InitiateVampireFeedPackage();
-    virtual void InitiateCannibalPackage();
-    virtual void GetEyeHeading();
-    virtual void GetEyeAngles();
-    virtual void GetEyeVector();
-    virtual void SetRefraction();
-    virtual void GetAcrobatics();
-    virtual void Get3DUpdateFlag();
-    virtual void DropObject();
-    virtual void PickUpObject();
-    virtual void AttachArrow();
-    virtual void DetachArrow();
-    virtual void ReloadWeapon();
-    virtual void UseAmmo();
-    virtual void CalculateCachedOwnerIsInCombatantFaction();
-    virtual void GetCombatGroup();
-    virtual void SetCombatGroup();
-    virtual void CheckValidTarget();
-    virtual void InitiateDialogue();
-    virtual void EndDialogue();
-    virtual void SetUpTalkingActivatorActor();
-    virtual void InitiateFlee();
-    virtual void InitiateGetUpPackage();
-    virtual void PutCreatedPackage();
-    virtual void UpdateAlpha();
-    virtual void SetAlpha();
-    virtual void GetAlpha();
-    virtual void IsInCombat();
-    virtual void UpdateCombat();
-    virtual void StopCombat();
-    uint8_t pad08[0x18];
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    uint8_t pad30[0xE0];
-};
 
 class CombatController;
 
@@ -1306,7 +1047,7 @@ void* ScalarDeletingDestructor(BanishEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1324,7 +1065,7 @@ void* ScalarDeletingDestructor(CalmEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1342,7 +1083,7 @@ void* ScalarDeletingDestructor(DemoralizeEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1360,7 +1101,7 @@ void* ScalarDeletingDestructor(FrenzyEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1378,7 +1119,7 @@ void* ScalarDeletingDestructor(RallyEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1396,7 +1137,7 @@ void* ScalarDeletingDestructor(TargetValueModifierEffect* object, unsigned int f
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1414,7 +1155,7 @@ void* ScalarDeletingDestructor(TurnUndeadEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

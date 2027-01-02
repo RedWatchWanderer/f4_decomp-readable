@@ -8,7 +8,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSEffectShaderProperty.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1427bdcc0  bsshader/BSShaderData.cpp:732
 namespace ns_BSShaderData_AddAlphaProperty {
@@ -290,7 +290,7 @@ void BSShaderData::AddAlphaProperty(NiAVObject* apTarget)
 {
     AllocatorContext context(0x1C);
     if ((bAlphaBlend || bAlphaTest) && !bRefraction) {
-        NiAlphaProperty* alpha = new (MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false)) NiAlphaProperty;
+        NiAlphaProperty* alpha = new NiAlphaProperty;
         alpha->SetAlphaBlending(bAlphaBlend);
         alpha->SetSrcBlendMode(eAlphaSrcBlendMode);
         alpha->SetDestBlendMode(eAlphaDestBlendMode);
@@ -516,19 +516,19 @@ BSShaderProperty* BSShaderData::GetShaderProperty()
     BSShaderProperty* property = 0;
     switch (eLightingShader) {
     case 0:
-        property = new (MemoryManager::Instance().Allocate(sizeof(BSLightingShaderProperty), 0, false)) BSLightingShaderProperty;
+        property = new BSLightingShaderProperty;
         break;
     case 1:
-        property = new (MemoryManager::Instance().Allocate(sizeof(BSWaterShaderProperty), 0, false)) BSWaterShaderProperty;
+        property = new BSWaterShaderProperty;
         break;
     case 2:
-        property = new (MemoryManager::Instance().Allocate(sizeof(BSEffectShaderProperty), 0, false)) BSEffectShaderProperty;
+        property = new BSEffectShaderProperty;
         break;
     case 3:
-        property = new (MemoryManager::Instance().Allocate(sizeof(BSSkyShaderProperty), 0, false)) BSSkyShaderProperty;
+        property = new BSSkyShaderProperty;
         break;
     case 4:
-        property = new (MemoryManager::Instance().Allocate(sizeof(BSGrassShaderProperty), 0, false)) BSGrassShaderProperty;
+        property = new BSGrassShaderProperty;
         break;
     }
     return property;

@@ -15,7 +15,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "BSTSmallArrayHeapAllocator_112.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "shared/BSPathingSearchParameters.h"
@@ -560,10 +560,6 @@ public:
   long iRefCount;
   BSPathingLOSMap(NiPoint3, float);
   ~BSPathingLOSMap();
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
-  static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -686,9 +682,6 @@ template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator
 class BSPathingSolution {
 public:
   BSPathingSolution();
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
   void SetLoadedVirtualNodeIndices(int aiFirst, int aiLast);
 
   uint32_t refCount;
@@ -924,15 +917,6 @@ public:
         Goal.Location.uiClientData = uiSaved;
     }
 
-    static void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
-    static void operator delete(void* apMem)
-    {
-        MemoryManager::Instance().Deallocate(apMem, false);
-    }
 };
 
 class BSPathing
@@ -2194,9 +2178,6 @@ namespace BSPathing {
 class EdgeFoundVisitor {
 public:
     virtual ~EdgeFoundVisitor() {}
-    static void operator delete(void* memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 }
 

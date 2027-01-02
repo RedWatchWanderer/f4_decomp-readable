@@ -29,6 +29,12 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D(__m128i 
 
 // @f4 0x142037ad0  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.inl:16
 namespace ns_hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    int64_t* m_heap; // +0x58
+};
+
 typedef uint64_t code_t(...);
 typedef void *LPVOID;
 
@@ -88,7 +94,7 @@ uint64_t * hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection(uint64_t
   HkAddReference((void *)geom);
   self[4] = geom;
   pv3 = (LPVOID)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-  l4 = (**(code_t **)(**(int64_t **)(0x58 + (int64_t)pv3) + 8)) (*(int64_t **)((int64_t)pv3 + 0x58),0x30);
+  l4 = (**(code_t **)(**(int64_t **)(0x58 + (int64_t)pv3) + 8)) (reinterpret_cast<hkMemoryRouter*>(pv3)->m_heap,0x30);
   if (l4 != 0) {
     pl5 = (int64_t *)hkcdPlanarGeometry_ctor_int((uint64_t *)(l4),0,0,0);
   }

@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSScrapArray.h"
@@ -873,7 +874,7 @@ void BSTScatterTableBase_KillTable_PlayerCharacter_2(
                 pentry->pNext = nullptr;
                 if (pPtr != nullptr && _InterlockedDecrement((long*)pPtr) == 0) {
                     VatsEffectTarget_dtor(pPtr);
-                    MemoryManager::Instance().Deallocate(pPtr, false);
+                    operator delete(pPtr);
                 }
             }
             pentry += 1;
@@ -936,7 +937,7 @@ void BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSContainer(BSTScat
                         }
                         BSTArrayBase_dtor(&holder->base);
                         BSTArrayHeapAllocator_dtor(&holder->allocator);
-                        MemoryManager::Instance().Deallocate(holder, false);
+                        operator delete(holder);
                     }
                     entry->pNext = 0;
                 }
@@ -945,7 +946,7 @@ void BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSContainer(BSTScat
         }
         if (abFreeMemory) {
             void* memory = table->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -1744,10 +1745,7 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_505fc073 {
 // addr: 0x140ed5070
 // src: public symbol name, PC_PDB_2019 0x140ed5070
 
-struct bhkNPCollisionObject
-{
-    virtual void v00();
-};
+class bhkNPCollisionObject;
 
 struct Lambda
 {
@@ -1764,10 +1762,6 @@ struct NiAVObject
     virtual void GetRTTI();
     virtual void v03();
     virtual Node* IsNode();
-};
-
-struct Node : NiAVObject
-{
 };
 
 struct Obj
@@ -4170,6 +4164,12 @@ uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTran
 
 // @f4 0x140edde00  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_TESQuest_QuestTargetArray_operator_call {
+struct QuestTargetArray
+{
+    char pad0[0x10];
+    unsigned int iSize; // +0x10
+};
+
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -4187,11 +4187,11 @@ extern "C" int BSContainer_HashMapDeleter_TESQuest_QuestTargetArray_operator_cal
     if (apItem != nullptr) {
         if (apItem->pBuffer != nullptr) {
             BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(apItem));
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apItem) + 0x10) = 0;
+            reinterpret_cast<QuestTargetArray*>(apItem)->iSize = 0;
         }
         BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apItem) + 0x10);
         BSTArrayHeapAllocator_dtor(apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -4711,7 +4711,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_PlayerControllerXRawChannel(void** self, uint32_t flags) {
@@ -4747,7 +4747,7 @@ extern "C" void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_PlayerControl
     self->vtable = &BSAnimationGraphChannel_vftable;
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4761,7 +4761,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_PlayerControllerXSumChannel(void** self, uint32_t flags) {
@@ -4782,7 +4782,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_PlayerControllerYRawChannel(void** self, uint32_t flags) {
@@ -4839,7 +4839,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::BSTAnimationGraphDat
 	ChannelName.~BSFixedString();
 	if (a_flags & 1)
 	{
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4853,7 +4853,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_PlayerControllerYSumChannel(void** self, uint32_t flags) {
@@ -4891,7 +4891,7 @@ void* __fastcall BSTAnimationGraphDataChannel_scalar_deleting_dtor_PlayerDirecti
   aThis->vfptr = (void*)BSAnimationGraphChannel_vftable;
   BSFixedString_dtor(p_ChannelName);
   if ((aFlags & 1u) != 0u) {
-    MemoryManager::Instance().Deallocate(aThis, 0u);
+    operator delete(aThis);
   }
   return aThis;
 }
@@ -4920,7 +4920,7 @@ extern "C" void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_PlayerFirstSp
     self->vtable = &BSAnimationGraphChannel_vftable;
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4949,7 +4949,7 @@ extern "C" void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_PlayerPitchDe
     self->vtable = &BSAnimationGraphChannel_vftable;
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4976,7 +4976,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<PlayerAutoAimAc
 {
     object->BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5003,7 +5003,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<PlayerCommandTy
 {
     object->BSTEventSink<BSTValueRequestEvent<PlayerCommandTypeEvent>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5028,7 +5028,7 @@ void* ScalarDeletingDestructor(BSTEventSink<OtherEventEnabledEvent>* object, uns
 {
     object->BSTEventSink<OtherEventEnabledEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5042,7 +5042,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SayOnceTimeStampStruct(OwnedObje
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5053,7 +5053,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_QuestTargetArray {
 struct BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr { char pad00[0x10]; BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_QuestTargetArray(BSTScatterTableEntry_TESQuest_ptr_QuestTargetArray_ptr* self, uint32_t flags) {
@@ -5078,7 +5078,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CrimeGoldStruct(BSTScatterTableE
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apObject, false);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -5089,7 +5089,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_FriendshipFactionsStruct 
 struct BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct { char pad00[0x10]; BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_FriendshipFactionsStruct(BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* self, uint32_t flags) {
@@ -5106,7 +5106,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_StolenItemValueStruct {
 struct BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct { char pad00[0x10]; BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_StolenItemValueStruct(BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* self, uint32_t flags) {
@@ -5153,7 +5153,7 @@ namespace ns_BSTTuple_NiPointer_NiLight_bool_scalar_deleting_dtor {
 struct BSTTuple { layout::NiPointer_NiLight First; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTTuple_NiPointer_NiLight_bool_scalar_deleting_dtor(BSTTuple* self, uint32_t flags) {
@@ -5182,7 +5182,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<PlayerAutoAimActorEvent>* obj
 {
     BSTValueEventSource_PlayerAutoAimActorEvent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5202,7 +5202,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<PlayerCommandTypeEvent>* obje
 {
     BSTValueEventSource_PlayerCommandTypeEvent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5223,7 +5223,7 @@ void* DeleteNiTMapUnsignedIntUnsignedChar(void* object, uint32_t flags) {
     NiTMapBase_RemoveAll_uchar(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5241,7 +5241,7 @@ void* DeleteNiTMapBaseDFALLNiTMapItemUnsignedIntUnsignedCharUnsignedIntUnsignedC
     NiTMapBase_RemoveAll_uchar(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5285,7 +5285,7 @@ void* BShkbUtils::GraphInspectionFunctor::ScalarDeletingDestructor(unsigned int 
 {
     this->BShkbUtils::GraphInspectionFunctor::~GraphInspectionFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5303,7 +5303,7 @@ void* ScalarDeletingDestructor(IMovementPlayerControlsFilter* object, unsigned i
 {
     IMovementInterface_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5349,7 +5349,7 @@ void* QuestTargetArray_scalar_deleting_dtor(QuestTargetArray* object, uint32_t f
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5379,7 +5379,7 @@ void* ResetJigglerWSModifiersFunctor::ScalarDeletingDestructor(unsigned int flag
 {
     this->ResetJigglerWSModifiersFunctor::~ResetJigglerWSModifiersFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5394,7 +5394,7 @@ void* TeleportPath_scalar_deleting_dtor(void* apArg1, int apArg2)
     TeleportPath_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5408,7 +5408,7 @@ void* ViewCaster_scalar_deleting_dtor(void* apArg1, int apArg2)
     ViewCaster_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5649,17 +5649,17 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->First;
+	ploc->p0 = aValue->First;
 	NiLight* v3 = aValue->First;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->m_uiRefCount);
 	}
-	v2->p0 = v3;
-	v2->u8 = aValue->Second;
+	ploc->p0 = v3;
+	ploc->u8 = aValue->Second;
 	}
 	}
 	return iindex;

@@ -4,15 +4,12 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 
 bool operator==(const BSFixedString& arLhs, const char* apRhs);   // 0x141b42020
 
-__forceinline void* __cdecl operator new(size_t aSize) {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 void __cdecl operator delete(void* apMem) throw();
 
 class NiAVObject;

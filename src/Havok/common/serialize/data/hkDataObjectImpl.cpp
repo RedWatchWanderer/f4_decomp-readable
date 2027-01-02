@@ -266,13 +266,7 @@ typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef int hkDataObject_Iterator;
 typedef hkTypeManager::Type* hkDataObject_Type;
 
-struct hkDataClass_MemberInfo
-{
-	const char* m_name;
-	const hkDataClassImpl* m_owner;
-	hkTypeManager::Type* m_type;
-	const void* m_valuePtr;
-};
+struct hkDataClass_MemberInfo;
 
 // Havok 2014.1 hkDataObjectImpl.h
 class hkDataRefCounted

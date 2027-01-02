@@ -18,7 +18,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/InitActionI.h"
 #include "enums/EXTRA_DATA_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140059c20  shared/havok/BGSMotorAction.cpp:495
 namespace ns_BGSMotorAction_GetVelForce {
@@ -245,8 +245,7 @@ public:
 template <>
 InitActionI* BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);  // sizeof(BGSMotorAction::FanMotor)
-    return memory ? new (memory) BGSMotorAction::FanMotor : 0;
+    return new BGSMotorAction::FanMotor;
 }
 }   // namespace ns_BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Create
 
