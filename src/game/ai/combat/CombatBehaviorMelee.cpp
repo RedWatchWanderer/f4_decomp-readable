@@ -3597,11 +3597,6 @@ void CombatBehaviorRetargetAttack_dtor(CombatBehaviorRetargetAttack* whole)
 
 // @f4 0x14116acc0
 namespace ns_CombatMeleeDebugData_dtor {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* data;
-};
 
 struct AttackData {
     BSFixedString name;

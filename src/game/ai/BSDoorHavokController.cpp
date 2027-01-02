@@ -63,12 +63,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint8_t BSDoorHavokController_vftable;
 
-struct TESObjectREFR {
-    uint8_t unk00[0x10];
-    uint16_t flags;
-    uint8_t unk12[0x36];
-    uint8_t unk48;
-};
+class TESObjectREFR;
 
 extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
 {

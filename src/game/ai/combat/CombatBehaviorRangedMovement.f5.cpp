@@ -570,12 +570,6 @@ public:
 };
 
 class TESBoundObject;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 
 class CombatState

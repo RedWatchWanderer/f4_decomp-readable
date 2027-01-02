@@ -411,10 +411,7 @@ class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 };
 
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-};
+class ExtraDataList;
 
 // src: PC_PDB_2019 (CFilter: a collision filter word, its system group in the high half)
 class CFilter
@@ -552,10 +549,7 @@ public:
     unsigned int uiTriangleCount;    // 0x38
 };
 
-// src: PC_PDB_2019 (Pathing)
-class Pathing
-{
-};
+class Pathing;
 
 // src: PC_PDB_2019 (TBO_InstanceData: its reference count at 0x8)
 class TBO_InstanceData : public BSIntrusiveRefCounted
@@ -598,10 +592,7 @@ public:
     unsigned char cCellState;
 };
 
-// src: PC_PDB_2019 (TES)
-class TES
-{
-};
+class TES;
 
 // src: PC_PDB_2019 (LOADED_REF_DATA)
 struct LOADED_REF_DATA

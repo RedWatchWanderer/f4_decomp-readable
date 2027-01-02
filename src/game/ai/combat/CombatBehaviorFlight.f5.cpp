@@ -87,16 +87,6 @@ private:
 };
 
 
-// src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
-// The sixteen byte aligned point.
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-public:
-    NiPoint3A() { }
-    NiPoint3A(float afX, float afY, float afZ) : NiPoint3(afX, afY, afZ) { }
-    ~NiPoint3A() { }
-};
-
 // The invalid point every pathing goal starts out aimed at, and the one a face target that only
 // names an angle carries.
 extern const NiPoint3 NiPoint3_ZERO;

@@ -831,10 +831,6 @@ public:
 };
 
 
-struct CombatState {
-  char targetState[0x22];
-  bool bTargetKnown;
-};
 struct CombatController {
   char behaviorState[0x48];
   CombatState *pCombatState;
@@ -1531,10 +1527,6 @@ class BGSSaveGameBuffer;
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
-};
-
-// src: PC_PDB_2019 (CombatPath)
-class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
@@ -4934,9 +4926,6 @@ void* CombatBehaviorTree_AddValueNodeF_CombatBehaviorMemberFunc(void* apThis)
 
 // @f4 0x1411c5900  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextCover_bool {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -4985,9 +4974,6 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextCover_bool(void* res
 
 // @f4 0x1411c59f0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_float_CombatBehaviorContextCover {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -5086,24 +5072,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -5454,24 +5423,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -5775,24 +5727,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -6232,14 +6167,6 @@ struct CombatPath
 {
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover* vtbl;
 };
-
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
-
-
 
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover flags);
@@ -11659,22 +11586,11 @@ public:
 
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathingRequest;
-class CombatPathRequestFlight {
-public:
-    CombatPathingRequest* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
 };
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
@@ -11771,22 +11687,11 @@ public:
 
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathingRequest;
-class CombatPathRequestFlight {
-public:
-    CombatPathingRequest* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
 };
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
@@ -11883,22 +11788,11 @@ public:
 
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathingRequest;
-class CombatPathRequestFlight {
-public:
-    CombatPathingRequest* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
 };
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
@@ -15144,10 +15038,7 @@ void* CombatBehaviorAttackFromCover_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x1411cdc90
 namespace ns_CombatBehaviorBlindFireFromCover_scalar_deleting_dtor {
-struct CombatBehaviorBlindFireFromCover
-{
-    void* vtable;
-};
+class CombatBehaviorBlindFireFromCover;
 
 void CombatBehaviorAttackFromCover_dtor(CombatBehaviorBlindFireFromCover* entry);
 

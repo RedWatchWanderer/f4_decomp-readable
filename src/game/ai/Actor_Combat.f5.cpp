@@ -1414,7 +1414,7 @@ class AlchemyItem;
 class TESBoundObject : public TESForm {};
 class MagicItem : public TESBoundObject {};
 class AlchemyItem : public MagicItem {};
-class EnchantmentItem : public MagicItem {};
+class EnchantmentItem;
 
 template <class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:

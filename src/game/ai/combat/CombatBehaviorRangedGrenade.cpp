@@ -585,10 +585,6 @@ namespace ns_CombatBehaviorContextGrenade_LoadGame {
 class CombatObject : public NiRefObject {
 };
 
-// src: PC_PDB_2019 (CombatPath)
-class CombatPath : public CombatObject {
-};
-
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
@@ -4627,18 +4623,7 @@ public:
     uint32_t eState;
 };
 
-class CombatBehaviorTreeNode {
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void* GetName();
-    virtual void Enter(CombatBehaviorThread* thread);
-
-    uint64_t name;
-    CombatBehaviorTreeNode* parent;
-    CombatBehaviorTreeNode** children;
-    uint32_t childCount;
-    uint32_t unk24;
-};
+class CombatBehaviorTreeNode;
 
 
 template <class Context>

@@ -1744,10 +1744,7 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_505fc073 {
 // addr: 0x140ed5070
 // src: public symbol name, PC_PDB_2019 0x140ed5070
 
-struct bhkNPCollisionObject
-{
-    virtual void v00();
-};
+class bhkNPCollisionObject;
 
 struct Lambda
 {
@@ -1764,10 +1761,6 @@ struct NiAVObject
     virtual void GetRTTI();
     virtual void v03();
     virtual Node* IsNode();
-};
-
-struct Node : NiAVObject
-{
 };
 
 struct Obj

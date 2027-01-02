@@ -2570,10 +2570,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fTargetTime; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -3034,13 +3030,6 @@ public:
 };
 
 enum COMBAT_STANCE : int;
-
-class AITimer
-{
-public:
-    float fStartTime;  // guess
-    float fTargetTime;   // guess
-};
 
 class CombatController : public CombatEventSource
 {
@@ -3633,20 +3622,6 @@ public:
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorTreeNode;
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x108];
-    uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
-    uint8_t pad11c[0xC];
-    CombatBehaviorStack::ObjectPtr context;
-    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
-    uint8_t pad140[0x8];
-    uint32_t state;  // src: reasoned (1: do not descend)
-};
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
 // src: reasoned (the data size at +0x18)
@@ -3867,14 +3842,8 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::Enter(Comb
 
 // @f4 0x1410f6c00  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_LoadGame {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
+class BGSLoadGameBuffer;
+class BGSLoadFormBuffer;
 class CombatBehaviorTreeNode;
 
 template <class DerivedT, class BaseT>
@@ -3911,8 +3880,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

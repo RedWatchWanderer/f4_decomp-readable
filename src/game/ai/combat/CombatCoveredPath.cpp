@@ -662,25 +662,6 @@ void CombatCoveredPath_SetSpeed_CombatPath(CombatCoveredPath* object, uint32_t a
 
 // @f4 0x1408ab720  game/ai/combat/CombatCoveredPath.cpp:618
 namespace ns_CombatCoveredPath_SetSpeed_float {
-// src: reasoned name. The listener told about changes (virtual slots 13 and 14).
-class CombatPath {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-    virtual void GetObjectType();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void Update();
-    virtual void Queue();
-    virtual void Start();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void GetPathDistance();
-    virtual void CheckFinalPathSegment();
-    virtual void CalculatePathLocation();
-    virtual void SetSpeed(float value);    // 0D (reasoned name)
-    virtual void SetState(uint32_t state);  // 0E (reasoned name)
-};
 
 // src: PDB 1.10.155 (name). An object with a listener at +0x48.
 struct CombatCoveredPath {
@@ -4368,18 +4349,6 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
-
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
-
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered flags);
 bool TESObjectREFR_IsCellAttached(Actor* source);
@@ -6302,12 +6271,6 @@ struct CombatPathFollowGoalData {
     void* data[13];
 };
 
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
-};
-
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
@@ -6368,36 +6331,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -6530,12 +6463,6 @@ struct CombatPathFollowGoalData {
     void* data[13];
 };
 
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
-};
-
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
@@ -6597,36 +6524,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -8559,10 +8456,7 @@ struct ScrapArrayParts {
     BSTArrayBase base;  // 18
 };
 
-// src: reasoned name. One 0x28-byte item of the array.
-struct CombatNavmeshSearchNode {
-    char unk[0x28];
-};
+class CombatNavmeshSearchNode;
 
 void BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator(ScrapArrayParts* array, uint32_t index, uint32_t count, const CombatNavmeshSearchNode& value);  // constructs items
 

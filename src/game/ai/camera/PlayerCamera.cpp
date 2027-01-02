@@ -1576,10 +1576,7 @@ public:
 };
 
 
-class PlayerCharacter : public Actor {
-public:
-    bool TryDialogueCamera(bool abForce, bool abInstant);
-};
+class PlayerCharacter;
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;     // PlayerControls singleton
 extern PlayerCharacter* pPlayer;    // PlayerCharacter singleton
@@ -1877,27 +1874,6 @@ void PlayerCamera::StartPipboyMode(bool abForcePipboyModeC)
 // @f4 0x14124a980  game/ai/camera/PlayerCamera.cpp:1402
 namespace ns_PlayerCamera_StopPipboyMode {
 class Actor;
-
-class ThirdPersonState : public TESCameraState {
-public:
-    void InitTransition(bool abToThirdPerson);
-
-    uint64_t uiUnk68;    // 0x68
-    uint64_t uiUnk70;    // 0x70
-    uint64_t uiUnk78;    // 0x78
-    uint64_t uiUnk80;    // 0x80
-    uint64_t uiUnk88;    // 0x88
-    uint64_t uiUnk90;    // 0x90
-    uint64_t uiUnk98;    // 0x98
-    uint64_t uiUnkA0;    // 0xa0
-    uint64_t uiUnkA8;    // 0xa8
-    uint64_t uiUnkB0;    // 0xb0
-    uint64_t uiUnkB8;    // 0xb8
-    float fFreeRotationX;   // 0xc0
-    float fFreeRotationY;   // 0xc4
-    uint64_t uiUnkC8;    // 0xc8
-    NiAVObject* pCameraNode;   // 0xd0
-};
 
 template <class T>
 class BSTSmartPointer {

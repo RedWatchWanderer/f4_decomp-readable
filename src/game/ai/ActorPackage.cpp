@@ -423,9 +423,7 @@ struct TESPackage {
     int32_t ePROCEDURE_TYPE;          // 0xc0
 };
 
-struct ActorPackageData {
-    void** vtable;
-};
+class ActorPackageData;
 
 
 struct ActorPackage {

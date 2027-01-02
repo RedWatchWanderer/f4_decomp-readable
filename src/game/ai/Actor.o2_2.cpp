@@ -12026,7 +12026,6 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_5b78de36 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;};
-class TESBoundObject:public TESObject {};
 class BGSInventoryItem {
 public:
     class Stack:public BSIntrusiveRefCounted {

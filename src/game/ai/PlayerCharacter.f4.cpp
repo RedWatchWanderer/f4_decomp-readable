@@ -113,11 +113,7 @@ struct Object3
     struct TESForm* m180;
 };
 
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
+class TESForm;
 
 struct BSPointerHandleSmartPointer
 {
@@ -3708,11 +3704,6 @@ class ActorValue {
 public:
   ActorValueInfo *otherValues[46];
   ActorValueInfo *pPERCEPTION;
-};
-class TESFullName : public BaseFormComponent {
-public:
-  virtual unsigned GetFullNameLength() const;
-  virtual const char *GetFullName() const;
 };
 class TESKey {
 public:
@@ -12133,14 +12124,6 @@ public:
     T* pObject;
     typename T::InstanceData* spInstanceData;
 };
-
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() : uiIndex(0) {}
-    uint32_t uiIndex;
-};
-
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

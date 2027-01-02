@@ -116,18 +116,6 @@ public:
 
 class NiNode : public NiAVObject {};
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnk08;   // 0x8
-    uint64_t uiUnk10;   // 0x10
-    uint64_t uiUnk18;   // 0x18
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-
-
 template <class T>
 class NiPointer {
 public:

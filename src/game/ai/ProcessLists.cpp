@@ -491,9 +491,7 @@ struct DetectionArray_BSTArray_DestructItems_PackageLocationsAwaitingPaths : BST
 
 void BSTArray_DestructItems_PackageLocationsAwaitingPaths(DetectionArray_BSTArray_DestructItems_PackageLocationsAwaitingPaths* array, uint32_t first, uint32_t count) throw();
 
-struct Crime {
-    uint64_t unk00;
-};
+class Crime;
 
 void Crime_dtor(Crime* item) throw();
 
@@ -7091,16 +7089,9 @@ public:
 	AIProcess* pCurrentProcess;
 };
 
-class BSClothExtraData
-{
-};
+class BSClothExtraData;
 
-class AIProcess
-{
-public:
-	const BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>*
-		GetClothExtraDataCache(const Actor& arActor) const;  // src: PDB 1.10.155
-};
+class AIProcess;
 
 struct ActorDistance
 {

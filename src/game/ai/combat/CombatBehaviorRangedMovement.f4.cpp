@@ -582,14 +582,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -874,13 +866,6 @@ public:
     uint64_t pInventoryList;
     uint64_t spExtraList_pPtr;
     uint64_t unk108;
-};
-
-
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
 };
 
 
@@ -1935,7 +1920,6 @@ public:
 };
 
 class CombatObject : public NiRefObject {};
-class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

@@ -2087,7 +2087,6 @@ public:
 };
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 class TESBoundObject : public TESForm {};
 class TESObjectWEAP : public TESBoundObject {};

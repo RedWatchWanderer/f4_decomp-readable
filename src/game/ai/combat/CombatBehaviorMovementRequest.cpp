@@ -2956,10 +2956,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextMovementRequest(vo
 
 // @f4 0x140884bb0
 namespace ns_CombatBehaviorTreeNodeObject2_dtor_CombatBehaviorAcquireResource {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void CombatBehaviorTreeNode_dtor(Object* obj);

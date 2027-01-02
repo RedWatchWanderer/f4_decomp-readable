@@ -51,21 +51,6 @@ extern SettingT<INISettingCollection> fPlayerMaxLookUp;
 extern const float DEG_TO_RAD_FirstPersonState;   // degrees to radians
 extern float appTimer_fDelta;         // frame time
 
-// The part of the player at +0x128 with the sit/sleep state query (virtual slot 36).
-class ActorState
-{
-public:
-    virtual void Unk00(); virtual void DoGetNumericID(); virtual void DoGetPathingLocation(); virtual void DoGetLocation(); virtual void DoGetEulerAngles();
-    virtual void DoGetMovementSpeed(); virtual void DoGetAnimationSpeed(); virtual void DoGetCurrentSpeed(); virtual void DoGetRotationSpeed(); virtual void DoGetMovementRotation();
-    virtual void DoGetCurrentMaxSpeeds(); virtual void DoGetMovementRadius(); virtual void DoGetMovementWidth(); virtual void DoGetMovementLength(); virtual void DoGetMovementHeight();
-    virtual void DoGetMovementPitch(); virtual void DoGetLookingHeight(); virtual void DoGetPathingRadius(); virtual void DoMakeDefaultMovementParameters(); virtual void DoGetDefaultMovementParameters();
-    virtual void DoGetFlightAngleGain(); virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter(); virtual void DoCanRotate();
-    virtual void DoUpdatePathingRequest(); virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles();
-    virtual void DoGetLookingLocation(); virtual void DoGetSprinting(); virtual void DoIsHovering(); virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState();
-    virtual void DoSetSitSleepState();
-    virtual int DoGetSitSleepState();
-};
-
 struct PlayerCharacter
 {
     char pad000[0x128];
@@ -171,30 +156,6 @@ class NiAVObject {
 public:
     uint8_t pad00[0x70];
     NiMatrix3 m_kWorld_m_Rotate;
-};
-
-class IAnimationGraphManagerHolder {
-public:
-    virtual void vfunc00();
-    virtual void NotifyAnimationGraphImpl();
-    virtual void EventSuccessfullyProcessed();
-    virtual void ModifyInitialAnimationStateImpl();
-    virtual void GetAnimationGraphManagerImpl();
-    virtual void SetAnimationGraphManagerImpl();
-    virtual void PopulateGraphNodesToTarget();
-    virtual void ConstructAnimationGraph();
-    virtual void InitializeAnimationGraphVariables();
-    virtual void SetupAnimEventSinks();
-    virtual void DoFailedToLoadGraph();
-    virtual void CreateAnimationChannels();
-    virtual void PostCreateAnimationGraphManager();
-    virtual void PostChangeAnimationManager();
-    virtual void ShouldUpdateAnimation();
-    virtual void GetGraphVariableCacheSize();
-    virtual void vfunc16();
-    virtual void vfunc17();
-    virtual void vfunc18();
-    virtual bool GetGraphVariableImpl(const BSFixedString& name, float& out) const;
 };
 
 class Actor {

@@ -664,9 +664,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_CombatState(
 
 // @f4 0x14115d170  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatGroup {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -715,9 +712,6 @@ void* CombatBehaviorTree_AddValueNodeT_CombatGroup(void* result, const char* apN
 
 // @f4 0x14115d260  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatState_bool {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -766,9 +760,6 @@ void* CombatBehaviorTree_AddValueNodeT_CombatState_bool(void* result, const char
 
 // @f4 0x14115d450  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;

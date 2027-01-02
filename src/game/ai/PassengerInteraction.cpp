@@ -965,9 +965,7 @@ bool PassengerInteraction_CanBeginInteractionImpl(MountInteraction* interaction,
 namespace ns_PassengerInteraction_EndInteractionFinalizeImpl {
 extern "C" void PassengerInteraction_EndMountState(void* self);
 
-struct PassengerInteraction {
-    void** vtbl;
-};
+class PassengerInteraction;
 
 extern "C" void PassengerInteraction_EndInteractionFinalizeImpl(PassengerInteraction* self)
 {
@@ -3022,9 +3020,7 @@ namespace ns_AutoRegisterFactory_ctor_PassengerInteraction {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_PassengerInteraction[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00

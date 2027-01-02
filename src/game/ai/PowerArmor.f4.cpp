@@ -1180,15 +1180,6 @@ enum
     ARMO_ID = 0x1d
 };
 
-// Slot 1 is the keyword test.  src: PC_PDB_2019 (class name), reasoned member name
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
-
 class TESBoundObject : public TESForm
 {
 };
@@ -2176,16 +2167,6 @@ bool Actor::PowerArmor_QActorInPowerArmor()
 // @f4 0x1409cca10  game/ai/PowerArmor.cpp:1164
 namespace ns_PowerArmor_GetExitLocation {
 
-// src: PC_PDB_2019 (NiRefObject: the virtual functions and the reference count)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();   // src: modding-community layout (virtual slot 1)
-    long uiRefCount;
-};
-
-
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
 class NiPointer
@@ -2227,7 +2208,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -4190,12 +4170,6 @@ public:
 
     unsigned int uiUnknown08;  // meaning unknown
     unsigned int uiUnknown0C;  // state bits; meaning unknown
-};
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
 };
 
 class BSMovementDataChangedEvent;

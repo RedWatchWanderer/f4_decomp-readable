@@ -8566,16 +8566,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8
 struct ActionTarget;
 void StopActorAttack_Actor_Combat(ActionTarget* target, uint32_t entryId, uint32_t status);
 
-struct TESForm
-{
-    void** dispatch;
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
 struct EntryState
 {
     uint64_t stateData[7];
@@ -8982,10 +8972,6 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_e687dbce(void* arFunctor)
 
 // @f4 0x140e0a740  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ebd7a76d {
-struct TESForm {
-    uint8_t header[0x1a];
-    uint8_t cFormType;
-};
 
 struct EntryData {
     uint8_t header[0x38];
@@ -9540,12 +9526,6 @@ struct EquippedItemState {
     int iAttackState;
 };
 
-struct EquippedItem {
-    TESForm* pObject;
-    uint8_t pad08[0x18];
-    EquippedItemState* pState;
-};
-
 struct EquippedItemArray;
 
 
@@ -9648,12 +9628,6 @@ enum ForEachResult {
 struct EquippedItemState {
     uint8_t pad00[0x38];
     int iAttackState;
-};
-
-struct EquippedItem {
-    TESForm* pObject;
-    uint8_t pad08[0x18];
-    EquippedItemState* pState;
 };
 
 struct EquippedItemArray;
