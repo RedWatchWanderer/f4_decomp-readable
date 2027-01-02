@@ -599,9 +599,6 @@ namespace ns_ActorMagicCaster_FinishCastImpl {
 // dual casting; then clears the two low flag bits and the value at +0xF0.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-
-
 // src: RTTI (ActorMagicCaster; SimpleAnimationGraphManagerHolder at +0x48, BSTEventSink at +0x60)
 class ActorMagicCaster : public MagicCaster
 {
@@ -1134,7 +1131,6 @@ bool DoAction(Actor* apActor, DEFAULT_OBJECT aeAction);
 
 // gSourceActionMap from its first eInterruptAction (0xC in) on: a row of four actions for each casting source.
 extern const DEFAULT_OBJECT DAT_143786494[][4];
-
 
 class ActorMagicCaster : public MagicCaster
 {
@@ -2191,7 +2187,6 @@ public:
     uint32_t m_handle;
 };
 
-
 // src: PC_PDB_2019
 class BGSSaveGameBuffer;
 
@@ -2200,7 +2195,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     static void SaveControllerManager(NiControllerManager* apManager, BGSSaveGameBuffer* apSaveGameBuffer, float afTime);
 };
-
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -2283,7 +2277,6 @@ public:
 
 class BGSArtObject;
 
-
 // src: PC_PDB_2019 (NiPointer<NiAVObject>)
 struct NiAVObjectPointer
 {
@@ -2303,7 +2296,6 @@ public:
 
 extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
 
-
 // src: PC_PDB_2019
 class AnimationStreamSaveGame : public IAnimationStreamWrite
 {
@@ -2313,7 +2305,6 @@ public:
 
     BGSSaveGameBuffer* pSaveGameBuffer;     // 08
 };
-
 
 // src: PC_PDB_2019 (BSTEventSink<BSAnimationGraphEvent>)
 class AnimationGraphEventSink
@@ -2441,8 +2432,6 @@ class BGSArtObject : public TESForm
 {
 };
 
-
-
 // src: PC_PDB_2019
 class BGSLoadGameSubBuffer
 {
@@ -2459,8 +2448,6 @@ public:
 
     char* pBuffer;      // 00
 };
-
-
 
 // src: PC_PDB_2019 (BSTEventSink<BSAnimationGraphEvent>)
 class AnimationGraphEventSink
@@ -2744,7 +2731,6 @@ struct MagicCaster
     virtual void GetCasterStatsObject();
     virtual LocalActor* GetCasterAsActor();
 
-
     char pad08[0x20];
     MagicItem* pCurrentSpell;
 };
@@ -3003,7 +2989,6 @@ struct NiNode
     virtual void unk1e0();
     virtual void DetachChild(void*);
 };
-
 
 extern void* BSShaderManager_St;
 void* ShadowSceneNode_RemoveLight_NiPointer(void*, NiPointer_BSLight*);
@@ -3824,8 +3809,6 @@ class TESFile;
 
 enum DEFAULT_OBJECT : int; // src: PC_PDB_2019
 
-
-
 // src: modding community default object manager layout
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
 {
@@ -4205,74 +4188,6 @@ uint32_t BSTArray_Add_ActorWardHealthChannel(ObjectPointerArray* array, Referenc
 }
 }   // namespace ns_BSTArray_Add_ActorWardHealthChannel
 
-// @f4 0x140c55810  bscore/bstarrayalg.h:197
-namespace ns_Find_MagicSystem_CastingSource_ArrayEqualFunctor {
-struct SearchValue
-{
-    uint32_t value;
-};
-
-struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4
-{
-    uint32_t unknown000;
-    uint8_t unknown004[4];
-    void* data;
-    uint32_t iSize;
-};
-
-int Find_MagicSystem_CastingSource_ArrayEqualFunctor(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* arArray, SearchValue* arValue, uint32_t aiStartIndex,
-    const ArrayEqualFunctor<MagicSystem::CastingSource,MagicSystem::CastingSource>& arFunctor)
-{
-    uint32_t isize = arArray->iSize;
-    int result = -1;
-    for (; aiStartIndex < isize; ++aiStartIndex)
-    {
-        if (result != -1)
-            break;
-        uint32_t* entries;
-        if (arArray->unknown000 & 0x80000000)
-            entries = (uint32_t*)&arArray->data;
-        else
-            entries = (uint32_t*)arArray->data;
-        if (entries[aiStartIndex] == arValue->value)
-            result = aiStartIndex;
-    }
-    return result;
-}
-}   // namespace ns_Find_MagicSystem_CastingSource_ArrayEqualFunctor
-
-// @f4 0x140c55870  bscore/bstarrayalg.h:220
-namespace ns_Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator {
-struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    union
-    {
-        uint32_t* heapEntries;
-        uint32_t localEntries[2];
-    };
-    uint32_t iSize;
-};
-
-int Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* arArray, const uint32_t& arValue)
-{
-    uint32_t count = arArray->iSize;
-    int found = -1;
-    for (uint32_t i = 0; i < count && found == -1; ++i)
-    {
-        uint32_t* entries;
-        if (arArray->flags & 0x80000000u)
-            entries = arArray->localEntries;
-        else
-            entries = arArray->heapEntries;
-        if (entries[i] == arValue)
-            found = (int)i;
-    }
-    return found;
-}
-}   // namespace ns_Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator
-
 // @f4 0x140c558d0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor {
 struct ClearControllerEnchantmentEffectsVisitor { ReferenceEffectController* pController; };   // the members used here
@@ -4406,18 +4321,6 @@ public:
 template BSTAnimationGraphDataChannel<Actor, float, ActorWardHealthChannel>::BSTAnimationGraphDataChannel(
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel_ctor
-
-// @f4 0x140c55ad0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_ctor(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_ctor
 
 // @f4 0x140c55b00  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_MagicSystem_CastingSource_1_ctor {
@@ -4750,7 +4653,6 @@ public:
     virtual ~ActorMagicCaster();
 };
 
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -5015,43 +4917,6 @@ void* RefAttachTechniqueInput_scalar_deleting_dtor(RefAttachTechniqueInput* apAr
 }
 }   // namespace ns_RefAttachTechniqueInput_scalar_deleting_dtor
 
-// @f4 0x140c561c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add {
-// The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
-
-    uint32_t capacity;  // 00
-    uint32_t pad04;
-    union {
-        void* heap;     // 08
-        char local[N];
-    };
-};
-
-// A BSTSmallArray of 4-byte items.
-struct SmallArray140c561c0 {
-    BSTSmallArrayHeapAllocator<4> allocator;  // 00
-    BSTArrayBase base;                        // 10
-
-    uint32_t BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& item);
-};
-
-// BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
-uint32_t SmallArray140c561c0::BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
-    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (iindex != 0xffffffff)
-    {
-        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add
-
 // @f4 0x140c56240  game/magic/ActorMagicCaster.cpp:238
 namespace ns_ReticuleController_Add {
 template <uint32_t N>
@@ -5115,46 +4980,6 @@ uint32_t BSTSmartPointerBSAnimationGraphChannelBSTSmartPointerIntrusiveRefCountA
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
-// @f4 0x140c56330  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_MagicSystem {
-// The allocator functor's vtable for a four-element small array.
-// src: RTTI (??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$03@@@@6B@)
-extern "C" char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
-
-// The small-array allocator: a capacity-and-flags word, a count and the heap block.
-struct SmallArrayAllocator {
-    uint32_t capacityAndFlags;  // +0x00
-    uint32_t size;              // +0x04
-    void* data;                 // +0x08
-};
-
-// The small array: the allocator followed by the shared array base.  src: reasoned name
-struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4 {
-    SmallArrayAllocator ExtendedBuffer;  // +0x00
-    BSTArrayBase base;              // +0x10
-};
-
-// The stack allocator functor handed to the array.  src: reasoned name
-struct AllocatorFunctor {
-    void* vtable;     // +0x00
-    void* allocator;  // +0x08
-};
-
-// Appends one four-byte element and returns its index, or -1 when the array is full.
-uint32_t BSTArray_AddUninitialized_MagicSystem(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* self)
-{
-    uint32_t capacity = self->ExtendedBuffer.capacityAndFlags;
-
-    AllocatorFunctor functor;
-    functor.allocator = self;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable;
-
-    return self->base.AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
-        capacity & 0x7fffffff, 4);
-}
-}   // namespace ns_BSTArray_AddUninitialized_MagicSystem
-
 // @f4 0x140c56370  game/magic/ActorMagicCaster.cpp:265
 struct TimedInlineWordArray {
   uint32_t capacityFlags;
@@ -5179,51 +5004,8 @@ bool AcceptTimedFirstKey(TimedInlineWordArray *object, uint32_t key) {
   return false;
 }
 
-// @f4 0x140c563c0  bscore/BSTArray.inl:1188
-// BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_140c563c0 {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-};
-
-struct SmallArray_140c563c0 {
-    void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator_140c563c0 ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 10
-};
-
-void SmallArray_140c563c0::BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (a_freeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-
-// @f4 0x140c56410  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_MagicSystem {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_MagicSystem()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_MagicSystem
-
 // @f4 0x140c56420  bsshader/BSLight.h:240
 class NiLight;
-
 
 // src: PC_PDB_2019 0x140c56420
 NiLight* BSLight::GetLight() const
@@ -5320,29 +5102,6 @@ void ReticuleController_LoadGame(void* pThis, BGSLoadGameBuffer* apLoadGameBuffe
 }
 }   // namespace ns_ReticuleController_LoadGame
 
-// @f4 0x140c56550  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_MagicSystem {
-extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
-
-struct Array_140c56550 {
-    uint32_t flags;
-    uint32_t pad04;
-    void* data;
-    BSTArrayBase base;
-};
-
-extern "C" void BSTArray_MoveItems_MagicSystem(Array_140c56550* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* items;
-    if ((self->flags & 0x80000000U) != 0) {
-        items = &self->data;
-    } else {
-        items = self->data;
-    }
-    BSTArrayBase_MoveItems(&self->base, items, aiDestIndex, aiSrcIndex, aiCount, 4);
-}
-}   // namespace ns_BSTArray_MoveItems_MagicSystem
-
 // @f4 0x140c56590  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel {
 struct BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel
@@ -5364,44 +5123,6 @@ void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel(B
     object->iValue = *(uint32_t*)&copy;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel
-
-// @f4 0x140c56710  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Remove {
-extern "C" void BSTArrayBase_MoveItems(void* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
-
-struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4 {
-    uint32_t flags;
-    uint32_t unk04;
-    uint64_t unk08;
-    uint32_t iSize;
-};
-
-extern "C" void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Remove(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* self, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t size = self->iSize;
-    if (aiHowMany == size) {
-        void* data;
-        if (self->flags & 0x80000000U) {
-            data = &self->unk08;
-        } else {
-            data = *reinterpret_cast<void**>(&self->unk08);
-        }
-        if (data != nullptr) {
-            self->iSize = 0;
-        }
-        return;
-    }
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    void* data;
-    if (self->flags & 0x80000000U) {
-        data = &self->unk08;
-    } else {
-        data = *reinterpret_cast<void**>(&self->unk08);
-    }
-    BSTArrayBase_MoveItems(&self->iSize, data, aiIndex, aiIndex + aiHowMany, remaining, 4);
-    self->iSize -= aiHowMany;
-}
-}   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Remove
 
 // @f4 0x140c56800  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_ActorWardHealthChannel {
@@ -5491,7 +5212,6 @@ namespace
 // @f4 0x140c56920  bsmain/BSAttachTechniques.h:54
 namespace ns_BSAttachTechniques_AttachTechniqueInput_SetRoot {
 
-
 namespace BSAttachTechniques {
 struct AttachTechniqueInput
 {
@@ -5515,74 +5235,6 @@ void BSAttachTechniques::AttachTechniqueInput::SetRoot(NiNode* apRoot)
     }
 }
 }   // namespace ns_BSAttachTechniques_AttachTechniqueInput_SetRoot
-
-// @f4 0x140c56980  bscore/BSTArray.inl:380
-namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_SetSize {
-struct MagicSystem_CastingSource;  // MagicSystem::CastingSource
-
-// The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // BSTSmallArrayHeapAllocatorCore::Allocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Allocate(uint32_t count, uint32_t itemSize, uint32_t localSize);
-    // BSTSmallArrayHeapAllocatorCore::Reallocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    bool Allocate(uint32_t count, uint32_t itemSize) { return BSTSmallArrayHeapAllocatorCore_Allocate(count, itemSize, LocalSize); }
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-    {
-        return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, LocalSize);
-    }
-
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4>>
-struct MagicSystem_CastingSourceArraySmall4 : BSTSmallArrayHeapAllocator<4>, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool MagicSystem_CastingSourceArraySmall4::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else {
-        uint32_t capacity = GetCapacity();
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = Allocate(aiNewSize, 4  /* sizeof(MagicSystem::CastingSource) */);
-            } else {
-                bres = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(MagicSystem::CastingSource) */);
-            }
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_SetSize
 
 // @f4 0x140c56a30  shared/magic/MagicItem.h:387
 namespace ns_MagicItem_UsesProjectile {

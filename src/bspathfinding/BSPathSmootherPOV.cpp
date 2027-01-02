@@ -2612,19 +2612,6 @@ void** BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_ctor(BSTArray_BSPathSmoo
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_ctor
 
-// @f4 0x1424d3450  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BSPathSmootherPOVNode {
-void BSTArrayBase_ctor(void* array);  // the array base's constructor
-
-// Sets the first field to 0x80000000 and constructs the array at +0x68; returns the object.
-char* BSTArray_ctor_BSPathSmootherPOVNode(char* object)
-{
-    *reinterpret_cast<uint32_t*>(object) = 0x80000000;
-    BSTArrayBase_ctor(object + 0x68);
-    return object;
-}
-}   // namespace ns_BSTArray_ctor_BSPathSmootherPOVNode
-
 // @f4 0x1424d34f0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
@@ -3836,53 +3823,6 @@ BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjec
 
 // @f4 0x1424d4e60  bscore/BSTArray.inl:1188
 template void BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>::Clear(bool);
-
-// @f4 0x1424d4e90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSPathSmootherPOVNode {
-// BSTArray_Clear_BSPathSmootherPOVNode: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-};
-
-struct BSTArray {
-    void BSTArray_Clear_BSPathSmootherPOVNode(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 68
-};
-
-void BSTArray::BSTArray_Clear_BSPathSmootherPOVNode(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSPathSmootherPOVNode
 
 // @f4 0x1424d4ed0  bscore/BSTArray.inl:1188
 template void BSTArray<BSNavmesh*, BSScrapArrayAllocator>::Clear(bool);

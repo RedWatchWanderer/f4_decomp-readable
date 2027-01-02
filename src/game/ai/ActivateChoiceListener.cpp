@@ -1,4 +1,13 @@
 // Functions of game/ai/ActivateChoiceListener in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -17,6 +26,8 @@
 #include "shared/RefObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 // @f4 0x1408327d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActivateChoiceListener_lambda_3917b636_operator_call {
@@ -282,29 +293,8 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActivateChoiceListener(RefObject
 }
 
 // @f4 0x140833170  bscore/BSTArray.inl:1188
-struct Object
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    void* pointer;
-    uint8_t unknown010[0x18];
-    uint32_t iSize;
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* object);
-
-void BSTArray_Clear_BGSEntryPointFunctionDataActivateChoice(Object* object, bool notify)
-{
-    void* target = (object->flags & 0x80000000) != 0 ? (void*)&object->pointer : object->pointer;
-    if (target != NULL)
-    {
-        if (notify)
-        {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(object);
-        }
-        object->iSize = 0;
-    }
-}
+class BGSEntryPointFunctionDataActivateChoice;
+template void BSTArray<BGSEntryPointFunctionDataActivateChoice*, BSTSmallArrayHeapAllocator<32>>::Clear(bool);
 
 // @f4 0x142a6dee0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActivateChoiceListener {

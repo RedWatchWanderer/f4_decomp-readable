@@ -4117,56 +4117,6 @@ void BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator(Comba
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator
 
-// @f4 0x1408b0ca0  bscore/BSTArray.inl:1352
-namespace ns_BSTArray_ConstructItems_GenericShape_320 {
-namespace CombatMathUtilities
-{
-	// A shape kept as a raw 160-byte buffer.  src: PC_PDB_2019 0x1408b0ca0
-	class GenericShape {
-	public:
-		unsigned char pBuffer[160];
-	};
-}
-
-// Small-buffer allocator: a capacity word (bit 31 set while the elements live in the inline
-// buffer), then either the heap pointer or N bytes of inline storage.  src: PC_PDB_2019 0x1408b0ca0
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-	void* GetBuffer() { return (capacity & 0x80000000u) ? static_cast<void*>(data.local) : data.heap; }
-
-	uint32_t capacity;
-	union {
-		void* heap;
-		char local[N];
-	} data;
-};
-
-// A growable array: the allocator at offset 0, the shared element count after it.
-// src: PC_PDB_2019 0x1408b0ca0
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	template <class P0>
-	void ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, P0 aP0);
-};
-
-// Copy-constructs aiCount elements from aP0, starting at aiStartIndex.
-// src: PC_PDB_2019 0x1408b0ca0
-template <class T, class Allocator>
-template <class P0>
-void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, P0 aP0)
-{
-	T* ploc = static_cast<T*>(this->GetBuffer()) + aiStartIndex;
-	for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
-		new (ploc) T(aP0);
-	}
-}
-
-template void BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::
-	ConstructItems<const CombatMathUtilities::GenericShape&>(uint32_t, uint32_t, const CombatMathUtilities::GenericShape&);
-}   // namespace ns_BSTArray_ConstructItems_GenericShape_320
-
 // @f4 0x1408b0da0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_Cone {
 namespace CombatMathUtilities {
@@ -5466,38 +5416,6 @@ ScrapArray28* BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_ctor(ScrapA
     return array;
 }
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_ctor
-
-// @f4 0x1408b2590  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_GenericShape {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x140 bytes inline (count after the inline space).
-struct SmallArray140 : public BSTSmallArrayHeapAllocator<0x140>, public BSTArrayBase {
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empty)
-
-// src: reasoned name (BSTSmallArray<T>::BSTSmallArray, one instance of the template, written out as a free
-// function). Starts empty with the items stored inline.
-SmallArray140* BSTArray_ctor_GenericShape(SmallArray140* array)
-{
-    array->capacityAndFlag = 0x80000000;
-    BSTArrayBase_ctor(array);
-    return array;
-}
-}   // namespace ns_BSTArray_ctor_GenericShape
 
 // @f4 0x1408b2630  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_CombatMathUtilities_GenericShape_2_ctor {
@@ -7836,57 +7754,6 @@ struct CombatNavmeshSearchNode {
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized
 template unsigned int BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized::CombatNavmeshSearchNode, BSScrapArrayAllocator>::AddUninitialized();
 
-// @f4 0x1408b6a90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_GenericShape {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x140 bytes inline (count after the inline space).
-struct SmallArray140 : public BSTSmallArrayHeapAllocator<0x140>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0xa0-byte item through the small-array allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_CombatMathUtilities(SmallArray140* array)
-{
-    uint32_t capacity = array->capacityAndFlag & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x140>> allocator(array);
-    return array->AddUninitialized(allocator, capacity, 0xa0);
-}
-}   // namespace ns_BSTArray_AddUninitialized_GenericShape
-
-// @f4 0x1408b6ad0  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 320); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Allocate
-
-// @f4 0x1408b6ae0  bscore/BSTSmallArray.inl:36
-namespace ns_BSTSmallArrayHeapAllocator_320_Allocate {
-void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
-
-void BSTSmallArrayHeapAllocator_320_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x140);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_320_Allocate
-
 // @f4 0x1408b6e00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CombatCoverSearchDebugData {
 
@@ -7967,79 +7834,6 @@ struct CombatNavmeshSearchNode {
 };
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear
 template void BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_Clear::CombatNavmeshSearchNode, BSScrapArrayAllocator>::Clear(bool);
-
-// @f4 0x1408b6fa0  bscore/BSTArray.inl:1188
-// BSTArray_Clear_GenericShape: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-    uint64_t buffer88;  // 88
-    uint64_t buffer90;  // 90
-    uint64_t buffer98;  // 98
-    uint64_t bufferA0;  // A0
-    uint64_t bufferA8;  // A8
-    uint64_t bufferB0;  // B0
-    uint64_t bufferB8;  // B8
-    uint64_t bufferC0;  // C0
-    uint64_t bufferC8;  // C8
-    uint64_t bufferD0;  // D0
-    uint64_t bufferD8;  // D8
-    uint64_t bufferE0;  // E0
-    uint64_t bufferE8;  // E8
-    uint64_t bufferF0;  // F0
-    uint64_t bufferF8;  // F8
-    uint64_t buffer100;  // 100
-    uint64_t buffer108;  // 108
-    uint64_t buffer110;  // 110
-    uint64_t buffer118;  // 118
-    uint64_t buffer120;  // 120
-    uint64_t buffer128;  // 128
-    uint64_t buffer130;  // 130
-    uint64_t buffer138;  // 138
-    uint64_t buffer140;  // 140
-};
-
-struct SmallArray {
-    void BSTArray_Clear_GenericShape(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 148
-};
-
-void SmallArray::BSTArray_Clear_GenericShape(bool a_freeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (a_freeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
 
 // @f4 0x1408b6fe0  bspathfinding/BSPathingSolution.h:477
 void BSPathingNode_dtor(uint64_t);
@@ -8510,35 +8304,6 @@ uint64_t * BSTDerivedCreator_CombatPathingRequestCovered_BSPathingRequest_Create
   return (uint64_t *)0x0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatPathingRequestCovered_BSPathingRequest_Create
-
-// @f4 0x1408b8b50  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Deallocate {
-class ForwardTarget;
-
-void* BSTSmallArrayHeapAllocatorCore_Deallocate(ForwardTarget* target);  // the forwarded call
-
-// src: reasoned name. An owner holding the target pointer at +0x8.
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320 {
-    char unk00[0x8];
-    ForwardTarget* pAllocator;  // 8
-};
-
-// src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320* owner)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Deallocate
-
-// @f4 0x1408b8b60  bscore/BSTSmallArray.inl:59
-namespace ns_BSTSmallArrayHeapAllocator_320_Deallocate {
-void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-void BSTSmallArrayHeapAllocator_320_Deallocate(void)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate();
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_320_Deallocate
 
 // @f4 0x1408b8bd0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_NiPointer_CombatCoverSearchDebugData {
@@ -9235,42 +9000,6 @@ bool CombatSuppressiveFireBehavior::QValid()
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_QValid
 
-// @f4 0x1408bd080  bscore/BSTArray.h:844
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Reallocate {
-class BlockStore;
-
-// src: reasoned name. Copies a block region in the store; the last argument is the element size.
-void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth,
-                   uint32_t elementSize);
-
-// src: reasoned name. An owner holding the block store at +8.
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320 {
-    void* unk00;        // 00
-    BlockStore* pAllocator;  // 08
-};
-
-// src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x140-byte elements.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Reallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x140);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_Reallocate
-
-// @f4 0x1408bd0b0  bscore/BSTSmallArray.inl:50
-namespace ns_BSTSmallArrayHeapAllocator_320_Reallocate {
-class BlockStore;
-
-// src: reasoned name. Copies a block region in the store; the last argument is the element size.
-void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, void* second, void* third, uint32_t fourth, uint32_t fifth,
-                   uint32_t elementSize);
-
-// src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x140-byte elements.
-void BSTSmallArrayHeapAllocator_320_Reallocate(BlockStore* store, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Reallocate(store, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x140);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_320_Reallocate
-
 // @f4 0x1408be7f0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize {
 struct CombatNavmeshSearchNode {
@@ -9278,40 +9007,6 @@ struct CombatNavmeshSearchNode {
 };
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize
 template bool BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_SetAllocSize::CombatNavmeshSearchNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
-
-// @f4 0x1408be830  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_CombatMathUtilities {
-struct CombatMathUtilities_GenericShape;  // CombatMathUtilities::GenericShape
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>
-struct CombatMathUtilities_GenericShapeArraySmall320 : BSTSmallArrayHeapAllocator<320>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void CombatMathUtilities_GenericShapeArraySmall320::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 160  /* sizeof(CombatMathUtilities::GenericShape) */);
-}
-}   // namespace ns_BSTArray_SetAllocSize_CombatMathUtilities
 
 // @f4 0x1408be8c0  game/ai/combat/CombatCoveredPath.cpp:866
 namespace ns_CombatPathingSearchPolicyCovered_SetData {
@@ -9531,60 +9226,6 @@ bool BSTArray_CombatNavmeshSearchNode::SetSize(uint32_t aiNewSize) {
     return bres;
 }
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetSize
-
-// @f4 0x1408bec60  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_CombatMathUtilities {
-extern "C" {
-bool __fastcall BSTSmallArrayHeapAllocatorCore_Allocate(void* alloc, uint32_t newCap, uint32_t elemSize, uint32_t localBytes);
-bool __fastcall BSTSmallArrayHeapAllocatorCore_Reallocate(void* alloc, uint32_t newCap, uint32_t oldSize, uint32_t a4, uint32_t a5, uint32_t elemSize, uint32_t localBytes);
-void __fastcall BSTArray_ConstructDefaultItems_CombatMathUtilities(void* arr, uint32_t start, uint32_t count);
-}
-
-struct BSTArray {
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-    uint32_t pad04;
-    union {
-        uint8_t localBuf[0x140];
-        void* heapData;
-    };
-    uint32_t iSize;
-
-    void* GetData() { return local ? localBuf : heapData; }
-
-    bool SetSize(uint32_t auiNewSize);
-};
-
-// Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
-// src: PC_PDB_2019 0x1408bec60
-bool BSTArray::SetSize(uint32_t aiNewSize) {
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            iSize = 0;
-        }
-    } else if (aiNewSize == iSize) {
-        bres = true;
-    } else {
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = BSTSmallArrayHeapAllocatorCore_Allocate(this, aiNewSize, 0xa0, 0x140);
-            } else {
-                bres = BSTSmallArrayHeapAllocatorCore_Reallocate(this, aiNewSize, iSize, 0, 0, 0xa0, 0x140);
-            }
-            if (bres) {
-                BSTArray_ConstructDefaultItems_CombatMathUtilities(this, iSize, aiNewSize - iSize);
-            }
-        } else if (aiNewSize >= iSize) {
-            BSTArray_ConstructDefaultItems_CombatMathUtilities(this, iSize, aiNewSize - iSize);
-        }
-    }
-    if (bres) {
-        iSize = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_CombatMathUtilities
 
 // @f4 0x1408bee90  game/ai/combat/CombatPath.h:270
 namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered {

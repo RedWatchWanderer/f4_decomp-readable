@@ -5897,66 +5897,6 @@ int CombatCoverUtilities_lambda_a9fc9d72_operator_call(Filter* self, const layou
 }
 }   // namespace ns_CombatCoverUtilities_lambda_a9fc9d72_operator_call
 
-// @f4 0x141014410  bscore/BSTArray.inl:641
-namespace ns_BSTArray_Add_uchar_512 {
-// src: PC_PDB_2019 0x141014410
-
-template <class T, class U>
-struct BSTTuple
-{
-    BSTTuple(T aFirst, U aSecond) : first(aFirst), second(aSecond) {}
-
-    T first;
-    U second;
-};
-
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacity : 31;    // 0x00
-    uint32_t local : 1;        // 0x00
-
-    union
-    {
-        void* heap;            // 0x08
-        char stack[N];         // 0x08
-    };
-
-    uint32_t GetCapacity() const { return capacity; }
-    void* GetData() { return local ? stack : heap; }
-};
-
-template <class T, class Allocator>
-class BSTArray
-{
-public:
-    template <class U, class V>
-    unsigned int Add(U aP0, V aP1)
-    {
-        BSTArrayAllocatorFunctor<Allocator> functor(&ExtendedBuffer);
-        uint32_t index = base.AddUninitialized(functor, ExtendedBuffer.GetCapacity(), sizeof(T));
-        if (index != uint32_t(-1))
-        {
-            T* pEntry = static_cast<T*>(ExtendedBuffer.GetData()) + index;
-            if (pEntry)
-            {
-                new (pEntry) T(aP0, aP1);
-            }
-        }
-        return index;
-    }
-
-    Allocator ExtendedBuffer;    // 0x00
-    BSTArrayBase base;      // 0x208
-};
-
-typedef BSTTuple<unsigned char, float> ByteFloatPair;
-typedef BSTArray<ByteFloatPair, BSTSmallArrayHeapAllocator<512>> ByteFloatArray;
-
-template unsigned int ByteFloatArray::Add<unsigned char, float>(unsigned char aFirst, float aSecond);
-}   // namespace ns_BSTArray_Add_uchar_512
-
 // @f4 0x1410144b0  bscore/BSTArray.inl:677
 namespace ns_BSTArray_Add_CoverSegment {
 // The inline/heap allocator used by the owning collection's functor. src: RTTI (vtable of the
@@ -10962,42 +10902,6 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFind
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindCover
 
-// @f4 0x141017d60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_float_BSTSmallArrayHeapAllocator_24_ctor(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_ctor
-
-// @f4 0x141017d90  bscore/BSTArray.inl:43
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_float_BSTSmallArrayHeapAllocator_128_ctor(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x88);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_ctor
-
-// @f4 0x141017dc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_uchar_512 {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor_uchar_512(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x208);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_ctor_uchar_512
-
 // @f4 0x141017df0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_bhkCollisionQueryResultHandle {
 void BSTArrayHeapAllocator_ctor(void* alloc);
@@ -11116,29 +11020,6 @@ RecordArray* BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_ctor_CombatC
     return self;
 }
 }   // namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_ctor_CombatCoverUtilities
-
-// @f4 0x141017f30  bscore/BSTArray.inl:43
-namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_ctor {
-struct Member188
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	unsigned int u0;
-	char pad04[0x184];
-	Member188 k188;
-};
-void BSTArrayBase_ctor(void* apThis);
-
-Object* BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_ctor(Object* apThis)
-{
-	apThis->u0 = 0x80000000;
-	BSTArrayBase_ctor(&apThis->k188);
-	return apThis;
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_ctor
 
 // @f4 0x141017f60  bscore/BSTArray.inl:56
 namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_ctor_uint {
@@ -16544,40 +16425,6 @@ uint32_t BSTArray_CombatCoverEdge::BSTArray_CombatCoverEdge_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add
 
-// @f4 0x14101b340  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Add {
-// src: RTTI (class key and template parameter)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* QBuffer() { return (capacity & 0x80000000) ? localBuffer : heapBuffer; }
-
-    uint32_t capacity;   // bit 31: the local buffer is in use
-    union {
-        void* heapBuffer;
-        char localBuffer[N];
-    };
-};
-
-// A small array of records with room for 16 of them in place.  src: reasoned name
-struct RecordArray
-{
-    BSTSmallArrayHeapAllocator<0x180> allocator;  // 000
-    BSTArrayBase base;                            // 188
-};
-
-// Appends a copy of one record and returns its index (0xFFFFFFFF when the array cannot grow).
-uint32_t BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Add(RecordArray* records, const CombatCoverEdgeSegment& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x180> > functor(&records->allocator);
-    uint32_t iindex = records->base.AddUninitialized(functor, records->allocator.capacity & 0x7FFFFFFF, sizeof(CombatCoverEdgeSegment));
-    if (iindex != 0xFFFFFFFF) {
-        new (static_cast<CombatCoverEdgeSegment*>(records->allocator.QBuffer()) + iindex) CombatCoverEdgeSegment(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Add
-
 // @f4 0x14101b3e0  bscore/BSTArray.inl:584
 template unsigned int BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>::Add(const CombatCoverEdgeSegment&);
 
@@ -16655,73 +16502,8 @@ void CoverHeightArray_AddHeight(CoverHeightArray* obj, unsigned char aucHeight, 
 }
 }   // namespace ns_CoverHeightArray_AddHeight
 
-// @f4 0x14101c330  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_uchar_512 {
-struct BSTTupleUcharFloat;  // BSTTuple<uchar,float>
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<BSTTuple<uchar,float>, BSTSmallArrayHeapAllocator<512>>
-struct BSTTupleUcharFloatArraySmall512 : BSTSmallArrayHeapAllocator<512>, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleUcharFloatArraySmall512::AddUninitialized()
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512>> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTTuple<uchar,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_uchar_512
-
 // @f4 0x14101c370  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>, BSTArrayHeapAllocator>::AddUninitialized();
-
-// @f4 0x14101c3b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CombatConnectedCoverLocation {
-// Small-block heap allocator used by the array at offset 0x108.  src: RTTI (vtable of BSTArrayAllocatorFunctor)
-template <int Capacity>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t unk00;
-};
-
-// Stand-in fields for the object's leading data, with the array at its real offset.
-class GapToArray {
-public:
-    uint64_t unk04, unk0C, unk14, unk1C, unk24, unk2C, unk34, unk3C;
-    uint64_t unk44, unk4C, unk54, unk5C, unk64, unk6C, unk74, unk7C;
-    uint64_t unk84, unk8C, unk94, unk9C, unkA4, unkAC, unkB4, unkBC;
-    uint64_t unkC4, unkCC, unkD4, unkDC, unkE4, unkEC, unkF4, unkFC;
-};
-
-class Owner {
-public:
-    uint32_t count;
-    GapToArray gap;
-    BSTArrayBase array;
-};
-
-uint32_t BSTArray_AddUninitialized_CombatConnectedCoverLocation(Owner* self)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256> > functor(
-        reinterpret_cast<BSTSmallArrayHeapAllocator<256>*>(self));
-    return self->array.AddUninitialized(functor, self->count & 0x7FFFFFFFu, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_CombatConnectedCoverLocation
 
 // @f4 0x14101c3f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_AddUninitialized {
@@ -16738,38 +16520,6 @@ struct CombatCoverEdgeLocation {
 };
 }   // namespace ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_AddUninitialized
 template unsigned int BSTArray<ns_BSTArray_CombatCoverEdgeLocation_BSTArrayHeapAllocator_AddUninitialized::CombatCoverEdgeLocation, BSTArrayHeapAllocator>::AddUninitialized();
-
-// @f4 0x14101c470  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CombatCoverEdgeSegment {
-struct CombatCoverEdgeSegment;  // CombatCoverEdgeSegment
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<CombatCoverEdgeSegment, BSTSmallArrayHeapAllocator<384>>
-struct CombatCoverEdgeSegmentArraySmall384 : BSTSmallArrayHeapAllocator<384>, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatCoverEdgeSegmentArraySmall384::AddUninitialized()
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<384>> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(CombatCoverEdgeSegment) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_CombatCoverEdgeSegment
 
 // @f4 0x14101c4b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_AddUninitialized {
@@ -16926,105 +16676,6 @@ bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, N
 }
 }   // namespace ns_CombatPathingSearchArea_CheckLocation_CombatCoverUtilities
 
-// @f4 0x14101c9b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_uchar_512 {
-// BSTArray_Clear_uchar_512: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-    uint64_t buffer88;  // 88
-    uint64_t buffer90;  // 90
-    uint64_t buffer98;  // 98
-    uint64_t bufferA0;  // A0
-    uint64_t bufferA8;  // A8
-    uint64_t bufferB0;  // B0
-    uint64_t bufferB8;  // B8
-    uint64_t bufferC0;  // C0
-    uint64_t bufferC8;  // C8
-    uint64_t bufferD0;  // D0
-    uint64_t bufferD8;  // D8
-    uint64_t bufferE0;  // E0
-    uint64_t bufferE8;  // E8
-    uint64_t bufferF0;  // F0
-    uint64_t bufferF8;  // F8
-    uint64_t buffer100;  // 100
-    uint64_t buffer108;  // 108
-    uint64_t buffer110;  // 110
-    uint64_t buffer118;  // 118
-    uint64_t buffer120;  // 120
-    uint64_t buffer128;  // 128
-    uint64_t buffer130;  // 130
-    uint64_t buffer138;  // 138
-    uint64_t buffer140;  // 140
-    uint64_t buffer148;  // 148
-    uint64_t buffer150;  // 150
-    uint64_t buffer158;  // 158
-    uint64_t buffer160;  // 160
-    uint64_t buffer168;  // 168
-    uint64_t buffer170;  // 170
-    uint64_t buffer178;  // 178
-    uint64_t buffer180;  // 180
-    uint64_t buffer188;  // 188
-    uint64_t buffer190;  // 190
-    uint64_t buffer198;  // 198
-    uint64_t buffer1A0;  // 1A0
-    uint64_t buffer1A8;  // 1A8
-    uint64_t buffer1B0;  // 1B0
-    uint64_t buffer1B8;  // 1B8
-    uint64_t buffer1C0;  // 1C0
-    uint64_t buffer1C8;  // 1C8
-    uint64_t buffer1D0;  // 1D0
-    uint64_t buffer1D8;  // 1D8
-    uint64_t buffer1E0;  // 1E0
-    uint64_t buffer1E8;  // 1E8
-    uint64_t buffer1F0;  // 1F0
-    uint64_t buffer1F8;  // 1F8
-    uint64_t buffer200;  // 200
-};
-
-struct BSTArray {
-    void BSTArray_Clear_uchar_512(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 208
-};
-
-void BSTArray::BSTArray_Clear_uchar_512(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_uchar_512
-
 // @f4 0x14101c9f0  bscore/BSTArray.inl:1188
 template void BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>, BSTArrayHeapAllocator>::Clear(bool);
 
@@ -17035,89 +16686,6 @@ struct EdgeData {
 };
 }   // namespace ns_BSTArray_CombatCoverSearchDebugData_EdgeData_BSTArrayHeapAllocator_Clear
 template void BSTArray<ns_BSTArray_CombatCoverSearchDebugData_EdgeData_BSTArrayHeapAllocator_Clear::EdgeData, BSTArrayHeapAllocator>::Clear(bool);
-
-// @f4 0x14101ca50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Clear {
-// BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-    uint64_t buffer88;  // 88
-    uint64_t buffer90;  // 90
-    uint64_t buffer98;  // 98
-    uint64_t bufferA0;  // A0
-    uint64_t bufferA8;  // A8
-    uint64_t bufferB0;  // B0
-    uint64_t bufferB8;  // B8
-    uint64_t bufferC0;  // C0
-    uint64_t bufferC8;  // C8
-    uint64_t bufferD0;  // D0
-    uint64_t bufferD8;  // D8
-    uint64_t bufferE0;  // E0
-    uint64_t bufferE8;  // E8
-    uint64_t bufferF0;  // F0
-    uint64_t bufferF8;  // F8
-    uint64_t buffer100;  // 100
-    uint64_t buffer108;  // 108
-    uint64_t buffer110;  // 110
-    uint64_t buffer118;  // 118
-    uint64_t buffer120;  // 120
-    uint64_t buffer128;  // 128
-    uint64_t buffer130;  // 130
-    uint64_t buffer138;  // 138
-    uint64_t buffer140;  // 140
-    uint64_t buffer148;  // 148
-    uint64_t buffer150;  // 150
-    uint64_t buffer158;  // 158
-    uint64_t buffer160;  // 160
-    uint64_t buffer168;  // 168
-    uint64_t buffer170;  // 170
-    uint64_t buffer178;  // 178
-    uint64_t buffer180;  // 180
-};
-
-struct BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384 {
-    void BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 188
-};
-
-void BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384::BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Clear
 
 // @f4 0x14101ca90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CoverSegment_BSTSmallArrayHeapAllocator_384_Clear {
@@ -17845,14 +17413,6 @@ void RefSlot_Release(void* unused, RefObject** apObject)
 }
 }   // namespace ns_CombatBlackboardMember_DestroyObject_NiPointer
 
-// @f4 0x14101ddd0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_uchar_512 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_uchar_512()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_uchar_512
-
 // @f4 0x14101dde0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -17865,12 +17425,6 @@ struct EdgeData {
 }   // namespace ns_BSTArray_DestructItems_EdgeData
 // Does nothing (an empty override or callback).
 template void BSTArray<ns_BSTArray_DestructItems_EdgeData::EdgeData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-
-// @f4 0x14101de00  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatCoverEdgeSegment()
-{
-}
 
 // @f4 0x14101de10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_CoverSegment_BSTSmallArrayHeapAllocator_384_DestructItems {

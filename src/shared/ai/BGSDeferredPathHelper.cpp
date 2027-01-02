@@ -794,24 +794,6 @@ void* std_move_NiPointer(void* _Arg)
 }
 }   // namespace ns_std_move_NiPointer
 
-// @f4 0x14000d300  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor {
-extern "C" void BSTArrayBase_ctor(void*);
-
-struct S {
-    uint32_t f0;
-    char pad[0x1c];
-    uintptr_t arr; // 0x20
-};
-
-S* BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor(S* self)
-{
-    self->f0 = 0x80000000;
-    BSTArrayBase_ctor(&self->arr);
-    return self;
-}
-}   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor
-
 // @f4 0x14000d330  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSActorPathingMessage_1_ctor {
 extern "C" void BSTArrayBase_ctor(void*);
@@ -1394,9 +1376,7 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-
 struct BSTSmartPointerIntrusiveRefCount;
-
 
 template <class T, class RefManager>
 class BSTSmartPointer

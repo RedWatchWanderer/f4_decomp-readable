@@ -1053,7 +1053,6 @@ public:
     };
 };
 
-
 template <class T, class Allocator>
 class BSTArray;
 
@@ -1396,7 +1395,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 // A sound descriptor.  src: RTTI
 class BGSSoundDescriptorForm {
@@ -1912,7 +1910,6 @@ struct ArrayElementDeleter {
 };
 }
 
-
 // A sound descriptor.  src: RTTI
 class BGSSoundDescriptorForm : public TESForm {
 public:
@@ -1957,7 +1954,6 @@ struct HasChildFormFunctor {
     bool found;
 };
 }
-
 
 // BSTSetBase<...>::SetForEachShimFunctor: calls a set functor and passes on what it says.  src: modding community (Buffout 4 PDB, name)
 template <class F>
@@ -2039,7 +2035,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 // A sound descriptor.  src: RTTI
 class BGSSoundDescriptorForm {
@@ -2409,7 +2404,6 @@ namespace BSContainer {
 }
 
 class BGSSoundDescriptor;
-
 
 extern "C" bool BGSSoundDescriptorForm_HasChildForm(BGSSoundDescriptorForm* self, BGSSoundDescriptorForm* apForm, uint32_t auiMaxDepth);
 
@@ -2833,17 +2827,6 @@ uint32_t Array::BSTArray_AddUninitialized_BSAudioMonitor()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSAudioMonitor
 
-// @f4 0x1402d03a0  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 24); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Allocate
-
 // @f4 0x1402d03b0  bscore/BSTScatterTable.h:1665
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2994,7 +2977,6 @@ public:
     virtual ~BGSCompoundSoundDef();
 };
 
-
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
@@ -3013,27 +2995,6 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const
 
 template BGSSoundDescriptor* BSTDerivedCreator<BGSCompoundSoundDef, BGSSoundDescriptor>::Create() const;
 }   // namespace ns_BSTDerivedCreator_BGSCompoundSoundDef_BGSSoundDescriptor_Create
-
-// @f4 0x1402d0590  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Deallocate
 
 // @f4 0x1402d05a0  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundDescriptorForm*, BGSSoundDescriptorForm*, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<BGSSoundDescriptorForm*, BGSSoundDescriptorForm*, BSTSetKeyValuePolicy>*) const;
@@ -3078,7 +3039,6 @@ struct vc0 {
     virtual void DoGetAttenuation();
 };
 
-
 void BSISoundOutputModel_GetAttenuation(__int64 self)
 {
     (*(__int64*)((char*)(self)));
@@ -3105,11 +3065,6 @@ unsigned BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_QAllocSiz
     return *value & 0x7FFFFFFFu;
 }
 
-// @f4 0x1402d0750  bscore/BSTSmallArray.inl:28
-unsigned BSTSmallArrayHeapAllocator_24_QAllocSize(unsigned* value) {
-    return *value & 0x7FFFFFFFu;
-}
-
 // @f4 0x1402d0760  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:94
 namespace ns_AudibilityTestFunctor_QAudible {
 struct AudibilityTestFunctor {
@@ -3122,25 +3077,6 @@ unsigned int AudibilityTestFunctor::QAudible() {
     return bAudible;
 }
 }   // namespace ns_AudibilityTestFunctor_QAudible
-
-// @f4 0x1402d0770  bscore/BSTSmallArray.inl:77
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_24_QBuffer();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_24_QBuffer()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
 
 // @f4 0x1402d0790  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:146
 namespace ns_HasChildFormFunctor_QHasChildForm {

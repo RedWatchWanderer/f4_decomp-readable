@@ -377,7 +377,6 @@ struct ScrapHeap {
     void Deallocate(void* apMem);
 };
 
-
 template <class T>
 struct BSTScatterTableDefaultHashPolicy {};
 
@@ -762,7 +761,6 @@ struct BSFixedString {
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator) throw();
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 
-
 // A plain element of the arrays.
 struct Element {
     uint64_t unk00;
@@ -943,7 +941,6 @@ inline hkMemoryAllocator& getAllocator()
 {
     return hkContainerHeapAllocator_s_alloc;
 }
-
 
 struct hkaSkeleton_LocalFrameOnBone
 {
@@ -1170,7 +1167,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-
 template <typename T, typename A>
 class hkArray : public hkArrayBase<T>
 {
@@ -1252,8 +1248,6 @@ namespace ns_hkLocalBuffer_hkbGeneratorOutputUtils_TrackInfo_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
-
-
 
 template <class T>
 void LocalHkDeallocateStack(T* p, int n)
@@ -1939,7 +1933,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-
 // src: string pointer layout and shared cleanup routine
 struct HavokString;
 void hkStringPtr_dtor(HavokString* string) throw();
@@ -2044,7 +2037,6 @@ struct Router
     hkMemoryAllocator* m_allocators[12];
 };
 
-
 struct hkbEventQueue
 {
     hkbEvent* m_queue_m_data;
@@ -2079,7 +2071,6 @@ struct ThreadContext {
 };
 
 void hkMemoryRouter_easyFree(void* allocator, void* memory);
-
 
 // src: Windows import (TlsGetValue); returns an owned buffer to this thread allocator (hkMemoryRouter_easyFree). Name unknown.
 void hkbGeneratorOutput_dtor(const hkbGeneratorOutput* buffer)
@@ -2158,13 +2149,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkReferencedObject_operator_new_BShkbAnimationGraph(hk_size_t nbytes)
@@ -2186,13 +2171,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkaSkeleton_operator_new(hk_size_t nbytes)
@@ -2240,13 +2219,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkbAnimationBindingSet_operator_new(hk_size_t nbytes)
@@ -2268,13 +2241,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkbCharacterSetup_operator_new(hk_size_t nbytes)
@@ -2296,13 +2263,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void* hkbGeneratorOutput_operator_new()
@@ -2324,13 +2285,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkbRagdollInterface_operator_new(hk_size_t nbytes)
@@ -2352,13 +2307,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkbStringEventPayload_operator_new(hk_size_t nbytes)
@@ -2380,13 +2329,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpSafeEaseConstraintsAction_operator_new(hk_size_t nbytes)
@@ -2427,13 +2370,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkaSkeleton_LocalFrameOnBone_operator_delete(void* p)
@@ -2458,13 +2395,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkaSkeleton_Partition_operator_delete(void* p)
@@ -2489,13 +2420,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkStringPtr_operator_delete(void* p)
@@ -2520,13 +2445,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkaBone_operator_delete(void* p)
@@ -2551,13 +2470,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hkaSkeleton_operator_delete(void* p, hk_size_t nbytes)
@@ -2579,13 +2492,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hkbAnimationBindingSet_operator_delete(void* p, hk_size_t nbytes)
@@ -2607,13 +2514,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hkbEventPayload_operator_delete(void* p, hk_size_t nbytes)
@@ -2635,13 +2536,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkbGeneratorOutput_operator_delete(void* p)
@@ -2666,13 +2561,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hkbStringEventPayload_operator_delete(void* p, hk_size_t nbytes)
@@ -2994,7 +2883,6 @@ BShkbUtils_SavedLookAtModifierData* BShkbUtils_SavedLookAtModifierData_operator_
 namespace ns_BShkbUtils_SavedManualSelectorGeneratorData_operator_assign {
 struct BShkbUtils_SavedManualSelectorGeneratorData;
 
-
 struct BShkbUtils_SavedManualSelectorGeneratorData
 {
 	char pad00[0x8];
@@ -3018,7 +2906,6 @@ BShkbUtils_SavedManualSelectorGeneratorData* BShkbUtils_SavedManualSelectorGener
 // @f4 0x141639f20
 namespace ns_BShkbUtils_SavedStateMachineData_operator_assign {
 struct BShkbUtils_SavedStateMachineData;
-
 
 struct BShkbUtils_SavedStateMachineData
 {
@@ -3064,33 +2951,6 @@ hkaBone* hkaBone_operator_assign(hkaBone* arg1, hkaBone* other)
     return arg1;
 }
 }   // namespace ns_hkaBone_operator_assign
-
-// @f4 0x14163a2f0  bscore/BSTArray.inl:462
-namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_operator_index {
-// BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_operator_index: returns the element at an index of a small array whose elements sit in place while the high bit of
-// its first word is set, and in a heap block otherwise. A private stand-in (the layout of BSTSmallArray after CommonLibF4
-// BSTArray.h, with an 8-byte element) until include/ has it.
-
-struct SmallArray
-{
-    void*& BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_operator_index(uint32_t index);
-
-    void** GetData() { return (capacity & 0x80000000) ? local : heap; }
-
-    uint32_t capacity;   // high bit: the elements are stored in place
-    uint8_t unknown004[4];
-    union
-    {
-        void** heap;
-        void* local[1];
-    };
-};
-
-void*& SmallArray::BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_operator_index(uint32_t aiIndex)
-{
-    return GetData()[aiIndex];
-}
-}   // namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_operator_index
 
 // @f4 0x14163a310  bscore/BSTArray.inl:462
 namespace ns_BSTArray_operator_index_PushedSpeedContourInfo {
@@ -3616,7 +3476,6 @@ extern "C" BSTObjectArena_Iterator* BSTObjectArena_Iterator_operator_inc_SavedLa
 
     self->pCurrPos = (void*)((uintptr_t)self->pCurrPos + 0x10);
 
-
     uintptr_t search_addr = (uintptr_t)next_ptr_source + 0x200;
 
     if ((uintptr_t)self->pCurrPos < search_addr)
@@ -3624,9 +3483,7 @@ extern "C" BSTObjectArena_Iterator* BSTObjectArena_Iterator_operator_inc_SavedLa
         return self;
     }
 
-
     void* loaded_val = *reinterpret_cast<void**>(search_addr);
-
 
     self->pCurrPage = loaded_val;
 
@@ -3634,7 +3491,6 @@ extern "C" BSTObjectArena_Iterator* BSTObjectArena_Iterator_operator_inc_SavedLa
     {
         return self;
     }
-
 
     self->pCurrPos = loaded_val;
 
@@ -3790,7 +3646,6 @@ extern "C" BSTObjectArena_Iterator* BSTObjectArena_Iterator_operator_inc_SavedLa
 
     self->pCurrPos = (void*)((uintptr_t)self->pCurrPos + 0x10);
 
-
     uintptr_t search_addr = (uintptr_t)next_ptr_source + 0x200;
 
     if ((uintptr_t)self->pCurrPos < search_addr)
@@ -3798,9 +3653,7 @@ extern "C" BSTObjectArena_Iterator* BSTObjectArena_Iterator_operator_inc_SavedLa
         return self;
     }
 
-
     void* loaded_val = *reinterpret_cast<void**>(search_addr);
-
 
     self->pCurrPage = loaded_val;
 
@@ -3808,7 +3661,6 @@ extern "C" BSTObjectArena_Iterator* BSTObjectArena_Iterator_operator_inc_SavedLa
     {
         return self;
     }
-
 
     self->pCurrPos = loaded_val;
 
@@ -3872,15 +3724,12 @@ namespace BSContainer
     };
 }
 
-
 class hkaSkeleton
 {
 public:
     char pad00[0x58];
     hkStringPtr* m_floatSlots;          // 0x58 (hkArray<hkStringPtr> data)
 };
-
-
 
 class BShkNonTransformController
 {
@@ -3973,7 +3822,6 @@ public:
     hkbRoleAttribute m_role;
     hkEnum<VariableType, hkInt8> m_type;
 };
-
 
 class hkbVariableValueSet : public hkReferencedObject {
 public:
@@ -4594,7 +4442,6 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 void BSScrapArrayAllocator_Deallocate(void* array);
 void BSTArrayBase_dtor(void* base);
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-
 
 struct BSFixedString {
     ~BSFixedString();
@@ -5442,7 +5289,6 @@ struct TlsBlock
     void* unk58;
 };
 
-
 void hkMemoryRouter_easyFree(void* context, void* value);
 
 hkbGeneratorOutput* hkbGeneratorOutput_scalar_deleting_dtor(hkbGeneratorOutput* object, int flags)
@@ -5749,9 +5595,6 @@ uint32_t OwnedArray::BSTArray_Add_RHandleType_BSAnimationDBData(BSResource_RHand
 namespace ns_BSTArray_hkRefPtr_hkbEventPayload_BSTSmallArrayHeapAllocator_8_Add {
 // src: PDB 1.10.155
 
-
-
-
 template <uint32_t SIZE>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -5829,30 +5672,6 @@ uint32_t BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_AddN(BS
 // @f4 0x14163c750  bscore/BSTArray.inl:731
 class BShkNonTransformController;
 template unsigned int BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator>::AddUninitialized();
-
-// @f4 0x14163c790  bscore/BSTArray.inl:731
-namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_AddUninitialized {
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-	uint32_t capacity;
-	char pad04[4];
-	char local[N];
-};
-
-struct SmallArray
-{
-	BSTSmallArrayHeapAllocator<8> kAlloc;
-	BSTArrayBase kBase;
-};
-
-uint32_t BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_AddUninitialized(SmallArray* apThis)
-{
-	BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > kFunctor(&apThis->kAlloc);
-	return apThis->kBase.AddUninitialized(kFunctor, apThis->kAlloc.capacity & 0x7fffffff, 8);
-}
-}   // namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_AddUninitialized
 
 // @f4 0x14163c7d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PushedSpeedContourInfo {
@@ -6896,7 +6715,6 @@ void BSTArray_Clear_SavedIntervalTransitionInfo(int64_t self,char abFreeMemory)
 // @f4 0x14163db80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Clear {
 struct ScrapHeap;
-
 
 struct BShkbUtils_SavedLayerData
 {
@@ -8740,7 +8558,6 @@ struct BSTScatterTableEntry : public TStorage
 	BSTScatterTableEntry* pNext;
 };
 
-
 template <class TKey, class TValue, class TStorage, class THashPolicy, class TScrapAllocator>
 struct BSTScatterTableTraits
 {
@@ -9082,8 +8899,6 @@ void BSTArray_hkRefPtr_hkbEventPayload_BSTSmallArrayHeapAllocator_DestructItems(
 // BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_DestructItems: destroys a run of entries of an array (from the given position, the given count): each entry's object
 // pointer lets go of its reference. NiRefObject and NiPointer are private stand-ins with CommonLibF4's names
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
-
-
 
 struct ObjectEntry
 {
@@ -9731,7 +9546,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ClipGeneratorSaveData(HashTable* table, BSTScatterTableEntry* apTable)
 {
@@ -9823,7 +9637,6 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_SavedLookAtModifierData {
 template <class Entry> class BSTScatterTableScrapAllocator {};
 namespace BSStringPool { class Entry; }
 
-
 namespace BShkbUtils {
 struct SavedLookAtModifierBoneData;
 struct SavedLookAtModifierData {
@@ -9897,7 +9710,6 @@ struct BSTScatterTableEntry
     char field_0[0x18];
     BSTScatterTableEntry* pNext;
 };
-
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_SavedManualSelectorGeneratorData(HashTable* table, BSTScatterTableEntry* apTable)

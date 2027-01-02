@@ -1,4 +1,12 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchFitSphere in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -14,6 +22,8 @@
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "BSTArray.inl"
+#include "shared/AStarNode.h"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x140785810  shared/pathfinding/searches/NavMeshSearchFitSphere.cpp:32
 namespace ns_NavMeshSearchFitSphere_ctor {
@@ -980,16 +990,8 @@ AStarSearch<BSFastNavmeshTriLocation, void*, 3>::AStarSearch() throw()
 }   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_ctor
 
 // @f4 0x1407872e0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_AStarNode_BSFastNavmeshTriLocation {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor_AStarNode_BSFastNavmeshTriLocation(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_ctor_AStarNode_BSFastNavmeshTriLocation
+struct BSFastNavmeshTriLocation;
+template BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::BSTArray();
 
 // @f4 0x140787310  bscore/BSTArray.inl:43
 namespace ns_BSTArray_void_BSTArrayHeapAllocator_ctor {
@@ -1584,39 +1586,8 @@ void* NavMeshSearchFitSphere_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_NavMeshSearchFitSphere_scalar_deleting_dtor
 
 // @f4 0x140787b70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_AStarNode_BSFastNavmeshTriLocation_24 {
-extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
-extern uint32_t BSTArrayBase_AddUninitialized(void* pArrayBase, void* pFunctor, uint32_t uiCapacity, uint32_t uiElemSize);
-
-struct Functor {
-    void* vftable;
-    void* allocator;
-};
-
-struct SmallArray {
-    uint32_t m_o0;
-    uint32_t m_pad;
-    uint64_t* m_o8;
-    uint8_t m_pad2[0x10];
-    uint8_t m_o20;
-};
-
-uint32_t BSTArray_Add_BSFastNavmeshTriLocation_24(SmallArray* pThis, uint64_t* aValue) {
-    Functor functor;
-    functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
-    functor.allocator = pThis;
-
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o20, &functor, pThis->m_o0 & 0x7FFFFFFF, 8);
-    if (iindex != 0xFFFFFFFF) {
-        uint64_t* pData = (pThis->m_o0 & 0x80000000) ? (uint64_t*)&pThis->m_o8 : pThis->m_o8;
-        uint64_t* pElem = pData + iindex;
-        if (pElem) {
-            *pElem = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_AStarNode_BSFastNavmeshTriLocation_24
+struct BSFastNavmeshTriLocation;
+template unsigned int BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::Add(AStarNode<BSFastNavmeshTriLocation, void*>* const&);
 
 // @f4 0x140787bf0  bscore/BSTArray.inl:584
 template unsigned int BSTArray<void*, BSTArrayHeapAllocator>::Add(void* const&);
@@ -1652,31 +1623,8 @@ uint32_t BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add(Array* arra
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add
 
 // @f4 0x140787f80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_AStarNode_BSFastNavmeshTriLocation {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x18>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_AStarNode_BSFastNavmeshTriLocation();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_AStarNode_BSFastNavmeshTriLocation()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x18> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_AddUninitialized_AStarNode_BSFastNavmeshTriLocation
+struct BSFastNavmeshTriLocation;
+template unsigned int BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::AddUninitialized();
 
 // @f4 0x140787fc0  bscore/BSTArray.inl:731
 template unsigned int BSTArray<void*, BSTArrayHeapAllocator>::AddUninitialized();
@@ -1726,42 +1674,8 @@ AStarNode_BSFastNavmeshTriLocation_void_ptr* BSTObjectArena_Allocate_NavMeshSear
 }   // namespace ns_BSTObjectArena_Allocate_NavMeshSearchFitSphere_2
 
 // @f4 0x140788460  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_AStarNode_BSFastNavmeshTriLocation {
-// BSTArray_Clear_AStarNode_BSFastNavmeshTriLocation: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-};
-
-struct BSTArray {
-    void BSTArray_Clear_AStarNode_BSFastNavmeshTriLocation(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 20
-};
-
-void BSTArray::BSTArray_Clear_AStarNode_BSFastNavmeshTriLocation(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_AStarNode_BSFastNavmeshTriLocation
+struct BSFastNavmeshTriLocation;
+template void BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::Clear(bool);
 
 // @f4 0x1407884a0  bscore/BSTArray.inl:1188
 template void BSTArray<void*, BSTArrayHeapAllocator>::Clear(bool);

@@ -1,4 +1,12 @@
 // Functions of shared/pathfinding/builders/PathBuilderFlight in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -38,6 +46,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTList_ActionPathData.h"
 #include "BSTArray.inl"
+#include "types/BSVirtualPathingNode.h"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x14079b400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathBuilderFlight_lambda_3917b636_operator_call {
@@ -2010,38 +2020,7 @@ struct BSPathingNode {
 template bool BSTArray<ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetAllocSize::BSPathingNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407a4710  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSVirtualPathingNode {
-struct BSVirtualPathingNode;  // BSVirtualPathingNode
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>
-struct BSVirtualPathingNodeArraySmall112 : BSTSmallArrayHeapAllocator<112>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BSVirtualPathingNodeArraySmall112::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<112>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 56  /* sizeof(BSVirtualPathingNode) */);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSVirtualPathingNode
+template bool BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::SetAllocSize(unsigned int);
 
 // @f4 0x142a66930  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight {

@@ -1,4 +1,12 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -57,6 +65,9 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
+#include "types/CombatDelegateBase.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "combat/CombatMathUtilities.h"
 
 // @f4 0x14087b390  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame {
@@ -2538,60 +2549,10 @@ extern "C" uint64_t* BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_beg
 }
 
 // @f4 0x140882220  bscore/BSTArray.inl:286
-// src: reasoned name (a small string container: the high flag bit selects the inline buffer)
-
-// A string body that keeps short contents inside the object and long ones on the heap.
-struct BSSmallString {
-    unsigned int flags;
-    unsigned int unk04;
-    union {
-        const char* heapData;
-        char inlineData[0x30];
-    };
-    unsigned int iSize;
-};
-
-// Hands out a pointer to the characters, or null when the string is empty.
-const char** BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_begin(BSSmallString* self, const char** out)
-{
-    if (self->iSize == 0) {
-        *out = nullptr;
-        return out;
-    }
-
-    if ((self->flags & 0x80000000u) != 0) {
-        *out = self->inlineData;
-    } else {
-        *out = self->heapData;
-    }
-    return out;
-}
+template BSTArrayIterator<CombatDelegateBase> BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::begin();
 
 // @f4 0x140882250  bscore/BSTArray.inl:276
-namespace ns_BSTArray_begin_CombatMathUtilities {
-struct BSTArray
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    void* value;
-    uint8_t unknown010[0x138];
-    uint32_t iSize;
-};
-
-uint64_t* BSTArray_begin_CombatMathUtilities(BSTArray* object, uint64_t* result)
-{
-    if (object->iSize == 0)
-    {
-        *result = 0;
-        return result;
-    }
-    if ((object->flags & 0x80000000u) != 0)
-        *result = (uint64_t)&object->value;
-    else
-        *result = (uint64_t)object->value;
-    return result;
-}
-}   // namespace ns_BSTArray_begin_CombatMathUtilities
+template BSTArrayConstIterator<CombatMathUtilities::GenericShape> BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::begin() const;
 
 // @f4 0x140882280  bscore/BSTArray.inl:286
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
@@ -2643,58 +2604,10 @@ ItemArray20Iterator* BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_end
 }
 
 // @f4 0x1408822d0  bscore/BSTArray.inl:308
-struct BSTArray_end_BSQueuedResourceCollection_Array {
-    uint32_t flags;
-    uint32_t pad04;
-    void* data;
-    uint32_t pad10;
-    uint32_t pad14;
-    uint32_t pad18;
-    uint32_t pad1c;
-    uint32_t pad20;
-    uint32_t pad24;
-    uint32_t pad28;
-    uint32_t pad2c;
-    uint32_t pad30;
-    uint32_t pad34;
-    uint32_t size;
-};
-
-extern "C" void** BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_end(BSTArray_end_BSQueuedResourceCollection_Array* self, void** out)
-{
-    uint32_t size = self->size;
-    if (size == 0) {
-        *out = nullptr;
-        return out;
-    }
-    uint8_t* base;
-    if ((self->flags & 0x80000000U) != 0) {
-        base = reinterpret_cast<uint8_t*>(&self->data);
-    } else {
-        base = reinterpret_cast<uint8_t*>(self->data);
-    }
-    *out = base + static_cast<uint64_t>(size) * 24;
-    return out;
-}
+template BSTArrayIterator<CombatDelegateBase> BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::end();
 
 // @f4 0x140882310  bscore/BSTArray.inl:297
-extern "C" void* BSTArray_end_CombatMathUtilities(void* self, void** out)
-{
-    uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x148);
-    if (count == 0) {
-        *out = nullptr;
-        return out;
-    }
-    uint8_t* data;
-    if ((*reinterpret_cast<uint32_t*>(self) & 0x80000000U) != 0) {
-        data = reinterpret_cast<uint8_t*>(self) + 8;
-    } else {
-        data = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 8);
-    }
-    uint64_t offset = static_cast<uint64_t>(count) * 0xA0;
-    *out = data + offset;
-    return out;
-}
+template BSTArrayConstIterator<CombatMathUtilities::GenericShape> BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::end() const;
 
 // @f4 0x140882350  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {

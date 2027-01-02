@@ -1,4 +1,13 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYMEMBERS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -94,6 +103,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x14086eb30  bscore/BSTScatterTable.h:211
 template void BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableKernel::DestructEntry(BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableEntry*);
@@ -131,10 +141,7 @@ template void BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArray
 template void BSTArray<BSTTuple<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086ebb0  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_DestructItems()
-{
-}
+template void BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086ebc0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -3668,26 +3675,7 @@ float CombatPathingGoalPolicy_GetHeuristic()
 }
 
 // @f4 0x1408728b0  bscore/BSTArray.inl:865
-struct BSSmallString {
-    unsigned int flags;
-    unsigned int unk04;
-    union {
-        const char* heapData;
-        char inlineData[0x30];
-    };
-    unsigned int length;
-};
-
-int64_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_GetIndex(BSSmallString* self, const char** ptr)
-{
-    const char* data;
-    if ((self->flags & 0x80000000u) != 0)
-        data = self->inlineData;
-    else
-        data = self->heapData;
-
-    return (*ptr - data) / 24;
-}
+template unsigned int BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::GetIndex(BSTArrayIterator<CombatDelegateBase>);
 
 // @f4 0x1408728f0  bscore/BSTArray.inl:865
 int64_t BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
@@ -6419,33 +6407,7 @@ void CombatAutoSwapSpinlocks::CombatAutoSwapSpinlocks_Lock(BSSpinLock* arSpinLoc
 }   // namespace ns_CombatAutoSwapSpinlocks_Lock
 
 // @f4 0x140878ce0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x30 bytes inline (count after the inline space).
-struct SmallArray30 : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::MoveItems, one instance of the template). Moves count 0x18-byte items
-// from srcIndex to destIndex within the array's storage (inline or heap).
-void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems(SmallArray30* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    array->MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 0x18);
-}
-}   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems
+template void BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140878d20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems {
@@ -6710,46 +6672,10 @@ void* CombatPathBuilder_QBadLinkArray(CombatPathBuilder* owner)
 }
 
 // @f4 0x140878f80  bscore/BSTSmallArray.inl:77
-namespace ns_BSTSmallArrayHeapAllocator_256_QBuffer {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_256_QBuffer();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_256_QBuffer()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_256_QBuffer
+template const void* BSTSmallArrayHeapAllocator<256>::QBuffer() const;
 
 // @f4 0x140878fa0  bscore/BSTSmallArray.inl:77
-namespace ns_BSTSmallArrayHeapAllocator_320_QBuffer {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_320_QBuffer();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_320_QBuffer()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_320_QBuffer
+template const void* BSTSmallArrayHeapAllocator<320>::QBuffer() const;
 
 // @f4 0x140878fc0  game/ai/combat/CombatPathBuilder.h:317
 // src: reasoned name. An object with a void* field at +0x168.
@@ -7288,49 +7214,7 @@ void InlineTable::BSTScatterTableBase_Rehash_CombatObjectBase_512()
 template void BSTDefaultScatterTable<unsigned int, BSTTuple<unsigned char, bool>>::TableBase::Rehash();
 
 // @f4 0x14087aa20  bscore/BSTArray.inl:1040
-// 0x18-byte array element.
-struct Item
-{
-    uint8_t bytes[0x18];
-};
-
-// Small-buffer allocator: two items inline, heap block once grown (top bit of the capacity word marks inline).
-struct SmallArrayAllocator
-{
-    uint32_t capacity;
-    uint32_t pad04;
-    union
-    {
-        void* heap;
-        uint8_t local[2 * sizeof(Item)];
-    };  // 0x08
-
-    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
-};
-
-// BSTSmallArray of 0x18-byte items.
-struct SmallItemArray : SmallArrayAllocator
-{
-    BSTArrayBase base;  // 0x38
-
-    void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Remove(uint32_t index, uint32_t count);
-};
-
-// Removes count items starting at index, shifting the rest down.
-void SmallItemArray::BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Remove(uint32_t index, uint32_t count)
-{
-    if (count == base.size)
-    {
-        if (GetData())
-            base.size = 0;
-    }
-    else
-    {
-        uint32_t tailCount = base.size - index - count;
-        base.MoveItems(GetData(), index, index + count, tailCount, sizeof(Item));
-        base.size -= count;
-    }
-}
+template void BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14087aaa0  bscore/BSTArray.inl:1040
 void BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
@@ -7358,59 +7242,7 @@ template bool BSTHashMap<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::M
 template bool BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableKernel::Remove(BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableEntry*, unsigned int, const unsigned int&);
 
 // @f4 0x14087ab70  bscore/BSTArray.inl:1076
-namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_RemoveAt {
-
-// The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return local ? static_cast<void*>(localData) : heapData; }
-
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-    union {
-        void* heapData;
-        char localData[N];
-    };
-};
-
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* item) : pCurrent(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
-    ~BSTArrayIterator() {}
-
-    T* pCurrent;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: PC_PDB_2019
-    void Remove(uint32_t index, uint32_t count);
-
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->GetData())); }
-
-    BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
-};
-
-// Removes the element the iterator points at; returns an iterator to the element now at that index.
-// src: PC_PDB_2019 0x14087ab70
-template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
-{
-    uint32_t index = IndexOf(aWhere);
-    Remove(index, 1);
-    return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->GetData()) + index);
-}
-
-template BSTArrayIterator<CombatDelegateBase> BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48 > >::RemoveAt(BSTArrayIterator<CombatDelegateBase>);
-}   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_RemoveAt
+template BSTArrayIterator<CombatDelegateBase> BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::RemoveAt(BSTArrayIterator<CombatDelegateBase>);
 
 // @f4 0x14087ac10  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_RemoveAt {

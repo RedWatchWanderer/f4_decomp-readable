@@ -1,4 +1,12 @@
 // Functions of bspathfinding/BSPathManager in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -23,6 +31,8 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "types/BSActorPathingMessage.h"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x1424aa230
 namespace ns_BSTCommonStaticMessageQueue_scalar_deleting_dtor_NiPointer {
@@ -595,31 +605,7 @@ template unsigned int BSTArray<BSRayCastPath*, BSTArrayHeapAllocator>::AddUninit
 template unsigned int BSTArray<BSRayCastPathRequest*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1424aaa50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSActorPathingMessage {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x18>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_BSActorPathingMessage();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_BSActorPathingMessage()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x18> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 24);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSActorPathingMessage
+template unsigned int BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24>>::AddUninitialized();
 
 // @f4 0x1424aaa90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_AddUninitialized {

@@ -1,4 +1,12 @@
 // Functions of game/audio/TESAudio in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -33,6 +41,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTScrapHashMap.h"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x140c9e080  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release {
@@ -91,24 +100,8 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_Release_TESAudio(SpeechEntry* a
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TESAudio
 
 // @f4 0x140c9e140  bscore/BSTArray.inl:1040
-// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    uint32_t oldCount = entries->size;
-    if (count == oldCount) {
-        void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-        if (items) {
-            entries->size = 0;
-        }
-        return;
-    }
-    uint32_t remaining = oldCount - first - count;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, first + count, remaining, 0x8);
-    entries->size -= count;
-}
+class BGSMusicType;
+template void BSTArray<BGSMusicType*, BSTSmallArrayHeapAllocator<16>>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140c9e1c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_TESAudio {
@@ -1011,72 +1004,8 @@ void BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength_Object::BSSt
 }
 
 // @f4 0x140c9fc30  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_SetSize {
-struct BGSMusicType;  // BGSMusicType
-
-// The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // BSTSmallArrayHeapAllocatorCore::Allocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Allocate(uint32_t count, uint32_t itemSize, uint32_t localSize);
-    // BSTSmallArrayHeapAllocatorCore::Reallocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    bool Allocate(uint32_t count, uint32_t itemSize) { return BSTSmallArrayHeapAllocatorCore_Allocate(count, itemSize, LocalSize); }
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-    {
-        return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, LocalSize);
-    }
-
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<BGSMusicType*, BSTSmallArrayHeapAllocator<16>>
-struct BGSMusicTypePtrArraySmall16 : BSTSmallArrayHeapAllocator<16>, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BGSMusicTypePtrArraySmall16::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else {
-        uint32_t capacity = GetCapacity();
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = Allocate(aiNewSize, sizeof(BGSMusicType*));
-            } else {
-                bres = Reallocate(aiNewSize, size, 0, 0, sizeof(BGSMusicType*));
-            }
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_SetSize
+class BGSMusicType;
+template bool BSTArray<BGSMusicType*, BSTSmallArrayHeapAllocator<16>>::SetSize(unsigned int);
 
 // @f4 0x140c9fe70  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_TESAudio_SnapshotEntry_BSTArrayHeapAllocator_Swap {

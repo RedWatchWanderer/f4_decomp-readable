@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
 #define AITIMER_SPECIAL_MEMBERS
 #define BGSWORLDLOCATION_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
@@ -73,6 +76,8 @@
 #include "combat/CombatCoverSearch.h"
 #include "BSTCreateFactory.inl"
 #include "BSTCreateFactory.h"
+#include "types/CombatDelegateBase.h"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x140860af0  game/ai/combat/combatdelegate.h:31
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -8872,33 +8877,7 @@ uint32_t BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_24(InlineO
 }   // namespace ns_BSTArray_Add_AStarNode_CombatNavmeshSearchNode
 
 // @f4 0x140868cb0  bscore/BSTArray.inl:584
-extern uint8_t BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
-
-uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *self,uint8_t *aValue)
-{
-    uint8_t *v2;
-    struct { uint8_t **f0; uint8_t *f1; } m_s18;
-
-    m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable);
-    m_s18.f1 = self;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x38,(uint8_t *)&m_s18.f0, *(uint32_t *)self & 0x7fffffff,0x18);
-    if (iindex != 0xffffffff) {
-        if ((*(uint32_t *)self & 0x80000000) != 0) {
-            v2 = self + 8;
-        }
-        else {
-            v2 = *(uint8_t **)(self + 8);
-        }
-        v2 += (uint64_t)iindex * 0x18;
-        if (v2 != nullptr) {
-            *(uint64_t *)v2 = *(uint64_t *)aValue;
-            *(uint64_t *)(v2 + 8) = *(uint64_t *)(aValue + 8);
-            *(uint64_t *)(v2 + 0x10) = *(uint64_t *)(aValue + 0x10);
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::Add(const CombatDelegateBase&);
 
 // @f4 0x140868d40  bscore/BSTArray.inl:584
 // A BSTArray seen as its allocator and base parts.
@@ -8973,34 +8952,7 @@ uint32_t BSTArray_AddUninitialized_CombatNavmeshSearchNode_BSFastNavmeshEdgeHand
 }   // namespace ns_BSTArray_AddUninitialized_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
 
 // @f4 0x14086a680  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CombatDelegateBase_48 {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x30 bytes inline (count after the inline space).
-struct SmallArray30 : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x18-byte item through the small-array allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_CombatDelegateBase_48(SmallArray30* array)
-{
-    uint32_t capacity = array->capacityAndFlag & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x30>> allocator(array);
-    return array->AddUninitialized(allocator, capacity, 0x18);
-}
-}   // namespace ns_BSTArray_AddUninitialized_CombatDelegateBase_48
+template unsigned int BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::AddUninitialized();
 
 // @f4 0x14086a6c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_AddUninitialized {
@@ -9726,40 +9678,7 @@ void NiCamera::BSTArray_Clear_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdge
 }   // namespace ns_BSTArray_Clear_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
 
 // @f4 0x14086c520  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Clear {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x30 bytes inline (count after the inline space).
-struct SmallArrayClr30 : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);  // frees the heap block of a small array
-
-// src: reasoned name (BSTSmallArray<T>::clear, one instance of the template, written out as a free function; the
-// items need no destructor). Empties the array, freeing the heap block when asked to.
-void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Clear(SmallArrayClr30* array, bool abFreeMemory)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    if (data) {
-        if (abFreeMemory) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Clear
+template void BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::Clear(bool);
 
 // @f4 0x14086c560  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Clear {

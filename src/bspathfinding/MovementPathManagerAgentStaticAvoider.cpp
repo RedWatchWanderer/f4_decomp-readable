@@ -1,4 +1,12 @@
 // Functions of bspathfinding/MovementPathManagerAgentStaticAvoider in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -15,6 +23,8 @@
 #include "BSFixedString.h"
 #include "types/BSPathingAvoidNode.h"
 #include "types/IMovementSetStaticAvoider.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 // @f4 0x14252e1a0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:82
 namespace ns_MovementPathManagerAgentStaticAvoider_ctor {
@@ -724,27 +734,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentSta
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentStaticAvoider
 
 // @f4 0x14252ef60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_ctor {
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-struct TargetObject {
-    int32_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint32_t unk_field_6;
-};
-
-TargetObject* BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_ctor(TargetObject* self) {
-    self->unk_field_0 = static_cast<int32_t>(0x80000000);
-    BSTArrayBase_ctor((uint8_t*)self + 0x30);
-    return self;
-}
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_ctor
+template BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::BSTArray();
 
 // @f4 0x14252efa0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSPathingAvoidNode_1_ctor {
@@ -1065,63 +1055,15 @@ void* MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor(void* apArg1, i
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor
 
 // @f4 0x14252f420  bscore/BSTArray.inl:731
-// src: PDB 1.10.155 name BSTArray::AddUninitialized.
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x30)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x24);
-}
+template unsigned int BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::AddUninitialized();
 
 // @f4 0x14252f460  bscore/BSTArray.inl:1188
-// BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_14252f460 {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-};
-
-struct SmallArray_14252f460 {
-    void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator_14252f460 ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 30
-};
-
-void SmallArray_14252f460::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear(bool a_freeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (a_freeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
+template void BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::Clear(bool);
 
 // @f4 0x14252f520  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_DestructItems()
-{
-}
+template void BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14252f530  bspathfinding/MovementError.h:66
 struct Getter14252f530 {
@@ -1218,72 +1160,7 @@ bool BSPathingStream_Trait_BSPathingAvoidNode_Read(void *arStream, void *arVal) 
 }
 
 // @f4 0x14252f620  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-
-// The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // BSTSmallArrayHeapAllocatorCore::Allocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Allocate(uint32_t count, uint32_t itemSize, uint32_t localSize);
-    // BSTSmallArrayHeapAllocatorCore::Reallocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    bool Allocate(uint32_t count, uint32_t itemSize) { return BSTSmallArrayHeapAllocatorCore_Allocate(count, itemSize, LocalSize); }
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-    {
-        return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, LocalSize);
-    }
-
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>
-struct BSPathingAvoidNodeArraySmall36 : BSTSmallArrayHeapAllocator<36>, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSPathingAvoidNodeArraySmall36::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else {
-        uint32_t capacity = GetCapacity();
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = Allocate(aiNewSize, 36  /* sizeof(BSPathingAvoidNode) */);
-            } else {
-                bres = Reallocate(aiNewSize, size, 0, 0, 36  /* sizeof(BSPathingAvoidNode) */);
-            }
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize
+template bool BSTArray<BSPathingAvoidNode, BSTSmallArrayHeapAllocator<36>>::SetSize(unsigned int);
 
 // @f4 0x14252f6d0  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_Write_BSPathingAvoidNode {

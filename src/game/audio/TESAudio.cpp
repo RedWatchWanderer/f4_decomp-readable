@@ -425,7 +425,6 @@ struct __declspec(align(16)) NiPoint3
     float z;
 };
 
-
 struct TESObjectREFR
 {
     uint8_t aucForm[0xd0];
@@ -915,8 +914,6 @@ extern "C" void TESAudio_SetReverbOverride(BGSReverbParameters* apReverbOverride
 // @f4 0x140c8d800  game/audio/TESAudio.cpp:1515
 namespace ns_TESAudio_ClearReverbOverride {
 
-
-
 class BGSAcousticSpace {
 public:
     uint64_t formHeader00;
@@ -936,7 +933,6 @@ public:
     uint64_t formHeader70;
     BGSReverbParameters* reverbParameters;
 };
-
 
 namespace BSAudioUtil {
 uint16_t ClampFadeTimeSeconds(float seconds);
@@ -1014,7 +1010,6 @@ namespace ns_TESAudio_GetReverbDescriptor {
 extern "C" uint32_t TESAudio_QCurrentReverbClass(void* self);
 extern "C" void* BGSSoundKeywordMapping_GetReverbDescriptor(void* self, uint32_t id);
 extern "C" bool TESAudio_QCurrentSpaceIsExterior();
-
 
 extern "C" bool TESAudio_GetReverbDescriptor(BGSSoundKeywordMapping* arMapping, void** arpDescriptor, bool* arSoundIsTail)
 {
@@ -1204,7 +1199,6 @@ namespace ns_TESAudio_UpdateCategoryDucking {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, unsigned int length, unsigned int seed);
 }
-
 
 class BGSScene {
     char m_pad[0x28];
@@ -1435,7 +1429,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
 };
-
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
@@ -1862,7 +1855,6 @@ public:
     virtual void SetCategoryVolume(float afVolume);
 };
 
-
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
 {
 public:
@@ -1985,9 +1977,6 @@ TESAudio::ScriptedMusicState::ScriptedMusicState()
 // @f4 0x140c8ef70  game/audio/TESAudio.cpp:1736
 enum BSEventNotifyControl { kContinue = 0, Stop = 1 };
 
-
-
-
 class BGSMusicType
 {
 public:
@@ -2005,7 +1994,6 @@ struct BSMusicEvent
     BSMusicEvent(const void* apType, int aiFlags, const char* apName) : pMusicType(apType), eMsgType(aiFlags), pDebugMessage(apName) {}
     static void ProcessEvent(const BSMusicEvent& arEvent);
 };
-
 
 class TESAudio
 {
@@ -2071,8 +2059,6 @@ public:
     void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 };
 
-
-
 class BGSMusicType : public TESForm, public BSIMusicType
 {
 public:
@@ -2087,7 +2073,6 @@ struct BSMusicEvent
     uint32_t eMsgType;
     const char* pDebugMessage;
 };
-
 
 class BSTEventSink_TESLoadGameEvent
 {
@@ -2151,14 +2136,12 @@ struct ScriptedMusicState {
     void Remove(void* item);
 };
 
-
 struct BSMusicEvent {
     RefCounted* pMusicType;
     uint32_t eMsgType;
     uint32_t unk0c;
     void* pDebugMessage;
 };
-
 
 void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* data, uint32_t index, uint32_t count);
 void BSMusicEvent_ProcessEvent(BSMusicEvent* holder);
@@ -2251,7 +2234,6 @@ void ScriptedMusicState::TESAudio_ScriptedMusicState_SaveGame(BGSSaveGameBuffer*
 namespace ns_TESAudio_ScriptedMusicState_LoadGame {
 // src: PC_PDB_2019 0x140c8f200
 
-
 class TESForm
 {
 public:
@@ -2341,14 +2323,12 @@ void TESAudio::ScriptedMusicState::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 namespace ns_TESAudio_ScriptedMusicState_Revert {
 // src: PC_PDB_2019 0x140c8f330 (TESAudio::ScriptedMusicState::Revert, Game/Audio/TESAudio.cpp)
 
-
 class BGSMusicType
 {
 public:
     unsigned char unk00[0x20];
     BSIMusicType* AsMusicType() { return reinterpret_cast<BSIMusicType*>(unk00 + 0x20); }
 };
-
 
 struct BSMusicEvent
 {
@@ -2467,7 +2447,6 @@ public:
     virtual ~CategoryBase();
     char pad8[0x28];
 };
-
 
 class BSSoundCategoryHandle
 {
@@ -3236,7 +3215,6 @@ struct BGSSoundCategory
     bool IsY() const { return ((uiAppFlags >> 1) & 1) == 1; }
 };
 
-
 bool InsertEntry(int key, TableEntry** out);
 void BGSSoundCategory_LoadVolumeFromSettings(BGSSoundCategory* obj, float weight);
 
@@ -3340,7 +3318,6 @@ void TESAudio::SnapshotSaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 // @f4 0x140c90730  game/audio/TESAudio.cpp:1900
 namespace ns_TESAudio_SnapshotLoadGame {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
@@ -3952,7 +3929,6 @@ namespace TESAudio
     }
 }
 
-
 namespace BGSAudio
 {
     BGSSoundCategorySnapshot* QDefaultCategorySnapshot();
@@ -4547,7 +4523,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                       8> >
 {
 };
-
 
 template <class Key, class Value>
 class BSTScrapHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatterTableDefaultKVStorage,
@@ -5577,7 +5552,6 @@ namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Add_BGSSoundOutp
 
 // A sound output model form: TESForm at 0, BSISoundOutputModel at 32.  src: PC_PDB_2019 0x140c92ec0
 
-
 // A growable array: the heap allocator at offset 0, the shared element count after it.
 // src: PC_PDB_2019 0x140c92ec0
 template <class T, class Allocator>
@@ -5883,7 +5857,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RepeaterHandle;
 typedef BSTSmartPointer<TESAudio::RepeaterData, BSTSmartPointerIntrusiveRefCount> RepeaterPtr;
 
-
 // src: PC_PDB_2019 0x140c98790
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
@@ -6106,22 +6079,6 @@ int32_t Find_BSTEventSink_MenuModeCounterChangedEvent(BSTArray_BSTEventSink_Menu
     return index;
 }
 }   // namespace ns_Find_BSTEventSink_MenuModeCounterChangedEvent
-
-// @f4 0x140c93b00  bscore/bstarrayalg.h:197
-uint32_t Find_BGSMusicType(uint8_t* arr, const uint64_t* key, uint32_t start, const ArrayEqualFunctor<BGSMusicType*,BGSMusicType*>& arFunctor)
-{
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 24);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx;
-}
 
 // @f4 0x140c93b70  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_TESAudio {
@@ -7348,7 +7305,6 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5856d309 {
 // src: PC_PDB_2019 0x140c94430
 // Iterates occupied TESObjectREFR pointer handles in a set and disables parented audio markers.
 
-
 struct TESObjectREFR
 {
     uint64_t pad00;
@@ -7483,7 +7439,6 @@ public:
     uint64_t unk20;
     uint64_t unk28;
 };
-
 
 // One slot of the table; `next` is null while the slot is free.
 struct BSTScatterTableEntry {
@@ -9238,18 +9193,6 @@ void TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551(uint16_t *s
   }
 }
 }   // namespace ns_TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551
-
-// @f4 0x140c96720  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_ctor(void* apArg1)
-{
-    *reinterpret_cast<uint32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x18);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_ctor
 
 // @f4 0x140c96750  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_ctor {
@@ -11058,7 +11001,6 @@ enum ForEachResult
 };
 }
 
-
 namespace BSAudioUtil
 {
 unsigned short ClampFadeTimeSeconds(float afSeconds);
@@ -11083,7 +11025,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     T& operator[](uint32_t i) const { return ((T*)data)[i]; }
 };
-
 
 struct LocalNotInRegionFinder
 {
@@ -11436,7 +11377,6 @@ struct ChildMarkerSet
     unsigned char m10; // +0x10
 };
 
-
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTScatterTableBase_dtor_PipboyMapData(void*, int);
@@ -11533,7 +11473,6 @@ struct SpeechEntry
 {
     int uiRefCount; // +0x0
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -11933,48 +11872,6 @@ void* ScalarDeletingDestructor(TESAudioInitialLoadListener* object, unsigned int
 // @f4 0x140c9a060  bscore/BSTArray.inl:584
 template unsigned int BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MenuModeCounterChangedEvent>* const&);
 
-// @f4 0x140c9a0c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<16> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 2 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x18
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Add
-
 // @f4 0x140c9a140  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESAudio_SnapshotEntry_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
@@ -12059,33 +11956,6 @@ uint32_t TESAudio_VoiceCategoryMgmt_SpeechEntryPtrArray::Add(const TESAudio_Voic
 
 // @f4 0x140c9a240  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
-
-// @f4 0x140c9a280  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x10> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_AddUninitialized
 
 // @f4 0x140c9a2c0  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSISoundOutputModel*, BSTArrayHeapAllocator>::AddUninitialized();
@@ -12348,43 +12218,6 @@ unsigned char SpeechEntry::CheckExpired()
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_SpeechEntry_CheckExpired
 
-// @f4 0x140c9a8f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Clear {
-// BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-};
-
-struct BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_16 {
-    void BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 18
-};
-
-void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_16::BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSMusicType_BSTSmallArrayHeapAllocator_16_Clear
-
 // @f4 0x140c9a930  bscore/BSTArray.inl:1188
 template void BSTArray<BSISoundOutputModel*, BSTArrayHeapAllocator>::Clear(bool);
 
@@ -12431,7 +12264,6 @@ struct Object3
 {
     int m0; // +0x0
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -13302,7 +13134,6 @@ template BSTDefaultScrapScatterTable<BGSScene const*, float>::TableEntry* BSTDef
 // @f4 0x140c9bc60  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_DuckingMgmt {
 
-
 HashEntry* BSTScatterTableKernel_GetNewEntry_DuckingMgmt(HashTable* table, HashEntry* apTable)
 {
     HashEntry* presult = nullptr;
@@ -13875,14 +13706,6 @@ uint32_t BSTBinaryHeap_MoveDown_TESAudio(Heap* heap, uint32_t aiIndex) {
 
 // @f4 0x140c9c790  bscore/BSTArray.inl:1478
 template void BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-
-// @f4 0x140c9c7c0  bscore/BSTArray.inl:1478
-// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
-void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
-        ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
-}
 
 // @f4 0x140c9c800  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESAudio {
@@ -14562,7 +14385,6 @@ struct MemoryManager {
     }
 };
 
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -14654,7 +14476,6 @@ struct MemoryManager {
         return &MemoryManager_Instance_cbuffer;
     }
 };
-
 
 // src: modding community
 struct BSTScatterTable;

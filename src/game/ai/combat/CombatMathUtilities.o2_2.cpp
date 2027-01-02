@@ -1,4 +1,13 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -17,6 +26,8 @@
 #include "shared/SegmentSource.h"
 #include "shared/Vector3.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 // @f4 0x140987140  game/ai/combat/CombatMathUtilities.cpp:2159
 namespace ns_CombatMathUtilities_InitializeShapes_CombatMathUtilities_Box {
@@ -2230,20 +2241,7 @@ void SetShapePosition<Sphere>(Shape& arShape, const NiPoint3& arLocation)
 }   // namespace ns_CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Sphere
 
 // @f4 0x140988850  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_ctor {
-void BSTArrayBase_ctor(uint32_t*);
-
-struct Object {
-    uint32_t flags;
-};
-
-void* BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_ctor(Object* obj)
-{
-    obj->flags = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(obj) + 0x38));
-    return obj;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_ctor
+template BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::BSTArray();
 
 // @f4 0x1409888b0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_NiPoint3_4_ctor {
@@ -2565,68 +2563,10 @@ void BSTSmallArray_NiPoint3_4_dtor(SmallArray30 * array)
 }   // namespace ns_BSTSmallArray_NiPoint3_4_dtor
 
 // @f4 0x140989a40  bscore/BSTArray.inl:602
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add {
-// The block of a small BSTArray: up to N bytes inline (top capacity bit set), otherwise on the heap.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return (capacity & 0x80000000) != 0 ? local : heap; }
-
-    uint32_t capacity;
-    union {
-        void* heap;
-        char local[N];
-    };
-};
-
-
-// A BSTSmallArray of 12-byte items with 48 bytes inline.
-struct SmallTripleArray {
-    uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add(const NiPoint3& item);
-
-    BSTSmallArrayHeapAllocator<48> allocator;
-    BSTArrayBase base;
-};
-
-// Appends item and returns its index.
-uint32_t SmallTripleArray::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add(const NiPoint3& amValue) {
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48> > functor(&allocator);
-    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(NiPoint3));
-    NiPoint3* ploc = static_cast<NiPoint3*>(allocator.GetData()) + iindex;
-    new (ploc) NiPoint3(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add
+template unsigned int BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::Add(NiPoint3&&);
 
 // @f4 0x140989ac0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_AddUninitialized {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x30 bytes inline (count after the inline space).
-struct SmallArray30 : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0xc-byte item through the small-array allocator's functor and returns its index, or -1.
-uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_AddUninitialized(SmallArray30* array)
-{
-    uint32_t capacity = array->capacityAndFlag & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x30>> allocator(array);
-    return array->AddUninitialized(allocator, capacity, 0xc);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_AddUninitialized
+template unsigned int BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::AddUninitialized();
 
 // @f4 0x140989c70  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_AABB_Sphere {

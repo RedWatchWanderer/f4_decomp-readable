@@ -104,12 +104,6 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextCo
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x1411d01d0  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatConnectedCoverLocation()
-{
-}
-
 // @f4 0x1411d01e0  game/ai/AITimer.h:36
 namespace ns_AITimer_ElapsedTimePercent {
 extern "C" float AITimer_fTimer;

@@ -1,4 +1,10 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
@@ -44,6 +50,7 @@
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x140513be0  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -1424,16 +1431,8 @@ class BGSHeadPart;
 template BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140515300  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x408);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions
+class TESFaction;
+template BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024>>::BSTArray();
 
 // @f4 0x140515330  bscore/BSTArray.inl:56
 template BSTArray<TESForm*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
@@ -2304,33 +2303,8 @@ class BGSHeadPart;
 template void BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140516970  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear {
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
-
-struct BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024 {
-    uint32_t flags;
-    uint32_t unk04;
-    void* data;
-    uint8_t unk10[0x3F8];
-    uint32_t iSize;
-};
-
-extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear(BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024* self, uint8_t abFreeMemory)
-{
-    void* ptr;
-    if ((self->flags & 0x80000000U) != 0) {
-        ptr = (reinterpret_cast<uint8_t*>(self) + 8);
-    } else {
-        ptr = self->data;
-    }
-    if (ptr != nullptr) {
-        if (abFreeMemory != 0) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-        }
-        self->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear
+class TESFaction;
+template void BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024>>::Clear(bool);
 
 // @f4 0x1405169b0  bscore/BSTArray.inl:1188
 template void BSTArray<TESNPC*, BSScrapArrayAllocator>::Clear(bool);

@@ -133,7 +133,6 @@ public:
     BSTArrayBase base;
 };
 
-
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
     BSPathingSolution(const BSPathingSolution& arPath);
@@ -614,7 +613,6 @@ private:
     unsigned char navigationData[0x24];
 };
 
-
 class BSPathingNode {
 public:
     BSPathingLocation Location;
@@ -627,7 +625,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
-
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
@@ -742,7 +739,6 @@ namespace ns_BSPathingSolution_FindTangentOnPath {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-
 class BSPathingSpline {
 public:
   NiPoint3 c3, c2, c1, c0, SplineDelta;
@@ -850,7 +846,6 @@ public:
     NiPoint3 Tangent;       // +0x38
     float unk44;
 };
-
 
 class BSPathingNodeArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1987,36 +1982,6 @@ InitializedOwner* BSTArray_ctor_SmoothHeights(InitializedOwner* self)
     return self;
 }
 
-// @f4 0x1424a2d70  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor {
-void BSTArrayBase_ctor(BSTArrayBase* array);
-
-// Allocator of a small array: bit 31 of capacity marks the inline buffer as in use.
-struct SmallArrayAllocator {
-    uint32_t capacity;
-    union {
-        void* heap;
-        void* local[14];
-    } storage;
-};
-
-// Small array: the allocator with its 0x70-byte inline buffer, then the element count at +0x78.
-struct BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112 {
-    SmallArrayAllocator ExtendedBuffer;
-    BSTArrayBase base;
-
-    BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112* BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor();
-};
-
-// Constructor: marks the inline buffer as the storage and constructs the element count.
-BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112* BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112::BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor()
-{
-    ExtendedBuffer.capacity = 0x80000000;
-    BSTArrayBase_ctor(&base);
-    return this;
-}
-}   // namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor
-
 // @f4 0x1424a2df0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSVirtualPathingNode_2_ctor {
 extern "C" {
@@ -2276,7 +2241,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<BSPathingSolution>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2307,7 +2271,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<BSPathingSolution>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -3208,7 +3171,6 @@ public:
         uint8_t localBuf[112];
     };
 };
-
 
 struct Elem {
     uint8_t unk00[0x38];

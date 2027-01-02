@@ -603,7 +603,6 @@ extern "C" void BGSGrassManager_SetEnabled(BGSGrassManager* self, bool abEnabled
 
 // @f4 0x140191d60  shared/misc/BGSGrassManager.cpp:194
 
-
 extern float fGrassFadeRange_uValue_str;
 extern float fGrassStartFadeDistance_uValue_str;
 extern uint32_t uGridsToLoad_uValue_str;
@@ -1567,7 +1566,6 @@ BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DB
 namespace ns_CellGrassData_ctor {
 // src: PC_PDB_2019 0x140194d10
 
-
 // Constructor: it builds the shared member at +0x08, clears a pointer-sized member, then constructs
 // the array member (element count, then heap allocator).  Neither BSTArrayBase constructor is
 // declared in include/BSTArray.h yet, so both are called by placeholder, as that header asks.
@@ -2202,7 +2200,6 @@ Holder &Holder::operator=(Holder &aOther)
 namespace ns_BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2 {
 class NiNode;
 
-
 namespace BSModelDB {
     struct DBTraits {};
 }
@@ -2727,7 +2724,6 @@ template<class N, class T> class Entry { public: void* m[2]; };
 template<class E> class EntryQueue { public: void* m[3]; void Push(E*); };
 }
 
-
 typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs> ModelEntry;
 typedef BSResource::EntryQueue<ModelEntry> ModelQueue;
 
@@ -2853,7 +2849,6 @@ public:
 };
 
 class NiNode;
-
 
 namespace BSModelDB {
 struct DBTraits {};
@@ -3138,26 +3133,11 @@ uint32_t Array::BSTArray_AddUninitialized_BSModelDB_2()
 // @f4 0x1401964d0  bscore/BSTArray.inl:731
 template unsigned int BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::AddUninitialized();
 
-// @f4 0x140196520  bscore/BSTArray.h:838
-struct Obj {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 48); }
-
 // @f4 0x140196530  bscore/BSTScatterTable.h:1665
 struct GrassType;
 template BSTScatterTableEntry<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140196590  gamebryo/corelibs/nimain/BSGeometry.h:121
-
-
-
-
-
-
 
 // src: PC_PDB_2019 0x140196590 (function name)
 // src: PDB 1.10.155 (parameter name)
@@ -3377,25 +3357,6 @@ BSResource_Entry* BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(void*
     return 0;
 }
 }   // namespace ns_BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB
-
-// @f4 0x1401969d0  bscore/BSTArray.h:847
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class PinnedArrayAllocatorFunctor
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
 
 // @f4 0x1401969e0  bscore/BSTScatterTable.h:1666
 class MemoryManager;

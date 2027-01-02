@@ -326,7 +326,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();  // MemoryManager::UpdateInitState
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();  // MemoryManager::Deallocate
 
-
 class BSAutoWriteLock {
 public:
   explicit BSAutoWriteLock(BSReadWriteLock *apLock) throw() : pLock(apLock) { pLock->LockForWrite(); }
@@ -344,7 +343,6 @@ public:
     MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), apMem, false);
   }
 };
-
 
 template <class T, class TAlloc> class NiTArray {
 public:
@@ -418,7 +416,6 @@ struct LocalActorTargetingMap {
     lastFree = capacity;
   }
 };
-
 
 class CombatManager {
 public:
@@ -735,7 +732,6 @@ uint32_t CombatManager_CountCombatants(const RegisteredGroups* registry, const R
 // @f4 0x141084f90  game/ai/combat/CombatManager.cpp:1241
 namespace ns_CombatManager_GetTargetLostPercentage {
 
-
 extern float fCombatDetectionLostTimeLimit_uValue_str;
 
 class CombatManager
@@ -773,8 +769,6 @@ namespace ns_CombatManager_GetStealthPoints {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern float fCombatStealthPointMax_uValue_str;
-
-
 
 struct CombatManager
 {
@@ -904,7 +898,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : bits(other.bits) {}
     unsigned int bits;
 };
-
 
 struct HandleRefObject {
     void** vptr;
@@ -2247,18 +2240,6 @@ template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHand
 // @f4 0x141088380  bscore/BSTScatterTable.h:1058
 template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64>::TableBase::SetAtImpl(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, const __int64&, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64>::TableKernel::NoOpPreviousValueFunctor&);
 
-// @f4 0x141088420  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_ctor(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x408);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_ctor
-
 // @f4 0x1410885b0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_NiPointer_Actor_128_ctor {
 void BSTArrayBase_ctor(void*);
@@ -2310,7 +2291,6 @@ namespace ns_NiTPrimitiveArray_CombatGroup_ctor {
 class CombatGroup;
 
 void* NiMalloc_uint64(size_t size);
-
 
 template <class T, class Allocator>
 class NiTArray {
@@ -2405,8 +2385,6 @@ namespace ns_BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_dtor {
 
 // BSTArrayBase destructor (not declared by the shared header yet).
 void BSTArrayBase_dtor(BSTArrayBase* base);
-
-
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
 class BSTSmallArrayHeapAllocatorCore
@@ -2584,7 +2562,6 @@ void* NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_scalar_deleting_dtor(N
 namespace ns_NiTPrimitiveArray_CombatGroup_scalar_deleting_dtor {
 // src: RTTI (the vftable ??_7?$NiTArray@PEAVCombatGroup@@V?$NiTMallocInterface@PEAVCombatGroup@@@@@@6B@).
 // NiTArray<CombatGroup*, NiTMallocInterface<CombatGroup*>> teardown entry point (virtual slot 0).
-
 
 template <class T, class Allocator>
 class NiTArray {
@@ -2908,94 +2885,8 @@ int SlotTable_Insert(NiTArray_CombatGroup_ptr_NiTMallocInterface_CombatGroup* se
 }
 }   // namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_AddFirstEmpty
 
-// @f4 0x141089050  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_Actor_1024 {
-struct NiPointerActor;  // NiPointer<Actor>
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<NiPointer<Actor>, BSTSmallArrayHeapAllocator<1024>>
-struct NiPointerActorArraySmall1024 : BSTSmallArrayHeapAllocator<1024>, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerActorArraySmall1024::AddUninitialized()
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024>> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<Actor>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_Actor_1024
-
 // @f4 0x141089090  bscore/BSTScatterTable.h:1665
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
-
-// @f4 0x1410891b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_Clear {
-// src: PC_PDB_2019 0x1410891b0
-// void BSTArray<NiPointer<Actor>, BSTSmallArrayHeapAllocator<1024> >::Clear(bool abFreeMemory)
-// (Game/AI/Combat/CombatManager.cpp): releases the actors and, when asked, frees the storage.
-
-
-
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
-
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage, heap beyond that)
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
-
-    union
-    {
-        void* pHeap;
-        char Local[N];
-    };                               // 08
-};
-
-// src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void Clear(bool abFreeMemory)
-    {
-        if (this->GetBuffer()) {
-            unsigned int count = this->size;
-            T* items = (T*)this->GetBuffer();
-            for (unsigned int i = 0; i < count; ++i)
-                items[i].~T();
-            if (abFreeMemory)
-                this->Deallocate();
-            this->size = 0;
-        }
-    }
-};
-
-template void BSTArray<NiPointer<Actor>, BSTSmallArrayHeapAllocator<1024> >::Clear(bool abFreeMemory);
-}   // namespace ns_BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_Clear
 
 // @f4 0x141089280  gamebryo/corelibs/nimain/NiTArray.inl:400
 namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_Compact {
@@ -3078,7 +2969,6 @@ struct BSTSingletonSDMOpStaticBuffer {
     static T* Create();
 };
 
-
 class CombatDialogueManager
     : public BSTSingletonSDM<CombatDialogueManager, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -3131,57 +3021,6 @@ void BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy(CombatMa
 	BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy
-
-// @f4 0x141089500  bscore/BSTArray.inl:1452
-struct ElementArray
-{
-    uint32_t flags;
-    uint8_t unknown004[4];
-    void* elements;
-};
-
-class ElementBase
-{
-public:
-    virtual ~ElementBase();
-    uint8_t unknown008[0x18];
-};
-
-class RefCounter
-{
-public:
-    virtual ~RefCounter();
-    virtual void unknown008();
-
-    void release()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            unknown008();
-    }
-
-    long refCount;
-};
-
-class Element : public ElementBase, public RefCounter
-{
-};
-
-void BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_DestructItems(ElementArray* object, uint32_t index, uint32_t count)
-{
-    void** elements;
-    if (object->flags & 0x80000000)
-        elements = &object->elements;
-    else
-        elements = (void**)object->elements;
-    void** current = elements + index;
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        Element* element = (Element*)*current;
-        if (element)
-            element->release();
-        ++current;
-    }
-}
 
 // @f4 0x141089630  bscore/BSTScatterTable.h:301
 template const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64>::TableKernel::GetAt(const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, __int64>::TableEntry*, unsigned int, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&) const;

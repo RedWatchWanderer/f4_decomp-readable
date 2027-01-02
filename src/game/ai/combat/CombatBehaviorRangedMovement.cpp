@@ -253,7 +253,6 @@ void CombatBehaviorContextRangedMovement::SaveGame(unsigned __int64 apSaveGameBu
 // @f4 0x14118b540  game/ai/combat/CombatBehaviorRangedMovement.cpp:219
 namespace ns_CombatBehaviorContextRangedMovement_LoadGame {
 
-
 struct BGSLoadFormBuffer;
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* a_source);
@@ -681,7 +680,6 @@ public:
     }
 };
 
-
 template <class Context, class Action>
 class CombatBehaviorContextChild
 {
@@ -757,9 +755,6 @@ uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t self, uint64_t apS
 // @f4 0x14118cce0  game/ai/combat/CombatBehaviorRangedMovement.cpp:767
 namespace ns_CombatBehaviorMaintainOptimalRange_LoadGame {
 class BGSLoadFormBuffer;
-
-
-
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -841,7 +836,6 @@ public:
 
 	T* m_pObject;
 };
-
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -1547,7 +1541,6 @@ uint32_t PointerArray::BSTArray_Add_CombatBehaviorContextRangedMovement(void* aP
 namespace ns_BSTArray_Add_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190770
 
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -1795,7 +1788,6 @@ StackRef CombatBehaviorStack::Allocate()
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 uint64_t CombatBehaviorStack_CheckBuffer(layout::CombatBehaviorStack*, uint32_t);
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
-
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
@@ -2183,7 +2175,6 @@ Iter Arr::CombatBehaviorStack_Allocate_CombatBehaviorStrafe() {
 namespace ns_ArrayPartitionRecursive_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190fa0
 
-
 template <class T1, class T2>
 struct BSTTuple {
 	T1 first;
@@ -2319,8 +2310,6 @@ template <int A, int B> class BSUntypedPointerHandle {
 public:
 	unsigned int handle;
 };
-
-
 
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
@@ -2910,7 +2899,6 @@ public:
 
     char pad08[0x28 - 0x8];
 };
-
 
 class CombatBehaviorCheckRangedTarget;
 namespace CombatBehaviorTree { class CombatBehaviorAttacker; }
@@ -3681,59 +3669,6 @@ extern "C" void QuickSort_NiPoint3_80(BSTArray_BSTTuple_NiPoint3_float_BSTSmallA
     }
 }
 }   // namespace ns_QuickSort_NiPoint3_80
-
-// @f4 0x141192480  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_ctor {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// A count, then a member at +0x58.  src: reasoned name
-struct Holder {
-    uint32_t count;
-    char unknown004[0x54];
-    Member member;
-
-    Holder* BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts the count at 2147483648 and constructs the member.
-Holder* Holder::BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_ctor()
-{
-    count = 2147483648;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_ctor
-
-// @f4 0x1411924b0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_ctor {
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-struct TargetObject {
-    uint32_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint32_t unk_field_8;
-    uint32_t unk_field_9;
-};
-
-void* BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_ctor(TargetObject* self) {
-    self->unk_field_0 = 0x80000000;
-    BSTArrayBase_ctor((uint8_t*)self + 0x68);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_ctor
 
 // @f4 0x141192510  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSTTuple_NiPoint3_float_5_ctor {
@@ -5614,120 +5549,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>* node
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Abort
 
-// @f4 0x141193df0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Add {
-struct Functor {
-    void* m_o0;
-    void* m_o8;
-};
-
-
-struct Obj {
-    uint32_t m_o0;
-    uint8_t m_o4[0x4];
-    NiPoint3* m_o8;
-    uint8_t m_o10[0x58];
-    uint8_t m_o68;
-};
-
-extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable;
-extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
-
-uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Add(Obj* self, NiPoint3* aValue) {
-    Functor functor;
-    functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable;
-    functor.m_o8 = self;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->m_o68, &functor, self->m_o0 & 0x7FFFFFFF, 0xc);
-    if (iindex != 0xFFFFFFFF) {
-        NiPoint3* base = (self->m_o0 & 0x80000000)
-            ? reinterpret_cast<NiPoint3*>(&self->m_o8)
-            : self->m_o8;
-        NiPoint3* dst = &base[iindex];
-        if (dst) {
-            dst->x = aValue->x;
-            dst->y = aValue->y;
-            dst->z = aValue->z;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Add
-
-// @f4 0x141193e80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_NiPoint3_80 {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x50>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_NiPoint3_80();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_NiPoint3_80()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x50> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 16);
-}
-}   // namespace ns_BSTArray_AddUninitialized_NiPoint3_80
-
-// @f4 0x141193ec0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x60>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 12);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_AddUninitialized
-
-// @f4 0x141193f00  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 80); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Allocate
-
-// @f4 0x141193f10  bscore/BSTSmallArray.inl:36
-namespace ns_BSTSmallArrayHeapAllocator_80_Allocate {
-void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
-
-void BSTSmallArrayHeapAllocator_80_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0x50);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_80_Allocate
-
 // @f4 0x141193f20  game/ai/combat/CombatBlackboard.inl:697
 namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextRangedMovement {
 struct Obj {
@@ -5739,137 +5560,9 @@ extern "C" void memset_2(void*, int, int);
 void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextRangedMovement(Obj* self, int auiSize) { memset_2(self->m_arr, 0, auiSize); }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextRangedMovement
 
-// @f4 0x141193f50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_Clear {
-// The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
-
-    uint32_t capacity;          // 0x00: high bit set = stored inline
-    union
-    {
-        void* heap;
-        char local[N];
-    };                          // 0x08
-};
-
-class SmallArray : public BSTSmallArrayHeapAllocator<0x50>
-{
-public:
-    void BSTSmallArrayHeapAllocatorCore_Deallocate();       // allocator Deallocate
-    void BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_Clear(bool freeMemory);
-
-    BSTArrayBase base;          // 0x58
-};
-
-// Empties the array, optionally freeing its heap block.
-void SmallArray::BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_Clear(bool abFreeMemory)
-{
-    if (GetData())
-    {
-        if (abFreeMemory)
-            BSTSmallArrayHeapAllocatorCore_Deallocate();
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_Clear
-
-// @f4 0x141193f90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear {
-// BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-};
-
-struct BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96 {
-    void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 68
-};
-
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear
-
-// @f4 0x141193fd0  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Deallocate
-
-// @f4 0x141193fe0  bscore/BSTSmallArray.inl:59
-namespace ns_BSTSmallArrayHeapAllocator_80_Deallocate {
-void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-void BSTSmallArrayHeapAllocator_80_Deallocate(void)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate();
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_80_Deallocate
-
 // @f4 0x141193ff0  game/ai/combat/CombatBlackboard.inl:706
 // Does nothing (an empty override or callback).
 void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextRangedMovement()
-{
-}
-
-// @f4 0x141194000  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_NiPoint3_80()
-{
-}
-
-// @f4 0x141194010  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_DestructItems()
 {
 }
 
@@ -5950,7 +5643,6 @@ void CombatBehaviorComposite::CombatBehaviorComposite_Enter_CombatBehaviorMoveme
 // @f4 0x1411940e0  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextRangedMovement {
 typedef uint64_t code_t(...);
-
 
 extern __declspec(thread) uint8_t CombatBehaviorController_pCurrentThread;
 void CombatBehaviorThread_Ascend(int64_t a1);
@@ -6523,7 +6215,6 @@ public:
     };
 };
 
-
 class CombatController
 {
 public:
@@ -6685,7 +6376,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit(voi
 // @f4 0x141194780  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Exit {
 
-
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
 public:
@@ -6740,7 +6430,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::Exit(CombatBeh
 
 // @f4 0x1411947c0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChangeResourcePriority {
-
 
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -6836,7 +6525,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_Exit(vo
 
 // @f4 0x141194840  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Exit {
-
 
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -7415,8 +7103,6 @@ public:
     uint64_t unk120;
 };
 
-
-
 // The actor the behavior tree is running for.
 Actor* CombatBehaviorController_GetCurrentAttacker();
 
@@ -7888,21 +7574,9 @@ SingletonArray* GetSingletonArray()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement
 
-// @f4 0x1411958c0  bscore/BSTSmallArray.inl:50
-// Forwards to BSTSmallArrayHeapAllocatorCore_Reallocate with the fixed size 0x50 as the last argument.
-
-void* BSTSmallArrayHeapAllocatorCore_Reallocate(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, uint32_t a_arg5, uint32_t a_arg6,
-                    uint32_t a_size);
-
-void* BSTSmallArrayHeapAllocator_80_Reallocate(void* a_arg1, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
-{
-	return BSTSmallArrayHeapAllocatorCore_Reallocate(a_arg1, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x50);
-}
-
 // @f4 0x1411958f0  game/ai/combat/CombatBehavior.inl:59
 namespace ns_CombatBehaviorComposite_SaveGame_CombatBehaviorCrouch {
 struct BGSSaveFormBuffer;
-
 
 // The two timers a combat behavior composite saves.  // src: PDB 1.10.155
 struct CombatBehaviorComposite
@@ -8626,7 +8300,6 @@ public:
     int eStatus;   // 14
 };
 
-
 class CombatBehaviorStrafe : public CombatBehavior
 {
 public:
@@ -8634,7 +8307,6 @@ public:
 
     CombatMovementRequest* pRequest;   // 00
 };
-
 
 class CombatBehaviorThread
 {
@@ -8659,7 +8331,6 @@ inline void CombatBehaviorStrafe::Update()
         CombatBehaviorController_pCurrentThread->Ascend();
     }
 }
-
 
 template <class T>
 class CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode

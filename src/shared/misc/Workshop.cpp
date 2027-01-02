@@ -208,7 +208,6 @@ struct StackObj20
     void* aLevel; // +0x8
 };
 
-
 extern void* WorkshopStackedItemParentObject_pForm;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* Workshop_HandleUnsupportedItem(void*, void*);
@@ -755,7 +754,6 @@ struct StackObj20
     void* arFunc; // +0x0
     void* aLevel; // +0x8
 };
-
 
 extern void* WorkshopStackedItemParentObject_pForm;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
@@ -1463,7 +1461,6 @@ uint32_t Array::BSTArray_Add_BSTTuple3(BSPointerHandleSmartPointer* aP0, float a
 namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator_PlayerCharacter {
 struct ScrapHeap;
 
-
 // Handle-counted part of a tracked object: reference count in the low ten bits of a flags word.
 class NiRefObject
 {
@@ -1711,7 +1708,6 @@ public:
     uint32_t m_handle;
     bool operator==(const BSUntypedPointerHandle& rhs) const { return m_handle == rhs.m_handle; }
 };
-
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2353,8 +2349,6 @@ public:
     }
     bhkNPCollisionObject*& operator[](uint32_t auiIndex) { return static_cast<bhkNPCollisionObject**>(data)[auiIndex]; }
 };
-
-
 
 // BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
 // src: PC_PDB_2019 0x1402204a0
@@ -3912,7 +3906,6 @@ namespace BSStringPool {
 struct Entry;
 }
 
-
 namespace BSConnectPoint {
 // BSConnectPoint::Parent: one connect-point parent definition; only the name
 // fields are read here.  src: PDB 1.10.155
@@ -4798,7 +4791,6 @@ uint32_t BSTArray::BSTArray_ForEach_lambda_74f91fcb(Visitor* functor)
 namespace ns_BGSInventoryList_ForEach_lambda_77471199 {
 // src: PC_PDB_2019 0x140222660
 
-
 struct BSAutoReadLock {
     BSReadWriteLock* pLock;
     BSAutoReadLock(BSReadWriteLock* l) : pLock(l) { pLock->LockForRead(); }
@@ -5375,7 +5367,6 @@ enum ForEachResult
 
 class TESBoundObject;
 
-
 // IKeywordFormBase.h layout, plus its HasKeyword (slot 1)
 class IKeywordFormBase
 {
@@ -5390,7 +5381,6 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 public:
     static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);   // 0x1401414d0
 };
-
 
 // src: PC_PDB_2019 (BSTSmartPointer<T>: the pointer)
 template <class T>
@@ -5439,7 +5429,6 @@ public:
 class TESBoundObject : public TESForm
 {
 };
-
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -5992,7 +5981,6 @@ int ItemArray::BSTArray_ForEach_lambda_f4a1570d(TypeVisitor& functor)
 // @f4 0x1402235a0  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_4ff8b408 {
 class ActorValueInfo;
-
 
 // src: PC_PDB_2019 (BSTArray<T> as used here: storage, capacity, count)
 template <class T>
@@ -6549,7 +6537,6 @@ namespace ns_GridCellArray_ForEachAttachedCell_lambda_67ebf12b {
 // Visits every cell of a square grid. The grid's Get returns the address of
 // the slot; a cell is taken only when its type byte is 8 and it is not the
 // caller's excluded cell. The excluded cell is cleared once it is matched.
-
 
 struct GridCellArray
 {
@@ -7725,7 +7712,6 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_cc0c30fc {
 class TESFile;
 
-
 class TESForm : public BaseFormComponent {
 public:
     bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
@@ -7745,11 +7731,9 @@ public:
     TESForm* objects[394];
 };
 
-
 namespace Workshop {
 bool WorkshopCanShowRecipe(BGSConstructibleObject* apRecipe, BGSKeyword* apFilter);
 }
-
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -7781,7 +7765,6 @@ struct WorkshopRecipeFilterFunctor {
         }
     }
 };
-
 
 class TESDataHandler {
 public:
@@ -8212,7 +8195,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 // A form.  src: RTTI
 class TESForm {
@@ -8765,7 +8747,6 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR
 namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_1066354e {
 struct FormVisitor;
 
-
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
@@ -8866,7 +8847,6 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(ExtraDataOwner* owner, 
 // @f4 0x140225c30  shared/extradata/ExtraDataList.h:1210
 namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f {
 struct FormVisitor;
-
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -9016,8 +8996,6 @@ struct ExtraLinkedReferences
     }
 };
 
-
-
 struct ExtraDataList
 {
     const void* vtable;
@@ -9154,7 +9132,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0d86108d {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-
 struct ForEachReferenceFunc {
     void* rFunc;
 };
@@ -9191,7 +9168,6 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartC
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_e6d372fb {
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
-
 
 struct ForEachReferenceFunc {
     void* pLambda;
@@ -9382,7 +9358,6 @@ public:
     ForEachResult ForEachAttachedCell(LoadedRefFunc const& arFunc);
 };
 
-
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     BSSpinLock GrassCreateLock;
@@ -9571,7 +9546,6 @@ namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_4f1c626a {
 // src: reasoned from PC_PDB_2019 0x140226f00
 // BGSTypedFormValuePair::ForEachPair with a forwarding closure
 
-
 template <class T1, class T2>
 struct BSTTuple;
 
@@ -9583,7 +9557,6 @@ namespace Workshop
     template <class T>
     void AggregateItemAndCount(BSScrapArray<BSTTuple<T*, uint32_t>>& items, T* form, uint32_t count);
 }
-
 
 struct BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal
 {
@@ -9633,7 +9606,6 @@ void BGSTypedFormValuePair_ForEachPair_lambda_4f1c626a(Func& arFunc, const BSTAr
 // @f4 0x140226fc0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_6ce5cb09 {
 // Offers each pair of the given list to this object in order, until one is refused.
-
 
 class Object;
 
@@ -9971,9 +9943,6 @@ public:
 
 };
 
-
-
-
 // src: PC_PDB_2019 (BSTBTreePolicy)
 template <class Key, class Value, class Entry, class Allocator, int NODE_SIZE, int FLAGS>
 class BSTBTreePolicy
@@ -10113,14 +10082,12 @@ public:
     RefHandle TESObjectREFR_GetHandle();
 };
 
-
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock* l) : lock(l) { BSReadWriteLock_LockForRead(lock); }
     ~BSAutoReadLock() { if (lock) BSReadWriteLock_UnlockRead(lock); }
     BSReadWriteLock* lock;
 };
-
 
 struct PowerLink {
     uint32_t formId;
@@ -10269,7 +10236,6 @@ void ExtraDataList::ForEachPowerLink(void* arFunc)
 namespace ns_ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc {
 struct ObjectReference;
 struct ChangeVisitor;
-
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -10863,8 +10829,6 @@ template<> ForEachResult BGSLocation::ForEachSpecialRef(WorkshopVisitor& aVisito
 namespace ns_BGSInventoryItem_ForEachStack_lambda_2a35e3c5 {
 class TESBoundObject;
 
-
-
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -10875,7 +10839,6 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
-
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -10957,7 +10920,6 @@ struct FormHeader {
     uint8_t type;
 };
 
-
 struct SinkArrayStorage {
     void** data;
     uint32_t capacity;
@@ -10976,8 +10938,6 @@ struct EventSourceLayout {
     SinkArray pendingUnregisters;
     int8_t notifying;
 };
-
-
 
 struct TESObjectREFR {
     FormHeader form;
@@ -11038,7 +10998,6 @@ struct FormHeader {
     uint8_t type;
 };
 
-
 struct SinkArrayStorage {
     void** data;
     uint32_t capacity;
@@ -11057,8 +11016,6 @@ struct EventSourceLayout {
     SinkArray pendingUnregisters;
     int8_t notifying;
 };
-
-
 
 struct TESObjectREFR {
     FormHeader form;
@@ -13556,8 +13513,6 @@ public:
     };
 };
 
-
-
 template <class Key, class Value, class EntryType, class Allocator, unsigned int SIZE, unsigned int FLAGS>
 class BSTBTreePolicy : public Allocator
 {
@@ -14142,7 +14097,6 @@ public:
     virtual void Apply(void* apData);         // slot 45
 };
 
-
 class NiAVObject
 {
 public:
@@ -14367,8 +14321,6 @@ struct NiCollisionObject : NiObject
     NiAVObject* m_pkSceneObject;
 };
 
-
-
 struct NiAVObject : NiObject
 {
     const void* m_kName;
@@ -14458,8 +14410,6 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_df449300 {
 namespace BSVisit {
 enum BSVisitControl { kContinue = 0, kStop = 1 };
 }
-
-
 
 extern hkVector4 Workshop_EditItemAABB;
 extern hkVector4 Workshop_EditItemAABB_m_max_m_quad_m128_f32_0;
@@ -14652,7 +14602,6 @@ public:
     uint8_t unknown008[0x118];
     NiTObjectArray m_kChildren;
 };
-
 
 uint32_t Workshop_lambda_c4c3ab25_operator_call(Visitor* visitor, NiNode* node);
 
@@ -15857,8 +15806,6 @@ inline void swap(T& a, T& b) {
 }
 }
 
-
-
 struct hkRotationf {
     hkVector4f m_col0;
     hkVector4f m_col1;
@@ -16025,8 +15972,6 @@ inline void swap(T& a, T& b) {
 }
 }
 
-
-
 struct hkRotationf {
     hkVector4f m_col0;
     hkVector4f m_col1;
@@ -16192,8 +16137,6 @@ inline void swap(T& a, T& b) {
     b = tmp;
 }
 }
-
-
 
 struct hkRotationf {
     hkVector4f m_col0;
@@ -16362,8 +16305,6 @@ inline void swap( T& a, T& b )
     b = tmp;
 }
 }
-
-
 
 struct hkRotationf // src: RTTI
 {
@@ -16544,8 +16485,6 @@ inline void swap( T& a, T& b )
 }
 }
 
-
-
 struct hkRotationf // src: RTTI
 {
     hkVector4f m_col0;
@@ -16724,8 +16663,6 @@ inline void swap(T& a, T& b) {
 }
 }
 
-
-
 struct hkRotationf {
     hkVector4f m_col0;
     hkVector4f m_col1;
@@ -16893,8 +16830,6 @@ inline void swap( T& a, T& b )
     b = tmp;
 }
 }
-
-
 
 struct hkRotationf // src: RTTI
 {
@@ -17191,7 +17126,6 @@ public:
 // The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
 template <class T>
@@ -17221,7 +17155,6 @@ struct hknpCollisionQueryContext
     hknpTriangleShape* m_targetTriangle;
     unsigned int m_externallyAllocatedTriangles;
 };
-
 
 struct hknpQueryFilterData
 {
@@ -17421,7 +17354,6 @@ struct hknpCollisionQueryContext
     hknpTriangleShape* m_targetTriangle;
     unsigned int m_externallyAllocatedTriangles;
 };
-
 
 struct hknpQueryFilterData
 {
@@ -17625,7 +17557,6 @@ struct hknpCollisionQueryContext
     hknpTriangleShape* m_targetTriangle;
     unsigned int m_externallyAllocatedTriangles;
 };
-
 
 struct hknpQueryFilterData
 {
@@ -17944,7 +17875,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
     hkPadSpu<const hknpShape*> m_shape;
@@ -18141,7 +18071,6 @@ public:
     }
 };
 
-
 struct hknpQueryFilterData
 {
     hknpMaterialId m_materialId;
@@ -18171,7 +18100,6 @@ struct hknpCollisionQuery
     hknpQueryFilterData m_filterData;
     unsigned char m_levelOfDetail;
 };
-
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -18897,12 +18825,10 @@ struct hknpShapeQueryInfo;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
-
 
 struct hknpQueryFilterData
 {
@@ -18910,7 +18836,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint32> m_collisionFilterInfo;
     hkPadSpu<hkUint64> m_userData;
 };
-
 
 struct hknpShapeQueryInfo
 {
@@ -18973,7 +18898,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
 };
-
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -19115,12 +19039,10 @@ struct hknpShapeQueryInfo;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
-
 
 struct hknpQueryFilterData
 {
@@ -19128,7 +19050,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint32> m_collisionFilterInfo;
     hkPadSpu<hkUint64> m_userData;
 };
-
 
 struct hknpShapeQueryInfo
 {
@@ -19191,7 +19112,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
 };
-
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -19335,12 +19255,10 @@ struct hknpShapeQueryInfo;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
-
 
 struct hknpQueryFilterData
 {
@@ -19348,7 +19266,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint32> m_collisionFilterInfo;
     hkPadSpu<hkUint64> m_userData;
 };
-
 
 struct hknpShapeQueryInfo
 {
@@ -19411,7 +19328,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
 };
-
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -19600,12 +19516,10 @@ struct hknpShapeQueryInfo;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
-
 
 struct hknpQueryFilterData
 {
@@ -19613,7 +19527,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint32> m_collisionFilterInfo;
     hkPadSpu<hkUint64> m_userData;
 };
-
 
 struct hknpShapeQueryInfo
 {
@@ -19676,7 +19589,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
 };
-
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -19874,12 +19786,10 @@ struct hknpShapeQueryInfo;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
-
 
 struct hknpQueryFilterData
 {
@@ -19887,7 +19797,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint32> m_collisionFilterInfo;
     hkPadSpu<hkUint64> m_userData;
 };
-
 
 struct hknpShapeQueryInfo
 {
@@ -19950,7 +19859,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
 };
-
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -20105,12 +20013,10 @@ struct hknpShapeQueryInfo;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
-
 
 struct hknpQueryFilterData
 {
@@ -20118,7 +20024,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint32> m_collisionFilterInfo;
     hkPadSpu<hkUint64> m_userData;
 };
-
 
 struct hknpShapeQueryInfo
 {
@@ -20181,7 +20086,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
 };
-
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -20561,18 +20465,6 @@ BSScrapArray* BSScrapArray::BSScrapArray_ctor_BSPointerHandleSmartPointer_BSPoin
 }
 }   // namespace ns_BSScrapArray_ctor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager
 
-// @f4 0x140233dc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_ctor(void* apArg1)
-{
-    *reinterpret_cast<uint32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x18);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_ctor
-
 // @f4 0x140233df0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_Workshop_MatchingConnectPoint_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
@@ -20785,7 +20677,6 @@ BSTArray_BGSLocation_ptr_BSScrapArrayAllocator* BSTArray_BGSLocation_ptr_BSScrap
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_ctor_uint {
 class ScrapHeap;
 
-
 // src: PDB 1.10.155
 struct BSTArrayAllocatorFunctor_BSScrapArrayAllocator
 {
@@ -20940,12 +20831,10 @@ struct ArrayEntry
     void* value;
 };
 
-
 struct BSTArrayCount
 {
     uint32_t iSize;
 };
-
 
 struct EntryArray : BSTArrayHeapAllocator
 {
@@ -22099,7 +21988,6 @@ struct hkLifoAllocator
     char* m_end;       // +0x20
 };
 
-
 // Local array with inline storage from the thread's lifo allocator.  src: PDB 1.10.155
 struct hkLocalArray_hkAabb
 {
@@ -22176,7 +22064,6 @@ struct CheckBuildRadiusCollector
     void* pIgnoreRef; // +0x90
     void* pPhysicsWorld; // +0x98
 };
-
 
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 extern unsigned char hknpCollisionQueryCollector_vftable[];

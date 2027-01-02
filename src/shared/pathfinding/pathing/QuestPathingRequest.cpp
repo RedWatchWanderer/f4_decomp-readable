@@ -1,4 +1,13 @@
 // Functions of shared/pathfinding/pathing/QuestPathingRequest in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -24,6 +33,9 @@
 #include "enums/BSCRC32.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingRequest.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IPathBuilderFactoryBase.h"
+#include "types/BSVirtualPathingNode.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 // @f4 0x140288920  shared/pathfinding/pathing/QuestPathingRequest.cpp:33
 namespace ns_QuestPathingRequest_ctor {
@@ -1146,31 +1158,7 @@ void* QuestPathingRequest_scalar_deleting_dtor(void** self, uint32_t flags) {
 }
 
 // @f4 0x140289f40  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSVirtualPathingNode {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x70>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_BSVirtualPathingNode();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_BSVirtualPathingNode()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x70> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 56);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSVirtualPathingNode
+template unsigned int BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::AddUninitialized();
 
 // @f4 0x140289f80  bspathfinding/BSPathingSolution.h:311
 namespace ns_BSPathingSolution_AddVirtualPathingNode_BSPathingLocation {

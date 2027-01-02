@@ -1,4 +1,10 @@
 // Functions of bsanimation/BShkbHkxDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -50,6 +56,9 @@
 #include "layout/BShkbHkxDB_ProjectDBData.h"
 #include "BSTScatterTable.h"
 #include "BSTCreateFactory.h"
+#include "types/LoadedBehavior.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 namespace BSResource { struct ID; }
 
@@ -2565,16 +2574,7 @@ void* BSTArray_ctor_BShkbHkxDB_48(Object* obj)
 }   // namespace ns_BSTArray_ctor_BShkbHkxDB_48
 
 // @f4 0x1414a8fb0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_ctor(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_ctor
+template BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::BSTArray();
 
 // @f4 0x1414a8fe0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSAnimationDBData {

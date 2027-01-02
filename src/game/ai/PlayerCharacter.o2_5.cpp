@@ -212,7 +212,6 @@ namespace ns_PlayerCharacter_PostCreateAnimationGraphManager {
 template <class Event> class BSTEventSource;
 enum BSEventNotifyControl : int;
 
-
 template <class Event>
 class BSTEventSource {
 public:
@@ -243,7 +242,6 @@ struct VisithkbGraphFunctor {
     Visitor& visitor;
 };
 }
-
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
 public:
@@ -977,7 +975,6 @@ bool PlayerCharacter_GetBehaviorRootNameReplacement(PlayerCharacter* player, BSF
 //
 // Collects the actor's behavior roots, then (for active roots only) drops
 // those that do not belong to the current first or third person view.
-
 
 // Scrap array of behavior roots: allocator block followed by the element count.
 class BehaviorRootArray
@@ -1742,7 +1739,6 @@ public:
   T *get() const { return object; }
 };
 
-
 class BipedAnim;
 struct BIPOBJECT {
   char head[0x30];
@@ -1844,7 +1840,6 @@ namespace hknpCharacterState {
     enum hknpCharacterStateType { kInvalid = 0 };
 }
 
-
 // The character controller; its context sits at +0x2a0.  src: PDB 1.10.155 (name)
 class bhkCharacterController {
 public:
@@ -1944,7 +1939,6 @@ bool PlayerCharacter_IsInCombatStance(const IMovementPlayerControlsFilter* contr
 namespace ns_PlayerCharacter_DampenRotationInput {
 // src: PC_PDB_2019 0x140ec1af0
 
-
 struct ActorVTable
 {
     char padFirst[0x470];
@@ -1952,7 +1946,6 @@ struct ActorVTable
     char padSecond[0x8a8 - 0x470 - 8];
     bool (__fastcall *const fnSecond)(const Actor* self);
 };
-
 
 class PlayerCharacter
 {
@@ -2269,7 +2262,6 @@ extern float fMaxDistanceToPathToFurnitureS_uValue_str;
 
 struct TESObjectREFR;
 
-
 struct TESObjectREFR {
     uint8_t baseData[0x20];
     BSHandleRefObject handleRef;
@@ -2384,7 +2376,6 @@ public:
     HUDExperienceUpdateEvent(const XPChangeData &arData) : XPChange(arData) {}
     BSTOptional<XPChangeData> XPChange;
 };
-
 
 template <class T>
 class BSTEventSource {
@@ -4556,7 +4547,6 @@ struct Object5
     int m_uiRefCount; // +0x8
 };
 
-
 extern NiRefObject* PerkUtilities_spGrenadeTrajectoryEffect;
 extern int BGSEquipIndex_INVALID;
 extern int BSUntypedPointerHandle_21_5_hNull;
@@ -5048,7 +5038,6 @@ public:
 };
 
 BSAudioManager* BSAudioManager_QInstance();
-
 
 namespace {
  NiAVObject* FindAudioObject(NiAVObject* apObject)
@@ -5956,7 +5945,6 @@ namespace InterfaceStrings
     const BSFixedString& QVATSMenu();
 }
 
-
 namespace Workshop
 {
     // src: PC_PDB_2019 0x1401ef270
@@ -6224,7 +6212,6 @@ public:
     bool IsSpellTarget(MagicItem* apItem);
 };
 
-
 struct StringBufferReleaser : public MemoryManager
 {
     static void Release(char* apData)
@@ -6267,7 +6254,6 @@ namespace SendHUDMessage
 {
     void ShowHUDMessage(const char* apText, const char* apSound, bool abFlag, bool abPriority);
 }
-
 
 class WornOffChemNotifier
 {
@@ -7076,7 +7062,6 @@ public:
     }
 };
 
-
 // Holds a reference on a reference-counted object.
 struct RefPointer {
     RefPointer(RefCountedObject* object) : object(object)
@@ -7111,7 +7096,6 @@ public:
         return index;
     }
 };
-
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7148,7 +7132,6 @@ public:
     }
 };
 
-
 // Holds a reference on a reference-counted object.
 struct RefPointer {
     RefPointer(RefCountedObject* object) : object(object)
@@ -7183,7 +7166,6 @@ public:
         return index;
     }
 };
-
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7220,7 +7202,6 @@ public:
     }
 };
 
-
 // Holds a reference on a reference-counted object.
 struct RefPointer {
     RefPointer(RefCountedObject* object) : object(object)
@@ -7255,7 +7236,6 @@ public:
         return index;
     }
 };
-
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7292,7 +7272,6 @@ public:
     }
 };
 
-
 // Holds a reference on a reference-counted object.
 struct RefPointer {
     RefPointer(RefCountedObject* object) : object(object)
@@ -7327,7 +7306,6 @@ public:
         return index;
     }
 };
-
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7364,7 +7342,6 @@ public:
     }
 };
 
-
 // Holds a reference on a reference-counted object.
 struct RefPointer {
     RefPointer(RefCountedObject* object) : object(object)
@@ -7389,16 +7366,12 @@ namespace ns_BSTArray_Add_BSTEventSource_BSMovementDataChangedEvent {
 // BSTArray<BSTEventSource<BSMovementDataChangedEvent>*, BSScrapArrayAllocator>::Add<BShkbAnimationGraph*>(
 //     BShkbAnimationGraph* aP0) (Game/AI/PlayerCharacter.cpp): appends the graph's movement-data event source.
 
-
 // src: PC_PDB_2019 (BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator>, layout only)
 class EventSinkArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 };
 
-
 class BSActiveGraphIfInactiveEvent;
-
-
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator>
@@ -7427,9 +7400,6 @@ class BSScrapArrayAllocator {
 public:
     ScrapHeap* data;
 };
-
-
-
 
 // The array object's fields at their observed offsets.
 struct BSTArray {
@@ -9746,52 +9716,6 @@ int32_t Find_BSTEventSink_WeaponAttack_Event(BSTArray_BSTEventSink_WeaponAttack_
 }
 }   // namespace ns_Find_BSTEventSink_WeaponAttack_Event
 
-// @f4 0x140ecd650  bscore/bstarrayalg.h:197
-uint32_t Find_MagicItem(uint8_t* arr, const uint64_t* key, uint32_t start, const ArrayEqualFunctor<MagicItem*,MagicItem*>& arFunctor)
-{
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 40);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx;
-}
-
-// @f4 0x140ecd6b0  bscore/bstarrayalg.h:220
-typedef uint64_t Elem;
-struct SmallArr {
-    uint32_t capFlags;
-    uint32_t pad04;
-    union {
-        Elem inlineBuf[1];
-        Elem* heapPtr;
-    };
-    uint8_t pad10[0x18];
-    uint32_t iSize;
-
-    int32_t Find(const uint64_t* key) {
-        int32_t idx = -1;
-        for (uint32_t i = 0; i < iSize && idx == -1; ++i) {
-            Elem* data = (capFlags & 0x80000000) ? inlineBuf : heapPtr;
-            if (data[i] == *key) {
-                idx = i;
-            }
-        }
-        return idx;
-    }
-};
-
-// Scans inline-or-heap array storage linearly for *key and returns its index or -1.
-// src: reasoned name
-int32_t FindKey(SmallArr* arr, const uint64_t* key) {
-    return arr->Find(key);
-}
-
 // @f4 0x140ecd710  bscore/bstarrayalg.h:197
 int32_t Find_TESQuest_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
     const ArrayEqualFunctor<TESQuest*,TESQuest*>& arFunctor) {
@@ -9961,23 +9885,6 @@ int Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool(BSTArray
 }
 }   // namespace ns_Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool
 
-// @f4 0x140ecd910  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerCharacter(uint8_t* arr, const uint64_t* key, uint32_t start,
-    const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,TESCameraState const*>& arFunctor)
-{
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx;
-}
-
 // @f4 0x140ecd970  bscore/bstarrayalg.inl:262
 void FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(void* apA, void* apB, void* apC, void* apOut);
 
@@ -10127,7 +10034,6 @@ namespace BSContainer
         Continue = 1
     };
 }
-
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
@@ -10342,8 +10248,6 @@ public:
     uint32_t uiAllocSize;
 };
 
-
-
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
 {
@@ -10351,8 +10255,6 @@ struct EquippedItem
     const BGSEquipSlot* pSlot;
     uint8_t pad18[0x10];
 };
-
-
 
 class ActorEquipManager
 {
@@ -10631,8 +10533,6 @@ enum ForEachResult
 
 class TESQuest;
 
-
-
 // src: PC_PDB_2019 (BSTArray)
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -10647,7 +10547,6 @@ public:
     unsigned char pad000[0x7d8];
     BSTArray<BGSInstancedQuestObjective> ObjectiveA;   // 0x7d8 (src: PC_PDB_2019 field offset 2008)
 };
-
 
 // src: PC_PDB_2019 (BSTObjectArena): pages of Count objects, each page followed by the next page's address
 template <class T, class Allocator, unsigned int Count>
@@ -10825,7 +10724,6 @@ namespace BSContainer {
     };
 }
 
-
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -10872,7 +10770,6 @@ public:
 
     uint32_t uiHandle;
 };
-
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -11041,13 +10938,11 @@ namespace ns_GridCellArray_ForEachAttachedCell_lambda_09d1b657 {
 // before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
 // visitor are private stand-ins in own words.
 
-
 struct GridCellArray
 {
     uint8_t unknown000[0x10];
     uint32_t iDimension;
 };
-
 
 TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
 uint32_t PlayerCharacter_lambda_09d1b657_operator_call(Visitor* visitor, TESObjectCELL* occupant);
@@ -11551,7 +11446,6 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_65b6c220 {
 // advances the muzzle flash of every equipped weapon. Defined under its placeholder name: the lambda's type cannot be
 // named in source.
 
-
 // src: PC_PDB_2019
 namespace BSContainer
 {
@@ -11561,8 +11455,6 @@ namespace BSContainer
         Continue
     };
 }
-
-
 
 // src: PC_PDB_2019 (EquippedItemData, reduced)
 class EquippedItemData
@@ -11617,7 +11509,6 @@ struct MuzzleFlashUpdateFunctor
 
     const MuzzleFlashUpdateOuter& rOuter;
 };
-
 
 // AIProcess::GetEquippedItemArray (the lock overload and the array overload; bound under the same name, so called by address).
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
@@ -11688,7 +11579,6 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_bb364c99 {
 // advances the muzzle flash of every equipped weapon. Defined under its placeholder name: the lambda's type cannot be
 // named in source.
 
-
 // src: PC_PDB_2019
 namespace BSContainer
 {
@@ -11698,8 +11588,6 @@ namespace BSContainer
         Continue
     };
 }
-
-
 
 // src: PC_PDB_2019 (EquippedItemData, reduced)
 class EquippedItemData
@@ -11746,7 +11634,6 @@ struct MuzzleFlashUpdateFunctor
 
     const MuzzleFlashUpdateOuter& rOuter;
 };
-
 
 // AIProcess::GetEquippedItemArray (the lock overload and the array overload; bound under the same name, so called by address).
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
@@ -11836,7 +11723,6 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_f601dcb3 {
 // src: public symbol name, PC_PDB_2019 0x140e676f0
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
-
 
 struct EquippedItem {
     TESForm* Item_pObject;
@@ -12055,8 +11941,6 @@ struct ArrayElementDeleter {
 };
 }
 
-
-
 // A hash table: topic ids to their last times.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
 class BSTScatterTableBase {
@@ -12267,7 +12151,6 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEv
 
 // @f4 0x140ed1510  shared/animation/animationsystemmanagerutils.h:63
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer {
-
 
 // A BSTArray of 8-byte items on the scrap heap.
 struct ScrapPointerArray {

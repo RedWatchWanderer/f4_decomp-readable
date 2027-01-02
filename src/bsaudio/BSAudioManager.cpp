@@ -3674,7 +3674,6 @@ void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t value, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(ScatterTable* table, void* tableData, uint32_t crc, const uint32_t& key, NiRefObject** outputSlot);
 bool NiObjectGarbage_Add(const NiPointer_NiRefObject& holder);
 
-
 // src: PC_PDB_2019 0x141ad1b80
 void BSAudioManager::HandleUnRegisterMovingSound(uint32_t auiID)
 {
@@ -3710,8 +3709,6 @@ void BSAudioManager::HandleUnRegisterMovingSound(uint32_t auiID)
 
 // @f4 0x141ad1c60  bsaudio/BSAudioManager.cpp:3537
 namespace ns_BSAudioManager_HandleStopMovingSoundOnTarget {
-
-
 
 namespace BSContainer
 {
@@ -4002,7 +3999,6 @@ void BSAudioManager::DoStartPlayback(BSGameSound& arSound) {
 // @f4 0x141ad1e70  bsaudio/BSAudioManager.cpp:4509
 bool BSAudioManager_SyncedPlaybackManager_HandleSeek(void* list);
 
-
 struct BSAudioManager {
     char unk000[0x178];
     char SyncManager_SyncFamilies_pBuffer[8];  // 178
@@ -4102,8 +4098,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSize);
 }
-
-
 
 template <class TKey, class TValue>
 class BSTScatterTable
@@ -4288,7 +4282,6 @@ public:
     unsigned char storage[40];
 };
 
-
 class BSISoundDescriptor {
 public:
     class BSIPlaybackCharacteristics {
@@ -4337,7 +4330,6 @@ public:
 namespace BSRandom {
 unsigned int UnsignedInt(unsigned int value);
 }
-
 
 namespace {
 void ApplyResolutionToGameSound(
@@ -5052,7 +5044,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
 
     BSTScatterTableEntry* pNext;
 };
-
 
 namespace BSCRC32
 {
@@ -7210,7 +7201,6 @@ namespace BSContainer {
     };
 }
 
-
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -7871,7 +7861,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_09be600c(EntryTable* table, Visitor* 
 // @f4 0x141ad7750  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_12d2e65b {
 
-
 class BSSoundMessage {
 public:
     uint8_t pad00[0x38];
@@ -8026,7 +8015,6 @@ int BSTScatterTableBase_ForEachImpl_BSMultisound(EntryTable* table, Visitor* aFu
 // @f4 0x141ad78d0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_71e87d4c {
 class BSGameSoundSet;
-
 
 // BSTBTreePolicy<BSGameSound*, BSGameSound*, BSTScrapSet<BSGameSound*>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl
 bool BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet(BSGameSoundSet* apSet, BSGameSound* const& akKey, BSGameSound* const& akValue);
@@ -8478,7 +8466,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 // A playing sound.  src: RTTI; layout src: reasoned (volume at +0xa4)
 class BSGameSound {
@@ -11200,7 +11187,6 @@ struct SharedObjectRef
     SharedObject* pPtr;
 };
 
-
 struct FormTable;
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t id, uint32_t seed);
@@ -11357,23 +11343,6 @@ InitializedOwner* BSScrapArray_BSISoundDescriptor_Resolution_ctor(InitializedOwn
 }
 }   // namespace ns_BSScrapArray_BSISoundDescriptor_Resolution_ctor
 
-// @f4 0x141adb650  bscore/BSTArray.inl:56
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_ctor_BSAudioManager {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    *reinterpret_cast<uint32_t*>(fields) = 0x80000000u;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, fields};
-    BSTArrayBase_InitialReserve(entries, callback, aiReserveSize, 0x4);
-    return fields;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_ctor_BSAudioManager
-
 // @f4 0x141adb6b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSAudioUtil {
 extern "C" {
@@ -11508,23 +11477,6 @@ Object* BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor(Object* apArg1, 
     return apArg1;
 }
 }   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor_BSAudioManager
-
-// @f4 0x141adb810  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor_uint {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeInlineArrayFor8ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    *reinterpret_cast<uint32_t*>(fields) = 0x80000000u;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x28);
-    BSTArrayBase_ctor(entries);
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable, fields};
-    BSTArrayBase_InitialReserve(entries, callback, aiReserveSize, 0x8);
-    return fields;
-}
-}   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_ctor_uint
 
 // @f4 0x141adb870  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_ctor {
@@ -11826,7 +11778,6 @@ extern unsigned AudioLoadTask_uiTaskCount;
 
 extern "C" void QueuedFile_ctor(void* queuedFile, int priority, void* source, bool blocking);
 
-
 // src: PDB 1.10.155
 struct AudioLoadToCacheTask
 {
@@ -11912,7 +11863,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 void* MemoryManager_Allocate(void* apState, unsigned int auiSize, unsigned int auiAlignment, bool abAligned);
 void MemoryManager_UpdateInitState(void* apState, unsigned int* apuiInitFence);
-
 
 // FreeSoundInfoStack constructor: pushes auiInitialSize zeroed entries.  // src: PDB 1.10.155
 struct FreeSoundInfoStack
@@ -12941,7 +12891,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-
 // Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
 struct ReferenceHolder {
     uint64_t field_0;
@@ -13018,7 +12967,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 
 // Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
 struct ReferenceHolder {
@@ -13876,7 +13824,6 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-
 struct SharedPayload;
 struct SharedContents
 {
@@ -14523,7 +14470,6 @@ struct SyncedSeekInfo
     int uiRefCount; // +0x0
 };
 
-
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void SyncedSeekInfo_scalar_deleting_dtor(void*, int);
@@ -14731,7 +14677,6 @@ struct CategoryFadeDesc
 {
     int uiRefCount; // +0x0
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -15412,48 +15357,6 @@ template unsigned int BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEven
 template<class T0, int T1> class BSTSmallArray;
 template unsigned int BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::Add(BSTSmallArray<unsigned int,2>* const&);
 
-// @f4 0x141ae12f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<32> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to four pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x28
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Add
-
 // @f4 0x141ae1370  bscore/BSTArray.inl:584
 template unsigned int BSTArray<BSGameSound*, BSScrapArrayAllocator>::Add(BSGameSound* const&);
 
@@ -15623,33 +15526,6 @@ template unsigned int BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEven
 // @f4 0x141ae1600  bscore/BSTArray.inl:731
 template<class T0, int T1> class BSTSmallArray;
 template unsigned int BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::AddUninitialized();
-
-// @f4 0x141ae1640  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x20>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
 // @f4 0x141ae1680  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSGameSound*, BSScrapArrayAllocator>::AddUninitialized();
@@ -15916,45 +15792,6 @@ template void BSTArray<BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*, BST
 // @f4 0x141ae1fe0  bscore/BSTArray.inl:1188
 template<class T0, int T1> class BSTSmallArray;
 template void BSTArray<BSTSmallArray<unsigned int,2>*, BSTArrayHeapAllocator>::Clear(bool);
-
-// @f4 0x141ae2010  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Clear {
-// BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-};
-
-struct BSTArray_BSGameSound_ptr_BSTSmallArrayHeapAllocator_32 {
-    void BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 28
-};
-
-void BSTArray_BSGameSound_ptr_BSTSmallArrayHeapAllocator_32::BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Clear
 
 // @f4 0x141ae2050  bscore/BSTArray.inl:1188
 template void BSTArray<BSGameSound*, BSScrapArrayAllocator>::Clear(bool);

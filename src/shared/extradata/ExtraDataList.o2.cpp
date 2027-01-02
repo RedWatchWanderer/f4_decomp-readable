@@ -594,7 +594,6 @@ struct BSTSmartPointer
 {
     T* pPtr;
 
-
 };
 
 typedef BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> InputEnableLayerPtr;
@@ -697,7 +696,6 @@ class MemoryManager
 public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
-
 
 class ExtraDataList
 {
@@ -858,7 +856,6 @@ namespace ns_ExtraDataList_SetSavedUnrecoverableSubgraphs {
 // src: PC_PDB_2019 0x14009b2e0
 // ExtraDataList::SetSavedUnrecoverableSubgraphs
 
-
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena : public Alloc {
 public:
@@ -884,8 +881,6 @@ struct BSExtraData {
     unsigned char ucUnk13;                          // 0x13
     uint32_t uiUnk14;                               // 0x14
 };
-
-
 
 struct ExtraObjectSavedUnrecoverableSubgraphs : BSExtraData {
 };
@@ -1080,7 +1075,6 @@ void ExtraDataList::ClearUnrecoverableSubgraphs() throw()
 // @f4 0x14009b560  shared/extradata/ExtraDataList.cpp:17579
 namespace ns_ExtraDataList_QAttractionKeywordIgnored {
 class BGSKeyword;
-
 
 // A heap array of keywords.
 template <class T>
@@ -1833,7 +1827,6 @@ namespace ns_ExtraDataList_InitLoadGame {
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-
 // src: symbol map (BSHandleRefObject)
 class BSHandleRefObject
 {
@@ -1895,7 +1888,6 @@ public:
     uint32_t m_handle;
 };
 
-
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -1948,7 +1940,6 @@ inline BSPointerHandle<T, Handle>::BSPointerHandle(T* apPointer)
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 typedef BSPointerHandle<Actor> ActorHandle;
-
 
 // src: PC_PDB_2019
 class BGSLoadFormData
@@ -3760,7 +3751,6 @@ private:
     const char* text; // src: reasoned name for the interned string pointer
 };
 
-
 // src: PC_PDB_2019 0x1400a3f80
 template <class T, class Allocator, unsigned int PageSize>
 class BSTObjectArena : private Allocator {
@@ -4574,8 +4564,6 @@ public:
     }
     NiAVObject*& operator[](uint32_t auiIndex) { return static_cast<NiAVObject**>(data)[auiIndex]; }
 };
-
-
 
 // BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>: objects kept in pages of 32.
 // src: PC_PDB_2019 0x1400a4fd0
@@ -5724,7 +5712,6 @@ public:
     }
 };
 
-
 class BGSObjectInstanceExtra : public BSExtraData
 {
 public:
@@ -6536,7 +6523,6 @@ uint8_t BGSLoadGameBuffer_LoadFormID_AlchemyItem(void* self, void** arpForm)
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSDialogueBranch {
 struct BGSLoadGameBuffer;
 
-
 bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* buffer, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
@@ -6830,7 +6816,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESTopic(void* stream, TESTopic*& arpForm)
 // @f4 0x1400a7630  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESTopicInfo_ExtraDataList {
 struct BGSLoadGameBuffer;
-
 
 bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* reader, uint32_t* formId);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
@@ -7299,28 +7284,6 @@ Obj* BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1400a7e90  bscore/BSTArray.inl:43
-namespace ns_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_ctor {
-extern "C" void BSTArrayBase_ctor(void* a);
-char* BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_ctor(char* self)
-{
-    *(uint32_t*)self = 0x80000000;
-    BSTArrayBase_ctor(self + 0x78);
-    return self;
-}
-}   // namespace ns_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_ctor
-
-// @f4 0x1400a7ec0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_ctor {
-extern "C" void BSTArrayBase_ctor(void* a);
-char* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_ctor(char* self)
-{
-    *(uint32_t*)self = 0x80000000;
-    BSTArrayBase_ctor(self + 0x10);
-    return self;
-}
-}   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_ctor
-
 // @f4 0x1400a7ef0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ExtraDataList {
 void BSTArrayHeapAllocator_ctor(void* alloc);
@@ -7595,7 +7558,6 @@ struct Member10
 	char data[0x8];
 };
 
-
 struct DismemberedLimb
 {
 	char pad00[0x10];
@@ -7623,7 +7585,6 @@ DismemberedLimb* DismemberedLimb_ctor(DismemberedLimb* apThis)
 // src: RTTI (class key ??_R0?AVExtraActorValueStorage@@@8 and vtable ??_7ExtraActorValueStorage@@6B@)
 
 extern "C" void ActorValueStorage_ctor(void* object);
-
 
 struct StorageBase {
     virtual void interfaceMethod() = 0;
@@ -11124,19 +11085,6 @@ void* BSTArray_operator_index_ExtraDataList_2(SmallArray16b* self, uint32_t aiIn
     return (char*)base + (uint64_t)aiIndex * 16;
 }
 }   // namespace ns_BSTArray_operator_index_ExtraDataList_2
-
-// @f4 0x1400ad390  bscore/BSTArray.inl:462
-struct SmallArray8b {
-    uint32_t flags;
-    uint32_t unk04;
-    void* data;
-};
-
-void* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_operator_index(SmallArray8b* self, uint32_t index)
-{
-    void* base = (self->flags & 0x80000000u) ? (void*)((char*)self + 8) : self->data;
-    return (char*)base + (uint64_t)index * 8;
-}
 
 // @f4 0x1400ad3b0  bscore/BSTArray.inl:462
 namespace ns_BSTArray_operator_index_RefrInteraction {

@@ -1,4 +1,12 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -127,6 +135,9 @@
 #include "layout/NiPointer_CombatTargetLocationSearch.h"
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
+#include "types/CombatDelegateBase.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 class BSPathingSolution;
 
@@ -13642,20 +13653,7 @@ Obj* BSTArray_CombatStaticBlackboardMemberBase_BSTArrayHeapAllocator_ctor(Obj* s
 }   // namespace ns_BSTArray_CombatStaticBlackboardMemberBase_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14085cc20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_ctor {
-void BSTArrayBase_ctor(uint32_t*);
-
-struct Object {
-    uint32_t flags;
-};
-
-void* BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_ctor(Object* obj)
-{
-    obj->flags = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(obj) + 0x38));
-    return obj;
-}
-}   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_ctor
+template BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::BSTArray();
 
 // @f4 0x14085cc50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_ctor {

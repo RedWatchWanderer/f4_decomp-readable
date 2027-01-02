@@ -1,4 +1,13 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -12,6 +21,9 @@
 #include "shared/PointShape.h"
 #include "shared/QueryFlags.h"
 #include "shared/SphereShape.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
+#include "combat/CombatMathUtilities.h"
 
 // @f4 0x1409ac520  game/ai/combat/CombatMathUtilities.cpp:2080
 // Same code as 0x14019c020 (matched). Original: CombatMathUtilities::CheckIntersectionDispatcher<CombatMathUtilities::SweptShape<CombatMathUtilities::AABB>,CombatMat...
@@ -11235,40 +11247,7 @@ bool CombatMathUtilities_CheckIntersection_Sphere_Cone(Sphere* arSphere, void* a
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Sphere_Cone
 
 // @f4 0x1409b25c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Clear {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x30 bytes inline (count after the inline space).
-struct SmallArray30 : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);  // frees the heap block of a small array
-
-// src: reasoned name (BSTSmallArray<T>::clear, one instance of the template, written out as a free function; the
-// items need no destructor). Empties the array, freeing the heap block when asked to.
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Clear(SmallArray30* array, bool abFreeMemory)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    if (data) {
-        if (abFreeMemory) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Clear
+template void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::Clear(bool);
 
 // @f4 0x1409b2600  game/ai/combat/CombatMathUtilities.h:347
 namespace ns_CombatMathUtilities_ShapeCollection_Clear {
@@ -11335,117 +11314,16 @@ bool ActorState_IsInEdgeCover(const Record* record)
 }
 
 // @f4 0x1409b2a70  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_GenericShape {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x140 bytes inline (count after the inline space).
-struct SmallArray140 : public BSTSmallArrayHeapAllocator<0x140>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::MoveItems, one instance of the template). Moves count 0xa0-byte items
-// from srcIndex to destIndex within the array's storage (inline or heap).
-void BSTArray_MoveItems_GenericShape(SmallArray140* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    array->MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 0xa0);
-}
-}   // namespace ns_BSTArray_MoveItems_GenericShape
+template void BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1409b2ab0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_MoveItems {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x30 bytes inline (count after the inline space).
-struct SmallArray30 : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::MoveItems, one instance of the template). Moves count 0xc-byte items
-// from srcIndex to destIndex within the array's storage (inline or heap).
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_MoveItems(SmallArray30* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    array->MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 0xc);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_MoveItems
+template void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1409b32d0  bscore/BSTArray.inl:1040
-// An element of 0xA0 bytes, opaque here.
-struct SmallArrayItemA0
-{
-    char bytes[0xA0];
-};
-
-// A BSTSmallArray of 0xA0-byte items with a 0x140-byte inline buffer (the capacity's high bit marks inline storage).
-// src: reasoned name (BSTSmallArrayHeapAllocator<0x140> is in the RTTI)
-struct BSTSmallArray320ItemA0
-{
-    SmallArrayItemA0* GetData() { return (capacity & 0x80000000) ? inlineItems : heapData; }
-    void RemoveItems(uint32_t index, uint32_t count);
-
-    uint32_t capacity;                         // 000
-    union {
-        SmallArrayItemA0* heapData;            // 008
-        SmallArrayItemA0 inlineItems[2];       // 008
-    };
-    BSTArrayBase base;                         // 148
-};
-
-// src: reasoned name (BSTArray::RemoveItems shape); removes count items starting at index
-void BSTSmallArray320ItemA0::RemoveItems(uint32_t index, uint32_t count)
-{
-    if (count == base.size) {
-        if (GetData())
-            base.size = 0;
-    } else {
-        uint32_t tailCount = base.size - index - count;
-        base.MoveItems(GetData(), index, index + count, tailCount, sizeof(SmallArrayItemA0));
-        base.size -= count;
-    }
-}
+template void BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1409b3350  bscore/BSTArray.inl:1040
-// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x38);
-    uint32_t oldCount = entries->size;
-    if (count == oldCount) {
-        void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-        if (items) {
-            entries->size = 0;
-        }
-        return;
-    }
-    uint32_t remaining = oldCount - first - count;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, first + count, remaining, 0xc);
-    entries->size -= count;
-}
+template void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1409b38e0  game/ai/combat/CombatMathUtilities.h:286
 // Reference: saved FNV nicollisiontraversals.cpp InverseRotate; target additionally subtracts padded transform translation.

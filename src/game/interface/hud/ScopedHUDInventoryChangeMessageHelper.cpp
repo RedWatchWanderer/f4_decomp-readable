@@ -128,7 +128,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-
 // An array that keeps its first items in the object itself.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 template <int Size>
 struct BSTSmallArray {
@@ -389,38 +388,6 @@ void BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent
 
-// @f4 0x140ae15d0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_HUDInventoryChangeMessageEvent_96 {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x60 bytes inline (count after the inline space).
-struct SmallArray60 : public BSTSmallArrayHeapAllocator<0x60>, public BSTArrayBase {
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empty)
-
-// src: reasoned name (BSTSmallArray<T>::BSTSmallArray, one instance of the template, written out as a free
-// function). Starts empty with the items stored inline.
-SmallArray60* BSTArray_ctor_HUDInventoryChangeMessageEvent_96(SmallArray60* array)
-{
-    array->capacityAndFlag = 0x80000000;
-    BSTArrayBase_ctor(array);
-    return array;
-}
-}   // namespace ns_BSTArray_ctor_HUDInventoryChangeMessageEvent_96
-
 // @f4 0x140ae1640  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_HUDInventoryChangeMessageEvent_4_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
@@ -558,36 +525,6 @@ void* HUDInventoryChangeMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-
-// @f4 0x140ae1940  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent_96 {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x60 bytes inline (count after the inline space).
-struct SmallArray60 : public BSTSmallArrayHeapAllocator<0x60>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x18-byte item through the small-array allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent(SmallArray60* array)
-{
-    uint32_t capacity = array->capacityAndFlag & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60>> allocator(array);
-    return array->AddUninitialized(allocator, capacity, 0x18);
-}
-}   // namespace ns_BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent_96
 
 // @f4 0x140ae1980  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_HUDInventoryChangeMessageEvent_96 {

@@ -166,7 +166,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -178,7 +177,6 @@ public:
     __forceinline hknpBodyId getId() const { return m_id; }
     hkUint8 m_pad64[0x2c];                    // 0x64
 };
-
 
 struct hkRelArrayHeader {
     hkUint16 m_size;
@@ -312,7 +310,6 @@ namespace hkcdGsk {
         Cache* __restrict cache,
         GetClosestPointOutput& output);
 }
-
 
 extern "C" {
     extern const __m128 hkMath_hkSse_floatThree;
@@ -863,7 +860,6 @@ public:
     long refCount;  // 08
 };
 
-
 // Shared header of the scene graph objects.
 class NiObjectNET : public NiRefObject
 {
@@ -1285,7 +1281,6 @@ protected:
     unsigned int iBufferSize;
     unsigned int iBufferPosition;
 };
-
 
 void SequenceSaveGame(const NiControllerSequence& arSequence, BGSSaveGameBuffer* apSaveGameBuffer, float afTime);
 
@@ -2089,7 +2084,6 @@ extern void* BSShaderManager_St;
 
 void ShadowSceneNode_RemoveLight_NiLight(void* owner, void* value);
 
-
 // Interface whose third virtual slot yields the list head and whose twenty-first
 // virtual slot yields the value handed to the notification routine.
 struct NiAVObject {
@@ -2720,7 +2714,6 @@ struct Object3
     void* m0; // +0x0
 };
 
-
 unsigned int TESObjectREFR_lambda_d05fcb48_operator_call(Object2* apArg1, NiObject* apObj)
 {
     void* value2;
@@ -3015,7 +3008,6 @@ class TESObject : public TESForm
 class TESBoundObject : public TESObject
 {
 };
-
 
 // src: PC_PDB_2019 (NiPoint3A: a 16-byte aligned NiPoint3)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -5071,7 +5063,6 @@ namespace ns_GetActorValueStorage {
 // src: PC_PDB_2019 0x1404180e0
 // `anonymous namespace'::GetActorValueStorage
 
-
 class BSExtraData {
 public:
     void* vtable;
@@ -5079,7 +5070,6 @@ public:
     void* field10;
     ActorValueStorage storage;
 };
-
 
 struct LockRef {
     BSReadWriteLock* pLock;
@@ -5137,7 +5127,6 @@ struct BSAutoReadLock
     }
 };
 
-
 struct LinkedRefEntry
 {
     BGSKeyword* pKeyword;
@@ -5173,13 +5162,11 @@ struct BSTArray_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16
     }
 };
 
-
 class ExtraLinkedRef : public BSExtraData
 {
 public:
     BSTArray_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16 kLinkedRefs;
 };
-
 
 class ExtraDataList
 {
@@ -5472,7 +5459,6 @@ struct Object2
 {
     const char* pData;
 };
-
 
 int BSStringT_char_256_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_256* buffer, const char* format, ...);
 Object2* BSFixedString_operator_shl(Object2* str, const char* text);
@@ -7222,8 +7208,6 @@ int Array::AddUnique_BipedAnim(void** item)
 // @f4 0x14041a300  bscore/bstarrayalg.h:364
 namespace ns_AddUnique_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32 {
 
-
-
 extern "C" uint32_t Find_NiAVObject_BSTObjectArenaScrapAlloc(void* self, const NiPointer<NiAVObject>* item, uint32_t* out);
 
 template <class T, class Alloc, uint32_t N>
@@ -7590,55 +7574,6 @@ uint32_t Find_BSTEventSink_Activation_Event(BSTEventSinkActivation_EventPtrArray
     return index;
 }
 }   // namespace ns_Find_BSTEventSink_Activation_Event
-
-// @f4 0x14041af00  bscore/bstarrayalg.h:197
-uint32_t Find_TBO_InstanceData(uint8_t* arr, const uint64_t* key, uint32_t start,
-    const ArrayEqualFunctor<TBO_InstanceData*,TBO_InstanceData*>& arFunctor)
-{
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 520);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx;
-}
-
-// @f4 0x14041af60  bscore/bstarrayalg.h:220
-namespace ns_Find_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_TBO_InstanceData {
-typedef uint64_t Elem;
-struct BSTArray_TBO_InstanceData_ptr_BSTSmallArrayHeapAllocator_512 {
-    uint32_t capFlags;
-    uint32_t pad04;
-    union {
-        Elem inlineBuf[1];
-        Elem* heapPtr;
-    };
-    uint8_t pad10[0x1f8];
-    uint32_t iSize;
-
-    int32_t Find(const uint64_t* key) {
-        int32_t idx = -1;
-        for (uint32_t i = 0; i < iSize && idx == -1; ++i) {
-            Elem* data = (capFlags & 0x80000000) ? inlineBuf : heapPtr;
-            if (data[i] == *key) {
-                idx = i;
-            }
-        }
-        return idx;
-    }
-};
-
-// Scans inline-or-heap array storage linearly for *key and returns its index or -1.
-// src: reasoned name
-int32_t FindKey(BSTArray_TBO_InstanceData_ptr_BSTSmallArrayHeapAllocator_512* arArray, const uint64_t* arValue) {
-    return arArray->Find(arValue);
-}
-}   // namespace ns_Find_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_TBO_InstanceData
 
 // @f4 0x14041afc0  bscore/bstarrayalg.h:220
 namespace ns_Find_TESForm_BSScrapArrayAllocator_TESForm {
@@ -8024,7 +7959,6 @@ struct ComponentCountVisit
         return BSContainer::Continue;
     }
 };
-
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: begin, end and the member template ForEach)
 template <class T, class TAllocator>
@@ -8711,18 +8645,11 @@ public:
     T* pObject;
 };
 
-
-
-
-
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const = 0;
 };
-
-
-
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -9047,7 +8974,6 @@ namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-
 template <class T>
 class BSTSmartPointer {
 public:
@@ -9067,7 +8993,6 @@ public:
     };
     const Stack* GetStackAt(uint32_t auiIndex) const;
 };
-
 
 class BSScrapArrayAllocator {
 public:
@@ -9154,7 +9079,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
-
 
 // The lambda in TESObjectREFR.cpp that adds up the value of the inventory.
 class lambda_c68653e89c518e8054d2831584be46f5
@@ -9356,7 +9280,6 @@ struct BGSInventoryList
     ReadWriteLock RWLock;
     void ForEach(Visitor* visitor);
 };
-
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);
@@ -9770,7 +9693,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor) const;
 };
 
-
 // src: PC_PDB_2019 (TESForm: form type at 0x1a)
 class TESFormLayout
 {
@@ -10031,7 +9953,6 @@ namespace BSContainer {
     };
 }
 
-
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -10068,7 +9989,6 @@ public:
     TESBoundObject* pObject;
     Stack* spStackData;
 };
-
 
 class TESObjectREFR {
 public:
@@ -10262,7 +10182,6 @@ struct FindOutfitFunctor {
     bool bFound;       // src: reasoned (+0x10)
 };
 
-
 // Calls the functor on each item until it says to stop.
 template <>
 template <>
@@ -10363,7 +10282,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
 };
-
 
 // A reference.  src: RTTI
 class TESObjectREFR {
@@ -10523,7 +10441,6 @@ struct FindTextDataFunctor {
     BSContainer::ForEachResult eResult;  // src: reasoned (+0x10)
 };
 
-
 // Calls the functor on each item until it says to stop.
 template <>
 template <>
@@ -10558,7 +10475,6 @@ struct InventoryEventSource
     HeapArray pendingRemovals;
     uint8_t notifying;
 };
-
 
 struct BGSInventoryList
 {
@@ -10807,7 +10723,6 @@ public:
 };
 
 struct TESBoundObject;  // src: PDB 1.10.155
-
 
 // src: PDB 1.10.155
 struct GetBestLightFunctor
@@ -11233,7 +11148,6 @@ public:
         return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
-
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -11674,7 +11588,6 @@ private:
     TObject* m_pObject;
 };
 
-
 class NiObjectNET : public NiObject
 {
 public:
@@ -11702,7 +11615,6 @@ class NiNode : public NiAVObject
 class WeaponAnimationGraphManagerHolder;
 class TESObjectARMA;
 class BGSTextureSet;
-
 
 namespace BSModelDB
 {
@@ -11916,7 +11828,6 @@ public:
     char m_padding[0x300];
     AIProcess* pCurrentProcess;
 };
-
 
 void TaskQueueInterface_QueueNodeDetach(TaskQueueInterface* queue, NiAVObject* node);
 BGSBodyPartData* Actor_GetBodyPartData(Actor* actor);
@@ -12262,7 +12173,6 @@ struct StepArguments
     Context* arFunctor;
 };
 
-
 class TESContainer
 {
 public:
@@ -12424,7 +12334,6 @@ struct BGSInventoryItem
 
 	BSContainer::ForEachResult ForEachStack(CountInventoryFunctor& functor);
 };
-
 
 struct ContainerObject
 {
@@ -13080,7 +12989,6 @@ public:
         return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 };
-
 
 class ContainerObject {
 public:
@@ -13853,7 +13761,6 @@ namespace BGSTypedFormValuePair
     };
 }
 
-
 // src: PDB 1.10.155 (struct)
 template <class TFirst, class TSecond>
 struct BSTTuple
@@ -14145,8 +14052,6 @@ namespace BSContainer
     };
 }
 
-
-
 struct Stack
 {
     uint64_t vtable;
@@ -14249,7 +14154,6 @@ namespace BSContainer
         Continue = 1
     };
 }
-
 
 class TESBoundObject : public TESForm
 {
@@ -14696,8 +14600,6 @@ namespace BSContainer
     };
 }
 
-
-
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -14875,11 +14777,8 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int aData, unsigned int aSeed);
 }
 
-
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy;
-
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits {
@@ -15164,7 +15063,6 @@ public:
 
 extern "C" BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-
 template <class T, class M>
 class BSPointerHandleManagerInterface
 {
@@ -15312,8 +15210,6 @@ struct Unknown_Functor {
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
 };
-
-
 
 // src: f4decomp_symbols.json (GetOutfitItemExtraData)
 BSExtraData* GetOutfitItemExtraData(const ExtraDataList* apList);
@@ -15482,7 +15378,6 @@ public:
 };
 
 BaseFormComponent* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int auiComponentType);   // TESForm::GetFormComponent
-
 
 class BGSInventoryList
 {
@@ -17387,14 +17282,12 @@ struct ArrayElementDeleter {
 };
 }
 
-
 // A form.  src: RTTI
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -17492,7 +17385,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 // A form.  src: RTTI
 
@@ -17632,14 +17524,12 @@ struct ArrayElementDeleter {
 };
 }
 
-
 // A form.  src: RTTI
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
 
 // The instance data of a base object (its mods).  src: RTTI
-
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
@@ -19035,7 +18925,6 @@ public:
     char pad28[0x120 - 0x28];
 };
 
-
 template <class T>
 class NiTObjectArray
 {
@@ -20155,7 +20044,6 @@ public:
     NiTObjectArray m_kChildren;
 };
 
-
 uint32_t TESObjectREFR_lambda_6afb665b_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_6afb665b(NiAVObject* ap3D, Visitor* visitor)
@@ -20344,7 +20232,6 @@ struct Stack
 
     BGSInventoryEquipSlots GetEquipSlots() const { return BGSInventoryEquipSlots(usFlags & 7); }
 };
-
 
 struct BGSInventoryItem
 {
@@ -20939,88 +20826,6 @@ BSTArray_NiAVObject_ptr_BSScrapArrayAllocator* BSTArray_NiAVObject_ptr_BSScrapAr
     return this;
 }
 }   // namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_ctor_TESObjectREFR
-
-// @f4 0x140424bc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_ctor {
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-struct TargetObject {
-    uint32_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint64_t unk_field_17;
-    uint64_t unk_field_18;
-    uint64_t unk_field_19;
-    uint64_t unk_field_20;
-    uint64_t unk_field_21;
-    uint64_t unk_field_22;
-    uint64_t unk_field_23;
-    uint64_t unk_field_24;
-    uint64_t unk_field_25;
-    uint64_t unk_field_26;
-    uint64_t unk_field_27;
-    uint64_t unk_field_28;
-    uint64_t unk_field_29;
-    uint64_t unk_field_30;
-    uint64_t unk_field_31;
-    uint64_t unk_field_32;
-    uint64_t unk_field_33;
-    uint64_t unk_field_34;
-    uint64_t unk_field_35;
-    uint64_t unk_field_36;
-    uint64_t unk_field_37;
-    uint64_t unk_field_38;
-    uint64_t unk_field_39;
-    uint64_t unk_field_40;
-    uint64_t unk_field_41;
-    uint64_t unk_field_42;
-    uint64_t unk_field_43;
-    uint64_t unk_field_44;
-    uint64_t unk_field_45;
-    uint64_t unk_field_46;
-    uint64_t unk_field_47;
-    uint64_t unk_field_48;
-    uint64_t unk_field_49;
-    uint64_t unk_field_50;
-    uint64_t unk_field_51;
-    uint64_t unk_field_52;
-    uint64_t unk_field_53;
-    uint64_t unk_field_54;
-    uint64_t unk_field_55;
-    uint64_t unk_field_56;
-    uint64_t unk_field_57;
-    uint64_t unk_field_58;
-    uint64_t unk_field_59;
-    uint64_t unk_field_60;
-    uint64_t unk_field_61;
-    uint64_t unk_field_62;
-    uint64_t unk_field_63;
-    uint64_t unk_field_64;
-    uint32_t unk_field_65;
-};
-
-TargetObject* BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_ctor(TargetObject* self) {
-    self->unk_field_0 = 0x80000000;
-    BSTArrayBase_ctor((uint8_t*)self + 0x208);
-    return self;
-}
-}   // namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_ctor
 
 // @f4 0x140424bf0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_TESObjectREFR {
@@ -21704,7 +21509,6 @@ namespace ns_GetBestArmorFunctor_ctor {
 // src: PC_PDB_2019 0x140425b40 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-
 class BGSObjectInstance
 {
 public:
@@ -21780,8 +21584,6 @@ extern const unsigned char GetBestWeaponFunctor_vftable[];
 extern const int weaponToBipedObject[];
 
 extern "C" void BGSObjectInstance_ctor_TESForm(void* pInstance, void* pArg2, void* pArg3);
-
-
 
 // GetBestWeaponFunctor  // src: PDB 1.10.155
 struct GetBestWeaponFunctor {
@@ -21925,7 +21727,6 @@ public:
     uint8_t cEtype;
 };
 
-
 struct CasterState {
     CasterState() : value(0) {}
 
@@ -21948,13 +21749,11 @@ NonActorMagicCaster::NonActorMagicCaster(TESObjectREFR* ref) : pCasterObject(ref
 
 // @f4 0x140425ef0  game/magic/ReferenceEffectControllers.h:199
 
-
 class TESEffectShader;
 class BGSArtObject;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out, TESObjectREFR* ref) throw();
-
 
 class OwnedController : public ReferenceEffectController
 {
@@ -22055,7 +21854,6 @@ inline void hkcdRay::setOriginDirection(const hkVector4f& origin, const hkVector
 // Material handle type and tag are named in the PC PDB.
 struct hknpMaterialIdBaseDiscriminant;
 
-
 // src: PC_PDB_2019 0x140828ed0
 struct hknpQueryFilterData
 {
@@ -22110,7 +21908,6 @@ struct hknpCollisionQueryType
 };
 
 // src: PC_PDB_2019 0x14062f7a0
-
 
 // src: PC_PDB_2019 0x1402515c0 (result fields)
 struct hknpCollisionResult

@@ -4982,18 +4982,6 @@ InitializedOwner* BSScrapArray_BSPathingGoal_ctor(InitializedOwner* self)
 }
 }   // namespace ns_BSScrapArray_BSPathingGoal_ctor
 
-// @f4 0x141156e50  bscore/BSTArray.inl:43
-namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_ctor(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x408);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_ctor
-
 // @f4 0x141156e80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
@@ -8222,33 +8210,6 @@ CombatTargetSelectorFixed* NiPointer_CombatTargetSelectorFixed_Acquire(void* con
 }
 }   // namespace ns_NiPointer_CombatTargetSelectorFixed_Acquire
 
-// @f4 0x141159660  bscore/BSTArray.inl:731
-namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x400>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x400> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_AddUninitialized
-
 // @f4 0x1411596a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_AddUninitialized {
 struct BSPathingGoal {
@@ -8256,35 +8217,6 @@ struct BSPathingGoal {
 };
 }   // namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_AddUninitialized
 template unsigned int BSTArray<ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_AddUninitialized::BSPathingGoal, BSScrapArrayAllocator>::AddUninitialized();
-
-// @f4 0x1411596e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Clear {
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
-
-struct BSTArray_Actor_ptr_BSTSmallArrayHeapAllocator_1024 {
-    uint32_t flags;
-    uint32_t unk04;
-    void* data;
-    uint8_t unk10[0x3F8];
-    uint32_t iSize;
-};
-
-extern "C" void BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Clear(BSTArray_Actor_ptr_BSTSmallArrayHeapAllocator_1024* self, uint8_t abFreeMemory)
-{
-    void* ptr;
-    if ((self->flags & 0x80000000U) != 0) {
-        ptr = (reinterpret_cast<uint8_t*>(self) + 8);
-    } else {
-        ptr = self->data;
-    }
-    if (ptr != nullptr) {
-        if (abFreeMemory != 0) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-        }
-        self->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Clear
 
 // @f4 0x141159720  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_Clear {
@@ -8423,12 +8355,6 @@ CombatObjectBase* BSTDerivedCreator<DiveBombPathController, CombatObjectBase>::C
 
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-// @f4 0x141159820  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_DestructItems()
-{
-}
 
 // @f4 0x141159830  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_DestructItems {

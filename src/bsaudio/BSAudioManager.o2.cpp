@@ -361,7 +361,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-
 // Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
 struct ReferenceHolder {
     uint64_t field_0;
@@ -393,7 +392,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-
 // Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
 struct ReferenceHolder {
     uint64_t field_0;
@@ -424,7 +422,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 
 // Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
 struct ReferenceHolder {
@@ -578,28 +575,6 @@ void QueuedResourceTask::GenerateKey() {
     const unsigned char priority = iKey.parts.priority;
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
     iKey.value = static_cast<unsigned short>(sequence) + ((uint64_t(3) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
-}
-
-// @f4 0x141ae3320  bscore/BSTArray.inl:481
-// src: PDB 1.10.155 name BSTArray::GetAt.
-// name: inline/heap storage flag 0x80000000
-
-struct BSSimpleArray {
-    uint32_t flags;
-    uint32_t size;
-    void* data;
-};
-
-// description (ours): (returns a pointer to element `index`, inline or heap storage)
-void* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_GetAt(BSSimpleArray* array, uint32_t index)
-{
-    char* base;
-    if (array->flags & 0x80000000) {
-        base = reinterpret_cast<char*>(array) + 8;
-    } else {
-        base = static_cast<char*>(array->data);
-    }
-    return base + static_cast<size_t>(index) * 4;
 }
 
 // @f4 0x141ae3340  bscore/bsthashmap.h:211
@@ -1500,7 +1475,6 @@ struct HashEntry
     HashEntry* pNext;
 };
 
-
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_SndCallbackEntry(HashTable* table, HashEntry* apTable)
 {
@@ -1897,7 +1871,6 @@ struct vc0 {
     virtual bool DoGetUseSoSDelay();
 };
 
-
 bool BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 {
     (*(__int64*)((char*)(self)));
@@ -2027,30 +2000,6 @@ template unsigned int BSTScatterTableDefaultHashPolicy<NiAVObject const*>::Hash(
 
 // @f4 0x141ae4ca0  bscore/BSTScatterTable.h:1634
 template unsigned int BSTScatterTableDefaultHashPolicy<BSISoundCategoryUtils::FadeType>::Hash(const BSISoundCategoryUtils::FadeType&) const;
-
-// @f4 0x141ae5100  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_InitialReserve {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x10), callback, aiReserveSize, 0x4);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_InitialReserve
-
-// @f4 0x141ae5140  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_InitialReserve {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveInlineArrayFor8ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x28), callback, aiReserveSize, 0x8);
-}
-}   // namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_InitialReserve
 
 // @f4 0x141ae5180  bscore/BSTArray.inl:1486
 class BSGameSound;
@@ -2353,27 +2302,6 @@ bool BSGameSound::BSGameSound_MatchesSoundHash(uint64_t auiSoundHash) const
     return auiSoundHash == (((uint64_t)File_uiDir << 32) | File_uiFile);
 }
 }   // namespace ns_BSGameSound_MatchesSoundHash
-
-// @f4 0x141ae55e0  bscore/BSTArray.inl:1478
-struct SmallArray
-{
-    uint32_t flags;             // 0x00
-    uint32_t pad04;
-    union
-    {
-        void* heapData;         // 0x08
-        char inlineData[8];
-    };
-    BSTArrayBase base;          // 0x10
-
-    void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount);
-};
-
-void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* data = (flags & 0x80000000) ? (void*)inlineData : heapData;
-    base.MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4);
-}
 
 // @f4 0x141ae5620  bscore/BSTArray.inl:1478
 namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
@@ -2679,7 +2607,6 @@ namespace ns_BSTSingletonImplicit_QInstance_BSAudio {
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSAudio>,64,BSTSingletonImplicit> >::QInstance
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSAudio;
@@ -3289,7 +3216,6 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 
 extern "C" void BSTSmartPointerIntrusiveRefCount_CategoryFadeDesc_Release(CategoryFadeDesc* apPtr)
 {
@@ -3953,40 +3879,6 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_BSISoundCategoryUtils(HashTable* 
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSISoundCategoryUtils
-
-// @f4 0x141ae83f0  bscore/BSTArray.inl:1146
-struct BSTSmallArrayCore {
-    uint32_t uiUsingInternalBuffer;
-    union {
-        void* pExternal;
-        unsigned int Buffer[1];
-    } Buffer;
-};
-
-struct BSTSmallArrayExtendedBuffer {
-    BSTSmallArrayCore Core;
-    BSTArrayBase Base;
-};
-
-// BSTArray<unsigned int,BSTSmallArrayHeapAllocator<8> >::RemoveFast  // src: PDB 1.10.155
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_RemoveFast(BSTSmallArrayExtendedBuffer* pThis, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t uOriginalCount = aiHowMany;
-    uint32_t uRemaining = pThis->Base.size - aiIndex;
-    uint32_t uAvailable = uRemaining - aiHowMany;
-    if (uAvailable < aiHowMany)
-        aiHowMany = uAvailable;
-    uint32_t uSrcIndex = pThis->Base.size - aiHowMany;
-
-    void* pBuffer;
-    if (pThis->Core.uiUsingInternalBuffer & 0x80000000)
-        pBuffer = (void*)&pThis->Core.Buffer;
-    else
-        pBuffer = pThis->Core.Buffer.pExternal;
-
-    pThis->Base.MoveItems(pBuffer, aiIndex, uSrcIndex, aiHowMany, 4u);
-    pThis->Base.size -= uOriginalCount;
-}
 
 // @f4 0x141ae8450  bscore/BSTArray.inl:1146
 namespace BSAudioUtil { struct MasterVolumeChangedEvent; }

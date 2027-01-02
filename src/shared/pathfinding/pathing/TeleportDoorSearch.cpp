@@ -1,4 +1,12 @@
 // Functions of shared/pathfinding/pathing/TeleportDoorSearch in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -32,6 +40,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTBTreePolicy_unsigned_int64_AStarNode_ParentSpaceNode.h"
 #include "BSTArray.inl"
+#include "shared/AStarNode.h"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x14077c8a0  shared/pathfinding/pathing/TeleportDoorSearch.cpp:32
 namespace ns_TeleportDoorSearch_ctor {
@@ -1270,13 +1280,9 @@ AStarSearch<ParentSpaceNode, TeleportLink, 1>::AStarSearch() throw()
 
 // @f4 0x14077e4a0  bscore/BSTArray.inl:43
 void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor_ParentSpaceNode(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
+struct ParentSpaceNode;
+struct TeleportLink;
+template BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::BSTArray();
 
 // @f4 0x14077e4d0  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_ParentSpaceNode {
@@ -1799,46 +1805,9 @@ void* TeleportDoorSearch_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_TeleportDoorSearch_scalar_deleting_dtor
 
 // @f4 0x14077ec90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_ParentSpaceNode {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<8> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 1 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x10
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_ParentSpaceNode(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ParentSpaceNode
+struct ParentSpaceNode;
+struct TeleportLink;
+template unsigned int BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::Add(AStarNode<ParentSpaceNode, TeleportLink>* const&);
 
 // @f4 0x14077ed90  bspathfinding/astarsearch.h:338
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddNode {
@@ -1945,28 +1914,9 @@ AStarNode* AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorS
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2
 
 // @f4 0x14077eec0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ParentSpaceNode {
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-	uint32_t capacity;
-	char pad04[4];
-	char local[N];
-};
-
-struct SmallArray
-{
-	BSTSmallArrayHeapAllocator<8> kAlloc;
-	BSTArrayBase kBase;
-};
-
-uint32_t BSTArray_AddUninitialized_ParentSpaceNode(SmallArray* apThis)
-{
-	BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > kFunctor(&apThis->kAlloc);
-	return apThis->kBase.AddUninitialized(kFunctor, apThis->kAlloc.capacity & 0x7fffffff, 8);
-}
-}   // namespace ns_BSTArray_AddUninitialized_ParentSpaceNode
+struct ParentSpaceNode;
+struct TeleportLink;
+template unsigned int BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::AddUninitialized();
 
 // @f4 0x14077ef00  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ParentSpaceNode {
@@ -2061,40 +2011,9 @@ AStarNode<ParentSpaceNode, TeleportLink>* AllocAStarNode(
 }   // namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_TeleportDoorSearch_2
 
 // @f4 0x14077f300  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_ParentSpaceNode {
-// BSTArray_Clear_ParentSpaceNode: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-};
-
-struct BSTArray {
-    void BSTArray_Clear_ParentSpaceNode(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 10
-};
-
-void BSTArray::BSTArray_Clear_ParentSpaceNode(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_ParentSpaceNode
+struct ParentSpaceNode;
+struct TeleportLink;
+template void BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::Clear(bool);
 
 // @f4 0x14077f340  bscore/BSTArray.inl:1188
 template void BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>::Clear(bool);

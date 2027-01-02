@@ -363,57 +363,12 @@ template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPoi
 class VatsEffectTarget;
 template void BSTDefaultScrapScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
-// @f4 0x140ef27e0  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Remove {
-typedef void* ArrayElement;
-
-void BSTArrayBase_MoveItems(uint32_t* size, ArrayElement* entries, uint32_t destination,
-                   uint32_t source, uint32_t length, uint32_t elementSize);
-
-struct BSTArray_MagicItem_ptr_BSTSmallArrayHeapAllocator_32
-{
-    uint32_t capacityAndFlags;
-    union
-    {
-        ArrayElement entriesInline[4];
-        ArrayElement* entriesHeap;
-    };
-    uint32_t iSize;
-
-    ArrayElement* Entries()
-    {
-        const uint32_t inlineStorage = 0x80000000u;
-        return capacityAndFlags & inlineStorage ? entriesInline : entriesHeap;
-    }
-
-    void BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Remove(uint32_t first, uint32_t count);
-};
-
-void BSTArray_MagicItem_ptr_BSTSmallArrayHeapAllocator_32::BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Remove(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == iSize)
-    {
-        if (Entries())
-            iSize = 0;
-    }
-    else
-    {
-        const uint32_t tailLength = iSize - aiIndex - aiHowMany;
-        BSTArrayBase_MoveItems(&iSize, Entries(), aiIndex, aiIndex + aiHowMany,
-                     tailLength, sizeof(ArrayElement));
-        iSize -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Remove
-
 // @f4 0x140ef2860  bscore/BSTArray.inl:1040
 template void BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140ef28c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Remove {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
-
 
 class NiLight : public NiRefObject {};
 template <class K, class V>
@@ -599,62 +554,6 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_uchar()
 
     this->m_kAllocator = 0;
 }
-
-// @f4 0x140ef2d00  bscore/BSTArray.inl:1076
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveAt {
-class MagicItem;
-
-// The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return local ? localData : heapData; }
-
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-    union {
-        void* heapData;
-        char localData[N];
-    };
-};
-
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* item) : pCurrent(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
-    ~BSTArrayIterator() {}
-
-    T* pCurrent;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: PC_PDB_2019
-    void Remove(uint32_t index, uint32_t count);
-
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->GetData())); }
-
-    BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
-};
-
-// Removes the element the iterator points at; returns an iterator to the element now at that index.
-// src: PC_PDB_2019 0x140ef2d00
-template <class T, class Allocator>
-BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
-{
-    uint32_t index = IndexOf(aWhere);
-    Remove(index, 1);
-    return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->GetData()) + index);
-}
-
-template BSTArrayIterator<MagicItem*> BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32 > >::RemoveAt(BSTArrayIterator<MagicItem*>);
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveAt
 
 // @f4 0x140ef2d80  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveAt {
@@ -926,87 +825,6 @@ template void BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHe
 // @f4 0x140ef3d90  bscore/BSTArray.inl:1146
 namespace WeaponAttack { struct Event; }
 template void BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
-
-// @f4 0x140ef3df0  bscore/BSTArray.inl:1121
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast_BSTArrayIterator {
-class MagicItem;
-
-template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
-protected:
-    unsigned capacity : 31;
-    unsigned isLocal : 1;
-    union {
-        void* heap;
-        unsigned char local[Bytes];
-    };
-    void* GetData() { return isLocal ? local : heap; }
-};
-
-template<class T> class BSTArrayIterator {
-public:
-    T* pCurrent;
-    template<class A> BSTArrayIterator(A& a, unsigned i) {
-        if (a.size == 0)
-            pCurrent = 0;
-        else
-            pCurrent = a.GetData() + i;
-    }
-    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
-};
-
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() { return static_cast<T*>(Allocator::GetData()); }
-    unsigned IndexOf(BSTArrayIterator<T> it) {
-        return static_cast<unsigned>(it.pCurrent - GetData());
-    }
-    BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
-};
-typedef BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32> > MagicItemArray;
-typedef BSTArrayIterator<MagicItem*> MagicItemIterator;
-
-template<>
-// src: PC_PDB_2019 0x140ef3df0
-MagicItemIterator MagicItemArray::RemoveFast(MagicItemIterator aWhere)
-{
-    unsigned index = IndexOf(aWhere);
-    unsigned remaining = size - index - 1;
-    unsigned moved = remaining < 1 ? remaining : 1;
-    const unsigned srcIndex = size - moved;
-    MoveItems(GetData(), index, srcIndex, moved, sizeof(MagicItem*));
-    --size;
-    return MagicItemIterator(*this, index);
-}
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast_BSTArrayIterator
-
-// @f4 0x140ef3eb0  bscore/BSTArray.inl:1146
-struct SmallArray
-{
-    uint32_t flags;             // 0x00: bit 31 = elements live inline at 0x08
-    uint32_t pad04;
-    union
-    {
-        void* heapData;         // 0x08
-        char inlineData[32];
-    };
-    BSTArrayBase base;          // 0x28
-
-    void* Data() { return (flags & 0x80000000) ? inlineData : heapData; }
-
-    void BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast(uint32_t index, uint32_t count);
-};
-
-void SmallArray::BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast(uint32_t index, uint32_t count)
-{
-    uint32_t size = base.size;
-    uint32_t total = count;
-    uint32_t remaining = size - index - count;
-    if (remaining < count)
-        count = remaining;
-    uint32_t src = size - count;
-    base.MoveItems(Data(), index, src, count, 8);
-    base.size -= total;
-}
 
 // @f4 0x140ef3f10  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator {
@@ -1781,7 +1599,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* pAllocator, unsigned 
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* pAllocator, unsigned int auiMinCount, unsigned int auiFrontCount,
                    unsigned int auiShiftCount, unsigned int auiBackCount, unsigned int auiItemSize);  // BSTArrayHeapAllocator::Reallocate
 
-
 // src: PC_PDB_2019 (BGSInstancedQuestObjective, 16 bytes)
 class BGSInstancedQuestObjective
 {
@@ -1887,7 +1704,6 @@ public:
         return handle == rhs.handle;
     }
 };
-
 
 template <class T>
 class BSTOptional {
@@ -2082,7 +1898,6 @@ struct PlayerCharacter
     virtual void Is3rdPersonVisible();
 };
 
-
 void PlayerCharacter_ShouldDoCharacterUpdate(PlayerCharacter* apArg1)
 {
     apArg1->Is3rdPersonVisible();
@@ -2118,8 +1933,6 @@ void Sky::Sky_SkipWeatherTransition()
 namespace ns_BSTInterpolator_StartInterpolation_PlayerCharacter {
 // Current time in milliseconds.
 extern uint64_t appTimer_uiLastTime;
-
-
 
 struct GetCurrentPositionFunctor
 {
@@ -2594,32 +2407,6 @@ void PlayerCharacter_UpdateFadeSettings()
 }
 }   // namespace ns_PlayerCharacter_UpdateFadeSettings
 
-// @f4 0x140ef9f40  bscore/BSTArray.inl:276
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin {
-struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    void* value;
-    uint8_t unknown010[0x8];
-    uint32_t iSize;
-};
-
-uint64_t* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin(BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16* object, uint64_t* result)
-{
-    if (object->iSize == 0)
-    {
-        *result = 0;
-        return result;
-    }
-    if ((object->flags & 0x80000000u) != 0)
-        *result = (uint64_t)&object->value;
-    else
-        *result = (uint64_t)object->value;
-    return result;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin
-
 // @f4 0x140ef9f70  bscore/BSTArray.inl:286
 struct BGSActorCellEvent;
 template BSTArrayIterator<BSTEventSink<BGSActorCellEvent>*> BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::begin();
@@ -2807,30 +2594,6 @@ template BSTArrayIterator<BSTEventSink<PlayerAutoAimActorEvent>*> BSTArray<BSTEv
 // @f4 0x140efa530  bscore/BSTArray.inl:286
 template BSTArrayIterator<Actor*> BSTArray<Actor*, BSScrapArrayAllocator>::begin();
 
-// @f4 0x140efa550  bscore/BSTArray.inl:286
-struct TaggedPointer
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    void* value;
-    uint8_t unknown010[0x18];
-    uint32_t iSize;
-};
-
-uint64_t* BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_begin(TaggedPointer* object, uint64_t* result)
-{
-    if (object->iSize == 0)
-    {
-        *result = 0;
-        return result;
-    }
-    if ((object->flags & 0x80000000u) != 0)
-        *result = (uint64_t)&object->value;
-    else
-        *result = (uint64_t)object->value;
-    return result;
-}
-
 // @f4 0x140efa580  bscore/BSTArray.inl:286
 template BSTArrayIterator<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>> BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>::begin();
 
@@ -2839,38 +2602,6 @@ template BSTArrayIterator<BSTTuple<NiPointer<NiLight>,bool>> BSTArray<BSTTuple<N
 
 // @f4 0x140efa5c0  bscore/BSTArray.inl:276
 template BSTArrayConstIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::begin() const;
-
-// @f4 0x140efa5e0  bscore/BSTArray.inl:297
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end {
-// A pointer into the array, returned by value.
-struct Iterator
-{
-    Iterator(uint32_t* p) : current(p) {}
-    uint32_t* current;
-};
-
-// A small array: inline storage while bit 31 of the header is set.
-struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16
-{
-    Iterator BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end() const; // end()
-
-    uint32_t* Data() const { return (header & 0x80000000) ? (uint32_t*)&heap : heap; }
-
-    uint32_t  header; // 0x00
-    uint32_t* heap;   // 0x08
-    uint8_t   unk10[8];
-    uint32_t  iSize;   // 0x18
-};
-
-Iterator BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end() const
-{
-    if (!iSize)
-    {
-        return Iterator(NULL);
-    }
-    return Iterator(Data() + iSize);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end
 
 // @f4 0x140efa620  bscore/BSTArray.inl:308
 struct BGSActorCellEvent;
@@ -3058,35 +2789,6 @@ template BSTArrayIterator<BSTEventSink<PlayerAutoAimActorEvent>*> BSTArray<BSTEv
 
 // @f4 0x140efaec0  bscore/BSTArray.inl:308
 template BSTArrayIterator<Actor*> BSTArray<Actor*, BSScrapArrayAllocator>::end();
-
-// @f4 0x140efaef0  bscore/BSTArray.inl:308
-struct SmallBufferArray {
-    uint32_t flags;
-    uint32_t unk04;
-    char* data;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t iSize;
-};
-
-void** BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_end(SmallBufferArray* a1, void** out) {
-    uint32_t n = a1->iSize;
-    if (n == 0) {
-        *out = nullptr;
-        return out;
-    }
-    char* p;
-    if (a1->flags & 0x80000000u) {
-        p = reinterpret_cast<char*>(&a1->data);
-    } else {
-        p = a1->data;
-    }
-    size_t idx = n;
-    p += idx * 8;
-    *out = p;
-    return out;
-}
 
 // @f4 0x140efaf30  bscore/BSTArray.inl:308
 template BSTArrayIterator<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>> BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>::end();
@@ -3496,7 +3198,6 @@ void init_SpellExpiredFeedback_RWLock()
 // @f4 0x142aa9fa0  game/ai/PlayerCharacter.cpp:508
 namespace ns_init_bDialogueCameraDrawDebug {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bDialogueCameraDrawDebug;   // INISetting "bDialogueCameraDrawDebug:Interface"
@@ -3519,7 +3220,6 @@ void InitINISetting_bDialogueCameraDrawDebug_Interface()
 
 // @f4 0x142aaa2a0  game/ai/PlayerCharacter.cpp:11960
 namespace ns_init_bLowHealthIModEnabled {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -3544,7 +3244,6 @@ void InitINISetting_bLowHealthIModEnabled_Display()
 // @f4 0x142aaa360  game/ai/PlayerCharacter.cpp:500
 namespace ns_init_bPlayDialogueRotationsS {
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bPlayDialogueRotationsS;   // INISetting "bPlayDialogueRotations:Dialogue"
@@ -3567,7 +3266,6 @@ void InitINISetting_bPlayDialogueRotations_Dialogue()
 
 // @f4 0x142aaa3c0  game/ai/PlayerCharacter.cpp:9560
 namespace ns_init_bPlayerGrabThrowEnable {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

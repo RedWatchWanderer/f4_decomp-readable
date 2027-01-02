@@ -1156,7 +1156,6 @@ namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99 {
 // TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99: when the owner has its shared data, adds a_item to the data's list under the
 // data's lock.
 
-
 void BSReadWriteLock_LockForRead(ReadWriteLock* a_lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* a_lock) throw();
 
@@ -1480,7 +1479,6 @@ namespace ns_BGSListForm_ForEachInList_GetItemCountFunctor {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class Unknown_ScrapAllocator {
 public:
@@ -1494,7 +1492,6 @@ struct Unknown_Functor {
     const void* const* vtable;
     Unknown_ScrapAllocator* allocator;
 };
-
 
 // The forms a container holds that the condition counts.  src: PC_PDB_2019 (anonymous namespace)::GetItemCountFunctor
 struct GetItemCountFunctor {
@@ -1754,7 +1751,6 @@ namespace ns_GetItemCountFunctor_ctor {
 
 // BSTArrayBase constructor (not declared in BSTArray.h yet).
 void BSTArrayBase_ctor(BSTArrayBase* array);
-
 
 // A BSScrapArray of forms.
 struct GetItemCountFunctor {
@@ -2339,7 +2335,6 @@ struct Container {
     BSTArrayBase base;
 };
 
-
 int GetItemCountFunctor_operator_call_TESForm(Container* self, Item* apFormListForm)
 {
     if (apFormListForm)
@@ -2468,7 +2463,6 @@ struct TBO_InstanceData
     int uiRefCount; // +0x8
 };
 
-
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2532,7 +2526,6 @@ struct ObjectTypeInfo
     virtual void* vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESObjectREFRDef_IAliasFunctor_vftable[];
@@ -2733,7 +2726,6 @@ struct TBO_InstanceData
     virtual void vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 void BSScrapArrayAllocator_Deallocate(BSTArray_EquippedItem_BSScrapArrayAllocator*);
 
@@ -2961,7 +2953,6 @@ unsigned ActorState::GetFlyState() const
 // @f4 0x1404ddfa0  game/ai/ActorState.h:45
 namespace ns_ActorState_GetFlying {
 // Same code as 0x140dc3af0 (matched). Original: ActorState::GetFlying
-
 
 extern "C" bool ActorState_GetFlying(TargetStruct* self)
 {
@@ -3331,27 +3322,6 @@ void* FixedStrings_QBip01Spine()
 {
     return FixedStrings_strBip01Spine;
 }
-
-// @f4 0x1404de7c0  bscore/BSTSmallArray.inl:77
-namespace ns_BSTSmallArrayHeapAllocator_104_QBuffer {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_104_QBuffer();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_104_QBuffer()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_104_QBuffer
 
 // @f4 0x1404de7e0  game/ai/Actor.h:2578
 namespace ns_Actor_QCheckAddEffectDualCast {
