@@ -175271,6 +175271,8 @@
 }
 ],
 "symbols":{
+"??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BA@@@@@6B@":"0x142c52e70",
 "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@":"0x142c49db8",
 "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",

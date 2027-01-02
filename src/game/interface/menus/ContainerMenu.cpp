@@ -10,10 +10,12 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "IKeywordFormBase.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
@@ -352,7 +354,7 @@ void ContainerMenu::AddTempFusionCore()
         void* value11 = 0;
         if (pfusionObject != 0)
         {
-            void* memory = MemoryManager::Instance().Allocate(0 + 0x28, 0, false);
+            void* memory = operator new(0 + 0x28);
             void* spnewExtra = 0;
             if (memory != 0)
             {
@@ -1949,7 +1951,7 @@ void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target*
                 (&plist->handle)[0] = (&next->handle)[0];
                 (&next->next)[0] = 0;
                 BSSimpleList_RemoveAll(next, 0, 0);
-                MemoryManager::Instance().Deallocate(next, false);
+                operator delete(next);
             }
             else
             {
@@ -2088,12 +2090,6 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_ddaa98aa(Owner* owne
 // @f4 0x1412688a0  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_d94bfea7 {
 
-
-struct IKeywordFormBase // src: PDB 1.10.155
-{
-  virtual ~IKeywordFormBase();
-  virtual bool HasKeyword(const BGSKeyword *keyword, const TBO_InstanceData *instance);
-};
 
 struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase // src: PDB 1.10.155
 {
@@ -2457,7 +2453,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, v
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_48(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_48
@@ -2759,7 +2755,7 @@ void* ScalarDeletingDestructor(nsContainerMenu::CanPickPocketAliasChecker* objec
 {
     object->nsContainerMenu::CanPickPocketAliasChecker::~CanPickPocketAliasChecker();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2780,7 +2776,7 @@ void* IMessageBoxCallback::nsContainerMenu_ConfirmTakeAllTheThingsCallback_scala
 {
 	this->IMessageBoxCallback::~IMessageBoxCallback();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2827,7 +2823,7 @@ void* IUIMessageData::OpenContainerMenuMessage_scalar_deleting_dtor(unsigned int
 {
 	this->IUIMessageData::~IUIMessageData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
