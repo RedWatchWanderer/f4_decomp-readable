@@ -8252,16 +8252,16 @@ extern unsigned char Scaleform_GFx_TextField_CSSHolderBase_vftable[];
 
 uint64_t Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value1 != 0) {
-        if ((static_cast<uint8_t>(value1) & 1) != 0) {
-            *reinterpret_cast<uint64_t*>(self + 0x28) = value1 - 0x1;
+    const uint64_t asStyleSheet = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (asStyleSheet != 0) {
+        if ((static_cast<uint8_t>(asStyleSheet) & 1) != 0) {
+            *reinterpret_cast<uint64_t*>(self + 0x28) = asStyleSheet - 0x1;
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
-        const uint32_t refCount =reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(value1)->RefCount;
-        if ((refCount & 0x3fffff) != 0) {reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(value1)->RefCount = (refCount - 1);
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
+        const uint32_t refCount =reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(asStyleSheet)->RefCount;
+        if ((refCount & 0x3fffff) != 0) {reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(asStyleSheet)->RefCount = (refCount - 1);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(asStyleSheet);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }

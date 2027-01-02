@@ -106,23 +106,23 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 void bnet_VCCS_Currency_Info_dtor(uint64_t arg1)
 {
     bnet::VCCS::Currency::Info* pInfo = reinterpret_cast<bnet::VCCS::Currency::Info*>(arg1);
-    const uint64_t value131 = pInfo->m_currencyExternalId_m_dynamicBuffer__Myfirst;
-    if (value131 != 0) {
-        bnet_impl_detail_ToValue_ctor_helper_address(value131);
+    const uint64_t dynamicBuffer = pInfo->m_currencyExternalId_m_dynamicBuffer__Myfirst;
+    if (dynamicBuffer != 0) {
+        bnet_impl_detail_ToValue_ctor_helper_address(dynamicBuffer);
         pInfo->m_currencyExternalId_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
         pInfo->m_currencyExternalId_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
         pInfo->m_currencyExternalId_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
-    const uint64_t value421 = pInfo->m_currencyType_m_dynamicBuffer__Myfirst;
-    if (value421 != 0) {
-        bnet_impl_detail_ToValue_ctor_helper_address(value421);
+    const uint64_t dynamicBuffer2 = pInfo->m_currencyType_m_dynamicBuffer__Myfirst;
+    if (dynamicBuffer2 != 0) {
+        bnet_impl_detail_ToValue_ctor_helper_address(dynamicBuffer2);
         pInfo->m_currencyType_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
         pInfo->m_currencyType_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
         pInfo->m_currencyType_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
-    const uint64_t value691 = pInfo->m_currency_m_dynamicBuffer__Myfirst;
-    if (value691 != 0) {
-        bnet_impl_detail_ToValue_ctor_helper_address(value691);
+    const uint64_t dynamicBuffer3 = pInfo->m_currency_m_dynamicBuffer__Myfirst;
+    if (dynamicBuffer3 != 0) {
+        bnet_impl_detail_ToValue_ctor_helper_address(dynamicBuffer3);
         pInfo->m_currency_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
         pInfo->m_currency_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
         pInfo->m_currency_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);

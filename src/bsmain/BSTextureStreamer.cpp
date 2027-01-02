@@ -4872,16 +4872,16 @@ uint64_t BSBTreeFile_BPTree_CursorRemoveAt_BSTextureStreamer(uint64_t, uint64_t,
 
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_b4ccce7b_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
+    const uint64_t functor = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(functor);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(functor + 0x10);
     const uint64_t callResult1 = BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer((value2 + 0x999f8), value3, akKey);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(functor);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(functor + 0x8);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(functor + 0x10);
     BSBTreeFile_BPTree_CursorRemoveAt_BSTextureStreamer((value5 + 0x999f8), value7, value6);
     return BSContainer::Continue;
 }

@@ -3971,9 +3971,9 @@ char* BSTScatterTableEntry_ctor_InventoryFilter(char* self, char* apNext, char* 
         BSScript_Object_IncRef(key);
     }
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
-    char* value6 = *reinterpret_cast<char**>(aValue);
-    if (value6 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value6));
+    char* inventoryFilter = *reinterpret_cast<char**>(aValue);
+    if (inventoryFilter != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(inventoryFilter));
     }
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;

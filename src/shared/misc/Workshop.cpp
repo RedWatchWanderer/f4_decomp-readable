@@ -933,10 +933,10 @@ uint32_t Workshop_lambda_1e44b046_operator_call(lambda_1e44b046* self, layout::A
     if (arData->bDisabled == 0) {
         const uint8_t value141 = *reinterpret_cast<const uint8_t*>(self->abIgnoreCollections);
         if ((value141 == 0) || (static_cast<uint8_t>(((arMod->iFormFlags) >> 7)) & 1) == 0) {
-            const lambda_aabeb3da* value341 = self->arFunctor;
+            const lambda_aabeb3da* functor = self->arFunctor;
             BGSConstructibleObject* callResult411 = BGSConstructibleObject_FindRecipe(reinterpret_cast<uint64_t>(arMod));
             if (!((callResult411 == 0) || ((static_cast<uint8_t>(((callResult411->iFormFlags) >> 5)) & 1) != 0))) {
-                Workshop_lambda_b620b0be_operator_call(value341->_processConstructibleObject, callResult411);
+                Workshop_lambda_b620b0be_operator_call(functor->_processConstructibleObject, callResult411);
             }
         }
     }
@@ -953,11 +953,11 @@ uint32_t Workshop_lambda_4f1c626a_operator_call(uint64_t self, uint64_t apForm, 
     if (value1 != 8) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value3);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value3);
+    const uint64_t functor = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t useCount = *reinterpret_cast<const uint64_t*>(functor + 0x8);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(functor);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(useCount);
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(useCount);
     Workshop_AggregateItemAndCount_TESForm(value4, apForm, (value5 > static_cast<uint32_t>(aCount)) ? value6 : static_cast<uint32_t>(aCount));
     return 1;
 }

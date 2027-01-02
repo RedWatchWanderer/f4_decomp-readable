@@ -843,9 +843,9 @@ float GetEffectScoreStandard(uint64_t apMagicItem, uint64_t apEffect, uint64_t a
             const uint64_t effectSetting =reinterpret_cast<const uint64_t&>(reinterpret_cast<EffectItem*>(apEffect)->pEffectSetting);
             const uint64_t callResult471 = EffectSetting_GetResistanceVariable(effectSetting);
             if (callResult471 != 0) {
-                const uint64_t value571 = pCombatMagicItemData->spTarget;
+                const uint64_t target = pCombatMagicItemData->spTarget;
                 const uint64_t magic = pCombatMagicItemData->pMagic;
-                const float fresistance = reinterpret_cast<Actor*>((value571 + 0x110))->CheckResistance(magic, apEffect, 0);
+                const float fresistance = reinterpret_cast<Actor*>((target + 0x110))->CheckResistance(magic, apEffect, 0);
                 return (fresistance * afMagnitude);
             } else {
                 return afMagnitude;

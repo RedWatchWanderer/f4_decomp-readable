@@ -4364,9 +4364,9 @@ uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t 
     bool v2;
     uint32_t home_10;
 
-    int64_t v1 = *(int64_t *)a1;
-    if (((((v1 != 0) && (!bit_18(*(uint32_t *)(v1 + 0x84)))) && (*(int64_t *)(v1 + 0x48) == *(int64_t *)self)) && (*(int *)(self + 8) == BSUntypedPointerHandle_21_5_hNull || (*(int *)(v1 + 0x38) == *(int *)(self + 8)))) && (*(int64_t *)(self + 0x10) == 0 || (*(int64_t *)(self + 0x10) == *(int64_t *)(v1 + 0x60)))) {
-        if ((*(uint8_t **)(self + 0x18) != nullptr) && (v2 = ((EffectItem *)(*(uint8_t **)(self + 0x18)))->Compare((EffectItem const *)(*(uint8_t **)(v1 + 0x50))), v2)) {
+    int64_t activeEffect = *(int64_t *)a1;
+    if (((((activeEffect != 0) && (!bit_18(*(uint32_t *)(activeEffect + 0x84)))) && (*(int64_t *)(activeEffect + 0x48) == *(int64_t *)self)) && (*(int *)(self + 8) == BSUntypedPointerHandle_21_5_hNull || (*(int *)(activeEffect + 0x38) == *(int *)(self + 8)))) && (*(int64_t *)(self + 0x10) == 0 || (*(int64_t *)(self + 0x10) == *(int64_t *)(activeEffect + 0x60)))) {
+        if ((*(uint8_t **)(self + 0x18) != nullptr) && (v2 = ((EffectItem *)(*(uint8_t **)(self + 0x18)))->Compare((EffectItem const *)(*(uint8_t **)(activeEffect + 0x50))), v2)) {
             return BSContainer::Continue;
         }
         if ((*(int *)(self + 0x28) == 4) || (*(int *)(*(int64_t *)a1 + 0x90) == *(int *)(self + 0x28))) {
@@ -4857,10 +4857,10 @@ uint32_t MagicTarget_lambda_0269be6f_operator_call(lambda_0269be6f* self, layout
     if (reinterpret_cast<uint64_t>(activeEffect->pEffect) != value3) {
         return BSContainer::Continue;
     }
-    const uint64_t value5 = reinterpret_cast<uint64_t>(self->fresult);
+    const uint64_t fresult2 = reinterpret_cast<uint64_t>(self->fresult);
     const float callResult1 = ActiveEffect_GetMagnitude(reinterpret_cast<uint64_t>(activeEffect), value3);
-    const float value7 = *reinterpret_cast<const float*>(value5);
-    *reinterpret_cast<float*>(value5) = (callResult1 + value7);
+    const float value7 = *reinterpret_cast<const float*>(fresult2);
+    *reinterpret_cast<float*>(fresult2) = (callResult1 + value7);
     return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_0269be6f_operator_call
@@ -6109,19 +6109,19 @@ struct FindActiveEffectByIDFunctor
 
 uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    if (value1 != 0) {
+    char* activeEffect = *reinterpret_cast<char**>(arg1);
+    if (activeEffect != 0) {
         uint16_t value2 = *reinterpret_cast<uint16_t*>(arg0);
-        uint16_t value3 = *reinterpret_cast<uint16_t*>((value1 + 0x8C));
+        uint16_t value3 = *reinterpret_cast<uint16_t*>((activeEffect + 0x8C));
         if (value3 == value2) {
             char* value4 = reinterpret_cast<FindActiveEffectByIDFunctor*>(arg0)->spFoundEffect;
-            if (value1 != value4) {
-                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
-                reinterpret_cast<FindActiveEffectByIDFunctor*>(arg0)->spFoundEffect = value1;
+            if (activeEffect != value4) {
+                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((activeEffect + 0x8)));
+                reinterpret_cast<FindActiveEffectByIDFunctor*>(arg0)->spFoundEffect = activeEffect;
                 if (value4 != 0) {
                     long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
                     if (interlockedDecrement == 0) {
-                        (*reinterpret_cast<void (***)(char*, uint32_t, char*, char*)>(value4))[0](value4, 1, value1, arg0);
+                        (*reinterpret_cast<void (***)(char*, uint32_t, char*, char*)>(value4))[0](value4, 1, activeEffect, arg0);
                     }
                 }
             }
@@ -11701,19 +11701,19 @@ ForEachResult FindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFunctor
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arg1)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    if (value1 != 0) {
+    char* activeEffect = *reinterpret_cast<char**>(arg1);
+    if (activeEffect != 0) {
         char* value2 = *reinterpret_cast<char**>(arg0);
-        char* value3 = *reinterpret_cast<char**>((value1 + 0x50));
+        char* value3 = *reinterpret_cast<char**>((activeEffect + 0x50));
         if (value3 == value2) {
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0x8));
-            if (value1 != value4) {
-                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
-                *reinterpret_cast<char**>((arg0 + 0x8)) = value1;
-                if (value4 != 0) {
-                    long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
+            char* foundEffect = *reinterpret_cast<char**>((arg0 + 0x8));
+            if (activeEffect != foundEffect) {
+                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((activeEffect + 0x8)));
+                *reinterpret_cast<char**>((arg0 + 0x8)) = activeEffect;
+                if (foundEffect != 0) {
+                    long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((foundEffect + 0x8)));
                     if (interlockedDecrement == 0) {
-                        (*reinterpret_cast<void (***)(char*, uint32_t, char*, char*)>(value4))[0](value4, 1, value1, arg0);
+                        (*reinterpret_cast<void (***)(char*, uint32_t, char*, char*)>(foundEffect))[0](foundEffect, 1, activeEffect, arg0);
                     }
                 }
             }
@@ -11996,8 +11996,8 @@ uint32_t KeywordDispelFunctor_operator_call_BGSKeyword(char* arg0, char* apKeywo
             char* value3 = *reinterpret_cast<char**>((value2 + 0x58));
             if (value3 != 0) {
                 *reinterpret_cast<char**>((arg0 + 0x8)) = apKeyword;
-                char* value4 = *reinterpret_cast<char**>((value2 + 0x58));
-                char* activeEffectList = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value4)->GetActiveEffectList());
+                char* target = *reinterpret_cast<char**>((value2 + 0x58));
+                char* activeEffectList = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(target)->GetActiveEffectList());
                 if (activeEffectList != 0) {
                     *((activeEffectList + 0x18)) += 1;
                     BSTArray_ForEach_KeywordDispelFunctor(activeEffectList, arg0);
@@ -12119,14 +12119,14 @@ void BSTArray_Add_ActiveEffect(char*, char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t StartSpellHelpers_SpellEffectGatherFunctor_operator_call(char* arg0, char* arspEffect)
 {
-    char* value1 = *reinterpret_cast<char**>(arspEffect);
-    if (value1 != 0) {
+    char* activeEffect = *reinterpret_cast<char**>(arspEffect);
+    if (activeEffect != 0) {
         char* value2 = *reinterpret_cast<char**>((arg0 + 0x18));
-        char* value3 = *reinterpret_cast<char**>((value1 + 0x48));
+        char* value3 = *reinterpret_cast<char**>((activeEffect + 0x48));
         if (value3 == value2) {
-            uint8_t value4 = *((value1 + 0x86));
+            uint8_t value4 = *((activeEffect + 0x86));
             if ((value4 & 1) == 0) {
-                BSTArray_Add_ActiveEffect(arg0, arspEffect, value1);
+                BSTArray_Add_ActiveEffect(arg0, arspEffect, activeEffect);
             }
         }
     }

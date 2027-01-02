@@ -935,13 +935,13 @@ void GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog(char*,
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptAnimCallbackMgr_lambda_ef3d62ce_operator_call(char* self, char* arg1, char* aspCallback)
 {
-    char* value1 = *reinterpret_cast<char**>(aspCallback);
-    if (value1 != 0) {
+    char* animationEventCallback = *reinterpret_cast<char**>(aspCallback);
+    if (animationEventCallback != 0) {
         char* value2 = *reinterpret_cast<char**>((self + 0x18));
         char* value3 = *reinterpret_cast<char**>((self + 0x10));
         char* value4 = *reinterpret_cast<char**>((self + 0x8));
         char* value5 = *reinterpret_cast<char**>(self);
-        GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog(value1, value5, value4, value3, value2);
+        GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog(animationEventCallback, value5, value4, value3, value2);
     }
     return BSContainer::Continue;
 }
@@ -1089,8 +1089,8 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_c20c7763_operator_call(char* self, 
         char* f18;
     };
     Local20 out1;
-    char* value1 = *reinterpret_cast<char**>(aspCallbacks);
-    if (value1 != 0) {
+    char* animationCallbacks = *reinterpret_cast<char**>(aspCallbacks);
+    if (animationCallbacks != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
         char* value3 = *reinterpret_cast<char**>((value2 + 0x40));
         char* value4 = value3 != 0 ? value3 : "";
@@ -1098,7 +1098,7 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_c20c7763_operator_call(char* self, 
         out1.f8 = *reinterpret_cast<char**>((self + 0x8));
         out1.f10 = *reinterpret_cast<char**>((self + 0x10));
         out1.f18 = *reinterpret_cast<char**>((self + 0x18));
-        BSTScatterTableBase_ForEachImpl_lambda_29f1d852((value1 + 0x18), &out1, aspCallbacks, value1);
+        BSTScatterTableBase_ForEachImpl_lambda_29f1d852((animationCallbacks + 0x18), &out1, aspCallbacks, animationCallbacks);
     }
     return BSContainer::Continue;
 }
@@ -5003,11 +5003,11 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_LatentAnimationCallback(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    char* latentAnimationCallback = *reinterpret_cast<char**>(self);
+    if (latentAnimationCallback != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(latentAnimationCallback));
         if (interlockedDecrement == 0) {
-            char* vm =reinterpret_cast<GameScript::Internal::LatentAnimationCallback*>(value1)->pVM;
+            char* vm =reinterpret_cast<GameScript::Internal::LatentAnimationCallback*>(latentAnimationCallback)->pVM;
             if (vm != 0) {
                 long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
                 if (interlockedDecrement2 == 0) {
@@ -5017,7 +5017,7 @@ void BSTSmartPointer_dtor_LatentAnimationCallback(char* self)
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager_Instance_cbuffer.Deallocate(latentAnimationCallback, false);
         }
         return;
     }
@@ -6267,9 +6267,9 @@ uint32_t BSTObjectArena_Add_GameScript(BSTObjectArena* self, BSTSmartPointer_Gam
     char* result1 = BSTObjectArena_Reserve_GameScript();
     if (result1 != 0) {
         *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(arElem->pPtr);
-        AnimationCallbacks* value3 = arElem->pPtr;
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->uiRefCount));
+        AnimationCallbacks* animationCallbacks = arElem->pPtr;
+        if (animationCallbacks != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&animationCallbacks->uiRefCount));
         }
     }
     return self->Size - 1;

@@ -20392,12 +20392,12 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void XML::AS3text(Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList* apArg2)
 {
     Object5* result = pTraits->pVM->XMLSupport_->GetClassTraitsXMLList(apArg2, pTraits->pVM);
-    void* value2 = result->ITraits;
+    void* iTraits = result->ITraits;
     Object6* result2;
-    Object6* created = (Object6*)Scaleform_GFx_AS3_Traits_Alloc(value2);
+    Object6* created = (Object6*)Scaleform_GFx_AS3_Traits_Alloc(iTraits);
     if (created != 0)
     {
-        Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(created, value2);
+        Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(created, iTraits);
         created->m0 = Scaleform_GFx_AS3_Instances_fl_XMLList_vftable;
         created->m40 = 0;
         created->m48 = 0;

@@ -2145,9 +2145,9 @@ void PlayerCamera_SetSpecialCameraPosition(char* self, char* arNewPosition)
 {
     char* currentState = *reinterpret_cast<char**>((self + 0x28));
     if (currentState != 0) {
-        char* value2 = *reinterpret_cast<char**>((self + 0x140));
-        if (currentState == value2) {
-            DialogueCameraState_SetCameraTranslation(value2, arNewPosition, currentState);
+        char* cameraStatesA = *reinterpret_cast<char**>((self + 0x140));
+        if (currentState == cameraStatesA) {
+            DialogueCameraState_SetCameraTranslation(cameraStatesA, arNewPosition, currentState);
             return;
         }
         VATSCameraState_SetCameraTranslation(*reinterpret_cast<char**>((self + 0xF0)), arNewPosition, currentState);
@@ -2166,9 +2166,9 @@ void PlayerCamera_SetSpecialCameraRotation(char* self)
 {
     char* currentState = *reinterpret_cast<char**>((self + 0x28));
     if (currentState != 0) {
-        char* value2 = *reinterpret_cast<char**>((self + 0x140));
-        if (currentState == value2) {
-            DialogueCameraState_SetCameraRotation(value2, currentState);
+        char* cameraStatesA = *reinterpret_cast<char**>((self + 0x140));
+        if (currentState == cameraStatesA) {
+            DialogueCameraState_SetCameraRotation(cameraStatesA, currentState);
             return;
         }
         VATSCameraState_SetCameraRotation(*reinterpret_cast<char**>((self + 0xF0)), currentState);
@@ -5616,19 +5616,19 @@ extern unsigned char BSInputEventUser_vftable[];
 uint64_t BleedoutCameraState_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BleedoutCameraState_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x180);
-    if (value231 != 0) {
-        const uint32_t atomicValue351 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
+    const uint64_t animatedBone = *reinterpret_cast<const uint64_t*>(self + 0x180);
+    if (animatedBone != 0) {
+        const uint32_t atomicValue351 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(animatedBone)->value));
         if (atomicValue351 == 0) {
-            reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(animatedBone)->DeleteThis();
         }
     }
-    const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t animatedBone2 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ThirdPersonState_vftable);
-    if (value471 != 0) {
-        const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value471)->value));
+    if (animatedBone2 != 0) {
+        const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(animatedBone2)->value));
         if (atomicValue691 == 0) {
-            reinterpret_cast<DispatchInterface_4e*>(value471)->DeleteThis();
+            reinterpret_cast<DispatchInterface_4e*>(animatedBone2)->DeleteThis();
         }
     }
     BSFixedString_dtor(self + 0xc8);

@@ -6625,20 +6625,20 @@ uint64_t BGSInventoryItem_SumStackCounts(layout::BGSInventoryItem*);
 uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(lambda_1a84d0e7* self, layout::ContainerObject* apContObj)
 {
     if (apContObj != 0) {
-        layout::BGSInventoryItem* value111 = self->ritem;
+        layout::BGSInventoryItem* ritem2 = self->ritem;
         const uint32_t value181 = apContObj->i_count;
-        value111->pObject = apContObj->pObj;
-        if (value111->spStackData.pPtr != 0) {
-            value111->spStackData.pPtr->uiCount = (value181 < 1) ? 1 : value181;
+        ritem2->pObject = apContObj->pObj;
+        if (ritem2->spStackData.pPtr != 0) {
+            ritem2->spStackData.pPtr->uiCount = (value181 < 1) ? 1 : value181;
         }
         layout::BGSInventoryItem* value541 = self->ritem;
-        const lambda_6dd04e6c* value571 = self->arFunctor;
+        const lambda_6dd04e6c* functor = self->arFunctor;
         if (value541->pObject != 0) {
-            const uint32_t value771 = *reinterpret_cast<const uint32_t*>(value571->evalidFormType);
+            const uint32_t value771 = *reinterpret_cast<const uint32_t*>(functor->evalidFormType);
             if (static_cast<uint32_t>(value541->pObject->cFormType) == value771) {
-                const uint64_t value821 = reinterpret_cast<uint64_t>(value571->uiammoCount);
+                const uint64_t uiammoCount2 = reinterpret_cast<uint64_t>(functor->uiammoCount);
                 const uint64_t callResult891 = BGSInventoryItem_SumStackCounts(value541);
-                *reinterpret_cast<uint32_t*>(value821) = (*reinterpret_cast<const uint32_t*>(value821) + static_cast<uint32_t>(callResult891));
+                *reinterpret_cast<uint32_t*>(uiammoCount2) = (*reinterpret_cast<const uint32_t*>(uiammoCount2) + static_cast<uint32_t>(callResult891));
             }
         }
     }

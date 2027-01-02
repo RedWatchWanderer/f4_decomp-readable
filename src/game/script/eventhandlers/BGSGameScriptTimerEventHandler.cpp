@@ -2262,7 +2262,7 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
     __int64 value2;
     int value3;
     __int64 value4;
-    __int64 value5;
+    __int64 scriptName;
     __int64 value6;
     __int64 value7;
     __int64 value8;
@@ -2276,14 +2276,14 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
         value2 = *(__int64*)obj;
         value3 = value;
         value4 = *(__int64*)((char*)*(__int64*)(obj + 0x18) + 0x40);
-        value5 = *(__int64*)(obj + 8);
+        scriptName = *(__int64*)(obj + 8);
         value6 = *(__int64*)(obj + 0x10);
         value7 = *(__int64*)(ptr + 0x10);
         value8 = value4 != 0 ? value4 : (__int64)"";
         if (value7 != 0) {
             if (BSScript_Object_GetHandle(value7, value4) == value2) {
-                if ((unsigned int)BSFixedString_QLength(value5) != 0) {
-                    if (BSScript_IsTypeOrParentType(value5, reinterpret_cast<GameScript::Internal::ScriptTimer*>(ptr)->pObject) == 0) {
+                if ((unsigned int)BSFixedString_QLength(scriptName) != 0) {
+                    if (BSScript_IsTypeOrParentType(scriptName, reinterpret_cast<GameScript::Internal::ScriptTimer*>(ptr)->pObject) == 0) {
                         result = 1;
                         return result;
                     }
@@ -2352,7 +2352,7 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
     __int64 value2;
     int value3;
     __int64 value4;
-    __int64 value5;
+    __int64 scriptName;
     __int64 value6;
     __int64 value7;
     __int64 value8;
@@ -2366,14 +2366,14 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
         value2 = *(__int64*)obj;
         value3 = value;
         value4 = *(__int64*)((char*)*(__int64*)(obj + 0x18) + 0x40);
-        value5 = *(__int64*)(obj + 8);
+        scriptName = *(__int64*)(obj + 8);
         value6 = *(__int64*)(obj + 0x10);
         value7 = *(__int64*)(ptr + 0x10);
         value8 = value4 != 0 ? value4 : (__int64)"";
         if (value7 != 0) {
             if (BSScript_Object_GetHandle(value7, value4) == value2) {
-                if ((unsigned int)BSFixedString_QLength(value5) != 0) {
-                    if (BSScript_IsTypeOrParentType(value5, reinterpret_cast<GameScript::Internal::ScriptTimer*>(ptr)->pObject) == 0) {
+                if ((unsigned int)BSFixedString_QLength(scriptName) != 0) {
+                    if (BSScript_IsTypeOrParentType(scriptName, reinterpret_cast<GameScript::Internal::ScriptTimer*>(ptr)->pObject) == 0) {
                         result = 1;
                         return result;
                     }

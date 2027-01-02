@@ -7952,16 +7952,16 @@ void bnet_impl_Memory_PlacementDelete_bnet_VCCS_AssociatedMedia(uint64_t arg1)
 {
     bnet::VCCS::AssociatedMedia* pAssociatedMedia = reinterpret_cast<bnet::VCCS::AssociatedMedia*>(arg1);
     if (arg1 != 0) {
-        const uint64_t value131 = pAssociatedMedia->m_url_m_dynamicBuffer__Myfirst;
-        if (value131 != 0) {
-            bnet_impl_detail_ToValue_ctor_helper(value131);
+        const uint64_t dynamicBuffer = pAssociatedMedia->m_url_m_dynamicBuffer__Myfirst;
+        if (dynamicBuffer != 0) {
+            bnet_impl_detail_ToValue_ctor_helper(dynamicBuffer);
             pAssociatedMedia->m_url_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
             pAssociatedMedia->m_url_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
             pAssociatedMedia->m_url_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
         }
-        const uint64_t value591 = pAssociatedMedia->m_tag_m_dynamicBuffer__Myfirst;
-        if (value591 != 0) {
-            bnet_impl_detail_ToValue_ctor_helper(value591);
+        const uint64_t dynamicBuffer2 = pAssociatedMedia->m_tag_m_dynamicBuffer__Myfirst;
+        if (dynamicBuffer2 != 0) {
+            bnet_impl_detail_ToValue_ctor_helper(dynamicBuffer2);
             pAssociatedMedia->m_tag_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
             pAssociatedMedia->m_tag_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
             pAssociatedMedia->m_tag_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);

@@ -1410,12 +1410,12 @@ void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, BGSObjectInstanc
 	unsigned __int64 handle = TESObjectREFR_GetHandle(auiArg1, &kLocal10);
 	SendUIMessage_SendInventoryUpdateMessage(handle, v1);
 	}
-	TBO_InstanceData* v2 = aObject->spInstanceData;
-	if (v2)
+	TBO_InstanceData* instanceData = aObject->spInstanceData;
+	if (instanceData)
 	{
-	if (!_InterlockedDecrement(&v2->uiRefCount))
+	if (!_InterlockedDecrement(&instanceData->uiRefCount))
 	{
-	delete v2;
+	delete instanceData;
 	}
 	}
 }

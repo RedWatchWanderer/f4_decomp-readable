@@ -2417,7 +2417,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     __int64 v1009;
     __int64 v1010;
     __int64 v1011;
-    __int64 v1027;
+    __int64 newItemObj;
     unsigned int v1028;
     __int64 v1030;
     __int64 v1033;
@@ -2426,7 +2426,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     __int64 v1050;
     __int64 v1051;
     __int64 displayName;
-    __int64 v1080;
+    __int64 newItemObj2;
     unsigned int v1081;
     __int64 v1083;
     __int64 v1086;
@@ -2447,7 +2447,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     unsigned int v1159;
     __int64 v1161;
     __int64 v1162;
-    __int64 v1177;
+    __int64 itemListArray;
     __int64 v1179;
     __int64 v1180;
     unsigned char t12;
@@ -2458,15 +2458,15 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     v1010 = *(__int64*)((char*)(self) + 8);
     v1011 = (unsigned int)0;
     Scaleform_GFx_Movie_CreateObject(v1009, v1010, (int)(0), (int)(0), (int)(v1011));
-    v1027 = *(__int64*)((char*)(self) + 8);
+    newItemObj = *(__int64*)((char*)(self) + 8);
     *(__int64*)((char*)((__int64)&lframe)) = v1011;
     *(int*)((char*)((__int64)&lframe) + 8) = 2;
     *(unsigned char*)((char*)((__int64)&lframe) + 16) = (unsigned char)1;
-    v1028 = (unsigned int)(*(int*)((char*)(v1027) + 8));
-    v1030 = *(__int64*)((char*)(v1027));
+    v1028 = (unsigned int)(*(int*)((char*)(newItemObj) + 8));
+    v1030 = *(__int64*)((char*)(newItemObj));
     v1033 = (__int64)(const char*)"enabled";
     v1034 = (unsigned char)((v1028 & (unsigned int)143) == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember(v1030, *(__int64*)((char*)(v1027) + 16), v1033, (__int64)&lframe, v1034);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1030, *(__int64*)((char*)(newItemObj) + 16), v1033, (__int64)&lframe, v1034);
     v1048 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
     t12 = (unsigned char)((unsigned char)(v1048 >> (unsigned char)6) & (unsigned char)1);
     if (t12 != (unsigned char)0) {
@@ -2475,15 +2475,15 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1051, (__int64)&lframe, v1050);
     }
     displayName = BGSKeyword_GetDisplayName(apForm);
-    v1080 = *(__int64*)((char*)(self) + 8);
+    newItemObj2 = *(__int64*)((char*)(self) + 8);
     *(__int64*)((char*)((__int64)&lframe)) = v1011;
     *(__int64*)((char*)((__int64)&lframe) + 16) = displayName;
     *(int*)((char*)((__int64)&lframe) + 8) = 6;
-    v1081 = (unsigned int)(*(int*)((char*)(v1080) + 8));
-    v1083 = *(__int64*)((char*)(v1080));
+    v1081 = (unsigned int)(*(int*)((char*)(newItemObj2) + 8));
+    v1083 = *(__int64*)((char*)(newItemObj2));
     v1086 = (__int64)(const char*)"text";
     v1087 = (unsigned char)((v1081 & (unsigned int)143) == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember(v1083, *(__int64*)((char*)(v1080) + 16), v1086, (__int64)&lframe, v1087);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1083, *(__int64*)((char*)(newItemObj2) + 16), v1086, (__int64)&lframe, v1087);
     v1101 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
     t24 = (unsigned char)((unsigned char)(v1101 >> (unsigned char)6) & (unsigned char)1);
     if (t24 != (unsigned char)0) {
@@ -2512,9 +2512,9 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
         v1162 = *(__int64*)((char*)((__int64)&lframe));
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1162, (__int64)&lframe, v1161);
     }
-    v1177 = *(__int64*)((char*)(self) + 16);
-    v1179 = *(__int64*)((char*)(v1177) + 16);
-    v1180 = *(__int64*)((char*)(v1177));
+    itemListArray = *(__int64*)((char*)(self) + 16);
+    v1179 = *(__int64*)((char*)(itemListArray) + 16);
+    v1180 = *(__int64*)((char*)(itemListArray));
     Scaleform_GFx_Value_ObjectInterface_PushBack(v1180, v1179, *(__int64*)((char*)(self) + 8));
     return (int)(1);
 }

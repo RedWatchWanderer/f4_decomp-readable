@@ -1822,9 +1822,9 @@ uint32_t BGSChargenUtils_GetFacialBoneRegionCount(const BGSChargenUtils* self)
     const uint64_t callResult1 = TESActorBase_GetSex(targetNPC);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(formRace + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)))) * 8) + 0x698);
     if (value4 != 0) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x40);
-        if (value5 != 0) {
-            return *reinterpret_cast<const uint32_t*>(value5 + 0x10);
+        const uint64_t facialBoneRegionsA = *reinterpret_cast<const uint64_t*>(value4 + 0x40);
+        if (facialBoneRegionsA != 0) {
+            return *reinterpret_cast<const uint32_t*>(facialBoneRegionsA + 0x10);
         }
         return 0;
     }

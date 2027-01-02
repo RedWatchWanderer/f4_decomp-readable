@@ -1614,23 +1614,23 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint32_t TESFurniture_lambda_cfdfa0f9_operator_call(uint64_t self, uint64_t arMarker)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arMarker + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t actorMustHaveKeyword = *reinterpret_cast<const uint64_t*>(arMarker + 0x10);
+    const uint64_t uitempint = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint32_t*>(value2) = static_cast<uint32_t>(value1);
-    if (static_cast<uint32_t>(value1) != 0) {
+    *reinterpret_cast<uint32_t*>(uitempint) = static_cast<uint32_t>(actorMustHaveKeyword);
+    if (static_cast<uint32_t>(actorMustHaveKeyword) != 0) {
         if (value3 != 0) {
             const uint64_t callResult1 = TESForm_GetFile(value3, (static_cast<uint32_t>(arMarker) | 0xffffffffu));
-            TESForm_AddCompileIndex(value2, callResult1);
-            const uint64_t callResult3 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(value2));
+            TESForm_AddCompileIndex(uitempint, callResult1);
+            const uint64_t callResult3 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(uitempint));
             const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSKeyword_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(arMarker + 0x10) = callResult4;
             return 1;
         }
-        *reinterpret_cast<uint64_t*>(arMarker + 0x10) = value1;
+        *reinterpret_cast<uint64_t*>(arMarker + 0x10) = actorMustHaveKeyword;
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arMarker + 0x10) = value1;
+    *reinterpret_cast<uint64_t*>(arMarker + 0x10) = actorMustHaveKeyword;
     return 1;
 }
 

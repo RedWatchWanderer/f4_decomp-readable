@@ -3260,8 +3260,8 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 layout::BSUserContent_ReleaseNote* BSPlatform_BSUserContent_ReleaseNote_operator_assign(layout::BSUserContent_ReleaseNote* arg1, layout::BSUserContent_ReleaseNote* arg2)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arg2->sDescription.pString);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(arg1), (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t sDescription = reinterpret_cast<uint64_t>(arg2->sDescription.pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(arg1), (sDescription != 0) ? sDescription : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value3 = reinterpret_cast<uint64_t>(arg2->sVersionName.pString);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sVersionName), (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arg2->sPublished.pString);
@@ -3270,8 +3270,8 @@ layout::BSUserContent_ReleaseNote* BSPlatform_BSUserContent_ReleaseNote_operator
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sUpdated), (value7 != 0) ? value7 : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value9 = reinterpret_cast<uint64_t>(arg2->sId.pString);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sId), (value9 != 0) ? value9 : reinterpret_cast<uintptr_t>(""), 0);
-    const uint32_t value11 = arg2->iVersion;
-    arg1->iVersion = value11;
+    const uint32_t version = arg2->iVersion;
+    arg1->iVersion = version;
     return arg1;
 }
 

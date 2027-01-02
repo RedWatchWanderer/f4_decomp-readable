@@ -22011,7 +22011,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(uint8_t *, uint8_t *
 
 void Scaleform_ArrayDataCC_Resize(uint8_t *self,uint64_t newSize)
 {
-    int64_t v3;
+    int64_t defaultValue;
     int64_t *v4;
     int64_t v5;
 
@@ -22021,9 +22021,9 @@ void Scaleform_ArrayDataCC_Resize(uint8_t *self,uint64_t newSize)
         v4 = (int64_t *)(*(int64_t *)self + size * 8);
         for (v5 = newSize - size; v5 != 0; --v5) {
             if (v4 != nullptr) {
-                v3 = *(int64_t *)(self + 0x18);
-                *v4 = v3;
-                ++*(int *)(v3 + 0x18);
+                defaultValue = *(int64_t *)(self + 0x18);
+                *v4 = defaultValue;
+                ++*(int *)(defaultValue + 0x18);
             }
             ++v4;
         }

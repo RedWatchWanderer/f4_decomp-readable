@@ -7545,11 +7545,11 @@ void AIProcess::AIProcess_SetFurnitureEntryLeftFootFirst(bool bLeftFootFirst)
 // @f4 0x140e757d0  game/ai/AIProcess_MiddleHigh.cpp:4850
 void AIProcess_SetCurrentFurnitureToOccupied(AIProcess* self)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    if (value1 != 0) {
-        *reinterpret_cast<uint32_t*>(value1 + 0x3a8) = *reinterpret_cast<const uint32_t*>(value1 + 0x3a4);
-        const uint64_t value4 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-        *reinterpret_cast<uint32_t*>(value4 + 0x47c) = *reinterpret_cast<const uint32_t*>(value4 + 0x478);
+    const uint64_t middleHigh = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    if (middleHigh != 0) {
+        *reinterpret_cast<uint32_t*>(middleHigh + 0x3a8) = *reinterpret_cast<const uint32_t*>(middleHigh + 0x3a4);
+        const uint64_t middleHigh2 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+        *reinterpret_cast<uint32_t*>(middleHigh2 + 0x47c) = *reinterpret_cast<const uint32_t*>(middleHigh2 + 0x478);
     }
 }
 
@@ -9891,13 +9891,13 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
             value9 = value8;
             value10 = (Object4*)value5;
         }
-        void* value11 = value10->pMuzzleFlash;
+        void* muzzleFlash = value10->pMuzzleFlash;
         long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
         if (count0 == 0)
         {
             spequippedWeaponData->DeleteThis();
         }
-        value13 = value11;
+        value13 = muzzleFlash;
         value14 = value10;
     }
     return value13;
@@ -14192,42 +14192,42 @@ void target(AIProcess* self, Actor* arActor, float afDelta) {
 // @f4 0x140e7cfb0  game/ai/AIProcess_MiddleHigh.cpp:6552
 void AIProcess_UpdateKillMoveTimer(AIProcess* self, uint64_t arActor, float afDelta)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    if (value1 == 0) {
+    const uint64_t middleHigh = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    if (middleHigh == 0) {
         return;
     }
-    const float killMoveTimer = *reinterpret_cast<const float*>(value1 + 0x458);
+    const float killMoveTimer = *reinterpret_cast<const float*>(middleHigh + 0x458);
     if (!(killMoveTimer > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return;
     }
-    *reinterpret_cast<float*>(value1 + 0x458) = (killMoveTimer - afDelta);
-    const uint64_t value4 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    const float oldKillMoveTimer = *reinterpret_cast<const float*>(value4 + 0x458);
+    *reinterpret_cast<float*>(middleHigh + 0x458) = (killMoveTimer - afDelta);
+    const uint64_t middleHigh2 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    const float oldKillMoveTimer = *reinterpret_cast<const float*>(middleHigh2 + 0x458);
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) >= oldKillMoveTimer)) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(value4 + 0x458) = 0;
+    *reinterpret_cast<uint32_t*>(middleHigh2 + 0x458) = 0;
     reinterpret_cast<fields::Actor*>(arActor)->uiFlags = (reinterpret_cast<fields::Actor*>(arActor)->uiFlags & 0xffffbfffu);
 }
 
 // @f4 0x140e7d000  game/ai/AIProcess_MiddleHigh.cpp:6578
 void AIProcess_UpdateStaggerTimer(AIProcess* self, uint64_t arActor, float afDelta)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    if (value1 == 0) {
+    const uint64_t middleHigh = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    if (middleHigh == 0) {
         return;
     }
-    const float staggerTimer =reinterpret_cast<MiddleHighProcessData*>(value1)->fStaggerTimer;
+    const float staggerTimer =reinterpret_cast<MiddleHighProcessData*>(middleHigh)->fStaggerTimer;
     if (!(staggerTimer > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return;
     }
-reinterpret_cast<MiddleHighProcessData*>(value1)->fStaggerTimer = (staggerTimer - afDelta);
-    const uint64_t value4 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    const float oldStaggerTimer = *reinterpret_cast<const float*>(value4 + 0x45c);
+reinterpret_cast<MiddleHighProcessData*>(middleHigh)->fStaggerTimer = (staggerTimer - afDelta);
+    const uint64_t middleHigh2 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    const float oldStaggerTimer = *reinterpret_cast<const float*>(middleHigh2 + 0x45c);
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) >= oldStaggerTimer)) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(value4 + 0x45c) = 0;
+    *reinterpret_cast<uint32_t*>(middleHigh2 + 0x45c) = 0;
     *reinterpret_cast<uint32_t*>(arActor + 0x134) = (*reinterpret_cast<const uint32_t*>(arActor + 0x134) & 0xfffffdffu);
 }
 

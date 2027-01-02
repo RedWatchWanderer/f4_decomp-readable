@@ -1141,13 +1141,13 @@ uint64_t BShkbAnimationGraph_ReceiveRequestImpl(uint64_t, uint64_t, uint32_t);
 
 uint64_t AnimationFileManagerSingleton_lambda_24438e4e_operator_call(uint64_t self, uint64_t aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
+    const uint64_t sendEventA = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t animGraph = *reinterpret_cast<const uint64_t*>(sendEventA + 0x18);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aspGraph);
-    if (value3 != value2) {
-        return value1;
+    if (value3 != animGraph) {
+        return sendEventA;
     }
-    const uint64_t callResult1 = BShkbAnimationGraph_ReceiveRequestImpl(value2, value1, 0);
+    const uint64_t callResult1 = BShkbAnimationGraph_ReceiveRequestImpl(animGraph, sendEventA, 0);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint8_t*>(value5) = static_cast<uint8_t>(callResult1);
     return callResult1;

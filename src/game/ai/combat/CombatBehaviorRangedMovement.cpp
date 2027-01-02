@@ -750,9 +750,9 @@ uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t self, uint64_t apS
     CombatBehaviorMaintainOptimalRange* pCombatBehaviorMaintainOptimalRange = reinterpret_cast<CombatBehaviorMaintainOptimalRange*>(self);
     AITimer_SaveGame((self + 8));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self));
-    const float value521 = pCombatBehaviorMaintainOptimalRange->TargetLocation_x;
-    const float value571 = pCombatBehaviorMaintainOptimalRange->TargetLocation_y;
-    const float value621 = pCombatBehaviorMaintainOptimalRange->TargetLocation_z;
+    const float targetLocationX = pCombatBehaviorMaintainOptimalRange->TargetLocation_x;
+    const float targetLocationY = pCombatBehaviorMaintainOptimalRange->TargetLocation_y;
+    const float targetLocationZ = pCombatBehaviorMaintainOptimalRange->TargetLocation_z;
     const uint32_t bufferPosition = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->iBufferPosition;
     const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
     if (!((bufferPosition + 12) <= bufferSize)) {
@@ -760,9 +760,9 @@ uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t self, uint64_t apS
     }
     const uint32_t oldBufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
     const uint64_t value921 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value921)) = value521;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value921) + 0x4) = value571;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value921) + 0x8) = value621;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value921)) = targetLocationX;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value921) + 0x4) = targetLocationY;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value921) + 0x8) = targetLocationZ;
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (bufferPosition + 12);
     return (static_cast<uint64_t>(oldBufferPosition) + value921);
 }
@@ -2087,11 +2087,11 @@ uint64_t CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement(uint64_
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextRangedMovement(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
+    const uint32_t memberSize = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
     const uint32_t size = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size));
+    CombatBehaviorStack_CheckBuffer(arg1, (((((memberSize + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size));
     const uint32_t oldSize = arg1->uiSize;
-    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
+    arg1->uiSize = (((((memberSize + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);

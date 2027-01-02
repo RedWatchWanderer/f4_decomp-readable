@@ -52,9 +52,9 @@ public:
 void NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
     NiInterpController_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (value291 != 0) {
-        const uint64_t callResult411 = NiObject_CreateSharedClone(value291, kCloning);
+    const uint64_t interpolator = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    if (interpolator != 0) {
+        const uint64_t callResult411 = NiObject_CreateSharedClone(interpolator, kCloning);
         const uint64_t oldInterpolator = *reinterpret_cast<const uint64_t*>(pkDest + 0x48);
         if (oldInterpolator != callResult411) {
             if (callResult411 != 0) {

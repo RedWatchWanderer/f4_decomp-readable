@@ -1485,7 +1485,7 @@ int CombatBehaviorAcquire_lambda_3305ca87_operator_call(Object* apArg1, Containe
             node->uiCount = count;
         }
         BGSInventoryItem* value = apArg1->ritem;
-        Object5* value4 = apArg1->arFunctor;
+        Object5* functor = apArg1->arFunctor;
         void* chosen;
         if (PowerArmor_IsPowerArmorBattery((__int64)value->pObject) != 0)
         {
@@ -1495,8 +1495,8 @@ int CombatBehaviorAcquire_lambda_3305ca87_operator_call(Object* apArg1, Containe
         {
             chosen = 0;
         }
-        value4->pbattery->m0 = chosen;
-        result = (value4->pbattery->m0 == 0);
+        functor->pbattery->m0 = chosen;
+        result = (functor->pbattery->m0 == 0);
     }
     return result;
 }

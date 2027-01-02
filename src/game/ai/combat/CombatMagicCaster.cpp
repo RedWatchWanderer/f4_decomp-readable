@@ -5065,14 +5065,14 @@ void CombatMagicCasterReanimate_dtor(CombatMagicCasterReanimate* apArg1)
             value->DeleteThis();
         }
     }
-    CombatInventoryItemMagic* value3 = apArg1->spMagicItem;
+    CombatInventoryItemMagic* magicItem = apArg1->spMagicItem;
     apArg1->m0 = CombatMagicCaster_vftable;
-    if (value3 != 0)
+    if (magicItem != 0)
     {
-        long count1 = _InterlockedDecrement((long*)&value3->m_uiRefCount);
+        long count1 = _InterlockedDecrement((long*)&magicItem->m_uiRefCount);
         if (count1 == 0)
         {
-            value3->DeleteThis();
+            magicItem->DeleteThis();
         }
     }
     CombatObjectBase_dtor(apArg1);

@@ -4839,10 +4839,10 @@ struct EntryRef { EntryPage* pPage; unsigned int Index; };   // the members used
 void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(EntryRef* self,uint64_t arg)
 {
   uint32_t value2 = self->Index;
-  SnapshotPage* value3 = self->pPage->pSnapshotPage;
-  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(&value3->pData) + (uint64_t)value2 * 8);
+  SnapshotPage* snapshotPage = self->pPage->pSnapshotPage;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(&snapshotPage->pData) + (uint64_t)value2 * 8);
   *value1 &= 1;
-  value1 = (uint64_t *)(reinterpret_cast<int64_t>(&value3->pData) + (uint64_t)value2 * 8);
+  value1 = (uint64_t *)(reinterpret_cast<int64_t>(&snapshotPage->pData) + (uint64_t)value2 * 8);
   *value1 |= arg;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit

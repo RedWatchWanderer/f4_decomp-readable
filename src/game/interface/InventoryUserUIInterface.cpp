@@ -4658,21 +4658,21 @@ uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, layout::BGSInventoryItem*,
 uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd* self, layout::ContainerObject* apContObj)
 {
     if (apContObj != 0) {
-        layout::BGSInventoryItem* value151 = self->ritem;
+        layout::BGSInventoryItem* ritem2 = self->ritem;
         const uint32_t value221 = apContObj->i_count;
-        value151->pObject = apContObj->pObj;
-        if (value151->spStackData.pPtr != 0) {
-            value151->spStackData.pPtr->uiCount = (value221 < 1) ? 1 : value221;
+        ritem2->pObject = apContObj->pObj;
+        if (ritem2->spStackData.pPtr != 0) {
+            ritem2->spStackData.pPtr->uiCount = (value221 < 1) ? 1 : value221;
         }
-        const lambda_0c8daead* value631 = self->arFunctor;
+        const lambda_0c8daead* functor = self->arFunctor;
         layout::BGSInventoryItem* value671 = self->ritem;
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value631->apObject);
+        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(functor->apObject);
         const uint8_t value791 = *reinterpret_cast<const uint8_t*>(value761 + 0x1a);
         if (value671->pObject->cFormType == static_cast<uint8_t>(static_cast<uint32_t>(value791))) {
             const uint64_t callResult941 = BGSInventoryItem_IsEquipped(value671, 0);
             if (static_cast<uint8_t>(callResult941) != 0) {
                 const uint64_t callResult1061 = BGSInventoryItem_GetEquippedStackID(value671);
-                BSScrapArray* comparisonItems = value631->aComparisonItems;
+                BSScrapArray* comparisonItems = functor->aComparisonItems;
                 BSTArray_Add_BGSInventoryItem_uint(reinterpret_cast<uint64_t>(comparisonItems), value671, static_cast<uint32_t>(callResult1061));
             }
         }

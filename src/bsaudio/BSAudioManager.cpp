@@ -7393,7 +7393,7 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
     __int64 ptr5;
     __int64 ptr6;
     __int64 ptr7;
-    __int64 value8;
+    __int64 terminator;
     __int64 value9;
     __int64 ptr = *(__int64*)(obj + 8);
     unsigned int count = *(int*)(obj + 0x38);
@@ -7419,11 +7419,11 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
                     if (ptr5 != *(__int64*)(ptr3 + 0x10)) goto again;
                 } else {
                     ptr7 = *(__int64*)(ptr5 + 0x10);
-                    value8 = *(__int64*)(ptr3 + 0x10);
+                    terminator = *(__int64*)(ptr3 + 0x10);
                     value9 = *(__int64*)(ptr5 + 8);
-                    if (ptr7 == value8) {
+                    if (ptr7 == terminator) {
                         if (ptr6 != 0) {
-                            *(__int64*)(ptr6 + 0x10) = value8;
+                            *(__int64*)(ptr6 + 0x10) = terminator;
                         }
                         *(__int64*)(ptr5 + 0x10) = 0;
                     } else {

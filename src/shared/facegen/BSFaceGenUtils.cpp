@@ -254,13 +254,13 @@ void BSFaceGenUtils_FaceGenData_Reset(uint64_t self)
     uint64_t loopValue2 = (self + 8);
     uint64_t loopValue3 = static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x4));
     for (;;) {
-        const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue2);
-        if (value531 != 0) {
+        const uint64_t staticTextureIndexed = *reinterpret_cast<const uint64_t*>(loopValue2);
+        if (staticTextureIndexed != 0) {
             *reinterpret_cast<uint64_t*>(loopValue2) = static_cast<uint64_t>(0);
-            const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value531)->value));
+            const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(staticTextureIndexed)->value));
             if (atomicValue641 == 0) {
-                loopValue1 = *reinterpret_cast<const uint64_t*>(value531);
-                const uint64_t callResult731 = reinterpret_cast<NiRefObject*>(value531)->DeleteThis();
+                loopValue1 = *reinterpret_cast<const uint64_t*>(staticTextureIndexed);
+                const uint64_t callResult731 = reinterpret_cast<NiRefObject*>(staticTextureIndexed)->DeleteThis();
                 loopValue1 = callResult731;
             }
         }
@@ -3329,25 +3329,25 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
     __int64 v1169;
     __int64 v1171;
     __int64 v1172;
-    __int64 v1173;
+    __int64 layerCount;
     __int64 v1174;
-    __int64 v1175;
+    __int64 uitextureFlags;
     __int64 v1176;
     float morphSliderValue;
-    __int64 v1192;
+    __int64 layerCount2;
     __int64 v1193;
     __int64 v1194;
     __int64 v1195;
     __int64 v1196;
     unsigned char textureFileID;
     unsigned char existsIn2;
-    __int64 v1226;
+    __int64 layerCount3;
     __int64 v1227;
-    __int64 v1228;
+    __int64 uitextureFlags2;
     __int64 v1229;
     __int64 v1230;
     __int64 v1231;
-    __int64 v1232;
+    __int64 uitextureFlags3;
     __int64 v1233;
     unsigned int v1234;
     __int64 v1235;
@@ -3426,15 +3426,15 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
             *(int*)((char*)(v1166)) = (int)((unsigned int)(v1171));
             v1172 = (__int64)((unsigned __int64)(v1171) >> (unsigned char)32);
             *(int*)((char*)(v1166) + 4) = (int)((unsigned int)(v1172));
-            v1173 = *(__int64*)((char*)(self) + 40);
-            v1174 = (unsigned int)(*(int*)((char*)(v1173)));
-            v1175 = *(__int64*)((char*)(self) + 32);
-            v1176 = *(__int64*)((char*)(v1175));
+            layerCount = *(__int64*)((char*)(self) + 40);
+            v1174 = (unsigned int)(*(int*)((char*)(layerCount)));
+            uitextureFlags = *(__int64*)((char*)(self) + 32);
+            v1176 = *(__int64*)((char*)(uitextureFlags));
             *(int*)((char*)(v1176) + (v1174)*4) |= 1;
             morphSliderValue = TESNPC_GetMorphSliderValue((__int64)(self->arNPC), (int)(morphPreset->uiID));
-            v1192 = *(__int64*)((char*)(self) + 40);
+            layerCount2 = *(__int64*)((char*)(self) + 40);
             v1193 = (__int64)&id;
-            v1194 = (unsigned int)(*(int*)((char*)(v1192)));
+            v1194 = (unsigned int)(*(int*)((char*)(layerCount2)));
             v1195 = *(__int64*)((char*)(self) + 48);
             v1196 = *(__int64*)((char*)(v1195));
             *(float*)((char*)(v1196) + (v1194)*4) = morphSliderValue;
@@ -3442,15 +3442,15 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
             if (textureFileID != (unsigned char)0) {
                 existsIn2 = BSTextureDB_ExistsIn((__int64)&id);
                 if (existsIn2 != (unsigned char)0) {
-                    v1226 = *(__int64*)((char*)(self) + 40);
-                    v1227 = (unsigned int)(*(int*)((char*)(v1226)));
-                    v1228 = *(__int64*)((char*)(self) + 32);
-                    v1229 = *(__int64*)((char*)(v1228));
+                    layerCount3 = *(__int64*)((char*)(self) + 40);
+                    v1227 = (unsigned int)(*(int*)((char*)(layerCount3)));
+                    uitextureFlags2 = *(__int64*)((char*)(self) + 32);
+                    v1229 = *(__int64*)((char*)(uitextureFlags2));
                     *(int*)((char*)(v1229) + (v1227)*4) |= 2;
                     v1230 = *(__int64*)((char*)(self) + 40);
                     v1231 = (unsigned int)(*(int*)((char*)(v1230)));
-                    v1232 = *(__int64*)((char*)(self) + 32);
-                    v1233 = *(__int64*)((char*)(v1232));
+                    uitextureFlags3 = *(__int64*)((char*)(self) + 32);
+                    v1233 = *(__int64*)((char*)(uitextureFlags3));
                     *(int*)((char*)(v1233) + (v1231)*4) |= 128;
                     v1234 = (unsigned int)(*(int*)((char*)((__int64)&id) + 8));
                     v1235 = *(__int64*)((char*)(self) + 24);
@@ -7640,15 +7640,15 @@ uint64_t memcmp_2(uint64_t, uint64_t, uint64_t, uint32_t);
 
 bool FR2MatrixVTC_float_operator_eq(FR2MatrixVTC_float* self, FR2MatrixVTC_float* m)
 {
-    const uint32_t value1 = self->nrows;
-    if (m->nrows == value1) {
-        const uint32_t value3 = self->ncols;
-        if (m->ncols == value3) {
-            if (value1 != 0) {
-                if (value3 != 0) {
+    const uint32_t nrows2 = self->nrows;
+    if (m->nrows == nrows2) {
+        const uint32_t ncols2 = self->ncols;
+        if (m->ncols == ncols2) {
+            if (nrows2 != 0) {
+                if (ncols2 != 0) {
                     const uint64_t value5 = reinterpret_cast<uint64_t>(m->data._Myfirst);
                     const uint64_t value6 = reinterpret_cast<uint64_t>(self->data._Myfirst);
-                    const uint64_t callResult1 = memcmp_2(value6, value5, ((static_cast<uint64_t>(value3) * static_cast<uint64_t>(value1)) << 2), value1);
+                    const uint64_t callResult1 = memcmp_2(value6, value5, ((static_cast<uint64_t>(ncols2) * static_cast<uint64_t>(nrows2)) << 2), nrows2);
                     return static_cast<uint32_t>(callResult1) == 0;
                 }
                 return static_cast<bool>(1);
@@ -8248,11 +8248,11 @@ uint32_t NiObjectNET_GetExtraDataSize(uint64_t self, uint64_t arg2, uint64_t arg
     const uint64_t extra = reinterpret_cast<NiObjectNET*>(self)->pExtra;
     if (extra != 0) {
         BSReadWriteLock_LockForRead(extra + 0x18, arg2, arg3, arg4);
-        const uint32_t value321 = *reinterpret_cast<const uint32_t*>(extra + 0x10);
+        const uint32_t extraASize = *reinterpret_cast<const uint32_t*>(extra + 0x10);
         if (extra + 0x18 != 0) {
             BSReadWriteLock_UnlockRead(extra + 0x18);
         }
-        result = static_cast<uint32_t>(static_cast<uint16_t>(value321));
+        result = static_cast<uint32_t>(static_cast<uint16_t>(extraASize));
     } else {
         result = 0;
     }

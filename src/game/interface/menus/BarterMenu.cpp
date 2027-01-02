@@ -1801,7 +1801,7 @@ int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __in
     __int64 v1005;
     __int64 v1006;
     __int64 requestInventoryItem;
-    __int64 v1020;
+    __int64 pitem;
     unsigned int v1021;
     __int64 v1022;
     __int64 v1023;
@@ -1813,23 +1813,23 @@ int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __in
     __int64 v1041;
     int v_lh1;
     __int64 v1042;
-    __int64 v1057;
+    __int64 foundRealStack;
     unsigned int v1060;
     __int64 v_l8;
     __int64 v_w_rsp;
     v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
     v1006 = arEntry;
     requestInventoryItem = BGSInventoryInterface_RequestInventoryItem(v1005, arEntry, a2);
-    v1020 = *(__int64*)((char*)(self));
+    pitem = *(__int64*)((char*)(self));
     v1021 = (unsigned int)0;
-    if (requestInventoryItem == *(__int64*)((char*)(v1020))) {
+    if (requestInventoryItem == *(__int64*)((char*)(pitem))) {
         v1022 = *(__int64*)((char*)(self) + 8);
         v1023 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
         *(__int64*)((char*)((__int64)&lframe)) = v1022;
         v1025 = *(__int64*)((char*)(self) + 16);
         *(__int64*)((char*)((__int64)&lframe) + 16) = v1006;
         *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
-        requestInventoryItem2 = BGSInventoryInterface_RequestInventoryItem(v1023, v1006, v1020);
+        requestInventoryItem2 = BGSInventoryInterface_RequestInventoryItem(v1023, v1006, pitem);
         if (requestInventoryItem2 != (__int64)0) {
             v1039 = (__int64)&v_lh0;
             v1040 = (__int64)&lframe + (__int64)24;
@@ -1844,8 +1844,8 @@ int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __in
             BGSInventoryItem_ForEachStack_lambda_6847ba7c(requestInventoryItem2, v1040);
         }
     }
-    v1057 = *(__int64*)((char*)(self) + 16);
-    v1060 = (unsigned char)(*(unsigned char*)((char*)(v1057)) == (unsigned char)(v1021));
+    foundRealStack = *(__int64*)((char*)(self) + 16);
+    v1060 = (unsigned char)(*(unsigned char*)((char*)(foundRealStack)) == (unsigned char)(v1021));
     v_w_rsp = (__int64)&v_l8;
     return (int)(v1060);
 }

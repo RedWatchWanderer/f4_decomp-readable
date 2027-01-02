@@ -6118,9 +6118,9 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
     unsigned int formFlags;
 
     __int64 v1025;
-    __int64 v1026;
+    __int64 acRank;
 
-    __int64 v1029;
+    __int64 bfound;
     unsigned int v1032;
     {
     unsigned char t5;
@@ -6128,7 +6128,7 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
     pmod = BGSObjectInstanceExtra_GetModFromID((int)(arData->uiObjectID));
 
         if (pmod != (__int64)0) {
-          __int64 v1028;
+          __int64 bfound2;
             v1021 = self->arFunctor;
             if (arData->bDisabled == (unsigned char)0) {
                 if (*(unsigned char*)((char*)(v1021->abIgnoreCollections)) != (unsigned char)0) {
@@ -6146,14 +6146,14 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
                 v1025 = t1;
               }
                 if (reinterpret_cast<__int64>(pmod) == *(__int64*)((char*)(v1025))) {
-                    v1026 = *(__int64*)((char*)(v1025) + 8);
-                    if (*(unsigned char*)((char*)(v1026)) == (unsigned char)(arData->ucRank)) {
-                        v1028 = (*(__int64*)((char*)(v1025) + 16));
-                        *(unsigned char*)((char*)(v1028)) = (unsigned char)(v1007);
+                    acRank = *(__int64*)((char*)(v1025) + 8);
+                    if (*(unsigned char*)((char*)(acRank)) == (unsigned char)(arData->ucRank)) {
+                        bfound2 = (*(__int64*)((char*)(v1025) + 16));
+                        *(unsigned char*)((char*)(bfound2)) = (unsigned char)(v1007);
                     }
                 }
-                v1029 = *(__int64*)((char*)(v1025) + 16);
-                v1007 = (unsigned char)(*(unsigned char*)((char*)(v1029)) == (unsigned char)(0));
+                bfound = *(__int64*)((char*)(v1025) + 16);
+                v1007 = (unsigned char)(*(unsigned char*)((char*)(bfound)) == (unsigned char)(0));
             }
         }
     } while (0);

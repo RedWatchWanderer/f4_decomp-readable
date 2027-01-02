@@ -116,9 +116,9 @@ public:
 void NiBezFloatKey_LoadBinary(uint64_t self, NiStream* stream)
 {
     NiFloatKey_LoadBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0x8, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t istr = reinterpret_cast<uint64_t>(stream->m_pkIstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self + 0x8, 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(stream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->DoRead(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
@@ -181,9 +181,9 @@ public:
 void NiBezFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 {
     NiFloatKey_SaveBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(pkKey + 0x8, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(stream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(pkKey + 0x8, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->DoWrite(pkKey + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);

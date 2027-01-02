@@ -751,11 +751,11 @@ uint64_t BGSAssociationType_GetAssociationLabel(uint64_t, uint32_t, uint32_t);
 
 uint64_t BGSRelationship_GetParentAssociationLabel(BGSRelationship* self)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pNPC1);
-    if (value1 != 0) {
+    const uint64_t npc1 = reinterpret_cast<const uint64_t&>(self->pNPC1);
+    if (npc1 != 0) {
         const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->pAssocType);
         if (value2 != 0) {
-            const uint64_t callResult1 = TESActorBase_GetSex(value1);
+            const uint64_t callResult1 = TESActorBase_GetSex(npc1);
             const uint64_t value4 = reinterpret_cast<const uint64_t&>(self->pAssocType);
             return BGSAssociationType_GetAssociationLabel(value4, BGSAssociationType::PARENT, static_cast<uint32_t>(callResult1));
         }

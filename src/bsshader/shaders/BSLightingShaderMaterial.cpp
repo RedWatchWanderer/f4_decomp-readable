@@ -9474,9 +9474,9 @@ public:
 void BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStream* kStream)
 {
     BSLightingShaderMaterialBase_LoadBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0xd8, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t istr = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self + 0xd8, 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_55*>(value6)->DoRead(self + 0xdc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
@@ -9487,9 +9487,9 @@ void BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStre
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_97*>(value14)->DoRead(self + 0xe4, 4);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
     if (!(kStream->m_BSStreamHeader.uiVersion <= 0x4a)) {
-        const uint64_t value19 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-        const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->DoRead(self + 0xe8, 4);
-        *reinterpret_cast<uint64_t*>(value19 + 0x8) = (*reinterpret_cast<const uint64_t*>(value19 + 0x8) + callResult6);
+        const uint64_t istr2 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
+        const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(istr2)->DoRead(self + 0xe8, 4);
+        *reinterpret_cast<uint64_t*>(istr2 + 0x8) = (*reinterpret_cast<const uint64_t*>(istr2 + 0x8) + callResult6);
         return;
     }
     reinterpret_cast<uint32_t&>(reinterpret_cast<BSLightingShaderMaterialMultiLayerParallax*>(self)->fEnvmapScale) = 0;

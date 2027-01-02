@@ -260,14 +260,14 @@ void hkMemorySnapshot_clear(__int64 self)
     __int64 v1002;
     unsigned int v1028;
     __int64 v1029;
-    __int64 v1030;
-    __int64 v1031;
+    __int64 providers;
+    __int64 mem;
     __int64 v1032;
-    unsigned int v1033;
+    unsigned int capacityAndFlags;
     ;
     __int64 v1035;
     unsigned int providersCapacityAndFlags;
-    __int64 v1054;
+    __int64 mem2;
     __int64 v1056;
     __int64 v1057;
     unsigned int v1059;
@@ -288,15 +288,15 @@ void hkMemorySnapshot_clear(__int64 self)
     if (*(int*)((char*)(self) + 32) > (int)((unsigned int)(v1009))) {
         v1029 = v1009;
         do {
-            v1030 = *(__int64*)((char*)(self) + 24);
-            v1031 = *(__int64*)((char*)(self));
-            v1032 = v1030 + v1029;
-            v1033 = (unsigned int)(*(int*)((char*)(v1032) + 44));
+            providers = *(__int64*)((char*)(self) + 24);
+            mem = *(__int64*)((char*)(self));
+            v1032 = providers + v1029;
+            capacityAndFlags = (unsigned int)(*(int*)((char*)(v1032) + 44));
             *(int*)((char*)(v1032) + 40) = (int)((unsigned int)(v1009));
-            if ((int)(v1033) >= 0) {
-                __assume(v1031 != 0);
+            if ((int)(capacityAndFlags) >= 0) {
+                __assume(mem != 0);
                 v1035 = *(__int64*)((char*)(v1032) + 32);
-                ((hkMemoryAllocator*)(v1031))->bufFree(v1035, (int)((v1033 & (unsigned int)1073741823) * 4));
+                ((hkMemoryAllocator*)(mem))->bufFree(v1035, (int)((capacityAndFlags & (unsigned int)1073741823) * 4));
             }
             v1028 = v1028 + (unsigned int)1;
             *(__int64*)((char*)(v1032) + 32) = v1009;
@@ -305,13 +305,13 @@ void hkMemorySnapshot_clear(__int64 self)
         } while ((int)(v1028) < *(int*)((char*)(self) + 32));
     }
     providersCapacityAndFlags = (unsigned int)(*(int*)((char*)(self) + 36));
-    v1054 = *(__int64*)((char*)(self));
+    mem2 = *(__int64*)((char*)(self));
     *(int*)((char*)(self) + 32) = (int)((unsigned int)(v1009));
     if ((int)(providersCapacityAndFlags) >= 0) {
         v1057 = *(__int64*)((char*)(self) + 24);
-        v1056 = ((VolAt___int64*)((char*)(v1054)))->v;
+        v1056 = ((VolAt___int64*)((char*)(mem2)))->v;
         v1059 = (providersCapacityAndFlags & (unsigned int)1073741823) * (unsigned int)3;
-        (*(void(**)(__int64, __int64, int))((char*)(v1056) + 32))(v1054, v1057, (int)(v1059 << (unsigned char)4));
+        (*(void(**)(__int64, __int64, int))((char*)(v1056) + 32))(mem2, v1057, (int)(v1059 << (unsigned char)4));
     }
     ((int*)((char*)(self) + 36))[0] = (-2147483647 - 1);
     *(__int64*)((char*)(self) + 24) = v1009;

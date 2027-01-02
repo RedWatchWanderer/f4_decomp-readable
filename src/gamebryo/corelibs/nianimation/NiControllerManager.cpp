@@ -644,13 +644,13 @@ void NiControllerManager::RemoveSequence(const BSFixedString& kName, NiPointer_N
 	NiControllerManager_RemoveSequence_NiPointer(this, hv0, aspControllerSequence);
 	return;
 	}
-	NiControllerSequence* v0 = aspControllerSequence->m_pObject;
-	if (v0)
+	NiControllerSequence* controllerSequence = aspControllerSequence->m_pObject;
+	if (controllerSequence)
 	{
 	aspControllerSequence->m_pObject = 0;
-	if (!_InterlockedDecrement(&v0->m_uiRefCount))
+	if (!_InterlockedDecrement(&controllerSequence->m_uiRefCount))
 	{
-	v0->DeleteThis();
+	controllerSequence->DeleteThis();
 	}
 	}
 }
@@ -3662,7 +3662,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 v1015;
     unsigned int ui;
     __int64 v1017;
-    __int64 v1018;
+    __int64 controllerSequence;
     unsigned char v1019;
     __int64 allocate;
     unsigned int v1052;
@@ -3676,7 +3676,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 v1118;
     __int64 v1120;
     unsigned int v1121;
-    __int64 v1122;
+    __int64 controllerSequence2;
     __int64 v1137;
     unsigned int v1152;
     __int64 v1154;
@@ -3703,13 +3703,13 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     if (tempBlendSeqsUsed != (unsigned int)0) {
         v1017 = reinterpret_cast<__int64&>(reinterpret_cast<fields::NiControllerManager *>(self)->m_kTempBlendSeqs_m_pBase);
         LocalL:;
-        v1018 = *(__int64*)((char*)(v1017));
-        if (*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {
+        controllerSequence = *(__int64*)((char*)(v1017));
+        if (*(int*)((char*)(controllerSequence) + 104) != (int)((unsigned int)(v1015))) {
             ui = ui + (unsigned int)1;
             v1017 = v1017 + (__int64)8;
             if (ui < tempBlendSeqsUsed) goto LocalL;
         } else {
-            v1015 = v1018;
+            v1015 = controllerSequence;
         }
     }
     v1019 = (unsigned char)0;
@@ -3751,18 +3751,18 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
         v1120 = v1118 + t32;
         v1121 = (unsigned int)(v1117) + (unsigned int)1;
         *(int*)((char*)(v1100) + 12) = (int)(v1121);
-        v1122 = *(__int64*)((char*)(v1120));
-        if (v1122 != v1015) {
+        controllerSequence2 = *(__int64*)((char*)(v1120));
+        if (controllerSequence2 != v1015) {
             if (v1015 != (__int64)0) {
                 t35 = (__int64)&*(int*)((char*)(v1015) + 8);
                 t37 = (int)_InterlockedIncrement((long*)(t35));
             }
             *(__int64*)((char*)(v1120)) = v1015;
-            if (v1122 != (__int64)0) {
-                t39 = (__int64)&*(int*)((char*)(v1122) + 8);
+            if (controllerSequence2 != (__int64)0) {
+                t39 = (__int64)&*(int*)((char*)(controllerSequence2) + 8);
                 t41 = (int)_InterlockedDecrement((long*)(t39));
                 if (t41 == 0) {
-                    ((NiRefObject*)(v1122))->DeleteThis(v1120);
+                    ((NiRefObject*)(controllerSequence2))->DeleteThis(v1120);
                 }
             }
         }

@@ -1074,12 +1074,12 @@ public:
 uint8_t SummonPlacementEffect_Init(uint64_t self)
 {
     SummonPlacementEffect* pSummonPlacementEffect = reinterpret_cast<SummonPlacementEffect*>(self);
-    const uint64_t value1 = pSummonPlacementEffect->pController;
-    if (value1 != 0) {
-        const float callResult1 = reinterpret_cast<ReferenceEffectController*>(value1)->GetElapsedTime();
-        const uint64_t value4 = pSummonPlacementEffect->pController;
+    const uint64_t controller = pSummonPlacementEffect->pController;
+    if (controller != 0) {
+        const float callResult1 = reinterpret_cast<ReferenceEffectController*>(controller)->GetElapsedTime();
+        const uint64_t controller2 = pSummonPlacementEffect->pController;
         pSummonPlacementEffect->fAge = callResult1;
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value4)->GetEffectPersists();
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(controller2)->GetEffectPersists();
         pSummonPlacementEffect->bFinished = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x68);
         if (value9 != 0) {

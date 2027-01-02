@@ -13756,18 +13756,18 @@ uint64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex(
 
 uint64_t * hkGeometryProcessing_PoolAllocator_allocateItem_hkgpMeshBase_Vertex(int64_t *self)
 {
-  uint64_t *value1;
+  uint64_t *free;
   int64_t value2 = *self;
 
   if ((value2 == 0) || (*(int64_t *)(value2 + 0xe00) == 0)) {
     value2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
   }
   if (value2 != 0) {
-    value1 = *(uint64_t **)(value2 + 0xe00);
-    *(uint64_t *)(value2 + 0xe00) = *value1;
-    value1[0xc] = value2;
+    free = *(uint64_t **)(value2 + 0xe00);
+    *(uint64_t *)(value2 + 0xe00) = *free;
+    free[0xc] = value2;
     ++*(int *)(value2 + 0xe18);
-    return value1;
+    return free;
   }
   return (uint64_t *)0x0;
 }

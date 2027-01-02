@@ -3396,10 +3396,10 @@ unsigned int BSTArray_Add_CellVisibilityDataRecord(Object* apThis, CellVisibilit
 	if (v2)
 	{
 	v2->p0 = aValue->spVisData;
-	CellVisibilityData* v3 = aValue->spVisData;
-	if (v3)
+	CellVisibilityData* visData = aValue->spVisData;
+	if (visData)
 	{
-	_InterlockedIncrement(&v3->uiRefCount);
+	_InterlockedIncrement(&visData->uiRefCount);
 	}
 	v2->u8 = aValue->CellID;
 	}
@@ -3487,12 +3487,12 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 	if (v2)
 	{
 	v2->p0 = aValue->spObj;
-	NiAVObject* v3 = aValue->spObj;
-	if (v3)
+	NiAVObject* obj = aValue->spObj;
+	if (obj)
 	{
-	_InterlockedIncrement(&v3->m_uiRefCount);
+	_InterlockedIncrement(&obj->m_uiRefCount);
 	}
-	v2->p0 = v3;
+	v2->p0 = obj;
 	v2->u8 = aValue->bIsRemoval;
 	}
 	}

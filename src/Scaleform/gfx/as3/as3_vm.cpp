@@ -17342,11 +17342,11 @@ struct Multiname {
 uint64_t Scaleform_GFx_AS3_Multiname_ctor_AS3_All(Multiname* typed1, const Scaleform_GFx_AS3_Multiname* other)
 {
     typed1->Kind = other->Kind;
-    const uint64_t value41 = other->Obj;
-    typed1->Obj = value41;
-    if (value41 != 0) {
-        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value41 + 0x20);
-        reinterpret_cast<Scaleform::GFx::AS3::GASRefCountBase*>(value41)->RefCount = ((refCount + 1) & 0x8fbfffffu);
+    const uint64_t obj = other->Obj;
+    typed1->Obj = obj;
+    if (obj != 0) {
+        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(obj + 0x20);
+        reinterpret_cast<Scaleform::GFx::AS3::GASRefCountBase*>(obj)->RefCount = ((refCount + 1) & 0x8fbfffffu);
     }
     typed1->Name_Flags = other->Name_Flags;
     typed1->Name_Bonus = other->Name_Bonus;
@@ -18289,14 +18289,14 @@ void* Scaleform_GFx_AS3_ReadArgsMnObject_ctor(ReadArgsMnObject* apArg1, VMFile* 
     Scaleform_GFx_AS3_Multiname_ctor_VMFile(&apArg1->ArgMN, file, mn);
     Scaleform_GFx_AS3_StackReader_Read(apArg1, &apArg1->ArgMN);
     Object5* sub = (Object5*)apArg1->ArgObject;
-    ValueStack* value3 = apArg1->OpStack;
-    sub->m0 = value3->pCurrent->Flags;
-    sub->Bonus = value3->pCurrent->Bonus;
-    Value* current = value3->pCurrent;
+    ValueStack* opStack = apArg1->OpStack;
+    sub->m0 = opStack->pCurrent->Flags;
+    sub->Bonus = opStack->pCurrent->Bonus;
+    Value* current = opStack->pCurrent;
     sub->m10 = current->m10;
     sub->value_2 = current->value_2;
-    (*(__int64*)&value3->pCurrent) += -0x20;
-    Scaleform_GFx_AS3_StackReader_CheckObject(apArg1, sub, value3);
+    (*(__int64*)&opStack->pCurrent) += -0x20;
+    Scaleform_GFx_AS3_StackReader_CheckObject(apArg1, sub, opStack);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadArgsMnObject_ctor

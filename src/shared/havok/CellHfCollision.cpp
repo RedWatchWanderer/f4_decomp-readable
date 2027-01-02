@@ -383,19 +383,19 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
     const uint64_t value61 = reinterpret_cast<bhkNPCollisionObject*>(pcolObj)->m_pkSceneObject;
     NiAVObject* pNiAVObject = reinterpret_cast<NiAVObject*>(value61);
     if (value61 != 0) {
-        const uint64_t value151 = pNiAVObject->m_spCollisionObject;
-        if (value151 != 0) {
+        const uint64_t collisionObject = pNiAVObject->m_spCollisionObject;
+        if (collisionObject != 0) {
             pNiAVObject->m_spCollisionObject = 0;
-            const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
+            const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(collisionObject + 0x8)->fetch_sub(1) - 1);
             if (atomicValue381 == 0) {
-                reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(collisionObject)->DeleteThis();
             }
         }
-        const uint64_t value501 = pNiAVObject->m_spCollisionObject;
-        if (value501 != 0) {
-            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
+        const uint64_t collisionObject2 = pNiAVObject->m_spCollisionObject;
+        if (collisionObject2 != 0) {
+            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(collisionObject2 + 0x10);
             if (value621 != value61) {
-                reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
+                reinterpret_cast<NiCollisionObject*>(collisionObject2)->SetSceneGraphObject(value61);
             }
         }
     }

@@ -186,8 +186,8 @@ void ReferenceInitialData_Initialize_CreatedReferenceInitialData(char* self, cha
     *reinterpret_cast<char**>((self + 0x20)) = value5;
     uint32_t value6 = *reinterpret_cast<uint32_t*>((apCreatedReferenceInitialData + 0x17));
     reinterpret_cast<uint32_t&>(pThis->Angle.z) = value6;
-    uint8_t value7 = pCreatedReferenceInitialData->cCreatedReferenceFlags;
-    pThis->cCreatedReferenceFlags = value7;
+    uint8_t createdReferenceFlags = pCreatedReferenceInitialData->cCreatedReferenceFlags;
+    pThis->cCreatedReferenceFlags = createdReferenceFlags;
 }
 }   // namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData
 

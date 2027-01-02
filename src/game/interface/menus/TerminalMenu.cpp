@@ -3291,13 +3291,13 @@ int TerminalMenu_lambda_4ef44d26_operator_call(Object* apArg1, ContainerObject* 
             value->spStackData->uiCount = ((unsigned int)value2 < 1 ? 1 : value2);
         }
         BGSInventoryItem* value3 = apArg1->ritem;
-        Object6* value4 = apArg1->arFunctor;
+        Object6* functor = apArg1->arFunctor;
         int value7 = 1;
         if (value3->pObject != 0 && value3->pObject->cFormType == 0x32)
         {
             if ((BGSInventoryItem_IsQuestObject(value3, 0)) != 0)
             {
-                value4->__this->bAutoEjectHolotapeOnExit = 1;
+                functor->__this->bAutoEjectHolotapeOnExit = 1;
                 value7 = 0;
             }
         }
@@ -3336,8 +3336,8 @@ void TerminalMenu_lambda_8a3e806b_operator_call(char*, char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void TerminalMenu_lambda_9adff059_operator_call(char* self, char* arData)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
-    uint8_t value3 = *value1;
+    char* abWarn = *reinterpret_cast<char**>((self + 0x10));
+    uint8_t value3 = *abWarn;
     char* reference = ExtraLinkedRef_GetReferenceFromData(*reinterpret_cast<char**>((self + 0x8)), arData, value3);
     TerminalMenu_lambda_8a3e806b_operator_call(*reinterpret_cast<char**>(self), *reinterpret_cast<char**>(arData), reference);
 }

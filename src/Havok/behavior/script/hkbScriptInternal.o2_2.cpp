@@ -79,10 +79,10 @@ struct Object3
 int hkbInternal_hks_debug_getregistry(lua_State* s)
 {
     HksGlobal* value = s->m_global;
-    Object3* value2 = s->m_apistack_top;
+    Object3* top = s->m_apistack_top;
     s->m_apistack_top->m0 = s->m_global->m1c8;
-    value2->v = value->m_registry_v;
-    s->m_apistack_top = (Object3*)&value2->m10;
+    top->v = value->m_registry_v;
+    s->m_apistack_top = (Object3*)&top->m10;
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_debug_getregistry
@@ -19539,31 +19539,31 @@ unsigned char hkbInternal_hks_Visitor_Node_contains(__int64, __int64);
 void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StructProto(__int64 obj, __int64 value)
 {
     __int64 ptr;
-    __int64 value3;
-    __int64 value4;
+    __int64 obj2;
+    __int64 left;
     unsigned char flag;
-    __int64 value5;
+    __int64 right;
     ((Visitor*)obj)->target((__int64)&value);
     __int64 value2 = value;
     if (value2 != 0) {
         ptr = reinterpret_cast<hkbInternal::hks::Visitor*>(obj)->visited;
         if (ptr != 0) {
-            value3 = *(__int64*)ptr;
-            if ((unsigned __int64)value2 < (unsigned __int64)value3) {
-                value4 = *(__int64*)(ptr + 8);
-                if (value4 != 0) {
-                    flag = hkbInternal_hks_Visitor_Node_contains(value4, value2);
+            obj2 = *(__int64*)ptr;
+            if ((unsigned __int64)value2 < (unsigned __int64)obj2) {
+                left = *(__int64*)(ptr + 8);
+                if (left != 0) {
+                    flag = hkbInternal_hks_Visitor_Node_contains(left, value2);
                     goto done;
                 }
             }
-            if ((unsigned __int64)value2 > (unsigned __int64)value3) {
-                value5 = *(__int64*)(ptr + 0x10);
-                if (value5 != 0) {
-                    flag = hkbInternal_hks_Visitor_Node_contains(value5, value2);
+            if ((unsigned __int64)value2 > (unsigned __int64)obj2) {
+                right = *(__int64*)(ptr + 0x10);
+                if (right != 0) {
+                    flag = hkbInternal_hks_Visitor_Node_contains(right, value2);
                     goto done;
                 }
             }
-            flag = value2 == value3;
+            flag = value2 == obj2;
             done:
             if (flag != 0) return;
         }

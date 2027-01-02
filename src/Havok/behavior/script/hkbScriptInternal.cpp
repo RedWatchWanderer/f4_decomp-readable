@@ -20881,21 +20881,21 @@ uint64_t hkbInternal_hks_Breakpoint_containedInMethod(Breakpoint* self,layout::h
   int *value4;
   uint32_t index;
 
-  layout::Method_DebugInfo* value2 = method->m_debug;
+  layout::Method_DebugInfo* debug = method->m_debug;
   int line = self->m_line;
-  if (value2 != 0) {
-    sameFileAs = (char)hkbInternal_hks_Breakpoint_SameFileAs((uint64_t)(self), (uint64_t)(&value2->source->m_data[0]));
+  if (debug != 0) {
+    sameFileAs = (char)hkbInternal_hks_Breakpoint_SameFileAs((uint64_t)(self), (uint64_t)(&debug->source->m_data[0]));
     if (sameFileAs != '\0') {
       index = 0;
-      if (value2->lineInfo.size != 0) {
-        value4 = reinterpret_cast<int*>(value2->lineInfo.data);
+      if (debug->lineInfo.size != 0) {
+        value4 = reinterpret_cast<int*>(debug->lineInfo.data);
         do {
           if (*value4 == line) {
             return 1;
           }
           ++index;
           ++value4;
-        } while (index < value2->lineInfo.size);
+        } while (index < debug->lineInfo.size);
       }
     }
   }

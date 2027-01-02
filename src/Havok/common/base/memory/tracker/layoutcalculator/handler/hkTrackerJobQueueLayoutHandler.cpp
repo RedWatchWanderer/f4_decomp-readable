@@ -84,7 +84,7 @@ extern void hkTrackerLayoutCalculator_getReferencesRecursive(uint64_t, uint64_t,
 
 void hkTrackerJobQueueDynamicDataLayoutHandler_getReferences(uint64_t self,uint64_t curBlock,int64_t curData,uint64_t curType, int64_t layoutCalc,uint64_t newBlocks)
 {
-  int64_t value2;
+  int64_t members;
   uint32_t *value3;
   int strCmp;
   uint32_t *value6;
@@ -98,19 +98,19 @@ void hkTrackerJobQueueDynamicDataLayoutHandler_getReferences(uint64_t self,uint6
     index2 = 0;
     do {
       value6 = (uint32_t *)hkTrackerTypeTreeCache_newNode(typeCache_m_pntr, (uint64_t)(0x13));
-      value2 = pHkTrackerTypeLayout->m_members_m_data;
-      value3 = *(uint32_t **)(value2 + index2);
+      members = pHkTrackerTypeLayout->m_members_m_data;
+      value3 = *(uint32_t **)(members + index2);
       *value6 = *value3;
       *(uint64_t *)(value6 + 2) = *(uint64_t *)(value3 + 2);
       *(uint64_t *)(value6 + 4) = *(uint64_t *)(value3 + 4);
       value6[6] = value3[6];
       *(uint64_t *)(value6 + 8) = *(uint64_t *)(value3 + 8);
       *(uint64_t *)(value6 + 10) = *(uint64_t *)(value3 + 10);
-      strCmp = (int)hkString_strCmp(*(uint64_t *)(value2 + 0x10 + index2), (uint64_t)("m_jobQueue"));
+      strCmp = (int)hkString_strCmp(*(uint64_t *)(members + 0x10 + index2), (uint64_t)("m_jobQueue"));
       if (strCmp == 0) {
         value6[6] = 0x14;
       }
-      hkTrackerLayoutCalculator_getReferencesRecursive((uint64_t)(layoutCalc), curBlock, (uint64_t)*(uint16_t *)(value2 + 8 + index2) + curData, (uint64_t)(value6), newBlocks);
+      hkTrackerLayoutCalculator_getReferencesRecursive((uint64_t)(layoutCalc), curBlock, (uint64_t)*(uint16_t *)(members + 8 + index2) + curData, (uint64_t)(value6), newBlocks);
       ++index;
       index2 += 0x20;
     } while (index < pHkTrackerTypeLayout->m_members_m_size);

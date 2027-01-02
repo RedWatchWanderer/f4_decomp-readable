@@ -2199,7 +2199,7 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
     __int64 v1004;
     __int64 v1008;
     unsigned char releaseEntryAction;
-    unsigned int v1022;
+    unsigned int step;
     unsigned int v1024;
     __int64 v1025;
     __int64 v1026;
@@ -2216,8 +2216,8 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
         v1008 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ScaleformFile;
         releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1004);
         if (releaseEntryAction != (unsigned char)0) {
-            v1022 = (unsigned int)(*(int*)((char*)(v1008) + 2480));
-            v1024 = v1022 + (unsigned int)1;
+            step = (unsigned int)(*(int*)((char*)(v1008) + 2480));
+            v1024 = step + (unsigned int)1;
             v1025 = v1024 & (unsigned int)1;
             t4 = v1025 << 1;
             v1026 = v1025 + t4;

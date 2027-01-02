@@ -1162,7 +1162,7 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
     __int64 pParentCell2;
     __int64 value7;
     unsigned int spawnDebrisAtDebrisNodes;
-    unsigned int value9;
+    unsigned int kChildrenSize;
     if (apRoot == 0) {
         return 0;
     }
@@ -1188,10 +1188,10 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
             do {
                 value7 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x128) + (__int64)(unsigned int)value5 * 8);
                 spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, apDebris, (unsigned int)aiStageIndex, apRef, (unsigned int)aiNumParticles);
-                value9 = pNiNode->m_kChildren_m_usSize;
+                kChildrenSize = pNiNode->m_kChildren_m_usSize;
                 value5 = (unsigned int)value5 + 1;
                 uinumDebris += spawnDebrisAtDebrisNodes;
-            } while ((unsigned int)value5 < value9);
+            } while ((unsigned int)value5 < kChildrenSize);
         }
     }
     return uinumDebris;

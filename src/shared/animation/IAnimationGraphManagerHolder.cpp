@@ -3650,9 +3650,9 @@ uint32_t BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount
     char* result1 = BSTObjectArena_Reserve_BShkbAnimationGraph();
     if (result1 != 0) {
         *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(arElem->pPtr);
-        BShkbAnimationGraph* value3 = arElem->pPtr;
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->uiRefCount));
+        BShkbAnimationGraph* bShkbAnimationGraph = arElem->pPtr;
+        if (bShkbAnimationGraph != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&bShkbAnimationGraph->uiRefCount));
         }
     }
     return self->Size - 1;

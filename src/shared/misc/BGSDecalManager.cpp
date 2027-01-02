@@ -909,7 +909,7 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
     __int64 v1119;
     unsigned int decalNodeSize;
     __int64 v1121;
-    __int64 v1122;
+    __int64 decalNode;
     {
       char v_lh1;
       char v_lh0;
@@ -963,12 +963,12 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
               if (decalNodeSize != (unsigned int)0) {
                   v1121 = decalNodeSize;
                   do {
-                      v1122 = *(__int64*)((char*)(v1119));
-                      if (v1122 != (__int64)0) {
-                          t29 = (__int64)&*(int*)((char*)(v1122) + 8);
+                      decalNode = *(__int64*)((char*)(v1119));
+                      if (decalNode != (__int64)0) {
+                          t29 = (__int64)&*(int*)((char*)(decalNode) + 8);
                           t31 = (int)_InterlockedDecrement((long*)(t29));
                           if (t31 == 0) {
-                              ((NiRefObject*)(v1122))->DeleteThis();
+                              ((NiRefObject*)(decalNode))->DeleteThis();
                           }
                       }
                       v1119 = v1119 + (__int64)8;

@@ -5844,12 +5844,12 @@ uint64_t Scaleform_GFx_FontResource_dtor(uint64_t self)
     }
     const uint64_t oldKeyDataHandle = pThis->FontKey_hKeyData;
     const uint64_t callResult1 = reinterpret_cast<KeyInterface*>(keyInterface)->Release(oldKeyDataHandle);
-    const uint64_t value6 = pThis->pFont;
-    if (value6 == 0) {
+    const uint64_t font = pThis->pFont;
+    if (font == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
         return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     }
-    Scaleform_RefCountImpl_Release(value6);
+    Scaleform_RefCountImpl_Release(font);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
 }

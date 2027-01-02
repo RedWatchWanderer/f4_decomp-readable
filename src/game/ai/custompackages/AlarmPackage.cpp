@@ -998,7 +998,7 @@ void AlarmPackage::Copy(TESForm * apCopy)
     uint8_t * a1 = (uint8_t *)apCopy;
     int64_t *v1;
     uint8_t *this_00;
-    uint64_t v2;
+    uint64_t crimesItem;
     uint64_t *v4;
     uint64_t *v5;
 
@@ -1021,9 +1021,9 @@ void AlarmPackage::Copy(TESForm * apCopy)
             if (*(int64_t *)(self + 200) != 0) {
                 v4 = (uint64_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false))));
                 if (v4 != nullptr) {
-                    v2 = *(uint64_t *)(self + 200);
+                    crimesItem = *(uint64_t *)(self + 200);
                     v4[1] = 0;
-                    *v4 = v2;
+                    *v4 = crimesItem;
                     v5 = v4;
                 }
                 else {

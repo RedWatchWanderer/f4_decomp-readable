@@ -84,11 +84,11 @@ Object2* bnet_VCCS_Catalog_ListItemsResult_operator_assign(Object2* apArg1, Obje
     apArg2->m_itemArray_m_deleter = value;
     void* value3 = apArg1->m_itemArray_m_ptr;
     apArg1->m_itemArray_m_ptr = value2;
-    void* value4 = apArg2->m_itemArray_m_deleter;
+    void* deleter = apArg2->m_itemArray_m_deleter;
     apArg2->m_itemArray_m_ptr = value3;
-    if (value4 != 0)
+    if (deleter != 0)
     {
-        ((void (*)(void*, Object*, void*))value4)(value3, apArg2, value);
+        ((void (*)(void*, Object*, void*))deleter)(value3, apArg2, value);
     }
     (&apArg2->m_itemArray_m_ptr)[0] = 0;
     apArg1->m_pageInfo_m_startRow = apArg2->m10;

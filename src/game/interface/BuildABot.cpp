@@ -5210,7 +5210,7 @@ int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMo
     __int64 v1026;
     unsigned int v1027;
 
-    __int64 v1029;
+    __int64 found;
     unsigned int v1032;
     {
     unsigned char t5;
@@ -5218,7 +5218,7 @@ int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMo
     modFromID = BGSObjectInstanceExtra_GetModFromID((int)(arData->uiObjectID));
 
         if (modFromID != (__int64)0) {
-          __int64 v1028;
+          __int64 found2;
             v1021 = self->arFunctor;
             if (arData->bDisabled == (unsigned char)0) {
                 if (*(unsigned char*)((char*)(v1021->abIgnoreCollections)) != (unsigned char)0) {
@@ -5239,12 +5239,12 @@ int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMo
                     v1026 = *(__int64*)((char*)(v1025) + 8);
                     v1027 = (unsigned int)(*(unsigned char*)((char*)(v1026)));
                     if (arData->ucIndex == (unsigned char)(v1027)) {
-                        v1028 = (*(__int64*)((char*)(v1025) + 16));
-                        *(unsigned char*)((char*)(v1028)) = (unsigned char)(v1007);
+                        found2 = (*(__int64*)((char*)(v1025) + 16));
+                        *(unsigned char*)((char*)(found2)) = (unsigned char)(v1007);
                     }
                 }
-                v1029 = *(__int64*)((char*)(v1025) + 16);
-                v1007 = (unsigned char)(*(unsigned char*)((char*)(v1029)) == (unsigned char)(0));
+                found = *(__int64*)((char*)(v1025) + 16);
+                v1007 = (unsigned char)(*(unsigned char*)((char*)(found)) == (unsigned char)(0));
             }
         }
     } while (0);

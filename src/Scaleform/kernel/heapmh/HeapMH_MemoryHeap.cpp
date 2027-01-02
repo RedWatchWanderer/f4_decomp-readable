@@ -399,7 +399,7 @@ void Scaleform_HeapMH_AllocEngineMH_Free_PageMH(void*, Scaleform_HeapMH_PageMH*,
 
 void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
 {
-    Scaleform_MemoryHeapMH* value2;
+    Scaleform_MemoryHeapMH* heap;
     Object3* value8;
     Object4* grEq;
     Object5* sub;
@@ -411,18 +411,18 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
     Scaleform_HeapMH_PageMH* result = Scaleform_HeapMH_RootMH_ResolveAddress((uintptr_t)Scaleform_HeapMH_GlobalRootMH, ptr);
     if (result != 0)
     {
-        value2 = result->pHeap;
-        if (value2->UseLocks != 0)
+        heap = result->pHeap;
+        if (heap->UseLocks != 0)
         {
-            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value2->m98);
-            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(value2->pEngine, result, ptr, 0);
-            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value2->m98);
+            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&heap->m98);
+            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(heap->pEngine, result, ptr, 0);
+            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&heap->m98);
         }
         else
         {
-            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(value2->pEngine, result, ptr, 0);
+            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(heap->pEngine, result, ptr, 0);
         }
-        value24 = value2;
+        value24 = heap;
     }
     else
     {

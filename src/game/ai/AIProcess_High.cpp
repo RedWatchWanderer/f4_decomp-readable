@@ -6000,17 +6000,17 @@ void BGSDynamicPersistenceManager_DemoteReference(__int64, __int64, __int64, int
 
 void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 value2)
 {
-    __int64 ptr2;
+    __int64 retrieveTarget;
     __int64 ptr3;
     __int64 ptr4;
     __int64 highProcess;
     __int64 value3;
-    __int64 ptr6;
+    __int64 retrieveTarget2;
     __int64 ptr = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
     if (ptr != 0) {
-        ptr2 = *(__int64*)(ptr + 0x560);
-        if (ptr2 != 0) {
-            ptr3 = ((VObject*)ptr2)->IsReference();
+        retrieveTarget = *(__int64*)(ptr + 0x560);
+        if (retrieveTarget != 0) {
+            ptr3 = ((VObject*)retrieveTarget)->IsReference();
             if (ptr3 != 0) {
                 ExtraDataList_SetExtraFlag(*(__int64*)(ptr3 + 0x100), (unsigned int)(0 + 2), 0);
                 BGSDynamicPersistenceManager_DemoteReference(*(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, ptr3, value2, 0);
@@ -6022,8 +6022,8 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
             if (((VObject2*)ptr4)->IsReference() != 0) {
                 highProcess = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
                 value3 = *(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
-                ptr6 = *(__int64*)(highProcess + 0x560);
-                BGSDynamicPersistenceManager_PromoteReference(value3, ((VObject3*)ptr6)->IsReference(), value2);
+                retrieveTarget2 = *(__int64*)(highProcess + 0x560);
+                BGSDynamicPersistenceManager_PromoteReference(value3, ((VObject3*)retrieveTarget2)->IsReference(), value2);
             }
         }
     }
@@ -8800,9 +8800,9 @@ extern float fDetectionActionTimer_uValue_str;
 
 void AIProcess_SetDetectionModifier(uint64_t self, float afvalue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value1 != 0) {
-        reinterpret_cast<HighProcessData*>(value1)->fDetectionModifierTimer = fDetectionActionTimer_uValue_str;
+    const uint64_t high = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (high != 0) {
+        reinterpret_cast<HighProcessData*>(high)->fDetectionModifierTimer = fDetectionActionTimer_uValue_str;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         reinterpret_cast<HighProcessData*>(value4)->fDetectionModifier = afvalue;
     }
@@ -18448,28 +18448,28 @@ struct ActorMovementData
 void AIProcess_SetMovementOutputData(layout::AIProcess* self, uint64_t arOutputData)
 {
     ActorMovementData* pActorMovementData = reinterpret_cast<ActorMovementData*>(arOutputData);
-    layout::HighProcessData* value1 = reinterpret_cast<layout::HighProcessData*>(self->pHigh);
-    if (value1 == 0) {
+    layout::HighProcessData* high = reinterpret_cast<layout::HighProcessData*>(self->pHigh);
+    if (high == 0) {
         return;
     }
     const __m128 value2 = _mm_load_ps(reinterpret_cast<const float*>(arOutputData));
-    _mm_store_ps(reinterpret_cast<float*>(reinterpret_cast<uint64_t>(value1) + 0x120), value2);
+    _mm_store_ps(reinterpret_cast<float*>(reinterpret_cast<uint64_t>(high) + 0x120), value2);
     const __m128 value4 = _mm_load_ps(reinterpret_cast<const float*>(arOutputData + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(reinterpret_cast<uint64_t>(value1) + 0x130), value4);
+    _mm_store_ps(reinterpret_cast<float*>(reinterpret_cast<uint64_t>(high) + 0x130), value4);
     const uint32_t movementSpeed = pActorMovementData->HandlerData_fMovementSpeed;
-    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.HandlerData.fMovementSpeed) = movementSpeed;
+    *reinterpret_cast<uint32_t*>(&high->MovementOutput.HandlerData.fMovementSpeed) = movementSpeed;
     const uint32_t value8 = pActorMovementData->TweenerData_Velocity_x;
-    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.Velocity.x) = value8;
+    *reinterpret_cast<uint32_t*>(&high->MovementOutput.TweenerData.Velocity.x) = value8;
     const uint32_t value10 = pActorMovementData->TweenerData_Velocity_y;
-    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.Velocity.y) = value10;
+    *reinterpret_cast<uint32_t*>(&high->MovementOutput.TweenerData.Velocity.y) = value10;
     const uint32_t value12 = pActorMovementData->TweenerData_Velocity_z;
-    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.Velocity.z) = value12;
+    *reinterpret_cast<uint32_t*>(&high->MovementOutput.TweenerData.Velocity.z) = value12;
     const uint32_t value14 = pActorMovementData->TweenerData_RotationSpeed_x;
-    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.RotationSpeed.x) = value14;
+    *reinterpret_cast<uint32_t*>(&high->MovementOutput.TweenerData.RotationSpeed.x) = value14;
     const uint32_t value16 = pActorMovementData->TweenerData_RotationSpeed_y;
-    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.RotationSpeed.y) = value16;
+    *reinterpret_cast<uint32_t*>(&high->MovementOutput.TweenerData.RotationSpeed.y) = value16;
     const uint32_t value18 = pActorMovementData->TweenerData_RotationSpeed_z;
-    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.RotationSpeed.z) = value18;
+    *reinterpret_cast<uint32_t*>(&high->MovementOutput.TweenerData.RotationSpeed.z) = value18;
 }
 
 // @f4 0x140e49400  game/ai/AIProcess_High.cpp:17467
@@ -18954,11 +18954,11 @@ uint64_t BGSAnimationSystemUtils_ReleaseSubGraph(uint64_t, uint64_t, uint8_t);
 void AIProcess_SetDefaultSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNewDefaultSubgraphHandle, uint64_t arNewDefaultSubgraphID)
 {
     fields::AIProcess* pThis = reinterpret_cast<fields::AIProcess*>(self);
-    const uint64_t value181 = reinterpret_cast<const uint64_t&>(pThis->pMiddleHigh);
-    if (value181 == 0) {
+    const uint64_t middleHigh = reinterpret_cast<const uint64_t&>(pThis->pMiddleHigh);
+    if (middleHigh == 0) {
         return;
     } else {
-        const uint64_t subGraphHandleBuffer = reinterpret_cast<MiddleHighProcessData*>(value181)->SubGraphHandleA_pBuffer;
+        const uint64_t subGraphHandleBuffer = reinterpret_cast<MiddleHighProcessData*>(middleHigh)->SubGraphHandleA_pBuffer;
         const uint32_t value431 = *reinterpret_cast<const uint32_t*>(subGraphHandleBuffer + 0x18);
         if (value431 != 0) {
             BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, subGraphHandleBuffer, 1);
@@ -19013,11 +19013,11 @@ uint64_t BGSAnimationSystemUtils_ReleaseSubGraph(uint64_t, uint64_t, uint8_t);
 void AIProcess_SetWeaponSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNewWeaponSubgraphHandle, uint64_t arNewWeaponSubgraphID)
 {
     fields::AIProcess* pThis = reinterpret_cast<fields::AIProcess*>(self);
-    const uint64_t value181 = reinterpret_cast<const uint64_t&>(pThis->pMiddleHigh);
-    if (value181 == 0) {
+    const uint64_t middleHigh = reinterpret_cast<const uint64_t&>(pThis->pMiddleHigh);
+    if (middleHigh == 0) {
         return;
     } else {
-        const uint64_t value361 = reinterpret_cast<MiddleHighProcessData*>(value181)->SubGraphHandleA_pBuffer;
+        const uint64_t value361 = reinterpret_cast<MiddleHighProcessData*>(middleHigh)->SubGraphHandleA_pBuffer;
         const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361 + 0x58);
         if (value431 != 0) {
             BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (value361 + 0x40), 1);

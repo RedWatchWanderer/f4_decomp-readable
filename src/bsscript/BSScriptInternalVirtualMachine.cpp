@@ -2449,13 +2449,13 @@ void BSScript_Internal_FunctionMessage_dtor(FunctionMessage* apThis)
 	delete p102;
 	}
 	}
-	BSScript_Stack* v1 = apThis->pStack;
-	if (v1)
+	BSScript_Stack* stack = apThis->pStack;
+	if (stack)
 	{
-	if (!_InterlockedDecrement(&v1->uiRefCount))
+	if (!_InterlockedDecrement(&stack->uiRefCount))
 	{
-	BSScript_Stack_dtor(v1);
-	MemoryManager::Instance().Deallocate(v1, false);
+	BSScript_Stack_dtor(stack);
+	MemoryManager::Instance().Deallocate(stack, false);
 	}
 	}
 }
@@ -6735,16 +6735,16 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 	if (v2)
 	{
 	v2->p0 = aValue->pStack;
-	Stack* v3 = aValue->pStack;
-	if (v3)
+	Stack* stack = aValue->pStack;
+	if (stack)
 	{
-	_InterlockedIncrement(&v3->uiRefCount);
+	_InterlockedIncrement(&stack->uiRefCount);
 	}
 	v2->p8 = aValue->pFuncCallQuery;
-	IFuncCallQuery* v4 = aValue->pFuncCallQuery;
-	if (v4)
+	IFuncCallQuery* funcCallQuery = aValue->pFuncCallQuery;
+	if (funcCallQuery)
 	{
-	_InterlockedIncrement(&v4->uiRefCount);
+	_InterlockedIncrement(&funcCallQuery->uiRefCount);
 	}
 	}
 	}

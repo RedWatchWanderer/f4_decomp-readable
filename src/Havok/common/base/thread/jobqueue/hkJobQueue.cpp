@@ -424,13 +424,13 @@ extern void hkJobQueue_releaseOneWaitingThread(uint64_t, uint64_t);
 void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t self,int queueIndex,int64_t data)
 {
   int64_t value1;
-  short value2;
+  short numThreadsWaiting;
 
   if (queueIndex < ((fields::hkJobQueue *)self)->m_numQueueSemaphores) {
     value1 = data + (int64_t)queueIndex * 2;
-    value2 = *(short *)(value1 + 0x2a);
-    if (value2 != 0) {
-      *(short *)(value1 + 0x2a) = value2 - 1;
+    numThreadsWaiting = *(short *)(value1 + 0x2a);
+    if (numThreadsWaiting != 0) {
+      *(short *)(value1 + 0x2a) = numThreadsWaiting - 1;
       hkSemaphore_release_hkWin32Semaphore_2(*(uint64_t *)(self + 0xa0 + (int64_t)queueIndex * 8), (uint64_t)(1));
       return;
     }

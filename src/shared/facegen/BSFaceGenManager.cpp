@@ -796,8 +796,8 @@ uint64_t BSFaceGenManager_PendingCustomizationData_ctor(uint64_t self, uint64_t 
     *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(arRhs + 0x20);
     const uint8_t updateBodyTint = *reinterpret_cast<const uint8_t*>(arRhs + 0x28);
     *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(updateBodyTint));
-    const uint8_t value791 = *reinterpret_cast<const uint8_t*>(arRhs + 0x29);
-    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value791));
+    const uint8_t initialize = *reinterpret_cast<const uint8_t*>(arRhs + 0x29);
+    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(initialize));
     const uint8_t blocking = *reinterpret_cast<const uint8_t*>(arRhs + 0x2a);
     *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(blocking));
     *reinterpret_cast<uint64_t*>(self + 0x30) = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);

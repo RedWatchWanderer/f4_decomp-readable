@@ -732,15 +732,15 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
 int BGSAnimAudioStateManager_lambda_e7548c45_operator_call(lambda_e7548c45* self,int64_t *arEquippedItem)
 {
-  const lambda_d652fd56* value1;
+  const lambda_d652fd56* functor;
   uint64_t value2;
 
   arEquippedItem = (int64_t *)*arEquippedItem;
   if (reinterpret_cast<char&>(reinterpret_cast<TESForm*>(arEquippedItem)->cFormType) == *(char *)self->aeFormType) {
-    value1 = self->arFunctor->arFunctor;
-    value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(value1->arTag));
-    *(uint64_t *)value1->psound = value2;
-    return *(int64_t *)value1->psound == 0;
+    functor = self->arFunctor->arFunctor;
+    value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(functor->arTag));
+    *(uint64_t *)functor->psound = value2;
+    return *(int64_t *)functor->psound == 0;
   }
   return true;
 }

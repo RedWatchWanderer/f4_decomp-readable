@@ -6944,7 +6944,7 @@ int BSScript_Object_DecRef(void*);
 
 void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 appNode, __int64 arFunctor, bool abFreeMemory)
 {
-    unsigned int value2;
+    unsigned int usedEntries;
     __int64 ppcurr;
     __int64 ptr4;
     unsigned int uientry;
@@ -6953,11 +6953,11 @@ void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 appNode, __int64 arF
     __int64 ptr2 = appNode;
     __int64 ptr3 = pnode;
     if (pnode != 0) {
-        value2 = *(int*)(pnode + 0x68);
-        if (value2 != 0) {
+        usedEntries = *(int*)(pnode + 0x68);
+        if (usedEntries != 0) {
             ppcurr = pnode + 48;
             ptr4 = pnode - ppcurr;
-            uientry = value2;
+            uientry = usedEntries;
             do {
                 BSTBTreePolicy_ClearNode_BSScript(obj, ppcurr, arFunctor, abFreeMemory);
                 value3 = *(__int64*)(ptr4 + ppcurr);
@@ -19339,9 +19339,9 @@ char* BSTScatterTableEntry_ctor_ScriptNode(char* self, char* apNext, char* aKey,
 {
     BSFixedString_ctor_2(self, aKey);
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
-    char* value3 = *reinterpret_cast<char**>(aValue);
-    if (value3 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
+    char* scriptNode = *reinterpret_cast<char**>(aValue);
+    if (scriptNode != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(scriptNode));
     }
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;

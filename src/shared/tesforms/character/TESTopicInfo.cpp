@@ -1242,10 +1242,10 @@ void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* apOutGroupFORM, FORM
                             const uint32_t value771 = formEnumString_2_iFormString;
                             apOutGroupFORM->iFormID = 7;
                             apOutGroupFORM->form = value771;
-                            const uint32_t value921 = *reinterpret_cast<const uint32_t*>(pparenttopic + 0x14);
+                            const uint32_t formID = *reinterpret_cast<const uint32_t*>(pparenttopic + 0x14);
                             apOutGroupFORM->length = 0;
                             apOutGroupFORM->iVersionControl = 0;
-                            apOutGroupFORM->flags = value921;
+                            apOutGroupFORM->flags = formID;
                         }
                     }
                 } else {

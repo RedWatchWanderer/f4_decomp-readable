@@ -3230,7 +3230,7 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
 {
     NiAVObject* pNiAVObject = reinterpret_cast<NiAVObject*>(apObject);
     NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arDelta);
-    float v1004;
+    float translateX;
     float v1005;
     float v1006;
     float v1009;
@@ -3245,11 +3245,11 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
     unsigned int v1074;
     __int64 v1084;
     if (apObject != (__int64)0) {
-        v1004 = pNiAVObject->m_kWorld.m_Translate.x;
+        translateX = pNiAVObject->m_kWorld.m_Translate.x;
         v1005 = pNiPoint3->y;
         v1006 = pNiPoint3->z;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        v1009 = v1004 + pNiPoint3->x;
+        v1009 = translateX + pNiPoint3->x;
         v1010 = v1005 + pNiAVObject->m_kWorld.m_Translate.y;
         v1011 = v1006 + pNiAVObject->m_kWorld.m_Translate.z;
         Help_1(apObject, v1009, v1010, v1011, v1012);

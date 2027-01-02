@@ -188,20 +188,20 @@ void MovementManager_dtor(MovementManager* apThis)
 	delete p102;
 	}
 	}
-	MovementArbitrationAverageFloat* v5 = apThis->spFloatAverage;
-	if (v5)
+	MovementArbitrationAverageFloat* floatAverage = apThis->spFloatAverage;
+	if (floatAverage)
 	{
-	if (!_InterlockedDecrement(&v5->uiRefCount))
+	if (!_InterlockedDecrement(&floatAverage->uiRefCount))
 	{
-	delete v5;
+	delete floatAverage;
 	}
 	}
-	MovementArbitrationVectorAdd* v6 = apThis->spVectorAdd;
-	if (v6)
+	MovementArbitrationVectorAdd* vectorAdd = apThis->spVectorAdd;
+	if (vectorAdd)
 	{
-	if (!_InterlockedDecrement(&v6->uiRefCount))
+	if (!_InterlockedDecrement(&vectorAdd->uiRefCount))
 	{
-	delete v6;
+	delete vectorAdd;
 	}
 	}
 	BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS = 0;

@@ -18312,7 +18312,7 @@ void BSTEventSource_JailEscape_Event_Notify(uint8_t *, uint8_t *);
 void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
 {
     uint8_t *self = (uint8_t *)this;
-    uint16_t v1;
+    uint16_t escapeCrimeGold;
     uint8_t *factionJailMarker;
     uint8_t *addCrimeGold;
     uint64_t v5;
@@ -18331,9 +18331,9 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
             (**(vfunc_t **)(*(int64_t *)self + 0x6b8)) (self,*(int64_t *)(self + 0xa28),0, *(uint16_t *)(*(int64_t *)(self + 0xa28) + 0xa0));
             addCrimeGold = sAddCrimeGold_uValue_str;
             currentPrisonFaction = *(int64_t *)(self + 0xa28);
-            v1 = *(uint16_t *)(currentPrisonFaction + 0xa0);
+            escapeCrimeGold = *(uint16_t *)(currentPrisonFaction + 0xa0);
             v5 = (**(vfunc_t **)(*(int64_t *)(currentPrisonFaction + 0x20) + 0x40))(currentPrisonFaction + 0x20);
-            BSsprintf(strTemp, 0x104, "%u %s %s", (uint64_t)v1, addCrimeGold, v5);
+            BSsprintf(strTemp, 0x104, "%u %s %s", (uint64_t)escapeCrimeGold, addCrimeGold, v5);
             BGSEscapeJailEvent_ctor(escapeJailevent,*(uint8_t **)(self + 0xcc8),*(uint8_t **)(self + 0xa28));
             this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
             ((BGSStoryEventManager *)(this_00))->AddEvent(BGSEscapeJailEvent_uiIndex, (void const *)(escapeJailevent));

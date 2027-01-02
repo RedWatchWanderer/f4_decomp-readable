@@ -941,8 +941,8 @@ void MenuTopicManager_SetLastSpeaker(MenuTopicManager* self, char* apActor)
 {
     uint64_t out1;
     if (apActor != 0) {
-        uint32_t value3 = *reinterpret_cast<uint32_t*>(TESObjectREFR_GetHandle(apActor, &out1));
-        self->hLastSpeaker.iBits = value3;
+        uint32_t bits = *reinterpret_cast<uint32_t*>(TESObjectREFR_GetHandle(apActor, &out1));
+        self->hLastSpeaker.iBits = bits;
         return;
     }
     self->hLastSpeaker.iBits = BSUntypedPointerHandle_21_5_hNull;

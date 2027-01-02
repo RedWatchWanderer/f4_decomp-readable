@@ -1327,9 +1327,9 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
     if ((this->md4 & 0x80) != 0)
     {
         Object3* sub = (Object3*)&setup->m_enabledTracks;
-        Object4* value3 = sub->m_storage_m_words_m_data;
+        Object4* words = sub->m_storage_m_words_m_data;
         setup->m_numTracks = 0x17;
-        value3->m0 |= 0x600000;
+        words->m0 |= 0x600000;
         value4 = sub;
     }
     if ((this->md4 & 0x40) != 0)

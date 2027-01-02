@@ -6646,9 +6646,9 @@ uint32_t BSTObjectArena_Add_BSAnimationGraphManager(BSTObjectArena* self, layout
     char* result1 = BSTObjectArena_Reserve_BSAnimationGraphManager();
     if (result1 != 0) {
         *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(arElem->pPtr);
-        BSAnimationGraphManager* value3 = arElem->pPtr;
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->uiRefCount));
+        BSAnimationGraphManager* animationGraphManager = arElem->pPtr;
+        if (animationGraphManager != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&animationGraphManager->uiRefCount));
         }
     }
     return self->Size - 1;
@@ -6696,11 +6696,11 @@ uint32_t BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add(BST
     char* result1 = BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve();
     if (result1 != 0) {
         *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(arElem->m_pObject);
-        layout::QueuedFile* value3 = reinterpret_cast<layout::QueuedFile*>(arElem->m_pObject);
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->iRefCount));
+        layout::QueuedFile* queuedFile = reinterpret_cast<layout::QueuedFile*>(arElem->m_pObject);
+        if (queuedFile != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&queuedFile->iRefCount));
         }
-        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value3);
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(queuedFile);
     }
     return self->Size - 1;
 }

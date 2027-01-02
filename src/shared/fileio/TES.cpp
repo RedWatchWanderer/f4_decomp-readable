@@ -11073,7 +11073,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
     __int64 v1009;
 
 
-    __int64 v1012;
+    __int64 func;
     __int64 v1013;
     unsigned int v1027;
     __int64 v1003;
@@ -11109,8 +11109,8 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
           }
                 }
             }
-            v1012 = *(__int64*)((char*)(self) + 8);
-            v1013 = *(__int64*)((char*)(v1012));
+            func = *(__int64*)((char*)(self) + 8);
+            v1013 = *(__int64*)((char*)(func));
             BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(v1013, aspRef);
         }
         ;

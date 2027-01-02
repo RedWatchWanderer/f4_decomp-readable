@@ -2513,12 +2513,12 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(Scaleform::Render::MeshKeySet* self)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pDelegate);
-    if (value1 == 0) {
+    const uint64_t delegate = reinterpret_cast<const uint64_t&>(self->pDelegate);
+    if (delegate == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(value1 + 0x20) = 0;
-    const uint64_t atomicValue3 = reinterpret_cast<std::atomic<uint64_t>*>(value1 + 0x18)->exchange(static_cast<uint64_t>(0));
+    *reinterpret_cast<uint64_t*>(delegate + 0x20) = 0;
+    const uint64_t atomicValue3 = reinterpret_cast<std::atomic<uint64_t>*>(delegate + 0x18)->exchange(static_cast<uint64_t>(0));
     if (atomicValue3 == 0) {
         reinterpret_cast<uint64_t&>(self->pDelegate) = 0;
         return;

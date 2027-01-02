@@ -178,7 +178,7 @@ int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 self, __int64 apEntrySt
     __int64 formByNumericID;
     __int64 v1050;
 
-    __int64 v1066;
+    __int64 initArray;
     __int64 v1067;
     __int64 v1068;
     unsigned int v1069;
@@ -203,16 +203,16 @@ int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 self, __int64 apEntrySt
             if (v1057 == (__int64)0) goto LocalL;
         }
     }
-    v1066 = *(__int64*)((char*)(self));
+    initArray = *(__int64*)((char*)(self));
     v1067 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     v1068 = (__int64)&lframe;
-    v1069 = (unsigned int)(*(int*)((char*)(v1066) + 8));
+    v1069 = (unsigned int)(*(int*)((char*)(initArray) + 8));
     *(__int64*)((char*)((__int64)&lframe)) = v1067;
-    *(__int64*)((char*)((__int64)&lframe) + 8) = v1066;
-    addUninitialized = BSTArrayBase_AddUninitialized(v1066 + (__int64)16, v1068, (int)(v1069), (int)(8));
+    *(__int64*)((char*)((__int64)&lframe) + 8) = initArray;
+    addUninitialized = BSTArrayBase_AddUninitialized(initArray + (__int64)16, v1068, (int)(v1069), (int)(8));
     if (addUninitialized != (unsigned int)(-1)) {
         v1085 = addUninitialized;
-        v1086 = *(__int64*)((char*)(v1066));
+        v1086 = *(__int64*)((char*)(initArray));
         t19 = v1085 << 3;
         v1087 = v1086 + t19;
         v1088 = (unsigned int)(1);

@@ -150,11 +150,11 @@ void* hkDebugDisplay_dtor(hkDebugDisplay* apArg1)
         Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         memoryRouter->m58->blockFree(value, 0x28);
     }
-    int value5 = apArg1->m_debugDisplayHandlers_m_capacityAndFlags;
+    int capacityAndFlags = apArg1->m_debugDisplayHandlers_m_capacityAndFlags;
     apArg1->m_debugDisplayHandlers_m_size = 0;
-    if (value5 >= 0)
+    if (capacityAndFlags >= 0)
     {
-        ((Object4*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_debugDisplayHandlers_m_data, (value5 & 0x3fffffff) * 8);
+        ((Object4*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_debugDisplayHandlers_m_data, (capacityAndFlags & 0x3fffffff) * 8);
     }
     apArg1->m_debugDisplayHandlers_m_data = 0;
     (&apArg1->m_debugDisplayHandlers_m_capacityAndFlags)[0] = 0x80000000;

@@ -52330,11 +52330,11 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_dtor(GeometryProvider* ap
             value5 = (Object2*)(*(void**)((uint8_t*)obj->m_primitiveCaches_m_data + cur));
             if (value5 != 0)
             {
-                int value4 = value5->m_vertices_m_capacityAndFlags;
+                int capacityAndFlags = value5->m_vertices_m_capacityAndFlags;
                 (&value5->m_vertices_m_size)[0] = value6;
-                if (value4 >= 0)
+                if (capacityAndFlags >= 0)
                 {
-                    ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value5->m_vertices_m_data, (value4 & 0x3fffffff) * 0x10);
+                    ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value5->m_vertices_m_data, (capacityAndFlags & 0x3fffffff) * 0x10);
                 }
                 value5->m_vertices_m_data = 0;
                 (&value5->m_vertices_m_capacityAndFlags)[0] = 0x80000000;

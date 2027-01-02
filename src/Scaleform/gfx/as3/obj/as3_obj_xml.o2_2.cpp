@@ -10294,7 +10294,7 @@ __int64 Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace(__int64 self, in
     __int64 v1016;
     __int64 v1018;
 
-    __int64 v1033;
+    __int64 namespaceInstanceTraits;
     __int64 v1034;
     unsigned int v1035;
     {
@@ -10323,9 +10323,9 @@ __int64 Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace(__int64 self, in
             goto LocalL;
         }
     }
-    v1033 = *(__int64*)((char*)(v1007) + 24);
-    if (v1033 != (__int64)0) {
-        v1034 = *(__int64*)((char*)(v1033) + 128);
+    namespaceInstanceTraits = *(__int64*)((char*)(v1007) + 24);
+    if (namespaceInstanceTraits != (__int64)0) {
+        v1034 = *(__int64*)((char*)(namespaceInstanceTraits) + 128);
         v1011 = *(__int64*)(424 + (char*)(v1034));
         LocalL:;
     }

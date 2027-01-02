@@ -7744,10 +7744,10 @@ unsigned int BSTArray_Add_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCou
 	if (v1)
 	{
 	v1->p0 = aValue->pPtr;
-	NavMesh* v2 = aValue->pPtr;
-	if (v2)
+	NavMesh* navMesh = aValue->pPtr;
+	if (navMesh)
 	{
-	_InterlockedIncrement(&v2->uiRefCount);
+	_InterlockedIncrement(&navMesh->uiRefCount);
 	}
 	}
 	}

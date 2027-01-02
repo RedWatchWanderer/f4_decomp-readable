@@ -2981,12 +2981,12 @@ void Actor_RemoveTorch(char*, uint32_t, uint8_t, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_800ab743_operator_call(lambda_800ab743* self, layout::EquippedItem* arEquippedItem)
 {
-    char* value1 = reinterpret_cast<char*>(self->aeFormType);
-    uint8_t value3 = *value1;
+    char* aeFormType2 = reinterpret_cast<char*>(self->aeFormType);
+    uint8_t value3 = *aeFormType2;
     if (arEquippedItem->Item.pObject->cFormType == value3) {
         uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
-        Actor* value7 = self->arFunctor->__this;
-        Actor_RemoveTorch(reinterpret_cast<char*>(value7), value6, value3, reinterpret_cast<char*>(arEquippedItem->Item.pObject));
+        Actor* functor = self->arFunctor->__this;
+        Actor_RemoveTorch(reinterpret_cast<char*>(functor), value6, value3, reinterpret_cast<char*>(arEquippedItem->Item.pObject));
     }
     return BSContainer::Continue;
 }
@@ -3003,13 +3003,13 @@ extern char* TaskQueueInterface_pInstance;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_ff10f3e6_operator_call(lambda_ff10f3e6* self, layout::EquippedItem* arEquippedItem)
 {
-    char* value1 = reinterpret_cast<char*>(self->aeFormType);
-    uint8_t value3 = *value1;
+    char* aeFormType2 = reinterpret_cast<char*>(self->aeFormType);
+    uint8_t value3 = *aeFormType2;
     if (arEquippedItem->Item.pObject->cFormType == value3) {
         uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
         char* taskQueueInterface = TaskQueueInterface_pInstance;
-        Actor* value8 = self->arFunctor->__this;
-        TaskQueueInterface_QueueAttachTorch(taskQueueInterface, value8, reinterpret_cast<char*>(arEquippedItem->Item.pObject), value6);
+        Actor* functor = self->arFunctor->__this;
+        TaskQueueInterface_QueueAttachTorch(taskQueueInterface, functor, reinterpret_cast<char*>(arEquippedItem->Item.pObject), value6);
     }
     return BSContainer::Continue;
 }
@@ -3329,7 +3329,7 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
 
     __int64 v1008;
     __int64 v1009;
-    __int64 v1010;
+    __int64 functor;
     __int64 v1011;
     unsigned char v1017;
     __int64 v1026;
@@ -3347,7 +3347,7 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
         *(int*)((char*)(v1008) + 32) = (int)(v1007);
     }
     v1009 = *(__int64*)((char*)(self));
-    v1010 = (*(__int64*)((char*)(self) + 8));
+    functor = (*(__int64*)((char*)(self) + 8));
     v1011 = *(__int64*)((char*)(v1009));
     if (v1011 == (__int64)0) goto LCopy;
     (*(__int64*)((char*)(v1011)));
@@ -3358,7 +3358,7 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     v1032 = ((MagicItem*)(v1026))->s113();
     if (v1032 != (unsigned char)0) {
         v1041 = *(__int64*)((char*)(v1009));
-        *(__int64*)((char*)(v1010)) = v1041;
+        *(__int64*)((char*)(functor)) = v1041;
         v1004 = (unsigned int)0;
     }
     LCopy:;
@@ -3765,13 +3765,13 @@ extern char* TaskQueueInterface_pInstance;
 uint32_t Actor_lambda_3560a192_operator_call(lambda_3560a192* self, layout::EquippedItem* arEquippedItem)
 {
     TESForm* value1 = arEquippedItem->Item.pObject;
-    const lambda_f19ded63* value2 = self->arFunctor;
+    const lambda_f19ded63* functor = self->arFunctor;
     if (value1 != 0) {
-        char* value3 = reinterpret_cast<char*>(value2->bweaponDrawn);
+        char* bweaponDrawn2 = reinterpret_cast<char*>(functor->bweaponDrawn);
         uint32_t value4 = arEquippedItem->EquipIndex.uiIndex;
-        uint8_t value6 = *value3;
+        uint8_t value6 = *bweaponDrawn2;
         char* taskQueueInterface = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueReparentWeapon(taskQueueInterface, value2->__this, reinterpret_cast<char*>(value1), value4, value6);
+        TaskQueueInterface_QueueReparentWeapon(taskQueueInterface, functor->__this, reinterpret_cast<char*>(value1), value4, value6);
     }
     return BSContainer::Continue;
 }
@@ -4278,9 +4278,9 @@ void Actor_AdjustArrowsInQuiver(char*, char*, uint32_t, uint32_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_1bb1f159_operator_call(char* self, char* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
+    char* aeFormType = *reinterpret_cast<char**>(self);
     char* value2 = reinterpret_cast<EquippedItem*>(arEquippedItem)->Item_pObject;
-    uint8_t value3 = *value1;
+    uint8_t value3 = *aeFormType;
     uint8_t value4 = *((value2 + 0x1A));
     if (value4 == value3) {
         char* value6 = *reinterpret_cast<char**>((arEquippedItem + 0x20));
@@ -4290,9 +4290,9 @@ uint32_t Actor_lambda_1bb1f159_operator_call(char* self, char* arEquippedItem)
         char* value11 = *reinterpret_cast<char**>((value6 + 0x10));
         if (value11 == value10) {
             char* value12 = *reinterpret_cast<char**>((value7 + 0x8));
-            uint32_t value13 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
+            uint32_t equipIndex = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
             char* result15 = (*reinterpret_cast<char* (***)(char*, char*, uint8_t, char*)>(value12))[162](value12, arEquippedItem, value3, value2);
-            Actor_AdjustArrowsInQuiver(*reinterpret_cast<char**>((value7 + 0x8)), result15, value13, 0);
+            Actor_AdjustArrowsInQuiver(*reinterpret_cast<char**>((value7 + 0x8)), result15, equipIndex, 0);
             return BSContainer::Continue;
         }
         return BSContainer::Continue;
@@ -4457,8 +4457,8 @@ void Actor_GetFireNode(char*, uint32_t, uint8_t, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_5231fff4_operator_call(lambda_5231fff4* self, layout::EquippedItem* arEquippedItem)
 {
-    char* value1 = reinterpret_cast<char*>(self->aeFormType);
-    uint8_t value3 = *value1;
+    char* aeFormType2 = reinterpret_cast<char*>(self->aeFormType);
+    uint8_t value3 = *aeFormType2;
     if (arEquippedItem->Item.pObject->cFormType == value3) {
         uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
         Actor* value8 = self->arFunctor->arFunctor->__this;
@@ -8411,15 +8411,15 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     __int64 aeFormType;
     __int64 rz_v2;
     unsigned int v1015;
-    __int64 v1016;
+    __int64 functor2;
     __int64 v1017;
-    __int64 v1018;
+    __int64 functor3;
     __int64 v1019;
     __int64 v1020;
-    __int64 v1021;
+    __int64 uiinventoryCount;
     unsigned int v1022;
     unsigned int v1023;
-    __int64 v1024;
+    __int64 uiinventoryCount2;
     __int64 v1025;
     struct { unsigned int rz_v; } v1026;
     __int64 biped;
@@ -8444,22 +8444,22 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
             rz_v2 = *(__int64*)((char*)(v1010.rz_v));
             v1015 = (unsigned int)(*(unsigned char*)((char*)(aeFormType)));
             if (reinterpret_cast<TESForm*>(rz_v2)->cFormType == (unsigned char)(v1015)) {
-                v1016 = *(__int64*)((char*)(functor) + 8);
+                functor2 = *(__int64*)((char*)(functor) + 8);
                 v1017 = *(__int64*)((char*)(v1010.rz_v) + 32);
-                v1018 = *(__int64*)((char*)(v1016));
-                v1019 = *(__int64*)((char*)(v1018));
+                functor3 = *(__int64*)((char*)(functor2));
+                v1019 = *(__int64*)((char*)(functor3));
                 v1020 = *(__int64*)((char*)(v1019));
                 if (*(__int64*)((char*)(v1017) + 16) == v1020) {
-                    v1021 = *(__int64*)((char*)(v1018) + 8);
-                    v1022 = (unsigned int)(*(int*)((char*)(v1021)));
+                    uiinventoryCount = *(__int64*)((char*)(functor3) + 8);
+                    v1022 = (unsigned int)(*(int*)((char*)(uiinventoryCount)));
                     v1023 = ((unsigned int)*(int*)((char*)(v1017) + 24) < v1022) ? (unsigned int)*(int*)((char*)(v1017) + 24) : v1022;
                     *(int*)((char*)(v1017) + 24) = (int)(v1023);
-                    v1024 = *(__int64*)((char*)(v1018) + 8);
-                    *(int*)((char*)(v1024)) -= (int)(v1023);
-                    v1025 = *(__int64*)((char*)(v1018) + 16);
+                    uiinventoryCount2 = *(__int64*)((char*)(functor3) + 8);
+                    *(int*)((char*)(uiinventoryCount2)) -= (int)(v1023);
+                    v1025 = *(__int64*)((char*)(functor3) + 16);
                     v1026.rz_v = (unsigned int)(*(int*)((char*)(v1010.rz_v) + 24));
                     biped = ((Actor*)(v1025))->GetBiped((int)(v1023), v1017);
-                    v1041 = *(__int64*)((char*)(v1018) + 16);
+                    v1041 = *(__int64*)((char*)(functor3) + 16);
 
                     rz_v3 = v1026.rz_v;
                     Actor_AdjustArrowsInQuiver(v1041, biped, (int)(rz_v3), (int)(((unsigned int)0)));

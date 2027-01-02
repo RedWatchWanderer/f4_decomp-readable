@@ -243,12 +243,12 @@ struct NiExtraDataController {
 
 void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkTarget)
 {
-    const uint64_t value181 = typed1->m_spExtraData;
-    if (value181 != 0) {
+    const uint64_t extraData = typed1->m_spExtraData;
+    if (extraData != 0) {
         typed1->m_spExtraData = 0;
-        const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
+        const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(extraData)->value));
         if (atomicValue381 == 0) {
-            reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(extraData)->DeleteThis();
         }
     }
     NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
@@ -256,22 +256,22 @@ void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkT
         return;
     } else {
         const uint64_t callResult741 = NiObjectNET_GetExtraData(typed1->m_pkTarget, reinterpret_cast<uintptr_t>(typed1) + 0x50);
-        const uint64_t value791 = typed1->m_spExtraData;
-        if (value791 == callResult741) {
+        const uint64_t extraData2 = typed1->m_spExtraData;
+        if (extraData2 == callResult741) {
             return;
         } else {
             if (callResult741 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult741)->value);
             }
             typed1->m_spExtraData = callResult741;
-            if (value791 == 0) {
+            if (extraData2 == 0) {
                 return;
             } else {
-                const uint32_t atomicValue1061 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value791)->value));
+                const uint32_t atomicValue1061 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(extraData2)->value));
                 if (atomicValue1061 != 0) {
                     return;
                 } else {
-                    reinterpret_cast<DispatchInterface_73*>(value791)->DeleteThis();
+                    reinterpret_cast<DispatchInterface_73*>(extraData2)->DeleteThis();
                     return;
                 }
             }

@@ -939,15 +939,15 @@ void DisplayList::Clear(Object* owner)
     void* value12 = value;
     if (this->DisplayObjectArray_Data_Size != 0)
     {
-        Object4* value4;
+        Object4* displayObjectArray;
         do
         {
             ++this->ModId;
-            value4 = this->DisplayObjectArray_Data_Data;
+            displayObjectArray = this->DisplayObjectArray_Data_Data;
             this->pCachedChar = 0;
-            value4->pCharacter->OnEventUnload();
+            displayObjectArray->pCharacter->OnEventUnload();
             Scaleform_GFx_DisplayList_RemoveFromRenderTree(this, owner, 0);
-            value4->pCharacter->m38 = 0;
+            displayObjectArray->pCharacter->m38 = 0;
             if (this->DisplayObjectArray_Data_Size == 1)
             {
                 Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(this, this, 0);
@@ -962,7 +962,7 @@ void DisplayList::Clear(Object* owner)
                 --(*(__int64*)&this->DisplayObjectArray_Data_Size);
             }
         } while ((*(void**)&this->DisplayObjectArray_Data_Size) != 0);
-        value12 = value4;
+        value12 = displayObjectArray;
     }
     this->pCachedChar = 0;
     Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(this, this, 0);

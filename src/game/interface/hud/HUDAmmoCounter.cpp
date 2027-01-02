@@ -1606,17 +1606,17 @@ Result0* BSTCachedCalculation_lambda_2e96cedd_operator_call(unsigned __int64);
 
 unsigned char HUDAmmoCounter_lambda_75014462_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->nextCrosshairMode;
-	if (!v0->hasValue)
+	Type1_0* nextCrosshairMode2 = apThis->nextCrosshairMode;
+	if (!nextCrosshairMode2->hasValue)
 	{
-	Result0* r0 = BSTCachedCalculation_lambda_2e96cedd_operator_call(v0->Functor);
-	v0->AlignedBuffer = r0->u0;
-	if (!v0->hasValue)
+	Result0* r0 = BSTCachedCalculation_lambda_2e96cedd_operator_call(nextCrosshairMode2->Functor);
+	nextCrosshairMode2->AlignedBuffer = r0->u0;
+	if (!nextCrosshairMode2->hasValue)
 	{
-	v0->hasValue = 1;
+	nextCrosshairMode2->hasValue = 1;
 	}
 	}
-	return (v0->AlignedBuffer - 1) <= 5;
+	return (nextCrosshairMode2->AlignedBuffer - 1) <= 5;
 }
 }   // namespace ns_HUDAmmoCounter_lambda_75014462_operator_call
 

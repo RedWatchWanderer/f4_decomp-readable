@@ -8133,12 +8133,12 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
         MemoryManager_Instance_cbuffer.Deallocate(value13, false);
         self->sVersionName.pString = nullptr;
     }
-    char* value17 = self->sDescription.pString;
-    if (value17 != 0) {
+    char* sDescription = self->sDescription.pString;
+    if (sDescription != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value17, false);
+        MemoryManager_Instance_cbuffer.Deallocate(sDescription, false);
         self->sDescription.pString = nullptr;
     }
 }

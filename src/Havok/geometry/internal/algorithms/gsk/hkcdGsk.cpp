@@ -667,7 +667,7 @@ void hkcdGsk_Vector4Shape_getSupportingVertex(hkcdGsk_Vector4Shape* self, __int6
     __m128 v1001;
     __int64 vertices;
     __int64 numVertices;
-    __m128 v1004;
+    __m128 quad;
     __int64 v1005;
     unsigned int v1006;
     __m128 v1007;
@@ -692,13 +692,13 @@ void hkcdGsk_Vector4Shape_getSupportingVertex(hkcdGsk_Vector4Shape* self, __int6
     {
       float t5001;
       __m128 v1028;
-      v1004 = (__m128)(*(__m128*)((char*)(direction)));
-      v1001 = (__m128)(v1004);
+      quad = (__m128)(*(__m128*)((char*)(direction)));
+      v1001 = (__m128)(quad);
       vertices = reinterpret_cast<__int64&>(self->m_vertices);
       numVertices = (__int64)(self->m_numVertices);
       v1005 = (unsigned int)(1);
       v1006 = (unsigned int)0;
-      v1007 = _mm_mul_ps(v1004, *(__m128*)((char*)(vertices)));
+      v1007 = _mm_mul_ps(quad, *(__m128*)((char*)(vertices)));
       v1008 = (__m128)(v1007);
       v1009 = (__m128)(v1007);
       __m128 v1010;

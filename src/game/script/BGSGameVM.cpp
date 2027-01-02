@@ -8829,11 +8829,11 @@ uint64_t EffectEventRelayFunctor_ctor(uint64_t self, uint64_t asEventName, uint6
     *reinterpret_cast<uint64_t*>(self + 0x8) = aArgs;
     *reinterpret_cast<uint64_t*>(self + 0x10) = arVM;
     *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(apCallback);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apCallback);
-    if (value7 == 0) {
+    const uint64_t iStackCallbackFunctor = *reinterpret_cast<const uint64_t*>(apCallback);
+    if (iStackCallbackFunctor == 0) {
         return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value7)->value);
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(iStackCallbackFunctor)->value);
     return self;
 }
 }   // namespace ns_EffectEventRelayFunctor_ctor
@@ -10641,11 +10641,11 @@ void BSScript_IStackCallbackFunctor_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void EventCallbackAdapter_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x30));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* callback = *reinterpret_cast<char**>((self + 0x30));
+    if (callback != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((callback + 0x8)));
         if (interlockedDecrement == 0) {
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            (*reinterpret_cast<void (***)(char*, uint32_t)>(callback))[0](callback, 1);
         }
     }
     BSScript_Variable_Cleanup((self + 0x20));

@@ -2009,9 +2009,9 @@ float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self,
 {
     struct { __int64 q[4]; } lframe;
     unsigned int v1004 = (unsigned int)(*(signed char*)((char*)(arGridLocation)));
-    unsigned int v1003 = (unsigned int)(*(signed char*)((char*)(self) + 13));
+    unsigned int gridExtentsY = (unsigned int)(*(signed char*)((char*)(self) + 13));
     unsigned int v1007 = (unsigned int)(*(signed char*)((char*)(arGridLocation) + 1));
-    unsigned int uigridOffset = (v1003 * v1004) + v1007;
+    unsigned int uigridOffset = (gridExtentsY * v1004) + v1007;
     __int64 v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
     __int64 fireLocationGridArray = *(__int64*)((char*)(self) + 32);
     __int64 v1008 = (__int64)&lframe;

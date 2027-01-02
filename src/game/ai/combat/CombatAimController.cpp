@@ -5222,13 +5222,13 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
         return CombatObjectBase_dtor(self);
     }
     const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(fireNode)->DeleteThis();
-    const uint64_t value6 =reinterpret_cast<const uint64_t&>(pThis->pCombatController);
+    const uint64_t combatController =reinterpret_cast<const uint64_t&>(pThis->pCombatController);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
-    if (value6 == 0) {
+    if (combatController == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
         return CombatObjectBase_dtor(self);
     }
-    CombatController_RemoveAimController(value6, self);
+    CombatController_RemoveAimController(combatController, self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
     return CombatObjectBase_dtor(self);
 }

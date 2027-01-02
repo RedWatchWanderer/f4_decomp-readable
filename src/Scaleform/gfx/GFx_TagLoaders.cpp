@@ -161,11 +161,11 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
     __int64 reader;
     __int64 v1012;
     __int64 v1016;
-    __int64 v1018;
+    __int64 loadData;
     __int64 memory;
     __int64 v1022;
     __int64 v1024;
-    __int64 v1025;
+    __int64 loadData2;
     __int64 v1026;
     __int64 newJpegTables;
     __int64 v1027;
@@ -185,13 +185,13 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
         }
         if (*(int*)((char*)(tagInfo) + 8) > 0) {
             v1016 = *(__int64*)((char*)(p) + 56);
-            v1018 = *(__int64*)((char*)(v1016) + 56);
-            memory = ((MemoryHeap*)(v1018))->Alloc((int)((unsigned int)0 + (unsigned int)32), (int)(0));
+            loadData = *(__int64*)((char*)(v1016) + 56);
+            memory = ((MemoryHeap*)(loadData))->Alloc((int)((unsigned int)0 + (unsigned int)32), (int)(0));
             if (memory != (__int64)0) {
                 v1022 = *(__int64*)((char*)(p) + 56);
                 v1024 = (__int64)(*(int*)((char*)(tagInfo) + 8));
-                v1025 = *(__int64*)((char*)(v1022) + 56);
-                v1026 = Scaleform_Render_JPEG_TablesHeader_ctor(memory, v1025, v1024);
+                loadData2 = *(__int64*)((char*)(v1022) + 56);
+                v1026 = Scaleform_Render_JPEG_TablesHeader_ctor(memory, loadData2, v1024);
                 newJpegTables = v1026;
             } else {
                 newJpegTables = (unsigned int)0;

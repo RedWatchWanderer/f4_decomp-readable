@@ -111,18 +111,18 @@ void ScopeMenu_dtor(char* self)
         Interface3D_Renderer_Disable(prenderer);
         Interface3D_Renderer_Release(prenderer);
     }
-    char* value6 = pScopeMenu->spImageSpaceMod;
-    if (value6 != 0) {
-        ImageSpaceModifierInstance_Stop(value6);
-        char* value8 = pScopeMenu->spImageSpaceMod;
-        if (value8 != 0) {
+    char* imageSpaceMod = pScopeMenu->spImageSpaceMod;
+    if (imageSpaceMod != 0) {
+        ImageSpaceModifierInstance_Stop(imageSpaceMod);
+        char* imageSpaceMod2 = pScopeMenu->spImageSpaceMod;
+        if (imageSpaceMod2 != 0) {
             pScopeMenu->spImageSpaceMod = 0;
-            reinterpret_cast<NiRefObject*>(value8)->DecRefCount();
+            reinterpret_cast<NiRefObject*>(imageSpaceMod2)->DecRefCount();
         }
     }
-    char* value15 = pScopeMenu->spImageSpaceMod;
-    if (value15 != 0) {
-        reinterpret_cast<NiRefObject*>(value15)->DecRefCount();
+    char* imageSpaceMod3 = pScopeMenu->spImageSpaceMod;
+    if (imageSpaceMod3 != 0) {
+        reinterpret_cast<NiRefObject*>(imageSpaceMod3)->DecRefCount();
     }
     char* oldInputLayer = pScopeMenu->spInputLayer;
     if (oldInputLayer != 0) {

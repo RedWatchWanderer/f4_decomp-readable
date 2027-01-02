@@ -1805,9 +1805,9 @@ void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t apEntry, 
     _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x20), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x10)));
     _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x30), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x20)));
     _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x40), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x30)));
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(aValue + 0x40);
+    const uint32_t centerX = *reinterpret_cast<const uint32_t*>(aValue + 0x40);
     *reinterpret_cast<uint64_t*>(apEntry + 0x80) = apNext;
-    *reinterpret_cast<uint32_t*>(apEntry + 0x50) = value11;
+    *reinterpret_cast<uint32_t*>(apEntry + 0x50) = centerX;
     *reinterpret_cast<uint32_t*>(apEntry + 0x54) = *reinterpret_cast<const uint32_t*>(aValue + 0x44);
     *reinterpret_cast<uint32_t*>(apEntry + 0x58) = *reinterpret_cast<const uint32_t*>(aValue + 0x48);
     *reinterpret_cast<uint32_t*>(apEntry + 0x5c) = *reinterpret_cast<const uint32_t*>(aValue + 0x4c);

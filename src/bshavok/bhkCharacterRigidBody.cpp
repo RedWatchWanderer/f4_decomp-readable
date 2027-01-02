@@ -113,15 +113,15 @@ extern unsigned char hknpCharacterRigidBody_vcall_32[];
 void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
 {
     hknpBSCharacterRigidBody* pThis = reinterpret_cast<hknpBSCharacterRigidBody*>(self);
-    const uint64_t value1 = pThis->m_world;
-    if (value1 == 0) {
+    const uint64_t world = pThis->m_world;
+    if (world == 0) {
         return;
     }
     const uint8_t oldSubscribedToWorld = pThis->m_subscribedToWorld;
     if (oldSubscribedToWorld != 0) {
         return;
     }
-    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((value1 + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
+    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((world + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
     const uint64_t value4 = pThis->m_world;
     hkSignal1_subscribe_hknpBSCharacterRigidBody((value4 + 0x590), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPostSolveSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
     const uint32_t bodyId = pThis->m_bodyId;
@@ -149,15 +149,15 @@ uint64_t hknpWorld_getEventSignal_hknpBodyId(uint64_t, uint32_t, uint32_t);
 void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t self)
 {
     hknpBSCharacterRigidBody* pThis = reinterpret_cast<hknpBSCharacterRigidBody*>(self);
-    const uint64_t value1 = pThis->m_world;
-    if (value1 == 0) {
+    const uint64_t world = pThis->m_world;
+    if (world == 0) {
         return;
     }
     const uint8_t oldSubscribedToWorld = pThis->m_subscribedToWorld;
     if (oldSubscribedToWorld == 0) {
         return;
     }
-    hkSignal_unsubscribeAll((value1 + 0x578), self);
+    hkSignal_unsubscribeAll((world + 0x578), self);
     const uint64_t value4 = pThis->m_world;
     hkSignal_unsubscribeAll((value4 + 0x590), self);
     const uint32_t bodyId = pThis->m_bodyId;

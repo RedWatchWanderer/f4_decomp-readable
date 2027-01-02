@@ -1754,10 +1754,10 @@ void Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_dtor(layout::StyledTex
   int *value1;
   layout::Text_ParagraphFormat* oldFormat;
 
-  layout::Text_Paragraph* value2 = self->pPara;
-  if (value2 != 0) {
-    Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(&value2->FormatInfo.Ranges.Data));
-    oldFormat = value2->pFormat.pObject;
+  layout::Text_Paragraph* para = self->pPara;
+  if (para != 0) {
+    Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(&para->FormatInfo.Ranges.Data));
+    oldFormat = para->pFormat.pObject;
     if (oldFormat != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(oldFormat) + 8);
       --*value1;
@@ -1766,7 +1766,7 @@ void Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_dtor(layout::StyledTex
         ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)oldFormat);
       }
     }
-    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)para);
   }
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_dtor
@@ -7162,10 +7162,10 @@ void Scaleform_ConstructorMov_Destruct_ParagraphPtrWrapper(layout::StyledText_Pa
   int *value1;
   layout::Text_ParagraphFormat* oldFormat;
 
-  layout::Text_Paragraph* value2 = p->pPara;
-  if (value2 != 0) {
-    Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(&value2->FormatInfo.Ranges.Data));
-    oldFormat = value2->pFormat.pObject;
+  layout::Text_Paragraph* para = p->pPara;
+  if (para != 0) {
+    Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(&para->FormatInfo.Ranges.Data));
+    oldFormat = para->pFormat.pObject;
     if (oldFormat != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(oldFormat) + 8);
       --*value1;
@@ -7174,7 +7174,7 @@ void Scaleform_ConstructorMov_Destruct_ParagraphPtrWrapper(layout::StyledText_Pa
         ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)oldFormat);
       }
     }
-    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)para);
   }
 }
 }   // namespace ns_Scaleform_ConstructorMov_Destruct_ParagraphPtrWrapper

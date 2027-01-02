@@ -61,11 +61,11 @@ struct SingleObjectRefrHandleArgument { layout::NiPointer_TESObjectREFR pArg; IV
 SingleObjectRefrHandleArgument* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(SingleObjectRefrHandleArgument* self, layout::NiPointer_TESObjectREFR* apArg, char* arVM)
 {
     self->pArg.m_pObject = apArg->m_pObject;
-    TESObjectREFR* value2 = apArg->m_pObject;
-    if (value2 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
+    TESObjectREFR* objectREFR = apArg->m_pObject;
+    if (objectREFR != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&objectREFR->m_uiRefCount));
     }
-    self->pArg.m_pObject = value2;
+    self->pArg.m_pObject = objectREFR;
     self->rVM = reinterpret_cast<IVirtualMachine*>(arVM);
     return self;
 }
@@ -206,11 +206,11 @@ struct SingleActorArgument { layout::NiPointer_TESObjectREFR pArg; IVirtualMachi
 SingleActorArgument* GameScript_SingleActorArgument_ctor_NiPointer(SingleActorArgument* self, layout::NiPointer_TESObjectREFR* apArg, char* arVM)
 {
     self->pArg.m_pObject = apArg->m_pObject;
-    TESObjectREFR* value2 = apArg->m_pObject;
-    if (value2 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
+    TESObjectREFR* objectREFR = apArg->m_pObject;
+    if (objectREFR != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&objectREFR->m_uiRefCount));
     }
-    self->pArg.m_pObject = value2;
+    self->pArg.m_pObject = objectREFR;
     self->rVM = reinterpret_cast<IVirtualMachine*>(arVM);
     return self;
 }
@@ -225,11 +225,11 @@ struct SingleActorArgument { layout::NiPointer_TESObjectREFR pArg; IVirtualMachi
 SingleActorArgument* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(SingleActorArgument* self, SingleActorArgument* aOther)
 {
     self->pArg.m_pObject = aOther->pArg.m_pObject;
-    TESObjectREFR* value2 = aOther->pArg.m_pObject;
-    if (value2 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value2->m_uiRefCount));
+    TESObjectREFR* arg = aOther->pArg.m_pObject;
+    if (arg != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&arg->m_uiRefCount));
     }
-    self->pArg.m_pObject = value2;
+    self->pArg.m_pObject = arg;
     self->rVM = aOther->rVM;
     return self;
 }

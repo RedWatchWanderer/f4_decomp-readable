@@ -36,11 +36,11 @@ void BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, uint64
     }
     const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), shapeDataBuffer);
     *reinterpret_cast<uint64_t*>(pkDest + 0x170) = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
-    const uint64_t value6 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
-    if (value6 == 0) {
+    const uint64_t lookupTableBuffer = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
+    if (lookupTableBuffer == 0) {
         return;
     }
-    BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
+    BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), lookupTableBuffer);
     *reinterpret_cast<uint64_t*>(pkDest + 0x178) = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
 }
 }   // namespace ns_BSMergeInstancedTriShape_CopyMembers

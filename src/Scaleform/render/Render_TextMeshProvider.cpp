@@ -1041,14 +1041,14 @@ void Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
 {
     const uint32_t flags = self->Flags;
     if ((static_cast<uint8_t>(flags) & 6) == 0) {
-        layout::Render_GlyphCache* value2 = self->pCache;
+        layout::Render_GlyphCache* cache = self->pCache;
         self->Flags = (flags | 2);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(&cache->TextInUse);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x8) = value4;
-        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = reinterpret_cast<uint64_t>(value2) + 0x1238;
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = reinterpret_cast<uint64_t>(cache) + 0x1238;
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&cache->TextInUse);
         *reinterpret_cast<uint64_t*>(value7 + 0x10) = reinterpret_cast<uint64_t>(self);
-        *reinterpret_cast<uint64_t*>(&value2->TextInUse) = reinterpret_cast<uint64_t>(self);
+        *reinterpret_cast<uint64_t*>(&cache->TextInUse) = reinterpret_cast<uint64_t>(self);
         return;
     }
 }

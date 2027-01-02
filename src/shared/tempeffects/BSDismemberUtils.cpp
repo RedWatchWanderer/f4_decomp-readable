@@ -1940,20 +1940,20 @@ uint32_t BSDismemberUtils_lambda_c15769e4_operator_call(lambda_c15769e4* self, l
 {
     const uint8_t value191 = *reinterpret_cast<const uint8_t*>(self->abRecalculate);
     if (value191 != 0) {
-        BSSubIndexTriShape* value241 = arShape->m_pObject;
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value241);
-        const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(reinterpret_cast<uint64_t>(value241));
+        BSSubIndexTriShape* subIndexTriShape = arShape->m_pObject;
+        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(subIndexTriShape);
+        const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(reinterpret_cast<uint64_t>(subIndexTriShape));
         if (callResult301 != 0) {
-            BSSubIndexTriShape* value411 = arShape->m_pObject;
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value411);
-            const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(reinterpret_cast<uint64_t>(value411));
+            BSSubIndexTriShape* subIndexTriShape2 = arShape->m_pObject;
+            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(subIndexTriShape2);
+            const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(reinterpret_cast<uint64_t>(subIndexTriShape2));
             const uint64_t value531 = reinterpret_cast<BSGeometrySegmentData*>(callResult471)->spSharedData;
             if (value531 != 0) {
                 BSGeometrySegmentSharedData_ClearValidCutOffsets(value531);
             }
-            BSSubIndexTriShape* value671 = arShape->m_pObject;
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value671);
-            const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(reinterpret_cast<uint64_t>(value671));
+            BSSubIndexTriShape* subIndexTriShape3 = arShape->m_pObject;
+            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(subIndexTriShape3);
+            const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(reinterpret_cast<uint64_t>(subIndexTriShape3));
             const uint64_t value791 = reinterpret_cast<BSGeometrySegmentData*>(callResult731)->spSharedData;
             if (value791 != 0) {
                 reinterpret_cast<BSGeometrySegmentSharedData*>(value791)->bProcessedCutOffsets = 0;

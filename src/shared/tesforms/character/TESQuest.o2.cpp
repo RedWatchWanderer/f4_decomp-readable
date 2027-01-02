@@ -2029,11 +2029,11 @@ uint32_t FindUnloadedSpecialRefsForRefTypeVisitor_operator_call(uint64_t arg1, u
     if (value2 != value1) {
         return BSContainer::Continue;
     }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1b);
+    const uint8_t allowDestroyed = *reinterpret_cast<const uint8_t*>(arg1 + 0x1b);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(arg1 + 0x19);
     const uint8_t value6 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-    const uint64_t callResult1 = TESQuest_CanRefBeAlias_SpecialRefData(aData, static_cast<uint32_t>(value6), static_cast<uint32_t>(value5), static_cast<uint32_t>(value4), static_cast<uint8_t>(static_cast<uint32_t>(value3)));
+    const uint64_t callResult1 = TESQuest_CanRefBeAlias_SpecialRefData(aData, static_cast<uint32_t>(value6), static_cast<uint32_t>(value5), static_cast<uint32_t>(value4), static_cast<uint8_t>(static_cast<uint32_t>(allowDestroyed)));
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }

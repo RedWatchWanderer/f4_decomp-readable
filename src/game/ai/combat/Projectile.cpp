@@ -3180,21 +3180,21 @@ extern uint64_t BSShaderManager_St;
 
 void Projectile_DetachLight(Projectile* self)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->spLight);
-    if (value1 == 0) {
+    const uint64_t light = reinterpret_cast<const uint64_t&>(self->spLight);
+    if (light == 0) {
         return;
     }
-    ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, value1);
-    const uint64_t value4 =reinterpret_cast<const uint64_t&>(self->spLight);
-    if (value4 == 0) {
+    ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, light);
+    const uint64_t light2 =reinterpret_cast<const uint64_t&>(self->spLight);
+    if (light2 == 0) {
         return;
     }
     reinterpret_cast<uint64_t&>(self->spLight) = 0;
-    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(light2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_46*>(value4)->DeleteThis();
+    reinterpret_cast<DispatchInterface_46*>(light2)->DeleteThis();
 }
 
 // @f4 0x140fceb10  game/ai/combat/Projectile.cpp:5096

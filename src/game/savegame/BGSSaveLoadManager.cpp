@@ -6685,28 +6685,28 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void SavefileMetadata_dtor(char* self)
 {
     SavefileMetadata* pSavefileMetadata = reinterpret_cast<SavefileMetadata*>(self);
-    char* value1 = pSavefileMetadata->PlayTime_pString;
-    if (value1 != 0) {
+    char* playTime = pSavefileMetadata->PlayTime_pString;
+    if (playTime != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+        MemoryManager_Instance_cbuffer.Deallocate(playTime, false);
         pSavefileMetadata->PlayTime_pString = 0;
     }
-    char* value5 = pSavefileMetadata->PlayerLocID_pString;
-    if (value5 != 0) {
+    char* playerLocID = pSavefileMetadata->PlayerLocID_pString;
+    if (playerLocID != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(playerLocID, false);
         pSavefileMetadata->PlayerLocID_pString = 0;
     }
-    char* value9 = pSavefileMetadata->PlayerName_pString;
-    if (value9 != 0) {
+    char* playerName = pSavefileMetadata->PlayerName_pString;
+    if (playerName != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value9, false);
+        MemoryManager_Instance_cbuffer.Deallocate(playerName, false);
         pSavefileMetadata->PlayerName_pString = 0;
     }
 }

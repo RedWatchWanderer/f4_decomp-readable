@@ -8192,9 +8192,9 @@ uint64_t Scaleform_GFx_AS3_AvmDisplayObj_dtor(uint64_t self)
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
             return reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
         }
-        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(oldAs3CollectiblePtr + 0x20);
-        if ((value7 & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(oldAs3CollectiblePtr + 0x20) = (value7 - 1);
+        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(oldAs3CollectiblePtr + 0x20);
+        if ((refCount & 0x3fffff) != 0) {
+            *reinterpret_cast<uint32_t*>(oldAs3CollectiblePtr + 0x20) = (refCount - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldAs3CollectiblePtr);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
             return reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
@@ -8655,9 +8655,9 @@ uint64_t Scaleform_GFx_AS3_Class_dtor(Class* typed1)
         if ((static_cast<uint8_t>(oldPrototype) & 1) != 0) {
             typed1->pPrototype = oldPrototype - 0x1;
         } else {
-            const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldPrototype + 0x20);
-            if ((value431 & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(oldPrototype + 0x20) = (value431 - 1);
+            const uint32_t refCount = *reinterpret_cast<const uint32_t*>(oldPrototype + 0x20);
+            if ((refCount & 0x3fffff) != 0) {
+                *reinterpret_cast<uint32_t*>(oldPrototype + 0x20) = (refCount - 1);
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldPrototype);
             }
         }
@@ -8667,9 +8667,9 @@ uint64_t Scaleform_GFx_AS3_Class_dtor(Class* typed1)
         if ((static_cast<uint8_t>(oldParentClass) & 1) != 0) {
             typed1->ParentClass = oldParentClass - 0x1;
         } else {
-            const uint32_t value981 = *reinterpret_cast<const uint32_t*>(oldParentClass + 0x20);
-            if ((value981 & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(oldParentClass + 0x20) = (value981 - 1);
+            const uint32_t refCount2 = *reinterpret_cast<const uint32_t*>(oldParentClass + 0x20);
+            if ((refCount2 & 0x3fffff) != 0) {
+                *reinterpret_cast<uint32_t*>(oldParentClass + 0x20) = (refCount2 - 1);
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldParentClass);
             }
         }
@@ -13173,9 +13173,9 @@ uint64_t Scaleform_GFx_AS3_XMLSupportImpl_dtor(XMLSupportImpl* typed1)
         if ((static_cast<uint8_t>(oldTraitsXMLList) & 1) != 0) {
             typed1->TraitsXMLList = oldTraitsXMLList - 0x1;
         } else {
-            const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldTraitsXMLList + 0x20);
-            if ((value431 & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(oldTraitsXMLList + 0x20) = (value431 - 1);
+            const uint32_t refCount = *reinterpret_cast<const uint32_t*>(oldTraitsXMLList + 0x20);
+            if ((refCount & 0x3fffff) != 0) {
+                *reinterpret_cast<uint32_t*>(oldTraitsXMLList + 0x20) = (refCount - 1);
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldTraitsXMLList);
             }
         }
@@ -13185,9 +13185,9 @@ uint64_t Scaleform_GFx_AS3_XMLSupportImpl_dtor(XMLSupportImpl* typed1)
         if ((static_cast<uint8_t>(oldTraitsXML) & 1) != 0) {
             typed1->TraitsXML = oldTraitsXML - 0x1;
         } else {
-            const uint32_t value871 = *reinterpret_cast<const uint32_t*>(oldTraitsXML + 0x20);
-            if ((value871 & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(oldTraitsXML + 0x20) = (value871 - 1);
+            const uint32_t refCount2 = *reinterpret_cast<const uint32_t*>(oldTraitsXML + 0x20);
+            if ((refCount2 & 0x3fffff) != 0) {
+                *reinterpret_cast<uint32_t*>(oldTraitsXML + 0x20) = (refCount2 - 1);
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldTraitsXML);
             }
         }

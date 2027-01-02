@@ -1263,10 +1263,10 @@ void Scaleform_Mutex_DoLock(Mutex* self)
 {
   int *value1;
 
-  MutexImpl* value2 = self->pImpl;
-  int value3 = WaitForSingleObject(value2->hMutexOrSemaphore, 0xffffffff);
+  MutexImpl* impl = self->pImpl;
+  int value3 = WaitForSingleObject(impl->hMutexOrSemaphore, 0xffffffff);
   if (value3 == 0) {
-    value1 = (int *)((int64_t)value2 + 0xc);
+    value1 = (int *)((int64_t)impl + 0xc);
     ++*value1;
   }
 }

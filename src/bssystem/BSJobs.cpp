@@ -1754,18 +1754,18 @@ void BSJobs_JobListLocal_Reset(__int64);
 void BSJobs_JobListLocal_dtor(__int64 obj, int value)
 {
     BSJobs::JobListLocal* pJobListLocal = reinterpret_cast<BSJobs::JobListLocal*>(obj);
-    unsigned int value3;
+    unsigned int signalJobCountASize;
     __int64 ptr;
     unsigned int value2 = (unsigned int)pJobListLocal->Flags >> 1;
     if (((unsigned char)~(unsigned char)(unsigned int)(unsigned char)value2 & 1) != 0) {
         if ((unsigned int)pJobListLocal->JobA_iSize > 0) {
             if (((unsigned char)value2 & 1) != 0 || pJobListLocal->SignalJobCountA_iSize == 0) goto done;
             for (;;) {
-                value3 = pJobListLocal->SignalJobCountA_iSize;
-                if (value3 == 0) {
+                signalJobCountASize = pJobListLocal->SignalJobCountA_iSize;
+                if (signalJobCountASize == 0) {
                     ptr = 0;
                 } else {
-                    ptr = pJobListLocal->SignalJobCountA_pBuffer + ((__int64)(value3 - 1) << 3);
+                    ptr = pJobListLocal->SignalJobCountA_pBuffer + ((__int64)(signalJobCountASize - 1) << 3);
                 }
                 if (!(*(__int64*)ptr > 0)) break;
                 ((Callback)imp_SwitchToThread)();

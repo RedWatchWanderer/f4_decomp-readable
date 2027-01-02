@@ -6742,15 +6742,15 @@ extern unsigned char BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vf
 void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value191 != 0) {
-        QueuedFile_QueueMe(value191);
+    const uint64_t collection = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (collection != 0) {
+        QueuedFile_QueueMe(collection);
     }
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value331 != 0) {
-        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1;
+    const uint64_t collection2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (collection2 != 0) {
+        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(collection2 + 0x30)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
-            reinterpret_cast<IOTask*>(value331)->Invoke(1);
+            reinterpret_cast<IOTask*>(collection2)->Invoke(1);
         }
     }
 }
@@ -10662,19 +10662,19 @@ void** BSTHashMapBase_End_TESObjectREFR(char* apThis, void** apOut)
 // @f4 0x1400ee520  bscore/BSTObjectArena.h:535
 uint64_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t curr = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
     const uint64_t pcurrPos = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    if (value1 == 0) {
+    if (curr == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
-    if (pcurrPos < (value1 + 0xc00)) {
+    if (pcurrPos < (curr + 0xc00)) {
         *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value1 + 0xc00));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((curr + 0xc00));
     *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : pcurrPos;
     *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
     return arg2;

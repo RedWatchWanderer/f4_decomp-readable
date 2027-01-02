@@ -1064,17 +1064,17 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const
     if (src->field10 != 0) {
         Scaleform_RefCountImpl_AddRef(src->field10);
     }
-    const uint64_t value761 = pPrimitiveFillData->Textures_0;
-    if (value761 != 0) {
-        Scaleform_RefCountImpl_Release(value761);
+    const uint64_t textures = pPrimitiveFillData->Textures_0;
+    if (textures != 0) {
+        Scaleform_RefCountImpl_Release(textures);
     }
     *reinterpret_cast<uint64_t*>(self + 0x10) = src->field10;
     if (src->field18 != 0) {
         Scaleform_RefCountImpl_AddRef(src->field18);
     }
-    const uint64_t value1121 = pPrimitiveFillData->Textures_1;
-    if (value1121 != 0) {
-        Scaleform_RefCountImpl_Release(value1121);
+    const uint64_t textures2 = pPrimitiveFillData->Textures_1;
+    if (textures2 != 0) {
+        Scaleform_RefCountImpl_Release(textures2);
     }
     *reinterpret_cast<uint64_t*>(self + 0x18) = src->field18;
     return self;

@@ -554,10 +554,10 @@ void hkDataWorldNative::setContents(void * object, hkClass const & klass)
     uint64_t home_8;
 
     *(uint8_t **)(self + 0x40) = a1;
-    int64_t *v1 = *(int64_t **)(self + 0x10);
-    int64_t v2 = *v1;
+    int64_t *reg = *(int64_t **)(self + 0x10);
+    int64_t v2 = *reg;
     char *name = ((char *)(((hkClass *)(a2))->getName()));
-    uint64_t v4 = (*(uint64_t (**)(int64_t *, char *))(v2 + 0x28))(v1,name);
+    uint64_t v4 = (*(uint64_t (**)(int64_t *, char *))(v2 + 0x28))(reg,name);
     uint8_t *hasVtable = hkClass_hasVtable(a2,(uint8_t *)(&home_8));
     if (*hasVtable != (uint8_t)0x0) {
         v6 = ((uint8_t *)(hkVariantDataUtil::findMostDerivedClass((void const *)(a1), (hkVtableClassRegistry const *)(*(uint8_t **)(self + 0x18)), (hkClassNameRegistry const *)(*(uint8_t **)(self + 0x10)))));
@@ -2057,10 +2057,10 @@ void hkDataObjectNative_asVec(hkDataObjectNative* apArg1, hkClassMember* handle)
     unsigned char acc[16];
     hkClassMemberAccessor_ctor_hkClassMember(acc, apArg1->m_object_m_variant_m_object, handle);
     int handleType = handle->m_type;
-    hkDataWorldNative* value3 = apArg1->m_world;
+    hkDataWorldNative* world = apArg1->m_world;
     void* address = hkClassMemberAccessor_getAddress(acc);
     int result3 = hkClassMember_getCstyleArraySize(handle);
-    hkVariantDataUtil_getReals(handleType, result3, address, &value3->m_buffer);
+    hkVariantDataUtil_getReals(handleType, result3, address, &world->m_buffer);
 }
 }   // namespace ns_hkDataObjectNative_asVec
 

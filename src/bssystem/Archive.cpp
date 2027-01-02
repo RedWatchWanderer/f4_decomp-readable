@@ -1811,12 +1811,12 @@ void ArchiveFile_dtor(ArchiveFile* apArg1)
     {
         MemoryManager::Instance().Deallocate(value, false);
     }
-    Archive* value4 = apArg1->spArchive;
+    Archive* archive = apArg1->spArchive;
     apArg1->m_pBuffer = 0;
     apArg1->m_bGood = 0;
-    if (value4 != 0)
+    if (archive != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&value4->m1b0;
+        NiRefObject* sub = (NiRefObject*)&archive->m1b0;
         long count0 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (count0 == 0)
         {

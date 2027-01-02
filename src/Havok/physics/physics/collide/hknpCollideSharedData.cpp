@@ -83,12 +83,12 @@ hknpInternalCollideSharedData* hknpInternalCollideSharedData_ctor(hknpInternalCo
     auto t2 = apArg2->m_contactCachingEnabled;
     auto t1 = t2 ? &apArg2->m_lastFrameContactData : 0;
     apArg1->m_lastFrameContactData = t1;
-    void* value4 = apArg2->m_bodyManager_m_bodies_m_data;
+    void* bodies = apArg2->m_bodyManager_m_bodies_m_data;
     apArg1->m_enableRebuildCollisionCaches1 = 0xffffffff;
-    apArg1->m_bodies = value4;
-    void* value5 = apArg2->m_motionManager_m_motions_m_data;
+    apArg1->m_bodies = bodies;
+    void* motions = apArg2->m_motionManager_m_motions_m_data;
     apArg1->m_enableRebuildCollisionCaches2 = 0;
-    apArg1->m_motions = value5;
+    apArg1->m_motions = motions;
     return apArg1;
 }
 

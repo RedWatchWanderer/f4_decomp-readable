@@ -2284,7 +2284,7 @@ public:
 void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
 {
     int64_t *v2;
-    int64_t v3;
+    int64_t upStreamBuffer;
     bool bsaveSucceded;
     uint32_t EVar6;
     uint16_t home_18;
@@ -2321,9 +2321,9 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
             if (!((arStorage[0x18] == (uint8_t)0x0) || (*(int64_t *)(arStorage + 0x10) == 0))) {
                 EVar6 = ((uint32_t)(((BSStorage *)(arStorage))->PrepareStreamBuffer(2)));
                 if (EVar6 == 0) {
-                    v3 = *(int64_t *)(arStorage + 0x10);
-                    *reinterpret_cast<BSStorageDefs::StreamBuffer*>(v3)->pHead = home_18;
-                    v2 = (int64_t *)(v3 + 0x10);
+                    upStreamBuffer = *(int64_t *)(arStorage + 0x10);
+                    *reinterpret_cast<BSStorageDefs::StreamBuffer*>(upStreamBuffer)->pHead = home_18;
+                    v2 = (int64_t *)(upStreamBuffer + 0x10);
                     *v2 += 2;
                     return;
                 }

@@ -384,21 +384,21 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
         return NiPSysModifier_dtor(self);
     }
     const uint64_t callResult1 = reinterpret_cast<ICollisionObjectHandler*>(collisionObjectHandler)->Invoke(1);reinterpret_cast<uint64_t&>(pThis->pCollisionObjectHandler) = 0;
-    const uint64_t value6 =reinterpret_cast<const uint64_t&>(pThis->spRotationModifier);
-    if (value6 == 0) {
+    const uint64_t rotationModifier =reinterpret_cast<const uint64_t&>(pThis->spRotationModifier);
+    if (rotationModifier == 0) {
         const uint64_t value7 = reinterpret_cast<const uint64_t&>(pThis->m_kMeshes.m_pBase);
         *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value7);
         return NiPSysModifier_dtor(self);
     }
-    const uint32_t atomicValue7 = reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue7 = reinterpret_cast<std::atomic<uint32_t>*>(rotationModifier + 0x8)->fetch_sub(1) - 1;
     if (atomicValue7 != 0) {
         const uint64_t value8 = reinterpret_cast<const uint64_t&>(pThis->m_kMeshes.m_pBase);
         *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value8);
         return NiPSysModifier_dtor(self);
     }
-    const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(value6)->DeleteThis();
+    const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(rotationModifier)->DeleteThis();
     const uint64_t value10 = reinterpret_cast<const uint64_t&>(pThis->m_kMeshes.m_pBase);
     *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
     NiTNewInterface_NiPointer_NiAVObject_Deallocate(value10);

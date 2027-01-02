@@ -2161,17 +2161,17 @@ unsigned int BSFixedStringCS_QLength(void*);
 
 unsigned char HUDQuickContainerDataModel_lambda_0bc2ddee_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->showingQuickContainer;
-	if (!v0->hasValue)
+	Type1_0* showingQuickContainer2 = apThis->showingQuickContainer;
+	if (!showingQuickContainer2->hasValue)
 	{
-	unsigned char r0 = HUDQuickContainerDataModel_lambda_af2669b5_operator_call(&v0->Functor);
-	v0->AlignedBuffer = r0;
-	if (!v0->hasValue)
+	unsigned char r0 = HUDQuickContainerDataModel_lambda_af2669b5_operator_call(&showingQuickContainer2->Functor);
+	showingQuickContainer2->AlignedBuffer = r0;
+	if (!showingQuickContainer2->hasValue)
 	{
-	v0->hasValue = 1;
+	showingQuickContainer2->hasValue = 1;
 	}
 	}
-	if (v0->AlignedBuffer)
+	if (showingQuickContainer2->AlignedBuffer)
 	{
 	QuickContainerStateData* r1 = BSTCachedCalculation_lambda_b5a70c2f_operator_call(apThis->currentState);
 	unsigned int ka02 = BSFixedStringCS_QLength(&r1->PerkButtonText);
@@ -3882,17 +3882,17 @@ unsigned char HUDQuickContainerDataModel_lambda_5a6b4f60_operator_call(Object* a
 	unsigned char r1 = TESObjectREFR_IsActivationBlocked(r0->m_pObject);
 	if (r1)
 	{
-	Type2_8* v0 = apThis->isPowerArmorWorkbench;
-	if (!v0->hasValue)
+	Type2_8* isPowerArmorWorkbench2 = apThis->isPowerArmorWorkbench;
+	if (!isPowerArmorWorkbench2->hasValue)
 	{
 	unsigned char r2 = HUDQuickContainerDataModel_lambda_d6589927_operator_call(&apThis->isPowerArmorWorkbench->k8);
-	v0->AlignedBuffer = r2;
-	if (!v0->hasValue)
+	isPowerArmorWorkbench2->AlignedBuffer = r2;
+	if (!isPowerArmorWorkbench2->hasValue)
 	{
-	v0->hasValue = 1;
+	isPowerArmorWorkbench2->hasValue = 1;
 	}
 	}
-	if (!v0->AlignedBuffer)
+	if (!isPowerArmorWorkbench2->AlignedBuffer)
 	{
 	return 1;
 	}
@@ -4461,13 +4461,13 @@ bool HUDQuickContainerDataModel_lambda_1da150df_operator_call(Object* apArg1)
     BSPointerHandleSmartPointer* result = BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->sppickRef);
     if (result->m_pObject != 0)
     {
-        Object3* value5 = apArg1->canBeVisible;
-        if (value5->hasValue == 0)
+        Object3* canBeVisible2 = apArg1->canBeVisible;
+        if (canBeVisible2->hasValue == 0)
         {
-            (&value5->AlignedBuffer)[0] = value5->Functor->ValidHUDModes_bCanBeVisible;
-            value5->hasValue = 1;
+            (&canBeVisible2->AlignedBuffer)[0] = canBeVisible2->Functor->ValidHUDModes_bCanBeVisible;
+            canBeVisible2->hasValue = 1;
         }
-        if (value5->AlignedBuffer != 0)
+        if (canBeVisible2->AlignedBuffer != 0)
         {
             Object5* value9 = apArg1->hasContainer;
             if (apArg1->hasContainer->hasValue == 0)
@@ -9571,8 +9571,8 @@ uint64_t MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel(uint64_
 {
     *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t textStr = *reinterpret_cast<const uint64_t*>(arg2);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (textStr != 0) ? textStr : reinterpret_cast<uintptr_t>(""), 0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
     const uint64_t callbackObj = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
     if (callbackObj == 0) {
@@ -9583,8 +9583,8 @@ uint64_t MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel(uint64_
     }
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callbackObj)->value);
     *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    const uint8_t value11 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
+    const uint8_t isEnabled = *reinterpret_cast<const uint8_t*>(arg2 + 0x1c);
+    *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(isEnabled));
     return self;
 }
 }   // namespace ns_MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel

@@ -1456,9 +1456,9 @@ uint64_t CombatBehaviorFlyingAttack_SaveGame(uint64_t self, uint64_t apSaveGameB
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x8));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x10));
     AITimer_SaveGame(self + 0x24, apSaveGameBuffer);
-    const float value791 = pCombatBehaviorFlyingAttack->TargetLocation.x;
-    const float value841 = pCombatBehaviorFlyingAttack->TargetLocation.y;
-    const float value891 = pCombatBehaviorFlyingAttack->TargetLocation.z;
+    const float targetLocationX = pCombatBehaviorFlyingAttack->TargetLocation.x;
+    const float targetLocationY = pCombatBehaviorFlyingAttack->TargetLocation.y;
+    const float targetLocationZ = pCombatBehaviorFlyingAttack->TargetLocation.z;
     const uint32_t bufferPosition = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->iBufferPosition;
     const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
     if (!((bufferPosition + 12) <= bufferSize)) {
@@ -1466,9 +1466,9 @@ uint64_t CombatBehaviorFlyingAttack_SaveGame(uint64_t self, uint64_t apSaveGameB
     }
     const uint32_t oldBufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
     const uint64_t buffer = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer)) = value791;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer) + 0x4) = value841;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer) + 0x8) = value891;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer)) = targetLocationX;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer) + 0x4) = targetLocationY;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer) + 0x8) = targetLocationZ;
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (bufferPosition + 12);
     return (static_cast<uint64_t>(oldBufferPosition) + buffer);
 }

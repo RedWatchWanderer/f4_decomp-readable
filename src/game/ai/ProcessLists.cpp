@@ -11922,18 +11922,18 @@ struct InterlockedWord4At28 {
 uint64_t GetActorsAsREFRsbyPtrFunctorFilter_BSScrapArrayAllocator_operator_call(uint64_t self, uint64_t aspActor)
 {
     uint64_t outputValue1;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t filter = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(aspActor);
-    const uint64_t callResult261 = reinterpret_cast<GetActorsFilter*>(value131)->IsValid(value231);
+    const uint64_t callResult261 = reinterpret_cast<GetActorsFilter*>(filter)->IsValid(value231);
     if (static_cast<uint8_t>(callResult261) == 0) {
         return callResult261;
     } else {
-        const uint64_t value331 = *reinterpret_cast<const uint64_t*>(aspActor);
-        if (value331 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value331)->value);
+        const uint64_t actor = *reinterpret_cast<const uint64_t*>(aspActor);
+        if (actor != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(actor)->value);
         }
         const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self);
-        outputValue1 = value331;
+        outputValue1 = actor;
         const uint64_t callResult581 = BSTArray_Add_NiPointer_TESObjectREFR(value451, reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult581;
     }

@@ -4239,12 +4239,12 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
 {
     Frame lframe;
     __int64 v_lh3;
-    BSTScrapSet* v1004;
+    BSTScrapSet* cacheColObjSet2;
     __int64 v1005;
     __int64 v1006;
     __int64 v1007;
     __int64 allocate;
-    Node* v1023;
+    Node* mapRoot;
     __int64 v1024;
     __int64 v1025;
     __int64 v1026;
@@ -4275,23 +4275,23 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
         t2 = (__int64)&apColObj->m_uiRefCount;
         t4 = (int)_InterlockedIncrement((long*)(t2));
     }
-    v1004 = self->cacheColObjSet;
+    cacheColObjSet2 = self->cacheColObjSet;
     v1005 = (unsigned int)0;
-    if ((__int64)v1004->Map.pRoot == v1005) {
-        v1006 = (__int64)(v1004->Map.pAvailNodes);
+    if ((__int64)cacheColObjSet2->Map.pRoot == v1005) {
+        v1006 = (__int64)(cacheColObjSet2->Map.pAvailNodes);
         if (v1006 != (__int64)0) {
             v1007 = *(__int64*)((char*)(v1006) + 48);
-            v1004->Map.pAvailNodes = reinterpret_cast<Node*>(v1007);
+            cacheColObjSet2->Map.pAvailNodes = reinterpret_cast<Node*>(v1007);
         } else {
-            allocate = BSTObjectArenaScrapAlloc_Allocate((__int64)(v1004), (int)(128));
-            v1004->Map.uiAllocatedSize += 6;
+            allocate = BSTObjectArenaScrapAlloc_Allocate((__int64)(cacheColObjSet2), (int)(128));
+            cacheColObjSet2->Map.uiAllocatedSize += 6;
             v1006 = allocate;
         }
         *(int*)((char*)(v1006) + 104) = (int)((unsigned int)(v1005));
-        v1004->Map.pRoot = reinterpret_cast<Node*>(v1006);
+        cacheColObjSet2->Map.pRoot = reinterpret_cast<Node*>(v1006);
         *(__int64*)((char*)(v1006) + 48) = v1005;
     }
-    v1023 = v1004->Map.pRoot;
+    mapRoot = cacheColObjSet2->Map.pRoot;
     v1024 = (__int64)&v_lh0;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1024;
     v1025 = (__int64)&lframe + (__int64)16;
@@ -4303,19 +4303,19 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1005;
     v_lh1 = (int)((unsigned int)(v1005));
     *(int*)((char*)((__int64)&lframe) + 24) = 1;
-    BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect((__int64)(v1004), (__int64)(v1023), v1028, v1026, v1029, v1027, v1025, (unsigned char)(v1005));
+    BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect((__int64)(cacheColObjSet2), (__int64)(mapRoot), v1028, v1026, v1029, v1027, v1025, (unsigned char)(v1005));
     if (v_lh1 != (int)((unsigned int)(v1005))) {
-        v1045 = (__int64)(v1004->Map.pAvailNodes);
+        v1045 = (__int64)(cacheColObjSet2->Map.pAvailNodes);
         if (v1045 != (__int64)0) {
             v1046 = *(__int64*)((char*)(v1045) + 48);
-            v1004->Map.pAvailNodes = reinterpret_cast<Node*>(v1046);
+            cacheColObjSet2->Map.pAvailNodes = reinterpret_cast<Node*>(v1046);
         } else {
-            allocate2 = BSTObjectArenaScrapAlloc_Allocate((__int64)(v1004), (int)(128));
-            v1004->Map.uiAllocatedSize += 6;
+            allocate2 = BSTObjectArenaScrapAlloc_Allocate((__int64)(cacheColObjSet2), (int)(128));
+            cacheColObjSet2->Map.uiAllocatedSize += 6;
             v1045 = allocate2;
         }
         *(int*)((char*)(v1045) + 104) = 1;
-        *(__int64*)((char*)(v1045) + 48) = (__int64)(v1023);
+        *(__int64*)((char*)(v1045) + 48) = (__int64)(mapRoot);
         v1062 = *(__int64*)((char*)((__int64)&lframe));
         *(__int64*)((char*)(v1045)) = v1062;
         v1063 = *(__int64*)((char*)((__int64)&lframe));
@@ -4326,11 +4326,11 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
         *(__int64*)((char*)(v1045)) = v1063;
         v1064 = *(__int64*)((char*)((__int64)&lframe) + 8);
         *(__int64*)((char*)(v1045) + 56) = v1064;
-        v1004->Map.pRoot = reinterpret_cast<Node*>(v1045);
+        cacheColObjSet2->Map.pRoot = reinterpret_cast<Node*>(v1045);
     }
     count2 = (unsigned int)(lframe.count);
     v1066 = (((__int64*)&lframe)[0]);
-    v1004->Map.uiActiveEntry += (int)(count2);
+    cacheColObjSet2->Map.uiActiveEntry += (int)(count2);
     if (v1066 != (__int64)0) {
         t26 = (__int64)&*(int*)((char*)(v1066) + 8);
         t28 = (int)_InterlockedDecrement((long*)(t26));

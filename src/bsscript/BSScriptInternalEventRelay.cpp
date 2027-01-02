@@ -2093,9 +2093,9 @@ char* BSTScatterTableEntry_ctor_EventRelay(char* self, char* apNext, char* aKey,
 {
     BSFixedString_ctor_2(self, aKey);
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
-    char* value3 = *reinterpret_cast<char**>(aValue);
-    if (value3 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
+    char* targetList = *reinterpret_cast<char**>(aValue);
+    if (targetList != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(targetList));
     }
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;

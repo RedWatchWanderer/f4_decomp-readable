@@ -5162,10 +5162,10 @@ float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocat
     const uint64_t callResult1 = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
     if (static_cast<uint8_t>(callResult1) == 0) {
         const float value2 = arStartLocation->Location.x;
-        const float value3 = arStartLocation->Location.y;
+        const float locationY = arStartLocation->Location.y;
         const float value4 = arIntersection->Location.y;
         const float value5 = arIntersection->Location.x;
-        return (((value3 - value4) * (value3 - value4)) + ((value2 - value5) * (value2 - value5)));
+        return (((locationY - value4) * (locationY - value4)) + ((value2 - value5) * (value2 - value5)));
     }
     return FLT_MAX;
 }

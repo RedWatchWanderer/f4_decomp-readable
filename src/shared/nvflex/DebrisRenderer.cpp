@@ -154,7 +154,7 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
     __int64 v1011;
     __int64 v1012;
     __int64 v1026;
-    __int64 v1041;
+    __int64 debrisNode;
     __int64 oldDebrisNodesTable;
     __int64 v1059;
     __int64 v1105;
@@ -179,14 +179,14 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
                         }
                         v1026 = *(__int64*)((char*)(v1010));
                         TaskQueueInterface_QueueNodeDetach(*(__int64*)TaskQueueInterface_pInstance_global, v1026);
-                        v1041 = *(__int64*)((char*)(v1010));
+                        debrisNode = *(__int64*)((char*)(v1010));
                         *(__int64*)((char*)(v1010) + 8) = v1008;
-                        if (v1041 != (__int64)0) {
-                            t11 = (__int64)&*(int*)((char*)(v1041) + 8);
+                        if (debrisNode != (__int64)0) {
+                            t11 = (__int64)&*(int*)((char*)(debrisNode) + 8);
                             t13 = (int)_InterlockedDecrement((long*)(t11));
                             if (t13 == 0) {
-                                (*(__int64*)((char*)(v1041)));
-                                ((NiRefObject*)(v1041))->DeleteThis();
+                                (*(__int64*)((char*)(debrisNode)));
+                                ((NiRefObject*)(debrisNode))->DeleteThis();
                             }
                         }
                     }

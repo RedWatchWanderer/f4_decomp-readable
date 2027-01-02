@@ -744,15 +744,15 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
         return;
     }
     ActorCause_DecRefCount(oldCause);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    if (value3 == 0) {
+    const uint64_t body = *reinterpret_cast<const uint64_t*>(self);
+    if (body == 0) {
         return;
     }
-    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(body + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }
-    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(body)->DeleteThis();
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
 

@@ -175,9 +175,9 @@ public:
 
 void BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(uint64_t self, NiStream* arStream)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(self, 2);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self, 2);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoWrite(self + 0x2, 2);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
@@ -219,9 +219,9 @@ public:
 
 void BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t self, NiStream* arStream)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 2);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t istr = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self, 2);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoRead(self + 0x2, 2);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
@@ -357,9 +357,9 @@ public:
 
 void BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(uint64_t self, NiStream* arStream)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(self, 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoWrite(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
@@ -461,9 +461,9 @@ public:
 
 void BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(uint64_t self, NiStream* arStream)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t istr = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self, 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoRead(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);

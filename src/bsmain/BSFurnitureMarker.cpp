@@ -81,9 +81,9 @@ public:
 void BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
 {
     NiPoint3_LoadBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0x18, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t istr = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self + 0x18, 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(aStream->m_pkIstr);
     uint32_t uiunused = 0;
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc6750_58*>(value6)->DoRead(reinterpret_cast<uintptr_t>(&uiunused), 4);
@@ -118,10 +118,10 @@ public:
 void BSFurnitureMarker_SaveBinary(uint64_t self, NiStream* aStream)
 {
     NiPoint3_SaveBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(self + 0x18, 4);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self + 0x18, 4);
     uint32_t outputValue1 = 0;
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult2);
     const uint64_t value7 = reinterpret_cast<uint64_t>(aStream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cc67d0_58*>(value7)->DoWrite(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult3);

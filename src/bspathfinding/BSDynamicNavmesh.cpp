@@ -825,7 +825,7 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
     unsigned int addUninitialized;
     __int64 v1027;
     __int64 v1029;
-    NavMesh* v1031;
+    NavMesh* navMesh;
     __int64 parentCell;
     __int64 pparentCell;
     __int64 v1046;
@@ -864,9 +864,9 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
         v1029 = (__int64)(arOutNewNavmeshesA->pBuffer) + t6;
         if (v1029 != (__int64)0) {
             *(__int64*)((char*)(v1029)) = (__int64)(arspNavmesh->pPtr);
-            v1031 = arspNavmesh->pPtr;
-            if (v1031 != (__int64)0) {
-                t9 = (__int64)&v1031->uiRefCount;
+            navMesh = arspNavmesh->pPtr;
+            if (navMesh != (__int64)0) {
+                t9 = (__int64)&navMesh->uiRefCount;
                 t11 = (int)_InterlockedIncrement((long*)(t9));
             }
         }
@@ -2489,10 +2489,10 @@ unsigned int BSTArray_Add_InjectedNavmeshRecord(Object* apThis, InjectedNavmeshR
 	{
 	v2->u0 = aValue->uiNavmeshID;
 	v2->p8 = aValue->spParentCell;
-	BSPathingCell* v3 = aValue->spParentCell;
-	if (v3)
+	BSPathingCell* parentCell = aValue->spParentCell;
+	if (parentCell)
 	{
-	_InterlockedIncrement(&v3->uiRefCount);
+	_InterlockedIncrement(&parentCell->uiRefCount);
 	}
 	v2->u10 = aValue->pInfo;
 	v2->p18 = aValue->spNavmesh;

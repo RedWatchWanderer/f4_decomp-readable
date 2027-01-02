@@ -4082,14 +4082,14 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
     (&apArg1->pSearch)[0] = apArg1;
     if (((uint8_t)(apArg1->spRequest->Flags >> 1) & 1) == 0)
     {
-        float value6 = apArg1->spRequest->Start_Location_Location_x;
-        float value7 = apArg1->spRequest->Start_Location_Location_y;
-        float value8 = apArg1->spRequest->Start_Location_Location_z;
+        float locationX = apArg1->spRequest->Start_Location_Location_x;
+        float locationY = apArg1->spRequest->Start_Location_Location_y;
+        float locationZ = apArg1->spRequest->Start_Location_Location_z;
         (&apArg1->Goal_pNavMesh)[0] = 0;
         apArg1->Goal_usTriangle = 0xffff;
-        apArg1->Goal_Location_x = value6;
-        apArg1->Goal_Location_y = value7;
-        apArg1->Goal_Location_z = value8;
+        apArg1->Goal_Location_x = locationX;
+        apArg1->Goal_Location_y = locationY;
+        apArg1->Goal_Location_z = locationZ;
     }
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apArg1);
     auto t1 = sub->pSearch->spRequest;

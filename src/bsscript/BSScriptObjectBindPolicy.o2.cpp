@@ -12977,16 +12977,16 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 	if (v2)
 	{
 	v2->p0 = aValue->pkChildScript;
-	BoundScript* v3 = aValue->pkChildScript;
-	if (v3)
+	BoundScript* childScript = aValue->pkChildScript;
+	if (childScript)
 	{
-	_InterlockedIncrement(&v3->uiRefCount);
+	_InterlockedIncrement(&childScript->uiRefCount);
 	}
 	v2->p8 = aValue->pkParentScript;
-	BSScript_BoundScript* v4 = aValue->pkParentScript;
-	if (v4)
+	BSScript_BoundScript* parentScript = aValue->pkParentScript;
+	if (parentScript)
 	{
-	_InterlockedIncrement(&v4->uiRefCount);
+	_InterlockedIncrement(&parentScript->uiRefCount);
 	}
 	}
 	}

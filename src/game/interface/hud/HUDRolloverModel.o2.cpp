@@ -1261,19 +1261,19 @@ uint64_t BSTCachedCalculation_lambda_cde4dfa0_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (value61 == 0) {
-        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x1);
+        const uint64_t functor = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(functor + 0x1);
         if (value241 == 0) {
             const uint64_t inputEnableManager = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
             const uint64_t callResult421 = BSInputEnableManager_UserEventEnabled(inputEnableManager, 12);
-            const uint8_t value471 = *reinterpret_cast<const uint8_t*>(value201 + 0x1);
-            *reinterpret_cast<uint8_t*>(value201) = static_cast<uint8_t>(callResult421);
+            const uint8_t value471 = *reinterpret_cast<const uint8_t*>(functor + 0x1);
+            *reinterpret_cast<uint8_t*>(functor) = static_cast<uint8_t>(callResult421);
             if (value471 == 0) {
-                *reinterpret_cast<uint8_t*>(value201 + 0x1) = 1;
+                *reinterpret_cast<uint8_t*>(functor + 0x1) = 1;
             }
         }
         const uint8_t value591 = *reinterpret_cast<const uint8_t*>(self + 0x1);
-        const uint8_t value631 = *reinterpret_cast<const uint8_t*>(value201);
+        const uint8_t value631 = *reinterpret_cast<const uint8_t*>(functor);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(static_cast<uint32_t>(value631));
         if (value591 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x1) = 1;

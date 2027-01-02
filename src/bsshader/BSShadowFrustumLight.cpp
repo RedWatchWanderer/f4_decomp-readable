@@ -60,19 +60,19 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t self)
 {
     BSShadowFrustumLight* pThis = reinterpret_cast<BSShadowFrustumLight*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShadowFrustumLight_vftable);
-    const uint64_t value191 = pThis->lShadowMapData_pBuffer;
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0x40);
-    if (value261 != 0) {
-        *reinterpret_cast<uint64_t*>(value191 + 0x40) = 0;
-        const uint32_t atomicValue431 = reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1;
+    const uint64_t lShadowMapDataBuffer = pThis->lShadowMapData_pBuffer;
+    const uint64_t camera = *reinterpret_cast<const uint64_t*>(lShadowMapDataBuffer + 0x40);
+    if (camera != 0) {
+        *reinterpret_cast<uint64_t*>(lShadowMapDataBuffer + 0x40) = 0;
+        const uint32_t atomicValue431 = reinterpret_cast<std::atomic<uint32_t>*>(camera + 0x8)->fetch_sub(1) - 1;
         if (atomicValue431 == 0) {
-            reinterpret_cast<NiRefObject*>(value261)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(camera)->DeleteThis();
         }
     }
     const uint64_t value551 = pThis->lShadowMapData_pBuffer;
-    const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
-    if (value621 != 0) {
-        reinterpret_cast<BSCullingProcess*>(value621)->Invoke(1);
+    const uint64_t cullingProcess = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
+    if (cullingProcess != 0) {
+        reinterpret_cast<BSCullingProcess*>(cullingProcess)->Invoke(1);
     }
     const uint64_t value881 = pThis->lShadowMapData_pBuffer;
     *reinterpret_cast<uint64_t*>(value881 + 0xe0) = 0;

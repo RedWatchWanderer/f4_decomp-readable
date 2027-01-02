@@ -719,7 +719,7 @@ inline uint8_t * acc_0x18_0(uint8_t *r) { return *(uint8_t * *)(r + 0x18); }
 
 uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_t *a1, layout::BGSInventoryItem* a2)
 {
-    int v1;
+    int bits;
     uint8_t *originalReference;
     uint64_t home_8;
 
@@ -727,10 +727,10 @@ uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_
     do {
         if (v3 == 0) break;
         originalReference = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));
-        v1 = *(int *)originalReference;
-        self->hOriginalRef.iBits = v1;
+        bits = *(int *)originalReference;
+        self->hOriginalRef.iBits = bits;
         v3 = v3->spNextStack.pPtr;
-    } while (v1 == BSUntypedPointerHandle_21_5_hNull);
+    } while (bits == BSUntypedPointerHandle_21_5_hNull);
     *(uint32_t *)a1 = self->hOriginalRef.iBits;
     return a1;
 }

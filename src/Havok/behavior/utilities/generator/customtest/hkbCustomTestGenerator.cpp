@@ -2198,20 +2198,20 @@ int64_t hkbCustomTestGeneratorComplexTypes_operator_assign(int64_t argument1,int
   uint32_t value5;
 
   hkbCustomTestGeneratorSimpleTypes_operator_assign();
-  int64_t value2 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeHkObjectPtr;
-  if ((value2 != 0) && (*(short *)(value2 + 10) != 0)) {
+  int64_t complexTypeHkObjectPtr = pHkbCustomTestGeneratorComplexTypes->m_complexTypeHkObjectPtr;
+  if ((complexTypeHkObjectPtr != 0) && (*(short *)(complexTypeHkObjectPtr + 10) != 0)) {
     do {
-      value1 = *(uint32_t *)(value2 + 8);
-    } while (_InterlockedCompareExchange((long *)((uint32_t *)(value2 + 8)), (long)((value1 + 1 ^ value1) & 0xffff ^ value1), (long)(value1)) != (long)(value1));
+      value1 = *(uint32_t *)(complexTypeHkObjectPtr + 8);
+    } while (_InterlockedCompareExchange((long *)((uint32_t *)(complexTypeHkObjectPtr + 8)), (long)((value1 + 1 ^ value1) & 0xffff ^ value1), (long)(value1)) != (long)(value1));
   }
-  int64_t *value3 = reinterpret_cast<int64_t *&>(pHkbCustomTestGeneratorComplexTypes2->m_complexTypeHkObjectPtr);
-  if ((value3 != nullptr) && (*(short *)((int64_t)value3 + 10) != 0)) {
+  int64_t *complexTypeHkObjectPtr2 = reinterpret_cast<int64_t *&>(pHkbCustomTestGeneratorComplexTypes2->m_complexTypeHkObjectPtr);
+  if ((complexTypeHkObjectPtr2 != nullptr) && (*(short *)((int64_t)complexTypeHkObjectPtr2 + 10) != 0)) {
     do {
-      value1 = *(uint32_t *)(value3 + 1);
+      value1 = *(uint32_t *)(complexTypeHkObjectPtr2 + 1);
       value5 = (value1 - 1 ^ value1) & 0xffff ^ value1;
-    } while (_InterlockedCompareExchange((long *)((uint32_t *)(value3 + 1)), (long)(value5), (long)(value1)) != (long)(value1));
+    } while (_InterlockedCompareExchange((long *)((uint32_t *)(complexTypeHkObjectPtr2 + 1)), (long)(value5), (long)(value1)) != (long)(value1));
     if ((short)value5 == 0) {
-      reinterpret_cast<hkReferencedObject*>(value3)->deleteThisReferencedObject();
+      reinterpret_cast<hkReferencedObject*>(complexTypeHkObjectPtr2)->deleteThisReferencedObject();
     }
   }
   pHkbCustomTestGeneratorComplexTypes2->m_complexTypeHkObjectPtr = pHkbCustomTestGeneratorComplexTypes->m_complexTypeHkObjectPtr;

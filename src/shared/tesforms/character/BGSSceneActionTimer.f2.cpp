@@ -9,14 +9,14 @@ float CombatFormulas_GetRandomBetween(float, float);
 void BGSSceneActionTimer_StartAction(uint64_t self)
 {
     BGSSceneActionTimer* pBGSSceneActionTimer = reinterpret_cast<BGSSceneActionTimer*>(self);
-    const float value61 = pBGSSceneActionTimer->fSeconds;
-    const float value111 = pBGSSceneActionTimer->fMinSeconds;
+    const float seconds = pBGSSceneActionTimer->fSeconds;
+    const float minSeconds = pBGSSceneActionTimer->fMinSeconds;
     *reinterpret_cast<uint8_t*>(self + 0x14) = (*reinterpret_cast<const uint8_t*>(self + 0x14) | 1);
-    reinterpret_cast<BGSSceneActionTimer*>(self)->fCurrentSeconds = value61;
-    if (value61 == value111) {
+    reinterpret_cast<BGSSceneActionTimer*>(self)->fCurrentSeconds = seconds;
+    if (seconds == minSeconds) {
         return;
     } else {
-        const float callResult331 = CombatFormulas_GetRandomBetween(value111, value61);
+        const float callResult331 = CombatFormulas_GetRandomBetween(minSeconds, seconds);
         pBGSSceneActionTimer->fCurrentSeconds = callResult331;
         return;
     }

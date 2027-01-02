@@ -11740,15 +11740,15 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
     unsigned int v1011;
     __int64 v1013;
     __int64 v1014;
-    unsigned int v1015;
-    layout::BGSInventoryItem* v1016;
+    unsigned int i_count;
+    layout::BGSInventoryItem* ritem2;
     __int64 v1017;
     unsigned int v1019;
-    const lambda_bef55f28* v1020;
-    layout::BGSInventoryItem* v1021;
+    const lambda_bef55f28* functor;
+    layout::BGSInventoryItem* ritem3;
     int v_lh0;
-    layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* v1022;
-    __int64 v1023;
+    layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* spplacedref2;
+    __int64 pactor2;
     __int64 v1024;
     __int64 v1025;
     unsigned int v1039;
@@ -11760,26 +11760,26 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
             v1013 = v1010;
             v1014 = *(__int64*)((char*)(self->pContainerObjectsA) + (v1013)*8);
             if (v1014 != (__int64)0) {
-                v1015 = (unsigned int)(*(int*)((char*)(v1014)));
-                v1016 = arFunc->ritem;
+                i_count = (unsigned int)(*(int*)((char*)(v1014)));
+                ritem2 = arFunc->ritem;
                 v1017 = reinterpret_cast<ContainerObject*>(v1014)->pObj;
-                v1016->pObject = reinterpret_cast<TESBoundObject*>(v1017);
-                if (v1016->spStackData.pPtr != (__int64)0) {
-                    v1019 = (v1015 < v1011) ? v1011 : v1015;
-                    v1016->spStackData.pPtr->uiCount = (int)(v1019);
+                ritem2->pObject = reinterpret_cast<TESBoundObject*>(v1017);
+                if (ritem2->spStackData.pPtr != (__int64)0) {
+                    v1019 = (i_count < v1011) ? v1011 : i_count;
+                    ritem2->spStackData.pPtr->uiCount = (int)(v1019);
                 }
-                v1020 = arFunc->arFunctor;
-                v1021 = arFunc->ritem;
+                functor = arFunc->arFunctor;
+                ritem3 = arFunc->ritem;
                 v_lh0 = (int)(v1007);
-                v1022 = v1020->spplacedref;
-                v1023 = (__int64)(v1020->pactor);
-                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1021);
-                *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1022);
-                *(__int64*)((char*)((__int64)&lframe) + 16) = v1023;
+                spplacedref2 = functor->spplacedref;
+                pactor2 = (__int64)(functor->pactor);
+                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(ritem3);
+                *(__int64*)((char*)((__int64)&lframe)) = (__int64)(spplacedref2);
+                *(__int64*)((char*)((__int64)&lframe) + 16) = pactor2;
                 v1024 = (__int64)&v_lh0;
                 v1025 = (__int64)&lframe;
                 *(__int64*)((char*)((__int64)&lframe) + 24) = v1024;
-                BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(v1021), v1025, (int)(v1013));
+                BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(ritem3), v1025, (int)(v1013));
             }
             v1010 = v1010 + (unsigned int)1;
         } while (v1010 < self->uiNumContainerObjects);

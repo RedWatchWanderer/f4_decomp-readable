@@ -3144,11 +3144,11 @@ void hkDataClassDict::selfDestruct()
         do
         {
             sub = (Object4*)(*(void**)((uint8_t*)m_enums_m_data + cur));
-            int value9 = sub->m_items_m_capacityAndFlags;
+            int capacityAndFlags = sub->m_items_m_capacityAndFlags;
             sub->m_items_m_size = 0;
-            if (value9 >= 0)
+            if (capacityAndFlags >= 0)
             {
-                allocator->bufFree(sub->m_items_m_data, (value9 & 0x3fffffff) * 0x10);
+                allocator->bufFree(sub->m_items_m_data, (capacityAndFlags & 0x3fffffff) * 0x10);
             }
             sub->m_items_m_data = 0;
             sub->m_items_m_capacityAndFlags = 0x80000000;

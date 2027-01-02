@@ -1743,11 +1743,11 @@ void GameScript_LogFormError_ushort(char*, uint16_t, char*, char*, uint32_t, uin
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_MoveToBaseFunctor_LogObjMoveError(char* self, char* aErrMsg)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0xC));
+    uint32_t stackID = *reinterpret_cast<uint32_t*>((self + 0xC));
     char* value2 = *reinterpret_cast<char**>((self + 0x10));
     char* form = TESForm_GetFormByNumericID(*reinterpret_cast<uint32_t*>((self + 0x18)));
     uint16_t value5 = *reinterpret_cast<uint16_t*>((self + 0x1C));
-    GameScript_LogFormError_ushort(form, value5, aErrMsg, value2, value1, BSScript::ErrorLogger::ERR_ERROR);
+    GameScript_LogFormError_ushort(form, value5, aErrMsg, value2, stackID, BSScript::ErrorLogger::ERR_ERROR);
 }
 }   // namespace ns_GameScript_MoveToBaseFunctor_LogObjMoveError
 
@@ -13331,11 +13331,11 @@ TESForm* ExtraDataList_GetOwner(ExtraDataList*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSTESObjectREFRBindings_lambda_3586aa96_operator_call(lambda_3586aa96* self, char* arg1, layout::BGSInventoryItem_Stack* aStack)
 {
-    const lambda_527243cd* value1 = self->aFunctor;
+    const lambda_527243cd* functor = self->aFunctor;
     TESForm* owner = ExtraDataList_GetOwner(aStack->spExtra.pPtr);
     if (owner != 0) {
         if (owner->cFormType == 0x2D) {
-            *reinterpret_cast<char**>(value1->pretVal) = reinterpret_cast<char*>(owner);
+            *reinterpret_cast<char**>(functor->pretVal) = reinterpret_cast<char*>(owner);
         }
     }
 }
@@ -13451,11 +13451,11 @@ TESForm* ExtraDataList_GetOwner(ExtraDataList*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSTESObjectREFRBindings_lambda_c071646b_operator_call(lambda_c071646b* self, char* arg1, layout::BGSInventoryItem_Stack* aStack)
 {
-    const lambda_6569a06e* value1 = self->aFunctor;
+    const lambda_6569a06e* functor = self->aFunctor;
     TESForm* owner = ExtraDataList_GetOwner(aStack->spExtra.pPtr);
     if (owner != 0) {
         if (owner->cFormType == 0xE) {
-            *reinterpret_cast<char**>(value1->pretVal) = reinterpret_cast<char*>(owner);
+            *reinterpret_cast<char**>(functor->pretVal) = reinterpret_cast<char*>(owner);
         }
     }
 }
@@ -14831,8 +14831,8 @@ void ExtraDataList_GetUniqueID(__int64, __int64, __int64);
 
 int BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call(lambda_ca0d0b9c* self, layout::BGSInventoryItem* aItem)
 {
-    unsigned int v1007;
-    const lambda_383d2147* v1008;
+    unsigned int uniqueID;
+    const lambda_383d2147* functor;
     layout::BGSInventoryItem_Stack* v1009;
     unsigned int v1010;
     unsigned int v1011;
@@ -14844,8 +14844,8 @@ int BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call(lambda_ca0d0b9c* self
     ExtraDataList* v1028;
     const lambda_77ed0261* v1029;
     __int64 ownerAsRef;
-    v1007 = (unsigned int)(self->usUniqueID);
-    v1008 = self->aFunctor;
+    uniqueID = (unsigned int)(self->usUniqueID);
+    functor = self->aFunctor;
     v1009 = aItem->spStackData.pPtr;
     v1010 = (unsigned int)(1);
     v1011 = (unsigned int)0;
@@ -14858,9 +14858,9 @@ int BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call(lambda_ca0d0b9c* self
         v_lh1 = (int)(v1011);
         ExtraDataList_GetUniqueID((__int64)(v1012), v1014, v1013);
         v1010 = (unsigned int)(1);
-        if (v_lh0 == (unsigned short)(v1007)) {
+        if (v_lh0 == (unsigned short)(uniqueID)) {
             v1028 = v1009->spExtra.pPtr;
-            v1029 = v1008->aFunctor;
+            v1029 = functor->aFunctor;
             v1010 = v1011;
             ownerAsRef = ExtraDataList_GetOwnerAsRef((__int64)(v1028));
             *(__int64*)((char*)(v1029->pretVal)) = ownerAsRef;
@@ -19179,9 +19179,9 @@ void GameScript_ModifyExtraData_lambda_2836ae45(char* aObj, char* aFunctor)
     char* value1 = reinterpret_cast<GameScript::RefrOrInventoryObj*>(aObj)->pRef;
     if (value1 != 0) {
         ExtraDataList_RemoveKeywordOverride(*reinterpret_cast<char**>((value1 + 0x100)), *reinterpret_cast<char**>(aFunctor));
-        char* value8 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((aFunctor + 0x8)));
-        if (value8 != 0) {
-            TESObjectREFR_PostKeywordsModified(value8);
+        char* ref = *reinterpret_cast<char**>(*reinterpret_cast<char**>((aFunctor + 0x8)));
+        if (ref != 0) {
+            TESObjectREFR_PostKeywordsModified(ref);
         }
         return;
     }
@@ -19255,9 +19255,9 @@ void GameScript_ModifyExtraData_lambda_c385c76f(char* aObj, char* aFunctor)
     if (value1 != 0) {
         uint8_t value4 = *aFunctor;
         ExtraDataList_SetExtraFlag(*reinterpret_cast<char**>((value1 + 0x100)), EXTRA_FLAG_PLAYER_HAS_TAKEN, value4);
-        char* value8 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((aFunctor + 0x8)));
-        if (value8 != 0) {
-            reinterpret_cast<TESObjectREFR*>(value8)->AddChange(0x80000000);
+        char* ref = *reinterpret_cast<char**>(*reinterpret_cast<char**>((aFunctor + 0x8)));
+        if (ref != 0) {
+            reinterpret_cast<TESObjectREFR*>(ref)->AddChange(0x80000000);
         }
         return;
     }
@@ -19286,9 +19286,9 @@ void GameScript_ModifyExtraData_lambda_cb557151(char* aObj, char* aFunctor)
     char* value1 = reinterpret_cast<GameScript::RefrOrInventoryObj*>(aObj)->pRef;
     if (value1 != 0) {
         ExtraDataList_AddKeywordOverride(*reinterpret_cast<char**>((value1 + 0x100)), *reinterpret_cast<char**>(aFunctor), 0);
-        char* value8 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((aFunctor + 0x8)));
-        if (value8 != 0) {
-            TESObjectREFR_PostKeywordsModified(value8);
+        char* ref = *reinterpret_cast<char**>(*reinterpret_cast<char**>((aFunctor + 0x8)));
+        if (ref != 0) {
+            TESObjectREFR_PostKeywordsModified(ref);
         }
         return;
     }
@@ -19800,9 +19800,9 @@ uint64_t ExtraDataList_GetOwner(ExtraDataList*);
 
 void GameScript_ReadExtraData_lambda_527243cd(layout::GameScript_RefrOrInventoryObj* aObj, lambda_527243cd* aFunctor)
 {
-    layout::TESObjectREFR* value1 = reinterpret_cast<layout::TESObjectREFR*>(aObj->pRef);
-    if (value1 != 0) {
-        const uint64_t callResult1 = ExtraDataList_GetOwner(value1->spExtraList.pPtr);
+    layout::TESObjectREFR* ref = reinterpret_cast<layout::TESObjectREFR*>(aObj->pRef);
+    if (ref != 0) {
+        const uint64_t callResult1 = ExtraDataList_GetOwner(ref->spExtraList.pPtr);
         if (callResult1 != 0) {
             const uint8_t value4 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
             if (value4 == 0x2d) {

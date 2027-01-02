@@ -858,7 +858,7 @@ void CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3_Enter_CombatBe
     if (sub)
     {
         unsigned char value4 = this->m30;
-        int value3 = this->Data2;
+        int data2 = this->Data2;
         int value5 = (&this->m28)[0];
         auto t4 = (uint64_t*)sub;
         sub->m10 = 0xff7fffff;
@@ -866,7 +866,7 @@ void CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3_Enter_CombatBe
 
         (t4)[0] = 0;
         ((uint64_t*)sub)[1] = 0;
-        sub->m1c = value3;
+        sub->m1c = data2;
         sub->m18 = value5;
         sub->m20 = value4;
     }

@@ -8459,28 +8459,28 @@ void BSPlatform_BSLegalDocument_dtor(char* self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value2, false);
-    char* value5 = pBSLegalDocument->sInternalURL_pString;
-    if (value5 != 0) {
+    char* sInternalURL = pBSLegalDocument->sInternalURL_pString;
+    if (sInternalURL != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(sInternalURL, false);
         pBSLegalDocument->sInternalURL_pString = 0;
     }
-    char* value11 = pBSLegalDocument->sInternalType_pString;
-    if (value11 != 0) {
+    char* sInternalType = pBSLegalDocument->sInternalType_pString;
+    if (sInternalType != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value11, false);
+        MemoryManager_Instance_cbuffer.Deallocate(sInternalType, false);
         pBSLegalDocument->sInternalType_pString = 0;
     }
-    char* value17 = pBSLegalDocument->sInternalName_pString;
-    if (value17 != 0) {
+    char* sInternalName = pBSLegalDocument->sInternalName_pString;
+    if (sInternalName != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value17, false);
+        MemoryManager_Instance_cbuffer.Deallocate(sInternalName, false);
         pBSLegalDocument->sInternalName_pString = 0;
     }
 }

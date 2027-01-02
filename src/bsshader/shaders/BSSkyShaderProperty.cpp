@@ -41,7 +41,7 @@ void BSShaderProperty_CopyMembers();
 
 void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
 {
-    __int64 ptr2;
+    __int64 texture;
     __int64 ptr3;
     int value;
     BSShaderProperty_CopyMembers();
@@ -49,17 +49,17 @@ void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
     __int64 count = 3;
     __int64 ptr = pDest - obj;
     do {
-        ptr2 = *(__int64*)cursor;
+        texture = *(__int64*)cursor;
         ptr3 = *(__int64*)(ptr + cursor);
-        if (ptr2 != ptr3) {
+        if (texture != ptr3) {
             if (ptr3 != 0) {
                 _InterlockedIncrement((long*)(ptr3 + 8));
             }
             *(__int64*)cursor = ptr3;
-            if (ptr2 != 0) {
-                value = _InterlockedDecrement((long*)(ptr2 + 8));
+            if (texture != 0) {
+                value = _InterlockedDecrement((long*)(texture + 8));
                 if (value == 0) {
-                    ((NiRefObject*)ptr2)->DeleteThis();
+                    ((NiRefObject*)texture)->DeleteThis();
                 }
             }
         }

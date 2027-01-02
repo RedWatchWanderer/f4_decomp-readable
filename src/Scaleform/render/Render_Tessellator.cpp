@@ -13959,7 +13959,7 @@ MonotoneType* Scaleform_Render_Tessellator_startMonotone(uint64_t, uint32_t);
 void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,PendingEndType* pe,unsigned int style)
 
 {
-  MonotoneType* value1;
+  MonotoneType* monotone2;
   uint64_t startMonotone;
   MonotoneType* destination3;
   MonotoneType* destination4;
@@ -13973,11 +13973,11 @@ void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,P
     }
     if ((static_cast<int>(destination4->style) != style) && (destination4->start != 0)) {
       destination3 = Scaleform_Render_Tessellator_startMonotone(self,style);
-      value1 = pe->monotone;
-      destination3->start = value1->start;
-      reinterpret_cast<uint64_t*>(destination3)[1] = reinterpret_cast<uint64_t*>(value1)[1];
-      reinterpret_cast<uint64_t*>(destination3)[2] = reinterpret_cast<uint64_t*>(value1)[2];
-      destination3->lowerBase = value1->lowerBase;
+      monotone2 = pe->monotone;
+      destination3->start = monotone2->start;
+      reinterpret_cast<uint64_t*>(destination3)[1] = reinterpret_cast<uint64_t*>(monotone2)[1];
+      reinterpret_cast<uint64_t*>(destination3)[2] = reinterpret_cast<uint64_t*>(monotone2)[2];
+      destination3->lowerBase = monotone2->lowerBase;
       destination4 = pe->monotone;
       destination4->start = nullptr;
       reinterpret_cast<int64_t*>(destination4)[1] = -1;

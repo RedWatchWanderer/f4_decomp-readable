@@ -1854,20 +1854,20 @@ void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t
 {
     CombatInventory* pCombatInventory = reinterpret_cast<CombatInventory*>(self);
     CombatEquipment_Clear((self + 0x160), arg2, arg3, arg4);
-    const uint64_t value251 = pCombatInventory->EquippedItemArray_pBuffer;
-    if (value251 == 0) {
+    const uint64_t equippedItemArrayBuffer = pCombatInventory->EquippedItemArray_pBuffer;
+    if (equippedItemArrayBuffer == 0) {
         pCombatInventory->UpdateTimer_fTargetTime = 0xbf800000u;
         return;
     } else {
-        const uint32_t value371 = pCombatInventory->EquippedItemArray_iSize;
-        if (value371 == 0) {
+        const uint32_t equippedItemArraySize = pCombatInventory->EquippedItemArray_iSize;
+        if (equippedItemArraySize == 0) {
             pCombatInventory->EquippedItemArray_iSize = 0;
             *reinterpret_cast<uint32_t*>(self + 0x1ac) = 0xbf800000u;
             return;
         } else {
-            uint64_t loopValue1 = static_cast<uint64_t>(value371);
-            uint64_t loopValue2 = value251;
-            uint64_t loopValue3 = static_cast<uint64_t>(value371);
+            uint64_t loopValue1 = static_cast<uint64_t>(equippedItemArraySize);
+            uint64_t loopValue2 = equippedItemArrayBuffer;
+            uint64_t loopValue3 = static_cast<uint64_t>(equippedItemArraySize);
             for (;;) {
                 const uint64_t value541 = reinterpret_cast<CombatEquippedItem*>(loopValue2)->spItem;
                 if (value541 != 0) {

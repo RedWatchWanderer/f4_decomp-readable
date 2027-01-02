@@ -3517,11 +3517,11 @@ uint64_t TESRace_GetFacialBoneRegionByIndex(uint64_t self, uint64_t aeSex, uint6
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeSex)))) * 8) + 0x698);
     if (value1 != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x40);
-        if (value2 != 0) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x10);
+        const uint64_t facialBoneRegionsA = *reinterpret_cast<const uint64_t*>(value1 + 0x40);
+        if (facialBoneRegionsA != 0) {
+            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(facialBoneRegionsA + 0x10);
             if (!(static_cast<uint32_t>(auiIndex) >= value3)) {
-                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
+                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(facialBoneRegionsA);
                 const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
                 return value5;
             }

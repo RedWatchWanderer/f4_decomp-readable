@@ -234,11 +234,11 @@ struct InterlockedWord4At28 {
 HolotapeChatterEvent* HolotapeChatterEvent_ctor(HolotapeChatterEvent* self, layout::NiPointer_TESObjectREFR* aspRef, layout::NiPointer_TESObjectREFR* aspTapeRef, uint64_t apChatter, float afNumericData, uint64_t auiTapeBaseID, uint64_t ausTapeUniqueID)
 {
     self->spRef.m_pObject = aspRef->m_pObject;
-    TESObjectREFR* value221 = aspRef->m_pObject;
-    if (value221 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value221)->value);
+    TESObjectREFR* objectREFR = aspRef->m_pObject;
+    if (objectREFR != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(objectREFR)->value);
     }
-    self->spRef.m_pObject = value221;
+    self->spRef.m_pObject = objectREFR;
     BSFixedString_ctor_char((reinterpret_cast<uint64_t>(&self->strChatter)), apChatter);
     self->fNumericData = afNumericData;
     self->spTapeRef.m_pObject = aspTapeRef->m_pObject;

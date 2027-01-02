@@ -1851,33 +1851,33 @@ uint64_t Scaleform_ListAllocBase_allocate_TextNotifier(uint64_t);
 
 uint64_t Scaleform_Render_GlyphQueue_CreateNotifier(uint64_t self, GlyphNode* node, uint64_t tm)
 {
-    layout::Render_GlyphSlot* value1 = node->pSlot;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
-    if (value2 != reinterpret_cast<uint64_t>(&value1->TextFields)) {
+    layout::Render_GlyphSlot* slot = node->pSlot;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
+    if (value2 != reinterpret_cast<uint64_t>(&slot->TextFields)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x10);
         if (tm == value3) {
             return static_cast<uint64_t>(0);
         }
         const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_TextNotifier((self + 0x118));
-        reinterpret_cast<Scaleform::Render::TextNotifier*>(callResult1)->pSlot = reinterpret_cast<uint64_t>(value1);
+        reinterpret_cast<Scaleform::Render::TextNotifier*>(callResult1)->pSlot = reinterpret_cast<uint64_t>(slot);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = tm;
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
-        *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = reinterpret_cast<uint64_t>(&value1->TextFields);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
+        *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = reinterpret_cast<uint64_t>(&slot->TextFields);
         *reinterpret_cast<uint64_t*>(callResult1) = value7;
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
+        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
         *reinterpret_cast<uint64_t*>(value10 + 0x8) = callResult1;
-        *reinterpret_cast<uint64_t*>(&value1->TextFields) = callResult1;
+        *reinterpret_cast<uint64_t*>(&slot->TextFields) = callResult1;
         return callResult1;
     }
     const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_TextNotifier((self + 0x118));
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x18) = reinterpret_cast<uint64_t>(value1);
+    *reinterpret_cast<uint64_t*>(callResult1 + 0x18) = reinterpret_cast<uint64_t>(slot);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = tm;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = reinterpret_cast<uint64_t>(&value1->TextFields);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
+    *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = reinterpret_cast<uint64_t>(&slot->TextFields);
     *reinterpret_cast<uint64_t*>(callResult1) = value6;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = callResult1;
-    *reinterpret_cast<uint64_t*>(&value1->TextFields) = callResult1;
+    *reinterpret_cast<uint64_t*>(&slot->TextFields) = callResult1;
     return callResult1;
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_CreateNotifier

@@ -493,13 +493,13 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     {
         delete pPlaceableLODWater2;
     }
-    Object4* value10 = apThis->spNoiseTexture2_m_pObject;
+    Object4* noiseTexture2 = apThis->spNoiseTexture2_m_pObject;
     apThis->pPlaceableLODWater = 0;
-    if (value10 != 0)
+    if (noiseTexture2 != 0)
     {
-        if (_InterlockedDecrement((long*)&value10->m_uiRefCount) == 0)
+        if (_InterlockedDecrement((long*)&noiseTexture2->m_uiRefCount) == 0)
         {
-            value10->DeleteThis();
+            noiseTexture2->DeleteThis();
         }
     }
     if (apThis->spNoiseTexture1_m_pObject != 0)

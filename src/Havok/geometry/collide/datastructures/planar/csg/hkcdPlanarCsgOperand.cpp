@@ -385,7 +385,7 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hk
     srcPolyIds.m_capacityAndFlags = 2147483648;
     Object2* sub = (Object2*)((uint8_t*)value + (__int64)geomSourceId * 24);
     hkcdPlanarGeometry_getAllPolygons(sub->m_geometry, &srcPolyIds, geomRes);
-    void* value4 = sub->m_geometry;
+    void* geometry = sub->m_geometry;
     void* value5 = sub->m_geometry->m18;
     if (value5 != hkcdPlanarCsgOperand_getPlanesCollection(this))
     {
@@ -395,7 +395,7 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hk
     }
     else
     {
-        hkcdPlanarGeometry_appendGeometryPolygons_2(geomRes, value4, &srcPolyIds, (sub->m_flipPolygons != 0), polyIds, (sub->m_materialOffset));
+        hkcdPlanarGeometry_appendGeometryPolygons_2(geomRes, geometry, &srcPolyIds, (sub->m_flipPolygons != 0), polyIds, (sub->m_materialOffset));
     }
     srcPolyIds.m_size = 0;
     if ((int)srcPolyIds.m_capacityAndFlags >= 0)

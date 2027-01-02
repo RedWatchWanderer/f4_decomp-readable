@@ -6450,7 +6450,7 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
         __int64 fourth;
     } locals;
     __int64 ptr;
-    unsigned int value6;
+    unsigned int refCount;
     __int64 value4 = 0;
     if (ctr != 0) {
         value4 = ((Callback)*(__int64*)((char*)*(__int64*)ctr + 0x38))(ctr);
@@ -6469,9 +6469,9 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
                 }
                 Scaleform_GFx_AS3_FindPropertyWith(result, vm, (__int64)&locals, mn, Scaleform::GFx::AS3::FindGet);
                 if (((unsigned char)ptr & 1) == 0 && ptr != 0) {
-                    value6 = *(int*)(ptr + 0x20);
-                    if ((value6 & 4194303) != 0) {
-                        *(int*)(ptr + 0x20) = value6 - 1;
+                    refCount = *(int*)(ptr + 0x20);
+                    if ((refCount & 4194303) != 0) {
+                        *(int*)(ptr + 0x20) = refCount - 1;
                         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptr);
                     }
                 }

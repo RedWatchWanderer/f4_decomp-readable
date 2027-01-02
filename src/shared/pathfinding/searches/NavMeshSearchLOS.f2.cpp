@@ -372,13 +372,13 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
     __int64 navMesh;
     __int64 losMap;
     unsigned int navmeshID;
-    unsigned int v1022;
+    unsigned int triangle;
     __int64 v1029;
     unsigned int i;
-    unsigned int v1039;
+    unsigned int ignoreLocationsSize;
     float v1040;
-    float v1041;
-    float v1042;
+    float locationX;
+    float locationY;
     float v1043;
     float v1046;
     float v1047;
@@ -397,26 +397,26 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
     navMesh = *(__int64*)((char*)(apNode) + 8);
     losMap = *(__int64*)((char*)(self) + 400);
     navmeshID = ((vc0*)(navMesh))->QNavmeshID();
-    v1022 = (unsigned int)(*(unsigned short*)((char*)(apNode) + 16));
-    vGet = BSPathingLOSMap_GetAt(losMap, (int)(navmeshID), (int)(v1022));
+    triangle = (unsigned int)(*(unsigned short*)((char*)(apNode) + 16));
+    vGet = BSPathingLOSMap_GetAt(losMap, (int)(navmeshID), (int)(triangle));
     if (vGet < 0) {
         v1029 = *(__int64*)((char*)(self) + 360);
         i = (unsigned int)0;
-        v1039 = (unsigned int)(*(int*)((char*)(v1029) + 344));
-        if (v1039 != (unsigned int)0) {
+        ignoreLocationsSize = (unsigned int)(*(int*)((char*)(v1029) + 344));
+        if (ignoreLocationsSize != (unsigned int)0) {
             v1040 = *(float*)((char*)(v1029) + 352);
-            v1041 = *(float*)((char*)(apNode) + 24);
-            v1042 = *(float*)((char*)(apNode) + 28);
+            locationX = *(float*)((char*)(apNode) + 24);
+            locationY = *(float*)((char*)(apNode) + 28);
             v1029 = *(__int64*)((char*)(v1029) + 328);
             v1043 = v1040 * v1040;
             do {
-                v1046 = v1041 - *(float*)((char*)(v1029));
-                v1047 = v1042 - reinterpret_cast<NiPoint3*>(v1029)->y;
+                v1046 = locationX - *(float*)((char*)(v1029));
+                v1047 = locationY - reinterpret_cast<NiPoint3*>(v1029)->y;
                 Help_1(v1048, v1046, v1049, v1047, v1050);
                 if (v1050 < v1043) goto LocalL;
                 i = i + (unsigned int)1;
                 v1029 = v1029 + (__int64)12;
-            } while (i < v1039);
+            } while (i < ignoreLocationsSize);
         }
         return true;
         LocalL:;

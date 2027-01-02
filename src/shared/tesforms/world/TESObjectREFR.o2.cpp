@@ -6184,16 +6184,16 @@ unsigned int TESObjectREFR_lambda_3b7d2ebb_operator_call(Object* apThis, Contain
 {
 	if (apContObj)
 	{
-	BGSInventoryItem* v0 = apThis->ritem;
+	BGSInventoryItem* ritem2 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
 	unsigned int v3 = v1;
-	if (v0->spStackData)
+	if (ritem2->spStackData)
 	{
-	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
+	ritem2->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
-	BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(apThis->ritem, apThis->arFunctor, v0, v3);
+	BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(apThis->ritem, apThis->arFunctor, ritem2, v3);
 	return BSContainer::Continue;
 	}
 	return BSContainer::Continue;
@@ -6572,21 +6572,21 @@ unsigned int TESObjectREFR_lambda_674b5da7_operator_call(Object* apThis, Contain
 	unsigned int result = 1;
 	if (apContObj)
 	{
-	BGSInventoryItem* v0 = apThis->ritem;
+	BGSInventoryItem* ritem2 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
 	unsigned int v3 = v1;
-	if (v0->spStackData)
+	if (ritem2->spStackData)
 	{
-	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
+	ritem2->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
-	HasAliasedObjectFunctor* v4 = apThis->arFunctor;
-	unsigned char hasExtra = BGSInventoryItem_HasExtra(apThis->ritem, 0x88, v0, v3);
+	HasAliasedObjectFunctor* functor = apThis->arFunctor;
+	unsigned char hasExtra = BGSInventoryItem_HasExtra(apThis->ritem, 0x88, ritem2, v3);
 	unsigned int v5 = 1;
 	if (hasExtra)
 	{
-	v4->bFound = 1;
+	functor->bFound = 1;
 	v5 = 0;
 	}
 	result = v5;
@@ -6822,13 +6822,13 @@ int TESObjectREFR_lambda_e6a68d6b_operator_call(Object* apArg1, ContainerObject*
         {
             value->spStackData->uiCount = ((unsigned int)value2 < 1 ? 1 : value2);
         }
-        BGSInventoryItem* value3 = apArg1->ritem;
-        Object5* value4 = apArg1->arFunctor;
+        BGSInventoryItem* ritem2 = apArg1->ritem;
+        Object5* functor = apArg1->arFunctor;
         int value6 = 1;
-        if ((TESContainer_IsGold(value3->pObject)) != 0)
+        if ((TESContainer_IsGold(ritem2->pObject)) != 0)
         {
-            unsigned int result = BGSInventoryItem_SumStackCounts(value3);
-            (&value4->uiamount)[0]->m0 = (int)result;
+            unsigned int result = BGSInventoryItem_SumStackCounts(ritem2);
+            (&functor->uiamount)[0]->m0 = (int)result;
             value6 = 0;
         }
         value7 = value6;

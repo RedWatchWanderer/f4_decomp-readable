@@ -6506,11 +6506,11 @@ unsigned int PowerArmor_lambda_efda3b11_operator_call(Object* apThis, BGSMod_Att
 	{
 	if (!apThis->abIgnoreCollections->u0 || !((unsigned char)(arMod->iFormFlags >> 7) & 1))
 	{
-	Type4_8* v0 = apThis->arFunctor;
-	unsigned char r0 = BGSMod_Attachment_Mod_TryAttach3DRecurse(arMod, v0->pfurn3d->u0, 0, v0->parmorinstdata->u0);
+	Type4_8* functor = apThis->arFunctor;
+	unsigned char r0 = BGSMod_Attachment_Mod_TryAttach3DRecurse(arMod, functor->pfurn3d->u0, 0, functor->parmorinstdata->u0);
 	if (r0)
 	{
-	BGSObjectInstanceExtra_AddMod(v0->pfurnitureInstanceExtra->u0, arMod, 0, 1, 1);
+	BGSObjectInstanceExtra_AddMod(functor->pfurnitureInstanceExtra->u0, arMod, 0, 1, 1);
 	}
 	}
 	}

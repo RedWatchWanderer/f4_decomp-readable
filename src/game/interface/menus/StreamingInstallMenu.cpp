@@ -34,29 +34,29 @@ void StreamingInstallMenu_dtor(char* self)
     *reinterpret_cast<char**>(((self + 0x128) - 0x128)) = StreamingInstallMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x128) - 0x118)) = StreamingInstallMenu_vftable_BSInputEventUser;
     BSTArray_dtor_CreationClubMenu((self + 0x128));
-    char* value2 = reinterpret_cast<char*&>(pThis->pBackgroundScreen);
-    if (value2 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value2);
+    char* backgroundScreen = reinterpret_cast<char*&>(pThis->pBackgroundScreen);
+    if (backgroundScreen != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(backgroundScreen);
     }
-    char* value6 = reinterpret_cast<char*&>(pThis->pLoadingIcon);
-    if (value6 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value6);
+    char* loadingIcon = reinterpret_cast<char*&>(pThis->pLoadingIcon);
+    if (loadingIcon != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(loadingIcon);
     }
-    char* value10 = reinterpret_cast<char*&>(pThis->pFilterHolder);
-    if (value10 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value10);
+    char* filterHolder = reinterpret_cast<char*&>(pThis->pFilterHolder);
+    if (filterHolder != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(filterHolder);
     }
-    char* value14 = reinterpret_cast<char*&>(pThis->pProgressPercentCharTextbox);
-    if (value14 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value14);
+    char* progressPercentCharTextbox = reinterpret_cast<char*&>(pThis->pProgressPercentCharTextbox);
+    if (progressPercentCharTextbox != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(progressPercentCharTextbox);
     }
-    char* value18 = reinterpret_cast<char*&>(pThis->pProgressNumberTextbox);
-    if (value18 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value18);
+    char* progressNumberTextbox = reinterpret_cast<char*&>(pThis->pProgressNumberTextbox);
+    if (progressNumberTextbox != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(progressNumberTextbox);
     }
-    char* value22 = reinterpret_cast<char*&>(pThis->pProgressTextTextbox);
-    if (value22 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value22);
+    char* progressTextTextbox = reinterpret_cast<char*&>(pThis->pProgressTextTextbox);
+    if (progressTextTextbox != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(progressTextTextbox);
     }
     GameMenuBase_dtor(self);
 }

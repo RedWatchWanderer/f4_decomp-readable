@@ -7953,8 +7953,8 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, EquippedItem* arE
 {
     if (arEquippedItem->Item_pObject->cFormType == apArg1->aeFormType->m0)
     {
-        Object6* value3 = apArg1->arFunctor->arFunctor;
-        Object8* value4 = value3->bfoundMeleeAttackState;
+        Object6* functor = apArg1->arFunctor->arFunctor;
+        Object8* value4 = functor->bfoundMeleeAttackState;
         int value2 = arEquippedItem->spData->m38;
         int value;
         if (value4->m0 == 0 && ((unsigned int)(value2 - 1)) > 5)
@@ -7968,7 +7968,7 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, EquippedItem* arE
         (&value4->m0)[0] = value;
         if (value2 != 0)
         {
-            StopActorAttack_Actor_Combat(value3->arFunctor->__this, arEquippedItem->EquipIndex, value2, value3);
+            StopActorAttack_Actor_Combat(functor->arFunctor->__this, arEquippedItem->EquipIndex, value2, functor);
         }
     }
     return BSContainer::Continue;

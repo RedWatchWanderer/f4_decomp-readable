@@ -3693,29 +3693,29 @@ float HUDTargetHealthModel_lambda_41816e3c_operator_call(void*);
 
 float HUDTargetHealthModel_lambda_3d413924_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->useForcedHealth;
-	if (!v0->hasValue)
+	Type1_0* useForcedHealth2 = apThis->useForcedHealth;
+	if (!useForcedHealth2->hasValue)
 	{
-	unsigned char r0 = HUDTargetHealthModel_lambda_ff05af96_operator_call(&v0->k8);
-	v0->AlignedBuffer = r0;
-	if (!v0->hasValue)
+	unsigned char r0 = HUDTargetHealthModel_lambda_ff05af96_operator_call(&useForcedHealth2->k8);
+	useForcedHealth2->AlignedBuffer = r0;
+	if (!useForcedHealth2->hasValue)
 	{
-	v0->hasValue = 1;
+	useForcedHealth2->hasValue = 1;
 	}
 	}
-	if (v0->AlignedBuffer)
+	if (useForcedHealth2->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->calculatedEnemyHealth;
-	if (!v1->hasValue)
+	Type2_8* calculatedEnemyHealth2 = apThis->calculatedEnemyHealth;
+	if (!calculatedEnemyHealth2->hasValue)
 	{
-	float r1 = HUDTargetHealthModel_lambda_41816e3c_operator_call(&v1->k8);
-	v1->AlignedBuffer = r1;
-	if (!v1->hasValue)
+	float r1 = HUDTargetHealthModel_lambda_41816e3c_operator_call(&calculatedEnemyHealth2->k8);
+	calculatedEnemyHealth2->AlignedBuffer = r1;
+	if (!calculatedEnemyHealth2->hasValue)
 	{
-	v1->hasValue = 1;
+	calculatedEnemyHealth2->hasValue = 1;
 	}
 	}
-	return v1->AlignedBuffer;
+	return calculatedEnemyHealth2->AlignedBuffer;
 	}
 	return 0.0f;
 }
@@ -5563,20 +5563,20 @@ uint64_t BSTCachedCalculation_lambda_711500ec_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x8);
     if (value61 == 0) {
-        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x8);
+        const uint64_t functor = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
         if (value241 == 0) {
-            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value201 + 0x10);
+            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(functor + 0x10);
             const uint64_t callResult341 = BSTCachedCalculation_lambda_bf069a7c_operator_call(value301);
             const uint64_t callResult421 = GetAsActor_TESForm(*reinterpret_cast<const uint64_t*>(callResult341));
-            const uint8_t value471 = *reinterpret_cast<const uint8_t*>(value201 + 0x8);
-            *reinterpret_cast<uint64_t*>(value201) = callResult421;
+            const uint8_t value471 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
+            *reinterpret_cast<uint64_t*>(functor) = callResult421;
             if (value471 == 0) {
-                *reinterpret_cast<uint8_t*>(value201 + 0x8) = 1;
+                *reinterpret_cast<uint8_t*>(functor + 0x8) = 1;
             }
         }
-        const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value201);
-        const uint64_t callResult661 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(value601)->GetCurrentScene());
+        const uint64_t alignedBuffer = *reinterpret_cast<const uint64_t*>(functor);
+        const uint64_t callResult661 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(alignedBuffer)->GetCurrentScene());
         const uint8_t value721 = *reinterpret_cast<const uint8_t*>(self + 0x8);
         *reinterpret_cast<uint64_t*>(self) = callResult661;
         if (value721 == 0) {
@@ -6531,19 +6531,19 @@ uint64_t BSTCachedCalculation_lambda_dbafc51c_operator_call(uint64_t self)
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (value61 == 0) {
         const uint64_t player = pPlayer;
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
+        const uint64_t functor = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
         if (value361 == 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value321 + 0x10);
+            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(functor + 0x10);
             const uint64_t callResult461 = BSTCachedCalculation_lambda_bf069a7c_operator_call(value421);
             const uint64_t callResult541 = GetAsActor_TESForm(*reinterpret_cast<const uint64_t*>(callResult461));
-            const uint8_t value591 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
-            *reinterpret_cast<uint64_t*>(value321) = callResult541;
+            const uint8_t value591 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
+            *reinterpret_cast<uint64_t*>(functor) = callResult541;
             if (value591 == 0) {
-                *reinterpret_cast<uint8_t*>(value321 + 0x8) = 1;
+                *reinterpret_cast<uint8_t*>(functor + 0x8) = 1;
             }
         }
-        const uint64_t callResult781 = Actor_IsInCombatWithActor(*reinterpret_cast<const uint64_t*>(value321), player);
+        const uint64_t callResult781 = Actor_IsInCombatWithActor(*reinterpret_cast<const uint64_t*>(functor), player);
         const uint8_t value831 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult781);
         if (value831 == 0) {
@@ -6567,19 +6567,19 @@ uint64_t BSTCachedCalculation_lambda_dd470f01_operator_call(uint64_t self)
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (value61 == 0) {
         const uint64_t player = pPlayer;
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
+        const uint64_t functor = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
         if (value361 == 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value321 + 0x10);
+            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(functor + 0x10);
             const uint64_t callResult461 = BSTCachedCalculation_lambda_bf069a7c_operator_call(value421);
             const uint64_t callResult541 = GetAsActor_TESForm(*reinterpret_cast<const uint64_t*>(callResult461));
-            const uint8_t value591 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
-            *reinterpret_cast<uint64_t*>(value321) = callResult541;
+            const uint8_t value591 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
+            *reinterpret_cast<uint64_t*>(functor) = callResult541;
             if (value591 == 0) {
-                *reinterpret_cast<uint8_t*>(value321 + 0x8) = 1;
+                *reinterpret_cast<uint8_t*>(functor + 0x8) = 1;
             }
         }
-        const uint64_t callResult781 = Actor_GetHostileToActor(*reinterpret_cast<const uint64_t*>(value321), player);
+        const uint64_t callResult781 = Actor_GetHostileToActor(*reinterpret_cast<const uint64_t*>(functor), player);
         const uint8_t value831 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult781);
         if (value831 == 0) {
@@ -6687,20 +6687,20 @@ uint64_t BSTCachedCalculation_lambda_ebed50ea_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (value61 == 0) {
-        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x4);
+        const uint64_t nextPossibleType = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(nextPossibleType + 0x4);
         if (value241 == 0) {
-            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value201 + 0x8);
+            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(nextPossibleType + 0x8);
             const uint64_t callResult341 = HUDTargetHealthModel_lambda_80ecd673_operator_call(value301);
-            const uint8_t value391 = *reinterpret_cast<const uint8_t*>(value201 + 0x4);
-            *reinterpret_cast<uint32_t*>(value201) = static_cast<uint32_t>(callResult341);
+            const uint8_t value391 = *reinterpret_cast<const uint8_t*>(nextPossibleType + 0x4);
+            *reinterpret_cast<uint32_t*>(nextPossibleType) = static_cast<uint32_t>(callResult341);
             if (value391 == 0) {
-                *reinterpret_cast<uint8_t*>(value201 + 0x4) = 1;
+                *reinterpret_cast<uint8_t*>(nextPossibleType + 0x4) = 1;
             }
         }
         const uint64_t value511 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint32_t value551 = *reinterpret_cast<const uint32_t*>(value511 + 0xa0);
-        const uint32_t value611 = *reinterpret_cast<const uint32_t*>(value201);
+        const uint32_t value611 = *reinterpret_cast<const uint32_t*>(nextPossibleType);
         const uint8_t value711 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(static_cast<int32_t>(value611) <= static_cast<int32_t>(value551));
         if (value711 == 0) {

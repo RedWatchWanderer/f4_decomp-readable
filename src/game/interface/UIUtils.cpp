@@ -1542,8 +1542,8 @@ uint32_t UIUtils_lambda_a7279062_operator_call(char* self, char* aKeyword)
     uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, *reinterpret_cast<char**>((self + 0x10)));
     char* value5 = *reinterpret_cast<char**>(self);
     *value5 = result4;
-    char* value6 = *reinterpret_cast<char**>(self);
-    uint8_t value7 = *value6;
+    char* shouldShowASlot = *reinterpret_cast<char**>(self);
+    uint8_t value7 = *shouldShowASlot;
     return value7 == 0;
 }
 }   // namespace ns_UIUtils_lambda_a7279062_operator_call

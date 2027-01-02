@@ -3618,7 +3618,7 @@ void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(Object* apArg
 {
     StackObj20 tmp;
     Object13* value = apFilterSet->pPtr;
-    int value2 = apArg1->abMatchFilter->m0;
+    int hitFilterSet = apArg1->abMatchFilter->m0;
     int value3 = apArg1->aeBlockHitFilter->m0;
     int value4 = apArg1->aeBashHitFilter->m0;
     int value5 = apArg1->aeSneakHitFilter->m0;
@@ -3647,7 +3647,7 @@ void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(Object* apArg
     tmp.m14 = value5;
     tmp.m18 = value4;
     tmp.m1c = value3;
-    tmp.m20 = value2;
+    tmp.m20 = hitFilterSet;
     BSTArray_ConditionalRemove_lambda_20562221(&value->Filters, &tmp2, 1, value);
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call
@@ -5679,8 +5679,8 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call(char* sel
         char* f20;
     };
     Local20 out1;
-    char* value1 = *reinterpret_cast<char**>(aspList);
-    if (value1 != 0) {
+    char* hitRegistrationList = *reinterpret_cast<char**>(aspList);
+    if (hitRegistrationList != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
         out1.f8 = aHitTarget;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x40));
@@ -5689,7 +5689,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_3647a27c_operator_call(char* sel
         out1.f10 = *reinterpret_cast<char**>((self + 0x8));
         out1.f18 = *reinterpret_cast<char**>((self + 0x10));
         out1.f20 = *reinterpret_cast<char**>((self + 0x18));
-        BSTScatterTableBase_ForEachImpl_lambda_e7abf569((value1 + 0x10), &out1, value3, value1);
+        BSTScatterTableBase_ForEachImpl_lambda_e7abf569((hitRegistrationList + 0x10), &out1, value3, hitRegistrationList);
     }
     return BSContainer::Continue;
 }
@@ -5710,8 +5710,8 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call(char* sel
         char* f20;
     };
     Local20 out1;
-    char* value1 = *reinterpret_cast<char**>(aspList);
-    if (value1 != 0) {
+    char* magicEffectApplyRegistrationList = *reinterpret_cast<char**>(aspList);
+    if (magicEffectApplyRegistrationList != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
         out1.f8 = aEffectTarget;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x40));
@@ -5720,7 +5720,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_4c76fae2_operator_call(char* sel
         out1.f10 = *reinterpret_cast<char**>((self + 0x8));
         out1.f18 = *reinterpret_cast<char**>((self + 0x10));
         out1.f20 = *reinterpret_cast<char**>((self + 0x18));
-        BSTScatterTableBase_ForEachImpl_lambda_0468405c((value1 + 0x10), &out1, value3, value1);
+        BSTScatterTableBase_ForEachImpl_lambda_0468405c((magicEffectApplyRegistrationList + 0x10), &out1, value3, magicEffectApplyRegistrationList);
     }
     return BSContainer::Continue;
 }
@@ -5776,10 +5776,10 @@ int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg
     if (aspList->pPtr != 0)
     {
         Object4* value = aspList->pPtr;
-        BSStaticStringT_64* value2 = apArg1->indentedPrefix;
+        BSStaticStringT_64* indentedPrefix2 = apArg1->indentedPrefix;
         tmp.m8 = aDamageTarget;
-        void* value3 = value2->pString;
-        tmp.m0 = (value2->pString != 0 ? value2->pString : (void*)(""));
+        void* value3 = indentedPrefix2->pString;
+        tmp.m0 = (indentedPrefix2->pString != 0 ? indentedPrefix2->pString : (void*)(""));
         tmp.m10 = apArg1->aObject;
         tmp.m18 = apArg1->aScriptName;
         tmp.m20 = apArg1->aVM;
@@ -15425,9 +15425,9 @@ char* BSTScatterTableEntry_ctor_HitFilterSet(char* self, char* apNext, char* aKe
         BSScript_Object_IncRef(value2);
     }
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
-    char* value6 = *reinterpret_cast<char**>(aValue);
-    if (value6 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value6));
+    char* hitFilterSet = *reinterpret_cast<char**>(aValue);
+    if (hitFilterSet != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(hitFilterSet));
     }
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;
@@ -15447,9 +15447,9 @@ char* BSTScatterTableEntry_ctor_MagicEffectApplyFilterSet(char* self, char* apNe
         BSScript_Object_IncRef(value2);
     }
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
-    char* value6 = *reinterpret_cast<char**>(aValue);
-    if (value6 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value6));
+    char* magicEffectApplyFilterSet = *reinterpret_cast<char**>(aValue);
+    if (magicEffectApplyFilterSet != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(magicEffectApplyFilterSet));
     }
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;

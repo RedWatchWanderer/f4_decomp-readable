@@ -369,7 +369,7 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
     __int64 v1012;
     __m128 v1013;
     __m128 v1014;
-    __m128 v1015;
+    __m128 quad;
     __m128 v1016;
     __m128 v1018;
     __m128 v1019;
@@ -412,9 +412,9 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
         v1013 = hkMath_hkSse_floatHalf;
         v1014 = hkMath_hkSse_floatThree;
         do {
-            v1015 = (__m128)(*(__m128*)((char*)(contactPlanes)));
+            quad = (__m128)(*(__m128*)((char*)(contactPlanes)));
             v1016 = (__m128)(v1011);
-            v1018 = _mm_mul_ps(v1015, (__m128)(v1015));
+            v1018 = _mm_mul_ps(quad, (__m128)(quad));
             v1019 = (__m128)(v1018);
             v1021 = _mm_shuffle_ps((__m128)(v1018), v1018, (int)0);
             v1022 = _mm_shuffle_ps(v1019, v1018, (int)85);
@@ -430,8 +430,8 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
             v1006 = _mm_movemask_ps(v1031);
             v1037 = (__m128)(v1031);
             v1038 = _mm_mul_ps(_mm_sub_ps(v1026, v1034), v1035);
-            v1039 = _mm_andnot_ps(v1037, v1015);
-            v1043 = _mm_or_ps(_mm_and_ps(_mm_mul_ps(_mm_andnot_ps(v1030, v1038), v1015), v1031), v1039);
+            v1039 = _mm_andnot_ps(v1037, quad);
+            v1043 = _mm_or_ps(_mm_and_ps(_mm_mul_ps(_mm_andnot_ps(v1030, v1038), quad), v1031), v1039);
             if ((unsigned int)(v1006) != (unsigned int)0) {
                 v1044 = (__m128)(*(__m128*)((char*)(v1012) + contactPlanes));
                 v1045 = _mm_mul_ps(v1044, v1043);

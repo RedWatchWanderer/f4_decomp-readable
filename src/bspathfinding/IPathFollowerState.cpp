@@ -92,16 +92,16 @@ public:
 Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2, IMovementState* apArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, float afArg6, float afArg7, float afArg8)
 {
 	apThis->spRequest = apArg1->pPtr;
-	Type1_0* v0 = apArg1->pPtr;
-	if (v0)
+	Type1_0* pathingRequest = apArg1->pPtr;
+	if (pathingRequest)
 	{
-	_InterlockedIncrement(&v0->uiRefCount);
+	_InterlockedIncrement(&pathingRequest->uiRefCount);
 	}
 	apThis->spPath = apArg2->pPtr;
-	Type4_0* v1 = apArg2->pPtr;
-	if (v1)
+	Type4_0* pathingSolution = apArg2->pPtr;
+	if (pathingSolution)
 	{
-	_InterlockedIncrement(&v1->uiRefCount);
+	_InterlockedIncrement(&pathingSolution->uiRefCount);
 	}
 	apThis->pRegisterInterface = auiArg4;
 	apThis->rMovementState = apArg3;

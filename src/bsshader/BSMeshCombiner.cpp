@@ -1810,12 +1810,12 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 	if (v2)
 	{
 	v2->p0 = aValue->spShape;
-	BSTriShape* v3 = aValue->spShape;
-	if (v3)
+	BSTriShape* shape = aValue->spShape;
+	if (shape)
 	{
-	_InterlockedIncrement(&v3->m_uiRefCount);
+	_InterlockedIncrement(&shape->m_uiRefCount);
 	}
-	v2->p0 = v3;
+	v2->p0 = shape;
 	v2->u8 = aValue->uiOffset;
 	v2->uc = aValue->uiPrimCount;
 	}
