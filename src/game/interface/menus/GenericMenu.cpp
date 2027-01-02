@@ -132,12 +132,7 @@ extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* queue, const BSFixedSt
 extern "C" void BSFixedString_ctor_char(void* str, const char* text);
 extern "C" int atexit(void (*func)());
 
-class UIMessageQueue
-{
-public:
-    virtual void Unk00();
-    virtual void Push(const BSFixedString& message);
-};
+class UIMessageQueue;
 
 class IAnimationGraphManagerHolder
 {

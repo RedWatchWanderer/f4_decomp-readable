@@ -1081,10 +1081,6 @@ public:
 
 
 
-// An object that can be placed in the world.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-};
-
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {

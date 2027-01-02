@@ -1530,50 +1530,6 @@ private:
     unsigned int uiFlags;   // 84
 };
 
-class ActiveEffectList
-{
-public:
-    template <class TCallback>
-    void ForEach(TCallback& arFunctor)
-    {
-        ++ucIterating;
-        DataA.ForEach(arFunctor);
-        --ucIterating;
-    }
-
-private:
-    BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> DataA;   // 0
-    unsigned char ucIterating;                                                                               // 18
-};
-
-class MagicTarget
-{
-public:
-    struct AddTargetData;
-
-    virtual ~MagicTarget();
-    virtual bool AddTarget(AddTargetData& arData);
-    virtual TESObjectREFR* GetTargetStatsObject();
-    virtual bool MagicTargetIsActor();
-    virtual bool IsInvulnerable() const;
-    virtual void InvalidateCommandedActorEffect(ActiveEffect*);
-    virtual bool CanAddActiveEffect() const = 0;
-    virtual ActiveEffectList* GetActiveEffectList() = 0;
-
-    template <class TCallback>
-    void ForEachActiveEffect(TCallback& arFunc)
-    {
-        ActiveEffectList* pList = GetActiveEffectList();
-        if (pList)
-            pList->ForEach(arFunc);
-    }
-
-private:
-    uint8_t unknown08[0x10];
-};
-
-
-
 class PlayerCharacter : public Actor
 {
 public:

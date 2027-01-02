@@ -375,47 +375,6 @@ enum SIT_SLEEP_STATE {
 };
 
 // An actor's movement and stance state.  src: PC_PDB_2019 (class name and the virtual order up to slot 36)
-class ActorState {
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    // src: PC_PDB_2019 (vtable entry name)
-    virtual SIT_SLEEP_STATE DoGetSitSleepState() const;
-};
 
 // The parts of an actor before its state.  src: reasoned (the actor state at +128)
 class ActorHead {
@@ -952,16 +911,10 @@ public:
     uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t ObjectTemplate_ItemA_pBuffer; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t PreviewTransform_pTransform; uint64_t SoundTagComponent;
 };
 
-// src: PDB 1.10.155 (the form components before the keyword form in TESObjectMISC: bases and sizes)
-class TESFullName : public BaseFormComponent { public: uint64_t unk008; };
-// src: PDB 1.10.155 (class, base, size)
-class TESIcon : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
 class TESValueForm : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
 class TESWeightForm : public BaseFormComponent { public: uint64_t unk008; };
-// src: PDB 1.10.155 (class, base, size)
-class TESDescription : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; };
 
 class TBO_InstanceData;
 
@@ -983,17 +936,6 @@ public:
 
     BGSKeyword** pKeywordsA;
     unsigned int uiNumKeywords;
-};
-
-
-
-// src: PDB 1.10.155 (bases, members up to the keyword form)
-class TESObjectMISC : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon,
-                      public TESValueForm, public TESWeightForm, public BGSDestructibleObjectForm, public BGSMessageIcon,
-                      public BGSPickupPutdownSounds, public BGSKeywordForm, public BGSFeaturedItemMessage
-{
-public:
-    uint64_t pComponentDataA; uint64_t unk160;
 };
 
 
@@ -2075,10 +2017,7 @@ public:
 // The base of the crafting menus.  src: PC_PDB_2019 (class name); layout src: reasoned
 class WorkbenchMenuBase : public IMenu {
 public:
-    // One possible modification.  src: PC_PDB_2019 (class name); layout src: reasoned (0x38 bytes)
-    struct ModChoiceData {
-        uint8_t pad00[0x38];
-    };
+    struct ModChoiceData;
 
     // The selected modification, if any.  src: reasoned
     virtual ModChoiceData* GetCurrentModChoiceData();
@@ -2791,10 +2730,7 @@ namespace Scaleform {
 namespace GFx {
 class Value;
 
-class ObjectInterface {
-public:
-  virtual ~ObjectInterface();
-};
+class ObjectInterface;
 
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface *, void *, const char *, const Value &,
                    bool);
@@ -4004,10 +3940,7 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
 namespace ns_ExamineMenu_NextItemPart {
 struct Value;
 
-struct ObjectInterface {
-    void* unk00;
-    void* pMovieRoot;
-};
+struct ObjectInterface;
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objectInterface, Value* value, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface* objectInterface, void* data, const char* name, const Value* value, bool isDisplayObject);
@@ -4364,10 +4297,7 @@ namespace Scaleform {
 namespace GFx {
 class Value;
 
-class ObjectInterface {
-public:
-  virtual ~ObjectInterface();
-};
+class ObjectInterface;
 
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface *self, void *data, const char *name,
                    Value *value, bool isDisplayObject);
@@ -4463,13 +4393,7 @@ public:
     uint32_t uiTargetIndex;
   };
 
-  class StackDataWriteFunctor {
-  public:
-    virtual void WriteDataImpl(TESBoundObject &arBaseObj, Stack &arStack) = 0;
-
-    bool bShouldSplitStacks;
-    bool bTransferEquippedToSplitStack;
-  };
+  class StackDataWriteFunctor;
 
   TESBoundObject *pObject;
   void *spStackData;
@@ -7679,19 +7603,6 @@ public:
     uint64_t unk18;
 };
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName() const;
-};
-
 class BGSPerk : public TESForm, public TESFullName {
 };
 
@@ -7858,14 +7769,6 @@ public:
 };
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> RecipeComponentArray;
 
-
-// The items of a reference.  src: PC_PDB_2019 (class name and layout)
-class BGSInventoryList {
-public:
-    uint8_t pad00[0x58];
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;   // +58
-    uint8_t pad70[0x10];
-};
 
 namespace Scaleform {
 namespace GFx {
@@ -11331,12 +11234,7 @@ namespace GFx {
 class Movie;
 class Value;
 
-class ObjectInterface {
-public:
-  virtual ~ObjectInterface();
-
-  Movie *pMovieRoot;
-};
+class ObjectInterface;
 
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface *self, void *data, const char *name,
                    Value *value, bool isDisplayObject);
@@ -12165,16 +12063,6 @@ public:
     T* pPtr;  // guess
 };
 
-
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-};
 
 
 class IAnimationGraphManagerHolder
@@ -13210,9 +13098,7 @@ namespace BSContainer
 }
 
 
-class TESBoundObject : public TESObject
-{
-};
+class TESBoundObject;
 
 
 struct BSTSmartPointerIntrusiveRefCount

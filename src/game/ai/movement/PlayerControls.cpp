@@ -879,10 +879,6 @@ void PlayerControls::PlayerControls_ResetRightAttackHeldSeconds()
 
 // @f4 0x140f43c10  game/ai/movement/PlayerControls.cpp:2827
 namespace ns_PlayerControls_GetRightAttackHeldSeconds {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
@@ -907,10 +903,6 @@ float PlayerControls::PlayerControls_GetRightAttackHeldSeconds() const
 
 // @f4 0x140f43c40  game/ai/movement/PlayerControls.cpp:2833
 namespace ns_PlayerControls_GetRightAttackLastHeldSeconds {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
@@ -1549,10 +1541,6 @@ unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, int);
 struct PlayerInputHandler {
     uint64_t unk0;
     uint8_t InputEventHandlingEnabled;
-};
-
-struct HeldStateHandler {
-    uint64_t unk0;
 };
 
 class PtrArray : public BSTArrayHeapAllocator, public BSTArrayBase {

@@ -27,35 +27,6 @@ class LineSegment : public ::LineSegment {
 public:
   LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd) : ::LineSegment(arStart, arEnd) {}
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
-};
 class Sphere : public Shape {
 public:
   NiPoint3 Center;

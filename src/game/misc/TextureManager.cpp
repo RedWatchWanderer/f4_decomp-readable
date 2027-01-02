@@ -2862,11 +2862,6 @@ extern BSTextureStreamer::TextureModifyBatch *TextureUpdateStage_pCurTextureBatc
 extern volatile unsigned int TextureUpdateStage_uiTextureBatchTag;
 extern unsigned int TextureUpdateStage_uiTextureBatchTagValue;
 
-class TextureUpdateStage {
-public:
-    virtual ~TextureUpdateStage();
-    virtual BSVisitControl Run() = 0;
-};
 class ProcessObjectsDetached : public ProcessObjects {
 private:
     virtual BSVisitControl Run();

@@ -493,12 +493,6 @@ public:
 extern BGSSaveLoadManager* pSaveLoadManager;
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params& params);
-    virtual void MapCodeObjectFunctions();
-};
 
 
 // The menu the main menu and the pause menu share.  src: PC_PDB_2019 (class name)

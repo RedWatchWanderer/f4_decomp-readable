@@ -1762,12 +1762,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -2000,14 +1995,6 @@ namespace Scaleform {
 namespace GFx {
 class Movie;
 
-// The base of the Flash callback handlers.  src: PC_PDB_2019 Scaleform::GFx::FunctionHandler
-class FunctionHandler {
-public:
-    virtual ~FunctionHandler();
-
-    void* pRefCountImpl;
-};
-
 // A user-interface value.  src: PC_PDB_2019 Scaleform::GFx::Value; f4decomp_symbols.json (ObjectInterface members)
 class Value {
 public:
@@ -2077,11 +2064,6 @@ public:
 }
 
 class ButtonHintBar;
-
-
-// src: PC_PDB_2019 BSGFxObject (bases)
-class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
-};
 
 
 // src: PC_PDB_2019 BSTEventSink<ApplyColorUpdateEvent>
@@ -2397,11 +2379,7 @@ public:
     const T* QBuffer() const { return static_cast<const T*>(TAllocator::QBuffer()); }
 };
 
-// src: PDB 1.10.155 (class PipboyObject)
-struct PipboyObject
-{
-    uint8_t unknown000[0x98];
-};
+class PipboyObject;
 
 // src: PDB 1.10.155 (class PipboyInventoryData: SortedItems at +0x150; the size, 0x198)
 class PipboyInventoryData
@@ -2500,11 +2478,7 @@ namespace Scaleform {
 namespace GFx {
 class Movie;
 class Value;
-class ObjectInterface {
-public:
-  virtual ~ObjectInterface();
-  Movie *pMovieRoot;
-};
+class ObjectInterface;
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface *self, Value *value, void *data);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface *self, void *data, const char *name,
                    const Value &value, bool isDisplayObject);

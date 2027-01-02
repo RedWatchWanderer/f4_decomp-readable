@@ -1856,13 +1856,7 @@ public:
 
 namespace CombatMathUtilities
 {
-    class Shape
-    {
-    public:
-        uint16_t usID;
-        uint8_t ucType;
-        int8_t Flags;
-    };
+    class Shape;
 }
 
 class CombatThreatHashMap
@@ -1951,12 +1945,7 @@ public:
 
 
 namespace CombatMathUtilities {
-    class Shape {
-    public:
-        uint16_t usID;
-        uint8_t ucType;
-        char Flags;
-    };
+    class Shape;
 }
 
 class CombatThreat {
@@ -3915,26 +3904,11 @@ public:
     explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
 };
 
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     NiPoint3 P1;
     NiPoint3 P2;
     float fRadius;
-    float fLength;
-};
-
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
     float fLength;
 };
 
@@ -4003,12 +3977,6 @@ class ShapeT : public Shape {
 public:
     ShapeT() {}
     explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
-};
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
 };
 
 class Capsule : public ShapeT<Capsule> {
@@ -4095,26 +4063,11 @@ public:
     explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
 };
 
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     NiPoint3 P1;
     NiPoint3 P2;
     float fRadius;
-    float fLength;
-};
-
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
     float fLength;
 };
 
@@ -4183,12 +4136,6 @@ class ShapeT : public Shape {
 public:
     ShapeT() {}
     explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
-};
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
 };
 
 class Capsule : public ShapeT<Capsule> {
@@ -4286,15 +4233,6 @@ public:
     NiPoint3 P1;
     NiPoint3 P2;
     float fRadius;
-    float fLength;
-};
-
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
     float fLength;
 };
 
@@ -5639,9 +5577,7 @@ namespace ns_AutoRegisterFactory_ctor_CombatThreatExplosion {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CombatThreatExplosion[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00

@@ -4340,12 +4340,6 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
 namespace ns_HUDQuickContainerDataModel_lambda_0aa34b34_operator_call {
 class FormKey;
 
-// src: modding community (TESForm: form type byte at +0x1a)
-struct TESForm {
-    char unk00[0x1a];
-    uint8_t cFormType;  // 1a
-};
-
 // src: reasoned name. A record that points at its form at +0xe0.
 struct TESObjectREFR {
     char unk00[0xe0];

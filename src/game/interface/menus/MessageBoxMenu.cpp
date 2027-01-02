@@ -1350,10 +1350,6 @@ template void InstantiateVtable<MessageBoxMenu>();
 
 // @f4 0x1412af6a0
 namespace ns_MessageBoxMenu_FXMessageBoxMenu_scalar_deleting_dtor {
-struct BSGFxShaderFXTarget
-{
-	char data[0xb0];
-};
 
 
 struct FXMessageBoxMenu

@@ -195,13 +195,6 @@ public:
     unsigned char ucFlags;
 };
 
-// src: PC_PDB_2019 IMovementState
-class IMovementState {
-public:
-    virtual ~IMovementState();
-};
-
-
 // src: RTTI (Actor), PC_PDB_2019 (bases)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 };

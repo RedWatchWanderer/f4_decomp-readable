@@ -1950,11 +1950,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
-
 class BGSLoadGameBuffer;
 class CombatObject;
 class CombatObjectSaveLoadManager;
@@ -5887,15 +5882,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 struct BSIntrusiveRefCounted
 {

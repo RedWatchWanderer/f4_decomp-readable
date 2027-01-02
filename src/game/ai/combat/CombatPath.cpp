@@ -1658,9 +1658,7 @@ bool CombatPath::GetPathDestination(BSPathingLocation& arDestination) const
 namespace ns_CombatPath_AddAvoidNode {
 extern "C" void CombatPathingRequest_AddAvoidNode(void* self, void* arg);
 
-struct CombatPath {
-    void* vtable;
-};
+class CombatPath;
 
 struct RefObj {
     void* vtable;
@@ -2716,11 +2714,7 @@ struct CombatPathController : CombatObject
 	virtual void Shutdown(CombatPath*);
 };
 
-struct CombatEventSource
-{
-	void* eventVtable;
-	bool NotifyInternal(const CombatPathStateChangeEvent&);
-};
+class CombatEventSource;
 
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(CombatPath::Handle*, NiPointer<Actor>*);
 extern "C" bool CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(CombatEventSource*, const CombatPathStateChangeEvent&);
@@ -8997,11 +8991,7 @@ public:
         uint64_t value;
     };
 
-    struct Entry
-    {
-        Pair pair;
-        Entry* Value_spRequest;
-    };
+    struct Entry;
 
     // The last argument receives the removed key and value (this callee does not fill it).
     bool BSTScatterTableKernel_ConditionalRemoveAt_CombatPath(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);

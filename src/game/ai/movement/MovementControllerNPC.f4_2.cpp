@@ -38,7 +38,7 @@ struct InitSpinLock : BSSpinLock {
     }
 };
 
-struct MovementMessagePlayIdle {};
+class MovementMessagePlayIdle;
 
 template <class T, class Allocator>
 struct BSTArray {

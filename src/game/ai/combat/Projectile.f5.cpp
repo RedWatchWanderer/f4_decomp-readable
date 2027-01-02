@@ -970,17 +970,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
-
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -1035,8 +1024,6 @@ class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
-
 struct OBJ_REFR
 {
     NiPoint3A Angle;                    // +00 guess
@@ -1078,12 +1065,6 @@ public:
 };
 
 
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;

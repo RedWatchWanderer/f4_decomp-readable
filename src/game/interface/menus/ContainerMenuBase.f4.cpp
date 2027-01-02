@@ -3657,16 +3657,6 @@ public:
 
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-};
-
-
 template <class T>
 class NiPointer
 {
@@ -3927,16 +3917,6 @@ public:
     T* pPtr;
 };
 
-
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-};
 
 
 template <class T>
@@ -4557,9 +4537,7 @@ namespace BSContainer
 }
 
 
-class TESBoundObject : public TESObject
-{
-};
+class TESBoundObject;
 
 
 struct BSTSmartPointerIntrusiveRefCount

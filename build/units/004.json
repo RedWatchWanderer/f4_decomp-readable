@@ -232509,7 +232509,7 @@
 },
 {
 "address":"0x1411ed500",
-"symbol":"?CombatPathingSearchArea_LoadGame@ns_CombatPathingSearchArea_LoadGame@@YAXPEAUCombatPathingSearchArea@1@PEAVBGSLoadGameBuffer@1@@Z",
+"symbol":"?CombatPathingSearchArea_LoadGame@ns_CombatPathingSearchArea_LoadGame@@YAXPEAVCombatPathingSearchArea@1@PEAVBGSLoadGameBuffer@1@@Z",
 "size":68
 },
 {
@@ -283781,10 +283781,10 @@
 "?TrackRune@PlayerCharacter@ns_GrenadeProjectile_Track@@QEAAXPEAVGrenadeProjectile@2@@Z":"0x140eb7920",
 "?Update@Hazard@ns_Hazard_Manager_Update_float@@QEAAXM@Z":"0x140fbb980",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
-"?accessMotion@hknpBSWorld@ns_GrenadeProjectile_SetVelocityDamping@@QEAAAEAVhknpMotion@2@UhknpMotionId@2@@Z":"0x141d6d480",
+"?accessMotion@hknpBSWorld@ns_GrenadeProjectile_SetVelocityDamping@@QEAAAEAVhknpMotion@2@UhknpMotionId@@@Z":"0x141d6d480",
 "?acquireReadAccess@hknpThreadSafetyCheck@ns_GrenadeProjectile_SetVelocityDamping@@QEAAXXZ":"0x1414b2500",
 "?acquireWriteAccess@hknpThreadSafetyCheck@ns_GrenadeProjectile_SetVelocityDamping@@QEAAXXZ":"0x1414b2700",
-"?addEntry@hknpMotionPropertiesLibrary@ns_GrenadeProjectile_SetVelocityDamping@@QEAA?AUhknpMotionPropertiesId@2@AEBVhknpMotionProperties@2@@Z":"0x1416e7140",
+"?addEntry@hknpMotionPropertiesLibrary@ns_GrenadeProjectile_SetVelocityDamping@@QEAA?AUhknpMotionPropertiesId@@AEBVhknpMotionProperties@2@@Z":"0x1416e7140",
 "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA":"0x1438cc980",
 "?enableBodyFlags@hknpWorld@ns_GrenadeProjectile_InitHavok@@QEAAXUhknpBodyId@2@UhknpCollisionFlags@2@W4RebuildCachesMode@12@@Z":"0x1414b5ca0",
 "?enableBodyFlags@hknpWorld@ns_GrenadeProjectile_InitHavok@@QEAAXUhknpBodyId@@UhknpCollisionFlags@@W4RebuildCachesMode@12@@Z":"0x1414b5ca0",
@@ -289277,7 +289277,7 @@
 },
 {
 "address":"0x140fdc120",
-"symbol":"?TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@@YAXPEAVTESForm@@PEAUExtraDataList@1@PEAUTBO_InstanceData@1@PEAUOutput@@@Z",
+"symbol":"?TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@@YAXPEAVTESForm@@PEAVExtraDataList@1@PEAUTBO_InstanceData@1@PEAUOutput@@@Z",
 "size":171
 },
 {
@@ -290259,11 +290259,11 @@
 "?EmptyIdentifierSC_Projectile@ns_init_SubgraphDataUtils_EmptyIdentifierSC_Projectile@@3PAEA":"0x145ad6ef0",
 "?EmptyIdentifierSC_VATS@ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATS@@3PAEA":"0x145ad7038",
 "?ExtraDataList_GetEnchantment@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3@@YA_K_K@Z":"0x140098fd0",
-"?ExtraDataList_GetEnchantment@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@@YAPEAXPEAUExtraDataList@1@@Z":"0x140098fd0",
 "?ExtraDataList_GetEnchantment@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@@YAPEAXPEAUOwner@1@@Z":"0x140098fd0",
+"?ExtraDataList_GetEnchantment@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@@YAPEAXPEAVExtraDataList@1@@Z":"0x140098fd0",
 "?ExtraDataList_GetInstanceData@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3@@YA_K_K@Z":"0x14008a430",
 "?ExtraDataList_GetInstanceData@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@@YAPEAUNode@1@PEAUOwner@1@@Z":"0x14008a430",
-"?ExtraDataList_GetInstanceData@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@@YAPEAUTBO_InstanceData@1@PEAUExtraDataList@1@@Z":"0x14008a430",
+"?ExtraDataList_GetInstanceData@ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337@@YAPEAUTBO_InstanceData@1@PEAVExtraDataList@1@@Z":"0x14008a430",
 "?FootIKUtils_bFootIKFeedback@ns_atexit_FootIKUtils_bFootIKFeedback@@3PEAXEA":"0x1437b28f8",
 "?FromEulerAnglesZXY@NiMatrix3@ns_Projectile_PostLoad3D@@QEAAXMMM@Z":"0x141b92840",
 "?GenDynamic@TESObjectLIGH@ns_Projectile_AttachLight@@QEAAPEAVNiLight@2@PEAVTESObjectREFR@2@PEAVNiAVObject@2@_N22PEAV?$NiPointer@VBSLight@ns_Projectile_AttachLight@@@2@M2@Z":"0x140320a60",
@@ -315248,7 +315248,7 @@
 "?GetCCRotation@IMovementState@ns_MovementControllerNPC_GetRemainingDeltas@@QEBAXAEAVNiMatrix3@2@@Z":"0x1424cb650",
 "?GetDeltaTransform@AnimationSystemUtils@ns_MovementControllerNPC_GetRemainingDeltas@@YA_NAEBVIAnimationGraphManagerHolder@2@MMAEAVNiPoint3@2@1AEA_N@Z":"0x140800740",
 "?GetDeltaTransform@AnimationSystemUtils@ns_MovementControllerNPC_GetRemainingDeltas@@YA_NAEBVIAnimationGraphManagerHolder@@MMAEAVNiPoint3@2@1AEA_N@Z":"0x140800740",
-"?GetScale@TESObjectREFR@ns_MovementControllerNPC_GetRemainingDeltas@@QEBAMXZ":"0x1403f8540",
+"?GetScale@TESObjectREFR@@QEBAMXZ":"0x1403f8540",
 "?IBSTCreator_MovementAgent_vftable@ns_atexit_autoRegisterMovementHandlerAgentDirectControl@@3DA":"0x142c69048",
 "?IBSTCreator_MovementAgent_vftable@ns_atexit_autoRegisterMovementHandlerAgentPlayerControlsActionTrigger@@3DA":"0x142c69048",
 "?IBSTCreator_MovementAgent_vftable@ns_atexit_autoRegisterMovementHandlerAgentSprintActionTrigger@@3DA":"0x142c69048",

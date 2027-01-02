@@ -1891,13 +1891,6 @@ public:
 
 namespace Scaleform
 {
-class RefCountVImpl
-{
-public:
-    virtual ~RefCountVImpl();
-
-    unsigned long uiUnknown08;  // meaning unknown
-};
 }
 
 
@@ -1929,14 +1922,6 @@ public:
     const NiPoint3& GetWeight() const;
     static bool ConvertWeightToTriangleCoord(NiPoint2& arCoord, const NiPoint3& arWeight);
     static float GetBodyMorphOffsetFromTriangleCoord(NiPoint2& arCoord);
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-
-    bool SetGraphVariable(const BSFixedString& arName, float afValue);
 };
 
 struct BSActiveGraphIfInactiveEvent;

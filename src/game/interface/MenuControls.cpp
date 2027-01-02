@@ -2204,7 +2204,7 @@ namespace ns_GFxConvertHandler_HandleEvent_CharacterEvent {
 namespace Scaleform {
 namespace GFx {
 class Event {};
-class CharEvent : public Event {};
+class CharEvent;
 }
 }
 

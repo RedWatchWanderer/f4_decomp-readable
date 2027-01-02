@@ -135,14 +135,7 @@ namespace BSJobs
 
 namespace JobListManager
 {
-    // src: PDB 1.10.155 (the job function: the members; the size, 0x10)
-    struct JOBFUNC
-    {
-        static const char JobListEnd[0];
-
-        void (*pFunc)(void*);   // 00
-        const char* pName;      // 08
-    };
+    struct JOBFUNC;
 
     // src: PDB 1.10.155 (enumeration JobListManager::RUNNING_STATE: the enumerators)
     enum RUNNING_STATE

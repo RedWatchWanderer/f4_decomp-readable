@@ -1118,14 +1118,6 @@ public:
 
 
 
-// src: PDB 1.10.155 (the full-name component: its base and its member)
-class TESFullName : public BaseFormComponent
-{
-public:
-    BGSLocalizedString strFullName;
-};
-
-
 namespace BGSAudio
 {
     // BGSAudio::QPauseDuringLoadingMenuCategory (src: PDB 1.10.155): the shared map has no name at this address.

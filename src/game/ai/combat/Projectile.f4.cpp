@@ -7001,17 +7001,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
-
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -7069,8 +7058,6 @@ class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 class TESBoundObject : public TESForm {};
 
@@ -7478,11 +7465,7 @@ public:
     NiTFlags<uint64_t, NiAVObject> m_uFlags;
 };
 
-class NiTimeController
-{
-public:
-    static void StartAnimations(NiObjectNET* apObj);
-};
+class NiTimeController;
 
 template <class T>
 class NiPointer

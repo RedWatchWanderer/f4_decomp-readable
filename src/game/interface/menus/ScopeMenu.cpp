@@ -665,14 +665,6 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
 namespace ns_ScopeMenu_PlayIronSightsSound {
 
 
-// src: Fallout 4 RTTI (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
 class TESObjectWEAP
 {
 public:

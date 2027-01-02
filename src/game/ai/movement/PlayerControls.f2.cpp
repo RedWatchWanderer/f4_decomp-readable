@@ -336,17 +336,6 @@ void PlayerControls::HandleMovementInput()
 namespace ns_PlayerControls_CalculateCameraLockedMovement {
 
 
-class IMovementState {
-public:
-    virtual void V00();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles(NiPoint3A& aOut) const;
-
-    bool CanStrafe() const;
-};
-
 struct ActorPadding {
     uint64_t q00; uint64_t q08; uint64_t q10; uint64_t q18;
     uint64_t q20; uint64_t q28; uint64_t q30; uint64_t q38;
@@ -1004,9 +993,7 @@ void AttackBlockHandler::CheckForDualAttackInput(const ButtonEvent* apInputEvent
 namespace ns_AttackBlockHandler_DoRightAttack {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-class TESBoundObject
-{
-};
+class TESBoundObject;
 
 
 

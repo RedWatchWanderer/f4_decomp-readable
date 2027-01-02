@@ -668,15 +668,6 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-class IMultiActivateUser
-{
-public:
-    virtual void V0();
-    virtual void UpdatePickRef();
-    virtual void PopulateData();
-    virtual void OnButtonRelease(uint32_t index);
-};
-
 struct Entry
 {
     char pad00[0x10];
@@ -961,12 +952,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 

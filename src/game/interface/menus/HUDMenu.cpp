@@ -5113,9 +5113,7 @@ extern uint64_t HUDFlashLightWidget_vftable_BSTEventSink;
 extern uint64_t BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
 extern uint64_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
-struct InitParams {
-    uint8_t unk00;
-};
+struct InitParams;
 
 struct BSGFxShaderFXTarget {
     uint64_t unk00;

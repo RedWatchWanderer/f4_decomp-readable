@@ -1299,7 +1299,7 @@ namespace ns_HUDRolloverModel_lambda_074410dc_operator_call {
 struct Reference;
 
 struct Handle { uint32_t value; };
-struct Source { int pad; };
+struct Source;
 void HUDRolloverModel_lambda_f68d4242_operator_call(Source* source, Handle* result);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const Handle* handle, Reference** reference);
 struct HandleCache
@@ -5044,10 +5044,7 @@ extern "C" bool HUDRolloverModel_lambda_5a817c84_operator_call(lambda_5a817c84* 
 namespace ns_HUDRolloverModel_lambda_f9cf8c49_operator_call {
 // src: PC_PDB_2019 0x140abba20
 
-struct PipboyManager
-{
-    uint8_t unk00;
-};
+class PipboyManager;
 
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 

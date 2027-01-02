@@ -1049,7 +1049,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -1301,7 +1300,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -1549,7 +1547,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 
@@ -1788,7 +1785,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 
@@ -2038,11 +2034,6 @@ protected:
 };
 
 class BGSLoadFormBuffer;
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    char pad18[0x18];
-};
 
 template <class T1, class T2, class T3, class T4>
 class CombatObjectT : public CombatObjectBase {

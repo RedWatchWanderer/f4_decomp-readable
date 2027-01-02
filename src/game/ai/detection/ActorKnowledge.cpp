@@ -999,10 +999,7 @@ extern "C" void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct NiRefObject {
-    void* vtable;
-    volatile long m_uiRefCount;
-};
+class NiRefObject;
 
 struct ActorKnowledge {
     void* vtable;

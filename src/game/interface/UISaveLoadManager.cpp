@@ -403,11 +403,7 @@ union GfxPayload {
 namespace Scaleform {
 namespace GFx {
 
-class Movie {
-public:
-    uint8_t unk00[0x18];
-    void* pASMovieRoot;
-};
+class Movie;
 
 class Value {
 public:

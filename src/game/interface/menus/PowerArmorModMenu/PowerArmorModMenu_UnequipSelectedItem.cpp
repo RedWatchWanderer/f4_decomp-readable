@@ -150,16 +150,7 @@ namespace Scaleform
         class FunctionHandler
         {
         public:
-            struct Params
-            {
-                Value* pRetVal;
-                Movie* pMovie;
-                Value* pThis;
-                Value* pArgsWithThisRef;
-                Value* pArgs;
-                unsigned int ArgCount;
-                void* pUserData;
-            };
+            struct Params;
         };
     }
 }

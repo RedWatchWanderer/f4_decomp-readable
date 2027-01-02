@@ -781,14 +781,6 @@ namespace CreationClub
         BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> _ReturnedContentList;
     };
 
-    struct CategorySearchRequest : public CreationListRequest
-    {
-        CategorySearchRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent);
-        virtual ~CategorySearchRequest();
-
-        unsigned int _QueriedCategory;
-    };
-
     CreationListRequest::CreationListRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent)
         : AsyncModRequest(aType, aID, aAffectedContent)
     {

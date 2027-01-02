@@ -8542,10 +8542,7 @@ void HelpMessageManager_Data_dtor(char* self)
 
 // @f4 0x140d48170
 namespace ns_MovementControllerActiveSetDescription_Description_dtor {
-struct Description {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Description;
 
 void BSFixedString_dtor(Description* obj);
 

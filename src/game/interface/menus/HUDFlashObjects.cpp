@@ -284,19 +284,9 @@ void FlashExplosiveIndicators::FlashExplosiveIndicators_ProcessActiveExplosives(
 namespace ns_FlashExplosiveIndicators_SingleExplosiveIndicator_OnExplosiveIndicatorActive {
 namespace Scaleform {
 namespace GFx {
-class Value {
-public:
-  void *pObjectInterface;
-  unsigned Type;
-  void *mValue;
-  unsigned __int64 DataAux;
-};
 } // namespace GFx
 } // namespace Scaleform
 
-class BSGFxObject : public Scaleform::GFx::Value {
-  char handler[24];
-};
 class BSGFxDisplayObjectScopedUpdate {
   __declspec(align(16)) char displayInfo[464];
 
@@ -759,15 +749,7 @@ namespace ns_BSGFxDisplayObject_AddChild_FlashExplosiveIndicators {
 class BSGFxDisplayObject
 {
 public:
-    struct DisplayObjectInit
-    {
-        char initDisplayInfo[224];       // 0x00
-        char symbolName[8];          // 0xe0
-        char instanceName[8];        // 0xe8
-        int depth;                   // 0xf0
-        char m_pad0f8[0x10];            // 0xf8
-        char m_kInitArgs[8];            // 0x108
-    };
+    struct DisplayObjectInit;
 };
 
 namespace FlashExplosiveIndicators

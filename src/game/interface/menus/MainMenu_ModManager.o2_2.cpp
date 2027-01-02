@@ -230,10 +230,7 @@ namespace Scaleform {
 namespace GFx {
 class Value;
 
-class ObjectInterface {
-public:
-  virtual ~ObjectInterface();
-};
+class ObjectInterface;
 
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface *self, void *data, const char *name,
                    Value *value, bool isDisplayObject) throw();

@@ -267,11 +267,6 @@ bool MatchesSlot(TESObjectARMO const* apArmor, unsigned int aSlot)
 
 // @f4 0x140c0a960  game/interface/PipboyInventoryData.cpp:234
 namespace ns_PipboyInventoryUtils_GetNumSlotMatches {
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     BGSKeyword** keywords;
     unsigned keywordCount;
@@ -4889,11 +4884,7 @@ public:
 
 Str_BSFixedStringCS_dtor* BSFixedStringCS_ctor_char(Str_BSFixedStringCS_dtor* self, const char* s) throw();
 
-struct Data
-{
-    char pad[0xd8];
-    void* effect;       // 0xd8
-};
+struct Data;
 
 struct EffectSetting
 {
@@ -6829,7 +6820,6 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
 class TESBoundObject:public TESForm {};
-class BGSTerminal:public TESBoundObject {};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {

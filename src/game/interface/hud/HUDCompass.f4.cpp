@@ -451,14 +451,7 @@ void HUDCompassBase::ProcessCompassMarkerFunctor() {
 namespace ns_HUDCompass_ctor {
 namespace Scaleform {
 namespace GFx {
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    void* pObjectInterface;
-    uint32_t Type;
-    void* pData;
-    uint64_t DataAux;
-};
+class Value;
 }  // namespace GFx
 }  // namespace Scaleform
 
@@ -562,12 +555,7 @@ namespace ns_BSGFxDisplayObject_AddChild_HUDCompassMarker {
 namespace Scaleform {
 namespace GFx {
 
-// A movie.  src: PC_PDB_2019 (class name)
-class Movie {
-public:
-    // Scaleform::GFx::Movie::CreateString  src: PC_PDB_2019 (bound name)
-    void CreateString(class Value* value, const char* string);
-};
+class Movie;
 
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
 class Value {

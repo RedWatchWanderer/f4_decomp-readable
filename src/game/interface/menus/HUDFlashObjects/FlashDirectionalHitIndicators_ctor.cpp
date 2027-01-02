@@ -512,14 +512,6 @@ private:
 // src: PDB 1.10.155 (enumeration)
 enum POWER_ARMOR_HUD_VISIBILITY_RULE : int;
 
-// src: PDB 1.10.155 (class, member ModeString)
-class HUDModeType
-{
-private:
-    BSFixedString ModeString;
-};
-
-
 // src: PDB 1.10.155 (struct; its members are left out)
 struct HUDModeInitParams;
 

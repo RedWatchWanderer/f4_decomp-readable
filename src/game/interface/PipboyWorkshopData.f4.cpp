@@ -288,14 +288,6 @@ struct PipboyValueChangedEvent;
 
 // src: PC_PDB_2019 _RTL_CRITICAL_SECTION
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION {
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned __int64 SpinCount;
-};
 
 
 class PipboyThrottleManager;

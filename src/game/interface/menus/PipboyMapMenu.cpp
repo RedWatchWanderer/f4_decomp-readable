@@ -321,43 +321,6 @@ namespace ns_PipboyMapMenu_ClearMapPageObj {
 // Releases the held object.  src: reasoned name
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* aObject, void* aSub, void* aExtra);
 
-// The flag word.  src: reasoned name
-struct Flags
-{
-    unsigned int b0 : 1;
-    unsigned int b1 : 1;
-    unsigned int b2 : 1;
-    unsigned int b3 : 1;
-    unsigned int b4 : 1;
-    unsigned int b5 : 1;
-    unsigned int b6 : 1;  // bit 6
-    unsigned int b7 : 1;
-    unsigned int b8 : 1;
-    unsigned int b9 : 1;
-    unsigned int b10 : 1;
-    unsigned int b11 : 1;
-    unsigned int b12 : 1;
-    unsigned int b13 : 1;
-    unsigned int b14 : 1;
-    unsigned int b15 : 1;
-    unsigned int b16 : 1;
-    unsigned int b17 : 1;
-    unsigned int b18 : 1;
-    unsigned int b19 : 1;
-    unsigned int b20 : 1;
-    unsigned int b21 : 1;
-    unsigned int b22 : 1;
-    unsigned int b23 : 1;
-    unsigned int b24 : 1;
-    unsigned int b25 : 1;
-    unsigned int b26 : 1;
-    unsigned int b27 : 1;
-    unsigned int b28 : 1;
-    unsigned int b29 : 1;
-    unsigned int b30 : 1;
-    unsigned int b31 : 1;
-};
-
 // The flag word, also addressable as a whole.  src: reasoned name
 union SubFlags
 {
@@ -693,9 +656,7 @@ void PipboyMapMenu::PipboyMapMenu_UpdateMarkers(Value* arMarkerArray, int32_t ae
 // @f4 0x140b86ee0  game/interface/menus/PipboyMapMenu.cpp:659
 namespace ns_PipboyMapMenu_UpdateDoorMarkers {
 class PipboyMapMenu;
-struct Entry {
-    uint8_t x;
-};
+struct Entry;
 
 class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:

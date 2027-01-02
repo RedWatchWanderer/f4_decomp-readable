@@ -1840,16 +1840,6 @@ struct TESDataHandler
     FormPointerArray pFormArrayA[159];
 };
 
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
-    virtual bool Matches(const BSISoundCategory* apOther, bool abRecursive) const;
-    virtual float GetCategoryVolume() const;
-    virtual void SetCategoryVolume(float afVolume);
-};
-
-
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
 {
 public:
@@ -6011,11 +6001,6 @@ void RepeaterTable::BSTScatterTableBase_ConditionalRemoveImpl_TESAudio(const Rep
 
 // @f4 0x140c93a00  bscore/bstarrayalg.h:197
 namespace ns_Find_TESRegionSound {
-struct BGSSoundDescriptorForm
-{
-    uint8_t unknown000[0x14];
-    uint32_t iFormID;
-};
 
 struct TESRegionSound
 {

@@ -51,7 +51,7 @@ public:
     uint8_t pad08[0x1a];
     uint8_t cFormType;
 };
-class TESIdleForm : public TESForm {};
+class TESIdleForm;
 struct IdleMovementData;
 
 class IMovementSelectIdle

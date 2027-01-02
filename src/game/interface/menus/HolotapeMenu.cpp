@@ -265,12 +265,6 @@ void HolotapeDataManager::HolotapeDataManager_SaveGame(BGSSaveGameBuffer* apSave
 
 // @f4 0x140b82230  game/interface/menus/HolotapeMenu.cpp:126
 namespace ns_HolotapeDataManager_Revert {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 struct Pair
 {
@@ -550,24 +544,6 @@ public:
     ValueType Type;
     ValueUnion mValue;
     uint64_t DataAux;
-};
-
-class FunctionHandler {
-public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        uint32_t ArgCount;
-        void* pUserData;
-    };
-
-    virtual ~FunctionHandler();
-    virtual void Call(const Params& aParams) = 0;
-
-    uint32_t RefCount;
 };
 
 }
@@ -1287,7 +1263,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-class TESBoundObject {};
 class BGSNote : public TESBoundObject {};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -1734,10 +1709,7 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(BSTArray_HolotapeSaveD
 
 // @f4 0x140b84440
 namespace ns_HolotapeSaveData_dtor {
-struct HolotapeSaveData {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct HolotapeSaveData;
 
 void BSFixedString_dtor(HolotapeSaveData* obj);
 

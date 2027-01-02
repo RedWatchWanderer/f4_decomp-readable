@@ -192,12 +192,6 @@ struct Actor : TESForm
     NiRefObject references;
 };
 
-struct IMovementState
-{
-    virtual void Release() = 0;
-    virtual uint32_t DoGetNumericID() = 0;
-};
-
 struct BSPointerHandle_Actor
 {
     uint32_t iBits;

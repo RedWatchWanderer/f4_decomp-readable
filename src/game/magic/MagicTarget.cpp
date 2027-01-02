@@ -1934,15 +1934,6 @@ public:
 };
 
 
-class ActiveEffectReferenceEffectController
-{
-public:
-    virtual ~ActiveEffectReferenceEffectController();
-    ActiveEffect* activeEffect;
-    NiPoint3 explosionLocation;
-    bool useExplosionLocation;
-};
-
 class ActiveEffect : public BSIntrusiveRefCounted
 {
 public:
@@ -2558,9 +2549,7 @@ namespace ns_MagicTarget_HandleTransferEffect {
 extern "C" void ActiveEffectList_Insert(void* self, void* arg);
 extern "C" void ActiveEffectList_Remove(void* self, void* arg);
 
-struct MagicTarget {
-    void* vtable;
-};
+class MagicTarget;
 
 struct Cls_b {
     void* vtable;
@@ -8925,14 +8914,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 struct Unknown_Functor {
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
-};
-
-// ActiveEffectReferenceEffectController: the hit effects of an active effect.  src: PC_PDB_2019 (32 bytes)
-struct ActiveEffectReferenceEffectController {
-    void* vtable;
-    ActiveEffect* pEffect;
-    void* unk10;
-    void* unk18;
 };
 
 // A magic effect active on a target.  src: PC_PDB_2019 (class ActiveEffect: BSIntrusiveRefCounted at 0x08, uiFlags at 0x84)

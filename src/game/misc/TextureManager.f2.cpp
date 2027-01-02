@@ -456,11 +456,6 @@ public:
   unsigned GetAlwaysRenderArrayCount() const;
   NiAVObject *GetAlwaysRenderAt(unsigned) const;
 };
-class ShadowSceneNode {
-public:
-  char sceneState[0x238];
-  BSPortalGraph *pBSPortalGraph;
-};
 class PlayerCharacter {
 public:
   struct Methods {
@@ -564,8 +559,6 @@ namespace ns_ProcessObjectsLocal_UpdateRec {
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 class NiRTTI;
 class BSGeometry;

@@ -1589,13 +1589,7 @@ struct Handle {
 
 __declspec(noalias) void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle& handle, BSPointerHandleSmartPointer& result);
 
-struct NiNode {
-    virtual void unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void unk18();
-    virtual NiNode* unk20();
-};
+class NiNode;
 
 struct BSMagicShaderParticles {
     uint8_t unk00[0x10];

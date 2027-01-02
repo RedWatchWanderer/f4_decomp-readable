@@ -48,13 +48,6 @@ struct BSTSingletonImplicit {
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-
-
 class TESObjectREFR
     : public TESForm
     , public BSHandleRefObject

@@ -454,17 +454,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
-
 class NiAVObject;
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -1043,8 +1032,6 @@ public:
     unsigned int uiFilter;
 };
 
-struct hknpBodyIdBaseDiscriminant {};
-struct hknpMaterialIdBaseDiscriminant {};
 struct hknpCollisionQueryType { enum Enum { UNDEFINED = 0 }; };
 
 // size 0x60
@@ -1278,17 +1265,6 @@ void GrenadeProjectile::Handle3DLoaded()
 namespace ns_GrenadeProjectile_SetVelocityDamping {
 struct hknpMotionIdBaseDiscriminant;
 
-
-struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
-{
-    hknpMotionId() {}
-};
-
-struct hknpMotionPropertiesId
-{
-    hknpMotionPropertiesId() {}
-    hkUint16 m_value;
-};
 
 class __declspec(align(16)) hknpMotionProperties
 {

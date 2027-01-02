@@ -6594,11 +6594,6 @@ static inline PlayerCharacter *GetPlayer() { return pPlayer; }
 
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle &aHandle, NiPointer<TESObjectREFR> &spSmartPointerOut) throw();
 
-class ExtraDataList {
-public:
-  TESForm *GetOwner() const throw();
-};
-
 class BGSInventoryItem {
 public:
   class Stack {

@@ -265,17 +265,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
-
 class NiAVObject;
 
 template <int INDEX_BITS, int AGE_BITS>

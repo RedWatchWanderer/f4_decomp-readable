@@ -2697,11 +2697,7 @@ class MovementControllerNPC;
 struct Object;
 struct Object2;
 
-struct Object
-{
-    char pad0[0x20];
-    void* m20;
-};
+struct Object;
 
 struct Object2
 {
@@ -3504,13 +3500,6 @@ class TESForm {
 public:
     virtual ~TESForm();
     char pad08[0x40];
-};
-
-
-class TESObjectREFR : public TESForm, public IAnimationGraphManagerHolder {
-public:
-    float GetScale() const;
-    char pad50[0xC0];
 };
 
 
@@ -4438,17 +4427,6 @@ bool Unknown_Array::BSTArray_CopyTo_MovementMessage(Unknown_ScrapArray& arDestAr
 
 // @f4 0x140f2be90  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_SaveAgent {
-struct BSPathingStreamWrite {
-    virtual void StreamSlot0() = 0;
-    virtual void StreamSlot1() = 0;
-    virtual void StreamSlot2() = 0;
-    virtual void StreamSlot3() = 0;
-    virtual void StreamSlot4() = 0;
-    virtual void StreamSlot5() = 0;
-    virtual void StreamSlot6() = 0;
-    virtual void StreamSlot7() = 0;
-    virtual bool DoWrite(unsigned char value) = 0;
-};
 
 struct MovementAgent {
     virtual void AgentSlot0() = 0;
