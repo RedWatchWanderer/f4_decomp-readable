@@ -6,7 +6,7 @@
 #include "BSPointerHandle.h"
 #include "BSTSmartPointer.h"
 #include "combat/CombatPathController.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "NiPointer.h"
 
 class Actor;

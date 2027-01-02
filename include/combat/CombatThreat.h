@@ -6,7 +6,7 @@
 #include "AITimeStamp.h"
 #include "BSPointerHandle.h"
 #include "combat/CombatObject.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "NiPoint3.h"
 
 class AITimeStamp;

@@ -7,7 +7,7 @@
 #include "BSTSmartPointer.h"
 #include "combat/CombatObject.h"
 #include "combat/CombatPathController.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "NiPointer.h"
 
 class Actor;
@@ -74,7 +74,7 @@ public:
     };
 
     CombatPath(Actor *, CombatFlagsT<__int64>);
-    CombatPath() {}
+    CombatPath() : Flags(0) {}
     virtual ~CombatPath();
     virtual void Update();
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> QActor() const { return hActor; }

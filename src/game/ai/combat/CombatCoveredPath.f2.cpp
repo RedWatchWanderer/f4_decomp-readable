@@ -424,30 +424,6 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; __int64 CombatCoveredPath_Calcu
 namespace ns_CombatPathingSearchPolicyCovered_CalculateCost {
 // src: PC_PDB_2019 0x1408af220
 
-struct BSFastNavmeshTriLocation {
-    BSFastNavmeshTriHandle handle;
-    NiPoint3 position;
-    float reserved;
-};
-
-class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
-public:
-    float fDistance;
-    unsigned short usUserData;
-    unsigned char ucGoalIndex;
-    char Flags;
-};
-
-class CombatPathingSearchPolicyStandard {
-public:
-    char reserved[24];
-
-    float CalculateCost(CombatNavmeshSearchNode const& arStartLocation,
-                        CombatNavmeshSearchNode const& arEndLocation,
-                        BSFastNavmeshEdgeHandle const& arConnection,
-                        float afDistance) const;
-};
-
 extern float GetAngleDelta(float afAngleA, float afAngleB);
 
 extern "C" {
@@ -476,17 +452,17 @@ float CombatPathingSearchPolicyCovered::CalculateCost(
     float fcost = CombatPathingSearchPolicyStandard::CalculateCost(
         arStartLocation, arEndLocation, arConnection, afDistance);
 
-    float fDeltaX = arStartLocation.position.x - Start.x;
-    float fDeltaY = arStartLocation.position.y - Start.y;
-    float fDeltaZ = arStartLocation.position.z - Start.z;
+    float fDeltaX = arStartLocation.Location.x - Start.x;
+    float fDeltaY = arStartLocation.Location.y - Start.y;
+    float fDeltaZ = arStartLocation.Location.z - Start.z;
     float fDistSq = fDeltaX * fDeltaX;
     fDistSq += fDeltaY * fDeltaY;
     fDistSq += fDeltaZ * fDeltaZ;
     if (fDistSq > fCombatCoveredPathBacktrackDistance_uValue_str * fCombatCoveredPathBacktrackDistance_uValue_str) {
         NiPoint3 vec;
-        vec.x = arEndLocation.position.x - arStartLocation.position.x;
-        vec.z = arEndLocation.position.z - arStartLocation.position.z;
-        vec.y = arEndLocation.position.y - arStartLocation.position.y;
+        vec.x = arEndLocation.Location.x - arStartLocation.Location.x;
+        vec.z = arEndLocation.Location.z - arStartLocation.Location.z;
+        vec.y = arEndLocation.Location.y - arStartLocation.Location.y;
         float fDelta = 0.0f;
         if (vec.x != 0.0f || vec.y != 0.0f)
             fDelta = GetAngleDelta(vec.GetZAngleFromVector(), fDirection);

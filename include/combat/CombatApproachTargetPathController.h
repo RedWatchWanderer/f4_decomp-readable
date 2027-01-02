@@ -6,7 +6,7 @@
 #include "BSPointerHandle.h"
 #include "combat/CombatPath.h"
 #include "combat/CombatPathController.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 
 class Actor;
 class BGSLoadGameBuffer;

@@ -73,7 +73,7 @@ inline CombatTargetLocationSearch::STATE CombatTargetLocationSearch::QState() co
 
 // a goal that is one location
 inline const BSFastNavmeshTriLocation& CombatPathingGoalPolicyLocation::QGoal() const { return Goal; }
-inline bool CombatPathingGoalPolicyLocation::IsGoal(const CombatNavmeshSearchNode& arNode) const { return arNode == Goal; }
+inline bool CombatPathingGoalPolicyLocation::IsGoal(const CombatNavmeshSearchNode& arNode) const { return arNode.BSFastNavmeshTriHandle::operator==(Goal); }   // the triangle decides, not the place on it
 inline float CombatPathingGoalPolicyLocation::GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return (arNode.Location - Goal.Location).Length(); }
 inline bool CombatPathingGoalPolicyLocation::GetGoalLocation(NiPoint3& arLocation) const
 {

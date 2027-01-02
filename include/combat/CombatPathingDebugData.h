@@ -6,7 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer.h"
 #include "combat/CombatObject.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;

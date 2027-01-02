@@ -7,7 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer.h"
 #include "combat/BSPathingRequest.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "NiPointer.h"
 
 class Actor;

@@ -2,7 +2,7 @@
 // src: PC_PDB_2019 (the complete type record: bases, members, methods, enumerations)
 #pragma once
 #include "f4_common.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "types/BSFastNavmeshTriLocation.h"
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
@@ -27,7 +27,7 @@ public:
     unsigned char QGoalIndex() const { return ucGoalIndex; }
     void IncrementGoalIndex() { ++ucGoalIndex; }
     CombatNavmeshSearchNode(const BSFastNavmeshTriLocation &arLocation, float afDistance, unsigned short ausUserData, unsigned char aucGoalIndex, CombatFlagsT<char> aFlags) : BSFastNavmeshTriLocation(arLocation), fDistance(afDistance), usUserData(ausUserData), ucGoalIndex(aucGoalIndex), Flags(aFlags) {}
-    CombatNavmeshSearchNode() : fDistance(0.0f), usUserData(0), ucGoalIndex(0) {}
+    CombatNavmeshSearchNode() : fDistance(0.0f), usUserData(0), ucGoalIndex(0), Flags(0) {}
 
     float fDistance;   // 0x20
     unsigned short usUserData;   // 0x24

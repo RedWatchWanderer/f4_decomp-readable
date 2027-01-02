@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "combat/CombatObject.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 
 class Actor;
 class BGSLoadGameBuffer;

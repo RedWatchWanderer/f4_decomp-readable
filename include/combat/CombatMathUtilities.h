@@ -5,7 +5,7 @@
 #include "enums/BSContainer.h"
 #include "BSTArray_inst.h"
 #include "BSTSmallArray.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "NiPoint3.h"
 
 namespace CombatMathUtilities {

@@ -3,7 +3,7 @@
 #pragma once
 #include "f4_common.h"
 #include "combat/CombatFormObject.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "shared/BGSObjectInstance.h"
 #include "types/CombatInventoryItemSlot.h"
 

@@ -7,7 +7,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "NiPointer.h"
 #include "combat/CombatPath.h"
 

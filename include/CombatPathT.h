@@ -7,7 +7,7 @@
 #include "f4_common.h"
 #include "BSTSingletonSDM.h"
 #include "BSTSmartPointer.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "NewOverloads.h"
 #include "combat/BSPathingRequest.h"
 #include "types/BSPathingSolution.h"

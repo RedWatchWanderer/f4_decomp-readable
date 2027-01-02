@@ -10525,10 +10525,7 @@ public:
 
 struct TESBoundObject;  // src: PDB 1.10.155
 
-// src: PDB 1.10.155
-struct GetBestLightFunctor
-{
-};
+class GetBestLightFunctor;
 
 // InventoryScoringFunctor::operator()  // src: PDB 1.10.155
 BSContainer::ForEachResult InventoryScoringFunctor_operator_call(GetBestLightFunctor* functor, const BGSInventoryItem* item);

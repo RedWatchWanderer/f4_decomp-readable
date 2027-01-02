@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "combat/CombatPath.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "enums/LANDING_TYPE.h"
 #include "shared/BSTTuple.h"
 

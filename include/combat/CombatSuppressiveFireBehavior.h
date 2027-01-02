@@ -5,7 +5,7 @@
 #include "AITimer.h"
 #include "BSPointerHandle.h"
 #include "combat/CombatSharedObject.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "NiPoint3.h"
 
 class Actor;

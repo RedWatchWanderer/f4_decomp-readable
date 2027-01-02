@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "combat/CombatObject.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "enums/ACTOR_STANCE.h"
 #include "enums/COVER_TYPE.h"
 #include "NiPoint3.h"

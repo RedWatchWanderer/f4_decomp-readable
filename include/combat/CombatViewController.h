@@ -3,7 +3,7 @@
 #pragma once
 #include "f4_common.h"
 #include "combat/CombatObject.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "NiPoint3.h"
 
 class BGSLoadGameBuffer;

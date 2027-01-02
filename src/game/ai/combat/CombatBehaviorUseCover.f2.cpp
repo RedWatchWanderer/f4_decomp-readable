@@ -3358,13 +3358,6 @@ struct ThreadCombatState
     __int64 timerIndex;
 };
 
-struct CombatBehaviorThread
-{
-    CombatBehaviorStack Stack;
-    char pad10[0x110];
-    unsigned uiStackPosition;
-};
-
 extern "C" __declspec(thread) ThreadCombatState* CombatBehaviorController_pCurrentThread;
 
 extern "C" void CombatBehaviorContextCover_SetAttackFromCoverResult(__int64 context, char result);     // CombatBehaviorContextCover::SetAttackFromCoverResult

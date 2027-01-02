@@ -5,7 +5,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "combat/CombatRange.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 #include "enums/ACTOR_STANCE.h"
 #include "enums/COVER_TYPE.h"
 #include "NiPoint3.h"

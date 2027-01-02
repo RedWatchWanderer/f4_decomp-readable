@@ -3,7 +3,7 @@
 #pragma once
 #include "f4_common.h"
 #include "combat/CombatAimController.h"
-#include "CombatFlagsT.h"
+#include "shared/CombatFlagsT.h"
 
 class CombatController;
 
