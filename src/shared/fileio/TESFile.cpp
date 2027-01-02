@@ -2457,20 +2457,6 @@ namespace ns_TESFile_NextChunk {
 extern uint32_t formEnumString_2_iFormString;
 extern const int NiFile_ms_iSeekSet;  // NiFile::ms_iSeekSet (src: PDB 1.10.155)
 
-// src: RTTI (NiFile); slots 01-06 named by their offset, Seek (07) from the PDB 1.10.155
-class NiFile
-{
-public:
-    virtual ~NiFile();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual void DoWrite();
-    virtual void Seek(int64_t offset, int origin);
-};
-
 // src: RTTI (BSFile)
 class BSFile : public NiFile
 {
@@ -4038,17 +4024,7 @@ bool TESFile::ReadFormHeader()
 namespace ns_TESFile_ReadChunkHeader {
 extern unsigned int formEnumString_2_iFormString;
 
-class BSFile {
-public:
-    virtual ~BSFile();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual unsigned long long DoRead(void* pBuffer, unsigned long long uiBytes);
-
-    unsigned long long m_uiAbsoluteCurrentPos;   // advanced by every read
-};
+class BSFile;
 
 struct CHUNK_HEADER {
     unsigned int uiID;
@@ -4248,18 +4224,7 @@ void TESFile::ClearMasterLists()
 namespace ns_TESFile_EasyWrite {
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 
-class BSFile
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint64_t size);   // 0x30
-    uint64_t m_uiAbsoluteCurrentPos;      // 0x08
-};
+class BSFile;
 
 struct TESFile
 {
@@ -4532,47 +4497,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -5633,17 +5605,7 @@ struct _FILETIME
     uint32_t dwHighDateTime;  // 0x04
 };
 
-struct _SYSTEMTIME
-{
-    uint16_t wYear;          // 0x00
-    uint16_t wMonth;         // 0x02
-    uint16_t wDayOfWeek;     // 0x04
-    uint16_t wDay;           // 0x06
-    uint16_t wHour;          // 0x08
-    uint16_t wMinute;        // 0x0a
-    uint16_t wSecond;        // 0x0c
-    uint16_t wMilliseconds;  // 0x0e
-};
+struct _SYSTEMTIME;
 
 extern "C" __declspec(dllimport) int FileTimeToLocalFileTime(const _FILETIME* fileTime, _FILETIME* localTime);
 extern "C" __declspec(dllimport) int FileTimeToSystemTime(const _FILETIME* fileTime, _SYSTEMTIME* systemTime);
@@ -5729,12 +5691,7 @@ template const BSTDefaultScatterTable<unsigned int, TESFile*>::TableEntry* BSTDe
 namespace ns_NiTMapBase_GetAt_uint_TESFile {
 // src: New Vegas Hash-map lookup by key reference.
 
-struct TESFile
-{
-    void* m_pThreatActor;
-    float fRadius;
-    void* m_fStartTime;
-};
+class TESFile;
 
 struct NiTMapItem
 {

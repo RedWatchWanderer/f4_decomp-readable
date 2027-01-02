@@ -4919,10 +4919,7 @@ class BSPointerHandle {
 
 template <class T, class Allocator, unsigned PageSize>
 class BSTObjectArena : public Allocator {
-    struct Page {
-        T items[PageSize];
-        Page* next;
-    };
+    struct Page;
 
     Page* pHead;
     Page** ppTail;

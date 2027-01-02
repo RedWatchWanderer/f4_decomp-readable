@@ -95,6 +95,7 @@
 #include "BSTObjectArena.h"
 #include "Actor.h"
 #include "types/BSValueNode.h"
+#include "NiPointer.h"
 
 template <class T0, class T1> class BSPointerHandle;
 template <int V0, int V1> class BSUntypedPointerHandle;
@@ -997,13 +998,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator
-{
-public:
-    virtual void unknown000();
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     uint8_t unknown000[0x58];
@@ -1149,40 +1143,13 @@ BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry* BSTSmartPointer_operator_a
 
 // @f4 0x1404273c0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiLight_operator_assign_TESObjectREFR {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_NiLight {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiLight* NiPointer_NiLight_operator_assign_TESObjectREFR(NiPointer_NiLight* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class NiLight : public NiRefObject {};
 }   // namespace ns_NiPointer_NiLight_operator_assign_TESObjectREFR
+template NiPointer<ns_NiPointer_NiLight_operator_assign_TESObjectREFR::NiLight>&
+    NiPointer<ns_NiPointer_NiLight_operator_assign_TESObjectREFR::NiLight>::operator=(
+        ns_NiPointer_NiLight_operator_assign_TESObjectREFR::NiLight*);
+
 
 // @f4 0x140427400  bsresource/BSResourceEntryDB.h:363
 namespace ns_BSResource_RHandleType_operator_assign_TESObjectREFR {

@@ -467,14 +467,14 @@ public:
       ptr->DecRefCount();
   }
   void Assign(T *p) {
-    T *old = ptr;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
+      if (ptr != p) {
+          T *old = ptr;
+          if (p)
+              p->IncRefCount();
+          ptr = p;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -927,10 +927,6 @@ public:
 };
 
 // Only the members this function needs. No virtual function of TESForm is called here.
-struct TESFileContainer
-{
-    class TESFileArray* pFiles; // inferred from TESForm source-file access
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR
@@ -2052,15 +2048,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -2208,7 +2204,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -2294,11 +2290,6 @@ protected:
     BGSSaveLoadBuffer Buffer;
     unsigned int iBufferSize;
     unsigned int iBufferPosition;
-};
-
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
 };
 
 // src: PDB 1.10.155 (member)
@@ -2441,12 +2432,6 @@ public:
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
-};
-
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    CombatBehaviorStack stack;
 };
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
@@ -3122,9 +3107,6 @@ public:
 class CombatPathingGoalPolicy {
 public: CombatNavmeshSearch* pSearch;CombatPathingGoalPolicy():pSearch(0) {} void Setup(CombatNavmeshSearch* search) { pSearch=search; }
 };
-class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-public: NiPoint3 Location;float fMinDistance;CombatPathingGoalPolicyRetreat():Location(NiPoint3_ZERO),fMinDistance(0) {}
-};
 class CombatPathingSearchPolicy { public: CombatNavmeshSearch* pSearch;CombatPathingSearchPolicy():pSearch(0) {} };
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
 public:
@@ -3134,25 +3116,11 @@ public:
  void Setup(CombatNavmeshSearch*);
 };
 class BSNavmesh;
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
-class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
-class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
-class NiRefObject {
-public: virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;
- void DecRefCount() { unsigned int newRefCount=_InterlockedDecrement(&m_uiRefCount);if(newRefCount==0) DeleteThis(); }
-};
-class CombatObject : public NiRefObject {};
-class CombatTargetLocationSearch : public CombatObject {};
 template<class T> class NiPointer {
 public:
  T* pObject;
  NiPointer():pObject(0) {}
  ~NiPointer() { T* object=pObject;if(object) object->DecRefCount(); }
-};
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicyStandard {
-public:
- NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
- void Setup(CombatNavmeshSearch*);
 };
 class CombatTunnelPathController { public: static float CalculateTunnelCost(const CombatPathingRequest&); };
 template<class Base> class CombatPathingSearchPolicyTunnel : public Base {
@@ -4189,14 +4157,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextSearch>::Enter(Com
 
 // @f4 0x1411b4260  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_LoadGame {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
+class BGSLoadFormBuffer;
 class CombatBehaviorTreeNode;
 
 
@@ -4211,8 +4172,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {
@@ -4798,15 +4757,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
-
 struct BSIntrusiveRefCounted
 {
     long uiRefCount;
@@ -4971,15 +4921,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
-
 struct BSIntrusiveRefCounted
 {
     long uiRefCount;
@@ -5143,15 +5084,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 struct BSIntrusiveRefCounted
 {

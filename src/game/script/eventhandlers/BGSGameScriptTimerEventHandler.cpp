@@ -2078,9 +2078,7 @@ int BGSGameScriptTimerEventHandler_lambda_be1fd3be_operator_call(Object2* apArg1
 
 // @f4 0x14146fbb0  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:708
 namespace ns_BGSGameScriptTimerEventHandler_lambda_7b9ecf76_operator_call {
-struct String {
-    const char* pData;
-};
+struct String;
 
 void BSFixedString_operator_shl(String* string, const char* str);
 
@@ -5782,33 +5780,10 @@ extern "C" GameScript_TimerEventHandler_WaitingTimer* GameScript_TimerEventHandl
 }   // namespace ns_GameScript_TimerEventHandler_WaitingTimer_operator_assign
 
 // @f4 0x141472a40  VC/functional:516
-namespace ns_std_Func_class_operator_call_BSContainer_uint {
-namespace std {
-__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-
-class Callable {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void* _Do_call(int* first, float* second);
-};
-
-struct std__Func_class {
-    char unk00[0x18];
-    Callable* _Impl;  // 18
-};
-
-// src: reasoned (std::function<R(int, float)> call operator): calls the held callable, or throws bad_function_call. Name unknown.
-void* std_Func_class_operator_call_BSContainer_uint(const std__Func_class* function, int _Vx0, float _Vx1)
-{
-    Callable* impl = function->_Impl;
-    if (!impl) {
-        std::_Xbad_function_call();
-    }
-    return impl->_Do_call(&_Vx0, &_Vx1);
-}
-}   // namespace ns_std_Func_class_operator_call_BSContainer_uint
+template BSContainer::ForEachResult std::_Func_class<enum BSContainer::ForEachResult,unsigned int,float,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(unsigned int, float) const;
 
 // @f4 0x141472ad0
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_ScriptTimer {

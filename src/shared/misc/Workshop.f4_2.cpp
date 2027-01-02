@@ -271,7 +271,6 @@ struct hknpCollisionResult;
 
 // Private stand-ins until include/ has these types.
 // src: PDB 1.10.155 (member layout)
-struct hknpMaterialIdBaseDiscriminant {};
 
 struct hknpQueryFilterData
 {

@@ -86,25 +86,13 @@ namespace Scaleform
         C* pObject;
     };
 
-    class StringLH
-    {
-    public:
-        StringLH();
-
-        void* pData;
-    };
-
     namespace Render
     {
         class Texture;
         template <class T>
         class Matrix2x4;
 
-        class ImageUpdateSync
-        {
-        public:
-            virtual ~ImageUpdateSync();
-        };
+        class ImageUpdateSync;
 
         enum ImageFormat
         {

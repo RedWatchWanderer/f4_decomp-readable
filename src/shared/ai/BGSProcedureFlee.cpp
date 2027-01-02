@@ -1,6 +1,9 @@
 // Functions of shared/ai/BGSProcedureFlee in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -57,6 +60,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NewOverloads.h"
 
 // @f4 0x1406d3c10  bsmain/BSModelDB.h:365
@@ -303,12 +308,20 @@ extern "C" uint64_t      autoRegBGSProcedureFlee;
 extern "C" uint32_t      S17_BGSProcedureFlee;
 extern "C" void          atexit_BGSProcedureFlee_InitSDM_autoRegBGSProcedureFlee();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -843,47 +856,6 @@ public:
   virtual void refrf8();
   virtual void InitiateGetUpPackage() throw();
   char refrData[0x120];
-};
-class ActorState {
-public:
-  virtual void state00();
-  virtual void state01();
-  virtual void state02();
-  virtual void state03();
-  virtual void state04();
-  virtual void state05();
-  virtual void state06();
-  virtual void state07();
-  virtual void state08();
-  virtual void state09();
-  virtual void state0a();
-  virtual void state0b();
-  virtual void state0c();
-  virtual void state0d();
-  virtual void state0e();
-  virtual void state0f();
-  virtual void state10();
-  virtual void state11();
-  virtual void state12();
-  virtual void state13();
-  virtual void state14();
-  virtual void state15();
-  virtual void state16();
-  virtual void state17();
-  virtual void state18();
-  virtual void state19();
-  virtual void state1a();
-  virtual void state1b();
-  virtual void state1c();
-  virtual void state1d();
-  virtual void state1e();
-  virtual void state1f();
-  virtual void state20();
-  virtual void state21();
-  virtual void state22();
-  virtual void state23();
-  virtual unsigned int DoGetSitSleepState() const throw();
-  char stateData[8];
 };
 class Actor : public RefrStub, public ActorState {
 public:
@@ -1583,11 +1555,6 @@ public:
 };
 
 
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
-};
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -1842,14 +1809,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    IProcedureTreeExecState* pProcedureExecState;          // 20
-};
+class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -3017,13 +2977,10 @@ int BGSProcedureFlee_lambda_93b267aa_operator_call(TypeMatcher* matcher, Form** 
 
 // @f4 0x1406d7a60  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest {
-extern "C" long _InterlockedIncrement(long* value);
-extern "C" long _InterlockedDecrement(long* value);
 
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
     virtual ~BSPathingRequest();
-    long uiRefCount;
 };
 
 struct SharedPointer
@@ -3035,12 +2992,10 @@ SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(S
 {
     BSPathingRequest* newObject = aRhs->object;
     BSPathingRequest* ptmp = destination->object;
-    if (newObject)
-        _InterlockedIncrement(&newObject->uiRefCount);
-    destination->object = newObject;
+    destination->object = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(newObject);
     if (ptmp)
     {
-        if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+        if (ptmp->DecRef() == 0)
             delete ptmp;
     }
     return destination;
@@ -3049,20 +3004,17 @@ SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(S
 
 // @f4 0x1406d7aa0  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~BSPathingRequest();
-	long uiRefCount;
 };
 
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
 	BSPathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }

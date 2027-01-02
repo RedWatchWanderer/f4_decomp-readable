@@ -2015,12 +2015,7 @@ namespace ns_hkDataObjectDict_removeMember {
 class hkTypeManager
 {
 public:
-    struct Type
-    {
-        int m_subType;   // 0x0
-        hkTypeManager::Type* m_parent;   // 0x8
-        __declspec(align(8)) unsigned char m_extra[0x8];   // 0x10
-    };
+    struct Type;
 };
 
 namespace
@@ -2416,13 +2411,6 @@ template hkResult hkArray<ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAll
 
 // @f4 0x1417d65f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1824
 namespace ns_ArrayOfTuplesImplementation_reserve {
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void* reserve(int offset);
-};
 
 struct ArrayOfTuplesImplementation {
     char unk00[0x18];
@@ -2788,11 +2776,7 @@ class hkDataClassImpl : public hkDataRefCounted
 public:
 };
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_MemberHandle MemberHandle;
-};
+class hkDataObjectImpl;
 
 class hkDataWorld : public hkReferencedObject
 {
@@ -2852,16 +2836,7 @@ inline void Union::clear(hkDataObject::Type typeIn, hkBool32 destroyStructs)
     Union_clearArray(typeIn, this, 1, destroyStructs);
 }
 
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_Type Type;
-
-    virtual Type getType() const = 0;
-    virtual void clear() = 0;
-    virtual void reserve(int n) = 0;
-    virtual void setSize(int size) = 0;
-};
+class hkDataArrayImpl;
 
 class hkDataClassDict : public hkDataClassImpl
 {
@@ -4217,11 +4192,7 @@ void hkDataArrayImpl::setAll(int const* p, int n)
 
 // @f4 0x1417d7370  Havok/common/serialize/data/hkDataObjectImpl.h:153
 namespace ns_hkDataArrayImpl_setAll_uint {
-// src: PC_PDB_2019 (hkBool), 1 byte
-class hkBool {
-public:
-    uint8_t m_bValue;
-};
+class hkBool;
 
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -4268,11 +4239,7 @@ void hkDataArrayImpl::setAll(const __int64* apValues, int n)
 
 // @f4 0x1417d73a0  Havok/common/serialize/data/hkDataObjectImpl.h:157
 namespace ns_hkDataArrayImpl_setAll_hkHalf {
-// src: PC_PDB_2019 (hkHalf), 2 bytes
-class hkHalf {
-public:
-    uint16_t m_uiValue;
-};
+class hkHalf;
 
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -5126,32 +5093,6 @@ void RealArrayView_setReal(RealArrayView* array, int i, float val)
 
 // @f4 0x1417d79f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1737
 namespace ns_ArrayOfTuplesImplementation_View_setReal {
-// src: reasoned; the object the view forwards to
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-    virtual void getSize();
-    virtual void getClass();
-    virtual void getWorld();
-    virtual void asStridedBasicArray();
-    virtual void getUnderlyingIntegerSize();
-    virtual void swizzleObjectMember();
-    virtual void asVec();
-    virtual void setVec();
-    virtual void asString();
-    virtual void setString();
-    virtual void asReal();
-    virtual void setReal(int index, float value);
-};
-
-struct ArrayOfTuplesImplementation {
-    char unk00[0x18];
-    hkDataArrayImpl* m_impl;  // 18
-};
 
 struct View {
     void* unk00;          // 00
@@ -5510,14 +5451,6 @@ void ArrayArrayImplementation::setSize(int n)
 
 // @f4 0x1417d7d70  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1828
 namespace ns_ArrayOfTuplesImplementation_setSize {
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void* setSize(int offset);
-};
 
 struct ArrayOfTuplesImplementation {
     char unk00[0x18];
@@ -6069,15 +6002,6 @@ namespace ns_hkDataWorldDict_ObjectTracker_trackClass {
 // src: PC_PDB_2019 0x1417d8360
 
 class hkDataWorldDict;
-
-class hkDataClassImpl {
-public:
-    virtual ~hkDataClassImpl();
-    virtual hkDataWorldDict* getWorld() const;
-    virtual const char* getName() const;
-    virtual int getVersion() const;
-    virtual hkDataClassImpl* getParent() const;
-};
 
 class hkDataClassDict : public hkDataClassImpl {
 };

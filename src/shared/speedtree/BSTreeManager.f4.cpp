@@ -67,16 +67,6 @@ enum ENUM_LOD_MULT {
     LOD_MULT_TOTAL = 11
 };
 
-class BSFadeNode {
-public:
-    void SetLODMultType(ENUM_LOD_MULT eLODFadeMult);  // src: PC_PDB_2019
-
-    char _pad0[0x110];
-    unsigned __int64 uiUserData;  // src: PDB 1.10.155 (inherited from NiAVObject)
-    char _pad118[0xA8];
-};
-
-
 // The leaf-animation parameters reached through the user-data pointer.
 struct LeafAnimParameters {
     char _pad0[0x100];
@@ -385,13 +375,6 @@ struct Unknown_ContextScope {
 class NiVisibleArray;
 class BSMultiBoundShape;
 
-
-// A transform.  src: PC_PDB_2019 NiTransform
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // A scene graph object with a transform.  src: PC_PDB_2019 NiAVObject
 class NiAVObject {

@@ -38,6 +38,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTScatterTable.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1416e8770  bsanimation/AnimationFileLookupSingleton.cpp:197
 namespace ns_AnimationFileLookupSingleton_InitSDM {
@@ -58,16 +59,12 @@ void AnimationFileLookupSingleton_InitSDM()
 namespace ns_AnimationFileLookupSingleton_KillSDM {
 class AnimationFileLookupSingletonHelper {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~AnimationFileLookupSingletonHelper();
 };
-extern AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AnimationFileLookupSingleton_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper) {
-        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = nullptr;
-    }
+    BSTSingletonSDM<AnimationFileLookupSingletonHelper, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_AnimationFileLookupSingleton_KillSDM
 

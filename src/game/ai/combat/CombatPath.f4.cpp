@@ -1878,7 +1878,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -1944,11 +1944,6 @@ protected:
     BGSSaveLoadBuffer Buffer;
     unsigned int iBufferSize;
     unsigned int iBufferPosition;
-};
-
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
 };
 
 class BGSLoadGameBuffer;
@@ -2772,7 +2767,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rEntry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -5879,15 +5874,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 struct BSIntrusiveRefCounted
 {

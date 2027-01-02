@@ -594,13 +594,6 @@ bool TESObjectREFR::ActorUtils_HasRepairKits()
 namespace ns_ActorUtils_HasHealObject {
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
 class TESForm
 {
 public:
@@ -747,13 +740,6 @@ namespace ns_ActorUtils_IsIncorrectHealObject {
 
 class TESBoundObject;
 
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
-};
 
 class TESObjectREFR
 {
@@ -1210,12 +1196,6 @@ namespace ns_ActorUtils_ChangeAnimFlavor {
 class Actor;
 class AIProcess;
 
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const;
-};
 
 enum ArchetypePendingChangeType : unsigned char {};
 
@@ -4249,10 +4229,6 @@ void BSTObjectArena<BSTTupleActorValueInfoFloatItem, BSTObjectArenaScrapAlloc, 3
 
 // @f4 0x140ca9f90  shared/tesforms/character/BGSEquipSlot.h:67
 class ActorValueInfo;
-namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
-}
-
 // src: PC_PDB_2019 (class name).  Reasoned layout: only the members this function reads.
 class BGSEquipSlot {
 public:
@@ -4272,7 +4248,7 @@ struct CheckSlotFunctor {
 struct ConditionSlotFunctor {
     BSContainer::ForEachResult operator()(const BGSEquipSlot* apSlot) const
     {
-        return apSlot->pConditionActorValue != apCondition ? BSContainer::kContinue : BSContainer::kStop;
+        return apSlot->pConditionActorValue != apCondition ? BSContainer::Continue : BSContainer::Stop;
     }
     const ActorValueInfo* const& apCondition;
 };
@@ -4282,12 +4258,12 @@ extern BSContainer::ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_l
 
 inline BSContainer::ForEachResult ForEachParent(const BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>& arSlots, const CheckSlotFunctor& arCheck, const ConditionSlotFunctor& arVisit)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     BGSEquipSlot* const* ppSlot = arSlots.size == 0 ? nullptr : static_cast<BGSEquipSlot* const*>(arSlots.data);
     BGSEquipSlot* const* ppEnd = arSlots.size == 0 ? nullptr : static_cast<BGSEquipSlot* const*>(arSlots.data) + arSlots.size;
     for (; ppSlot != ppEnd; ++ppSlot) {
         eResult = BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(*ppSlot, arCheck, arVisit);
-        if (eResult != BSContainer::kContinue) {
+        if (eResult != BSContainer::Continue) {
             break;
         }
     }
@@ -4298,7 +4274,7 @@ inline BSContainer::ForEachResult ForEachBaseSlot(const BGSEquipSlot* apSlot, co
 {
     if (apSlot->ParentSlotA.size != 0) {
         if (!arCheck(apSlot)) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         return ForEachParent(apSlot->ParentSlotA, arCheck, arVisit);
     }
@@ -4309,7 +4285,7 @@ inline BSContainer::ForEachResult ForEachBaseSlot(const BGSEquipSlot* apSlot, co
 bool BGSEquipSlot::ConditionRequired(const ActorValueInfo* apActorValue) const {
     const ConditionSlotFunctor kVisit = {apActorValue};
     const CheckSlotFunctor kCheck = {};
-    return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::kStop;
+    return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::Stop;
 }
 
 // @f4 0x140caa040  bscore/BSTArray.inl:1313

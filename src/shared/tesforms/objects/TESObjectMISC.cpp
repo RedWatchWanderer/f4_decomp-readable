@@ -1638,7 +1638,7 @@ ConcreteFormFactory<TESObjectMISC, 35>* ConcreteObjectFormFactory_TESObjectMISC_
 
 // @f4 0x140345ab0
 namespace ns_TESObjectMISC_scalar_deleting_dtor {
-struct TESObjectMISC { uint8_t unknown0[8]; };
+class TESObjectMISC;
 struct Cache;
 void TESObjectMISC_dtor(TESObjectMISC* self);
 

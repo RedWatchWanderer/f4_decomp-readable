@@ -115,6 +115,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/bscoremath.h"
 
 class CombatTargetReservation;
 
@@ -742,7 +743,7 @@ float CombatTargetLocationSearch_CalculateActorSize(Object* apActor)
     float fradiusSize = Actor_GetRadius(apActor) * 2.0f * firstScale;
     float secondScale = fCombatTargetLocationWidthSizeMult_uValue_str;
     float fwidthSize = Actor_GetWidth(apActor) * secondScale;
-    return fradiusSize > fwidthSize ? fradiusSize : fwidthSize;
+    return BSMAX(fradiusSize, fwidthSize);
 }
 }   // namespace ns_CombatTargetLocationSearch_CalculateActorSize
 
@@ -3890,6 +3891,7 @@ public:
     AutoRegisterFactory(uint32_t& key);
 };
 
+class BGSWorldLocation;
 template <>
 class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationActor >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationActor >, CombatObjectBase > {
 public:
@@ -5126,7 +5128,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -5134,7 +5136,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -5209,7 +5211,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -5217,7 +5219,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -5290,7 +5292,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -5298,7 +5300,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -5366,7 +5368,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -5374,7 +5376,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -5470,7 +5472,7 @@ struct CombatPathingRequestBase {
 
 template <class GoalPolicy, class SearchPolicy>
 struct CombatPathingRequestGeneric : CombatPathingRequestBase {
-    virtual void policyHook() {}
+    virtual void policyHook();
 
     void* GoalData_pSearch;
     unsigned char reserved170[0x20];
@@ -6412,21 +6414,14 @@ void CombatTargetReservation::CombatTargetReservation_dtor()
 }   // namespace ns_CombatTargetReservation_dtor
 
 // @f4 0x14109ad80  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatTargetLocation_operator_assign_CombatTargetMap(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatTargetLocation_operator_assign {
+// Only the counted base of the class matters here.
+class CombatTargetLocation : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatTargetLocation_operator_assign
+template NiPointer<ns_NiPointer_CombatTargetLocation_operator_assign::CombatTargetLocation>&
+    NiPointer<ns_NiPointer_CombatTargetLocation_operator_assign::CombatTargetLocation>::operator=(
+        const NiPointer<ns_NiPointer_CombatTargetLocation_operator_assign::CombatTargetLocation>&);
+
 
 // @f4 0x14109aec0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_CombatTargetReservation {
@@ -12287,11 +12282,6 @@ void CombatPath::CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTarg
 // @f4 0x1410a1740  game/ai/combat/combatpathingrequestgeneric.inl:62
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation {
 struct Object;
-
-struct CombatPathingSearchPolicyStandard
-{
-	char pSearch[0x8];
-};
 
 struct Object
 {

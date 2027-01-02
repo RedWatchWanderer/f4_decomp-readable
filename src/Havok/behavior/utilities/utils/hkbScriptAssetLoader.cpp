@@ -167,9 +167,7 @@ struct hkContainerHeapAllocator
 class hkbScriptAssetLoader
 {
 public:
-    struct ScriptEntry
-    {
-    };
+    struct ScriptEntry;
 };
 
 template<class T, class Alloc>
@@ -199,9 +197,7 @@ struct hkContainerHeapAllocator
 class hkbScriptAssetLoader
 {
 public:
-    struct ScriptEntry
-    {
-    };
+    struct ScriptEntry;
 };
 
 template<class T, class Alloc>

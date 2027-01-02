@@ -16,6 +16,10 @@
 
 // @f4 0x140e73480  game/ai/AIProcess_MiddleHigh.cpp:3121
 #pragma push_macro("DUMMY_VFUNC")
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_AIProcess_ProcessGetUp {
 // src: PC_PDB_2019 0x140e73480
 
@@ -256,6 +260,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction,
@@ -287,6 +294,8 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 
     unsigned int uiExtra;  // 58
 };
@@ -300,6 +309,10 @@ public:
     {
     }
 
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 

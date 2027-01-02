@@ -65,9 +65,7 @@ public:
 
 namespace ClassTraits
 {
-class Traits
-{
-};
+class Traits;
 }
 
 template <class T>

@@ -278,10 +278,6 @@ public:
     static void RunBiped3DDetach(ObjectRefHandle ahRef, NiAVObject* apObject, bool abRetarget);
 };
 
-enum WEAPON_TYPE
-{
-    WEAPON_TYPE_NONE = 0
-};
 
 class TESObjectWEAP : public TESForm
 {

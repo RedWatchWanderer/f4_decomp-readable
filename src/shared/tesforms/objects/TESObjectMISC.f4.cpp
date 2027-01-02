@@ -15,6 +15,8 @@
 #include "types/DestructibleObjectData.h"
 
 // @f4 0x1403444d0  shared/tesforms/objects/TESObjectMISC.cpp:64
+class BaseFormComponent;
+class TESForm;
 namespace ns_TESObjectMISC_dtor {
 class BaseFormComponent {
 public:
@@ -25,6 +27,14 @@ class TESBoundObject {
 
 public:
   virtual ~TESBoundObject();
+  virtual unsigned int GetFormComponentType() const;
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent(TESForm*);
+  virtual void CopyComponent(BaseFormComponent*, TESForm*);
+  virtual void CopyComponent(BaseFormComponent*);
+  virtual void InitializeData();
+  virtual void ClearData();
 };
 class TESFullName : public BaseFormComponent {
   BGSLocalizedString fullName;

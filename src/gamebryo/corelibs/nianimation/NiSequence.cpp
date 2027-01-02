@@ -16,6 +16,7 @@
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 #include "NewOverloads.h"
 
 // @f4 0x141c44c90  gamebryo/corelibs/nianimation/NiSequence.cpp:155
@@ -678,31 +679,15 @@ NiTPrimitiveArray_char_ptr* ConstructNiTPrimitiveArray_char(NiTPrimitiveArray_ch
 }   // namespace ns_NiTPrimitiveArray_char_ctor
 
 // @f4 0x141c457e0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiTransformController>&
+    NiPointer<NiTransformController>::operator=(const NiPointer<NiTransformController>&);
+
 
 // @f4 0x141c45840
 namespace ns_NiPointer_NiTransformController_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {

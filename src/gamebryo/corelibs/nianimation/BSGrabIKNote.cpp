@@ -377,13 +377,7 @@ void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE(NiBinaryStream* is, uint64_t a
 namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_ARM {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
+class NiStream;
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

@@ -7531,9 +7531,7 @@ struct BSTArray_BSNavmeshCoverEdge { void* pBuffer; };   // the members used her
 extern "C" void BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void BSNavmeshCoverEdge_Read(void* item, void* arg);
 
-struct BSPathingStreamRead {
-    void** vtable;
-};
+class BSPathingStreamRead;
 
 extern "C" bool BSPathingStreamRead_Read_BSNavmeshCoverEdge(BSPathingStreamRead* self, BSTArray_BSNavmeshCoverEdge* arRetVal)
 {
@@ -9985,9 +9983,7 @@ struct BSTArray_BSNavmeshCoverEdge { void* pBuffer; };   // the members used her
 extern "C" void BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void BSNavmeshCoverEdge_Read(void* item, void* arg);
 
-struct BSPathingStreamRead {
-    void** vtable;
-};
+class BSPathingStreamRead;
 
 extern "C" bool BSPathingStream_Trait_Read_BSNavmeshCoverEdge(BSPathingStreamRead* self, BSTArray_BSNavmeshCoverEdge* arRetVal)
 {

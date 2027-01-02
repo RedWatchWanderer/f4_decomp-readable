@@ -31,17 +31,6 @@ enum EXTRA_DATA_TYPE {
 
 
 
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-
-    uint8_t unk08[0x20 - 0x08];
-    BSHandleRefObject kHandleRef;
-
-    void DecRefCount() { kHandleRef.DecRefCount(); }
-};
-
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
 class ObjectRefHandle {
 public:
@@ -341,17 +330,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-
-    uint8_t unk08[0x20 - 0x08];
-    BSHandleRefObject kHandleRef;
-
-    void DecRefCount() { kHandleRef.DecRefCount(); }
-};
 
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
 class ObjectRefHandle {

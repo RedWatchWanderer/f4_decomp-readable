@@ -318,7 +318,7 @@ struct Path{virtual void Delete(unsigned);virtual void DeleteThis();long m_uiRef
 struct Buffer{unsigned BGSLoadGameBuffer_LoadVariableSizedValue();void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};
 struct Vec{float x,y,z;};struct Instance{void* base;void* extra;void BGSObjectInstance_LoadGame_BSPointerHandle(Buffer*,unsigned*);};
 struct Item{unsigned handle,unk04;Instance instance;unsigned field18;Vec position;float radius;unsigned unk2c;};struct ObjectData{Item first,second;unsigned field60,field64;};
-struct Array:BSTArrayHeapAllocator,BSTArrayBase{void BSTArray_SetSize_CombatBehaviorFindObject(unsigned);};struct Range{float min,max;void CombatRange_LoadGame(Buffer*);};
+struct Array:BSTArrayHeapAllocator,BSTArrayBase{void BSTArray_SetSize_CombatBehaviorFindObject(unsigned);};
 struct Object{Array ObjectArray;Path* spPath;void CombatBehaviorFindObject_LoadGame(Buffer*);};
 // src: PC_PDB_2019 0x1410cdb40
 void Object::CombatBehaviorFindObject_LoadGame(Buffer* apLoadGameBuffer){unsigned saveGameArrayCount=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();ObjectArray.BSTArray_SetSize_CombatBehaviorFindObject(saveGameArrayCount);if(saveGameArrayCount){size_t i=0;size_t remaining=saveGameArrayCount;do{ObjectData& objectData=((ObjectData*)ObjectArray.data)[i];apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&objectData.first.handle);unsigned h=objectData.first.handle;objectData.first.instance.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.first.field18,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.first.position,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.first.radius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&objectData.second.handle);unsigned h2=objectData.second.handle;objectData.second.instance.BGSObjectInstance_LoadGame_BSPointerHandle(apLoadGameBuffer,&h2);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.second.field18,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.second.position,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.second.radius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&objectData.field60,4,4);++i;}while(--remaining);}Path* loaded=CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);Path* old=spPath;if(old!=loaded){if(loaded)_InterlockedIncrement(&loaded->m_uiRefCount);spPath=loaded;if(old&&!_InterlockedDecrement(&old->m_uiRefCount))old->DeleteThis();}}
@@ -2255,24 +2255,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -4401,11 +4384,6 @@ namespace ns_CombatBehaviorAcquireFurniture_ctor_CombatAcquireObject {
 struct CombatBehaviorAcquireFurniture;
 struct CombatAcquireObject;
 
-struct BGSObjectInstance
-{
-	char data[0x10];
-};
-
 struct CombatBehaviorAcquireFurniture
 {
 	unsigned __int64 spPath;
@@ -5126,10 +5104,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextAcquireObject(void
 
 // @f4 0x1410d6080
 namespace ns_CombatBehaviorTreeNodeObject3_dtor {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void CombatBehaviorTreeNode_dtor(Object* obj);

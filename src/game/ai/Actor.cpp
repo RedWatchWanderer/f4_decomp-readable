@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
+#include "enums/BSEventNotifyControl.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
 #include "ActorValueOwner.h"
@@ -189,6 +190,7 @@
 #include "layout/BSTSmartPointer_MovementControllerNPC.h"
 #include "layout/NiTFlags_unsigned_int.h"
 #include "layout/OBJ_REFR.h"
+#include "shared/bscoremath.h"
 #include "types/ExtraDismemberedLimbs.h"
 #include "fields/PlayerCharacter.h"
 
@@ -1477,15 +1479,6 @@ template <>
 struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
     static void Lock(BSReadWriteLock& lock) { lock.LockForWrite(); }
     static void Unlock(BSReadWriteLock& lock) { lock.UnlockWrite(); }
-};
-
-class BaseExtraList {
-public:
-    bool RemoveExtra(unsigned char type);
-
-    class BSExtraData* pHead; // src: reasoned name based on the list.
-    class BSExtraData** ppTail;
-    unsigned char* pFlags;
 };
 
 class ExtraDataList {
@@ -5417,13 +5410,6 @@ namespace ns_Actor_DoesFloat {
 
 
 // Private stand-ins until include/ has the types.
-
-// src: CommonLibF4 TESRace.h (RACE_DATA)
-struct RACE_DATA
-{
-    unsigned char unknown000[0x58];
-    uint32_t uiFlags2;   // 058
-};
 
 // src: RTTI (TESRace), data after CommonLibF4 TESRace.h
 class TESRace
@@ -10316,7 +10302,7 @@ extern "C" void Actor_GetLinearVelocity(Actor* self, void* arVelocity)
 
 // @f4 0x140d779b0  game/ai/Actor.cpp:27941
 namespace ns_Actor_RemoveWeapon {
-struct Object {};
+struct Object;
 struct TESAudioAcousticSpaceAutoLocker
 {
     uint64_t unk00;
@@ -11731,8 +11717,8 @@ struct SmartPtr {
             m_pObject->DecRefCount();
     }
     void Set(TESObjectREFR *value) throw() {
-        TESObjectREFR *old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            TESObjectREFR *old = m_pObject;
             if (value)
                 value->IncRefCount();
             m_pObject = value;
@@ -14909,12 +14895,6 @@ bool Actor::GetAnimationMoveDelta(NiPoint3 &aMoveDelta) {
 }
 }   // namespace ns_Actor_GetAnimationMoveDelta
 
-// @f4 0x140d7f520  game/ai/Actor.cpp:7979
-enum BSEventNotifyControl
-{
-    Continue,
-    kNotifyStop
-};
 struct AnimationNotification;
 class NotificationReceiver
 {
@@ -23532,14 +23512,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -23735,24 +23715,22 @@ public:
 
 struct BSHandleRefObject : public NiRefObject {
   void ReleaseHandle() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
       DeleteThis();
   }
 };
 template <class T> class NiPointer {
 public:
   NiPointer &operator=(T *obj) {
-    T *old = m_pObject;
-    if (old != obj) {
-      if (obj)
-        obj->IncRefCount();
-      m_pObject = obj;
-      if (old)
-        old->ReleaseHandle();
-    }
-    return *this;
+      if (m_pObject != obj) {
+          T *old = m_pObject;
+          if (obj)
+              obj->IncRefCount();
+          m_pObject = obj;
+          if (old)
+              old->ReleaseHandle();
+      }
+      return *this;
   }
   NiPointer() : m_pObject(0) {}
   ~NiPointer() {
@@ -23801,23 +23779,25 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-    NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.iBits;
-  if (iBits) {
-    const unsigned int iIndex = iBits & 0x1fffff;
-    const unsigned int iAge = iBits & 0x3e00000;
-    BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
-        BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
-        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) !=
-            iIndex)
-      spSmartPointerOut = 0;
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.m_pObject != 0;
+    NiPointer<T> &spSmartPointerOut) throw()
+{
+    const unsigned int bits = aHandle.iBits;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+        {
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.m_pObject != 0;
 }
 
 template <class Interface>
@@ -25485,10 +25465,7 @@ float Actor_GetRunSpeed(ProbeOwner* owner)
 
 // @f4 0x140d97b30  game/ai/Actor.cpp:5085
 namespace ns_Actor_GetWalkSpeed {
-struct Actor {
-    uint8_t unk00[0x128];
-    void* unk128;
-};
+class Actor;
 
 extern "C" float Actor_GetWalkSpeed(Actor* self)
 {
@@ -25548,13 +25525,13 @@ void Actor::AdjustSpeedForFollowing(Actor *arLeader,
   float fdistanceToStop = afMinRadius;
   float actorSpeed = movement.methods->DoGetMovementSpeed(&movement);
   movement.methods->DoShouldDecelerateToStop(&movement, actorSpeed, fdistanceToStop);
-  if (fdistanceToStop > afMinRadius) afMinRadius = fdistanceToStop;
-  afMaxRadius = afMaxRadius > afMinRadius ? afMaxRadius : afMinRadius;
+  afMinRadius = BSMAX(fdistanceToStop, afMinRadius);
+  afMaxRadius = BSMAX(afMaxRadius, afMinRadius);
   float fslowdownZoneOuterRadius = (afMinRadius + afMaxRadius) * 0.5f;
   float leaderSpeed = arLeader->movement.methods->DoGetMovementSpeed(&arLeader->movement);
   float leaderScale = TESObjectREFR_GetScale(arLeader);
   leaderSpeed *= leaderScale / TESObjectREFR_GetScale(this);
-  if (fspeed > leaderSpeed) leaderSpeed = fspeed;
+  leaderSpeed = BSMAX(fspeed, leaderSpeed);
   bool special = (ActorState_DoGetMoveMode(&movement) & 0x80) != 0;
   float fmaxSpeed = (special ? fFollowRunMaxSpeedupMultiplier_uValue_str : fFollowWalkMaxSpeedupMultiplier_uValue_str) * leaderSpeed;
   float fminSpeed = (special ? fFollowRunMinSlowdownMultiplier_uValue_str : fFollowWalkMinSlowdownMultiplier_uValue_str) * leaderSpeed;
@@ -25564,7 +25541,7 @@ void Actor::AdjustSpeedForFollowing(Actor *arLeader,
     float fslowdownZoneWidth = fslowdownZoneOuterRadius - afMinRadius;
     if (fslowdownZoneWidth > 0.0f) {
       float base = fspeed;
-      if (base >= leaderSpeed) base = leaderSpeed;
+      base = BSMIN(base, leaderSpeed);
       fspeed = (fdistFromStopZone / fslowdownZoneWidth) * base;
     }
     else fspeed = fminSpeed;
@@ -25576,8 +25553,7 @@ void Actor::AdjustSpeedForFollowing(Actor *arLeader,
       fspeed = ((afDistToTarget - fslowdownZoneOuterRadius) / fmatchSpeedZoneWidth * fFollowExtraCatchUpSpeedMult_uValue_str + 1.0f) * leaderSpeed;
     else fspeed = leaderSpeed;
   }
-  if (fspeed > fmaxSpeed) fspeed = fmaxSpeed;
-  else if (!(fspeed >= fminSpeed)) fspeed = fminSpeed;
+  BSClamp(fspeed, fminSpeed, fmaxSpeed);
 }
 }   // namespace ns_Actor_AdjustSpeedForFollowing
 
@@ -28018,56 +27994,6 @@ namespace BGSBodyPartDefs {
 enum LIMB_ENUM { LIMB_DUMMY };
 }
 
-class NiAVObject {
-public:
-    virtual void v0();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void v3();
-    virtual void v4();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled(bool abFlag);
-};
-
 class NiNode : public NiAVObject {
 };
 
@@ -28756,9 +28682,6 @@ enum FIGHT_REACTION {
   FIGHT_REACTION_ALLY,
   FIGHT_REACTION_FRIEND
 };
-class TESFullName : public BaseFormComponent {
-  BGSLocalizedString strFullName;
-};
 class TESReactionForm : public BaseFormComponent {
 public:
   FIGHT_REACTION GetFactionCombatRelation(TESForm *) throw();
@@ -29000,12 +28923,6 @@ struct Singleton
 };
 
 Singleton* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-
-struct CachedValues
-{
-    char unk00[0x2c];
-    uint32_t iFlags;   // 2c
-};
 
 struct AIProcess
 {
@@ -30252,8 +30169,7 @@ bool Actor::IsRagdollAtRest()
             else
                 fRootVelocitySqr = 0.0f;   // Q14: mirrors inlined GetVelocitySqr and weights fRootVelocitySqr into xmm6
         }
-        if (!(fHeadVelocitySqr > fRootVelocitySqr))
-            fHeadVelocitySqr = fRootVelocitySqr;
+        fHeadVelocitySqr = BSMAX(fHeadVelocitySqr, fRootVelocitySqr);
         bool bres;
         bool bInWater = (((m_uFlags & 0x40000) >> 18) != 0);   // Q14: bool temp keeps shr/test al,1 and separate epilogues
         if (bInWater)

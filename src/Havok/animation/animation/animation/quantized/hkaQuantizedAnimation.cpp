@@ -245,39 +245,7 @@ public:
     hkStringPtr m_trackName;   // 0x0
     hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
 };
-class hkaSkeleton : public hkReferencedObject
-{
-public:
-    struct LocalFrameOnBone;
-    struct Partition;
-    // havok/source/animation/animation/rig/hkaskeleton.h:41  (size 0x10)
-    struct LocalFrameOnBone
-    {
-        hkRefPtr<hkLocalFrame> m_localFrame;   // 0x0
-        short m_boneIndex;   // 0x8
-    };
-    // havok/source/animation/animation/rig/hkaskeleton.h:57  (size 0x10)
-    struct Partition
-    {
-        hkStringPtr m_name;   // 0x0
-        short m_startBoneIndex;   // 0x8
-        short m_numBones;   // 0xa
-    };
-    hkStringPtr m_name;   // 0x10
-    hkArray<short,hkContainerHeapAllocator> m_parentIndices;   // 0x18
-    hkArray<hkaBone,hkContainerHeapAllocator> m_bones;   // 0x28
-    hkArray<hkQsTransformf,hkContainerHeapAllocator> m_referencePose;   // 0x38
-    hkArray<float,hkContainerHeapAllocator> m_referenceFloats;   // 0x48
-    hkArray<hkStringPtr,hkContainerHeapAllocator> m_floatSlots;   // 0x58
-    hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;   // 0x68
-    hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;   // 0x78
-};
-class hkaBone
-{
-public:
-    hkStringPtr m_name;   // 0x0
-    hkBool m_lockTranslation;   // 0x8
-};
+class hkaSkeleton;
 
 
 // Havok 2014 hkaQuantizedAnimation.h:244 (QuantizedAnimationHeader), copied at file scope
@@ -605,37 +573,7 @@ public:
     hkStringPtr m_trackName;   // 0x0
     hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
 };
-class hkaSkeleton : public hkReferencedObject
-{
-public:
-    struct LocalFrameOnBone;
-    struct Partition;
-    struct LocalFrameOnBone
-    {
-        hkRefPtr<hkLocalFrame> m_localFrame;   // 0x0
-        short m_boneIndex;   // 0x8
-    };
-    struct Partition
-    {
-        hkStringPtr m_name;   // 0x0
-        short m_startBoneIndex;   // 0x8
-        short m_numBones;   // 0xa
-    };
-    hkStringPtr m_name;   // 0x10
-    hkArray<short,hkContainerHeapAllocator> m_parentIndices;   // 0x18
-    hkArray<hkaBone,hkContainerHeapAllocator> m_bones;   // 0x28
-    hkArray<hkQsTransformf,hkContainerHeapAllocator> m_referencePose;   // 0x38
-    hkArray<float,hkContainerHeapAllocator> m_referenceFloats;   // 0x48
-    hkArray<hkStringPtr,hkContainerHeapAllocator> m_floatSlots;   // 0x58
-    hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;   // 0x68
-    hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;   // 0x78
-};
-class hkaBone
-{
-public:
-    hkStringPtr m_name;   // 0x0
-    hkBool m_lockTranslation;   // 0x8
-};
+class hkaSkeleton;
 
 
 // Havok 2014 hkaQuantizedAnimation.h:244 (QuantizedAnimationHeader), copied at file scope

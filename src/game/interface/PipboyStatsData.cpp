@@ -845,11 +845,7 @@ public:
     T value;
 };
 
-class PipboyObject {
-public:
-    template <typename T>
-    T* GetMember(const uint64_t& arKey);
-};
+class PipboyObject;
 
 class PipboyDataGroup {
 public:

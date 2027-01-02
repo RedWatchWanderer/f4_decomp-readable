@@ -673,7 +673,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -786,9 +786,7 @@ class MeshKeySetHandle
 {
     friend class MeshKeyManager;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -1946,12 +1944,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1961,6 +1954,8 @@ class NewOverrideBase
 namespace Scaleform {
 class RefCountImplCore
 {
+protected:
+    int RefCount;
 public:
      virtual ~RefCountImplCore();
 };
@@ -2031,7 +2026,7 @@ class Matrix2x4Data
 {
 public:
     static const unsigned Rows = 2;
-    T   M[Rows][4];
+    __declspec(align(16)) T   M[Rows][4];
 };
 template <typename T>
 class Matrix2x4 : public Matrix2x4Data<T>
@@ -2059,6 +2054,10 @@ enum GStatRenderer
 namespace Scaleform { namespace Render {
 struct ToleranceParams
 {
+    float      Epsilon;
+    float      CurveTolerance;
+    float      CollinearityTolerance;
+    float      IntersectionEpsilon;
     float      FillLowerScale;
     float      FillUpperScale;
     float      FillAliasedLowerScale;
@@ -2069,13 +2068,18 @@ struct ToleranceParams
     float      HintedStrokeUpperScale;
     float      Scale9LowerScale;
     float      Scale9UpperScale;
+    float      EdgeAAScale;
     float      MorphTolerance;
+    float      MinDet3D;
+    float      MinScale3D;
 };
 }}
 namespace Scaleform { namespace Render {
 class Renderer2DImpl;
 struct MeshStagingNode : public ListNode<MeshStagingNode>
 {
+    virtual ~MeshStagingNode();
+
     UPInt       StagingBufferSize;
     UPInt       StagingBufferOffset;
     UPInt       StagingBufferIndexOffset;
@@ -2131,15 +2135,14 @@ public:
     Ptr<MeshBase> pMesh;
     UInt16      Size;
     UInt16      Flags;
+    unsigned    UseCount;
     float       Data[1];
 };
 class MeshKeySetHandle
 {
     friend class MeshKeyManager;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -2313,9 +2316,6 @@ private:
 };
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -2374,22 +2374,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2452,9 +2437,7 @@ class MeshKeySetHandle
     AtomicPtr<MeshKeyManager> pManager;
     MeshKeySet* pKeySet;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {

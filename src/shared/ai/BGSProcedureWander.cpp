@@ -1,4 +1,7 @@
 // Functions of shared/ai/BGSProcedureWander in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -35,6 +38,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "types/BSPathingGoal.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NewOverloads.h"
 
@@ -484,12 +488,20 @@ extern "C" uint64_t      autoRegBGSProcedureWander;
 extern "C" uint32_t      S14_BGSProcedureWander;
 extern "C" void          atexit_BGSProcedureWander_InitSDM_autoRegBGSProcedureWander();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -1556,20 +1568,17 @@ uint32_t BGSProcedureWander_lambda_55b30771_operator_call(Functor* self, Form** 
 }   // namespace ns_BGSProcedureWander_lambda_55b30771_operator_call
 
 // @f4 0x140716590  bssystem/BSTSmartPointer.h:224
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
 	RefCounted* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }

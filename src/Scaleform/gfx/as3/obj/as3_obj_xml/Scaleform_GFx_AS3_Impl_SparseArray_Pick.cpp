@@ -22,9 +22,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -70,12 +67,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -367,12 +362,6 @@ class RefCountImplCore
 class RefCountNTSImplCore
 {
 };
-class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -431,9 +420,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+struct ASStringNode;
 struct ASStringNodeHolder
 {
 };

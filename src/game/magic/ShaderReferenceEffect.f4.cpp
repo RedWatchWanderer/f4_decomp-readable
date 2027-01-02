@@ -110,15 +110,15 @@ public:
       pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pold = pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
+      if (pObject != apObject) {
+          T *pold = pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
+      return *this;
   }
 };
 
@@ -137,20 +137,26 @@ public:
 };
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T> &aHandle,
-                                                                  NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.uiHandle;
-  if (iBits) {
-    const unsigned int iIndex = iBits & 0x1fffff;
-    const unsigned int iAge = iBits & 0x3e00000;
-    BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.pObject->m_uiRefCount >> 11) != iIndex)
-      spSmartPointerOut = 0;
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.pObject != 0;
+                                                                  NiPointer<T> &spSmartPointerOut) throw()
+{
+    const unsigned int bits = aHandle.uiHandle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != index)
+        {
+            aHandle.uiHandle = 0;
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.pObject != 0;
 }
 
 class NiTexture : public NiRefObject {};
@@ -415,15 +421,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1000,15 +1004,15 @@ public:
       pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pold = pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
+      if (pObject != apObject) {
+          T *pold = pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return pObject; }
   T *operator->() const { return pObject; }
@@ -1031,24 +1035,26 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T> &aHandle,
-    NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.uiHandle;
-  if (iBits) {
-    const unsigned int iIndex = iBits & 0x1fffff;
-    const unsigned int iAge = iBits & 0x3e00000;
-    BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry =
-        BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
-        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
-         11) != iIndex) {
-      spSmartPointerOut = 0;
+    NiPointer<T> &spSmartPointerOut) throw()
+{
+    const unsigned int bits = aHandle.uiHandle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >> 11) != index)
+        {
+            aHandle.uiHandle = 0;
+            spSmartPointerOut = 0;
+        }
     }
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.pObject != 0;
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.pObject != 0;
 }
 
 
@@ -1204,11 +1210,7 @@ public:
   bool IsDisabled() const { return ((formFlags >> 11) & 1) != 0; }
   bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
 };
-class TESObjectCELL {
-public:
-  void AttachReference3D(TESObjectREFR *apRef, bool abOnTop,
-                         bool abQueueAttach) throw();
-};
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];

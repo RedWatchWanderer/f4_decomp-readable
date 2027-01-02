@@ -164,54 +164,6 @@ public:
     }
 };
 
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
 class EmptySkinInputOutput
 {
 public:

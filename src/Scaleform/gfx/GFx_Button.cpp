@@ -442,20 +442,14 @@ struct ListNode
         T*    pPrev;
         void* pVoidPrev;
     };
+    union {
+        T*    pNext;
+        void* pVoidNext;
+    };
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -475,9 +469,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -733,19 +724,7 @@ class Resource : public NewOverrideBase<Stat_Default_Mem>
 namespace Scaleform {
 namespace GFx {
 class MovieDefImpl;
-struct Scale9Grid : public NewOverrideBase<StatMD_CharDefs_Mem>
-{
-};
 class CharacterDef : public Resource
-{
-};
-}}
-namespace Scaleform {
-namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
-class StateBag : public FileTypeConstants
 {
 };
 }}
@@ -787,6 +766,12 @@ protected:
     EntryData*      pNative;
     TreeCacheNode*  pRenderer;
     Entry*          pParent;
+    struct PropagateNode
+    {
+        Entry*      pPrev;
+        Entry*      pNext;
+    };
+    PropagateNode   PNode;
 public:
     inline const EntryData* GetReadOnlyDataBase() const;
     inline Entry*       GetParent() const { return pParent; }
@@ -794,6 +779,8 @@ public:
 class EntryData
 {
 public:
+    virtual ~EntryData();
+    UInt16      Type;
     UInt16      Flags;
 };
 class EntryRef
@@ -806,7 +793,11 @@ public:
 };
 struct EntryPageBase : public ListNode<EntryPageBase>
 {
+    unsigned        UseCount;
+    class Snapshot* pSnapshot;
     SnapshotPage*   pSnapshotPage;
+    SnapshotPage*   pDisplaySnapshotPage;
+    SnapshotPage*   pTempPage;
 };
 enum {
     EntryPageAllocAlign = 0x1000,
@@ -819,6 +810,9 @@ struct EntryPage : public EntryPageBase
 };
 struct SnapshotPage : public ListNode<SnapshotPage>
 {
+    EntryPage*      pEntryPage;
+    SnapshotPage*   pOlderSnapshotPage;
+    SnapshotPage*   pNewerSnapshotPage;
     EntryData*      pData[PageEntryCount];
 };
 class Context
@@ -851,6 +845,12 @@ class TreeNode : public Context::Entry
 public:
     class NodeData : public Context::EntryData
     {
+        // the types are left out here, only their sizes matter
+        float       M34[3][4];              // Matrix3x4<float>
+        UPInt       States[2];              // StateBag
+        float       Cx[2][4];               // Cxform
+        float       AproxLocalBounds[4];    // Rect<float>
+        float       AproxParentBounds[4];   // Rect<float>
     };
     inline TreeNode*  GetParent() const;
 };
@@ -3370,16 +3370,6 @@ extern "C" void Scaleform_RefCountNTSImpl_Release(void*);
 namespace Scaleform {
 namespace Render {
 class TreeContainer;
-class TreeNode {
-public:
-    char pad_00[0x20];
-    TreeContainer* pParent;
-};
-class TreeContainer : public TreeNode {
-public:
-    size_t GetSize() const;
-    void Remove(unsigned __int64, unsigned __int64);
-};
 }
 
 namespace GFx {
@@ -3401,10 +3391,7 @@ class ButtonDef;
 
 class Button : public InteractiveObject {
 public:
-    struct Entry {
-        DisplayObjectBase* p;
-        char pad[8];
-    };
+    struct Entry;
     struct StateCharacters {
         Entry* m_entries;
         size_t m_count;
@@ -3967,11 +3954,7 @@ struct DisplayObjectBase
 
 };
 
-struct CharToRec
-{
-    DisplayObjectBase* pObject;
-    char pad0[8];
-};
+struct CharToRec;
 
 struct ArrayData
 {

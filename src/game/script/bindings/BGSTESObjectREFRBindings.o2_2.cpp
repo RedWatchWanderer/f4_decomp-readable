@@ -654,9 +654,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -4602,10 +4600,7 @@ struct VMRefHandle
     uint64_t value10;
 };
 
-struct Object
-{
-    uint64_t handle;
-};
+struct Object;
 
 struct VirtualMachine
 {
@@ -9075,18 +9070,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -10478,18 +10462,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -10557,18 +10530,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -11697,16 +11659,7 @@ template bool NativeFunction1<TESObjectREFR, bool, bool>::MarshallAndDispatch(
 // @f4 0x14143eee0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_GameScript_RefrOrInventoryObj_TESForm {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        uint32_t uintVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -12215,18 +12168,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -12467,15 +12409,6 @@ public:
     uint16_t usUniqueID;
 };
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
-
 }  // namespace GameScript
 
 namespace BSScript {
@@ -12666,18 +12599,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -12828,18 +12750,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -13386,15 +13297,6 @@ public:
     uint16_t usUniqueID;
 };
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
-
 }  // namespace GameScript
 
 namespace BSScript {
@@ -13581,18 +13483,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -13902,18 +13793,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -13983,18 +13863,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -14629,18 +14498,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -14883,14 +14741,7 @@ bool BSScript_NativeFunction3_MarshallAndDispatch_GameScript(BSScript_NativeFunc
 // @f4 0x141441270  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_GameScript_RefrOrInventoryObj_BSFixedString {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -15031,16 +14882,7 @@ bool BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR(BSScript_NativeF
 // @f4 0x141441540  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        uint32_t uintVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -15218,14 +15060,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeF
 // @f4 0x141441820  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -15390,18 +15225,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -15653,15 +15477,6 @@ namespace GameScript {
 class FormOrInventoryObj {
 public:
     TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
     uint16_t usUniqueID;
 };
 
@@ -16028,15 +15843,6 @@ namespace GameScript {
 class FormOrInventoryObj {
 public:
     TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
     uint16_t usUniqueID;
 };
 
@@ -16824,15 +16630,6 @@ public:
     uint16_t usUniqueID;
 };
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
-
 }  // namespace GameScript
 
 namespace BSScript {
@@ -17015,15 +16812,7 @@ bool NativeFunction5<TESObjectREFR, void, float, float, BGSSoundOutput*, bool, b
 // @f4 0x141442cf0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_bool_BSFixedString {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;

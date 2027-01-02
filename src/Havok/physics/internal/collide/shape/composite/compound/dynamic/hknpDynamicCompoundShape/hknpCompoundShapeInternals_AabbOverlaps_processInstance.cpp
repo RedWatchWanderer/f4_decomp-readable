@@ -246,15 +246,7 @@ __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld,
 
 namespace hkcdDynamicTree
 {
-struct Codec32
-{
-    __forceinline hkUint32 getData() const { return m_children[1]; }
-
-    float m_min[3];
-    hkUint32 m_parent;
-    float m_max[3];
-    hkUint16 m_children[2];
-};
+struct Codec32;
 
 struct DynamicStorage16;
 

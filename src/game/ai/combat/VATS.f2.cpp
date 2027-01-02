@@ -44,6 +44,7 @@
 #include "types/bhkCharacterController.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140fe3670  game/ai/combat/VATS.cpp:2497
 namespace ns_VATS_GetTargetPos {
@@ -425,15 +426,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *m_pObject;
@@ -721,7 +722,7 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
       fchanceReducer += fVATSRangedPercentTargetNoThreat_uValue_str;
     float frandomPercent = CombatFormulas_GetRandomBetween(0.f, 100.f);
     float percent = distance / (fVATSRangedLongDistance_uValue_str * .01f);
-    if (frandomPercent > (fVATSRangedPercentMin_uValue_str > percent ? fVATSRangedPercentMin_uValue_str : percent) - fchanceReducer)
+    if (frandomPercent > (BSMAX(fVATSRangedPercentMin_uValue_str, percent)) - fchanceReducer)
       return false;
   }
   return true;
@@ -983,7 +984,7 @@ void IncreaseCriticalCharge_float(float afCritAdjust, bool abFillBar)
             }
             if (abFillBar && fnewCharge >= fVATSCriticalChargeLimit_uValue_str)
                 ++uicurrCritCount;
-            pPlayer->SetVATSCriticalCount(uimaxCritCount < uicurrCritCount ? uimaxCritCount : uicurrCritCount);
+            pPlayer->SetVATSCriticalCount(BSMIN(uimaxCritCount, uicurrCritCount));
         }
     }
     if (abFillBar)

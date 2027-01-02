@@ -2,6 +2,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -43,6 +46,7 @@
 #include "types/BSPathingAvoidNode.h"
 #include "layout/BSPathingRequest.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 class IMovementParameters;
 
@@ -1581,38 +1585,13 @@ void BSTArray_BSPathingStart_BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* s
 // @f4 0x1424c3460  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BSPathingLockData {
+struct BSPathingLockData : public BSIntrusiveRefCounted {
     virtual ~BSPathingLockData();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BSPathingLockData {
-    BSPathingLockData* pPtr;
-
-    BSTSmartPointer_BSPathingLockData* BSTSmartPointer_operator_assign_BSPathingRequest(const BSTSmartPointer_BSPathingLockData& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BSPathingLockData* BSTSmartPointer_BSPathingLockData::BSTSmartPointer_operator_assign_BSPathingRequest(const BSTSmartPointer_BSPathingLockData& aRhs)
-{
-    BSPathingLockData* newObject = aRhs.pPtr;
-    BSPathingLockData* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest::BSPathingLockData, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest::BSPathingLockData, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest::BSPathingLockData, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1424c34a0  bspathfinding/BSPathingActorAttributes.h:124
 struct SharedRefCount {

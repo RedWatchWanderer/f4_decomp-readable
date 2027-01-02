@@ -595,14 +595,6 @@ void BGSProcedureRange::ProcessLow(BGSProcessContext& arContext) const
 
 // @f4 0x1400151e0  shared/ai/BGSProcedureRange.cpp:542
 namespace ns_BGSProcedureRange_UpdateStartIdlingCooldown {
-struct IMovementState {
-    virtual void Slot0();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles();
-    virtual float DoGetMovementSpeed();
-};
 
 struct Actor;
 typedef bool (*ObjectPredicate)(Actor*);
@@ -740,12 +732,20 @@ extern "C" uint64_t      autoRegBGSProcedureRange;
 extern "C" uint32_t      S31_BGSProcedureRange;
 extern "C" void          atexit_BGSProcedureRange_InitSDM_autoRegBGSProcedureRange();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -782,6 +782,7 @@ void RegisterProcedureRangeFactory() // src: RTTI
 
 // @f4 0x140017e00  shared/ai/BGSProcedureRange.cpp:1609
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+class BGSProcedureCleanUpContext;
 namespace ns_BGSProcedureRangeExecState_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
@@ -819,15 +820,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -957,6 +958,7 @@ class BGSProcedureRangeExecState
       public BSTEventSink<MovementMessageUpdateRequestImmediate> {
 public:
   virtual ~BGSProcedureRangeExecState() throw();
+  virtual void CleanUp(BGSProcedureCleanUpContext&);
   virtual void RecycleChildren();
   class WaypointRecord;
   NiPointer<NiNode> spWaypointGeometry;
@@ -1041,16 +1043,6 @@ public:
 };
 
 class NiNode;
-
-class BSHandleRefObject
-{
-public:
-    virtual void Unused();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
 
 class MovementParameters
 {
@@ -5649,7 +5641,7 @@ void ConstructFindTriangleForLocationFilter(FindTriangleForLocationFilter* objec
 
 // @f4 0x140020330
 namespace ns_GameSettingCollection_dtor {
-template<class T> class SettingCollectionMap { char pad[0x118]; public: virtual void f() {} };
+template<class T> class SettingCollectionMap { char pad[0x118]; public: virtual void f();};
 
 extern "C" void BSTBTreePolicy_dtor_Setting(void*);
 
@@ -8171,7 +8163,7 @@ extern void* SettingT_INISettingCollection_pCollection;
 
 class INISettingCollection {
 public:
-    virtual void anchor() {}
+    virtual void anchor();
     uint8_t f8;
     char pad9[0x107];
     void* pHandle;
@@ -8703,7 +8695,7 @@ class BGSPackageDataInt {};
 template <class A, class B>
 class BGSPackageDataTypeCheck {
 public:
-    virtual void anchor() {}
+    virtual void anchor();
 };
 
 extern uint32_t BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt;

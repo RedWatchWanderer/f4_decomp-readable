@@ -51,7 +51,7 @@ public:
     uint8_t pad08[0x1a];
     uint8_t cFormType;
 };
-class TESIdleForm : public TESForm {};
+class TESIdleForm;
 struct IdleMovementData;
 
 class IMovementSelectIdle
@@ -136,6 +136,10 @@ bool MovementControllerNPC::RetrieveIdleData(uint32_t aIdleFormIDC, BSFixedStrin
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140f28150  game/ai/movement/MovementControllerNPC.cpp:874
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_MovementControllerNPC_StopIdle {
 class TESIdleForm;
 class ActionInput {
@@ -146,6 +150,9 @@ protected:
     ActionInput(ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, Data);
 public:
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     TESObjectREFR* spRef;
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
@@ -167,11 +174,17 @@ public:
     BGSActionData(TESObjectREFR* ref, BGSAction* action, const Data& data)
         : ActionInput(AP_TRY, ref, action, 0, data), uiFlags(0) {}
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
     unsigned int uiFlags;
 };
 class TESActionData : public BGSActionData {
 public:
     TESActionData(TESObjectREFR* ref, BGSAction* action, const Data& data) : BGSActionData(ref, action, data) {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 class IAnimationGraphManagerHolder {

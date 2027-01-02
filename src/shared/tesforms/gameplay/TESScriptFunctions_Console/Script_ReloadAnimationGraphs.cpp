@@ -185,7 +185,6 @@ namespace BSResource { class Location; }
 extern void BSResource_RegisterPrefix(const char*, const char*, BSResource::Location*);
 class IOManager;
 extern IOManager* pIOManager;
-enum IO_TASK_PRIORITY { queuedAnimationPriority = 5 };
 extern void IOManager_LoadQueuedPriority(IOManager*, IO_TASK_PRIORITY);
 class Script {
 public:
@@ -223,7 +222,7 @@ bool Script::ReloadAnimationGraphs(const SCRIPT_PARAMETER*, const char*, TESObje
         QueuedReference* task = loadingTaskA[i];
         if (task) task->QueueMe();
     }
-    IOManager_LoadQueuedPriority(pIOManager, queuedAnimationPriority);
+    IOManager_LoadQueuedPriority(pIOManager, IO_TASK_PRIORITY_VERY_LOW);
     for (unsigned i=0; i<loadingTaskA.size; ++i) {
         if (!loadingTaskA[i]) continue;
         ExtraDataList* extraList = loadingTaskA[i]->reference->spExtraList.pPtr;

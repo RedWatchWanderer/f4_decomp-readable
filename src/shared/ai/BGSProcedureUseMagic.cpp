@@ -414,12 +414,20 @@ extern "C" uint64_t      autoRegBGSProcedureUseMagic;
 extern "C" uint32_t      S14_BGSProcedureUseMagic;
 extern "C" void          atexit_BGSProcedureUseMagic_InitSDM_autoRegBGSProcedureUseMagic();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -982,12 +990,6 @@ public:
 
 
 
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
-};
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -1026,18 +1028,6 @@ public:
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
-};
-
-// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
-struct PathingStreamSaveGame
-{
-    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
-    void PathingStreamSaveGame_dtor();                                         // destructor
-
-    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSSaveGameBuffer* m_buffer;    // 08
 };
 
 // src: RTTI (IAIWorldLocation)
@@ -1242,14 +1232,7 @@ public:
 
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    IProcedureTreeExecState* pProcedureExecState;          // 20
-};
+class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1366,19 +1349,6 @@ struct BSTSmartPointer
     }
 
     T* m_pointer;
-};
-
-
-// src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
-struct PathingStreamLoadGame
-{
-    void PathingStreamLoadGame_ctor(BGSLoadGameBuffer* buffer);                // constructor
-    void PathingStreamLoadGame_dtor();                                         // destructor
-
-    BSPathingStreamRead& Stream() { return *reinterpret_cast<BSPathingStreamRead*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSLoadGameBuffer* m_buffer;    // 08
 };
 
 
@@ -2356,13 +2326,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes>::BGSP
 // @f4 0x14070e710  shared/ai/BGSProcedureUseMagic.h:66
 namespace ns_BGSProcedureUseMagic_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureUseMagic)
-
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
-
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

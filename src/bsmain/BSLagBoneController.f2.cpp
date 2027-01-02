@@ -16,6 +16,7 @@
 #include "types/BSLagBoneController.h"
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141cfe910  bsmain/BSLagBoneController.cpp:61
 extern __declspec(thread) int32_t etMemContextS;
@@ -327,10 +328,7 @@ void BSLagBoneController::Update(NiUpdateData& arUpdateData)
                     localRot.FromRotation(targetLocalT.m_Rotate);
                     localRot.Normalize();
                     float fperc = fDelta * fRotVelocity;
-                    if (fperc > 1.0f)
-                        fperc = 1.0f;
-                    else if (fperc < 0.0f)
-                        fperc = 0.0f;
+                    BSClamp(fperc, 0.0f, 1.0f);
                     NiQuaternion finalRot;
                     finalRot.Slerp(fperc, localRot, LocalRotation);
                     NiMatrix3 mat;

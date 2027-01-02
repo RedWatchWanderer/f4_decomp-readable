@@ -27,7 +27,7 @@ class bhkWorld;
 class bhkCharacterController;
 class BSPathingRequest;
 
-struct Pathing {};
+class Pathing;
 struct bhkWorld {
     uint8_t pad00[0x60];
     bhkCharacterController* spWorldNP;

@@ -20,10 +20,6 @@ namespace hkcdDynamicTree
 		T m_children[2];
 	};
 
-	struct CodecRawUint : public CodecRaw<hkUint32>
-	{
-	};
-
 	struct CodecRawUlong : public CodecRaw<hkUlong>
 	{
 	};
@@ -79,10 +75,6 @@ namespace hkcdDynamicTree
 
 	template <typename CODEC>
 	struct DefaultDynamicStorage : public DynamicStorage<0, AnisotropicMetric, CODEC>
-	{
-	};
-
-	struct DynamicStorage32 : public DefaultDynamicStorage<CodecRawUint>
 	{
 	};
 

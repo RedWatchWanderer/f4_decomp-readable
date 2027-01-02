@@ -351,9 +351,8 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -1211,15 +1210,7 @@ class Movie;
 // A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
 class FunctionHandler {
 public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
+    struct Params;
 };
 
 }  // namespace GFx
@@ -2413,8 +2404,8 @@ public:
             m_pObject->DecRefCount();
     }
     NiPointer &operator=(T *pObject) {
-        T *pold = m_pObject;
-        if (pold != pObject) {
+        if (m_pObject != pObject) {
+            T *pold = m_pObject;
             if (pObject)
                 pObject->IncRefCount();
             m_pObject = pObject;
@@ -4611,15 +4602,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

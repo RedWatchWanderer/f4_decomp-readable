@@ -284,13 +284,6 @@ public:
     template <class K>
     void RemoveAlt(const K& key);
 
-    struct Iterator {
-        HashSetBase* pHash;
-        int64_t Index;
-
-        template <class K>
-        void RemoveAlt(const K& key);
-    };
 };
 
 namespace GFx {
@@ -878,7 +871,7 @@ private:
 };
 
 namespace GFx {
-class FontHandle {};
+class FontHandle;
 class FontManager {
 public:
     struct NodePtr {

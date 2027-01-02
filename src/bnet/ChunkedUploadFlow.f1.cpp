@@ -1174,11 +1174,6 @@ namespace ns_bnet_ChunkedUploadFlow_OnUploadExistingUploadCancelled {
 
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned int size);   // SDK alloc
 
-namespace bnet_std
-{
-struct void_t {};
-}
-
 namespace bnet
 {
 typedef void (*Deleter)(void*);
@@ -1315,7 +1310,7 @@ public:
     typedef void (O::*Method)(R& result, HttpResponseInfo info);
 
     CallbackBind(O* obj, Method method) : m_obj(obj), m_method(method) {}
-    virtual void Invoke(R& result, HttpResponseInfo info) {}
+    virtual void Invoke(R& result, HttpResponseInfo info);
 
     O* m_obj;
     Method m_method;

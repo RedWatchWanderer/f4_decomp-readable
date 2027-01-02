@@ -151,7 +151,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -1046,14 +1046,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -1441,14 +1433,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 class BGSAttackData : public NiRefObject {
@@ -1679,7 +1671,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -1841,16 +1833,6 @@ public:
 	};
 };
 
-class CombatAnimation
-{
-public:
-	enum ANIM
-	{
-		SPECIAL_ATTACK_RIGHT = 3
-	};
-	static bool Execute(Actor* apActor, TESObjectREFR* apTarget, ANIM aeAnim, ActionInput::Data aData);
-};
-
 extern float AITimer_fTimer;
 extern const float fCombatChargeAttackInitialUpdateTime_uValue_str;
 extern const float fCombatContinuousAttackInitialUpdateTime_uValue_str;
@@ -1982,7 +1964,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -2526,24 +2508,6 @@ class HandleManager;
 
 
 // Only the members this function needs. No virtual function of TESForm is called here.
-struct TESFileContainer
-{
-    class TESFileArray* pFiles; // inferred from TESForm source-file access
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -2999,7 +2963,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -3783,14 +3747,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -3958,22 +3922,6 @@ public:
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
-};
-
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x108];
-    uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
-    uint8_t pad11c[0xC];
-    CombatBehaviorStack::ObjectPtr context;
-    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
-    uint8_t pad140[0x8];
-    uint32_t state;  // src: reasoned (1: do not descend)
 };
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
@@ -4284,8 +4232,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

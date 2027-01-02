@@ -510,50 +510,6 @@ void SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
 
 // @f4 0x1427bef50  bsshader/BSShaderData.cpp:543
 namespace ns_BSShaderData_SetupTexturesTallGrassShader {
-struct BSShaderTextureSet {
-    virtual void Unknown00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void GetTextureFilenameFS();
-    virtual const char* GetTextureFilename(uint32_t flags);
-};
 
 struct BSShaderData {
     uint8_t base[0x1d0];
@@ -5314,15 +5270,10 @@ void BSGrassShaderProperty::SetTextureFile()
 
 // @f4 0x1427ca230  bsshader/shaders/BSLightingShaderProperty.h:330
 namespace ns_BSLightingShaderProperty_SetTextureSet {
-class BSTextureSet {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();  // slot 1
-    volatile long m_uiRefCount;     // 08
-};
+class BSTextureSet : public NiRefObject {};
 struct Data {
     char pad00[0x78];
-    BSTextureSet* object;  // 78
+    NiPointer<BSTextureSet> object;  // 78
 };
 struct BSLightingShaderProperty {
     char pad00[0x58];
@@ -5334,16 +5285,7 @@ struct BSLightingShaderProperty {
 void BSLightingShaderProperty::SetTextureSet(BSTextureSet* apTextureSet)
 {
     Data* data = pMaterial;
-    BSTextureSet* old = data->object;
-    if (old != apTextureSet) {
-        if (apTextureSet) {
-            _InterlockedIncrement(&apTextureSet->m_uiRefCount);
-        }
-        data->object = apTextureSet;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
-            old->DeleteThis();
-        }
-    }
+    data->object = apTextureSet;
 }
 }   // namespace ns_BSLightingShaderProperty_SetTextureSet
 

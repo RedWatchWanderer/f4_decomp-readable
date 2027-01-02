@@ -1,4 +1,7 @@
 // Functions of game/ai/animation/ActorEventSystem in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NewOverloads.h"
 #include <intrin.h>
@@ -28,6 +31,8 @@
 #include "shared/Resource.h"
 #include "BSTSingletonImplicit.h"
 #include "enums/BSContainer.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140f646f0  game/ai/animation/ActorEventSystem.cpp:116
 extern "C" void LoadResponseDefinition_ActorAnimationResponseDictionaryLookup(__int64, __int64);
@@ -1025,49 +1030,25 @@ void BSTScatterTableEntry_dtor_IHandlerFunctor(BSTScatterTableEntry* object)
 
 // @f4 0x140f66530  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem {
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
-
-RefCounted** BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem(RefCounted** apThis, RefCounted* apRhs)
-{
-	RefCounted* ptmp = *apThis;
-	if (apRhs != ptmp)
-	{
-		if (apRhs)
-			_InterlockedIncrement(&apRhs->uiRefCount);
-		*apThis = apRhs;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem::RefCounted, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem::RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSResponse_ActorEventSystem::RefCounted*);
 
 // @f4 0x140f66570  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem {
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
-
-RefCounted** BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem(RefCounted** apThis, RefCounted* apRhs)
-{
-	RefCounted* ptmp = *apThis;
-	if (apRhs != ptmp)
-	{
-		if (apRhs)
-			_InterlockedIncrement(&apRhs->uiRefCount);
-		*apThis = apRhs;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem::RefCounted, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem::RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_IHandlerFunctor_ActorEventSystem::RefCounted*);
 
 // @f4 0x140f66610  bscore/bsthashmap.h:435
 namespace ns_BSTHashMapBase_CopyKV_operator_call_IHandlerFunctor {

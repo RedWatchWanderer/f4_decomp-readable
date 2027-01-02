@@ -1,3 +1,4 @@
+#define _VARIADIC_MAX 10
 // Functions of bsplatform/BSBethesdaPlatform in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -27,6 +28,8 @@
 #include "shared/BSStaticStringT.h"
 #include "enums/bnet_BNetError.h"
 #include "enums/bnet_LoggerSeverity.h"
+#include <memory>
+#include <functional>
 
 // @f4 0x142571ec0  bsplatform/BSBethesdaPlatform.cpp:112
 namespace ns_BSPlatform_BSBethesdaPlatform_InitSDM {
@@ -2537,70 +2540,19 @@ void bnet_UniquePtr_bnet_BaseCallback_dtor(CallbackSlot* slot) {
 }
 
 // @f4 0x142579290  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    struct BSExternalServerStatusInfo;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425792c0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSTArray_uint {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSTArray_uint(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSTArray_uint
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425792f0  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform {
@@ -2636,301 +2588,72 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethe
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform
 
 // @f4 0x142579320  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579350  VC/functional:516
-namespace ns_std_Func_class_dtor_BSEntitlement {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSEntitlement(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSEntitlement;
 }
-}   // namespace ns_std_Func_class_dtor_BSEntitlement
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579380  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSLegalDocument;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425793b0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSUserContent;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425793e0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSCreation const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579410  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSUserContent;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSUserContent const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579440  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579470  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425794a0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425794d0  VC/xtree:1188
 namespace ns_std_Tree_dtor_uint64 {
@@ -2998,62 +2721,21 @@ void std_Tree_comp_dtor_uint64(void* const* storage)
 }   // namespace ns_std_Tree_comp_dtor_uint64
 
 // @f4 0x1425795f0  VC/functional:637
-namespace ns_std_function_dtor_uint {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_uint();
-};
-
-void std_function::std_function_dtor_uint()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_function_dtor_uint
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x142579640  VC/functional:637
-namespace ns_std_function_dtor_BSEntitlement {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSEntitlement();
-};
-
-void std_function::std_function_dtor_BSEntitlement()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSEntitlement;
 }
-}   // namespace ns_std_function_dtor_BSEntitlement
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x142579690
 namespace ns_std_map_dtor_uint64 {
@@ -4948,63 +4630,10 @@ namespace bnet
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MoveData
 
 // @f4 0x14257b460  VC/xtree:897
-namespace ns_std_Tree_buy_Buynode0_uint64 {
-namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
-
-struct std__Tree_node
-{
-    std__Tree_node* _Left;
-    std__Tree_node* _Parent;
-    std__Tree_node* _Right;
-    char _Color;
-    char _Isnil;
-    uint64_t _Myval_first;
-    void* _Myval_second;
-};
-
-struct NodeAllocator
-{
-    static std__Tree_node* allocate(size_t count)
-    {
-        void* memory = operator new(count * sizeof(std__Tree_node));
-        if (memory == 0)
-            std::_Xbad_alloc();
-        return static_cast<std__Tree_node*>(memory);
-    }
-    static __forceinline void deallocate(std__Tree_node* node, size_t)
-    {
-        MemoryManager::Instance().Deallocate(node, false);
-    }
-    static void construct(std__Tree_node** where, std__Tree_node* const& value)
-    {
-        ::new (where) std__Tree_node*(value);
-    }
-};
-
-struct std__Tree_buy : NodeAllocator
-{
-    std__Tree_node* _Myhead;
-
-    std__Tree_node* std_Tree_buy_Buynode0_uint64();
-};
-
-std__Tree_node* std__Tree_buy::std_Tree_buy_Buynode0_uint64()
-{
-    std__Tree_node* node = allocate(1);
-    try
-    {
-        construct(&node->_Left, _Myhead);
-        construct(&node->_Parent, _Myhead);
-        construct(&node->_Right, _Myhead);
-    }
-    catch (...)
-    {
-        deallocate(node, 1);
-        throw;
-    }
-    return node;
+namespace BSPlatform {
+    class BSAsyncRequestBase;
 }
-}   // namespace ns_std_Tree_buy_Buynode0_uint64
+template std::_Tree_node<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *>,void *> *std::_Tree_buy<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *>,std::allocator<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *> > >::_Buynode0(void);
 
 // @f4 0x14257b520  VC/xtree:1651
 namespace ns_std_Tree_Destroy_if_not_nil_uint64 {
@@ -5660,70 +5289,19 @@ void std_Func_class_Set_BSBethesdaPlatform(std__Func_class* self, void* _Ptr) {
 }   // namespace ns_std_Func_class_Set_BSBethesdaPlatform
 
 // @f4 0x14257bde0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    struct BSExternalServerStatusInfo;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257be10  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSTArray_uint {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSTArray_uint(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSTArray_uint
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257be40  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform {
@@ -5759,136 +5337,40 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethe
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform
 
 // @f4 0x14257be70  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bea0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSEntitlement {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSEntitlement(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSEntitlement;
 }
-}   // namespace ns_std_Func_class_Tidy_BSEntitlement
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bed0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSLegalDocument;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf00  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSUserContent;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf30  VC/functional:516
 struct SubordinateLink {
@@ -5914,136 +5396,29 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatf
 }
 
 // @f4 0x14257bf60  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSUserContent;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSUserContent const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf90  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bfc0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bff0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257c020  VC/xtree:2215
 namespace ns_std_Tree_Tidy_uint64 {
@@ -6143,27 +5518,10 @@ Item* Allocator::std_allocator_allocate_BSAsyncRequestBase(size_t _Count)
 }   // namespace ns_std_allocator_allocate_BSAsyncRequestBase
 
 // @f4 0x14257c1e0  VC/xtree:1532
-namespace ns_std_Tree_clear_uint64 {
-extern "C" void std_Tree_Erase_uint64(void* self, void* node);
-
-struct std__Tree {
-    void* _Myhead;
-    uint64_t _Mysize;
-};
-
-extern "C" void std_Tree_clear_uint64(std__Tree* self)
-{
-    void* node = self->_Myhead;
-    std_Tree_Erase_uint64(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8));
-    void* head = self->_Myhead;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 8) = head;
-    head = self->_Myhead;
-    *reinterpret_cast<void**>(head) = head;
-    head = self->_Myhead;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 0x10) = head;
-    self->_Mysize = 0;
+namespace BSPlatform {
+    class BSAsyncRequestBase;
 }
-}   // namespace ns_std_Tree_clear_uint64
+template void std::_Tree<std::_Tmap_traits<unsigned __int64,BSPlatform::BSAsyncRequestBase *,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *> >,0> >::clear(void);
 
 // @f4 0x14257c2f0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_deallocate_BSPlatform {
@@ -6272,7 +5630,6 @@ TreeIterator std__Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaP
 // @f4 0x14257c4b0  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 struct std__Tree_node{std__Tree_node* _Left;std__Tree_node* _Parent;std__Tree_node* _Right;char _Color;char _Isnil;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
 struct std__Tree{

@@ -251,12 +251,20 @@ extern "C" uint64_t      autoRegBGSProcedureDialogue;
 extern "C" uint32_t      S14_BGSProcedureDialogue;
 extern "C" void          atexit_BGSProcedureDialogue_InitSDM_autoRegBGSProcedureDialogue();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -475,19 +483,6 @@ public:
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
-
-// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
-struct PathingStreamSaveGame
-{
-    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
-    void PathingStreamSaveGame_dtor();                                         // destructor
-
-    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSSaveGameBuffer* m_buffer;    // 08
-};
-
 
 // src: PC_PDB_2019 (BGSTopicSubtypeUnion)
 class BGSTopicSubtypeUnion

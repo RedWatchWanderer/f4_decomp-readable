@@ -41,12 +41,12 @@ extern "C" void hknpCharacterRigidBodyCinfo_ctor(void* self);
 
 // The vtable-bearing cinfo types.  src: RTTI
 struct bhkCharacterRigidBodyCinfo {
-    virtual void vf() {}
+    virtual void vf();
     bhkCharacterRigidBodyCinfo(int) {}
 };
 
 struct bhkCharRigidBodyControllerCinfo {
-    virtual void vf() {}
+    virtual void vf();
     bhkCharRigidBodyControllerCinfo(int) {}
 };
 
@@ -783,9 +783,7 @@ void hknpBSWorld_unmarkForWrite(hknpBSWorld* a_world);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* a_world);
 hknpBSWorld* bhkNPCollisionObject_AccessWorld(bhkCharRigidBodyController* a_object);
 
-class hknpBSWorld
-{
-};
+class hknpBSWorld;
 
 class hknpBSCharacterRigidBody
 {
@@ -1187,7 +1185,7 @@ void bhkCharRigidBodyController::RemoveFromWorld()
 
 // @f4 0x141dca7d0  bshavok/bhkCharRigidBodyController.cpp:105
 namespace ns_bhkCharRigidBodyController_Init {
-class hknpBSWorld {};
+class hknpBSWorld;
 struct hknpBodyId { unsigned int m_id; };
 
 class bhkWorld;

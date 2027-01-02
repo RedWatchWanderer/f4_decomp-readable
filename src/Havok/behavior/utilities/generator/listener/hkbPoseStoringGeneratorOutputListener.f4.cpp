@@ -18,33 +18,7 @@ namespace ns_hkbPoseStoringGeneratorOutputListener_ctor {
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (blockAlloc is slot 1)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
-// The allocators of one thread.  src: modding community (Buffout 4 PDB)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    // The stack, temp and solver allocators before the heap.  src: reasoned
-    uint8_t pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    // Havok objects come from the thread's heap.  src: reasoned
-    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    long m_memSizeAndRefCount;
-};
 class hkbNode;
 
 // Stores the poses generators make, by node.  src: PC_PDB_2019 (class name, field names and types of 0x141f52bb0)
@@ -88,10 +62,6 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
 protected:
@@ -269,25 +239,6 @@ struct hknpConstraintIdDiscriminant;
 struct hknpBodyIdDiscriminant;
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// src: modding community (Havok headers)
-struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
-};
-
-
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
-
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
 
 
 // A hash map with pointer-sized keys and values.  src: modding community (Havok headers)

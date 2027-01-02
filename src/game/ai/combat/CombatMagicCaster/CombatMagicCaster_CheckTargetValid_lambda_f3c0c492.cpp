@@ -12,14 +12,14 @@ public:
       m_pObject->BSHandleRefObject::DecRefCount();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->BSHandleRefObject::IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->BSHandleRefObject::DecRefCount();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->BSHandleRefObject::IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->BSHandleRefObject::DecRefCount();
+      }
   }
 };
 

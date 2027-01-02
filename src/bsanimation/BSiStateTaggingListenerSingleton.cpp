@@ -206,10 +206,7 @@ struct BSiStateTaggingListenerSingletonVtable {
     void* slot0;
 };
 
-// The singleton object.  src: RTTI (BSiStateTaggingListenerSingleton)
-struct BSiStateTaggingListenerSingleton {
-    BSiStateTaggingListenerSingletonVtable* vtable;  // +0x00
-};
+class BSiStateTaggingListenerSingleton;
 
 // The BSiStateTaggingListenerSingleton vtable.  src: RTTI
 extern "C" char BSiStateTaggingListenerSingleton_vftable[];

@@ -446,35 +446,6 @@ class hkLocalFrame : public hkReferencedObject
 public:
 	void getTransformToRoot(hkTransformf & transform) const;
 };
-class hkbCharacter : public hkReferencedObject
-{
-public:
-	hkArray<hkbCharacter *,hkContainerHeapAllocator> m_nearbyCharacters;
-	unsigned __int64 m_userData;
-	short m_currentLod;
-	short m_numTracksInLod;
-	hkbGeneratorOutput* m_generatorOutput;
-	hkStringPtr m_name;
-	hkRefPtr<hkbRagdollDriver> m_ragdollDriver;
-	hkRefPtr<hkbRagdollInterface> m_ragdollInterface;
-	hkRefPtr<hkbCharacterControllerDriver> m_characterControllerDriver;
-	hkRefPtr<hkbFootIkDriver> m_footIkDriver;
-	hkRefPtr<hkbHandIkDriver> m_handIkDriver;
-	hkRefPtr<hkbDockingDriver> m_dockingDriver;
-	hkRefPtr<hkReferencedObject> m_aiControlDriver;
-	hkRefPtr<hkbCharacterSetup> m_setup;
-	hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
-	hkRefPtr<hkbProjectData> m_projectData;
-	hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
-	hkbSpatialQueryInterface* m_spatialQueryInterface;
-	hkbWorld* m_world;
-	hkArray<hkaBoneAttachment *,hkContainerHeapAllocator> m_boneAttachments;
-	hkbEventQueue* m_eventQueue;
-	void* m_characterLuaState;
-	hkbProjectAssetManager* m_assetManager;
-	int m_capabilities;
-	int m_effectiveCapabilities;
-};
 class hkRootLevelContainer;
 class hkbCharacterController;
 struct hkbCharacterControllerSetup;
@@ -497,20 +468,7 @@ public:
     virtual void setRigidBodyTransformImpl(hkReferencedObject* rigidBody, const hkQsTransformf& transform) const = 0;
     virtual void getRigidBodyTransformImpl(hkReferencedObject* rigidBody, hkQsTransformf& transform) const = 0;
 };
-class hkbCharacterSetup : public hkReferencedObject
-{
-public:
-	hkArray<hkRefPtr<hkaSkeletonMapper const >,hkContainerHeapAllocator> m_retargetingSkeletonMappers;
-	hkRefPtr<hkaSkeleton const > m_animationSkeleton;
-	hkRefPtr<hkaSkeletonMapper const > m_ragdollToAnimationSkeletonMapper;
-	hkRefPtr<hkaSkeletonMapper const > m_animationToRagdollSkeletonMapper;
-	hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
-	hkRefPtr<hkbCharacterData> m_data;
-	hkRefPtr<hkaSkeleton const > m_unscaledAnimationSkeleton;
-	hkRefPtr<hkaMirroredSkeleton> m_mirroredSkeleton;
-	hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;
-	hkCriticalSection* m_criticalSection;
-};
+class hkbCharacterSetup;
 struct hkbSceneCharacters
 {
 	struct SceneCharacterInfo;

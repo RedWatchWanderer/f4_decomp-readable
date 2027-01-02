@@ -45,6 +45,7 @@
 #include "enums/BSContainer.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1401ee770  shared/misc/Workshop.cpp:15339
 extern uint32_t Workshop_Budget_TriangleCount;
@@ -454,12 +455,6 @@ class TESObjectREFR;
 
 void* TESObjectREFR_GetOriginalObjectReference(const void*);
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
-};
-
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
@@ -684,7 +679,7 @@ unsigned int Workshop_AdjustComponentCount(bool abRepair, unsigned int auiCount)
 {
     if (abRepair) {
         float scaled = auiCount * Workshop_fWorkshopRepairComponentMult_uValue_str;
-        auiCount = static_cast<unsigned int>(scaled < 1.0f ? 1.0f : scaled);
+        auiCount = static_cast<unsigned int>(BSMAX(1.0f, scaled));
     }
     return auiCount;
 }
@@ -1205,8 +1200,7 @@ unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm
         } else {
             const float ratio = static_cast<float>(uihas) / static_cast<float>(uiadjustedCount);
             unsigned int affordable = static_cast<unsigned int>(floorf(ratio));
-            if (uiminimumBuildCount < affordable)
-                affordable = uiminimumBuildCount;
+            affordable = BSMIN(uiminimumBuildCount, affordable);
             uiminimumBuildCount = affordable;
         }
     }
@@ -2526,12 +2520,6 @@ struct ActorValue
 
 ActorValue& BSTSingletonImplicit_ActorValue_QInstance() throw();
 
-struct IKeywordFormBase
-{
-    virtual void V00() throw();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const void* data) const throw();
-};
-
 struct ActorValueOwner
 {
     virtual void V00() throw();
@@ -3052,10 +3040,6 @@ void GenerateCRC(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 }
 
 namespace PowerUtils {
-struct GridConnection {
-  unsigned aToNode;
-  unsigned aConnection;
-};
 struct ConnSet;
 
 struct MapEntry {
@@ -3388,15 +3372,13 @@ public:
 
     NiPointer& operator=(T* apObject) throw()
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

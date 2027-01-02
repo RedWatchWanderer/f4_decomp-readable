@@ -342,10 +342,7 @@ void ShadowSceneNode::AddDecal(BSDeferredDecal::BSDFDecal* apDecal)
 namespace ns_ShadowSceneNode_RemoveDecal {
 extern void (*imp_Sleep)(unsigned long);
 
-struct BSDFDecal
-{
-    void* unk00;
-};
+struct BSDFDecal;
 
 struct BSNonReentrantSpinLock
 {
@@ -3834,21 +3831,8 @@ void BSDeferredDecal_BSDFDecal_operator_delete(void* ptr)
 }   // namespace ns_BSDeferredDecal_BSDFDecal_operator_delete
 
 // @f4 0x142816d60  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSMultiBoundRoom>& NiPointer<BSMultiBoundRoom>::operator=(const NiPointer<BSMultiBoundRoom>&);
+
 
 // @f4 0x142816f60
 namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor {

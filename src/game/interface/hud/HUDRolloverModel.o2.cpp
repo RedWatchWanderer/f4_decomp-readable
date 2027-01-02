@@ -32,6 +32,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140ac7a10  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_8d2ff190_operator_call {
@@ -9096,7 +9097,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDCommmandModeEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9104,10 +9104,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDCommmandModeEvent >::Process
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDCommmandModeEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ProcessEvent
@@ -9156,7 +9153,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDReinitializedEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9164,10 +9160,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDReinitializedEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDReinitializedEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDReinitializedEvent_ProcessEvent
@@ -9218,7 +9211,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9226,10 +9218,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDo
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_AutoLoadDoorRolloverEvent
@@ -9280,7 +9269,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9288,10 +9276,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommman
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDCommmandModeEvent
@@ -9342,7 +9327,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9350,10 +9334,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReiniti
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDReinitializedEvent
@@ -9404,7 +9385,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9412,10 +9392,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefSta
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PickRefStateChangedEvent
@@ -9466,7 +9443,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9474,10 +9450,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionM
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CompanionMenuEnabled
@@ -9528,7 +9501,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9536,10 +9508,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryU
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_InventoryUpdateEvent
@@ -9590,7 +9559,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9598,10 +9566,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerComm
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerCommandTypeEvent
@@ -9652,7 +9617,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpdate > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9660,10 +9624,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickConta
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpdate> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
@@ -9712,7 +9673,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<InventoryUpdateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9720,10 +9680,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<InventoryUpdateEvent >::Process
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<InventoryUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_InventoryUpdateEvent_ProcessEvent
@@ -9772,7 +9729,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PipboyLightEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9780,10 +9736,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PipboyLightEvent >::ProcessEven
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PipboyLightEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PipboyLightEvent_ProcessEvent
@@ -9832,7 +9785,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerCommandTypeEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9840,10 +9792,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerCommandTypeEvent >::Proce
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerCommandTypeEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ProcessEvent

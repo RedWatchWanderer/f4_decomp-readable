@@ -15,6 +15,10 @@
 #include <intrin.h>
 #include "shared/Less.h"
 #include "shared/ManagedObject.h"
+#include <memory>
+#include <map>
+#include <utility>
+#include <list>
 
 // @f4 0x1402714c0  shared/nvflex/timer.cpp:40
 namespace ns_NVFlex_setupTimer {
@@ -772,38 +776,10 @@ std_list_std_pair_double_double* std_list_ctor(std_list_std_pair_double_double* 
 }   // namespace ns_std_list_ctor
 
 // @f4 0x140272b20  VC/map:92
-namespace ns_std_map_ctor_char_double {
-struct _Tree_node;
-struct std_map_char_ptr_double_std_less_char { _Tree_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
-
-void* std_Tree_alloc_Buyheadnode_char_double(void*);
-
-void* std_map_ctor_char_double(std_map_char_ptr_double_std_less_char* apArg1)
-{
-    apArg1->_Myhead = nullptr;
-    apArg1->_Mysize = 0;
-    void* result = std_Tree_alloc_Buyheadnode_char_double(apArg1);
-    apArg1->_Myhead = reinterpret_cast<_Tree_node*>(result);
-    return apArg1;
-}
-}   // namespace ns_std_map_ctor_char_double
+template std::map<char const *,double,std::less<char const *>,std::allocator<std::pair<char const * const,double> > >::map(void);
 
 // @f4 0x140272b50  VC/map:92
-namespace ns_std_map_ctor_long {
-struct _Tree_node;
-struct std_map_char_ptr_std_pair_long_double_std_less_char { _Tree_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
-
-void* std_Tree_alloc_Buyheadnode_long(void*);
-
-void* std_map_ctor_long(std_map_char_ptr_std_pair_long_double_std_less_char* apArg1)
-{
-    apArg1->_Myhead = nullptr;
-    apArg1->_Mysize = 0;
-    void* result = std_Tree_alloc_Buyheadnode_long(apArg1);
-    apArg1->_Myhead = reinterpret_cast<_Tree_node*>(result);
-    return apArg1;
-}
-}   // namespace ns_std_map_ctor_long
+template std::map<char const *,std::pair<long,double>,std::less<char const *>,std::allocator<std::pair<char const * const,std::pair<long,double> > > >::map(void);
 
 // @f4 0x140272ba0  VC/list:712
 namespace ns_std_List_alloc_dtor {
@@ -956,29 +932,7 @@ void std_Tree_comp_dtor_long(void* const* storage)
 }   // namespace ns_std_Tree_comp_dtor_long
 
 // @f4 0x140272e60  VC/list:1091
-namespace ns_std_list_dtor {
-struct ListNode;
-
-inline void ReleaseListNode(ListNode* node)
-{
-    operator delete(node);
-}
-
-struct std_list_std_pair_double_double
-{
-    ListNode* _Myhead;
-    size_t _Mysize;
-
-    void std_list_clear();
-    void std_list_dtor();
-};
-
-void std_list_std_pair_double_double::std_list_dtor()
-{
-    std_list_clear();
-    ReleaseListNode(_Myhead);
-}
-}   // namespace ns_std_list_dtor
+template std::list<std::pair<double,double>,std::allocator<std::pair<double,double> > >::~list(void);
 
 // @f4 0x140272eb0
 namespace ns_std_map_dtor_char_double {
@@ -1237,50 +1191,7 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
 }   // namespace ns_std_vector_char_std_allocator_char_Reallocate_Timer
 
 // @f4 0x140273720  VC/vector:1525
-namespace ns_std_vector_char_std_allocator_char_Reserve_Timer {
-// The engine's vector of eight-byte elements: first, last and end.
-// src: reasoned STL vector layout
-struct std_vector_char_ptr {
-    void** _Myfirst;   // +0x00
-    void** _Mylast;    // +0x08
-    void** _Myend;     // +0x10
-
-    size_t unusedCapacity() const { return (size_t)(_Myend - _Mylast); }
-    size_t size() const { return (size_t)(_Mylast - _Myfirst); }
-    size_t capacity() const { return (size_t)(_Myend - _Myfirst); }
-    size_t maxSize() const { return 0x1fffffffffffffff; }
-
-    // Grows by half or at least to the requested count.
-    size_t growTo(size_t count) const
-    {
-        size_t grown = capacity();
-        grown = maxSize() - grown / 2 < grown ? 0 : grown + grown / 2;
-        if (grown < count)
-            grown = count;
-        return grown;
-    }
-};
-
-void std_vector_char_std_allocator_char_Reallocate_Timer(std_vector_char_ptr* self, size_t capacity);
-
-namespace std {
-__declspec(dllimport, noreturn) void __cdecl _Xlength_error(const char*);
-}
-
-// The STL's length-error text, addressed by its placeholder.  src: STRING
-
-// Makes room for the given number of extra elements, reallocating when the
-// vector has to grow.  src: reasoned STL member
-void std_vector_char_std_allocator_char_Reserve_Timer(std_vector_char_ptr* self, size_t _Count)
-{
-    if (self->unusedCapacity() < _Count) {
-        if (self->maxSize() - self->size() < _Count)
-            std::_Xlength_error("vector<T> too long");
-
-        return std_vector_char_std_allocator_char_Reallocate_Timer(self, self->growTo(self->size() + _Count));
-    }
-}
-}   // namespace ns_std_vector_char_std_allocator_char_Reserve_Timer
+template void std::vector<char const *,std::allocator<char const *> >::_Reserve(unsigned __int64);
 
 // @f4 0x1402737b0  VC/xtree:2215
 namespace ns_std_Tree_Tidy_char_double {
@@ -1441,50 +1352,10 @@ Item* Allocator::std_allocator_char_allocate_Timer(size_t _Count)
 }   // namespace ns_std_allocator_char_allocate_Timer
 
 // @f4 0x1402739b0  VC/xtree:1532
-namespace ns_std_Tree_clear_char_double {
-extern "C" void std_Tree_Erase_char_double(void* self, void* node);
-
-struct std__Tree {
-    void* _Myhead;
-    uint64_t _Mysize;
-};
-
-extern "C" void std_Tree_clear_char_double(std__Tree* self)
-{
-    void* node = self->_Myhead;
-    std_Tree_Erase_char_double(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8));
-    void* head = self->_Myhead;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 8) = head;
-    head = self->_Myhead;
-    *reinterpret_cast<void**>(head) = head;
-    head = self->_Myhead;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 0x10) = head;
-    self->_Mysize = 0;
-}
-}   // namespace ns_std_Tree_clear_char_double
+template void std::_Tree<std::_Tmap_traits<char const *,double,std::less<char const *>,std::allocator<std::pair<char const * const,double> >,0> >::clear(void);
 
 // @f4 0x1402739f0  VC/xtree:1532
-namespace ns_std_Tree_clear_long {
-extern "C" void std_Tree_Erase_long(void* self, void* node);
-
-struct std__Tree {
-    void* _Myhead;
-    uint64_t _Mysize;
-};
-
-extern "C" void std_Tree_clear_long(std__Tree* self)
-{
-    void* node = self->_Myhead;
-    std_Tree_Erase_long(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8));
-    void* head = self->_Myhead;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 8) = head;
-    head = self->_Myhead;
-    *reinterpret_cast<void**>(head) = head;
-    head = self->_Myhead;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 0x10) = head;
-    self->_Mysize = 0;
-}
-}   // namespace ns_std_Tree_clear_long
+template void std::_Tree<std::_Tmap_traits<char const *,std::pair<long,double>,std::less<char const *>,std::allocator<std::pair<char const * const,std::pair<long,double> > >,0> >::clear(void);
 
 // @f4 0x140273a30  VC/list:1470
 namespace ns_std_list_clear {
@@ -1624,7 +1495,6 @@ TreeIterator std__Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterato
 // @f4 0x140273c50  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 struct std__Tree_node_std_pair_char_double_void_ptr{std__Tree_node_std_pair_char_double_void_ptr* _Left;std__Tree_node_std_pair_char_double_void_ptr* _Parent;std__Tree_node_std_pair_char_double_void_ptr* _Right;char _Color;char _Isnil;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
 struct std__Tree{
@@ -1938,7 +1808,6 @@ namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer_2 {
 extern void (*std_Alloc_destroy_Fn_data)(void*);
 
 inline void FreeTreeMemory(void* p){if(std_Alloc_destroy_Fn_data)std_Alloc_destroy_Fn_data(p);else free(p);}
-struct String {union {wchar_t buffer[8];wchar_t* pointer;};size_t size,capacity;};
 struct std__Tree_node_std_pair_char_std_pair_long_double_void_ptr {std__Tree_node_std_pair_char_std_pair_long_double_void_ptr *_Left,*_Parent,*_Right;char _Color,_Isnil;unsigned short field1a;unsigned int field1c;};
 
 template<class T> inline void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
@@ -2142,35 +2011,7 @@ std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_char_pair_Timer_2(cons
 }   // namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer_2
 
 // @f4 0x140274470  VC/vector:1184
-namespace ns_std_vector_char_std_allocator_char_push_back_Timer {
-struct std_vector_char_ptr {
-    void** _Myfirst;
-    void** _Mylast;
-    void** _Myend;
-};
-
-void std_vector_char_std_allocator_char_Reserve_Timer(std_vector_char_ptr* vector, size_t count);
-
-// Appends a copy of an element, handling a source that lies inside the vector.
-void std_vector_char_std_allocator_char_push_back_Timer(std_vector_char_ptr* vector, void** _Val)
-{
-    if (_Val < vector->_Mylast && vector->_Myfirst <= _Val) {
-        size_t _Idx = _Val - vector->_Myfirst;
-        if (vector->_Mylast == vector->_Myend)
-            std_vector_char_std_allocator_char_Reserve_Timer(vector, 1);
-        void** slot = vector->_Mylast;
-        if (slot)
-            *slot = vector->_Myfirst[_Idx];
-    } else {
-        if (vector->_Mylast == vector->_Myend)
-            std_vector_char_std_allocator_char_Reserve_Timer(vector, 1);
-        void** slot = vector->_Mylast;
-        if (slot)
-            *slot = *_Val;
-    }
-    ++vector->_Mylast;
-}
-}   // namespace ns_std_vector_char_std_allocator_char_push_back_Timer
+template void std::vector<char const *,std::allocator<char const *> >::push_back(const char * const &);
 
 // @f4 0x1429be370  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer {

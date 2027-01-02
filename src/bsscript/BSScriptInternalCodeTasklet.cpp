@@ -1020,12 +1020,7 @@ public:
     uint32_t ElementsA_iSize;
 };
 
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
-};
+class ICachedErrorMessage;
 
 class ErrorLogger
 {
@@ -1327,13 +1322,6 @@ public:
     uint32_t ElementsA_iAllocSize;
     uint32_t unk24;
     uint32_t ElementsA_iSize;
-};
-
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
 };
 
 class ErrorLogger
@@ -8679,200 +8667,50 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_dtor()
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_dtor
 
 // @f4 0x1427822c0  VC/functional:515
-namespace ns_std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet
+template std::_Func_class<BSScript::Variable *,BSScript::Variable &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1427822f0  VC/functional:515
-namespace ns_std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet_2(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet_2
+template std::_Func_class<void,BSScript::Variable &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142782320  VC/functional:515
-namespace ns_std_Func_class_dtor_bool_Variable {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_bool_Variable(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_dtor_bool_Variable
+template std::_Func_class<bool,BSScript::Variable const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1427823d0  VC/functional:637
 namespace ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor {
-struct std_function_BSScript_Variable_BSScript_Variable
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor();
-};
-
-void std_function_BSScript_Variable_BSScript_Variable::std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSScript { class Variable; }
 }   // namespace ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor
+template std::function<ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor::BSScript::Variable*(ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor::BSScript::Variable&)>::~function();
+
 
 // @f4 0x142782420  VC/functional:637
 namespace ns_std_function_void_cdecl_BSScript_Variable_dtor {
-struct std_function_void_BSScript_Variable
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSScript_Variable_dtor();
-};
-
-void std_function_void_BSScript_Variable::std_function_void_cdecl_BSScript_Variable_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSScript { class Variable; }
 }   // namespace ns_std_function_void_cdecl_BSScript_Variable_dtor
+template std::function<void(ns_std_function_void_cdecl_BSScript_Variable_dtor::BSScript::Variable&)>::~function();
+
 
 // @f4 0x142782470  VC/functional:637
 namespace ns_std_function_bool_cdecl_BSScript_Variable_dtor {
-struct std_function_bool_BSScript_Variable
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_BSScript_Variable_dtor();
-};
-
-void std_function_bool_BSScript_Variable::std_function_bool_cdecl_BSScript_Variable_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSScript { class Variable; }
 }   // namespace ns_std_function_bool_cdecl_BSScript_Variable_dtor
+template std::function<bool(const ns_std_function_bool_cdecl_BSScript_Variable_dtor::BSScript::Variable&)>::~function();
+
 
 // @f4 0x1427824d0  bsscript/BSScriptInternalCodeTasklet.cpp:54
 namespace ns_BSScript_Internal_ScopedVariableLock_dtor {
 // src: PC_PDB_2019 0x1427824d0
 namespace BSScript
 {
-	struct Variable
-	{
-		void* data[2];
-	};
+	class Variable;
 
 	namespace Internal
 	{

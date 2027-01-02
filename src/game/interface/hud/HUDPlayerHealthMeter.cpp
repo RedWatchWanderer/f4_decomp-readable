@@ -29,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct CurrentRadsPercentOfLethal;
@@ -206,142 +207,7 @@ void HUDPlayerHealthMeter_UpdateDisplayObject(void* apArg1)
 // @f4 0x140a818f0  game/interface/hud/HUDPlayerHealthMeter.cpp:61
 namespace ns_HUDPlayerHealthMeter_SetColor {
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies.  src: modding community (Buffout 4 PDB)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Null = 1,
-        VT_Boolean = 2,
-        VT_Int = 3,
-        VT_UInt = 4,
-        VT_Number = 5,
-        VT_String = 6,
-        VT_StringW = 7,
-        VT_Object = 8,
-        VT_Array = 9,
-        VT_DisplayObject = 10,
-        VT_Closure = 11,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F
-    };
-
-    // The movie side of a managed value.  src: modding community (Buffout 4 PDB)
-    class ObjectInterface {
-    public:
-        // Scaleform::GFx::Value::ObjectInterface::SetMember  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        // Scaleform::GFx::Value::ObjectInterface::GetMember  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* data, const char* name, Value* value, bool isDisplayObject);
-        // Scaleform::GFx::Value::ObjectInterface::Invoke  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t count,
-                           bool isDisplayObject);
-        // Scaleform::GFx::Value::ObjectInterface::GetElement  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_GetElement(void* data, uint32_t index, Value* value);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectAddRef  // src: modding community (Buffout 4 PDB)
-        void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: modding community (Buffout 4 PDB)
-        void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* value, void* data);
-    };
-
-    union ValueUnion {
-        int32_t IValue;
-        uint32_t UIValue;
-        double NValue;
-        bool BValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(int32_t v) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = v; }
-    Value(uint32_t v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(double v) : pObjectInterface(0), Type(VT_Number) { mValue.NValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-    bool IsArray() const { return (Type & VTC_TypeMask) == VT_Array; }
-    bool IsNull() const { return (Type & VTC_TypeMask) == VT_Null; }
-    bool IsObject() const
-    {
-        uint32_t type = Type & VTC_TypeMask;
-        return type == VT_Object || type == VT_Array || type == VT_DisplayObject || type == VT_Closure;
-    }
-    bool IsDisplayObject() const { return (Type & VTC_TypeMask) == VT_DisplayObject; }
-    bool GetBool() const { return mValue.BValue; }
-    const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    void SetUndefined()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    void SetNumber(double v)
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Number;
-        mValue.NValue = v;
-    }
-
-    void SetBoolean(bool v)
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Boolean;
-        mValue.BValue = v;
-    }
-
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(this, mValue.pData);
-    }
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t count)
-    {
-        return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_Invoke(mValue.pData, result, name, args, count, IsDisplayObject());
-    }
-    bool GetElement(uint32_t index, Value* value) const { return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_GetElement(mValue.pData, index, value); }
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;  // src: reasoned (copied at +0x18)
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The HUD colors.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1901,7 +1767,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1909,10 +1774,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRad
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadsPercentOfLethal

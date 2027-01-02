@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbContext.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14172b3e0  bsanimation/BShkbGraphInspection.cpp:119
 // src: PC_PDB_2019 0x14172b3e0
@@ -114,7 +115,7 @@ hkbNode* GraphInspectionInactiveHelper(const hkbContext& arContext, hkbNode& arN
         hkbNodeWithList& l = static_cast<hkbNodeWithList&>(arNode);
         int idx = l.m_selected;
         int last = l.m_numItems - 1;
-        if (idx > last) idx = last; else if (idx < 0) idx = 0;
+        BSClamp(idx, 0, last);
         pnode = l.m_items[idx];
     } else if (type == 2) {
         pnode = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;

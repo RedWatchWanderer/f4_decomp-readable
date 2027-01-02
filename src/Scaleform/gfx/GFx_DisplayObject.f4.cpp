@@ -607,11 +607,6 @@ typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -711,7 +706,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -757,9 +752,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore

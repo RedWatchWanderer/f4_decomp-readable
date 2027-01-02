@@ -149,9 +149,9 @@ struct hknpCollisionResult {
     void reset() {
         m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
+        m_fraction = 3.40282e+38f;
         m_position.setZero();
         m_normal.setZero();
-        m_fraction = 3.40282e+38f;
         m_queryBodyInfo.reset();
         m_hitBodyInfo.reset();
     }
@@ -171,6 +171,7 @@ class hknpClosestHitCollector : public hknpCollisionQueryCollector {
     virtual void addHit(const hknpCollisionResult &);
     hknpClosestHitCollector() { reset(); }
     virtual __forceinline void reset() {
+        m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
         m_hit.reset();
         m_hasHit = false;
     }

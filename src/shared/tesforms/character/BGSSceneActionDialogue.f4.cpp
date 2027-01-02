@@ -90,11 +90,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -399,14 +398,14 @@ public:
   T *m_pObject;
   explicit NiPointer(const ObjectHandle &h);
   void Set(T *value) {
-    T *old = m_pObject;
-    if (value != old) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->release();
+      }
   }
   ~NiPointer() {
     if (m_pObject)
@@ -795,50 +794,6 @@ public:
     bool GetGreetingFlag() const;
     bool GetSkippingRestofGreeting() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCurrentFurniture() const;
-};
-
-class ActorState
-{
-public:
-    virtual ~ActorState();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles();
-    virtual void DoGetMovementSpeed();
-    virtual void DoGetAnimationSpeed();
-    virtual void DoGetCurrentSpeed();
-    virtual void DoGetRotationSpeed();
-    virtual void DoGetMovementRotation();
-    virtual void DoGetCurrentMaxSpeeds();
-    virtual void DoGetMovementRadius();
-    virtual void DoGetMovementWidth();
-    virtual void DoGetMovementLength();
-    virtual void DoGetMovementHeight();
-    virtual void DoGetMovementPitch();
-    virtual void DoGetLookingHeight();
-    virtual void DoGetPathingRadius();
-    virtual void DoMakeDefaultMovementParameters();
-    virtual void DoGetDefaultMovementParameters();
-    virtual void DoGetFlightAngleGain();
-    virtual void DoGetCharacterState();
-    virtual void DoGetUseVelocityObstacles();
-    virtual void DoGetCollisionFilter();
-    virtual void DoCanRotate();
-    virtual void DoUpdatePathingRequest();
-    virtual void DoGetFaceTargetSource();
-    virtual void DoGetFaceTargetAllowRoll();
-    virtual void DoShouldDecelerateToStop();
-    virtual void DoGetMaxAngles();
-    virtual void DoGetLookingLocation();
-    virtual void DoGetSprinting();
-    virtual void DoIsHovering();
-    virtual void SetWeaponMagicDrawn();
-    virtual void SetWeaponState();
-    virtual void DoSetSitSleepState();
-    virtual unsigned int DoGetSitSleepState();
-    uint32_t unknown008Bits;
-    uint8_t unknown00c[4];
 };
 
 struct TESObjectRefMiddleGap
@@ -1425,7 +1380,6 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
 // @f4 0x14059a060  shared/tesforms/character/BGSSceneActionDialogue.cpp:500
 namespace ns_BGSSceneActionDialogue_ComputeCurrentHeadtrackTarget {
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 class NiRefObject
 {
 public:
@@ -1917,15 +1871,6 @@ void BGSSceneActionDialogue::InitLoadGame(BGSScene* apParentScene, BGSLoadFormBu
 // @f4 0x14059a410  shared/tesforms/character/BGSSceneActionDialogue.cpp:793
 namespace ns_BGSSceneActionDialogue_GetActionPercentDone {
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 template <class Event>
 class BSTEventSink
@@ -2139,10 +2084,6 @@ class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-class IPostAnimationChannelUpdateFunctor {
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;

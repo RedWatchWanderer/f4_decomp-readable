@@ -23,17 +23,7 @@ struct hkArrayFloat
 
 struct hknpVehicleTransmission
 {
-	struct TransmissionOutput
-	{
-		float m_transmissionRPM;
-		float m_mainTransmittedTorque;
-		float* m_wheelsTransmittedTorque;
-		char m_numWheelsTramsmittedTorque;
-		signed char m_isReversing;
-		char m_currentGear;
-		signed char m_delayed;
-		float m_clutchDelayCountdown;
-	};
+	struct TransmissionOutput;
 
 	virtual void hkVirtual0() {}
 	virtual void hkVirtual1() {}

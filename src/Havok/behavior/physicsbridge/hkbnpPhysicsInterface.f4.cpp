@@ -833,8 +833,8 @@ public:
 
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+    m_hits.clear();
   }
 };
 class hknpSphereShape : public hkReferencedObject {
@@ -960,17 +960,6 @@ void hkbnpPhysicsInterface::getNearbyRigidBodies(
 namespace ns_hkbnpPhysicsInterface_isRigidBodyInWorld {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
-
 
 struct hknpThreadSafetyCheck
 {

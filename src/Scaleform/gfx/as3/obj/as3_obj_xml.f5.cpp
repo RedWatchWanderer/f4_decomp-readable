@@ -708,10 +708,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -757,11 +753,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
@@ -777,7 +768,7 @@ public:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1192,10 +1183,6 @@ enum BuiltinType
     AS3Builtin_scroll,
     AS3BuiltinConst_Count_
 };
-class StringManager
-    : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
-{
-};
 }}}
 namespace Scaleform
 {
@@ -1300,12 +1287,6 @@ namespace Abc
         NS_PackageInternal
     };
     typedef SInt32 SInd;
-    class MiInd
-    {
-    };
-    class MbiInd
-    {
-    };
 }
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
@@ -1330,9 +1311,7 @@ namespace InstanceTraits
 class CheckResult
 {
 };
-struct ThunkInfo
-{
-};
+struct ThunkInfo;
 class Value
 {
 public:
@@ -1591,9 +1570,6 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
-class MethodInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
 class File;
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
@@ -1628,9 +1604,7 @@ namespace Instances { namespace fl
 {
     class XMLList;
 }}
-class Multiname
-{
-};
+class Multiname;
 class PropRef
 {
 };
@@ -2058,7 +2032,7 @@ namespace Scaleform
     public:
     };
 
-    class MemAddressStub {};
+    struct MemAddressStub;
     typedef MemAddressStub* MemAddress;
 
     struct ArrayDefaultPolicy
@@ -2709,54 +2683,54 @@ namespace Scaleform
                             : Object(t), Text(n), Parent(p)
                         {}
 
-                        virtual void v08() {}
+                        virtual void v08();
                         virtual void v10() {}
-                        virtual void v18() {}
-                        virtual void v20() {}
-                        virtual void v28() {}
-                        virtual void v30() {}
-                        virtual void v38() {}
-                        virtual void v40() {}
+                        virtual void v18();
+                        virtual void v20();
+                        virtual void v28();
+                        virtual void v30();
+                        virtual void v38();
+                        virtual void v40();
                         virtual void v48() {}
-                        virtual void v50() {}
+                        virtual void v50();
                         virtual void v58() {}
-                        virtual void v60() {}
+                        virtual void v60();
                         virtual void v68() {}
-                        virtual void v70() {}
-                        virtual void v78() {}
-                        virtual void v80() {}
-                        virtual void v88() {}
-                        virtual void v90() {}
-                        virtual void v98() {}
-                        virtual void va0() {}
-                        virtual void va8() {}
-                        virtual void vb0() {}
-                        virtual void AppendChild(const SPtr<XML>& child) {} // +0xb8
-                        virtual void vc0() {}
-                        virtual void vc8() {}
-                        virtual Kind GetType() const { return kNone; } // +0xd0
-                        virtual void vd8() {}
-                        virtual void ve0() {}
-                        virtual void ve8() {}
-                        virtual void vf0() {}
-                        virtual void vf8() {}
-                        virtual void v100() {}
-                        virtual void v108() {}
-                        virtual void v110() {}
-                        virtual void v118() {}
-                        virtual void v120() {}
-                        virtual void v128() {}
-                        virtual void v130() {}
-                        virtual void v138() {}
-                        virtual void v140() {}
-                        virtual void v148() {}
-                        virtual void v150() {}
-                        virtual void v158() {}
-                        virtual void v160() {}
-                        virtual void v168() {}
-                        virtual void v170() {}
-                        virtual Namespace* FindNamespaceByPrefix(const ASString& prefix, bool inherit = false) const { return 0; } // +0x178
-                        virtual Namespace* FindNamespaceByURI(const ASString& uri, bool inherit = false) const { return 0; } // +0x180
+                        virtual void v70();
+                        virtual void v78();
+                        virtual void v80();
+                        virtual void v88();
+                        virtual void v90();
+                        virtual void v98();
+                        virtual void va0();
+                        virtual void va8();
+                        virtual void vb0();
+                        virtual void AppendChild(const SPtr<XML>& child);// +0xb8
+                        virtual void vc0();
+                        virtual void vc8();
+                        virtual Kind GetType() const;// +0xd0
+                        virtual void vd8();
+                        virtual void ve0();
+                        virtual void ve8();
+                        virtual void vf0();
+                        virtual void vf8();
+                        virtual void v100();
+                        virtual void v108();
+                        virtual void v110();
+                        virtual void v118();
+                        virtual void v120();
+                        virtual void v128();
+                        virtual void v130();
+                        virtual void v138();
+                        virtual void v140();
+                        virtual void v148();
+                        virtual void v150();
+                        virtual void v158();
+                        virtual void v160();
+                        virtual void v168();
+                        virtual void v170();
+                        virtual Namespace* FindNamespaceByPrefix(const ASString& prefix, bool inherit = false) const;// +0x178
+                        virtual Namespace* FindNamespaceByURI(const ASString& uri, bool inherit = false) const;// +0x180
                     };
 
                     class XMLElement : public XML

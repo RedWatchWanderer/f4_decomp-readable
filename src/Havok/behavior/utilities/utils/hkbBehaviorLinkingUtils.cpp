@@ -1454,44 +1454,10 @@ void hkArray_hkbBehaviorGraph_ptr::hkArray_hkbBehaviorGraph_hkContainerHeapAlloc
 
 // @f4 0x1418b5cb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbNode_hkContainerTempAllocator_dtor {
-struct hkMemoryAllocator
-{
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void *block, unsigned int bytes);
-};
-
-extern "C" char hkContainerTempAllocator_s_alloc;
-
-struct hkArray_hkbNode_ptr_hkContainerTempAllocator
-{
-    void *m_data;
-    unsigned int m_size;
-    unsigned int m_capacityAndFlags;
-
-    // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
-    void hkArray_hkbNode_hkContainerTempAllocator_dtor();
-};
-
-void hkArray_hkbNode_ptr_hkContainerTempAllocator::hkArray_hkbNode_hkContainerTempAllocator_dtor()
-{
-    unsigned int cap = this->m_capacityAndFlags;
-    this->m_size = 0;
-
-    if ((int)cap >= 0) {
-        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
-        this->m_data = 0;
-        this->m_capacityAndFlags = 0x80000000;
-        return;
-    }
-
-    this->m_data = 0;
-    this->m_capacityAndFlags = 0x80000000;
-}
+class hkbNode;
 }   // namespace ns_hkArray_hkbNode_hkContainerTempAllocator_dtor
+template hkArray<ns_hkArray_hkbNode_hkContainerTempAllocator_dtor::hkbNode*, hkContainerTempAllocator>::~hkArray();
+
 
 // @f4 0x1418b5d10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbBehaviorLinkingUtils {
@@ -1908,18 +1874,7 @@ namespace ns_hkArrayBase_hkbVariableBounds_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-};
+class hkMemoryAllocator;
 
 struct hkArrayUtil
 {
@@ -2025,18 +1980,7 @@ namespace ns_hkArrayBase_hkbVariableValue_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-};
+class hkMemoryAllocator;
 
 struct hkArrayUtil
 {

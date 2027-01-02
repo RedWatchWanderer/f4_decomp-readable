@@ -644,7 +644,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
                 spSmartPointerOut = 0;
         }
         else
@@ -845,217 +845,6 @@ bool PlayerCamera::GetCameraPosition(NiPoint3& arPosition, bool abAddPlayerPos)
 namespace ns_PlayerCamera_UpdateCameraHeading {
 
 // vtable stand-ins: only the slots this function calls are named
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-
-    uint64_t uiUnk08;   // 0x8
-    uint64_t uiUnk10;   // 0x10
-    uint64_t uiUnk18;   // 0x18
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk020();
-    virtual void Unk021();
-    virtual void Unk022();
-    virtual void Unk023();
-    virtual void Unk024();
-    virtual void Unk025();
-    virtual void Unk026();
-    virtual void Unk027();
-    virtual void Unk028();
-    virtual void Unk029();
-    virtual void Unk030();
-    virtual void Unk031();
-    virtual void Unk032();
-    virtual void Unk033();
-    virtual void Unk034();
-    virtual void Unk035();
-    virtual void Unk036();
-    virtual void Unk037();
-    virtual void Unk038();
-    virtual void Unk039();
-    virtual void Unk040();
-    virtual void Unk041();
-    virtual void Unk042();
-    virtual void Unk043();
-    virtual void Unk044();
-    virtual void Unk045();
-    virtual void Unk046();
-    virtual void Unk047();
-    virtual void Unk048();
-    virtual void Unk049();
-    virtual void Unk050();
-    virtual void Unk051();
-    virtual void Unk052();
-    virtual void Unk053();
-    virtual void Unk054();
-    virtual void Unk055();
-    virtual void Unk056();
-    virtual void Unk057();
-    virtual void Unk058();
-    virtual void Unk059();
-    virtual void Unk060();
-    virtual void Unk061();
-    virtual void Unk062();
-    virtual void Unk063();
-    virtual void Unk064();
-    virtual void Unk065();
-    virtual void Unk066();
-    virtual void Unk067();
-    virtual void Unk068();
-    virtual void Unk069();
-    virtual void Unk070();
-    virtual void Unk071();
-    virtual void Unk072();
-    virtual void Unk073();
-    virtual void Unk074();
-    virtual void Unk075();
-    virtual void Unk076();
-    virtual void Unk077();
-    virtual void Unk078();
-    virtual void Unk079();
-    virtual void Unk080();
-    virtual void Unk081();
-    virtual void Unk082();
-    virtual void Unk083();
-    virtual void Unk084();
-    virtual void Unk085();
-    virtual void Unk086();
-    virtual void Unk087();
-    virtual void Unk088();
-    virtual void Unk089();
-    virtual void Unk090();
-    virtual void Unk091();
-    virtual void Unk092();
-    virtual void Unk093();
-    virtual void Unk094();
-    virtual void Unk095();
-    virtual void Unk096();
-    virtual void Unk097();
-    virtual void Unk098();
-    virtual void Unk099();
-    virtual void Unk100();
-    virtual void Unk101();
-    virtual void Unk102();
-    virtual void Unk103();
-    virtual void Unk104();
-    virtual void Unk105();
-    virtual void Unk106();
-    virtual void Unk107();
-    virtual void Unk108();
-    virtual void Unk109();
-    virtual void Unk110();
-    virtual void Unk111();
-    virtual void Unk112();
-    virtual void Unk113();
-    virtual void Unk114();
-    virtual void Unk115();
-    virtual void Unk116();
-    virtual void Unk117();
-    virtual void Unk118();
-    virtual void Unk119();
-    virtual void Unk120();
-    virtual void Unk121();
-    virtual void Unk122();
-    virtual void Unk123();
-    virtual void Unk124();
-    virtual void Unk125();
-    virtual void Unk126();
-    virtual void Unk127();
-    virtual void Unk128();
-    virtual void Unk129();
-    virtual void Unk130();
-    virtual void Unk131();
-    virtual void Unk132();
-    virtual void Unk133();
-    virtual void Unk134();
-    virtual void Unk135();
-    virtual void Unk136();
-    virtual void Unk137();
-    virtual void Unk138();
-    virtual void Unk139();
-    virtual void Unk140();
-    virtual void Unk141();
-    virtual void Unk142();
-    virtual void Unk143();
-    virtual void Unk144();
-    virtual void Unk145();
-    virtual void Unk146();
-    virtual void Unk147();
-    virtual void Unk148();
-    virtual void Unk149();
-    virtual void Unk150();
-    virtual void Unk151();
-    virtual void Unk152();
-    virtual void Unk153();
-    virtual void Unk154();
-    virtual void Unk155();
-    virtual void Unk156();
-    virtual void Unk157();
-    virtual void Unk158();
-    virtual void Unk159();
-    virtual void Unk160();
-    virtual void Unk161();
-    virtual void Unk162();
-    virtual void Unk163();
-    virtual void Unk164();
-    virtual void Unk165();
-    virtual void Unk166();
-    virtual void Unk167();
-    virtual void Unk168();
-    virtual void Unk169();
-    virtual void Unk170();
-    virtual void Unk171();
-    virtual void Unk172();
-    virtual void Unk173();
-    virtual void Unk174();
-    virtual void Unk175();
-    virtual void Unk176();
-    virtual void Unk177();
-    virtual void Unk178();
-    virtual void Unk179();
-    virtual void Unk180();
-    virtual void Unk181();
-    virtual void Unk182();
-    virtual void Unk183();
-    virtual void Unk184();
-    virtual void Unk185();
-    virtual void Unk186();
-    virtual void Unk187();
-    virtual void Unk188();
-    virtual void Unk189();
-    virtual void Unk190();
-    virtual void Unk191();
-    virtual void Unk192();
-    virtual void Unk193();
-    virtual void Unk194();
-    virtual void Unk195();
-    virtual void Unk196();
-    virtual void Unk197();
-    virtual void Unk198();
-    virtual float GetHeading() const;   // slot 199 (+0x638)
-};
 
 template <class T>
 class NiPointer {
@@ -1073,9 +862,9 @@ public:
     NiPointer& operator=(T* apObject)
     {
         if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -1274,8 +1063,8 @@ public:
   T *m_pObject;
   NiPointer() throw() : m_pObject(0) {}
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (value != old) {
+    if (m_pObject != value) {
+      T *old = m_pObject;
       if (value)
         _InterlockedIncrement(&value->refCount);
       m_pObject = value;
@@ -1651,15 +1440,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -2432,8 +2219,7 @@ public:
   virtual void DeleteThis();
   long refCount;
   void release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -2452,14 +2238,14 @@ public:
   NiPointer() throw() : m_pObject(0) {}
 
   void Set(T *value) {
-    T *old = m_pObject;
-    if (value != old) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->release();
+      }
   }
   ~NiPointer() throw() {
     if (m_pObject)
@@ -2475,18 +2261,25 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
-  static bool GetSmartPointer(const H &h, NiPointer<T> &out) {
-    if (h.value) {
-      unsigned index = h.value & 0x1fffff;
-      unsigned age = h.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index)
-        out.Set(0);
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+  static bool GetSmartPointer(const H &h, NiPointer<T> &out)
+  {
+      const unsigned int bits = h.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->refCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
+      }
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
 };
 class PlayerCamera {
@@ -3381,19 +3174,7 @@ struct hknpBodyCinfo {
     hkRefPtr<hkLocalFrame> m_localFrame;
 };
 
-struct hknpMotionCinfo {
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkBool m_enableDeactivation;
-    hkReal m_inverseMass;
-    hkReal m_massFactor;
-    hkReal m_maxLinearAccelerationDistancePerStep;
-    hkReal m_maxRotationToPreventTunneling;
-    hkVector4f m_inverseInertiaLocal;
-    hkVector4f m_centerOfMassWorld;
-    hkQuaternionf m_orientation;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-};
+struct hknpMotionCinfo;
 
 class hknpThreadSafetyCheck {
 public:

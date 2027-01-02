@@ -138,7 +138,6 @@ struct hknpConstraintAtomSolverSetup
         unsigned short m_sortKey;
         unsigned int m_constraintIndex;
     };
-    struct SortReactivatedConstraintState {};
     struct ConstraintStates : public hkArray<ConstraintState, hkContainerHeapAllocator>
     {
         int m_numActive;
@@ -533,7 +532,7 @@ public:
   void (*m_beginConstraints)();
   hkpConstraintQueryIn() : m_beginConstraints(hknpBeginConstraints) {}
 };
-class hkpJacobianSchema {};
+class hkpJacobianSchema;
 class hkpConstraintQueryOut {
 public:
   hkPadSpu<hkpJacobianSchema *> m_jacobianSchemas;
@@ -1766,34 +1765,14 @@ void hkAlgorithm::explicitStackQuickSort<hknpConstraintAtomSolverSetup::Constrai
 
 // @f4 0x1418f8e90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator {
-// src: PC_PDB_2019 0x140060630 (twin 0x1418f8e90)
-
-
-extern "C" void* hkContainerTempAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
+// hknpConstraintAtomSolverSetup::ConstraintState
+struct ConstraintState
+{
+    char unknown[0x8];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator
+template hkArray<ns_hkArray_dtor_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator::ConstraintState, hkContainerTempAllocator>::~hkArray();
+
 
 // @f4 0x1418f8ff0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve {

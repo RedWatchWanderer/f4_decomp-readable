@@ -891,7 +891,7 @@ struct NiRefObject {
     NiRefObject() : refCount(0) {
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     }
-    virtual void niVfunc() {}
+    virtual void niVfunc();
     long refCount;
 };
 

@@ -612,13 +612,7 @@ void hknpShape::setMassProperties(const MassConfig& massConfig)
 
 // @f4 0x141653f20  Havok/physics/physics/collide/shape/hknpShape.inl:98
 namespace ns_hknpShape_setMassProperties_hkDiagonalizedMassProperties {
-struct hkDiagonalizedMassProperties {
-    float m_volume;
-    float m_mass;
-    hkVector4f m_centerOfMass;
-    hkVector4f m_inertiaTensor;
-    hkQuaternionf m_majorAxisSpace;
-};
+struct hkDiagonalizedMassProperties;
 
 struct hkCompressedMassProperties {
     void pack(const hkDiagonalizedMassProperties& massProperties);

@@ -35,6 +35,7 @@
 #include "BSTArray.inl"
 #include "shared/IBSTCreator.h"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141af1270  bsaudio/xaudio2/BSXAudio2Audio.cpp:775
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -1234,14 +1235,7 @@ void SmallArray::BSTSmallArray_XAudio2Monitor_8_dtor()
 
 // @f4 0x141af2a10  bsaudio/xaudio2/BSXAudio2Audio.cpp:477
 namespace ns_BSXAudio2Graph_dtor {
-// The engine-callback interface the graph implements: the three slots of its
-// vtable.  src: RTTI (??_7BSXAudio2Graph@?A0x10161111@@6B@ lists exactly these)
-class IXAudio2EngineCallback {
-public:
-    virtual void OnProcessingPassStart() = 0;
-    virtual void OnProcessingPassEnd() = 0;
-    virtual void OnCriticalError(long error) = 0;
-};
+struct IXAudio2EngineCallback;
 
 // The voice interface the graph destroys; DestroyVoice is its last slot.
 // src: modding community (XAudio2)
@@ -2810,7 +2804,7 @@ void MonitorAPO_Reset(Fade_141af4530* fade, float afDecayHalflife)
 {
     fade->unk30 = 0;
     fade->fPeakDecayScalar = 0;
-    fade->fPeakDecayHalflife = afDecayHalflife > 0.001f ? afDecayHalflife : 0.001f;
+    fade->fPeakDecayHalflife = BSMAX(afDecayHalflife, 0.001f);
 }
 
 // @f4 0x141af47a0  bscore/BSTScatterTable.h:370

@@ -215,12 +215,7 @@ bool BSResource_ReadBuffer_Contains(const char* apPtr)
 // @f4 0x141b8f080  bscore/bstsingleton.h:173
 namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_ctor {
 // src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
-struct Block {
-    void* unk00;      // 00
-    const char* begin;  // 08
-    void* unk10;      // 10
-    const char* end;    // 18
-};
+struct Block;
 
 extern Block* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
@@ -235,12 +230,7 @@ Block* BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_ctor(Block* bloc
 // @f4 0x141b8f090  bscore/bstsingleton.h:85
 namespace ns_BSTSingletonSDMBase_ctor_BufferDesc {
 // src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
-struct Block {
-    void* unk00;      // 00
-    const char* begin;  // 08
-    void* unk10;      // 10
-    const char* end;    // 18
-};
+struct Block;
 
 extern Block* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 

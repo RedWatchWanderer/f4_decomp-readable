@@ -1,6 +1,9 @@
 // Functions of game/ai/combat/CombatPathBuilder in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
@@ -72,6 +75,7 @@
 #include "layout/CombatPathBuilder.h"
 #include "BSTArray.inl"
 #include "Actor.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x1411e2870  bsmain/BSModelDB.h:365
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -4070,20 +4074,17 @@ Unknown* Unknown::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_C
 
 // @f4 0x1411e8210  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~BSPathingRequest();
-	long uiRefCount;
 };
 
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
 	BSPathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -5876,10 +5877,7 @@ struct BSIntrusiveRefCounted {
 
 template <class T, class Allocator, unsigned int PageCapacity>
 class __declspec(align(16)) BSTObjectArena : public Allocator {
-    struct Page {
-        T items[PageCapacity];
-        Page* next;
-    };
+    struct Page;
 
     Page* head;
     Page** tailLink;
@@ -6798,62 +6796,25 @@ void BSRayCastPathRequest::BSRayCastPathRequest_dtor()
 
 // @f4 0x1411ead00  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch {
-struct CombatNavmeshSearch
+struct CombatNavmeshSearch : public BSIntrusiveRefCounted
 {
 	virtual ~CombatNavmeshSearch();
-	long uiRefCount;
 };
-
-CombatNavmeshSearch** BSTSmartPointer_operator_assign_CombatNavmeshSearch(CombatNavmeshSearch** apThis, CombatNavmeshSearch* apRhs)
-{
-	CombatNavmeshSearch* ptmp = *apThis;
-	if (apRhs != ptmp)
-	{
-		if (apRhs)
-			_InterlockedIncrement(&apRhs->uiRefCount);
-		*apThis = apRhs;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch::CombatNavmeshSearch, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch::CombatNavmeshSearch, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch::CombatNavmeshSearch*);
 
 // @f4 0x1411ead40  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_CombatPathBuilder {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct CombatPathingRequest {
+struct CombatPathingRequest : public BSIntrusiveRefCounted {
     virtual ~CombatPathingRequest();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_CombatPathingRequest {
-    CombatPathingRequest* pPtr;
-
-    BSTSmartPointer_CombatPathingRequest* BSTSmartPointer_operator_assign_CombatPathBuilder(const BSTSmartPointer_CombatPathingRequest& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_CombatPathingRequest* BSTSmartPointer_CombatPathingRequest::BSTSmartPointer_operator_assign_CombatPathBuilder(const BSTSmartPointer_CombatPathingRequest& aRhs)
-{
-    CombatPathingRequest* newObject = aRhs.pPtr;
-    CombatPathingRequest* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_CombatPathBuilder
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatPathBuilder::CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatPathBuilder::CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatPathBuilder::CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1411eadb0
 namespace ns_BSPathingNode_operator_assign {

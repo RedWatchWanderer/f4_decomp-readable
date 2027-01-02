@@ -4356,41 +4356,10 @@ public:
         uint16_t m_vertexIndices[16];
         uint16_t m_boneIndices[16];
     };
-    struct LocalBlockP {
-        hkPackedVector3 m_localPosition[16];
-    };
-    struct LocalBlockPN {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-    };
-    struct LocalBlockPNT {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-    };
-    struct LocalBlockPNTB {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-        hkPackedVector3 m_localBiTangent[16];
-    };
-    struct LocalBlockUnpackedP {
-        hkVector4f m_localPosition[16];
-    };
-    struct LocalBlockUnpackedPN {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-    };
     struct LocalBlockUnpackedPNT {
         hkVector4f m_localPosition[16];
         hkVector4f m_localNormal[16];
         hkVector4f m_localTangent[16];
-    };
-    struct LocalBlockUnpackedPNTB {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-        hkVector4f m_localBiTangent[16];
     };
 
     template <class BLOCK, class DATA, class POS, class NRM, class TAN, class BIT, class ENTRY>
@@ -4417,16 +4386,6 @@ public:
 namespace hclNSObjectSpaceDeformer {
     struct IgnoreComponent {};
     struct BaseComponent {};
-
-    struct PackedBlockData {
-        const hkPackedVector3* m_currentPacked;
-        __forceinline explicit PackedBlockData(const hkPackedVector3* p = nullptr)
-        {
-            m_currentPacked = p;
-        }
-        __forceinline void unpack(hkVector4f& vOut) const { m_currentPacked->unpack(vOut); }
-        __forceinline void next() { m_currentPacked++; }
-    };
 
     struct UnpackedBlockData {
         const hkVector4f* m_currentUnpacked;
@@ -6852,10 +6811,6 @@ namespace hclNSObjectSpaceDeformer
 			}
 		};
 
-		struct VertexData
-		{
-			hkVector4f m_blendValue;
-		};
 	};
 
 	struct SIMDComponent : public BaseComponent
@@ -6909,8 +6864,6 @@ namespace hclNSObjectSpaceDeformer
 			__forceinline void transformPosition(const hkMatrix4f&) {}
 			__forceinline void transformDirection(const hkMatrix4f&) {}
 		};
-
-		struct VertexData {};
 
 		__forceinline IgnoreComponent(const hclVectorBuffer&, hkUint16, hkUint16) {}
 		__forceinline void store(hkUint16, BlendData&) const {}
@@ -7308,41 +7261,10 @@ public:
         uint16_t m_vertexIndices[16];
         uint16_t m_boneIndices[16];
     };
-    struct LocalBlockP {
-        hkPackedVector3 m_localPosition[16];
-    };
-    struct LocalBlockPN {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-    };
     struct LocalBlockPNT {
         hkPackedVector3 m_localPosition[16];
         hkPackedVector3 m_localNormal[16];
         hkPackedVector3 m_localTangent[16];
-    };
-    struct LocalBlockPNTB {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-        hkPackedVector3 m_localBiTangent[16];
-    };
-    struct LocalBlockUnpackedP {
-        hkVector4f m_localPosition[16];
-    };
-    struct LocalBlockUnpackedPN {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-    };
-    struct LocalBlockUnpackedPNT {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-    };
-    struct LocalBlockUnpackedPNTB {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-        hkVector4f m_localBiTangent[16];
     };
 
     template <class BLOCK, class DATA, class POS, class NRM, class TAN, class BIT, class ENTRY>
@@ -7388,16 +7310,6 @@ namespace hclNSObjectSpaceDeformer {
         }
         __forceinline void unpack(hkVector4f& vOut) const { m_currentPacked->unpack(vOut); }
         __forceinline void next() { m_currentPacked++; }
-    };
-
-    struct UnpackedBlockData {
-        const hkVector4f* m_currentUnpacked;
-        __forceinline explicit UnpackedBlockData(const hkVector4f* p = nullptr)
-        {
-            m_currentUnpacked = p;
-        }
-        __forceinline void unpack(hkVector4f& vOut) const { vOut = *m_currentUnpacked; }
-        __forceinline void next() { m_currentUnpacked++; }
     };
 
     struct FloatComponent : public BaseComponent {
@@ -8022,41 +7934,10 @@ public:
         uint16_t m_vertexIndices[16];
         uint16_t m_boneIndices[16];
     };
-    struct LocalBlockP {
-        hkPackedVector3 m_localPosition[16];
-    };
-    struct LocalBlockPN {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-    };
-    struct LocalBlockPNT {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-    };
-    struct LocalBlockPNTB {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-        hkPackedVector3 m_localBiTangent[16];
-    };
-    struct LocalBlockUnpackedP {
-        hkVector4f m_localPosition[16];
-    };
-    struct LocalBlockUnpackedPN {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-    };
     struct LocalBlockUnpackedPNT {
         hkVector4f m_localPosition[16];
         hkVector4f m_localNormal[16];
         hkVector4f m_localTangent[16];
-    };
-    struct LocalBlockUnpackedPNTB {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-        hkVector4f m_localBiTangent[16];
     };
 
     template <class BLOCK, class DATA, class POS, class NRM, class TAN, class BIT, class ENTRY>
@@ -8093,16 +7974,6 @@ public:
 namespace hclNSObjectSpaceDeformer {
     struct IgnoreComponent {};
     struct BaseComponent {};
-
-    struct PackedBlockData {
-        const hkPackedVector3* m_currentPacked;
-        __forceinline explicit PackedBlockData(const hkPackedVector3* p = nullptr)
-        {
-            m_currentPacked = p;
-        }
-        __forceinline void unpack(hkVector4f& vOut) const { m_currentPacked->unpack(vOut); }
-        __forceinline void next() { m_currentPacked++; }
-    };
 
     struct UnpackedBlockData {
         const hkVector4f* m_currentUnpacked;

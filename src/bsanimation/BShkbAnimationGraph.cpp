@@ -78,6 +78,7 @@
 #include "shared/BSTTuple.h"
 #include "types/LoadedBehavior.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> struct BSTTuple;
@@ -550,9 +551,7 @@ void BShkbAnimationGraph::VisitGraph(BShkbVisitor* arVisitor)
 
 // @f4 0x14161bf20  bsanimation/BShkbAnimationGraph.cpp:1790
 namespace ns_BShkbAnimationGraph_PushiState {
-struct hkbStateMachine {
-    uint64_t unk00;
-};
+class hkbStateMachine;
 
 struct BSTTuple_int_BShkbAnimationGraph_PushediStateInfo {
     int First;
@@ -1349,7 +1348,7 @@ class BShkbAnimationGraph { unsigned short BlendPoses(float,hkbGeneratorOutput&,
 unsigned short BShkbAnimationGraph::BlendPoses(float afPercent,hkbGeneratorOutput& arBlendedOutput,unsigned short ausNumBones) const {
     int oldCount=previous().boneCount();
     int newCount=current().boneCount();
-    unsigned short available=(unsigned short)(newCount<oldCount?newCount:oldCount);
+    unsigned short available=(unsigned short)(BSMIN(newCount, oldCount));
     unsigned short count=ausNumBones<available?ausNumBones:available;
     SetNumData(arBlendedOutput,0,skeleton());
     hkbGeneratorOutputUtils::blendOutputs(skeleton(),previous(),current(),afPercent,arBlendedOutput);
@@ -4877,8 +4876,7 @@ struct BSTTupleIntPushediStateInfo {
 };
 
 namespace {
-struct iStateComparison {
-};
+struct iStateComparison;
 }
 
 struct StateInfoArray {
@@ -10158,12 +10156,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual void Slot00();
-    virtual void* blockAlloc(unsigned int size);
-};
-
 // src: reasoned; the per-thread context keeps its allocator at +0x58
 struct ThreadContext {
     char unk00[0x58];
@@ -14360,10 +14352,6 @@ extern "C" PushedSpeedContourInfo* BShkbAnimationGraph_PushedSpeedContourInfo_ct
 
 // @f4 0x141633b80  bsanimation/BShkbAnimationGraph.h:205
 namespace ns_BShkbAnimationGraph_PushedSpeedContourInfo_ctor_2 {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct PushedSpeedContourInfo
 {
@@ -14847,10 +14835,6 @@ extern "C" hkaBone* hkaBone_ctor_BShkbAnimationGraph(hkaBone* self, hkaBone* oth
 
 // @f4 0x141634a80  Havok/behavior/behavior/event/hkbEventPayload.h:100
 namespace ns_hkbStringEventPayload_ctor_BShkbAnimationGraph {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hkbStringEventPayload
 {

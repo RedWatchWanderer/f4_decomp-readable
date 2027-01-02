@@ -740,26 +740,6 @@ struct Pad64 {
     uint64_t u7;
 };
 
-class Projectile {
-public:
-    virtual ~Projectile();
-
-    Pad64 unk08;
-    Pad64 unk48;
-    Pad64 unk88;
-    Pad64 unkc8;
-    Pad64 unk108;
-    Pad64 unk148;
-    Pad64 unk188;
-    Pad64 unk1c8;
-    Pad64 unk208;
-    uint64_t pAmmoSource;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t uiFlags;
-    uint64_t unk268;
-};
-
 class BeamProjectile : public Projectile, public BSTEventSink<BSProceduralGeomEvent> {
 };
 
@@ -1531,26 +1511,6 @@ struct Pad64 {
     uint64_t u5;
     uint64_t u6;
     uint64_t u7;
-};
-
-class Projectile {
-public:
-    virtual ~Projectile();
-
-    Pad64 unk08;
-    Pad64 unk48;
-    Pad64 unk88;
-    Pad64 unkc8;
-    Pad64 unk108;
-    Pad64 unk148;
-    Pad64 unk188;
-    Pad64 unk1c8;
-    Pad64 unk208;
-    uint64_t pAmmoSource;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t uiFlags;
-    uint64_t unk268;
 };
 
 class BeamProjectile : public Projectile, public BSTEventSink<BSProceduralGeomEvent> {

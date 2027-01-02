@@ -1401,9 +1401,7 @@ struct FileID {
     unsigned int uiExt;
 };
 
-struct ID : public FileID {
-    unsigned int uiDir;
-};
+struct ID;
 }
 
 class BGSSoundOutputBase {
@@ -2630,16 +2628,21 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
-    if (bits) {
-        uint32_t index = bits & 0x1fffff;
-        uint32_t age = bits & 0x3e00000;
+    const unsigned int bits = handle.handle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         smartPointer = static_cast<T*>(entry.object);
-        uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        {
+            handle.handle = 0;
             smartPointer = 0;
-    } else {
+        }
+    }
+    else
+    {
         smartPointer = 0;
     }
     return smartPointer != 0;
@@ -2997,16 +3000,21 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
-    if (bits) {
-        uint32_t index = bits & 0x1fffff;
-        uint32_t age = bits & 0x3e00000;
+    const unsigned int bits = handle.handle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         smartPointer = static_cast<T*>(entry.object);
-        uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        {
+            handle.handle = 0;
             smartPointer = 0;
-    } else {
+        }
+    }
+    else
+    {
         smartPointer = 0;
     }
     return smartPointer != 0;

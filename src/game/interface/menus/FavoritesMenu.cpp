@@ -692,13 +692,6 @@ public:
 
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
 public:
@@ -1350,9 +1343,7 @@ bool FavoritesManager::FavoritesManager_IsModFavorite(const BGSConstructibleObje
 namespace ns_FavoritesManager_IsComponentFavorite {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct TESBoundObject {
-    uint8_t pad0[104];
-};
+class TESBoundObject;
 
 struct BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int {
     TESBoundObject const* Key;
@@ -1520,10 +1511,6 @@ bool FavoritesManager::DoesItemProvideComponentForFavoritedItem(const TESBoundOb
 
 // @f4 0x141270960  game/interface/menus/FavoritesMenu.cpp:536
 namespace ns_FavoritesManager_SaveGame {
-// src: PC_PDB_2019
-class TESBoundObject : public TESForm
-{
-};
 
 
 // src: PC_PDB_2019

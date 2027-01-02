@@ -1887,12 +1887,6 @@ void UI::OnMenuStackChanged()
 namespace ns_UI_PerformInputProcessing {
 
 namespace Scaleform {
-class RefCountVImpl {
-public:
-    virtual ~RefCountVImpl();
-private:
-    long RefCount;
-};
 
 template <class C>
 class Ptr {

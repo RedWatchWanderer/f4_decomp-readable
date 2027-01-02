@@ -69,6 +69,8 @@
 #include "layout/MovementData.h"
 #include "layout/MovementTweenerOutputData.h"
 #include "types/TESTopicInfo.h"
+#include "shared/bscoremath.h"
+#include "NiPointer.h"
 
 // @f4 0x140e34a20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_High_lambda_3917b636_operator_call {
@@ -309,17 +311,11 @@ struct MiddleLowProcessData {
     uint32_t iHourPackageEvaluated;
 };
 
-struct MiddleHighProcessData {
-    uint8_t unk00[0x4c0];
-};
+struct MiddleHighProcessData;
 
-struct HighProcessData {
-    uint8_t unk00[0x5a0];
-};
+struct HighProcessData;
 
-struct CachedValues {
-    uint8_t unk00[0x60];
-};
+class CachedValues;
 
 // Lazily created sub-objects.
 struct AIProcess {
@@ -500,10 +496,6 @@ void AIProcess_SetPickNewIdle(uint64_t self, uint64_t abNew)
 
 // @f4 0x140e35d80  game/ai/AIProcess_High.cpp:2112
 namespace ns_AIProcess_GetPickNewIdle {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -550,10 +542,6 @@ extern "C" void AIProcess_ToggleDonotInterruptAnimation(AIProcess_ToggleDonotInt
 
 // @f4 0x140e35dd0  game/ai/AIProcess_High.cpp:2132
 namespace ns_AIProcess_GetDonotInterruptAnimation {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -578,10 +566,6 @@ bool AIProcess::AIProcess_GetDonotInterruptAnimation() const
 
 // @f4 0x140e35df0  game/ai/AIProcess_High.cpp:2138
 namespace ns_AIProcess_IsQueueDialogueInterrupt {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -628,10 +612,6 @@ void AIProcess::SetSkipVoiceEndIdleStop(bool abValue) { if (pHigh) pHigh[0x572] 
 
 // @f4 0x140e35e50  game/ai/AIProcess_High.cpp:2239
 namespace ns_AIProcess_GetSkipVoiceEndIdleStop {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -1139,10 +1119,6 @@ void AIProcess::AIProcess_SetTryTalkTimer(float afDelay)
 
 // @f4 0x140e35f80  game/ai/AIProcess_High.cpp:2201
 namespace ns_AIProcess_GetTryTalkTimer {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -2962,10 +2938,6 @@ void AIProcess::SetDoingCommand(bool bDoingCommand) { if (pHigh) pHigh[0x595] = 
 
 // @f4 0x140e390b0  game/ai/AIProcess_High.cpp:3563
 namespace ns_AIProcess_IsPCapLineFired {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -3001,10 +2973,6 @@ void AIProcess::SetPCapLineFired(bool abLineFired) { if (pHigh) pHigh[0x596] = a
 
 // @f4 0x140e390f0  game/ai/AIProcess_High.cpp:3598
 namespace ns_AIProcess_IsPlayingPCap {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -3040,10 +3008,6 @@ void AIProcess::SetPlayingPCap(bool abPlaying) { if (pHigh) pHigh[0x59a] = abPla
 
 // @f4 0x140e39130  game/ai/AIProcess_High.cpp:3579
 namespace ns_AIProcess_IsPCapLineFailed {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -4808,10 +4772,6 @@ void AIProcess_RemoveAvoidPathingNode(int64_t self,int64_t apRef)
 
 // @f4 0x140e3a420  game/ai/AIProcess_High.cpp:4166
 namespace ns_AIProcess_GetHeadTrackChangeTimer {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -6246,10 +6206,6 @@ void AIProcess::AIProcess_SetBreathTimer(float afTimer)
 
 // @f4 0x140e3b2d0  game/ai/AIProcess_High.cpp:6513
 namespace ns_AIProcess_GetBreathTimer {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -7921,10 +7877,6 @@ bool AIProcess_GetPlantedExplosive(const uint8_t* const* fields) {
 
 // @f4 0x140e3c440  game/ai/AIProcess_High.cpp:11238
 namespace ns_AIProcess_QAggroRadiusStarted {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -8471,10 +8423,6 @@ bool AIProcess::CanForceGreet(Actor* apActor)
 
 // @f4 0x140e3c8f0  game/ai/AIProcess_High.cpp:17474
 namespace ns_AIProcess_GetTracerCounter {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -10634,7 +10582,7 @@ struct DetectionEvent {
     }
 };
 struct ReanimateData { uint32_t hCaster; void* pReanimateSpell; };
-struct AttackData { uintptr_t referenceState[2]; FixedString event; };
+struct AttackData;
 struct EquippedItem { void* Item_pObject; void* Item_spInstanceData; void* pEquipSlot; uint32_t EquipIndex; void* spData; };
 struct KnowledgeEntry { uint32_t formID; void* knowledge; };
 struct AvoidAreaStruct {
@@ -12394,10 +12342,6 @@ void AIProcess_FadeIn(layout::AIProcess* self, uint64_t arg2, uint64_t abTelepor
 
 // @f4 0x140e450f0  game/ai/AIProcess_High.cpp:8417
 namespace ns_AIProcess_GetFadeAlpha {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -12873,7 +12817,7 @@ struct HighProcessData { // src: PDB 1.10.155
     float fHeadTrackTargetTimer; // src: PDB 1.10.155
 };
 
-struct MiddleHighProcessData {}; // src: PDB 1.10.155
+struct MiddleHighProcessData;
 
 struct AIProcess { // src: PDB 1.10.155
     char pad[8];
@@ -13499,10 +13443,6 @@ uint32_t* AIProcess_GetHighRefHandle(layout::AIProcess* self, uint32_t* out)
 
 // @f4 0x140e45f10  game/ai/AIProcess_High.cpp:9083
 namespace ns_AIProcess_GetDeathForce {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -14052,10 +13992,6 @@ void AIProcess::AIProcess_SetActorLightLevel(float aflight)
 
 // @f4 0x140e461d0  game/ai/AIProcess_High.cpp:7528
 namespace ns_AIProcess_QFaceGenLoadPending {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -14876,18 +14812,12 @@ bool AIProcess::AIProcess_FindAttackData(Actor* apActor, const BSFixedString& ar
 
 // @f4 0x140e473f0  game/ai/AIProcess_High.cpp:10030
 namespace ns_AIProcess_ClearAttackData {
-class BGSAttackData
-{
-public:
-    virtual void v0();
-    virtual void DeleteThis();      // 0x08
-    volatile long m_uiRefCount;         // 0x08
-};
+class BGSAttackData : public NiRefObject {};
 
 struct HighProcessData
 {
     char pad000[0x320];
-    BGSAttackData* spAttackData;      // 0x320
+    NiPointer<BGSAttackData> spAttackData;      // 0x320
 };
 
 struct AIProcess
@@ -14902,13 +14832,7 @@ void AIProcess::ClearAttackData()
     HighProcessData* target = pHigh;
     if (target)
     {
-        BGSAttackData* object = target->spAttackData;
-        if (object)
-        {
-            target->spAttackData = 0;
-            if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
-                object->DeleteThis();
-        }
+        target->spAttackData = 0;
     }
 }
 }   // namespace ns_AIProcess_ClearAttackData
@@ -15424,8 +15348,7 @@ void AIProcess_SetAbsorbTimer(layout::AIProcess* self, float value)
 {
     HighProcessData* node = self->pHigh;
     if (node) {
-        if (!(value > 0.0f))
-            value = 0.0f;
+        value = BSMAX(value, 0.0f);
         node->fAbsorbVisualTimer = value;
     }
 }
@@ -15832,10 +15755,6 @@ bool AIProcess_QFarGeometry(const uint8_t* const* fields) {
 
 // @f4 0x140e48350  game/ai/AIProcess_High.cpp:10518
 namespace ns_AIProcess_GetActorHeight {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -17343,10 +17262,6 @@ void AIProcess_QueuePlayerActivation(void* pThis, unsigned char flag, void* pSrc
 
 // @f4 0x140e486c0  game/ai/AIProcess_High.cpp:4011
 namespace ns_AIProcess_QPlayerActivationQueued {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -17431,10 +17346,6 @@ void AIProcess::SetMaxAlpha(float afAlpha)
 
 // @f4 0x140e488d0  game/ai/AIProcess_High.cpp:10653
 namespace ns_AIProcess_QMaxAlpha {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -17459,10 +17370,6 @@ float AIProcess::AIProcess_QMaxAlpha() const
 
 // @f4 0x140e48900  game/ai/AIProcess_High.cpp:2940
 namespace ns_AIProcess_GetPlayerActivated {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -18597,15 +18504,6 @@ class BGSSoundDescriptorForm;
 class TESIdleForm;
 class LipSynchAnim;
 
-// An interned string compared case-sensitively.
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-    void* pData;
-};
-
-
 // One line of dialogue: its text, the face animation it uses and its voice file.
 class DialogueResponse
 {
@@ -19286,9 +19184,7 @@ class BSHandleRefObject : public NiRefObject {
 public:
   virtual void DeleteThis() throw();
   void Release() throw() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 1023))
+    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -19317,14 +19213,14 @@ public:
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -19346,20 +19242,25 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
-  static bool GetSmartPointer(const H &handle, NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (out.m_pObject->m_uiRefCount >> 11) != index) {
-
-        out.Set(0);
+  static bool GetSmartPointer(const H &handle, NiPointer<T> &out) throw()
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
 };
 
@@ -19559,8 +19460,7 @@ public:
   virtual void DeleteThis() throw();
   volatile long refCount;
   void release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -19617,14 +19517,14 @@ public:
       m_pObject->release();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->release();
+      }
   }
   NiPointer &operator=(const NiPointer &rhs) {
     if (m_pObject != rhs.m_pObject) {
@@ -19649,42 +19549,48 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.value;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
-              index) {
-        aHandle.value = 0;
-        spSmartPointerOut.Set(0);
+                    NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
+          {
+              aHandle.value = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-      NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.value;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
-              index) {
-        spSmartPointerOut.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+        NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
+          {
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 };
 

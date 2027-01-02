@@ -72,15 +72,15 @@ public:
   T &operator*() const { return *m_pObject; }
   operator T *() const { return m_pObject; }
   NiPointer &operator=(T *apObject) {
-    T *pold = m_pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pold = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
+      return *this;
   }
 };
 template <class T, class Manager> class BSPointerHandleManagerInterface {

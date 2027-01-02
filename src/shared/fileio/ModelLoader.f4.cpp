@@ -115,76 +115,6 @@ namespace ns_QueuedReference_GetDescription {
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
 
-class TESForm
-{
-public:
-    virtual void vfunc00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vfunc05();
-    virtual void vfunc06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vfunc50();
-    virtual void vfunc51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID() const;
-
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -232,18 +162,13 @@ struct SmartPtr
 
     SmartPtr& operator=(TESObjectREFR* apObject)
     {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
+        if (m_pObject != apObject) {
             TESObjectREFR* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
             if (pOld)
-            {
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1537,15 +1462,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -1973,17 +1898,6 @@ private:
 
 template <int N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
-
 
 class BSIntrusiveRefCounted
 {
@@ -2519,15 +2433,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   NiPointer &operator=(const NiPointer &aRhs) { return *this = aRhs.m_pObject; }
   operator T *() const { return m_pObject; }
@@ -2562,21 +2476,26 @@ public:
 
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
-    HandleType &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned iBits = aHandle.iBits;
-  if (iBits) {
-    const unsigned iIndex = iBits & 0x1fffff;
-    const unsigned iAge = iBits & 0x3e00000;
-    HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
-        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
-      spSmartPointerOut = 0;
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.m_pObject != 0;
+    HandleType &aHandle, NiPointer<T> &spSmartPointerOut) throw()
+{
+    const unsigned int bits = aHandle.iBits;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->uiRefCount) >> 11) != index)
+        {
+            aHandle.iBits = 0;
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.m_pObject != 0;
 }
 
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -7702,13 +7621,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase() throw();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const throw();
-};
 
 class TESNPC
 {

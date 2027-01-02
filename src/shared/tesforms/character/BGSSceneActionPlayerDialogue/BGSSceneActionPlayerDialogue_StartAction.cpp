@@ -97,7 +97,7 @@ public:
         H_AGE_BITS = AgeBits,
         H_AGE_OFFSET = IndexBits,
         H_ARRAY_MASK = (1 << IndexBits) - 1,
-        H_AGE_MASK = ((1 << IndexBits) - 1) << IndexBits
+        H_AGE_MASK = ((1 << AgeBits) - 1) << IndexBits
     };
 
     static const BSUntypedPointerHandle<IndexBits, AgeBits> hNull;

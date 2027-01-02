@@ -997,21 +997,6 @@ typedef uint16_t hkUint16;
 
 
 
-struct hkMonitorStreamFrameInfo
-{
-    enum AbsoluteTimeCounter {};
-
-    hkStringPtr m_heading;
-    int m_indexOfTimer0;
-    int m_indexOfTimer1;
-    hkEnum<AbsoluteTimeCounter, hkUint32> m_absoluteTimeCounter;
-    float m_timerFactor0;
-    float m_timerFactor1;
-    int m_threadId;
-    int m_frameStreamStart;
-    int m_frameStreamEnd;
-};
-
 namespace hkMonitorStream
 {
     struct Command
@@ -1025,11 +1010,6 @@ namespace hkMonitorStream
         hkUint32 m_time1;
     };
 
-    struct MultiTimerCommand
-    {
-        TimerCommand m_timerCommand;
-        hkUint32 m_callCount;
-    };
 }
 
 class hkMonitorStreamAnalyzer
@@ -1102,11 +1082,6 @@ class hkMonitorStream
 		struct TimerBeginListCommand : public hkMonitorStream::TimerCommand
 		{
 			const char* m_nameOfFirstSplit;
-		};
-
-		struct TimerBeginObjectNameCommand : public hkMonitorStream::TimerCommand
-		{
-			const char* m_objectName;
 		};
 
 		struct MemoryCommand : public hkMonitorStream::Command
@@ -2191,10 +2166,7 @@ void* hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_Node(hkMemoryAllocator*
 namespace ns_hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_TimerCollector {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkMonitorStreamAnalyzer_TimerCollector
-{
-    uint8_t unknown000[0xb0];
-};
+struct hkMonitorStreamAnalyzer_TimerCollector;
 
 struct hkMemoryAllocator
 {
@@ -4067,9 +4039,7 @@ namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_insertAt {
 class hkMonitorStreamAnalyzer
 {
 public:
-	struct Node
-	{
-	};
+	struct Node;
 };
 
 template <class T>
@@ -4095,16 +4065,12 @@ namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_insertAt_2 {
 // hkArrayBase<hkMonitorStreamAnalyzer::Node*>::_insertAt
 // Inserts count elements at the given index through the splice path.
 
-class hkMemoryAllocator
-{
-};
+class hkMemoryAllocator;
 
 class hkMonitorStreamAnalyzer
 {
 public:
-	struct Node
-	{
-	};
+	struct Node;
 };
 
 template <class T>
@@ -4267,7 +4233,7 @@ template hkResult hkArrayBase<ns_hkArrayBase_hkMonitorStream_TimerCommand_reserv
 
 // @f4 0x141aa7b40  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkMonitorStreamFrameInfo {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -4319,7 +4285,7 @@ hkResult hkArrayBase_hkMonitorStreamAnalyzer_Node_ptr::hkArrayBase_hkMonitorStre
 
 // @f4 0x141aa7c00  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_setSize {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

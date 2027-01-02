@@ -311,16 +311,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-class BGSActionData {
-public:
-    virtual ~BGSActionData();
-    virtual void GetActorState();
-    virtual void GetActionQueue();
-    virtual void GetAnimationSequencer();
-    virtual BGSActionData* Clone() const;
-    virtual bool DoIt();
-};
-
 class TESActionData : public BGSActionData {};
 
 class RefrInteraction {
@@ -404,8 +394,8 @@ public:
             pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) {
-        T* pOld = pObject;
-        if (pOld != apObject) {
+        if (pObject != apObject) {
+            T* pOld = pObject;
             if (apObject)
                 _InterlockedIncrement(&apObject->uiRefCount);
             pObject = apObject;
@@ -1448,10 +1438,6 @@ namespace ns_MountInteraction_EndMountState {
 // Only the members this function needs. Base lists and offsets are from the PC_PDB_2019 layouts
 // (TESObjectREFR, Actor, NiAVObject, MountInteraction); member names marked "guess" are reasoned.
 
-struct __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
-
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -1476,37 +1462,12 @@ class BSPointerHandle : public Handle
 {
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +08
-};
-
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class TESBoundObject;
-
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 guess
-};
 
 class LOADED_REF_DATA;
 class BGSInventoryList;

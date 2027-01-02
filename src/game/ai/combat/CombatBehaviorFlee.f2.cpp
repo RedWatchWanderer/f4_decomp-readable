@@ -22,6 +22,7 @@
 #include "types/CombatGroup.h"
 #include "TESForm.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14113e060  game/ai/combat/CombatBehaviorFlee.cpp:247
 namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call {
@@ -775,8 +776,7 @@ inline float TraversalCost(const CombatPathingSearchPolicyTunnel& policy,const C
 AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlee(Search* search,const CombatNavmeshSearchNode& arNode,const BSFastNavmeshEdgeHandle& arLink,AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* apParentNode,float afCostMult)
 {
     float cost = TraversalCost(search->policy,apParentNode->NodeData,arNode,arLink);
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str) cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (!(cost >= 0.0f)) cost = 0.0f;
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float prior = apParentNode->fCost;
     unsigned uikey = (arNode.mesh->QNavmeshID() << 16) | arNode.triangle;
     float heuristic = CombatPathingGoalPolicyRetreat_GetHeuristic(&search->goal,arNode);
@@ -911,11 +911,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStand
     const CombatNavmeshSearchNode& parentNode = apParentNode->kNode;
     NiPoint3 diff = parentNode.Location - arNode.Location;
     float fCost = kSearchPolicy.CalculateCost(parentNode, arNode, arLink, diff.Length());
-    if (fCost > 1073741824.0f) {
-        fCost = 1073741824.0f;
-    } else if (fCost < 0.0f) {
-        fCost = 0.0f;
-    }
+    BSClamp(fCost, 0.0f, 1073741824.0f);
     float fParentCost = apParentNode->fCost;
     uint32_t uikey = (arNode.pNavMesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);

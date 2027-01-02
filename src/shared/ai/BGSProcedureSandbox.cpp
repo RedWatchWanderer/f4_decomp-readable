@@ -345,12 +345,20 @@ extern "C" uint64_t      autoRegBGSProcedureSandbox;
 extern "C" uint32_t      S18_BGSProcedureSandbox;
 extern "C" void          atexit_BGSProcedureSandbox_InitSDM_autoRegBGSProcedureSandbox();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -1203,12 +1211,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
     uint8_t pad18[0x30 - 0x18];
-};
-
-
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
 };
 
 
@@ -2156,10 +2158,7 @@ int Find_SandBoxTarget_BSTArrayHeapAllocator_SandBoxTarget(BSTArray_SandBoxTarge
 
 // @f4 0x1406fbe20  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_b3b0934e {
-struct Element
-{
-    uint8_t unknown000[0x8];
-};
+struct Element;
 
 bool IsTargetRefAllowed(void* context, Element* element, uint32_t flags);
 

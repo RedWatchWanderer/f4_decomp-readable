@@ -1811,24 +1811,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -2694,12 +2677,6 @@ struct CombatPathingGoalPolicyFindCover
 {
     CombatNavmeshSearch* pSearch;
     CombatCoverSearch* spCoverSearch;
-};
-
-struct CombatCoverSearch
-{
-    uint8_t pad0[0x8];
-    volatile long m_uiRefCount;
 };
 
 class CombatPathingRequest;
@@ -7105,14 +7082,6 @@ void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
 void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
 void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
 
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
 // src: RTTI (CombatCoveredPath)
 class __declspec(novtable) CombatCoveredPath {
 public:
@@ -10161,7 +10130,7 @@ public:
         }
     }
 
-    virtual void reservedSlot() {}
+    virtual void reservedSlot();
 
     uint64_t field08;
     uint32_t hActor;
@@ -12809,16 +12778,6 @@ public:
 };
 
 // src: RTTI (class key)
-
-// The combat state of an actor.  src: RTTI
-class CombatState {
-public:
-    // CombatState::GetUnreachableTargetDistance(Actor*)  // src: modding community (Buffout 4 PDB)
-    float CombatState_GetUnreachableTargetDistance(Actor* target);
-
-    uint8_t pad000[0x6D];
-    bool bFleeing;  // src: reasoned (set when a flee context starts)
-};
 
 // The items an actor uses in combat.  src: RTTI
 class CombatInventory {

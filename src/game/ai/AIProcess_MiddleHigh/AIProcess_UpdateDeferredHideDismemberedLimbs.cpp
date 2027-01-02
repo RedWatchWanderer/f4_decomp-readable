@@ -14,13 +14,6 @@
 
 
 
-namespace BGSBodyPartDefs
-{
-enum LIMB_ENUM
-{
-    LIMB_NONE = -1
-};
-}
 
 
 

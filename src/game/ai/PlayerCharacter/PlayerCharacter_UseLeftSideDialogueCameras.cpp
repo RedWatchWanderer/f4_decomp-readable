@@ -393,7 +393,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = rentry.spPointer;
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 spSmartPointerOut = 0;
                 aHandle = 0;
@@ -415,7 +415,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
                 spSmartPointerOut = 0;
         }
         else
@@ -517,9 +517,7 @@ class TESActorBase : public TESBoundObject
 {
 };
 
-class TESNPC : public TESActorBase
-{
-};
+class TESNPC;
 
 // src: PDB 1.10.155 (struct AMMO_DATA: members at their offsets; the size, 0x18)
 struct AMMO_DATA
@@ -529,15 +527,6 @@ struct AMMO_DATA
     unsigned char cFlags;         // 0xc
     uint8_t unknown00d[0x3];
     float fDamage;                // 0x10
-};
-
-// src: PDB 1.10.155 (class, base, the member at its offset; the size, 0x1b0)
-class TESAmmo : public TESBoundObject
-{
-public:
-    uint8_t unknown068[0xf8];
-    AMMO_DATA data; // 0x160
-    uint8_t unknown178[0x38];
 };
 
 // src: PDB 1.10.155 (class, the virtual destructor; the size, 0x10)
@@ -829,12 +818,7 @@ public:
     uint8_t unknown308[0x188];
 };
 
-class AIProcess
-{
-public:
-    bool ProcessGreet(Actor* apActor, DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR* apTarget,
-                      BGSDialogueBranch* apBranch, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);
-};
+class AIProcess;
 
 // src: PDB 1.10.155 (class: the member at its offset and the method used with its parameter)
 class bhkWorld;
@@ -851,20 +835,10 @@ public:
 
 // src: PC_PDB_2019 0x140f069f0 (GetActorTargetinganObject and its parameters), 0x140f0d2d0 (FindOwnerSellsObject and
 // its parameter); src: PDB 1.10.155 (class)
-class ProcessLists
-{
-public:
-    void GetActorTargetinganObject(unsigned int aId, TESObjectREFR* apTarget,
-                                   BSScrapArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >& arOutArray);
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > FindOwnerSellsObject(TESObjectREFR* pRef);
-};
+class ProcessLists;
 
 // src: PC_PDB_2019 0x14018bf80; src: PDB 1.10.155 (class, PromoteReference and its parameters)
-class BGSDynamicPersistenceManager
-{
-public:
-    bool PromoteReference(TESObjectREFR* apRef, TESForm* apOwner);
-};
+class BGSDynamicPersistenceManager;
 
 // src: PC_PDB_2019 0x1401f3b50; src: PDB 1.10.155 (Workshop::UnstackItem and its parameter)
 namespace Workshop
@@ -873,11 +847,6 @@ namespace Workshop
 }
 
 // src: PC_PDB_2019 0x140169b10; src: PDB 1.10.155 (TESValueForm::GetFormValue and its parameters)
-class TESValueForm
-{
-public:
-    static int GetFormValue(const TESForm* apForm, const TBO_InstanceData* apData);
-};
 
 // src: PC_PDB_2019 0x14038ad70, 0x1407ed840; src: PDB 1.10.155 (class templates and members BSTSingletonImplicit::QInstance and
 // BGSStoryEventManager::AddEvent with its parameters)
@@ -886,14 +855,6 @@ class BSTSingletonImplicit
 {
 public:
     static T& QInstance();
-};
-
-class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager>
-{
-    friend class PlayerCharacter;
-
-protected:
-    unsigned int AddEvent(unsigned int auiIndex, const void* apEvent);
 };
 
 // src: PC_PDB_2019 0x1407e7480; src: PDB 1.10.155 (event class and its constructor parameters; uiIndex, the static

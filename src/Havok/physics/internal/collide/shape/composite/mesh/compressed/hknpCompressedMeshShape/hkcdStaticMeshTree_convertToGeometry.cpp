@@ -79,10 +79,7 @@ struct hkcdStaticMeshTreeBase
 template <typename Config, typename DataRun>
 struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 {
-    struct CustomGeometryConverter
-    {
-        char m_reserved[1];
-    };
+    struct CustomGeometryConverter;
 
     enum TriangleMaterial
     {

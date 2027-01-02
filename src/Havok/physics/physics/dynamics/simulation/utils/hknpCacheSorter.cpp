@@ -921,9 +921,7 @@ namespace ns_hkAlgorithm_quickSort_CacheInfo_hkAlgorithm_less_CacheInfo {
 // src: REASONED - hkAlgorithm::quickSort over an element type in an anonymous namespace; the shared
 // map holds no name for the element or for the recursive helper, so both are placed by address.
 
-struct CacheInfo
-{
-};
+struct CacheInfo;
 
 class LessCacheInfo
 {

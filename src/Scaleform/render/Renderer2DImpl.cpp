@@ -1789,16 +1789,9 @@ float Scaleform_Render_VertexPath_GetLastY_Deque::Scaleform_Render_VertexPath_Ge
 }
 
 // @f4 0x142325090  Scaleform/render/Render_Primitive.h:1135
-struct UpdateNode
-{
-    uint8_t unk00;
-};
+struct UpdateNode;
 
-struct ComplexMesh
-{
-    uint8_t unk00[0xA0];
-    UpdateNode UpdateListNode; // 0xA0
-};
+struct ComplexMesh;
 
 // The owner of the member (the member lives at 0xA0).
 ComplexMesh* Scaleform_Render_ComplexMesh_UpdateNode_GetMesh(UpdateNode* member)

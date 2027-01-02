@@ -50,12 +50,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -70,13 +68,7 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 template<class Base, int StatType>
@@ -302,9 +294,6 @@ public:
         File_MultiFormat = 65534,
         File_Original  = 65535
     };
-};
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
 };
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {

@@ -12,7 +12,6 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
-#include "NewOverloads.h"
 #include "havok_base.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -619,7 +618,7 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;       // thread i
 
 static inline void* AllocateFromManager(unsigned __int64 size)
 {
-    return operator new(size);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class bhkWorld;

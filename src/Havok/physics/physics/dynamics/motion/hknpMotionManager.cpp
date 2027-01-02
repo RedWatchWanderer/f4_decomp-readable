@@ -292,9 +292,6 @@ struct hknpSolverIdDiscriminant
 struct hknpMotionPropertiesIdBaseDiscriminant
 {
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
 struct hknpMotionCinfo
 {
 	hknpMotionPropertiesId m_motionPropertiesId;

@@ -110,7 +110,7 @@ public:
     static MemoryHeap *pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -593,10 +593,7 @@ enum BuiltinType
     AS3Builtin_scroll,
     AS3BuiltinConst_Count_
 };
-class StringManager
-    : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
-{
-};
+class StringManager;
 }}}
 namespace Scaleform
 {
@@ -1005,12 +1002,6 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-};
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 enum BuiltinTraitsType
 {
     Traits_Unknown,
@@ -1063,9 +1054,7 @@ public:
         return *pTraits;
     }
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;

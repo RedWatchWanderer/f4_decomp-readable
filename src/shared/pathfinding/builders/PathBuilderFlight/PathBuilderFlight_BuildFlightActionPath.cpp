@@ -147,13 +147,6 @@ enum PROCESS_TYPE;
 // src: PC_PDB_2019 TESObjectREFR (size 0x110; the bases this file does not use are left out)
 class BGSInventoryList;
 
-namespace BGSBodyPartDefs
-{
-    enum LIMB_ENUM
-    {
-        LIMB_HEAD = 4
-    };
-}
 
 // src: PC_PDB_2019 Actor (IMovementState at 0x128 through ActorState)
 class Actor : public TESObjectREFR, public MagicTarget, public IMovementState
@@ -1024,7 +1017,7 @@ bool PathBuilderFlight::BuildFlightActionPath(const BSTSmartPointer<PathingReque
             Actor* pTargetActor = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
             if (pTargetActor)
             {
-                NiNode* ptargetNode = pTargetActor->GetNodeFromBodyPart(BGSBodyPartDefs::LIMB_HEAD);
+                NiNode* ptargetNode = pTargetActor->GetNodeFromBodyPart(BGSBodyPartDefs::LIMB_FLY_GRAB);
                 if (ptargetNode)
                     destPos = ptargetNode->m_kWorld_m_Translate;
             }

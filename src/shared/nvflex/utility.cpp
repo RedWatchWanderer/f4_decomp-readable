@@ -974,81 +974,12 @@ void BSTScatterTableBase_dtor_NiPoint3_uint(BSTScatterTableBase* owner)
 }   // namespace ns_BSTScatterTableBase_dtor_NiPoint3_uint
 
 // @f4 0x14027e450  Havok/common/base/container/array/hkarray.inl:533
-namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_utility {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
+template hkArray<unsigned char, hkContainerHeapAllocator>::~hkArray();
 
-
-// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator ~hkArray frees through)
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray();
-};
-
-// Frees the heap block (unless the array does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-hkArray<uint8_t, hkContainerHeapAllocator>::~hkArray()
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(uint8_t)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_utility
 
 // @f4 0x14027e4b0  Havok/common/base/container/array/hkarray.inl:533
-namespace ns_hkArray_int_hkContainerHeapAllocator_dtor {
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator();
-    virtual void* AllocateBlock(int32_t bytes);
-    virtual void FreeBlock(void* block, int32_t bytes);
-    virtual void* AllocateBuffer(int32_t& bytes);
-    virtual void bufFree(void* buffer, int32_t bytes);
-};
+template hkArray<int, hkContainerHeapAllocator>::~hkArray();
 
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_int
-{
-    uint32_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArray_int_hkContainerHeapAllocator_dtor(hkArray_int* array)
-{
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0)
-    {
-        const int32_t capacity = capacityAndFlags & 0x3fffffff;
-        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->m_data, capacity * sizeof(*array->m_data));
-    }
-    array->m_data = 0;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x14027e510  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_dtor {
@@ -1109,25 +1040,13 @@ void hkArray::hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_dtor()
 
 // @f4 0x14027e570  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_dtor {
-struct hkArray_hkVector4f {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkVector4f
+{
+    char unknown[0x10];
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hkVector4f_hkContainerHeapAllocator_dtor(hkArray_hkVector4f* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkVector4f_hkContainerHeapAllocator_dtor::hkVector4f, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x14027e610
 namespace ns_hkGeometry_dtor {

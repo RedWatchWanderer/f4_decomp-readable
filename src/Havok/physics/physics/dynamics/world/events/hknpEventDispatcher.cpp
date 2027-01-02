@@ -412,19 +412,6 @@ public:
     struct PropertyBuffer;
     struct ScheduledBodyChange;
     enum ScheduledBodyFlagsEnum {};
-    struct PropertyBuffer
-    {
-        int m_bufferSize;
-        int m_propertySize;
-        hkBitField m_occupancy;
-        void* m_properties;
-    };
-    struct ScheduledBodyChange
-    {
-        hknpBodyId m_bodyId;
-        hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum,unsigned short> m_scheduledBodyFlags;
-        unsigned int m_pendingAddIndex;
-    };
     hknpWorld* m_world;
     hknpMotionManager* m_motionManager;
     hkArray<hknpBody,hkContainerHeapAllocator> m_bodies;

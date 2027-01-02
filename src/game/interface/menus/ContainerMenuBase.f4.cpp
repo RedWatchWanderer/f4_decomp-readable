@@ -48,6 +48,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140b09790  game/interface/menus/ContainerMenuBase.cpp:94
 namespace ns_DisableHeavyItemsFunc_FindEncumbrance {
@@ -3067,7 +3068,7 @@ int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInvent
         BGSObjectInstance itemInstance2(form, data2);
 
         float fweight1 = TESWeightForm_GetFormWeight(apItem1->pObject, itemInstance1.spInstanceData);
-        fweight1 = (0.0f < fweight1) ? fweight1 : 0.0f;
+        fweight1 = BSMAX(fweight1, 0.0f);
 
         float fweight2 = TESWeightForm_GetFormWeight(apItem2->pObject, itemInstance2.spInstanceData);
         fweight2 = (0.0f < fweight2) ? fweight2 : 0.0f;
@@ -3651,16 +3652,6 @@ public:
 
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-};
-
-
 template <class T>
 class NiPointer
 {
@@ -3921,16 +3912,6 @@ public:
     T* pPtr;
 };
 
-
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-};
 
 
 template <class T>
@@ -4551,9 +4532,7 @@ namespace BSContainer
 }
 
 
-class TESBoundObject : public TESObject
-{
-};
+class TESBoundObject;
 
 
 struct BSTSmartPointerIntrusiveRefCount

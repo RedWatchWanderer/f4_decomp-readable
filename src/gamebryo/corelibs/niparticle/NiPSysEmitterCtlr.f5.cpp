@@ -4,6 +4,7 @@
 #include <new>
 #include <math.h>
 #include "types/NiParticleSystem.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c5e4c0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:611
 class BSScrapArrayAllocator {
@@ -83,8 +84,7 @@ void NiPSysEmitterCtlr::EmitParticles(float fTime, float fCurTime,
         emitScale = m_pkTarget->fEmitScale;
   float rate = scale * fBirthRate;
   float births = rate * emitScale * current - lastScale * fBirthRate * previous;
-  if (!(births > 0.0f))
-    births = 0.0f;
+  births = BSMAX(births, 0.0f);
   float whole = floorf(births);
   fFracParticle += births - whole;
   if (fFracParticle >= 1.0f) {

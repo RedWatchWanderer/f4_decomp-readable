@@ -846,10 +846,6 @@ struct hkContainerHeapAllocator {
 };
 // The result of a Havok operation.  src: modding community (Buffout 4 PDB)
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
 protected:
@@ -1048,9 +1044,6 @@ struct hknpConstraintIdDiscriminant;
 struct hknpBodyIdDiscriminant;
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// src: modding community (Havok headers)
-struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
-};
 
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 // The storage of Havok's dynamic array.  src: modding community (Havok headers)
@@ -1183,22 +1176,10 @@ public:
 
 };
 
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
-
 // Havok's four-float vector.  src: modding community (Buffout 4 PDB)
 class hkVector4f {
 public:
     __m128 m_quad;
-};
-
-// A counted reference to any Havok object.  src: modding community (Buffout 4 PDB)
-class hkRefVariant : public hkRefPtr<hkReferencedObject> {
 };
 
 // An enum kept in a smaller integer.  src: modding community (Havok headers)
@@ -1405,10 +1386,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
 protected:
@@ -1484,9 +1461,6 @@ struct hknpConstraintIdDiscriminant;
 struct hknpBodyIdDiscriminant;
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// src: modding community (Havok headers)
-struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
-};
 
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
@@ -1540,14 +1514,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
 };
 
 // Havok's four-float vector.  src: modding community (Buffout 4 PDB)

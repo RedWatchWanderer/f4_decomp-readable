@@ -70,10 +70,6 @@ uint32_t Callback::BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* 
 
 // @f4 0x1404aa020  shared/tesforms/gameplay/BGSFootstep.cpp:27
 namespace ns_BGSFootstep_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct BGSFootstep
 {
@@ -238,10 +234,7 @@ ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory()
 
 // @f4 0x1404aa470
 namespace ns_BGSFootstep_dtor {
-struct BGSFootstep {
-    uint8_t pad0[0x20];
-    uintptr_t vtable;
-};
+class BGSFootstep;
 
 void BSFixedString_dtor(BGSFootstep* obj);
 void TESForm_dtor(BGSFootstep* obj);

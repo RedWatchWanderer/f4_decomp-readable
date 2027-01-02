@@ -1703,7 +1703,7 @@ public:
         return false;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -1720,42 +1720,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -2849,7 +2851,7 @@ OffsetData* TESWorldSpace::CreateOffsetData(TESFile* apFile) {
 
 // @f4 0x140498410  shared/tesforms/world/TESWorldSpace.cpp:4196
 namespace ns_TESWorldSpace_FreeOffsetData {
-struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}struct TESWorldSpace_OFFSET_DATA{void* pCellFileOffsets;void* pCellFileSizes;};struct NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr{NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr* m_pkNext;size_t m_key;TESWorldSpace_OFFSET_DATA* m_val;};struct NiTMap_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr{virtual void v0();virtual unsigned Hash(size_t)const;unsigned m_uiHashSize;NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr** m_ppkHashTable;void* First()const{for(unsigned i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(void*& pos,size_t& key,TESWorldSpace_OFFSET_DATA*& value)const{NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr* item=(NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr*)pos;key=item->m_key;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned i=Hash(item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_TESWorldSpace();};struct TESWorldSpace{void* field0;void* SourceFiles;void* field10;void* field18;void* field20;void* strFullName;void* field30;void* TextureName;void* field40;void* field48;void* field50;void* CellMap_pTerminator;void* field60;void* CellMap_pTable;void* pPersistentCell;void* pTerrainManager;void* pClimate;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* FixedPersistentRefMap_pTerminator;void* fieldb8;void* FixedPersistentRefMap_pTable;void* MobilePersistentRefs_pBuffer;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* OverlappedMultiboundMap_pTerminator;void* field100;void* OverlappedMultiboundMap_pTable;void* pSkyCell;void* field118;void* field120;void* field128;void* LocationMap_pTerminator;void* field138;void* LocationMap_pTable;void* TeleportDoorCache_pBuffer;void* field150;void* field158;void* spPortalGraph;void* pMultiboundRefMap;void* pRefMultiboundMap;void* spMultiboundNode;void* spPortalSharedNode;void* pParentWorld;void* pLightingTemplate;void* pWorldWater;void* pLODWater;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* pMusicType;void* field1d8;void* field1e0;NiTMap_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr map;void TESWorldSpace_FreeOffsetData();};void TESWorldSpace::TESWorldSpace_FreeOffsetData(){Tag tag(0x68);void* iter=map.First();while(iter){size_t key=0;TESWorldSpace_OFFSET_DATA* pdata=0;map.Next(iter,key,pdata);if(pdata){ourFree(pdata->pCellFileOffsets);ourFree(pdata->pCellFileSizes);ourFree(pdata);}}map.NiTMapBase_RemoveAll_TESWorldSpace();}
+struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}struct TESWorldSpace_OFFSET_DATA{void* pCellFileOffsets;void* pCellFileSizes;};struct NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr{NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr* m_pkNext;size_t m_key;TESWorldSpace_OFFSET_DATA* m_val;};struct NiTMap_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr{virtual void v0();virtual unsigned Hash(size_t)const;unsigned m_uiHashSize;NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr** m_ppkHashTable;void* First()const{for(unsigned i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(void*& pos,size_t& key,TESWorldSpace_OFFSET_DATA*& value)const{NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr* item=(NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr*)pos;key=item->m_key;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned i=Hash(item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_TESWorldSpace();};struct TESWorldSpace{void* field0;void* SourceFiles;void* field10;void* field18;void* field20;void* strFullName;void* field30;void* TextureName;void* field40;void* field48;void* field50;void* CellMap_pTerminator;void* field60;void* CellMap_pTable;void* pPersistentCell;void* pTerrainManager;void* pClimate;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* FixedPersistentRefMap_pTerminator;void* fieldb8;void* FixedPersistentRefMap_pTable;void* MobilePersistentRefs_pBuffer;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* OverlappedMultiboundMap_pTerminator;void* field100;void* OverlappedMultiboundMap_pTable;void* pSkyCell;void* field118;void* field120;void* field128;void* LocationMap_pTerminator;void* field138;void* LocationMap_pTable;void* TeleportDoorCache_pBuffer;void* field150;void* field158;void* spPortalGraph;void* pMultiboundRefMap;void* pRefMultiboundMap;void* spMultiboundNode;void* spPortalSharedNode;void* pParentWorld;void* pLightingTemplate;void* pWorldWater;void* pLODWater;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* pMusicType;void* field1d8;void* field1e0;NiTMap_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr map;void TESWorldSpace_FreeOffsetData();};void TESWorldSpace::TESWorldSpace_FreeOffsetData(){Tag tag(0x68);void* iter=map.First();while(iter){size_t key=0;TESWorldSpace_OFFSET_DATA* pdata=0;map.Next(iter,key,pdata);if(pdata){ourFree(pdata->pCellFileOffsets);ourFree(pdata->pCellFileSizes);ourFree(pdata);}}map.NiTMapBase_RemoveAll_TESWorldSpace();}
 }   // namespace ns_TESWorldSpace_FreeOffsetData
 
 // @f4 0x14049a2a0  bscore/BSTScatterTable.h:527
@@ -3032,25 +3034,7 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 };
 
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
 class NiNode;
-class NiAVObject : public NiRefObject
-{
-public:
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 class BGSPrimitive
 {

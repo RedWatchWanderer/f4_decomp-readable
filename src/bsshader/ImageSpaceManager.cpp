@@ -18266,9 +18266,7 @@ Descriptor* BSImagespaceShaderDepthOfFieldFogged_GetImagespaceFXMacros(BSImagesp
 
 // @f4 0x142802b70  bsshader/shaders/BSImagespaceShaderDepthOfField.h:132
 namespace ns_BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros {
-struct BSImagespaceShaderDepthOfFieldSplitScreen {
-    char m_pad[1];
-};
+class BSImagespaceShaderDepthOfFieldSplitScreen;
 void* BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros(BSImagespaceShaderDepthOfFieldSplitScreen* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros
 
@@ -18323,9 +18321,7 @@ ShaderMacroTable BSImagespaceShaderDistantBlurFogged::GetImagespaceFXMacros()
 
 // @f4 0x142802bf0  bsshader/shaders/BSImagespaceShaderDoubleVision.h:49
 namespace ns_BSImagespaceShaderDoubleVision_GetImagespaceFXMacros {
-struct BSImagespaceShaderDoubleVision {
-    char m_pad[1];
-};
+class BSImagespaceShaderDoubleVision;
 void* BSImagespaceShaderDoubleVision_GetImagespaceFXMacros(BSImagespaceShaderDoubleVision* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderDoubleVision_GetImagespaceFXMacros
 
@@ -18357,9 +18353,7 @@ Descriptor* BSImagespaceShaderDownsampleDepth_GetImagespaceFXMacros(BSImagespace
 
 // @f4 0x142802c30  bsshader/shaders/BSImagespaceShaderFXAA.h:53
 namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros {
-struct BSImagespaceShaderFXAA {
-    char m_pad[1];
-};
+class BSImagespaceShaderFXAA;
 void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(BSImagespaceShaderFXAA* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros
 
@@ -18368,9 +18362,7 @@ void* BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros(BSImagespaceShader
 
 // @f4 0x142802c50  bsshader/shaders/BSImagespaceShaderGammaCorrect.h:39
 namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros {
-struct BSImagespaceShaderGammaCorrect {
-    char m_pad[1];
-};
+class BSImagespaceShaderGammaCorrect;
 void* BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrect* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros
 
@@ -18843,9 +18835,7 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428031e0  bsshader/shaders/BSImagespaceShaderHUDGlass.h:46
 namespace ns_BSImagespaceShaderHUDGlass_GetImagespaceFXMacros {
-struct BSImagespaceShaderHUDGlass {
-    char m_pad[1];
-};
+class BSImagespaceShaderHUDGlass;
 void* BSImagespaceShaderHUDGlass_GetImagespaceFXMacros(BSImagespaceShaderHUDGlass* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderHUDGlass_GetImagespaceFXMacros
 

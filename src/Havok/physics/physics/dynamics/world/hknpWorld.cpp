@@ -755,21 +755,6 @@ public:
 	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
 	hknpThreadSafetyCheck m_threadSafetyCheck;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
-};
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -1969,9 +1954,6 @@ public:
 	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
 	hknpThreadSafetyCheck m_threadSafetyCheck;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
 struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
 {
 	hknpMaterialId() {}
@@ -1995,16 +1977,7 @@ public:
 	hkRefCountedProperties* m_properties;
 	unsigned char pad_0028[0x8];
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
-struct hknpMotionPropertiesIdBaseDiscriminant
 {
 };
 class hkpConstraintData : public hkReferencedObject
@@ -2077,26 +2050,7 @@ namespace hkBlockStreamBase {
 		int m_numElements;
 	};
 }
-class hknpDeactivationManager
-{
-public:
-	hknpWorld* m_world;
-	hkArray<hknpDeactivationState,hkContainerHeapAllocator> m_deactivationStates;
-	hkArray<hknpDeactivatedIsland *,hkContainerHeapAllocator> m_deactivatedIslands;
-	hkArray<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>,hkContainerHeapAllocator> m_freeIslandIds;
-	hkPointerMap<unsigned __int64,int,hkContainerHeapAllocator> m_bodyLinks;
-	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesMarkedForDeactivation;
-	hkArray<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>,hkContainerHeapAllocator> m_islandsMarkedForActivation;
-	hkArray<hknpDeactivatedIsland *,hkContainerHeapAllocator> m_newlyDeactivatedIslands;
-	hkArray<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>,hkContainerHeapAllocator> m_inactiveIslands;
-	int m_totalGarbage;
-	int m_garbageIterator;
-	int m_garbageIteratorEnd;
-	int m_largeIslandSize;
-	hkArray<hknpBodyId,hkContainerHeapAllocator> m_newActivatedBodyIds;
-	hkArray<hknpBodyIdPair,hkContainerHeapAllocator> m_activatedBodyPairsWithoutCache;
-	hkArray<hknpCollisionCacheRange,hkContainerHeapAllocator> m_newActivatedCacheRanges;
-};
+class hknpDeactivationManager;
 struct hknpIslandIdDiscriminant
 {
 };
@@ -3039,7 +2993,6 @@ void hknpWorld::hknpWorld_registerBodyAtActiveList(hknpBodyId bodyId, hknpMotion
 
 // @f4 0x1414c24f0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:1137
 namespace ns_hknpWorld_unregisterBodyAtActiveList {
-struct hknpThreadSafetyCheck { char pad00[0x38]; };   // the members used here
 
 uint64_t hknpThreadSafetyCheck_acquireReadAccess(uint64_t);
 uint64_t hknpThreadSafetyCheck_releaseReadAccess(uint64_t);
@@ -4410,12 +4363,7 @@ public:
     hknpSimulationThreadContext m_threadContexts[12];
 };
 
-class hknpSolverData
-{
-public:
-    unsigned char m_unknown000[0x150];
-    hknpSimulationContext* m_simulationContext;
-};
+class hknpSolverData;
 
 class hknpWorld
 {
@@ -8398,12 +8346,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern const void* hkSlot_vftable[];
 extern const void* hkSignal2_MemberSlot_vftable_hknpWorldEx[];
 
-struct hkMemoryAllocator
-{
-    virtual void Release();
-    virtual void* blockAlloc(size_t bytes);
-};
-
 struct ThreadData
 {
     void* allocatorSlots[11];
@@ -9371,13 +9313,7 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-// src: PDB 1.10.155 (struct hknpClosestPointsQuery: base hknpCollisionQuery, m_shape 0x20, m_maxDistance 0x28 and m_body 0x30, the size 0x38)
-struct hknpClosestPointsQuery : hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkPadSpu<float> m_maxDistance;
-    hkPadSpu<const hknpBody*> m_body;
-};
+struct hknpClosestPointsQuery;
 
 // src: PDB 1.10.155 (struct hknpShapeCastQuery: base hknpCollisionQuery, m_shape 0x20, m_ray 0x30, m_accuracy 0x60, m_startTolerance 0x64, m_hitTolerance 0x68 and m_body 0x70, the size 0x80, the gaps named by their offset)
 struct hknpShapeCastQuery : hknpCollisionQuery
@@ -9868,13 +9804,7 @@ typedef void (*ShapeCastFunc)(hknpCollisionQueryContext* queryContext, const hkn
     const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector);
 
-// src: PDB 1.10.155 (struct hknpClosestPointsQuery: base hknpCollisionQuery, m_shape 0x20, m_maxDistance 0x28 and m_body 0x30, the size 0x38)
-struct hknpClosestPointsQuery : hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkPadSpu<float> m_maxDistance;
-    hkPadSpu<const hknpBody*> m_body;
-};
+struct hknpClosestPointsQuery;
 
 typedef void (*ClosestPointsFunc)(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query,
     const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape,
@@ -11138,15 +11068,6 @@ public:
     hkVector4f m_translation;
 };
 
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
-};
-
 namespace
 {
 __forceinline void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<ClosestPointsFunc>& dispatchTable,
@@ -11401,15 +11322,6 @@ public:
     int m_coreShapeSize;
     hkVector4f m_scale;
     hkVector4f m_translation;
-};
-
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
 };
 
 namespace
@@ -14106,13 +14018,6 @@ void hkSignal1_MemberSlot_operator_delete_hknpBodyQualityId(void* p)
 namespace ns_hkSignal1_MemberSlot_operator_delete_hknpMaterialId {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct hkMemoryAllocator
-{
-    virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void blockFree(void* memory, size_t size);
-};
-
 struct ThreadData
 {
     uint8_t unk00[0x58];
@@ -15244,14 +15149,6 @@ namespace ns_hknpTriggerModifier_operator_delete {
 // Releases an eight-byte block through the calling thread's small-block heap.
 // src: reasoned name (thread-local heap read from the thread data, virtual free with the
 // block size as its only extra argument).
-
-class hkMemoryAllocator
-{
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void blockFree(void* block, uint32_t size);
-};
 
 struct ThreadData
 {
@@ -18025,12 +17922,6 @@ struct hknpQueryFilterData
     hknpMaterialId m_materialId;
     hkUint32 m_collisionFilterInfo;
     hkUint64 m_userData;
-};
-
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
 };
 
 struct hknpShapeQueryInfo

@@ -361,23 +361,6 @@ namespace Scaleform
             }
         };
 
-        class Color
-        {
-        public:
-            Color(unsigned raw) : Raw(raw) {}
-            Color(const Color& c) : Raw(c.Raw) {}
-
-            unsigned Raw;
-        };
-
-        class DIPixelProvider
-        {
-        public:
-            DIPixelProvider() {}
-            DIPixelProvider(const void* const* vt) : vfptr(vt) {}
-            const void* const* vfptr;
-        };
-
         class ImageBase
         {
         public:
@@ -602,14 +585,6 @@ namespace Scaleform
 
                 namespace fl_geom
                 {
-                    class Rectangle : public fl::Object
-                    {
-                    public:
-                        double height;
-                        double width;
-                        double x;
-                        double y;
-                    };
                 }
 
                 namespace fl_display

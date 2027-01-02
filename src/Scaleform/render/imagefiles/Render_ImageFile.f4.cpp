@@ -95,7 +95,7 @@ private:
 
 enum ImageUse { ImageUse_MapSimThread = 0x40 };
 
-struct ImageWriteArgs { int FileFormat; };
+struct ImageWriteArgs;
 
 class Image;
 class ImageBase

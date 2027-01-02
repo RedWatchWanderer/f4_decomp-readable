@@ -1,6 +1,9 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -82,6 +85,8 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140235c90  bscore/BSTScatterTable.h:851
 namespace PowerUtils { struct GridConnection; }
@@ -1796,15 +1801,7 @@ struct hknpRayCastQuery : public hknpCollisionQuery
 	hkcdRay m_ray;
 	hkFlags<hkcdRayQueryFlags::Enum,unsigned int> m_flags;
 };
-class hknpCollisionFilter : public hkReferencedObject
-{
-public:
-	enum Type {};
-	hkEnum<hknpCollisionFilter::Type,unsigned char> m_type;
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
+class hknpCollisionFilter;
 // src: PC_PDB_2019 0x140237980
 
 hknpRayCastQuery::hknpRayCastQuery(hkVector4f const & start, hkVector4f const & end)
@@ -4013,97 +4010,30 @@ void BSTSmallArray_unsigned_int_4::BSTSmallArray_unsigned_int_4_dtor()
 }   // namespace ns_BSTSmallArray_unsigned_int_4_dtor
 
 // @f4 0x140239d30  VC/functional:515
-namespace ns_std_Func_class_dtor_GridAdjacencyMapNode {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_GridAdjacencyMapNode(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_GridAdjacencyMapNode
+namespace PowerUtils {
+    struct GridAdjacencyMapNode;
+}
+template std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridAdjacencyMapNode &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140239d60  VC/functional:515
-namespace ns_std_Func_class_dtor_GridConnection {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_GridConnection(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_GridConnection
+namespace PowerUtils {
+    struct GridConnection;
+}
+template std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridConnection const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140239e50  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_GridAdjacencyMapNode {
+namespace BSContainer { enum ForEachResult {}; }
+namespace PowerUtils { class GridAdjacencyMapNode; }
+}   // namespace ns_std_function_dtor_GridAdjacencyMapNode
+template std::function<ns_std_function_dtor_GridAdjacencyMapNode::BSContainer::ForEachResult(ns_std_function_dtor_GridAdjacencyMapNode::PowerUtils::GridAdjacencyMapNode&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_GridAdjacencyMapNode();
-};
-
-void ObjectStub::std_function_dtor_GridAdjacencyMapNode()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x140239ea0  VC/functional:637
 namespace ns_std_function_dtor_GridConnection {
@@ -5773,9 +5703,8 @@ void Workshop_hknpWorkshopIntersectCollector_operator_delete(void* p)
 
 // @f4 0x14023b410  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_Workshop {
-struct NamedData
+struct NamedData : public BSIntrusiveRefCounted
 {
-    long uiRefCount;
     int pad;
     BSFixedString_dtor_ ParentName;
     BSFixedString_dtor_ Name;
@@ -5799,12 +5728,10 @@ BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_BSConnectPoint_Parent::BS
     NamedData* ptmp = pPtr;
     if (newObj != ptmp)
     {
-        if (newObj)
-            _InterlockedIncrement(&newObj->uiRefCount);
-        pPtr = newObj;
+        pPtr = BSTSmartPointerIntrusiveRefCount<NamedData>::Acquire(newObj);
         if (ptmp)
         {
-            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            if (ptmp->DecRef() == 0)
                 delete ptmp;
         }
     }
@@ -8156,13 +8083,6 @@ struct hknpWorkshopCastCollector
     void* vtable;
 };
 
-struct hkMemoryAllocator
-{
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* object, uint32_t size) = 0;
-};
-
 struct ThreadData
 {
     void* unk00;
@@ -9115,11 +9035,6 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
 
 // @f4 0x140240a60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSConnectPoint {
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* text;
-};
 
 struct Entry {
     volatile long references;       // 0x00

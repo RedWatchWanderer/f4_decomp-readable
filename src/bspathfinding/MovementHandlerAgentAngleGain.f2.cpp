@@ -9,6 +9,7 @@
 #include <math.h>
 #include "NiPoint4.h"
 #include "shared/NiQuaternion.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142547090  bspathfinding/MovementHandlerAgentAngleGain.cpp:114
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -174,10 +175,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(MovementHandlerAgentUpdateD
         fGain = MovementUtils::CalcTimeDeltaAdjustedGain(fGain, arUpdateData.rUpdateData.fTimeDelta);
         float fSpeedScale = pMovementState->GetMovementSpeed();
         fSpeedScale = fmaxSpeedC > 0.0f ? fSpeedScale / fmaxSpeedC : fAngleGainSpeedMinScaleC_uValue_str;
-        if (fSpeedScale > 1.0f)
-            fSpeedScale = 1.0f;
-        else if (fSpeedScale < fAngleGainSpeedMinScaleC_uValue_str)
-            fSpeedScale = fAngleGainSpeedMinScaleC_uValue_str;
+        BSClamp(fSpeedScale, fAngleGainSpeedMinScaleC_uValue_str, 1.0f);
         fGain *= fSpeedScale;
 
         NiMatrix3 rotResult;

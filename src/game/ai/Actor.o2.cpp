@@ -157,6 +157,7 @@
 #include "layout/EquippedWeapon.h"
 #include "layout/NiPointer_EquippedItemData.h"
 #include "layout/OBJ_REFR.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140da6680  game/ai/Actor.cpp:34087
 namespace ns_Actor_HasPerkEntries {
@@ -373,12 +374,12 @@ extern void* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 
 class TESActionData {
 public:
-    virtual void vf() {}
+    virtual void vf();
 };
 
 class BGSActionData {
 public:
-    virtual void vf() {}
+    virtual void vf();
 };
 
 struct ActionMember {
@@ -2636,7 +2637,7 @@ struct Request {
     DetectionState* GetResult(int index);
 };
 
-class ActorKnowledge {};
+class ActorKnowledge;
 class Actor;
 
 class AIProcess {
@@ -3709,8 +3710,7 @@ float Actor::CalculateNormalizedLightLevel() const
         }
 
         const float maxLightLevel = static_cast<float>(iLightLevelMax.uValue.i);
-        if (lightLevel >= maxLightLevel)
-            lightLevel = maxLightLevel;
+        lightLevel = BSMIN(lightLevel, maxLightLevel);
 
         const float lightMultiplier = exterior ? fSneakLightExteriorMult.uValue.f : fSneakLightMult.uValue.f;
         lightLevel *= lightMultiplier;
@@ -3825,7 +3825,7 @@ bool Actor::IsTargetInAggroRadius(Actor* apTarget, ACTOR_AGGRO_RADIUS aeRadius) 
             if (aeRadius == kAllRadii) {
                 for (unsigned int i = ACTOR_AGGRO_RADIUS_WARN; i < kAllRadii; ++i) {
                     const unsigned int limit = data_pObjectReference->aiData.GetAggroRadius(i);
-                    uiaggroRadius = uiaggroRadius > limit ? uiaggroRadius : limit;
+                    uiaggroRadius = BSMAX(uiaggroRadius, limit);
                 }
             } else {
                 uiaggroRadius = data_pObjectReference->aiData.GetAggroRadius(aeRadius);
@@ -6507,10 +6507,7 @@ bool Actor::ComputePathLookAtPoint(float afMinDist, float afMaxDist, float afTim
     bool bret = ppathFollowing != nullptr;
     if (bret) {
         float fdistance = actorState.DoGetMovementSpeed() * afTimeAhead;
-        if (fdistance > afMaxDist)
-            fdistance = afMaxDist;
-        else if (!(fdistance >= afMinDist))
-            fdistance = afMinDist;
+        BSClamp(fdistance, afMinDist, afMaxDist);
 
         struct {
             float goalRadius;
@@ -6772,12 +6769,12 @@ float Actor::CalculateCachedRadius() const {
     reinterpret_cast<GetBound>(vtable[0x94])(this, &boundMax);
     vtable = *reinterpret_cast<const void* const* const*>(this);
     reinterpret_cast<GetBound>(const_cast<void*>(vtable[0x93]))(this, &boundMin);
-    float width = (boundMax.x > -boundMin.x ? boundMax.x : -boundMin.x) * 2.0f;
-    float flength = (boundMax.y > -boundMin.y ? boundMax.y : -boundMin.y) * 2.0f;
-    float radius = width > flength ? width : flength;
+    float width = (BSMAX(boundMax.x, -boundMin.x)) * 2.0f;
+    float flength = (BSMAX(boundMax.y, -boundMin.y)) * 2.0f;
+    float radius = BSMAX(width, flength);
     if (radius > 0.0f) {
         radius = GetScale() * radius * 0.5f;
-        radius = radius > 16.0f ? radius : 16.0f;
+        radius = BSMAX(radius, 16.0f);
         CachedValues* cache = pCurrentProcess ? pCurrentProcess->QCachedValues() : 0;
         if (cache) {
             cache->fCachedRadius = radius;
@@ -6808,7 +6805,7 @@ float Actor::CalculateCachedWidth()
     ((void (*)(Actor*, NiPoint3*))vtable[147])(this, &boundMin);
 
     float negX = -boundMin.x;
-    float w = (boundMax.x > negX) ? boundMax.x : negX;
+    float w = BSMAX(boundMax.x, negX);
     w *= 2.0f;
     float fresult = 32.0f;
     if (w > 0.0f) {
@@ -6857,7 +6854,7 @@ float Actor::Actor_CalculateCachedLength()
     ((void (*)(Actor*, Vec3*))this->vtable[147])(this, &v2);
 
     float negX = -v2.x;
-    float w = (boundMax.x > negX) ? boundMax.x : negX;
+    float w = BSMAX(boundMax.x, negX);
     w *= 2.0f;
     float fresult = 32.0f;
     if (w > 0.0f) {
@@ -8577,11 +8574,6 @@ bool Actor::IsBeingRiddenBy(Actor* apActor) const
 // @f4 0x140db5e40  game/ai/Actor.cpp:33703
 namespace ns_Actor_MoveMountToMarker {
 struct TESObjectREFR;
-
-struct NiPoint3A
-{
-	char data[0x8];
-};
 
 struct TESObjectREFR
 {
@@ -20641,7 +20633,7 @@ unsigned int Actor_lambda_765c7404_operator_call(Object* apThis, EquippedWeapon*
 	unsigned __int64 v1 = apThis->object->u0;
 	if (pweaponData->u10 == v1)
 	{
-	unsigned int v2 = pweaponData->u18 < apThis->uiinventoryCount->u0 ? pweaponData->u18 : apThis->uiinventoryCount->u0;
+	unsigned int v2 = BSMIN(pweaponData->u18, apThis->uiinventoryCount->u0);
 	pweaponData->u18 = v2;
 	apThis->uiinventoryCount->u0 -= v2;
 	unsigned int u182 = arEquippedWeapon->EquipIndex;

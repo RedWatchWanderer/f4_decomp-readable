@@ -7061,6 +7061,10 @@ int Actor_Combat_lambda_5eaa2077_operator_call(Self* self, void* arItem)
 }
 
 // @f4 0x140e08900  game/ai/Actor_Combat.cpp:4123
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_StopActorAttack {
 enum ATTACK_STATE_ENUM { ATTACK_STATE_NONE = 0 };
 
@@ -7083,6 +7087,9 @@ public:
     };
 
     virtual ~ActionInput() throw();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data aData) throw();
@@ -7109,6 +7116,8 @@ struct ActionOutput
 class BGSActionData : public ActionInput, public ActionOutput
 {
 public:
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
     BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data aData) throw()
         : ActionInput(aePriority, apRef, apAction, apTargetRef, aData), uiFlags(0)
     {
@@ -7127,6 +7136,10 @@ public:
     {
     }
 
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
 };
 
@@ -8562,16 +8575,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8
 struct ActionTarget;
 void StopActorAttack_Actor_Combat(ActionTarget* target, uint32_t entryId, uint32_t status);
 
-struct TESForm
-{
-    void** dispatch;
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
 struct EntryState
 {
     uint64_t stateData[7];
@@ -8978,10 +8981,6 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_e687dbce(void* arFunctor)
 
 // @f4 0x140e0a740  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ebd7a76d {
-struct TESForm {
-    uint8_t header[0x1a];
-    uint8_t cFormType;
-};
 
 struct EntryData {
     uint8_t header[0x38];
@@ -9536,12 +9535,6 @@ struct EquippedItemState {
     int iAttackState;
 };
 
-struct EquippedItem {
-    TESForm* pObject;
-    uint8_t pad08[0x18];
-    EquippedItemState* pState;
-};
-
 struct EquippedItemArray;
 
 
@@ -9644,12 +9637,6 @@ enum ForEachResult {
 struct EquippedItemState {
     uint8_t pad00[0x38];
     int iAttackState;
-};
-
-struct EquippedItem {
-    TESForm* pObject;
-    uint8_t pad08[0x18];
-    EquippedItemState* pState;
 };
 
 struct EquippedItemArray;

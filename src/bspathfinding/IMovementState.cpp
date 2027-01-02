@@ -1694,25 +1694,6 @@ void MovementStateTransformOverride_DoGetMovementPitch(MovementStateTransformOve
 
 // @f4 0x1424cc300  bspathfinding/IMovementState.cpp:696
 namespace ns_MovementStateTransformOverride_DoGetLookingHeight {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual float DoGetLookingHeight();
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -1831,27 +1812,6 @@ void* MovementStateTransformOverride::MovementStateTransformOverride_DoGetPathin
 
 // @f4 0x1424cc360  bspathfinding/IMovementState.cpp:711
 namespace ns_MovementStateTransformOverride_DoMakeDefaultMovementParameters {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual bool DoMakeDefaultMovementParameters(void* argument);
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -1972,29 +1932,6 @@ void MovementStateTransformOverride_DoGetDefaultMovementParameters(MovementState
 
 // @f4 0x1424cc3c0  bspathfinding/IMovementState.cpp:725
 namespace ns_MovementStateTransformOverride_DoGetFlightAngleGain {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual float DoGetFlightAngleGain();
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -2044,30 +1981,6 @@ void MovementStateTransformOverride_DoGetFlightAngleGain(MovementStateTransformO
 
 // @f4 0x1424cc3f0  bspathfinding/IMovementState.cpp:731
 namespace ns_MovementStateTransformOverride_DoGetCharacterState {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void DoGetCharacterState();
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -2117,31 +2030,6 @@ void MovementStateTransformOverride_DoGetCharacterState(MovementStateTransformOv
 
 // @f4 0x1424cc420  bspathfinding/IMovementState.cpp:737
 namespace ns_MovementStateTransformOverride_DoGetUseVelocityObstacles {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void Unused21();
-    virtual bool DoGetUseVelocityObstacles();
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -2229,32 +2117,6 @@ void MovementStateTransformOverride_DoGetPathingLocation(SpatialObject* object, 
 
 // @f4 0x1424cc4b0  bspathfinding/IMovementState.cpp:755
 namespace ns_MovementStateTransformOverride_DoGetCollisionFilter {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void Unused21();
-    virtual void Unused22();
-    virtual unsigned int DoGetCollisionFilter();
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -2304,33 +2166,6 @@ void MovementStateTransformOverride_DoGetCollisionFilter(MovementStateTransformO
 
 // @f4 0x1424cc4e0  bspathfinding/IMovementState.cpp:762
 namespace ns_MovementStateTransformOverride_DoCanRotate {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void Unused21();
-    virtual void Unused22();
-    virtual void Unused23();
-    virtual bool DoCanRotate();
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -2380,34 +2215,6 @@ void MovementStateTransformOverride_DoCanRotate(MovementStateTransformOverride* 
 
 // @f4 0x1424cc510  bspathfinding/IMovementState.cpp:770
 namespace ns_MovementStateTransformOverride_DoUpdatePathingRequest {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void Unused21();
-    virtual void Unused22();
-    virtual void Unused23();
-    virtual void Unused24();
-    virtual bool DoUpdatePathingRequest(void* argument);
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -2535,36 +2342,6 @@ void MovementStateTransformOverride_DoGetFaceTargetSource(MovementStateTransform
 
 // @f4 0x1424cc580  bspathfinding/IMovementState.cpp:785
 namespace ns_MovementStateTransformOverride_DoGetFaceTargetAllowRoll {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void Unused21();
-    virtual void Unused22();
-    virtual void Unused23();
-    virtual void Unused24();
-    virtual void Unused25();
-    virtual void Unused26();
-    virtual bool DoGetFaceTargetAllowRoll();
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -2857,40 +2634,6 @@ void MovementStateTransformOverride_DoGetLookingLocation(MovementStateTransformO
 
 // @f4 0x1424cc650  bspathfinding/IMovementState.cpp:813
 namespace ns_MovementStateTransformOverride_DoGetSprinting {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void Unused21();
-    virtual void Unused22();
-    virtual void Unused23();
-    virtual void Unused24();
-    virtual void Unused25();
-    virtual void Unused26();
-    virtual void Unused27();
-    virtual void Unused28();
-    virtual void Unused29();
-    virtual void Unused30();
-    virtual bool DoGetSprinting();
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();
@@ -2940,41 +2683,6 @@ void MovementStateTransformOverride_DoGetSprinting(MovementStateTransformOverrid
 
 // @f4 0x1424cc680  bspathfinding/IMovementState.cpp:820
 namespace ns_MovementStateTransformOverride_DoIsHovering {
-struct IMovementState {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual void Unused11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual void Unused21();
-    virtual void Unused22();
-    virtual void Unused23();
-    virtual void Unused24();
-    virtual void Unused25();
-    virtual void Unused26();
-    virtual void Unused27();
-    virtual void Unused28();
-    virtual void Unused29();
-    virtual void Unused30();
-    virtual void Unused31();
-    virtual bool DoIsHovering();
-};
 
 struct MovementStateTransformOverride {
     virtual void Unused0();

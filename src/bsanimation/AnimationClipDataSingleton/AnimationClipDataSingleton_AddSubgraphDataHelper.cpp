@@ -1,3 +1,5 @@
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -14,6 +16,7 @@
 #include "shared/BSIntToType.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "BSTArray.inl"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 
@@ -382,12 +385,7 @@ struct SubgraphClipData
 
 
 
-// src: PDB 1.10.155 (struct _FILETIME, dwLowDateTime and dwHighDateTime at their offsets; the size, 0x8)
-struct _FILETIME
-{
-    unsigned long dwLowDateTime;    // 00
-    unsigned long dwHighDateTime;   // 04
-};
+struct _FILETIME;
 
 // src: PDB 1.10.155 (struct template BSTSDMTraits; the size, 0x1)
 template <class TSDMInstance, class TSDMOp>

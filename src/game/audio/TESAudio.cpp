@@ -2,7 +2,10 @@
 #define BSPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "enums/BSEventNotifyControl.h"
 #include "BSSoundHandle.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -97,6 +100,8 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTScrapHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class MenuModeCounterChangedEvent;
@@ -1841,16 +1846,6 @@ struct TESDataHandler
     FormPointerArray pFormArrayA[159];
 };
 
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
-    virtual bool Matches(const BSISoundCategory* apOther, bool abRecursive) const;
-    virtual float GetCategoryVolume() const;
-    virtual void SetCategoryVolume(float afVolume);
-};
-
-
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
 {
 public:
@@ -1969,7 +1964,6 @@ TESAudio::ScriptedMusicState::ScriptedMusicState()
 }   // namespace ns_TESAudio_ScriptedMusicState_ctor
 
 // @f4 0x140c8ef70  game/audio/TESAudio.cpp:1736
-enum BSEventNotifyControl { kContinue = 0, Stop = 1 };
 
 
 
@@ -2038,7 +2032,7 @@ BSEventNotifyControl TESAudio::ScriptedMusicState::ProcessEvent(const TESLoadGam
         BSMusicEvent ev(pType ? pType->musicEvent : 0, 0, "");
         BSMusicEvent::ProcessEvent(ev);
     }
-    return kContinue;
+    return Continue;
 }
 
 // @f4 0x140c8f020  game/audio/TESAudio.cpp:1697
@@ -4466,51 +4460,54 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor)
 {
-    if (!apEntries)
-        return false;
-    entry_type* pBucket = &apEntries[auiHash & (this->uiCapacity - 1)];
-    if (!pBucket->pNext)
-    {
-        pBucket->kKey = akKey;
-        pBucket->kValue = akValue;
-        pBucket->pNext = this->pSentinel;
-        --this->uiFree;
-        return true;
-    }
-    entry_type* pEntry = pBucket;
-    do
-    {
-        if (pEntry->kKey == akKey)
-        {
-            pEntry->kValue = akValue;
-            return true;
+    bool result = false;
+    if (apEntries) {
+        entry_type* head = &apEntries[auiHash & (this->uiCapacity - 1)];
+        if (!head->pNext) {
+            entry_type* const next = this->pSentinel;
+            head->kKey = akKey;
+            head->kValue = akValue;
+            head->pNext = next;
+            --this->uiFree;
+            result = true;
+        } else {
+            entry_type* entry = head;
+            do {
+                if (entry->kKey == akKey) {
+                    entry->kValue = akValue;
+                    result = true;
+                } else {
+                    entry = entry->pNext;
+                }
+            } while (!result && entry != this->pSentinel);
+            if (!result) {
+                entry = GetNewEntry(apEntries);
+                if (entry) {
+                    entry_type* home = &apEntries[typename Traits::hash_policy()(head->kKey) & (this->uiCapacity - 1)];
+                    if (head == home) {
+                        // the slot holds the head of this key's own chain: the new entry becomes its second
+                        entry_type* const next = head->pNext;
+                        entry->kKey = akKey;
+                        entry->kValue = akValue;
+                        entry->pNext = next;
+                        head->pNext = entry;
+                    } else {
+                        // the slot holds an entry of another chain: that one moves to the free slot
+                        while (home->pNext != head)
+                            home = home->pNext;
+                        memcpy_s(entry, sizeof(entry_type), head, sizeof(entry_type));
+                        home->pNext = entry;
+                        entry_type* const next = this->pSentinel;
+                        head->kKey = akKey;
+                        head->kValue = akValue;
+                        head->pNext = next;
+                    }
+                    result = true;
+                }
+            }
         }
-        pEntry = pEntry->pNext;
-    } while (pEntry != this->pSentinel);
-
-    entry_type* pFree = GetNewEntry(apEntries);
-    if (!pFree)
-        return false;
-    entry_type* pHome = &apEntries[typename Traits::hash_policy()(pBucket->kKey) & (this->uiCapacity - 1)];
-    if (pBucket == pHome)
-    {
-        pFree->kKey = akKey;
-        pFree->kValue = akValue;
-        pFree->pNext = pBucket->pNext;
-        pBucket->pNext = pFree;
     }
-    else
-    {
-        entry_type* pPrev = pHome;
-        while (pPrev->pNext != pBucket)
-            pPrev = pPrev->pNext;
-        memcpy_s(pFree, sizeof(entry_type), pBucket, sizeof(entry_type));
-        pPrev->pNext = pFree;
-        pBucket->pNext = this->pSentinel;
-        pBucket->kKey = akKey;
-        pBucket->kValue = akValue;
-    }
-    return true;
+    return result;
 }
 
 template <class Key, class Value>
@@ -6005,11 +6002,6 @@ void RepeaterTable::BSTScatterTableBase_ConditionalRemoveImpl_TESAudio(const Rep
 
 // @f4 0x140c93a00  bscore/bstarrayalg.h:197
 namespace ns_Find_TESRegionSound {
-struct BGSSoundDescriptorForm
-{
-    uint8_t unknown000[0x14];
-    uint32_t iFormID;
-};
 
 struct TESRegionSound
 {
@@ -10626,9 +10618,7 @@ void* BSTScatterTableEntry_operator_assign_TESAudio(void* apArg1, void* aRhs)
 namespace ns_BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIntrusiveRefCount_TESAudio {
 extern "C" void BSTScatterTableBase_dtor_PipboyMapData(void* self);
 
-struct RefCounted {
-    volatile long uiRefCount;
-};
+struct RefCounted : public BSIntrusiveRefCounted {};
 
 struct Cls {
     RefCounted* pPtr;
@@ -10639,10 +10629,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIn
     RefCounted* rax = *aRhs;
     RefCounted* ptmp = self->pPtr;
     if (rax != ptmp) {
-        if (rax != nullptr) {
-            _InterlockedIncrement(&rax->uiRefCount);
-        }
-        self->pPtr = rax;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(rax);
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 BSTScatterTableBase_dtor_PipboyMapData(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
@@ -10658,9 +10645,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIn
 namespace ns_BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIntrusiveRefCount_TESAudio_2 {
 extern "C" void BSTScatterTableBase_dtor_PipboyMapData(void* self);
 
-struct RefCounted {
-    volatile long uiRefCount;
-};
+struct RefCounted : public BSIntrusiveRefCounted {};
 
 struct Cls {
     RefCounted* pPtr;
@@ -10670,10 +10655,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIn
 {
     RefCounted* ptmp = self->pPtr;
     if (apRhs != ptmp) {
-        if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        self->pPtr = apRhs;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(apRhs);
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 BSTScatterTableBase_dtor_PipboyMapData(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
@@ -10691,8 +10673,7 @@ extern "C" {
     void BSSoundHandle_FadeOutAndRelease(void* a, uint32_t size);
 }
 
-struct RefObj {
-    volatile long uiRefCount;
+struct RefObj : public BSIntrusiveRefCounted {
     int32_t CurrSound_iSoundID;
 };
 
@@ -10704,9 +10685,7 @@ RefPtr& BSTSmartPointer_operator_assign_TESAudio(RefPtr* self, const RefPtr& aRh
     RefObj* newPtr = aRhs.pPtr;
     RefObj* ptmp = self->pPtr;
     if (newPtr != ptmp) {
-        if (newPtr)
-            _InterlockedIncrement(&newPtr->uiRefCount);
-        self->pPtr = newPtr;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefObj>::Acquire(newPtr);
         if (ptmp) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 if (ptmp->CurrSound_iSoundID != -1)
@@ -10727,8 +10706,7 @@ struct Cls {
     void* pPtr;
 };
 
-struct RefCounted {
-    volatile long uiRefCount;
+struct RefCounted : public BSIntrusiveRefCounted {
     uint32_t CurrSound_iSoundID;
 };
 
@@ -10736,10 +10714,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_TESAudio_2(Cls* self, RefCounted
 {
     RefCounted* ptmp = static_cast<RefCounted*>(self->pPtr);
     if (apRhs != ptmp) {
-        if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        self->pPtr = apRhs;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(apRhs);
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 if (ptmp->CurrSound_iSoundID != 0xFFFFFFFFU) {

@@ -277,12 +277,7 @@ void hkServerDebugDisplayHandler::consumeCommand(unsigned char command)
 namespace ns_hkServerDebugDisplayHandler_addGeometryInParts {
 class hkTransformf;
 
-class hkDisplayGeometry : public hkReferencedObject {
-public:
-    hkUint8 m_pad[0x50];
-    int m_type;
-    // Wait: m_geometry is at +0x10! Let's check: hkReferencedObject is 0x10 bytes!
-};
+class hkDisplayGeometry;
 
 struct hkDisplayGeometryEx : public hkReferencedObject {
     void* m_geometry; // +0x10

@@ -129,8 +129,6 @@ struct ContainerVisitor {
     BGSInventoryItem &ritem;
     FindTextDataFunctor &arFunctor;
 };
-// The container iteration call takes both captured references in a single argument.
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 extern BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_d1d17f16(TESContainer *, const ContainerVisitor &);
 extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *, unsigned);
 extern const char *TESFullName_GetFullName_TESForm(const TESForm *);

@@ -76,6 +76,8 @@
 #include "shared/BSTTuple.h"
 #include "BSTObjectArena.h"
 #include "types/BSAudioInit.h"
+#include "types/BSParticleSystemManager.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BGSFootstepEvent;
@@ -1703,10 +1705,7 @@ void ShutdownStaticServices() {
         BSInputDeviceManager_dtor(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
         BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager = 0;
     }
-    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer) {
-        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->~UI();
-        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = 0;
-    }
+    BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         UIMessageQueue_dtor(BSTSingletonSDMBase_pinstanceS_UIMessageQueue);
         BSTSingletonSDMBase_pinstanceS_UIMessageQueue = 0;
@@ -8551,10 +8550,7 @@ void HelpMessageManager_Data_dtor(char* self)
 
 // @f4 0x140d48170
 namespace ns_MovementControllerActiveSetDescription_Description_dtor {
-struct Description {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Description;
 
 void BSFixedString_dtor(Description* obj);
 
@@ -9125,78 +9121,12 @@ void* PlayerCharacter_operator_new(size_t blocksize)
 }   // namespace ns_PlayerCharacter_operator_new
 
 // @f4 0x140d489f0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSParticleSystemManager_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSParticleSystemManager>& NiPointer<BSParticleSystemManager>::operator=(BSParticleSystemManager*);
 
-struct NiPointer_BSParticleSystemManager {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSParticleSystemManager* NiPointer_BSParticleSystemManager_operator_assign(NiPointer_BSParticleSystemManager* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSParticleSystemManager_operator_assign
 
 // @f4 0x140d48a30  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_SceneGraph_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<SceneGraph>& NiPointer<SceneGraph>::operator=(SceneGraph*);
 
-struct NiPointer_SceneGraph {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_SceneGraph* NiPointer_SceneGraph_operator_assign(NiPointer_SceneGraph* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_SceneGraph_operator_assign
 
 // @f4 0x140d48d10  game/misc/Main.cpp:7914
 namespace ns_FindStartingWorld_operator_call {

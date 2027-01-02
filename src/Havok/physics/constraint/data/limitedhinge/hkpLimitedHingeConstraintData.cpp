@@ -372,14 +372,6 @@ public:
         SOLVER_RESULT_MAX = 10
     };
 
-    // The block of solver state kept for each constraint instance.  src: modding community (Havok headers);
-    // offsets src: reasoned (from the stores)
-    struct Runtime {
-        hkpSolverResults m_solverResults[SOLVER_RESULT_MAX];    // +00
-        unsigned char m_initialized;                            // +50
-        float m_previousTargetAngle;                            // +54
-    };
-
     // The atoms of the hinge, in solver order.  src: PC_PDB_2019 (struct name); members src: modding community
     // (Havok headers)
     struct __declspec(align(16)) Atoms {

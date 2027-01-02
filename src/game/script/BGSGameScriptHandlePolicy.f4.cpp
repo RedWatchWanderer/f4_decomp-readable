@@ -75,15 +75,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -885,51 +885,59 @@ template <class TTraits>
 template <class TFunctor>
 bool BSTScatterTableKernel<TTraits>::SetAt(EntryType* apTable, unsigned int auiHashValue, const KeyType& aKey, const ValueType& aValue, TFunctor& arPreviousValueHandler)
 {
-    if (!apTable)
-        return false;
-
-    EntryType* pBucket = apTable + HashToIndex(auiHashValue);
-    if (!pBucket->pNext)
+    bool result = false;
+    if (apTable)
     {
-        new (pBucket) EntryType(aKey, aValue, pTerminator);
-        --uiFree;
-        return true;
-    }
-
-    EntryType* pCurr = pBucket;
-    do
-    {
-        if (pCurr->QKey() == aKey)
+        EntryType* head = apTable + HashToIndex(auiHashValue);
+        if (!head->pNext)
         {
-            arPreviousValueHandler(pCurr->QValue());
-            pCurr->QValue() = aValue;
-            return true;
+            new (head) EntryType(aKey, aValue, pTerminator);
+            --uiFree;
+            result = true;
         }
-        pCurr = pCurr->pNext;
-    } while (pCurr != pTerminator);
-
-    EntryType* pFree = GetNewEntry(apTable);
-    if (!pFree)
-        return false;
-
-    EntryType* pHome = apTable + HashToIndex(this->Hash(pBucket->QKey()));
-    if (pBucket == pHome)
-    {
-        new (pFree) EntryType(aKey, aValue, pBucket->pNext);
-        pBucket->pNext = pFree;
+        else
+        {
+            EntryType* entry = head;
+            do
+            {
+                if (entry->QKey() == aKey)
+                {
+                    arPreviousValueHandler(entry->QValue());
+                    entry->QValue() = aValue;
+                    result = true;
+                }
+                else
+                {
+                    entry = entry->pNext;
+                }
+            } while (!result && entry != pTerminator);
+            if (!result)
+            {
+                entry = GetNewEntry(apTable);
+                if (entry)
+                {
+                    EntryType* home = apTable + HashToIndex(this->Hash(head->QKey()));
+                    if (head == home)
+                    {
+                        // the slot holds the head of this key's own chain: the new entry becomes its second
+                        new (entry) EntryType(aKey, aValue, head->pNext);
+                        head->pNext = entry;
+                    }
+                    else
+                    {
+                        // the slot holds an entry of another chain: that one moves to the free slot
+                        while (home->pNext != head)
+                            home = home->pNext;
+                        memcpy_s(entry, sizeof(EntryType), head, sizeof(EntryType));
+                        home->pNext = entry;
+                        new (head) EntryType(aKey, aValue, pTerminator);
+                    }
+                    result = true;
+                }
+            }
+        }
     }
-    else
-    {
-        EntryType* pPrev = pHome;
-        while (pPrev->pNext != pBucket)
-            pPrev = pPrev->pNext;
-
-        memcpy_s(pFree, sizeof(EntryType), pBucket, sizeof(EntryType));
-        pPrev->pNext = pFree;
-
-        new (pBucket) EntryType(aKey, aValue, pTerminator);
-    }
-    return true;
+    return result;
 }
 
 template <class TTraits>
@@ -2242,51 +2250,54 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor)
 {
-    if (!apEntries)
-        return false;
-    entry_type* pBucket = &apEntries[auiHash & (this->uiCapacity - 1)];
-    if (!pBucket->pNext)
-    {
-        pBucket->kKey = akKey;
-        pBucket->kValue = akValue;
-        pBucket->pNext = this->pSentinel;
-        --this->uiFree;
-        return true;
-    }
-    entry_type* pEntry = pBucket;
-    do
-    {
-        if (pEntry->kKey == akKey)
-        {
-            pEntry->kValue = akValue;
-            return true;
+    bool result = false;
+    if (apEntries) {
+        entry_type* head = &apEntries[auiHash & (this->uiCapacity - 1)];
+        if (!head->pNext) {
+            entry_type* const next = this->pSentinel;
+            head->kKey = akKey;
+            head->kValue = akValue;
+            head->pNext = next;
+            --this->uiFree;
+            result = true;
+        } else {
+            entry_type* entry = head;
+            do {
+                if (entry->kKey == akKey) {
+                    entry->kValue = akValue;
+                    result = true;
+                } else {
+                    entry = entry->pNext;
+                }
+            } while (!result && entry != this->pSentinel);
+            if (!result) {
+                entry = GetNewEntry(apEntries);
+                if (entry) {
+                    entry_type* home = &apEntries[typename Traits::hash_policy()(head->kKey) & (this->uiCapacity - 1)];
+                    if (head == home) {
+                        // the slot holds the head of this key's own chain: the new entry becomes its second
+                        entry_type* const next = head->pNext;
+                        entry->kKey = akKey;
+                        entry->kValue = akValue;
+                        entry->pNext = next;
+                        head->pNext = entry;
+                    } else {
+                        // the slot holds an entry of another chain: that one moves to the free slot
+                        while (home->pNext != head)
+                            home = home->pNext;
+                        memcpy_s(entry, sizeof(entry_type), head, sizeof(entry_type));
+                        home->pNext = entry;
+                        entry_type* const next = this->pSentinel;
+                        head->kKey = akKey;
+                        head->kValue = akValue;
+                        head->pNext = next;
+                    }
+                    result = true;
+                }
+            }
         }
-        pEntry = pEntry->pNext;
-    } while (pEntry != this->pSentinel);
-
-    entry_type* pFree = GetNewEntry(apEntries);
-    if (!pFree)
-        return false;
-    entry_type* pHome = &apEntries[typename Traits::hash_policy()(pBucket->kKey) & (this->uiCapacity - 1)];
-    if (pBucket == pHome)
-    {
-        pFree->kKey = akKey;
-        pFree->kValue = akValue;
-        pFree->pNext = pBucket->pNext;
-        pBucket->pNext = pFree;
     }
-    else
-    {
-        entry_type* pPrev = pHome;
-        while (pPrev->pNext != pBucket)
-            pPrev = pPrev->pNext;
-        memcpy_s(pFree, sizeof(entry_type), pBucket, sizeof(entry_type));
-        pPrev->pNext = pFree;
-        pBucket->pNext = this->pSentinel;
-        pBucket->kKey = akKey;
-        pBucket->kValue = akValue;
-    }
-    return true;
+    return result;
 }
 
 template <class Key, class Value>
@@ -2884,24 +2895,24 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
-    static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arspObject) {
-        uint32_t uiHandle = arHandle.m_handle.m_handle;
-        if (uiHandle != 0) {
-            uint32_t uiIndex = uiHandle & 0x1FFFFF;
-            uint32_t uiAge = uiHandle & 0x3E00000;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            BSHandleRefObject* pObj = rEntry.pObject;
-            arspObject = pObj ? static_cast<T*>(pObj) : 0;
-            uint32_t uiEntryFlags = rEntry.uiFlags;
-            if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge) {
-                if ((arspObject->m_uiRefCount >> 11) == uiIndex) {
-                    return arspObject != 0;
-                }
+    static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arspObject)
+    {
+        const unsigned int bits = arHandle.m_handle.m_handle;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arspObject = static_cast<T*>(rEntry.pObject);
+            if (!(rEntry.uiFlags & 0x4000000) || (rEntry.uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arspObject->m_uiRefCount) >> 11) != index)
+            {
+                arspObject = 0;
             }
-            arspObject = 0;
-            return arspObject != 0;
         }
-        arspObject = 0;
+        else
+        {
+            arspObject = 0;
+        }
         return arspObject != 0;
     }
 };

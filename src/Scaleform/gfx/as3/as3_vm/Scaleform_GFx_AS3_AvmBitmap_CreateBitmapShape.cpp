@@ -126,7 +126,7 @@ public:
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
     static MemoryHeap*  __stdcall GetHeapByAddress(const void* p)  { return Scaleform_Memory_pGlobalHeap->GetAllocHeap(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -141,9 +141,6 @@ protected:
 public:
     inline RefCountImplCore() : RefCount(1) { }
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -434,9 +431,7 @@ public:
 class ResourceKey
 {
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:

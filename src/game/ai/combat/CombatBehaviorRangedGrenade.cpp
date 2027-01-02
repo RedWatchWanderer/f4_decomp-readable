@@ -586,10 +586,6 @@ namespace ns_CombatBehaviorContextGrenade_LoadGame {
 class CombatObject : public NiRefObject {
 };
 
-// src: PC_PDB_2019 (CombatPath)
-class CombatPath : public CombatObject {
-};
-
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
@@ -2890,47 +2886,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -3902,37 +3905,13 @@ void CombatBlackboardManager::CombatBlackboardManager_dtor()
 
 // @f4 0x14088bab0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatProjectileAimController_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatProjectileAimController_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatProjectileAimController : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatProjectileAimController_operator_assign
+template NiPointer<ns_NiPointer_CombatProjectileAimController_operator_assign::CombatProjectileAimController>&
+    NiPointer<ns_NiPointer_CombatProjectileAimController_operator_assign::CombatProjectileAimController>::operator=(
+        ns_NiPointer_CombatProjectileAimController_operator_assign::CombatProjectileAimController*);
+
 
 // @f4 0x14088bbd0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBlackboardFlag {
@@ -4628,18 +4607,7 @@ public:
     uint32_t eState;
 };
 
-class CombatBehaviorTreeNode {
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void* GetName();
-    virtual void Enter(CombatBehaviorThread* thread);
-
-    uint64_t name;
-    CombatBehaviorTreeNode* parent;
-    CombatBehaviorTreeNode** children;
-    uint32_t childCount;
-    uint32_t unk24;
-};
+class CombatBehaviorTreeNode;
 
 
 template <class Context>

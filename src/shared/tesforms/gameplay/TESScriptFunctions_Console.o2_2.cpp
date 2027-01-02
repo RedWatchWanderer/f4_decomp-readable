@@ -2,6 +2,9 @@
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -63,6 +66,8 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "fields/ShadowSceneNode.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -568,11 +573,6 @@ void BSResource_Entry_dtor_NiTexture(TargetObject* self) {
 namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
-
 struct IVirtualMachine
 {
     virtual void unknown000(int value);
@@ -597,11 +597,6 @@ void std_Callable_base_SetPapyrusVarFunctor_0_dtor(Object* object)
 // @f4 0x14054a7e0
 namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_dtor {
 extern "C" long _InterlockedDecrement(long* value);
-
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct IVirtualMachine
 {
@@ -866,119 +861,26 @@ extern "C" void std_basic_stringstream_char_std_char_traits_char_std_allocator_c
 
 // @f4 0x14054aba0  VC/functional:637
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor {
-struct std_function_BSContainer_ForEachResult_unsigned_int_float
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor();
-};
-
-void std_function_BSContainer_ForEachResult_unsigned_int_float::std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSContainer { enum ForEachResult {}; }
 }   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor
+template std::function<ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor::BSContainer::ForEachResult(unsigned int,
+    float)>::~function();
+
 
 // @f4 0x14054abf0  VC/functional:637
 namespace ns_std_function_void_cdecl_Interface3D_Renderer_dtor {
-struct std_function_void_Interface3D_Renderer
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_Interface3D_Renderer_dtor();
-};
-
-void std_function_void_Interface3D_Renderer::std_function_void_cdecl_Interface3D_Renderer_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace Interface3D { class Renderer; }
 }   // namespace ns_std_function_void_cdecl_Interface3D_Renderer_dtor
+template std::function<void(ns_std_function_void_cdecl_Interface3D_Renderer_dtor::Interface3D::Renderer*)>::~function();
+
 
 // @f4 0x14054ac40  VC/functional:637
-namespace ns_std_function_void_cdecl_char_char_dtor {
-struct std_function_void_char_char
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<void(const char*, const char*)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_char_char_dtor();
-};
-
-void std_function_void_char_char::std_function_void_cdecl_char_char_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_void_cdecl_char_char_dtor
 
 // @f4 0x14054ac90  VC/functional:637
-namespace ns_std_function_void_cdecl_void_dtor {
-struct std_function_void_void
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<void(void)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void ReleaseStored();
-};
-
-void std_function_void_void::ReleaseStored()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_void_cdecl_void_dtor
 
 // @f4 0x14054ace0  VC/functional:637
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_dtor {
@@ -1175,11 +1077,6 @@ extern "C" void BSScript_PropertyTypeInfo_dtor(PropertyTypeInfo* self)
 namespace ns_SetPapyrusVarFunctor_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
-
 struct IVirtualMachine
 {
     virtual void unknown000(int value);
@@ -1303,11 +1200,10 @@ namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScrip
 class ScrapHeap;
 
 // src: reasoned name. A heap object with an intrusive reference count at +0.
-class BSScript_PropertyGroupInfo {
+class BSScript_PropertyGroupInfo : public BSIntrusiveRefCounted {
 public:
     void BSScript_PropertyGroupInfo_dtor();  // tears the object down before its memory is freed
 
-    volatile long uiRefCount;  // 00
 };
 
 // src: modding community (BSTSmartPointer with an intrusive count: assignment takes the new reference first)
@@ -1325,11 +1221,8 @@ BSTSmartPointer_BSScript_PropertyGroupInfo& BSTSmartPointer_BSScript_PropertyGro
     BSScript_PropertyGroupInfo* incoming = aRhs.pPtr;
     BSScript_PropertyGroupInfo* ptmp = pPtr;
     if (incoming != ptmp) {
-        if (incoming) {
-            _InterlockedIncrement(&incoming->uiRefCount);
-        }
-        pPtr = incoming;
-        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+        pPtr = BSTSmartPointerIntrusiveRefCount<BSScript_PropertyGroupInfo>::Acquire(incoming);
+        if (ptmp && ptmp->DecRef() == 0) {
             ptmp->BSScript_PropertyGroupInfo_dtor();
             MemoryManager::Instance().Deallocate(ptmp, false);
         }
@@ -4275,8 +4168,8 @@ namespace ns_BSScript_TypeTraits_BSFixedString_CreateVarFromValue_TESScriptFunct
 // src: PC_PDB_2019 0x14054e570
 void BSScript_Variable_FromString(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
-struct IVirtualMachine { uint8_t pad; };
+class BSFixedString;
+struct IVirtualMachine;
 
 union TypeWord
 {
@@ -4362,8 +4255,8 @@ namespace ns_BSScript_TypeTraits_BSFixedString_CreateVarFromValue_TESScriptFunct
 // src: PC_PDB_2019 0x14054e570
 void BSScript_Variable_FromString(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
-struct IVirtualMachine { uint8_t pad; };
+class BSFixedString;
+struct IVirtualMachine;
 
 union TypeWord
 {

@@ -93,14 +93,14 @@ public:
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
   void Set(T *apObject) {
-    T *pold = m_pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
+      if (m_pObject != apObject) {
+          T *pold = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
   }
 };
 

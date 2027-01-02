@@ -66,7 +66,7 @@ private:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -247,9 +247,7 @@ class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 {
 };
 class HAL;
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 class TreeCacheNode;

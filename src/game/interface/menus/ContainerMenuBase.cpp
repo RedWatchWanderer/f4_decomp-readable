@@ -506,7 +506,6 @@ int ContainerMenuBase::ItemSorter::operator()(const InventoryUserUIInterfaceEntr
 
 // @f4 0x140b0b7a0  game/interface/menus/ContainerMenuBase.cpp:631
 namespace ns_ContainerMenuBase_SetContainerRef {
-struct DisableHeavyItemsFunc { char pad00[0x10]; };   // the members used here
 
 void InventoryUserUIInterface_SetInventoryRef(char*, uint32_t*);
 void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
@@ -882,9 +881,7 @@ extern "C" void Inventory3DManager_StoreModelXRotation(void* self);
 extern "C" void Inventory3DManager_LoadInventoryItem_InventoryUserUIInterfaceEntry(void* self, void* ptr);
 extern "C" float nsContainerMenuBase_CurrentZoom;
 
-struct ContainerMenuBase {
-    void* vtable;
-};
+class ContainerMenuBase;
 
 extern "C" void ContainerMenuBase_ShowCurrent3D(ContainerMenuBase* self, int aiSelectedIndex, bool abInContainer)
 {

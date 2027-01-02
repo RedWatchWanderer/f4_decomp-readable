@@ -41,10 +41,7 @@ public:
 
 class BSParticleShaderEmitter : public NiRefObject {
 public:
-    struct TextureAnimInfo {
-        float fCurrentFrame;
-        unsigned int usTotalFrames;
-    };
+    struct TextureAnimInfo;
 
     struct ParticleData {
         NiPoint3 kPosition;          // 00

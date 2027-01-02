@@ -135,9 +135,7 @@ public:
     unsigned int GetPushType() const { return (uiDataFlags >> 2) & 3; }
 };
 
-class TESImageSpaceModifier
-{
-};
+class TESImageSpaceModifier;
 
 namespace MagicSystem
 {
@@ -528,9 +526,7 @@ private:
     Policy policy;
 };
 
-class hknpBSWorld
-{
-};
+class hknpBSWorld;
 
 class bhkWorld
 {

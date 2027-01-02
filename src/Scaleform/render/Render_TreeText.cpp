@@ -1023,10 +1023,7 @@ struct HeapPageLookup {
     void* slots[1];
 };
 
-struct DocView {
-    uint8_t unk00[0x138];
-    uint32_t BorderColor;
-};
+struct DocView;
 
 struct HeapSlotOwner {
     uint8_t unk00[0x90];

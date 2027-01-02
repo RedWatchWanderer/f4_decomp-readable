@@ -54,13 +54,6 @@ class TESForm : public BaseFormComponent
     unsigned char cFormType;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:

@@ -312,13 +312,11 @@ namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -391,12 +389,6 @@ inline bool Intersection(CoordType ax, CoordType ay,
 }
 }}}
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -2377,7 +2369,6 @@ namespace ns_Scaleform_Render_StrokerAA_addVertex {
 namespace Scaleform { namespace Render {
 
 struct TessBase { char pad00[8]; };
-struct StrokerTypes {};
 
 template <class T, unsigned S, unsigned PageSize>
 class ArrayPaged
@@ -3774,13 +3765,11 @@ namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 private:
@@ -3799,9 +3788,6 @@ const CoordType Pi = (CoordType)3.14159265358979323846;
 }}}
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
 {
 };
 template<class Base, int StatType>

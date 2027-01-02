@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x1424a1f60  bspathfinding/BSPathingSpline.h:256
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -53,10 +54,7 @@ bool BSPathingSpline::FindPointOnSpline<SqrLengthFromVerticalSegmentFunctor>(
     SqrLengthFromVerticalSegmentFunctor &arFunctor, float afStartParameter, float afDistance,
     bool abForward, float &arfReturnParameter, NiPoint3 &arReturnPoint, float afEpsilon) {
     float start = afStartParameter;
-    if (start > 1.0f)
-        start = 1.0f;
-    else if (start < 0.0f)
-        start = 0.0f;
+    BSClamp(start, 0.0f, 1.0f);
 
     bool bfoundParam = afEpsilon >= afDistance;
     if (bfoundParam) {
@@ -98,10 +96,7 @@ bool BSPathingSpline::FindPointOnSpline<SqrLengthFromVerticalSegmentFunctor>(
         float scale = (minSqr - fgoalDistSqr) * (maxSqr - fgoalDistSqr) < 0.0f
                           ? BSPathingSpline_fCoarseParameterEpsilonMultiplierSC : BSPathingSpline_fFineParameterEpsilonMultiplierSC;
         float fparameterEpsilon = finvLowerBoundLength * afEpsilon * scale;
-        if (fparameterEpsilon > BSPathingSpline_fMaxParameterEpsilonSC)
-            fparameterEpsilon = BSPathingSpline_fMaxParameterEpsilonSC;
-        else if (fparameterEpsilon < BSPathingSpline_fMinParameterEpsilonSC)
-            fparameterEpsilon = BSPathingSpline_fMinParameterEpsilonSC;
+        BSClamp(fparameterEpsilon, BSPathingSpline_fMinParameterEpsilonSC, BSPathingSpline_fMaxParameterEpsilonSC);
 
         bool found = false;
         for (;;) {

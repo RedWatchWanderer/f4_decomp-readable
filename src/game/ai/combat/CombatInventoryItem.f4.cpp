@@ -40,6 +40,7 @@
 #include "types/CombatEventSource.h"
 #include "types/CombatInventoryItemSlot.h"
 #include "types/BGSMaterialSwap.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14104da10  game/ai/combat/CombatInventoryItem.cpp:177
 namespace ns_CombatInventoryItem_ctor_BGSObjectInstance {
@@ -218,7 +219,7 @@ CombatInventoryItemRanged::CombatInventoryItemRanged(const BGSObjectInstance& ar
     if (!(fweaponRangeDamageMult >= 1.0f))
     {
         float fT = (fCombatInventoryOptimalWeaponRangeDamagePercent_uValue_str - fweaponRangeDamageMult) / (1.0f - fweaponRangeDamageMult);
-        fT = fT > 0.0f ? fT : 0.0f;
+        fT = BSMAX(fT, 0.0f);
         fRange = (fMaxRange - fweaponMinRange) * (1.0f - fT) + fweaponMinRange;
     }
     float fCap = weapon.GetFlag21() ? fCombatInventoryOptimalWeaponRangeScopeMax_uValue_str : fCombatInventoryOptimalWeaponRangeMax_uValue_str;
@@ -499,7 +500,6 @@ public:
 };
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 class IAnimationGraphManagerHolder
 {
@@ -633,21 +633,6 @@ class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;
 class TESCombatStyle;
-
-// Partial layout: the event map at +0x00 is not modelled.
-class CombatEventSource
-{
-public:
-    uint64_t uiUnknown00;  // Map (BSTHashMap), not used here
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-    uint64_t Map_pTerminator;
-    uint64_t uiUnknown20;
-    uint64_t Map_pTable;
-    BSSpinLock Lock;                  // +0x30
-    unsigned int uiRegisteredEvents;  // +0x38
-    unsigned int uiModifiedCount;     // +0x3C
-};
 
 class CombatAimController;
 class CombatViewController;
@@ -799,15 +784,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1047,15 +1030,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1707,18 +1688,6 @@ struct CombatHandlePtr_Actor
 
     Actor* operator->() const { return pObject; }
     operator Actor*() const { return pObject; }
-};
-
-struct CombatEventSource
-{
-    void* vftable;
-    uint64_t eventSinks0;
-    uint64_t eventSinks1;
-    uint64_t eventSinks2;
-    uint64_t eventLock0;
-    uint64_t eventLock1;
-    uint64_t eventState0;
-    uint64_t eventState1;
 };
 
 struct CombatBehaviorTreeMapStorage

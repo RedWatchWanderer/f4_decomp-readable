@@ -35,6 +35,7 @@
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1407af600  shared/distantterrain/BGSDistantTreeBlock.cpp:701
 namespace ns_BGSBttDB_DBTraits_Create {
@@ -1398,12 +1399,12 @@ void BGSDistantTreeBlock::SetupInstanceVB(TreeGroup& aGroup)
         target[6] = target[7] = 0;
         memset(target + 7, 0, 8 * sizeof(unsigned short));
         const float scale = BSUtilities::ConvertHalfToFloat(instance.fScale);
-        largestScale = largestScale > scale ? largestScale : scale;
+        largestScale = BSMAX(largestScale, scale);
     }
     const TreeTypeData& tree = aGroup.ucTreeType >= BGSDistantTreeBlock_TreeTypes_iSize ? BGSDistantTreeBlock_TreeTypes[0] : BGSDistantTreeBlock_TreeTypes[aGroup.ucTreeType];
     float width = tree.width;
     float height = tree.height;
-    float extent = height > width ? height : width;
+    float extent = BSMAX(height, width);
     aGroup.spGeometry->AddGroup(uinum, pinstancedata, 16, extent * largestScale);
     heap->Deallocate(pinstancedata);
     aGroup.bShaderPropertyUpToDate = true;
@@ -1824,10 +1825,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1976,10 +1974,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

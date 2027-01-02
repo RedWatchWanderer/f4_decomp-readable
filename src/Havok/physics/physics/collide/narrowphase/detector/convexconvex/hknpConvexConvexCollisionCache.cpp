@@ -29,8 +29,6 @@ public:
 struct hknpMaterialId : hkHandle<hkUint16, 65535, struct hknpMaterialIdBaseDiscriminant> {};
 
 
-struct hknpCollisionFlags : hkFlags<void, int> {};
-
 class hknpBody {
 public:
   hkTransformf m_transform;

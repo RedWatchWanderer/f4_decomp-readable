@@ -13,9 +13,7 @@ extern "C" void BSRangeNode_ctor(void* self);
 extern "C" void BSRangeNode_CopyMembers(void* self, void* node, void* arg);
 extern "C" void* BSDebrisNode_vftable;
 
-struct BSDebrisNode {
-    void* vtable;
-};
+class BSDebrisNode;
 
 extern "C" void* BSDebrisNode_CreateClone(BSDebrisNode* self, void* arCloneData)
 {

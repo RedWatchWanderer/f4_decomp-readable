@@ -15,6 +15,9 @@
 #include "types/ScrapHeap.h"
 #include "types/BSSaveDataSystemUtilityImage.h"
 #include "MemoryManager.h"
+#include "BSTSingletonSDM.h"
+#include "types/ArchiveManager.h"
+#include "types/TaskQueueInterface.h"
 #include "NewOverloads.h"
 
 // @f4 0x140d35c10  game/misc/Main.cpp:3197
@@ -356,7 +359,6 @@ public:
 
 extern BGSFootstepManager* BSTSingletonSDMBase_pinstanceS_BGSFootstepManager;
 extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
-class NiNode;
 extern NiNode* Main_pLandLOD;
 extern NiNode* Main_pObjectLOD;
 extern NiNode* Main_pWaterLOD;
@@ -365,19 +367,9 @@ extern NiPointer<NiRefObject> Main_spSkyRoot;
 extern NiPointer<NiRefObject> Main_spWeatherRoot;
 extern NiPointer<NiRefObject> Main_spFog;
 
-class ArchiveManager {
-public:
-    static void CloseAll();
-};
-
 namespace BGSAnimSoundStateManager {
     void KillSDM();
 }
-
-class TaskQueueInterface {
-public:
-    static void Shutdown();
-};
 
 namespace DrawWorld {
     void Shutdown();
@@ -425,14 +417,8 @@ Main::~Main()
     Main_pObjectLOD = 0;
     Main_pWaterLOD = 0;
     BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->FootstepEventSource.UnregisterSink(BSTSingletonSDMBase_pinstanceS_BGSImpactManager);
-    if (BSTSingletonSDMBase_pinstanceS_BGSFootstepManager) {
-        BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->~BGSFootstepManager();
-        BSTSingletonSDMBase_pinstanceS_BGSFootstepManager = 0;
-    }
-    if (BSTSingletonSDMBase_pinstanceS_BGSImpactManager) {
-        BSTSingletonSDMBase_pinstanceS_BGSImpactManager->~BGSImpactManager();
-        BSTSingletonSDMBase_pinstanceS_BGSImpactManager = 0;
-    }
+    BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+    BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     BGSAnimSoundStateManager::KillSDM();
     Main_spWorldRoot = 0;
     Main_spSkyRoot = 0;

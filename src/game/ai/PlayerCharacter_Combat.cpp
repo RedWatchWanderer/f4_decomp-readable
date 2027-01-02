@@ -50,6 +50,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "types/ImageSpaceModifierInstanceDOF.h"
+#include "shared/bscoremath.h"
 #include "fields/CombatGroup.h"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
@@ -888,8 +890,7 @@ extern "C" void PlayerCharacter_UpdateCover(PlayerCharacter* player, float afDel
                 moveLocation = &player->CoverData.CoverLocation;
 
             float ratio = newTimer / fPlayerCoverPeekTime_uValue_str;
-            if (ratio >= 1.0f)
-                ratio = 1.0f;
+            ratio = BSMIN(ratio, 1.0f);
             __m128 scale = _mm_set1_ps(ratio);
 
             __declspec(align(16)) NiPoint3 vec;
@@ -3081,39 +3082,9 @@ void PlayerMagnetismUtil_ActorTargetFinder_dtor(ActorTargetFinder* p) {
 }   // namespace ns_PlayerMagnetismUtil_ActorTargetFinder_dtor
 
 // @f4 0x140f00b70  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct ImageSpaceModifierInstanceDOF {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<ImageSpaceModifierInstanceDOF>&
+    NiPointer<ImageSpaceModifierInstanceDOF>::operator=(ImageSpaceModifierInstanceDOF*);
 
-struct RefCell42a {
-    ImageSpaceModifierInstanceDOF* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ImageSpaceModifierInstanceDOF_operator_assign(RefCell42a* self, ImageSpaceModifierInstanceDOF* apObject)
-{
-    ImageSpaceModifierInstanceDOF* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140f013a0  game/ai/PlayerCharacter_Combat.cpp:234
 namespace ns_PlayerEvaluateCombatFunctor_operator_call_CombatGroup {

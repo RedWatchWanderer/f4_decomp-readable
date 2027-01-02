@@ -10,12 +10,6 @@
 #include "types/BGSStoryEvent.h"
 #include "types/TESContainer.h"
 
-namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
-}
 
 class TESQuest;
 namespace BGSMod { namespace Template {

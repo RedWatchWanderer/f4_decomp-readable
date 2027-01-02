@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "types/CombatAIFormulas.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14123c2e0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:153
 class TESCombatStyle {
@@ -47,7 +48,7 @@ float CombatAIFormulas::CalcCircleAngle(Actor* apActor, Actor* apTarget)
     float fWidthScale = fCombatCircleMinDistanceWidthMult_uValue_str;
 
     float fWidth = Actor_GetWidth(apActor) * fWidthScale;
-    float fClampedWidth = (fWidth > fMinWidth) ? fWidth : fMinWidth;
+    float fClampedWidth = BSMAX(fWidth, fMinWidth);
 
     __m128 posA = _mm_load_ps(reinterpret_cast<const float*>(&apActor->location));
     __m128 posB = _mm_load_ps(reinterpret_cast<const float*>(&apTarget->location));
@@ -61,7 +62,7 @@ float CombatAIFormulas::CalcCircleAngle(Actor* apActor, Actor* apTarget)
     __m128 limited = _mm_and_ps(_mm_cmpneq_ps(DirectX_g_XMInfinity, distance), distance);
     float fAngle = fClampedWidth / _mm_cvtss_f32(limited);
     fAngle *= RAD_TO_DEG_CombatAIFormulas_CloseMovement;
-    fAngle = (fAngle > fRandomAngle) ? fAngle : fRandomAngle;
+    fAngle = BSMAX(fAngle, fRandomAngle);
     float fMaxAngle = fCombatCircleAngleMax_uValue_str;
     fAngle = (fAngle < fMaxAngle) ? fAngle : fMaxAngle;
     return DEG_1_CombatAIFormulas_CloseMovement * fAngle;

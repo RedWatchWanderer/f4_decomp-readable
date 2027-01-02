@@ -1005,9 +1005,6 @@ public:
 	float m_maxForce;
 	hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator> m_manifold;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 struct hknpCollisionDispatchType
 {
 	enum Enum {};

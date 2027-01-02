@@ -54,14 +54,14 @@ public:
       ptr->DecRefCount();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 
@@ -80,23 +80,26 @@ template <> class BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> 
 public:
   static bool
   GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<TESObjectREFR> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.iBits;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<TESObjectREFR *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
-              index) {
-        aHandle.iBits = 0;
-        spSmartPointerOut.Set(0);
+                    NiPointer<TESObjectREFR> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.iBits;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<TESObjectREFR*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != index)
+          {
+              aHandle.iBits = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.ptr != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.ptr != 0;
   }
 };
 

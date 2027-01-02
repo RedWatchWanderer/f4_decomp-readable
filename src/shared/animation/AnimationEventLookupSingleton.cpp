@@ -35,6 +35,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "BSTSingletonSDM.h"
 #include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
@@ -3816,7 +3817,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<AnimationDataSetupEvent >* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3824,10 +3824,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AnimationDataSetupEvent >::Proc
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent

@@ -313,8 +313,7 @@ template <typename V, typename A>
 class hkStringMap {
 };
 
-class hkaSkeleton : public hkReferencedObject {
-};
+class hkaSkeleton;
 
 class hkaAnimation : public hkReferencedObject {
 public:
@@ -497,7 +496,7 @@ public:
   hkArray<hkbAssetBundleStringData> m_animationBundleFilenameData;
 };
 
-class hkaSkeleton : public hkReferencedObject {};
+class hkaSkeleton;
 class hkaAnimationBinding : public hkReferencedObject {};
 
 class hkbAssetBundle : public hkReferencedObject {

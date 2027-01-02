@@ -111,9 +111,7 @@ template <typename T0, typename T1, typename T2>
 class hknpHybridAabbTree
 {
 public:
-	struct Node
-	{
-	};
+	struct Node;
 };
 
 struct hkArrayUtil
@@ -359,134 +357,47 @@ template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::hknpHybridAab
 
 // @f4 0x141916a60  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_OptimizeStruct {
-// src: PC_PDB_2019 0x140060630 (twin 0x141916a60)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[4];
+// OptimizeStruct<unsigned int,unsigned int,hkAabb16>
+struct OptimizeStruct
+{
+    char unknown[0x20];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_OptimizeStruct
+template hkArray<ns_hkArray_dtor_OptimizeStruct::OptimizeStruct, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141916ac0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_LeafData {
-// src: PC_PDB_2019 0x140060630 (twin 0x141916ac0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+// hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::LeafData
+struct LeafData
+{
+    char unknown[0x200];
 };
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[64];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_LeafData
+template hkArray<ns_hkArray_dtor_LeafData::LeafData, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141916b20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpHybridAabbTree {
-// src: PC_PDB_2019 0x140060630 (twin 0x141916b20)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[4];
+// hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::Node
+struct Node
+{
+    char unknown[0x20];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpHybridAabbTree
+template hkArray<ns_hkArray_dtor_hknpHybridAabbTree::Node, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141916b80  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_PtrPair {
-// src: PC_PDB_2019 0x140060630 (twin 0x141916b80)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[2];
+// hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::PtrPair
+struct PtrPair
+{
+    char unknown[0x10];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_PtrPair
+template hkArray<ns_hkArray_dtor_PtrPair::PtrPair, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141916c20  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkAabb16_Node_128 {
@@ -1032,7 +943,7 @@ hkResult* hkArrayBase_reserve_hknpHybridAabbTree(hkArrayBase* table, hkResult* s
 
 // @f4 0x1419173c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_PtrPair {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1067,7 +978,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141917410  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_LeafData {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1102,7 +1013,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141917470  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hknpHybridAabbTree {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

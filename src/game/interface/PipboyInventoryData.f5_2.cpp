@@ -9,6 +9,7 @@
 #include <new>
 #include <cmath>
 #include "types/ExtraDataList.h"
+#include "ENUM_FORM_ID.h"
 #include "NiPointer.h"
 
 // @f4 0x140c0ac70  game/interface/PipboyInventoryData.cpp:334

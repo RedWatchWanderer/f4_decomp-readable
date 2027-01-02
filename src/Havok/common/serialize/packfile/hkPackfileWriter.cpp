@@ -118,11 +118,7 @@ public:
 class hkPackfileWriter : public hkReferencedObject
 {
 public:
-    class AddObjectListener
-    {
-    public:
-        virtual ~AddObjectListener();
-    };
+    class AddObjectListener;
 
     virtual void setContentsWithRegistry(void const* object, hkClass const& klass, hkVtableClassRegistry const* registry, AddObjectListener* addListen);
     virtual void setContents(void const* object, hkClass const& klass, AddObjectListener* addListen);
@@ -1539,11 +1535,7 @@ template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
 {
 public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     VAL getWithDefault(KEY key, VAL def) const;
 

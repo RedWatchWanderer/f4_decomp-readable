@@ -35,7 +35,7 @@ extern float NiPoint3_ZERO_z;
 class MovementMessageWarpToLocation : public MovementMessage {
 public:
     MovementMessageWarpToLocation();
-    virtual void Unk0() {}
+    virtual void Unk0();
 
     unsigned char Location[0x30];
     float EulerAngles[3];

@@ -1164,11 +1164,7 @@ namespace BSConnectPoint
         bool bRec;
     };
 
-    class Children
-    {
-    public:
-        char unk00;
-    };
+    class Children;
 
     bool Connect(const ConnectData& arData);
     bool ConnectToParent(const ConnectData& arData, const Children& arChildren);
@@ -1696,17 +1692,6 @@ class NiUpdateData;
 class PerformOpFunc;
 class NiAlphaProperty;
 class NiCullingProcess;
-
-
-// src: PDB 1.10.155
-class NiTimeController : public NiObject
-{
-};
-
-// src: PDB 1.10.155
-class NiCollisionObject : public NiObject
-{
-};
 
 
 // src: PDB 1.10.155
@@ -5350,41 +5335,14 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
 }
 
 // @f4 0x141d6b170  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace BSConnectPoint {
-struct ChildOrigin {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign {
+// Only the counted base of the class matters here.
+namespace BSConnectPoint { class ChildOrigin : public NiRefObject {}; }
+}   // namespace ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign
+template NiPointer<ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign::BSConnectPoint::ChildOrigin>&
+    NiPointer<ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign::BSConnectPoint::ChildOrigin>::operator=(
+        ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign::BSConnectPoint::ChildOrigin*);
 
-struct RefCell42a {
-    BSConnectPoint::ChildOrigin* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* self, BSConnectPoint::ChildOrigin* apObject)
-{
-    BSConnectPoint::ChildOrigin* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141d6b1c0  bshavok/BSConnectPoint.cpp:147
 namespace BSConnectPoint {

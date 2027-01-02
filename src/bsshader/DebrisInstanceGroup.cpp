@@ -454,11 +454,7 @@ extern "C" void* NVFlex_DebrisInstanceGroupPass_vftable;
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct DebrisInstanceData {
-    void* vtable;
-    volatile long m_uiRefCount;
-    uint32_t unk0c;
-};
+struct DebrisInstanceData;
 
 struct DebrisInstanceGroupPass {
     void* vtable;
@@ -1390,99 +1386,20 @@ void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(std__F
 }   // namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x1428381b0  VC/functional:515
-namespace ns_std_Func_class_dtor_uint {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_uint(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_uint
+template std::_Func_class<void,unsigned int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1428381e0  VC/functional:515
-namespace ns_std_Func_class_dtor_DebrisInstanceNode {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_DebrisInstanceNode(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace NVFlex {
+    class DebrisInstanceNode;
 }
-}   // namespace ns_std_Func_class_dtor_DebrisInstanceNode
+template std::_Func_class<bool,NVFlex::DebrisInstanceNode &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142838290  VC/functional:637
 namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor {
-struct std_function_BSShaderProperty_RenderPassArray_void
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor();
-};
-
-void std_function_BSShaderProperty_RenderPassArray_void::std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSShaderProperty { class RenderPassArray; }
 }   // namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor
+template std::function<ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor::BSShaderProperty::RenderPassArray*(void)>::~function();
+
 
 // @f4 0x1428382e0  VC/functional:637
 namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
@@ -1543,145 +1460,45 @@ void std_function::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGr
 }   // namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142838380  VC/functional:637
-namespace ns_std_function_void_cdecl_unsigned_int_dtor {
-struct std_function_void_unsigned_int
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<void(unsigned int)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_unsigned_int_dtor();
-};
-
-void std_function_void_unsigned_int::std_function_void_cdecl_unsigned_int_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_void_cdecl_unsigned_int_dtor
 
 // @f4 0x1428383d0  VC/functional:637
 namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor {
-struct std_function_bool_NVFlex_DebrisInstanceNode
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor();
-};
-
-void std_function_bool_NVFlex_DebrisInstanceNode::std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace NVFlex { class DebrisInstanceNode; }
 }   // namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor
+template std::function<bool(ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor::NVFlex::DebrisInstanceNode&)>::~function();
+
 
 // @f4 0x142838420  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceData : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign::NVFlex::DebrisInstanceData>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign::NVFlex::DebrisInstanceData>::operator=(
+        const NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign::NVFlex::DebrisInstanceData>&);
+
 
 // @f4 0x142838460  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace NVFlex {
-struct DebrisInstanceData {
-    virtual void Unknown00();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2 {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceData : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2::NVFlex::DebrisInstanceData>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2::NVFlex::DebrisInstanceData>::operator=(
+        ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2::NVFlex::DebrisInstanceData*);
 
-struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer {
-    NVFlex::DebrisInstanceData* m_pObject;
-};
-
-// Smart pointer assignment: takes a reference on the new object, then releases the previous one.
-NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2(NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* pointer, NVFlex::DebrisInstanceData* apObject)
-{
-    NVFlex::DebrisInstanceData* ptmp = pointer->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        pointer->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return pointer;
-}
 
 // @f4 0x1428384a0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace NVFlex {
-struct DebrisInstanceGroupPass {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceGroupPass : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign::NVFlex::DebrisInstanceGroupPass>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign::NVFlex::DebrisInstanceGroupPass>::operator=(
+        ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign::NVFlex::DebrisInstanceGroupPass*);
 
-struct RefCell42a {
-    NVFlex::DebrisInstanceGroupPass* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a* self, NVFlex::DebrisInstanceGroupPass* apObject)
-{
-    NVFlex::DebrisInstanceGroupPass* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1428385a0  VC/functional:514
 namespace ns_std_Func_class_operator_call_BSShaderProperty {
@@ -3207,38 +3024,13 @@ bool std__Func_class::std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInst
 }   // namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142839840  VC/functional:515
-namespace ns_std_Func_class_Local_uint {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_uint();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_uint()
-{
-    return _Impl == this;
-}
-}   // namespace ns_std_Func_class_Local_uint
+template bool std::_Func_class<void,unsigned int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x142839850  VC/functional:515
-namespace ns_std_Func_class_Local_DebrisInstanceNode {
-class std__Func_class {
-public:
-    bool IsNull();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::IsNull()
-{
-    return _Impl == this;
+namespace NVFlex {
+    class DebrisInstanceNode;
 }
-}   // namespace ns_std_Func_class_Local_DebrisInstanceNode
+template bool std::_Func_class<bool,NVFlex::DebrisInstanceNode &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x142839860  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_0130c5f5 {
@@ -3559,37 +3351,11 @@ void* std_Func_impl_Target_type_lambda_fc0b1edd()
 }
 
 // @f4 0x142839ce0  VC/functional:514
-namespace ns_std_Func_class_Tidy_BSShaderProperty {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
+class BSShaderProperty {
+public:
+    class RenderPassArray;
 };
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSShaderProperty(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_BSShaderProperty
+template void std::_Func_class<BSShaderProperty::RenderPassArray *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x142839d10  VC/functional:515
 namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
@@ -3658,70 +3424,13 @@ void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(std__F
 }   // namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142839d70  VC/functional:515
-namespace ns_std_Func_class_Tidy_uint {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_uint(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_uint
+template void std::_Func_class<void,unsigned int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x142839da0  VC/functional:515
-namespace ns_std_Func_class_Tidy_DebrisInstanceNode {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_DebrisInstanceNode(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace NVFlex {
+    class DebrisInstanceNode;
 }
-}   // namespace ns_std_Func_class_Tidy_DebrisInstanceNode
+template void std::_Func_class<bool,NVFlex::DebrisInstanceNode &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x142839dd0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_0130c5f5 {

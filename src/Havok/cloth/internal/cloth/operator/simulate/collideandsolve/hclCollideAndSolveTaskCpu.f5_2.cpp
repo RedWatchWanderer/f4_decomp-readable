@@ -147,12 +147,7 @@ public:
 	hkReal m_maxParticleRadius;
 };
 
-struct ContactPoint
-{
-	hkVector4f m_contactPoint;
-	hkVector4f m_contactNormal;
-	hkVector4f m_contactVelocity;
-};
+struct ContactPoint;
 
 struct hclContactPointSet
 {
@@ -1343,12 +1338,7 @@ public:
 	hkReal m_maxParticleRadius;
 };
 
-struct ContactPoint
-{
-	hkVector4f m_contactPoint;
-	hkVector4f m_contactNormal;
-	hkVector4f m_contactVelocity;
-};
+struct ContactPoint;
 
 struct hclContactPointSet
 {

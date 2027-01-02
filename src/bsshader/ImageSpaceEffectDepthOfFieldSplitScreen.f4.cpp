@@ -52,7 +52,7 @@ public:
 
 class ImageSpaceEffect {
 public:
-    struct EffectInput { int index, mode; };
+    class EffectInput;
     ImageSpaceEffect();
     virtual ~ImageSpaceEffect();
     virtual void Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apParam);

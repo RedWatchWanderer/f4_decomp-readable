@@ -897,13 +897,7 @@ enum RAYCAST_REQUEST_TYPE
     RAYCAST_REQUEST_TYPE_0 = 0
 };
 
-struct BSRayCastPathRequest
-{
-    RAYCAST_REQUEST_TYPE eType;
-    uint8_t unknown004[4];
-    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spInitialPathRequest;
-    uint8_t unknown018[0x70];
-};
+struct BSRayCastPathRequest;
 
 struct BSRayCastPath
 {
@@ -1827,6 +1821,10 @@ struct Unk1000 {
 // virtual functions of its base are used here
 class NodeMessageQueue : public BSTMessageQueue<NiPointer<NiAVObject> > {
 public:
+    virtual bool Push(const NiPointer<NiAVObject>&);
+    virtual bool TryPush(const NiPointer<NiAVObject>&);
+    virtual bool Pop(NiPointer<NiAVObject>&);
+    virtual bool TryPop(NiPointer<NiAVObject>&);
     void* unk0008;
     void* unk0010;
     void* unk0018;
@@ -1864,10 +1862,7 @@ public:
 namespace BSJobs {
 class JobListLocal;
 
-class JobList {
-public:
-    JobListLocal* pJob;
-};
+class JobList;
 }
 
 // Q14: stand-ins for the three lambdas this function passes to BSTHashMap::ForEach, and for the scatter table whose

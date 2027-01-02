@@ -2113,7 +2113,7 @@ namespace ns_XAPOBaseWaveHlpNameSpace_AllocateWaveFormatExtensibleCopy {
 
 #pragma pack(push, 1)
 struct GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8]; };
-struct WAVEFORMATEXTENSIBLE { tWAVEFORMATEX Format; uint16_t wValidBitsPerSample; uint32_t dwChannelMask; GUID SubFormat; };
+struct WAVEFORMATEXTENSIBLE;
 #pragma pack(pop)
 
 void* AllocateDefaultAlignedBytes(uint64_t);

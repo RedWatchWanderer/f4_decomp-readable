@@ -723,16 +723,6 @@ class BSStorage;
 namespace BSScript {
 namespace Internal {
 
-// Scrap-heap allocator the arena pages come from.
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;  // 00
-};
-
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-};
-
 // Page-based arena of interned strings, 32 per page.
 class BSTObjectArena
 {
@@ -3371,7 +3361,7 @@ class CachedErrorMessageImpl : public ICachedErrorMessage {
 public:
     CachedErrorMessageImpl(T const& aFunctor) throw()
         : m_functor(aFunctor), m_msg() {}
-    virtual void GetErrorMsg(BSFixedString& arMsg) const {}
+    virtual void GetErrorMsg(BSFixedString& arMsg) const;
 
     T m_functor;
     BSFixedString m_msg;
@@ -7766,9 +7756,6 @@ void std_default_delete_operator_call_BSTObjectArena_32(void* unused, void* _Ptr
 
 // @f4 0x142715e10  VC/Memory:1149
 namespace ns_std_default_delete_operator_call_BSTScrapHashMap {
-struct Block {
-    void* owner;     // -8
-};
 void BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(void* member);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
@@ -9345,32 +9332,9 @@ template bool BSTArray<BSScript::Internal::ReadableStringTable::StringEntry, BSS
 }   // namespace ns_BSTArray_SetSize_Internal
 
 // @f4 0x142717e20  VC/Memory:1442
-namespace ns_std_unique_ptr_Delete_BSTObjectArena_32 {
-class Payload_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor
-{
-public:
-    ~Payload_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor() throw();
-
-    char pad[8];
-};
-
-class std_unique_ptr
-{
-public:
-    ~std_unique_ptr() throw()
-    {
-        if (_Myptr)
-            delete _Myptr;
-    }
-
-    Payload_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor* _Myptr;
-};
-
-void std_unique_ptr_Delete_BSTObjectArena_32(std_unique_ptr* self)
-{
-    self->~std_unique_ptr();
-}
-}   // namespace ns_std_unique_ptr_Delete_BSTObjectArena_32
+class BSFixedString;
+struct BSTObjectArenaScrapAlloc;
+template void std::unique_ptr<BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>,std::default_delete<BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32> > >::_Delete(void);
 
 // @f4 0x142717e70  VC/Memory:1442
 extern "C" {

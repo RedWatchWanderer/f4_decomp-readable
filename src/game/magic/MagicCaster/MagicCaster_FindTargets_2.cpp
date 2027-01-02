@@ -20,10 +20,6 @@ namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-namespace MagicSystem {
-enum CastingType { ConstantEffect = 0, FireAndForget = 1, Concentration = 2 };
-enum CastingSource { LeftHand = 0 };
-}
 
 
 
@@ -544,7 +540,7 @@ void MagicCaster::FindTargets(const NiPoint3 &arLocation, Projectile *apProjecti
         skillData.fMagnitude = 0.0f;
         skillData.bCustom = false;
         if (pSpell->GetSkillUsageData(skillData) && !skillData.bCustom) {
-            if (pSpell->GetCastingType() == MagicSystem::Concentration)
+            if (pSpell->GetCastingType() == MagicSystem::CONCENTRATION)
                 skillData.fMagnitude *= apProjectile->GetProjectileBase()->Data_fRelaunchInterval;
             (*reinterpret_cast<ReferenceDispatch **>(pCasterActor))
                 ->UseSkill(pCasterActor, skillData.pSkill, skillData.fMagnitude, pSpell);

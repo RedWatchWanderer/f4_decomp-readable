@@ -36,6 +36,7 @@
 #include "types/BSPathingSolution.h"
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementAgentPathFollowerFlight.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142540250  bspathfinding/MovementAgentPathFollowerFlight.cpp:277
 namespace ns_MovementAgentPathFollowerFlight_SetNewPath {
@@ -799,17 +800,7 @@ bool IsAtGoalAngle(float aAngle,float aGoal)
                 aAngle += _Y;
             }
         }
-        if (0.0f <= _Y) {
-            if (!(aGoal <= _Y)) {
-                aGoal = fmodf_2(aGoal,_Y);
-            }
-            else {
-                if (aGoal < 0.0f) {
-                    aGoal = fmodf_2(aGoal,_Y);
-                    aGoal += _Y;
-                }
-            }
-        }
+        BSWrap(aGoal, 0.0f, _Y);
     }
     return fabs(aGoal - aAngle) < AtGoalAngleDeltaC;
 }

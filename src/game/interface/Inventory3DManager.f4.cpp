@@ -381,7 +381,6 @@ public:
     unsigned char eMultType,cMeshLODFadingLevel,ucCurrentMeshLODLevel,ucPreviousMeshLODLevel;
 };
 class TESFileArray;
-class TESFileContainer { public: const TESFileArray* pArray; };
 class TESBoundObject;
 class BGSCreatedObjectManager { public: class BSTCreatedObjectSmartPointerPolicy; };
 template<class T,class Policy> class BSTSmartPointer { public: T* pPtr;T* operator->() const { return pPtr; } };

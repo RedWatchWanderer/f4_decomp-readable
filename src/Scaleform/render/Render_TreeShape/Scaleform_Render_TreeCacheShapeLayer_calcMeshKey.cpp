@@ -66,12 +66,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -150,9 +145,6 @@ public:
      void    Release();
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -281,9 +273,6 @@ public:
     virtual ~EntryData();
 public:
     UInt16      Flags;
-};
-class RenderNotify
-{
 };
 class EntryRef
 {
@@ -457,9 +446,6 @@ class Image;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
-class Image : public ImageBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 enum StateType
@@ -480,9 +466,7 @@ enum StateType
 class StateData
 {
 public:
-    class Interface
-    {
-    };
+    class Interface;
 protected:
     struct ArrayData
     {

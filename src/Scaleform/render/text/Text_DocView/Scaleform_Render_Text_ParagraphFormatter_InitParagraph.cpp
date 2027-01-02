@@ -128,12 +128,7 @@ class LineBuffer
 public:
     enum LineType { Line8, Line32 };
 
-    class GlyphEntry
-    {
-        UInt16 Index;
-        UInt16 Advance;
-        UInt16 LenAndFontSize;
-    };
+    class GlyphEntry;
 
     union FormatDataEntry
     {

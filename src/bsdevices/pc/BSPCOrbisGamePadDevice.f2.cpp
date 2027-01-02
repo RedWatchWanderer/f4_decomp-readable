@@ -3,6 +3,7 @@
 #include "types/ThumbstickDirectionHandler.h"
 #include "types/BSInputEventQueue.h"
 #include "enums/DIRECTION_VAL.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b33890  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:83
 namespace ns_BSPCOrbisGamepadDevice_Poll {
@@ -116,14 +117,8 @@ void BSPCOrbisGamepadDevice::SetVibration(float afBigMotor, float afSmallMotor)
 {
     afBigMotor *= 255.0f;
     afSmallMotor *= 255.0f;
-    if (afBigMotor > 255.0f)
-        afBigMotor = 255.0f;
-    else if (afBigMotor < 0.0f)
-        afBigMotor = 0.0f;
-    if (afSmallMotor > 255.0f)
-        afSmallMotor = 255.0f;
-    else if (afSmallMotor < 0.0f)
-        afSmallMotor = 0.0f;
+    BSClamp(afBigMotor, 0.0f, 255.0f);
+    BSClamp(afSmallMotor, 0.0f, 255.0f);
     Rumble param;
     param.largeMotor = (uint8_t)afBigMotor;
     param.smallMotor = (uint8_t)afSmallMotor;

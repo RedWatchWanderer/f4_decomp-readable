@@ -26,6 +26,8 @@
 #include "layout/BSParticleShaderCubeEmitter.h"
 #include "BSTArray.inl"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x14038e7e0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:31
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -308,32 +310,6 @@ public:
     const char* BSFixedString_QString() const;                            // the string (c_str)
 
     const char* pData;
-};
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
 };
 
 // src: symbol map (BSTArray<SETTING_VALUE>::SetSize)
@@ -901,39 +877,8 @@ void BSShaderData_dtor(BSShaderData* apThis)
 }   // namespace ns_BSShaderData_dtor
 
 // @f4 0x140390340  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSGeometry {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSGeometry>& NiPointer<BSGeometry>::operator=(BSGeometry*);
 
-struct RefCell42a {
-    BSGeometry* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, BSGeometry* apObject)
-{
-    BSGeometry* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1403903d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")

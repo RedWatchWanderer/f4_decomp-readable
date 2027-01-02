@@ -230,11 +230,7 @@ class NiTLargeArray {
 // src: modding community (Gamebryo pointer map layout)
 template <class Key, class Value>
 class NiTPointerMap {
-    struct Item {
-        Item* next;
-        Key key;
-        Value value;
-    };
+    struct Item;
 
     virtual ~NiTPointerMap();
 
@@ -1216,7 +1212,7 @@ public:
     virtual bool IsKeysEqual(K key1, K key2) const = 0;
     virtual void SetValue(NiTMapItem* pkItem, K key, V val) = 0;
     virtual void ClearValue(NiTMapItem* pkItem) = 0;
-    virtual void Reserved() {}
+    virtual void Reserved();
     virtual void DeleteItem(NiTMapItem* pkItem) = 0;
 
     void RemoveAll()
@@ -1303,7 +1299,7 @@ public:
     virtual void SetValue(NiTMapItem* pkItem, K key, V val) { pkItem->m_key = key; pkItem->m_val = val; }
     virtual void ClearValue(NiTMapItem*) {}
     NiTMapItem* NewItem() { return (NiTMapItem*)this->m_kAllocator.Allocate(); }
-    virtual void DeleteItem(NiTMapItem*) {}
+    virtual void DeleteItem(NiTMapItem*);
 };
 
 template <class Base, class V>
@@ -1342,7 +1338,7 @@ public:
             pkItem->m_key = pcKey;
         pkItem->m_val = val;
     }
-    virtual void ClearValue(NiTMapItem*) {}
+    virtual void ClearValue(NiTMapItem*);
 
     void SetAt(const char* pcKey, V val)
     {

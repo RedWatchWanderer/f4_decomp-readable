@@ -1,5 +1,6 @@
 // Functions of bscompanion/BSByteBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b0a7d0  bscompanion/BSByteBuffer.cpp:104
 // src: PC_PDB_2019 0x141b0a7d0
@@ -42,5 +43,5 @@ void BSByteBuffer::HandleExpansion(unsigned __int64 aRequiredSize)
     const float fCapacity = (float)uiCapacity;
     const unsigned __int64 uiGrowth = (unsigned __int64)Ceil(ExpansionFactor * fCapacity - fCapacity);
 
-    ExpandBy(uiNeeded > uiGrowth ? uiNeeded : uiGrowth);
+    ExpandBy(BSMAX(uiNeeded, uiGrowth));
 }

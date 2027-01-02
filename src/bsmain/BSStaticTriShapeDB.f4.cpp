@@ -20,6 +20,7 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "shared/BSSystemFile.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c815d0  bsmain/BSStaticTriShapeDB.cpp:126
 namespace ns_BSStaticTriShapeDB_DBTraits_Create {
@@ -1582,8 +1583,8 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
             {
                 if ((uiNewStart >= uiStart && uiNewStart <= uiEnd) || (uiNewEnd >= uiStart && uiNewEnd <= uiEnd) || (uiStart >= uiNewStart && uiStart <= uiNewEnd) || (uiEnd >= uiNewStart && uiEnd <= uiNewEnd))
                 {
-                    uiStart = uiNewStart < uiStart ? uiNewStart : uiStart;
-                    uiEnd = uiNewEnd > uiEnd ? uiNewEnd : uiEnd;
+                    uiStart = BSMIN(uiNewStart, uiStart);
+                    uiEnd = BSMAX(uiNewEnd, uiEnd);
                 }
                 else
                 {
@@ -1864,7 +1865,7 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
 
     MemoryManager::AutoScrapBuffer b(static_cast<uint64_t>(batchReadCount) * sizeof(FileRecord), 8);
     uint32_t remain = kHeader.uiCount;
-    uint32_t uiBatch = (remain < batchReadCount) ? remain : batchReadCount;
+    uint32_t uiBatch = BSMIN(remain, batchReadCount);
     while (remain != 0) {
         if (!amSourceFile.IsGood()) {
             break;
@@ -1989,11 +1990,7 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;   // the renderer
 
 namespace BSStaticTriShapeDB
 {
-    struct ShapeID
-    {
-        unsigned int FileID;
-        unsigned int Offset;
-    };
+    struct ShapeID;
 
     class Builder
     {
@@ -3506,10 +3503,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -3662,10 +3656,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

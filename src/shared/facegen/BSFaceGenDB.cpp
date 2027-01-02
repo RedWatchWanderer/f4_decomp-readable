@@ -1,6 +1,8 @@
 // Functions of shared/facegen/BSFaceGenDB in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <vector>
@@ -52,6 +54,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "BSTArray.inl"
+#include "NiPointer.h"
+#include "types/BSFaceGenMorphData.h"
+#include "BSTSmartPointer.h"
 
 namespace BSResource { struct ID; }
 
@@ -343,14 +348,7 @@ namespace BSFaceGenDB
 
         struct DBTraits
         {
-            struct ArgsType
-            {
-                BSFixedString WrinkleMapPath;
-                unsigned int uiBaseVertexCount;
-                bool bHair;
-                bool bOverrideBaseVertexCount;
-                bool bHasWrinkleData;
-            };
+            struct ArgsType;
         };
     }
 }
@@ -5544,12 +5542,6 @@ extern "C" void BSResource_Streamer_dtor_CoordData(void* self)
 namespace ns_BSResource_Streamer_dtor_TRI {
 extern "C" void BSFixedString_dtor(void* self);
 
-struct Element {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void BSResource_Streamer_dtor_TRI(uint8_t* self)
 {
     uint8_t* p = self + 0x11400;
@@ -5816,9 +5808,7 @@ void** BSTSmartPointer_operator_assign_BSFaceGenDB_FG_CoordData_BSFaceGenDB_2(BS
 
 // @f4 0x140670d10  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB {
-struct BSFaceGenDB_TRI_TriData {
-    uint32_t uiRefCount;
-};
+struct BSFaceGenDB_TRI_TriData : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSFaceGenDB_TRI_TriData {
     BSFaceGenDB_TRI_TriData* pPtr;
@@ -5832,9 +5822,7 @@ BSTSmartPointer_BSFaceGenDB_TRI_TriData* BSTSmartPointer_operator_assign_BSFaceG
     BSFaceGenDB_TRI_TriData* incoming = aRhs->pPtr;
     BSFaceGenDB_TRI_TriData* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSFaceGenDB_TRI_TriData>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSFaceGenDB_TRI_TriData_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);
@@ -5871,39 +5859,8 @@ void** BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2(voi
 }   // namespace ns_BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2
 
 // @f4 0x140670e00  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSFaceGenMorphData {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSFaceGenMorphData>& NiPointer<BSFaceGenMorphData>::operator=(BSFaceGenMorphData*);
 
-struct RefCell42a {
-    BSFaceGenMorphData* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, BSFaceGenMorphData* apObject)
-{
-    BSFaceGenMorphData* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140670e40  bsresource/BSResourceEntryDB.h:353
 namespace ns_BSResource_RHandleType_operator_assign_CoordData {
@@ -9371,10 +9328,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t uiState;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t uiKey;

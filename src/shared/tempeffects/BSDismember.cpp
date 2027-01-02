@@ -118,6 +118,7 @@
 #include "shared/BSTTuple.h"
 #include "enums/BGSBodyPartDefs.h"
 #include "BSTObjectArena.h"
+#include "types/BSShaderTextureSet.h"
 
 // @f4 0x1402acc00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDismember_lambda_3917b636_operator_call {
@@ -4564,15 +4565,13 @@ public:
     NiPointer() : m_pObject(nullptr) {}
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -9860,103 +9859,21 @@ extern "C" TargetStruct* BSTPoint3Base_float_operator_assign(TargetStruct* dest,
 }   // namespace ns_BSTPoint3Base_float_operator_assign
 
 // @f4 0x1402bd150  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSShaderTextureSet_operator_assign_BSDismember(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSShaderTextureSet>& NiPointer<BSShaderTextureSet>::operator=(const NiPointer<BSShaderTextureSet>&);
+
 
 // @f4 0x1402bd190  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_BSSubIndexTriShape_operator_assign_BSDismember {
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
+template NiPointer<BSSubIndexTriShape>& NiPointer<BSSubIndexTriShape>::operator=(const NiPointer<BSSubIndexTriShape>&);
 
-    volatile long m_uiRefCount;
-};
-
-struct NiPointer_BSSubIndexTriShape {
-    NiRefObject* m_pObject;
-
-    NiPointer_BSSubIndexTriShape& NiPointer_BSSubIndexTriShape_operator_assign_BSDismember(const NiPointer_BSSubIndexTriShape& source);
-};
-
-NiPointer_BSSubIndexTriShape& NiPointer_BSSubIndexTriShape::NiPointer_BSSubIndexTriShape_operator_assign_BSDismember(const NiPointer_BSSubIndexTriShape& arPtr)
-{
-    NiRefObject* replacement = arPtr.m_pObject;
-    NiRefObject* ptmp = m_pObject;
-    if (ptmp != replacement) {
-        if (replacement)
-            _InterlockedIncrement(&replacement->m_uiRefCount);
-        m_pObject = replacement;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-            ptmp->DeleteThis();
-    }
-    return *this;
-}
-}   // namespace ns_NiPointer_BSSubIndexTriShape_operator_assign_BSDismember
 
 // @f4 0x1402bd1d0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSSubIndexTriShape>& NiPointer<BSSubIndexTriShape>::operator=(BSSubIndexTriShape*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1402bd210  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_bhkNPCollisionObject_operator_assign_BSDismember(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<bhkNPCollisionObject>&
+    NiPointer<bhkNPCollisionObject>::operator=(const NiPointer<bhkNPCollisionObject>&);
+
 
 // @f4 0x1402bd270  shared/tempeffects/BSDismember.cpp:202
 namespace ns_BSDismember_BoneMapEntry_operator_assign {

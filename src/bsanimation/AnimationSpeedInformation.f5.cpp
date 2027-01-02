@@ -3,6 +3,7 @@
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include <math.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x1416ec0b0  bsanimation/AnimationSpeedInformation.cpp:175
 namespace AnimationSpeedInformationTypes {
@@ -123,10 +124,7 @@ bool ComputeSpeedForDirection(const HeapDirections &arDirectionAC, float afDirec
       found = true;
     }
   } else if (arDirectionAC.size) {
-    if (afDirectionC > 3.1415927f)
-      afDirectionC = fmodf(afDirectionC - -3.1415927f, 6.2831855f) - 3.1415927f;
-    else if (afDirectionC < -3.1415927f)
-      afDirectionC = fmodf(afDirectionC - -3.1415927f, 6.2831855f) + 3.1415927f;
+    BSWrap(afDirectionC, -3.1415927f, 3.1415927f);
     SortedDirections directionA(arDirectionAC);
     Entry *buffer = static_cast<Entry *>(directionA.data);
     const float period = TWOPI_AnimationSpeedInformation;

@@ -64,7 +64,7 @@ void* getVtablehclPlaneShape()
 // src: RTTI — the executable's vtable symbol ??_7hclPlaneShape@@6B@
 class hclPlaneShape {
 public:
-    virtual void update() {}
+    virtual void update();
     uint64_t field8;
     uint32_t m_type_m_storage;
 

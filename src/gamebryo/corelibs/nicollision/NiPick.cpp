@@ -192,12 +192,7 @@ public:
         WORLD_COORDINATES
     };
 
-    class Record
-    {
-    public:
-        ~Record();
-        static void operator delete(void* pvMem);
-    };
+    class Record;
 
     class Results
     {

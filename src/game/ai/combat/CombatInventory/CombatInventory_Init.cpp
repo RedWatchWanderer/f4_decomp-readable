@@ -12,14 +12,6 @@
 class SpellItem;
 class TESRace;
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop,
-        Continue
-    };
-}
 
 // The lock routines (BSReadWriteLock members, called by address).
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);   // LockForWrite

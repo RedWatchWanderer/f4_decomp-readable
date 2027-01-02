@@ -27,6 +27,7 @@
 #include "types/BSFixedStringCS.h"
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1405583c0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -272,15 +273,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class TESFullName
 {
@@ -914,8 +906,8 @@ void TESShout::Rumble(VariationID aeVariation)
         break;
     }
 
-    fbigMotorFrequency = (fbigMotorFrequency > 1.0f) ? 1.0f : ((0.0f <= fbigMotorFrequency) ? fbigMotorFrequency : 0.0f);
-    fsmallMotorFrequency = (fsmallMotorFrequency > 1.0f) ? 1.0f : ((0.0f <= fsmallMotorFrequency) ? fsmallMotorFrequency : 0.0f);
+    BSClamp(fbigMotorFrequency, 0.0f, 1.0f);
+    BSClamp(fsmallMotorFrequency, 0.0f, 1.0f);
 
     if (fbigMotorFrequency > 0.0f && fbigMotorDuration > 0.0f)
         Rumble::AddDiscreteRumble(Rumble::BIG_MOTOR, fbigMotorFrequency, fbigMotorDuration);

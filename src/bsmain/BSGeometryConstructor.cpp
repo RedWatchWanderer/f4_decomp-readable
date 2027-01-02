@@ -291,12 +291,7 @@ extern "C" void* BSCapsuleConstructor_vftable;
 extern "C" void BSGeometryConstructor_AddWireShape(void* self, void* desc, void* a, void* b, void* c);
 extern "C" void BSShapeConstructor_dtor(void* self);
 
-struct BSCapsuleConstructor {
-    void* vtable;
-    float fRadius;
-    float fHeight;
-    uint32_t uiSlices;
-};
+class BSCapsuleConstructor;
 
 extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self, float afRadius, float afHeight, void* arCenter, void* arColor, void* arOrientation, void* p4)
 {
@@ -435,7 +430,7 @@ struct NiPoint3 {
 class BSArrowConstructor : public BSShapeConstructor {
 public:
     BSArrowConstructor(float w, const NiPoint3& d) : Vector(d) { fSize = w; }
-    virtual void CreateTriangleData() {}
+    virtual void CreateTriangleData();
     float fSize;
     NiPoint3 Vector;
 };

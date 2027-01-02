@@ -1,3 +1,4 @@
+#define _VARIADIC_MAX 10
 // Functions of bsplatform/BSCreationClubManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NewOverloads.h"
@@ -762,72 +763,34 @@ void std_Func_impl_Do_call_lambda_fe01bf3e(Object* object, const uint32_t& _V0, 
 }   // namespace ns_std_Func_impl_Do_call_lambda_fe01bf3e
 
 // @f4 0x1425d7ca0  VC/functional:516
-namespace ns_std_Func_class_Empty_uint {
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_uint();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_uint()
-{
-    return _Impl == 0;
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Empty_uint
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x1425d7cb0  VC/functional:516
-namespace ns_std_Func_class_Empty_BSTArray_BSCreation {
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_BSTArray_BSCreation();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_BSTArray_BSCreation()
-{
-    return _Impl == 0;
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_Empty_BSTArray_BSCreation
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x1425d7cc0  VC/functional:516
-namespace ns_std_Func_class_Empty_BSPlatform_BSCreation {
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_BSPlatform_BSCreation();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_BSPlatform_BSCreation()
-{
-    return _Impl == 0;
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_Empty_BSPlatform_BSCreation
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSCreation const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x1425d7cd0  VC/functional:516
-namespace ns_std_Func_class_Empty_int {
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_int();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_int()
-{
-    return _Impl == 0;
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Empty_int
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x1425d7ce0  VC/xrefwrap:326
 namespace ns_std_Callable_base_lambda_0334f482_0_Get_BSCreationClubManager {

@@ -4,6 +4,31 @@
 #include "NewOverloads.h"
 #include "shared/NiColorA.h"
 #include "types/NiCloningProcess.h"
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 
 // @f4 0x1428c6b10  bsshader/BSPSysSimpleColorModifier.cpp:260
 extern char MemoryManager_Instance_cbuffer[];

@@ -2026,10 +2026,7 @@ uint32_t PackageCheckFunctor::ActorEquipManager_lambda_5a997000_operator_call(BG
 
 // @f4 0x140e1e210  game/ai/ActorEquipManager.cpp:733
 namespace ns_ActorEquipManager_lambda_910ab8cb_operator_call {
-struct Target
-{
-    void* data;
-};
+struct Target;
 
 struct EquippedItem
 {
@@ -3190,8 +3187,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.spStackData)
                 rItem.spStackData->uiCount = uiCount < 1 ? 1 : uiCount;
             eResult = rFunctor(rScratchItem);
@@ -3223,9 +3220,7 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_
 
 // @f4 0x140e1fc90  shared/misc/BGSInventoryEquipSlots.h:80
 namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
-struct BGSEquipSlot {
-    void* unk00;
-};
+class BGSEquipSlot;
 
 struct Context_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
     void* __this;

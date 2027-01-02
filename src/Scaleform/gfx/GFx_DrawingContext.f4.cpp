@@ -141,9 +141,6 @@ typedef long                SInt32;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -252,7 +249,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static MemoryHeap*  __stdcall GetHeapByAddress(const void* p)  { return Scaleform_Memory_pGlobalHeap->GetAllocHeap(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -571,9 +568,7 @@ class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy>
 };
 }
 namespace Scaleform {
-class String
-{
-};
+class String;
 }
 namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
@@ -634,9 +629,7 @@ namespace Scaleform { namespace Render {
     };
 }}
 namespace Scaleform { namespace GFx {
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -1172,7 +1165,7 @@ class Memory
 public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -1387,11 +1380,6 @@ class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy>
 };
 }
 namespace Scaleform {
-class String
-{
-};
-}
-namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
          class Allocator = AllocatorGH<C>,
@@ -1456,9 +1444,6 @@ class Entry
 class EntryData
 {
 };
-struct EntryPageBase : public ListNode<EntryPageBase>
-{
-};
 class Context
 {
 public:
@@ -1500,11 +1485,6 @@ struct ImageFillMode
 }}
 namespace Scaleform { namespace Render {
 class GradientData : public RefCountBase<GradientData, StatGroup_GFxMovieData+1>
-{
-};
-}}
-namespace Scaleform { namespace Render {
-class StateData
 {
 };
 }}
@@ -1844,9 +1824,6 @@ typedef UInt8               UByte;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -1946,7 +1923,7 @@ class Memory
 public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -1969,9 +1946,6 @@ class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -2164,11 +2138,6 @@ class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy>
 public:
     typedef ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy> >     BaseType;
     ArrayDH(MemoryHeap* heap) : BaseType(heap) {}
-};
-}
-namespace Scaleform {
-class String
-{
 };
 }
 namespace Scaleform {

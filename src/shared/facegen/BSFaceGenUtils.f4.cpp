@@ -2559,20 +2559,6 @@ public:
     char pad00[0x28];
 };
 
-class TESModel {
-public:
-    virtual ~TESModel();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual const char* GetModel() const;
-
-    char pad08[0x28];
-};
-
 class TESModelTri : public TESModel {
 };
 
@@ -2731,12 +2717,6 @@ public:
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
 };
-
-
-struct NiPoint4 {
-    float x, y, z, w;
-};
-
 
 
 class NiTransform {
@@ -3548,12 +3528,7 @@ struct TransformMinMax;
 
 struct BoneTransformMap
 {
-    struct Entry
-    {
-        BSFixedString name;
-        TransformMinMax* transform;
-        Entry* next;
-    };
+    struct Entry;
 
     unsigned int hashState;
     unsigned int capacity;

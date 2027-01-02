@@ -37,6 +37,7 @@
 #include "shared/NiBinaryStream.h"
 #include "BSTArray.inl"
 #include "types/NiStream.h"
+#include "types/NiGeometry.h"
 
 // @f4 0x141c588d0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:591
 namespace ns_NiPSysMeshEmitter_CreateClone {
@@ -906,7 +907,7 @@ template <class T, class Alloc>
 class NiTArray {
 public:
     NiTArray(uint16_t count, uint16_t growBy);
-    virtual void Unk00() {}
+    virtual void Unk00();
     T* m_pBase;
     uint16_t m_uiSize;
     uint32_t m_uiAllocated;
@@ -1052,21 +1053,8 @@ void NiPSysMeshEmitter_operator_delete(void* ptr)
 }   // namespace ns_NiPSysMeshEmitter_operator_delete
 
 // @f4 0x141c5b410  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiGeometry>& NiPointer<NiGeometry>::operator=(const NiPointer<NiGeometry>&);
+
 
 // @f4 0x141c5b4a0
 namespace ns_NiPointer_BSTriShape_vector_deleting_dtor {
@@ -1130,11 +1118,7 @@ void* DestroyBSTriShapePointers(NiPointer<BSTriShape>* self, unsigned int flags)
 namespace ns_NiPointer_NiGeometry_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {

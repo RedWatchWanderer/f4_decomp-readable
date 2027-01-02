@@ -55,6 +55,10 @@
 #include "types/BGSAction.h"
 #include "TESObjectREFR.h"
 #include "BSTObjectArena.h"
+#include "types/AnimationFileManagerSingleton.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSRagdollContactListenerModifierInterface.h"
+#include "types/BShkbAnimationGraph.h"
 
 // @f4 0x140f90350  game/ai/animation/BGSAnimationSystemUtils.cpp:192
 namespace ns_BGSAnimationSystemUtils_InitSDM {
@@ -183,18 +187,6 @@ public:
     ~AnimationGraph();   // 0x140f8c390
 };
 
-// src: PC_PDB_2019 (class name)
-class BSRagdollContactListenerModifierInterface {
-public:
-    static void KillSDM();   // 0x140f9bd00
-};
-
-// src: PC_PDB_2019 (class name)
-class AnimationFileManagerSingleton {
-public:
-    static void KillSDM();   // 0x1416a6660
-};
-
 // A polymorphic animation-system singleton whose class is not known yet.
 class UnkAnimationSingleton {
 public:
@@ -275,29 +267,16 @@ void KillSDM()
 
 // @f4 0x140f90690  game/ai/animation/BGSAnimationSystemUtils.cpp:242
 namespace ns_BGSAnimationSystemUtils_SaveActiveDynamicIdlesForActor {
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString();
-  ~BSFixedString();
-  const char *QString() const;
-};
-class ScrapHeap;
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>
     FilenameArena;
 
-class BSAnimationGraphManager {
-public:
-  virtual ~BSAnimationGraphManager();
-  volatile long uiRefCount;
-};
 template <class T> class BSTSmartPointer {
 public:
   T *pPtr;
   BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
     T *pOld = pPtr;
-    if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
+    if (pOld && _InterlockedDecrement((long*)&pOld->uiRefCount) == 0)
       delete pOld;
   }
 };
@@ -1695,14 +1674,6 @@ class PlayerCharacter : public Actor {};
 
 extern PlayerCharacter* pPlayer;
 
-class BGSKeyword {
-public:
-    enum KeywordType {
-        AnimArchetype = 7,
-        AnimFlavor = 13
-    };
-};
-
 class TESIdleForm {
 public:
     uint64_t headerPadding[11];
@@ -2440,12 +2411,6 @@ struct TESRace {
     uint64_t SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-};
-
-struct BGSBehaviorRootData {
-    uint64_t IdleManagerRootToUse;
-    uint64_t BehaviorRootFilename;
-    SubgraphIdentifier Identifier;
 };
 
 enum ForEachResult {
@@ -3550,8 +3515,6 @@ template ResponseDictionary::BSTObjectDictionary();
 // @f4 0x140f97cc0  game/ai/animation/BGSAnimationSystemUtils.cpp:488
 namespace ns_SubBehaviorLoadingFunctor_operator_call {
 struct SubgraphIdentifier;
-class ScrapHeap;
-class BShkbAnimationGraph;
 
 namespace BSStringPool {
     class Entry;
@@ -3572,7 +3535,8 @@ enum IO_TASK_PRIORITY {
 };
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(struct SubgraphIdentifier* aIdentifier);   // SubgraphIdentifier::SubgraphIdentifier
-void SubgraphHandle_ctor_BSSubGraphDataTypes(struct SubgraphHandle* aHandle);           // SubgraphHandle::SubgraphHandle
+struct SubgraphHandle;
+void SubgraphHandle_ctor_BSSubGraphDataTypes(SubgraphHandle* aHandle);           // SubgraphHandle::SubgraphHandle
 
 struct SubgraphIdentifier
 {
@@ -3654,12 +3618,6 @@ public:
     uint8_t unknown018[0x8];
 };
 
-class TESRace : public TESForm
-{
-public:
-    uint8_t unknown020[0x6d8 - 0x20];
-};
-
 class TESObjectREFRInterveningBases
 {
 public:
@@ -3697,15 +3655,6 @@ public:
     bool InitializeSubGraph(BShkbAnimationGraph& aAnimGraph, const BSFixedString& aGraphName, const BSFixedStringArena& aAnimationPathA, const BSFixedStringArena& aDynamicAnimationsA, const IO_TASK_PRIORITY& aPriority, SubgraphHandle& aHandle);
 };
 
-class BShkbAnimationGraphSwapData;
-
-class BShkbAnimationGraph
-{
-public:
-    uint8_t unknown000[0x3a0];
-    BShkbAnimationGraphSwapData* pSwapData;
-    uint8_t unknown03a8[0x3d0 - 0x3a8];
-};
 
 namespace InteractionUtils {
     bool GatherPreloadAnimations(const TESRace& aRace, const TESObjectREFR& aActor, const SubgraphIdentifier& aIdentifier, SEX aSex, bool aThird, BSFixedStringArena& aDynamicAnimationsA);

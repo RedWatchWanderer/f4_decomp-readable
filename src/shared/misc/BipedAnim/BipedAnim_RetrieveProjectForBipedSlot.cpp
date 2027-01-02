@@ -174,12 +174,7 @@ class TESObject : public TESForm
 {
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char unknown020[0x48];
-};
+class TESBoundObject;
 // src: PDB 1.10.155 (bases, virtual slots 74 to 140 with their parameters (overload pairs in descending slot order),
 // GetObjectReference, the member it reads; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -277,7 +272,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<TESObjectREFR*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle = 0;
                 spSmartPointerOut = 0;
@@ -332,10 +327,6 @@ namespace BSModelDB
     {
         typedef NiPointer<NiNode> DataType;
 
-        struct ArgsType
-        {
-            unsigned char unknown000[0xc];
-        };
     };
 }
 

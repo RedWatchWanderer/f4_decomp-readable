@@ -744,12 +744,20 @@ extern "C" uint64_t      autoRegBGSProcedurePatrol;
 extern "C" uint32_t      S17_BGSProcedurePatrol;
 extern "C" void          atexit_BGSProcedurePatrol_InitSDM_autoRegBGSProcedurePatrol();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -2009,10 +2017,7 @@ int BGSProcedurePatrol_lambda_e1aab458_operator_call(TypeMatcher* matcher, Form*
 namespace ns_BSTArray_ConstructItems_BSPathingLocation_BSScrapArrayAllocator {
 void BSPathingLocation_ctor_2(void* item, void* context);
 
-struct Item
-{
-    uint8_t unk00[0x30];
-};
+struct Item;
 
 struct BSTArray_BSPathingLocation_BSScrapArrayAllocator
 {

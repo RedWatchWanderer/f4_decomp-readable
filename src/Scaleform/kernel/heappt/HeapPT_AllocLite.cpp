@@ -169,9 +169,7 @@ template<class T, class Accessor> class RadixTreeMulti
 }
 namespace Scaleform {
 namespace HeapPT {
-struct TreeSeg
-{
-};
+struct TreeSeg;
 struct DualTNode : ListNode<DualTNode>
 {
     DualTNode* Parent;
@@ -195,9 +193,6 @@ class AllocLite
 {
     typedef DualTNode FreeNode;
 public:
-    struct SizeAccessor
-    {
-    };
 public:
     void* Alloc(UPInt size, UPInt alignSize, TreeSeg** allocSeg);
 private:
@@ -445,12 +440,6 @@ namespace Scaleform
         class AllocLite
         {
         public:
-            // Orders the address tree by the node address itself.
-            struct AddrAccessor
-            {
-                static UPInt GetKey(const DualTNode* n) { return UPInt(n); }
-                static const DualTNode* GetChild(const DualTNode* n, UPInt i) { return n->AddrChild[i]; }
-            };
 
             // Orders the size tree by the free block size.
             struct SizeAccessor
@@ -627,18 +616,7 @@ namespace Scaleform
     {
         struct HdrPage;
 
-        // src: PDB 1.10.155 (members and layout)
-        struct TreeSeg
-        {
-            TreeSeg* AddrParent;
-            TreeSeg* AddrChild[2];
-            HdrPage* Headers;
-            unsigned char* Buffer;
-            unsigned __int64 Size;
-            unsigned __int64 UseCount;
-            unsigned long AlignShift;
-            unsigned long HeadBytes;
-        };
+        struct TreeSeg;
 
         struct DualTNode;
     }
@@ -843,14 +821,6 @@ namespace Scaleform
                 static void ClearLinks(DualTNode* n) { n->AddrParent = n->AddrChild[0] = n->AddrChild[1] = 0; }
             };
 
-            // Orders the size tree by the free block size.
-            struct SizeAccessor
-            {
-                static UPInt GetKey(const DualTNode* n) { return n->Size; }
-                static DualTNode** GetChildPtr(DualTNode* n, UPInt i) { return &n->Child[i]; }
-                static void SetParent(DualTNode* n, DualTNode* p) { n->Parent = p; }
-                static void ClearLinks(DualTNode* n) { n->Parent = n->Child[0] = n->Child[1] = 0; }
-            };
         };
     }
 
@@ -920,14 +890,6 @@ namespace Scaleform
         class AllocLite
         {
         public:
-            // Orders the address tree by the node address itself.
-            struct AddrAccessor
-            {
-                static UPInt GetKey(const DualTNode* n) { return UPInt(n); }
-                static DualTNode** GetChildPtr(DualTNode* n, UPInt i) { return &n->AddrChild[i]; }
-                static void SetParent(DualTNode* n, DualTNode* p) { n->AddrParent = p; }
-                static void ClearLinks(DualTNode* n) { n->AddrParent = n->AddrChild[0] = n->AddrChild[1] = 0; }
-            };
 
             // Orders the size tree by the free block size.
             struct SizeAccessor
@@ -1344,14 +1306,6 @@ namespace Scaleform
         class AllocLite
         {
         public:
-            // Orders the address tree by the node address itself.
-            struct AddrAccessor
-            {
-                static UPInt GetKey(const DualTNode* n) { return UPInt(n); }
-                static DualTNode** GetChildPtr(DualTNode* n, UPInt i) { return &n->AddrChild[i]; }
-                static void SetParent(DualTNode* n, DualTNode* p) { n->AddrParent = p; }
-                static void ClearLinks(DualTNode* n) { n->AddrParent = n->AddrChild[0] = n->AddrChild[1] = 0; }
-            };
 
             // Orders the size tree by the free block size.
             struct SizeAccessor
@@ -1638,7 +1592,6 @@ namespace HeapPT {
 class AllocLite
 {
 public:
-    struct SizeAccessor {};
     struct AddrAccessor {};
 
     bool TrimAt(TreeSeg* seg, unsigned char* ptrAt);

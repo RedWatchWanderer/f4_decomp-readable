@@ -230,9 +230,7 @@ public:
 
 
 
-class TESBoundObject : public TESForm
-{
-};
+class TESBoundObject;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1334,17 +1332,6 @@ struct InventoryReadLockPolicy {
 class BGSChangeFlags {
 public:
     uint32_t uiFlags; // 0x00
-};
-
-class BGSLoadGameBuffer {
-public:
-    void* pVftable;      // 0x00
-    void* pBuffer;       // 0x08
-    uint64_t Buffer_pScrapHeap;      // 0x10
-    uint32_t uiSize;     // 0x18
-    uint32_t unk1C;      // 0x1C
-    uint32_t iBufferSize;      // 0x20
-    uint32_t uiPosition; // 0x24
 };
 
 class BGSLoadFormData {

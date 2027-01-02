@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <vector>
+#include <memory>
 
 // @f4 0x14149e270  jsoncpp/src/lib_json/jsoncpp.cpp:1915
 uint64_t Json_OurReader_readToken(uint64_t, uint64_t);
@@ -119,36 +120,7 @@ Json::Value Json::Value::Json_Value_removeMember_jsoncpp(const char* key) {
 }   // namespace ns_Json_Value_removeMember_jsoncpp
 
 // @f4 0x14149e880  VC/xstring:1761
-extern "C" bool std_basic_string_char_std_char_traits_char_std_allocator_char_Grow(void* self, uint64_t index, uint8_t flag);
-
-struct std_basic_string_char_std_char_traits_char_std_allocator_char_reserve_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t length;
-    uint64_t _Myres;
-};
-
-extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_reserve(std_basic_string_char_std_char_traits_char_std_allocator_char_reserve_Struct* self, uint64_t index)
-{
-    uint64_t length = self->length;
-    if (length > index) {
-        return;
-    }
-    if (self->_Myres == index) {
-        return;
-    }
-    if (!std_basic_string_char_std_char_traits_char_std_allocator_char_Grow(self, index, 1)) {
-        return;
-    }
-    self->length = length;
-    uint8_t* data;
-    if (self->_Myres < 0x10) {
-        data = reinterpret_cast<uint8_t*>(self);
-    } else {
-        data = *reinterpret_cast<uint8_t**>(self);
-    }
-    data[length] = 0;
-}
+template void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::reserve(unsigned __int64);
 
 // @f4 0x14149e8d0  VC/vector:956
 namespace ns_std_vector_reserve_basic_string {
@@ -413,14 +385,7 @@ namespace Json
 
         typedef std::map<CZString, Value> ObjectValues;
 
-        class CommentInfo
-        {
-        public:
-            CommentInfo();
-            ~CommentInfo();
-
-            char* comment_;
-        };
+        struct CommentInfo;
 
         Value(ValueType type = nullValue)
         {

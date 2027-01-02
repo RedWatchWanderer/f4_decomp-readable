@@ -502,13 +502,6 @@ namespace hkcdGsk {
 	struct Cache;
 }
 struct hknpStreamContactJacobian;
-namespace hkcdGsk {
-	struct Cache
-	{
-		unsigned char m_vertexIds[4];
-		unsigned char m_dimAb;
-	};
-}
 struct hknpStreamContactJacobian
 {
 	unsigned char m_type;
@@ -532,12 +525,7 @@ struct hknpStreamContactJacobian
 };
 struct hknpStreamContactSolverTypes
 {
-	struct JacModHdr
-	{
-		unsigned int m_bodyFlags;
-		unsigned char m_modTypes;
-		unsigned char m_pad1[11];
-	};
+	struct JacModHdr;
 	struct JacModSurfaceVel
 	{
 		hkVector4f m_deltaRhs;
@@ -2392,9 +2380,6 @@ struct hknpSolverStep {
   __forceinline unsigned int isLastIteration() const { return (unsigned int)(m_flags & 2); }
 };
 
-// src: PC_PDB_2019
-struct hknpBodyIdBaseDiscriminant {};
-
 // src: PC_PDB_2019 hkcdGsk::Cache
 namespace hkcdGsk {
 struct Cache {
@@ -2546,9 +2531,7 @@ public:
   int m_totalBytes, m_maxNumPoints;
 };
 class hknpSolverStepInfo;
-struct hknpIdxRange {
-  int m_start, m_numElements;
-};
+struct hknpIdxRange;
 
 // src: PDB 1.10.155 (0x1419996f0), hknpCollisionFlags
 struct hknpCollisionFlags : public hkFlags<void, int> {
@@ -3817,14 +3800,7 @@ struct BuildConfig {
     const hknpModifierManager* m_modManager;
     const hknpSimulationThreadContext* m_tc;
 };
-struct BuildState {
-    struct MergeFriction {
-        bool m_enable;
-        int m_numSamples;
-        float m_sumImpulses;
-        hkVector4f m_applNormal, m_applPoint, m_M2;
-    } m_mergeFrict;
-};
+struct BuildState;
 struct ConstraintState {
     hkVector4f m_invInertiaA, m_invInertiaB;
     hkVector4f* m_integratedFrictionRhs;
@@ -6458,15 +6434,6 @@ public:
 
 namespace StreamContactSolver
 {
-    struct JacAngular
-    {
-        hkVector4f m_angular[2];
-
-        inline void setEffMass(hkSimdFloat32Parameter effMass)
-        {
-            m_angular[0].setW(effMass);
-        }
-    };
 
     template <int N, typename T>
     __forceinline void buildPairEffMass(
@@ -6585,15 +6552,6 @@ public:
 
 namespace StreamContactSolver
 {
-    struct JacAngular
-    {
-        hkVector4f m_angular[2];
-
-        inline void setEffMass(hkSimdFloat32Parameter effMass)
-        {
-            m_angular[0].setW(effMass);
-        }
-    };
 
     template <int N, typename T>
     __forceinline void buildPairEffMass(
@@ -7000,10 +6958,6 @@ struct hknpSolverStep
 
 	__forceinline unsigned int isLastIteration() const { return (unsigned int)(m_flags & 2); }
 };
-
-// src: PC_PDB_2019
-struct hknpBodyIdBaseDiscriminant {};
-
 
 // src: PC_PDB_2019
 struct hknpStreamContactJacobian
@@ -7683,10 +7637,6 @@ struct hknpSolverStep
 
 	__forceinline unsigned int isLastIteration() const { return (unsigned int)(m_flags & 2); }
 };
-
-// src: PC_PDB_2019
-struct hknpBodyIdBaseDiscriminant {};
-
 
 // src: PC_PDB_2019
 struct hknpStreamContactJacobian
@@ -10486,19 +10436,7 @@ namespace StreamContactSolver
         void update(const hkSimdFloat32& dv) { maxDv.setMax(maxDv, dv); }
     };
 
-    struct Stats
-    {
-        int iter;
-        unsigned int id;
-        unsigned int solveJacCallCount;
-        unsigned int manifoldCount;
-        unsigned int contactPointCount;
-        unsigned int contactPairPointCount;
-        unsigned int solveSingleNoEarlyOutCount;
-        unsigned int contiguousManifoldCount;
-        unsigned int staticManifoldCount;
-        unsigned int staticContactPointCount;
-    };
+    struct Stats;
 
     template <int FIRST_MODE, int BODY_A_ONLY, int NORMAL_MODE, int CLIP_ABOVE, int UPDATE_CONVERGE>
     void solveContactNormalsConverge(hknpCsUint8Reader& reader, const hknpStreamContactJacobian* header, VelocityAccumulator& accum, ImpulseClipper& clipper, SolveStateHdr* state, ConvergeState& converge, Stats& stats);
@@ -10970,20 +10908,7 @@ namespace StreamContactSolver
         void update(const hkSimdFloat32& dv) { maxDv.setMax(maxDv, dv); }
     };
 
-    // src: PDB 1.10.155 (class and members)
-    struct Stats
-    {
-        int iter;
-        unsigned int id;
-        unsigned int solveJacCallCount;
-        unsigned int manifoldCount;
-        unsigned int contactPointCount;
-        unsigned int contactPairPointCount;
-        unsigned int solveSingleNoEarlyOutCount;
-        unsigned int contiguousManifoldCount;
-        unsigned int staticManifoldCount;
-        unsigned int staticContactPointCount;
-    };
+    struct Stats;
 
     // src: PDB 1.10.155
     template <int SINGLE_BODY>
@@ -11112,12 +11037,7 @@ namespace StreamContactSolver
 namespace ns_StreamContactSolver_solveNormals_0_1_1_0_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpCsUint8Reader
-{
-    uint64_t m_currentBlock;
-    uint64_t m_currentByteLocation;
-    uint64_t m10;
-};
+class hknpCsUint8Reader;
 
 struct hknpStreamContactJacobian
 {
@@ -11371,11 +11291,7 @@ namespace StreamContactSolver
         void update(const hkSimdFloat32& dv) { maxDv.setMax(maxDv, dv); }
     };
 
-    struct Stats
-    {
-        int iter;
-        unsigned int id;
-    };
+    struct Stats;
 
     template <int SINGLE_BODY>
     inline hkSimdFloat32 calcNormalVelDiff(const hkVector4f& normal, const JacAngular* aj, const hkVector4f& linVelA, const hkVector4f& angVelA, const hkVector4f& linVelB, const hkVector4f& angVelB)
@@ -11614,11 +11530,7 @@ namespace StreamContactSolver
         void update(const hkSimdFloat32& dv) { maxDv.setMax(maxDv, dv); }
     };
 
-    struct Stats
-    {
-        int iter;
-        unsigned int id;
-    };
+    struct Stats;
 
     template <int SINGLE_BODY>
     inline hkSimdFloat32 calcNormalVelDiff(const hkVector4f& normal, const JacAngular* aj, const hkVector4f& linVelA, const hkVector4f& angVelA, const hkVector4f& linVelB, const hkVector4f& angVelB)
@@ -11893,11 +11805,7 @@ namespace StreamContactSolver
         void update(const hkSimdFloat32& dv) { maxDv.setMax(maxDv, dv); }
     };
 
-    struct Stats
-    {
-        int iter;
-        unsigned int id;
-    };
+    struct Stats;
 
     template <int SINGLE_BODY>
     inline hkSimdFloat32 calcNormalVelDiff(const hkVector4f& normal, const JacAngular* aj, const hkVector4f& linVelA, const hkVector4f& angVelA, const hkVector4f& linVelB, const hkVector4f& angVelB)
@@ -12146,20 +12054,7 @@ namespace StreamContactSolver
         void update(const hkSimdFloat32& dv) { maxDv.setMax(maxDv, dv); }
     };
 
-    // src: PDB 1.10.155 (class and members)
-    struct Stats
-    {
-        int iter;
-        unsigned int id;
-        unsigned int solveJacCallCount;
-        unsigned int manifoldCount;
-        unsigned int contactPointCount;
-        unsigned int contactPairPointCount;
-        unsigned int solveSingleNoEarlyOutCount;
-        unsigned int contiguousManifoldCount;
-        unsigned int staticManifoldCount;
-        unsigned int staticContactPointCount;
-    };
+    struct Stats;
 
     // src: PDB 1.10.155
     template <int SINGLE_BODY>
@@ -12428,11 +12323,7 @@ namespace StreamContactSolver
         void update(const hkSimdFloat32& dv) { maxDv.setMax(maxDv, dv); }
     };
 
-    struct Stats
-    {
-        int iter;
-        unsigned int id;
-    };
+    struct Stats;
 
     template <int SINGLE_BODY>
     inline hkSimdFloat32 calcNormalVelDiff(const hkVector4f& normal, const JacAngular* aj, const hkVector4f& linVelA, const hkVector4f& angVelA, const hkVector4f& linVelB, const hkVector4f& angVelB)

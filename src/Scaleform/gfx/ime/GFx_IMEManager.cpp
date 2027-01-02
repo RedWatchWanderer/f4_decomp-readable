@@ -827,7 +827,7 @@ namespace ns_Scaleform_Hash_Add_Movie {
 // Scaleform::Hash<...>::Add(const C& key, const U& value), key size 8
 // src: PC_PDB_2019 0x1422e2d00
 struct Key { char bytes[8]; };
-struct Value { void* pObject; };
+struct Value;
 
 // HashNode<C, U, HashF>::NodeRef
 struct Scaleform_HashNode_NodeRef

@@ -798,7 +798,7 @@ bool Cmd_RemoveAllItems_Execute(const SCRIPT_PARAMETER* apParameters, const char
     if (iownership)
         bowner = 1;
     if (apRefObject) {
-        apRefObject->RemoveAllItems(pMoveToContainer, bowner != 0);
+        apRefObject->RemoveAllItems(pMoveToContainer, bowner ? IRR_STEALING : IRR_NONE);
         pPlayer->CheckForQuestTargetUpdate(apRefObject);
     }
     return true;
@@ -4829,12 +4829,6 @@ public:
     uint8_t cFormType;                 // 1a
 };
 
-// stand-in: CombatController (what runs an actor's combat)
-struct CombatController {
-    uint8_t pad00[0x189];
-    bool bStopCombat;               // 189
-};
-
 class ExtraDataList;
 
 // stand-in: Actor (virtuals up to 0x800)
@@ -5033,21 +5027,6 @@ public:
                                  float& afReturnValue, unsigned int& auiOffset);
 };
 
-// Full-name sub-object embedded in a magic item at +0x68.
-class TESFullName
-{
-public:
-    virtual void f00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void f05();
-    virtual void f06();
-    virtual void GetFullNameLength();
-    virtual char const* GetFullName() const;
-};
-
 class SpellItem
 {
 public:
@@ -5146,19 +5125,6 @@ bool Script::AddSpellFunction(SCRIPT_PARAMETER const* apParameters, char const* 
 
 // @f4 0x1404f49f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:3840
 namespace ns_Script_RemoveSpellFunction {
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();
-};
 
 struct SpellItem
 {
@@ -6158,14 +6124,6 @@ bool Cmd_DisableAllActors_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x1404f69e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:4712
 namespace ns_Script_GetIsFormTypeFunction {
-
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESObjectREFR (only the base object is used here)
 class TESObjectREFR : public TESForm {
@@ -10124,8 +10082,7 @@ public:
     _InterlockedIncrement(reinterpret_cast<long *>(&refCount));
   }
   void DecRefCount() throw() {
-    unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-    if ((count & 0x3ff) == 0)
+    if ((_InterlockedDecrement(reinterpret_cast<long *>(&refCount)) & 0x3ff) == 0)
       DeleteThis();
   }
   unsigned refCount;
@@ -10354,7 +10311,7 @@ public:
   char voiceState[0x38c - 0x308];
   float fVoiceTimer;
 };
-class PlayerCharacter : public Actor {};
+class PlayerCharacter;
 class AIProcess {
 public:
   enum HEAD_TRACK_TYPE { ScriptTarget = 4 };
@@ -10374,14 +10331,14 @@ public:
       m_pObject->DecRefCount();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 
@@ -10397,43 +10354,49 @@ public:
   // Resolves a handle; a stale handle is cleared.
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (spSmartPointerOut.m_pObject->refCount >> 11) !=
-              index) {
-        aHandle.handle = 0;
-        spSmartPointerOut.Set(0);
+                    NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.handle;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
+          {
+              aHandle.handle = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-      NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (spSmartPointerOut.m_pObject->refCount >> 11) !=
-              index) {
-        spSmartPointerOut.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+        NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.handle;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
+          {
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -13989,16 +13952,6 @@ struct ScriptBytecode;
 struct ScriptContext;
 struct ScriptExecutionState;
 struct ScriptLog;
-
-struct TESForm
-{
-    void* dispatch;
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct TESObjectREFR
 {

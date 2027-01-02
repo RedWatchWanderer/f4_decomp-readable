@@ -233,7 +233,6 @@ extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIt
 namespace ns_FindObjectIterator_ctor_TESBoundObject {
 // plain data here: this function runs the constructors or destructors itself
 struct BSTArrayBase { uint32_t size; };
-class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 
 class TESForm {
 public:
@@ -445,11 +444,6 @@ struct Membere0
 	char data[0x38];
 };
 
-
-struct LoadedReferenceMap
-{
-	char data[0x38];
-};
 
 struct Member188
 {
@@ -1874,11 +1868,6 @@ struct BSPointerHandle_TESObjectREFR {
 struct Item {
     char pad[0x18];
     void* field18;
-};
-
-struct Node {
-    Item* item;   // 0x00 (unused here)
-    Node* next;
 };
 
 void* ExtraDataList_GetInstanceData(void* field) throw();

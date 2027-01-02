@@ -39,6 +39,9 @@
 #include "layout/NiAlphaProperty.h"
 #include "layout/NiTFlags_unsigned_short_NiProperty.h"
 #include "TESForm.h"
+#include <memory>
+#include <string>
+#include "types/NiAVObjectPalette.h"
 
 // @f4 0x1401ce9f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1983,9 +1986,7 @@ int ResetParticleSystems(Self* apGeom)
 
 // @f4 0x1401d0700  shared/misc/GlobalFunc.cpp:1496
 namespace ns_GlobalFunc_lambda_fd467079_operator_call {
-struct Value {
-    uint64_t data[24];
-};
+struct Value;
 
 struct Reader {
     uint64_t data[24];
@@ -2840,29 +2841,7 @@ void std_Deque_alloc_dtor_Reader(std__Deque_alloc* collection)
 }   // namespace ns_std_Deque_alloc_dtor_Reader
 
 // @f4 0x1401d13a0  VC/xstring:963
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_dtor {
-struct std_basic_string_char {
-    union {
-        char buf[16];
-        char* ptr;
-    };
-    uint64_t _Mysize;
-    uint64_t _Myres;
-
-    void std_basic_string_char_std_char_traits_char_std_allocator_char_dtor();
-};
-
-void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_allocator_char_dtor()
-{
-    if (_Myres >= 16) {
-        char* p = ptr;
-        operator delete(p);
-    }
-    _Myres = 15;
-    _Mysize = 0;
-    buf[0] = 0;
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_dtor
+template std::basic_string<char,std::char_traits<char>,std::allocator<char> >::~basic_string(void);
 
 // @f4 0x1401d1410  VC/deque:1221
 namespace ns_std_deque_Json_Value_std_allocator_Json_Value_dtor {
@@ -3049,39 +3028,8 @@ void Json_Reader_dtor(Reader* self)
 }   // namespace ns_Json_Reader_dtor
 
 // @f4 0x1401d1720  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiAVObjectPalette {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiAVObjectPalette>& NiPointer<NiAVObjectPalette>::operator=(NiAVObjectPalette*);
 
-struct RefCell42a {
-    NiAVObjectPalette* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, NiAVObjectPalette* apObject)
-{
-    NiAVObjectPalette* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1401d17b0  shared/misc/GlobalFunc.cpp:1371
 namespace ns_CullChildMarkersFunctor_operator_call_GlobalFunc {
@@ -3698,36 +3646,18 @@ extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t bAlpha)
 }
 
 // @f4 0x1401d1d60  bsshader/shaders/BSEffectShaderData.h:79
-struct NiTexture
-{
-    virtual void unk00();
-    virtual void DeleteThis() = 0;
-
-    long m_uiRefCount;
-    uint32_t unk0c;
-};
+struct NiTexture : public NiRefObject {};
 
 struct RefHolder1d1d60
 {
     uint64_t unk00;
     uint64_t pNodeFilterFunction;
-    NiTexture* spBaseTexture;
+    NiPointer<NiTexture> spBaseTexture;
 };
 
 void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, NiTexture* apTex)
 {
-    NiTexture* previous = holder->spBaseTexture;
-
-    if (previous != apTex)
-    {
-        if (apTex != nullptr)
-            _InterlockedIncrement(&apTex->m_uiRefCount);
-
-        holder->spBaseTexture = apTex;
-
-        if (previous != nullptr && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->DeleteThis();
-    }
+    holder->spBaseTexture = apTex;
 }
 
 // @f4 0x1401d1d90  gamebryo/corelibs/nimain/niflags.h:43
@@ -3927,32 +3857,7 @@ void _Deque_alloc::_Free_proxy()
 }   // namespace ns_std_Deque_alloc_Free_proxy_Reader
 
 // @f4 0x1401d20a0  VC/xstring:2253
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy {
-struct std_basic_string_char {
-    uint8_t* data;
-    uint8_t pad8[0x8];
-    uint64_t _Mysize;
-    uint64_t _Myres;
-
-    void std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize);
-};
-
-void memcpy_2(void*, void*, uint64_t);
-
-void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize)
-{
-    if (_Built && 0x10 <= _Myres)
-    {
-        uint8_t* _Ptr = data;
-        if (1 <= _Newsize)
-            memcpy_2(this, _Ptr, _Newsize);
-        operator delete(_Ptr);
-    }
-    _Myres = 0xf;
-    _Mysize = _Newsize;
-    ((uint8_t*)_Newsize)[(uintptr_t)this] = 0;
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy
+template void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Tidy(bool, unsigned __int64);
 
 // @f4 0x1401d2200  VC/deque:1857
 namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_Tidy {

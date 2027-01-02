@@ -661,7 +661,7 @@ private:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -933,14 +933,9 @@ enum ImageStorage
     ImageStorage_Mask     = 0x30000
 };
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-struct VertexFormat
-{
-};
+struct VertexFormat;
 }}
 namespace Scaleform { namespace Render {
 class MeshCacheItem;
@@ -1088,7 +1083,9 @@ class MeshCacheItem : public ListNode<MeshCacheItem>
     MeshCacheListSet*   pCacheList;
     MeshCacheListType   ListType;
 public:
+    int        Type;       // MeshType
     List<MeshCacheItemUseNode> PrimitiveBatches;
+    unsigned   HashKey;
     unsigned   MeshCount;
     MeshBase** pMeshes;
     UPInt       AllocSize;

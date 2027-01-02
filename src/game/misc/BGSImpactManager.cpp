@@ -44,6 +44,7 @@
 #include "BSScrapArray.inl"
 #include "fields/BGSImpactData.h"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 #include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
@@ -135,8 +136,7 @@ bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* apSo
     float dz = listener.z - arLocation.z;
     float score = dx * dx + dy * dy + dz * dz;
     float falloff = BGSSoundDescriptorForm_GetMaxAudibleDistance(apSoundForm);
-    if (!(falloff > 1.0f))
-        falloff = 1.0f;
+    falloff = BSMAX(falloff, 1.0f);
     score /= falloff * falloff;
     for (uint32_t i = 0; i < Entries_iSize; ++i)
     {
@@ -173,13 +173,6 @@ struct BSSoundHandle // src: PDB 1.10.155
     BSSoundHandle() : iSoundID(0xFFFFFFFF), bAssumeSuccess(false), eState(0) {}
 };
 
-struct BGSImpactData // src: PDB 1.10.155
-{
-    char reserved[0x78];
-    BGSSoundDescriptorForm* pSound1;
-    BGSSoundDescriptorForm* pSound2;
-};
-
 extern bool PlayOneShot(BSSoundHandle*, BGSSoundDescriptorForm*, const NiPoint3&, NiAVObject*, bool);
 extern bool BGSImpactManager_SoundHandlePool_PlayInstance(void*, BGSSoundDescriptorForm*, const NiPoint3&, NiAVObject*);
 
@@ -200,9 +193,7 @@ struct BGSImpactManager
         SoundHandlePool* pPool;
     };
 
-    struct ImpactSoundDebugData // src: PDB 1.10.155
-    {
-    };
+    struct ImpactSoundDebugData;
 
     bool PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactSoundDebugData& arDD); // src: PC_PDB_2019 0x140d19f20
 };
@@ -451,11 +442,7 @@ struct BGSImpactManagerDebugDatum {
     const char* pImpactData;
 };
 
-// Receives the tracked data one datum at a time.  src: PDB 1.10.155
-class IBGSImpactHarvester {
-public:
-    virtual void operator()(const BGSImpactManagerDebugDatum* apDatum) = 0;
-};
+class IBGSImpactHarvester;
 
 }
 
@@ -1930,15 +1917,9 @@ struct Object
 };
 
 
-struct BSAudioManager
-{
-    char unknown[1];
-};
+class BSAudioManager;
 
-struct BSSoundHandle
-{
-    char unknown[1];
-};
+class BSSoundHandle;
 
 bool ImpactSoundDistanceTest(Object* object, Subject* subject);
 BSAudioManager* BSAudioManager_QInstance();

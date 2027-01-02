@@ -883,15 +883,7 @@ struct hknpCollisionQueryDispatcherBase;
 class hknpShapeTagCodec;
 class hknpTriangleShape;
 
-// src: PDB 1.10.155 (struct, members); a private stand-in until include/ has the class
-struct hknpCollisionQueryContext
-{
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    unsigned int m_externallyAllocatedTriangles;
-};
+struct hknpCollisionQueryContext;
 
 // src: PDB 1.10.155 (struct, enum)
 struct hknpShapeType

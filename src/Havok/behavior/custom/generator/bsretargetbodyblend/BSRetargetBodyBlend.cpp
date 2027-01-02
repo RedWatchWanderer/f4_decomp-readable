@@ -262,11 +262,6 @@ void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 aui
 namespace ns_BSRetargetBodyBlend_ctor_2 {
 struct BSRetargetBodyBlend;
 
-struct hkbGeneratorPartitionInfo
-{
-	char data[0x28];
-};
-
 struct BSRetargetBodyBlend
 {
 	void** pVtable;

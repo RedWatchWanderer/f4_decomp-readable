@@ -684,10 +684,7 @@ namespace hknpCollisionQueryType
 
 struct hknpCollisionFilter
 {
-    struct FilterInput
-    {
-        uint8_t unknown000[0x40];
-    };
+    struct FilterInput;
 
     virtual void unknown000();
     virtual void unknown008();

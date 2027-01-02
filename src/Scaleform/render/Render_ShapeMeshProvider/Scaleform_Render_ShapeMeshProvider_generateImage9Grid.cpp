@@ -119,7 +119,7 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 { return Scaleform_Memory_pGlobalHeap; }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -299,9 +299,7 @@ class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 {
 };
 class TextureManager;
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 namespace ContextImpl {
@@ -518,9 +516,7 @@ enum ImageFormat
 };
 typedef Size<UInt32> ImageSize;
 typedef Rect<UInt32> ImageRect;
-class Palette
-{
-};
+class Palette;
 class ImageData
 {
 };

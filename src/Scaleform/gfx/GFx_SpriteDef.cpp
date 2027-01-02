@@ -2015,12 +2015,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2086,16 +2081,10 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -2184,23 +2173,6 @@ namespace Scaleform { namespace Render {
     {
     };
 }}
-namespace Scaleform { namespace GFx {
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
-}}
-namespace Scaleform {
-namespace GFx {
-class CharacterDef : public Resource
-{
-};
-class TimelineDef : public CharacterDef
-{
-};
-class TimelineIODef : public TimelineDef
-{
-};
-}}
 namespace Scaleform { namespace Render {
 class Image;
 }}
@@ -2208,12 +2180,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -5014,12 +4982,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5080,9 +5043,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -5169,9 +5129,6 @@ class ResourceId
 public:
     inline explicit ResourceId(UInt32 resId)                  { Id = resId; }
 };
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class Image;
@@ -5192,11 +5149,6 @@ public:
     typedef ContextImpl::Entry          Entry;
 };
 }}}
-namespace Scaleform { namespace Render {
-class TreeNode : public Context::Entry
-{
-};
-}}
 namespace Scaleform { namespace Render {
 class FilterSet : public RefCountBase<FilterSet, Stat_Default_Mem>
 {

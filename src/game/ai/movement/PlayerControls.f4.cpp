@@ -2050,10 +2050,7 @@ struct TBO_InstanceData
     volatile long uiRefCount;
 };
 
-struct Item
-{
-    void* handle;
-};
+struct Item;
 
 struct BGSObjectInstance
 {

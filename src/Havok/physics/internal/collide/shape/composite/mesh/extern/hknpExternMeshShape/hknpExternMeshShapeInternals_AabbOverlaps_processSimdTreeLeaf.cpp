@@ -245,10 +245,6 @@ struct hkcdSimdTree : public hkBaseObject
     struct BuildContext;
     struct IParallelBuild;
     struct Node;
-    struct Node : public hkcdFourAabb
-    {
-        unsigned int m_data[4];   // 0x60
-    };
     struct BuildContext
     {
         virtual ~BuildContext();
@@ -267,13 +263,6 @@ namespace hkcdStaticTree {
     struct Codec3Axis
     {
         unsigned char m_xyz[3];   // 0x0
-    };
-}
-namespace hkcdStaticTree {
-    struct Codec3Axis6 : public hkcdStaticTree::Codec3Axis
-    {
-        unsigned char m_hiData;   // 0x3
-        unsigned short m_loData;   // 0x4
     };
 }
 namespace hkcdStaticTree {
@@ -301,13 +290,7 @@ namespace hkcdStaticTree {
     public:
     };
 }
-struct hknpExternMeshShapeData : public hkReferencedObject
-{
-    virtual ~hknpExternMeshShapeData();   // slot 0 (+0x0)
-    hkcdStaticTree::DefaultTreeStorage6 m_aabbTree;   // 0x10
-    hkcdSimdTree m_simdTree;   // 0x40
-    hknpExternMeshShapeBuildContext* m_buildContext;   // 0x58
-};
+struct hknpExternMeshShapeData;
 struct hkSignal0 : public hkSignal
 {
 };

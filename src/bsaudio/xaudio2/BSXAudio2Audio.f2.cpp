@@ -3,6 +3,7 @@
 #include <math.h>
 #include "types/XAUDIO2FX_REVERB_I3DL2_PARAMETERS.h"
 #include "enums/XAPO_BUFFER_FLAGS.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141af40f0  bsaudio/xaudio2/BSXAudio2Audio.cpp:135
 // The input/output buffer description of an audio processing object.
@@ -45,14 +46,14 @@ void MonitorAPO::Process(uint32_t auiInputParamCount, const XAPO_PROCESS_BUFFER_
         for (uint32_t i = 0; i < uisampleCount; ++i)
         {
             float magnitude = fabsf(*pdata);
-            flocalAmp = flocalAmp > magnitude ? flocalAmp : magnitude;
+            flocalAmp = BSMAX(flocalAmp, magnitude);
             ++pdata;
         }
     }
     float fdecayedPeak = fPeakDecayScalar * fPeak;
     if (!(fdecayedPeak >= 0.001f))
         fdecayedPeak = 0.0f;
-    fPeak = flocalAmp > fdecayedPeak ? flocalAmp : fdecayedPeak;
+    fPeak = BSMAX(flocalAmp, fdecayedPeak);
 }
 
 // @f4 0x141af4560  sdk/directx/include/xaudio2fx.h:323

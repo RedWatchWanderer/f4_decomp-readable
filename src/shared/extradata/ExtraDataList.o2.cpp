@@ -5,6 +5,8 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
@@ -95,6 +97,15 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "NiPointer.h"
+#include "types/BSLight.h"
+#include "types/BSMultiBound.h"
+#include "types/BSMultiBoundRoom.h"
+#include "types/BSOcclusionShape.h"
+#include "NiRefObject.h"
+#include "types/NiNode.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -7505,7 +7516,7 @@ class ExtraActorValueStorage : public StorageBase {
 public:
     ExtraActorValueStorage();
 
-    void interfaceMethod() override {}
+    void interfaceMethod() override;
 
 private:
     ActorValueStorage m_values;
@@ -10093,9 +10104,7 @@ void** BSTSmartPointer_operator_assign_BSInputEnableLayer(layout::BSTSmartPointe
 
 // @f4 0x1400acad0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList {
-struct BipedAnim {
-    uint32_t uiRefCount;
-};
+struct BipedAnim : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BipedAnim {
     BipedAnim* pPtr;
@@ -10109,9 +10118,7 @@ BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataLi
     BipedAnim* incoming = aRhs->pPtr;
     BipedAnim* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BipedAnim>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BipedAnim_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);
@@ -10211,248 +10218,38 @@ NiPointer_AddCellGrassTask* NiPointer_AddCellGrassTask_operator_assign_ExtraData
 }   // namespace ns_NiPointer_AddCellGrassTask_operator_assign_ExtraDataList_2
 
 // @f4 0x1400acc90  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_BSLight_operator_assign_ExtraDataList {
-struct NiRefObject
-{
-    virtual void unknown000();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+template NiPointer<BSLight>& NiPointer<BSLight>::operator=(const NiPointer<BSLight>&);
 
-struct NiPointer_BSLight
-{
-    NiRefObject* m_pObject;
-};
-
-NiPointer_BSLight& NiPointer_BSLight_operator_assign_ExtraDataList(NiPointer_BSLight* self, NiPointer_BSLight* arPtr)
-{
-    NiRefObject* next = arPtr->m_pObject;
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != next)
-    {
-        if (next != NULL)
-            _InterlockedIncrement(&next->m_uiRefCount);
-        self->m_pObject = next;
-        if (ptmp != NULL)
-        {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-                ptmp->DeleteThis();
-        }
-    }
-    return *self;
-}
-}   // namespace ns_NiPointer_BSLight_operator_assign_ExtraDataList
 
 // @f4 0x1400accd0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSMultiBound_operator_assign_ExtraDataList {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSMultiBound>& NiPointer<BSMultiBound>::operator=(BSMultiBound*);
 
-struct NiPointer_BSMultiBound {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSMultiBound* NiPointer_BSMultiBound_operator_assign_ExtraDataList(NiPointer_BSMultiBound* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSMultiBound_operator_assign_ExtraDataList
 
 // @f4 0x1400acd10  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSMultiBoundRoom_operator_assign_ExtraDataList {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSMultiBoundRoom>& NiPointer<BSMultiBoundRoom>::operator=(BSMultiBoundRoom*);
 
-struct NiPointer_BSMultiBoundRoom {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSMultiBoundRoom* NiPointer_BSMultiBoundRoom_operator_assign_ExtraDataList(NiPointer_BSMultiBoundRoom* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSMultiBoundRoom_operator_assign_ExtraDataList
 
 // @f4 0x1400acd50  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSOcclusionShape_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSOcclusionShape>& NiPointer<BSOcclusionShape>::operator=(BSOcclusionShape*);
 
-struct NiPointer_BSOcclusionShape {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSOcclusionShape* NiPointer_BSOcclusionShape_operator_assign(NiPointer_BSOcclusionShape* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSOcclusionShape_operator_assign
 
 // @f4 0x1400acd90  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSPortal_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSPortal>& NiPointer<BSPortal>::operator=(BSPortal*);
 
-struct NiPointer_BSPortal {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSPortal* NiPointer_BSPortal_operator_assign(NiPointer_BSPortal* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSPortal_operator_assign
 
 // @f4 0x1400acdd0  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_NiLight_operator_assign_ExtraDataList {
-struct NiRefObject {
-    virtual void f0();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-struct NiPointer_NiLight { NiRefObject* m_pObject; };
-
-NiPointer_NiLight* NiPointer_NiLight_operator_assign_ExtraDataList(NiPointer_NiLight* self, NiRefObject** arPtr)
-{
-    NiRefObject* p = *arPtr;
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp == p)
-        return self;
-    if (p)
-        _InterlockedIncrement(&p->m_uiRefCount);
-    self->m_pObject = p;
-    if (ptmp) {
-        if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-            ptmp->DeleteThis();
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class NiLight : public NiRefObject {};
 }   // namespace ns_NiPointer_NiLight_operator_assign_ExtraDataList
+template NiPointer<ns_NiPointer_NiLight_operator_assign_ExtraDataList::NiLight>&
+    NiPointer<ns_NiPointer_NiLight_operator_assign_ExtraDataList::NiLight>::operator=(
+        const NiPointer<ns_NiPointer_NiLight_operator_assign_ExtraDataList::NiLight>&);
+
 
 // @f4 0x1400ace10  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiNode_operator_assign_ExtraDataList {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiNode>& NiPointer<NiNode>::operator=(NiNode*);
 
-struct NiPointer_NiNode {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiNode* NiPointer_NiNode_operator_assign_ExtraDataList(NiPointer_NiNode* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiNode_operator_assign_ExtraDataList
 
 // @f4 0x1400acef0
 namespace ns_NiTransform_operator_assign {

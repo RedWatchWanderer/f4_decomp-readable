@@ -255,33 +255,7 @@ class hknpDeactivationState;
 class hknpMotionProperties;
 class hknpBodyId;
 
-class hknpSolverStepInfo
-{
-public:
-	hkPadSpu<hkBlockStreamAllocator*> m_tempAllocator;
-	hkPadSpu<hkBlockStreamAllocator*> m_heapAllocator;
-	hknpSimulationContext* m_simulationContext;
-	hknpSolverData* m_solverData;
-	hkPadSpu<hkBool> m_updateBodiesOnLastSubIntegrationStep;
-	hkPadSpu<const hknpSolverInfo*> m_solverInfo;
-	hkPadSpu<const hknpSpaceSplitter*> m_spaceSplitter;
-	hkPadSpu<const hknpIntSpaceUtil*> m_intSpaceUtil;
-	hkPadSpu<hknpIdxRange*> m_motionGridEntriesStart;
-	hkPadSpu<hknpBody*> m_bodies;
-	hkPadSpu<hknpMotion*> m_motions;
-	hkPadSpu<const hknpBodyQuality*> m_qualities;
-	hkPadSpu<hknpSolverVelocity*> m_solverVelocities;
-	hkPadSpu<const hknpConstraint*> m_constraints;
-	hkPadSpu<hknpCsAbstractJacGrid*> m_jacGrids[3];
-	hkPadSpu<hknpSolverSumVelocity*> m_solverSumVelocities;
-	hkPadSpu<hknpDeactivationState*> m_deactivationStates;
-	hkPadSpu<const hknpMotionProperties*> m_motionProperties;
-	hkPadSpu<unsigned int> m_numMotionProperties;
-	hkPadSpu<const hknpBodyId*> m_dynamicBodyIds;
-	hkPadSpu<unsigned int> m_numDynamicBodyIds;
-	hkPadSpu<unsigned int*> m_numBodyChunksUpdated;
-	unsigned int m_numBodyChunksUpdatedVar;
-};
+class hknpSolverStepInfo;
 
 // src: Havok 2014.1.0 SDK, Common/Base/Algorithm/Sort/hkSort.h
 namespace hkAlgorithm

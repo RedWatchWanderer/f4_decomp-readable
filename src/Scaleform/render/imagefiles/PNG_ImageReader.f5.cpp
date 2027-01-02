@@ -85,9 +85,7 @@ public:
     ImagePlane Plane0;
 };
 
-struct ImageWriteArgs {
-    int FileFormat;
-};
+struct ImageWriteArgs;
 
 namespace PNG {
 

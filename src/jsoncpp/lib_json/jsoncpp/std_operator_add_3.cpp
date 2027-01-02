@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <string>
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x141482930
 std::string operator+(const char* _Left, const std::string& _Right)

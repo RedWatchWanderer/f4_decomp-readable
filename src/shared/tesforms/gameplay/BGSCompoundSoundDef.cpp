@@ -280,10 +280,7 @@ namespace ns_BGSCompoundSoundDef_DoGetMaxAudibleDistance {
 // callee
 extern "C" void BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor(void* pObject, float** ppValue);
 
-// The compound sound definition.  src: RTTI (BGSCompoundSoundDef)
-struct BGSCompoundSoundDef {
-    uint8_t m_pad00[0x20];
-};
+class BGSCompoundSoundDef;
 
 // Returns the evaluated float value of the definition.  src: RTTI
 // (BGSCompoundSoundDef, virtual function slot 8)
@@ -306,10 +303,7 @@ namespace ns_BGSCompoundSoundDef_DoGetIsLoop {
 class BGSSoundDescriptorForm;
 
 struct SoundDescriptorSet {
-    struct Entry {
-        BGSSoundDescriptorForm* descriptor;
-        Entry* next;
-    };
+    struct Entry;
 
     unsigned int allocatorState;
     unsigned int capacity;

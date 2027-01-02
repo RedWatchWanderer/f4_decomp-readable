@@ -537,11 +537,7 @@ namespace AS3 {
 namespace InstanceTraits {
 class Traits;
 }
-class VM
-{
-public:
-    InstanceTraits::Traits* GetITraitsDomain() const;
-};
+class VM;
 }
 }
 }
@@ -1402,12 +1398,7 @@ namespace Scaleform
 
             namespace InstanceTraits
             {
-                // src: PDB 1.10.155 (class)
-                class Traits
-                {
-                public:
-                    unsigned char unknown000[0xc8];
-                };
+                class Traits;
             }
 
             namespace ClassTraits
@@ -2140,10 +2131,7 @@ struct StringDataPtr
     unsigned __int64 m_length;
 };
 
-struct Namespace
-{
-    char m_padding[0x10];
-};
+struct Namespace;
 
 struct TraitsManager
 {
@@ -2964,7 +2952,7 @@ extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void* Scaleform_GFx_StateBag_GetLogState(void* bag, void** out);
 
 struct RefCountVImpl { void Release() { Scaleform_RefCountImpl_Release(this); } };
-struct LogState { void* data; };
+struct LogState;
 
 struct StateBag {
     void* GetLogState(RefCountVImpl** out) { return Scaleform_GFx_StateBag_GetLogState(this, (void**)out); }
@@ -3474,10 +3462,7 @@ namespace ns_Scaleform_GFx_AS3_MovieRoot_GetMouseCursorType {
 namespace Scaleform {
 namespace GFx {
 
-class ASString {
-public:
-    void* pNode;
-};
+class ASString;
 
 class MouseState {
 public:
@@ -4783,21 +4768,7 @@ namespace Scaleform
             {
             }
 
-            // src: PDB 1.10.155 (class, base, member pTraits, GetTraits, GetSlotValueUnsafe); the members after it are gaps
-            class Object : public GASRefCountBase
-            {
-            public:
-                Traits& GetTraits() const { return *pTraits; }
-
-                CheckResult GetSlotValueUnsafe(SlotIndex ind, Value& value)
-                {
-                    return GetTraits().GetSlotValueUnsafe(value, AbsoluteIndex(ind, GetTraits()), this);
-                }
-
-
-                SPtr<Traits> pTraits;
-                unsigned char unknown030[0x10];
-            };
+            class Object;
 
             // src: PC_PDB_2019 0x1420a92b0 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source
@@ -8055,19 +8026,6 @@ namespace Scaleform
             {
             }
 
-            // src: PDB 1.10.155 (class, base, member pTraits, GetTraits, GetSlotValueUnsafe); the members after it are gaps
-            class Object : public GASRefCountBase
-            {
-            public:
-                Traits& GetTraits() const { return *pTraits; }
-
-                CheckResult GetSlotValueUnsafe(SlotIndex ind, Value& value);
-
-
-                SPtr<Traits> pTraits;
-                unsigned char unknown030[0x10];
-            };
-
             // src: PDB 1.10.155 (class, the static member GetSlotCTraits; the class has no layout here)
             class Tracer
             {
@@ -8720,21 +8678,7 @@ namespace Scaleform
             {
             }
 
-            // src: PDB 1.10.155 (class, base, member pTraits, GetTraits, GetSlotValueUnsafe); the members after it are gaps
-            class Object : public GASRefCountBase
-            {
-            public:
-                Traits& GetTraits() const { return *pTraits; }
-
-                CheckResult GetSlotValueUnsafe(SlotIndex ind, Value& value)
-                {
-                    return GetTraits().GetSlotValueUnsafe(value, AbsoluteIndex(ind, GetTraits()), this);
-                }
-
-
-                SPtr<Traits> pTraits;
-                unsigned char unknown030[0x10];
-            };
+            class Object;
 
             // src: PC_PDB_2019 0x1420ad240 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source

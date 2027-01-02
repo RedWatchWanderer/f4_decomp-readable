@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include <cmath>
 #include <math.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x141c6e2f0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:296
 namespace ns_NiPSysDragFieldModifier_IsEqual {
@@ -229,8 +230,7 @@ void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModif
     for (unsigned short us = 0; us < pkData.activeCount; ++us) {
         NiParticleInfo &pkCurrentParticle = pkData.particles[us];
         float delta = fTime - pkCurrentParticle.m_fLastUpdate;
-        if (delta < 0.0f)
-            delta = 0.0f;
+        delta = BSMAX(0.0f, delta);
         float fReduction = delta * modifier.magnitude;
         if (fReduction == 0.0f)
             continue;

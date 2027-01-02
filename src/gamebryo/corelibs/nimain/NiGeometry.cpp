@@ -36,6 +36,9 @@
 #include "types/NiShadeProperty.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_VertexDist.h"
 #include "layout/NiBinaryStream.h"
+#include "NiPointer.h"
+#include "types/NiGeometryData.h"
+#include "NiRefObject.h"
 
 // @f4 0x141bc69c0  gamebryo/corelibs/nimain/NiGeometry.cpp:284
 namespace ns_NiGeometry_CopyMembers {
@@ -927,13 +930,7 @@ public:
 };
 
 // src: modding community (Gamebryo NiGeometryData: reference counted, DeleteThis is vtable slot 1)
-class NiGeometryData {
-public:
-    virtual ~NiGeometryData();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;  // 08
-};
+class NiGeometryData : public NiRefObject {};
 
 // src: RTTI (.?AVNiGeometry@@) seen through the members this function sets; a separate stand-in name because another
 // function of this file declares NiGeometry for its comparison.
@@ -979,7 +976,7 @@ struct NiGeometry {
     void* unk118;
     void* unk120;
     void* unk128;
-    NiGeometryData* m_spModelData;       // 130
+    NiPointer<NiGeometryData> m_spModelData;       // 130
 };
 
 // src: modding community (NiGeometry::SetModelData, slot 60) and RTTI. Takes the new model data: refreshes the
@@ -997,14 +994,7 @@ void SetModelData(NiGeometry* geometry, NiGeometryData* pkModelData)
         UpdateData.FadeNodeDepth = 0;
         geometry->m_spCollisionObject->UpdateWorldData(UpdateData);
     }
-    NiGeometryData* old = geometry->m_spModelData;
-    if (old != pkModelData) {
-        _InterlockedIncrement(&pkModelData->m_uiRefCount);
-        geometry->m_spModelData = pkModelData;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
-            old->DeleteThis();
-        }
-    }
+    geometry->m_spModelData = pkModelData;
 }
 }   // namespace ns_NiGeometry_SetModelData
 
@@ -1441,10 +1431,6 @@ void NiGeometry::ProcessClone(NiCloningProcess &kCloning) {
 
 // @f4 0x141bc7a00  gamebryo/corelibs/nimain/NiGeometry.cpp:329
 namespace ns_NiGeometry_PostLinkObject {
-struct NiProperty {
-    char base[0x18];
-    void* m_spControllers;
-};
 
 struct NiGeometry {
     char base[0x108];
@@ -1841,78 +1827,12 @@ void BSTScatterTableBase_dtor_NiGeometry(BSTScatterTableBase* self)
 }   // namespace ns_BSTScatterTableBase_dtor_NiGeometry
 
 // @f4 0x141bc8f90  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiGeometryData_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiGeometryData>& NiPointer<NiGeometryData>::operator=(NiGeometryData*);
 
-struct NiPointer_NiGeometryData {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiGeometryData* NiPointer_NiGeometryData_operator_assign(NiPointer_NiGeometryData* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiGeometryData_operator_assign
 
 // @f4 0x141bc8fd0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiSkinInstance_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiSkinInstance>& NiPointer<NiSkinInstance>::operator=(NiSkinInstance*);
 
-struct NiPointer_NiSkinInstance {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiSkinInstance* NiPointer_NiSkinInstance_operator_assign(NiPointer_NiSkinInstance* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiSkinInstance_operator_assign
 
 // @f4 0x141bc90b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiGeometry {

@@ -794,11 +794,6 @@ protected:
 
 
 
-// src: PDB 1.10.155 (struct, the discriminant, the base)
-struct hknpMaterialIdBaseDiscriminant {};
-struct hknpMaterialId : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
-{
-};
 
 // src: PDB 1.10.155 (class, the lock calls, the size, 0x38)
 class hknpThreadSafetyCheck
@@ -868,14 +863,6 @@ struct hknpCollisionResult
     BodyInfo m_hitBodyInfo;
     hknpCollisionQueryType::Enum m_queryType;
     hkPadSpu<unsigned int> m_hitResult;
-};
-
-// src: PDB 1.10.155 (struct, the base, the size, 0x60)
-struct hknpShapeCastQueryResult : hknpCollisionResult
-{
-    __forceinline hknpBodyId getHitBodyId() const { return m_hitBodyInfo.m_bodyId; }
-    __forceinline unsigned int getHitShapeKey() const { return m_hitBodyInfo.m_shapeKey.val(); }
-    __forceinline const hkVector4f& getHitShapeContactNormal() const { return m_normal; }
 };
 
 // src: PDB 1.10.155 (struct, the base, the size, 0x60)
@@ -3632,10 +3619,7 @@ bool BSTScatterTableKernel_GetAt_MaterialData(HashTable* table, HashEntry* apTab
 namespace ns_BSTBTreePolicy_IterateNode_lambda_352b0f28 {
 int bhkUtilFunctions_lambda_352b0f28_operator_call(void* a, uint32_t b);
 
-struct Node {
-    uint32_t Entries[8];
-    Node* kids[1];
-};
+struct Node;
 
 int BSTBTreePolicy_IterateNode_lambda_352b0f28(Node* apNode, void** arFunctor)
 {
@@ -3733,21 +3717,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_MaterialData_ushort_bhk
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30 {
 struct NiAVObject;
 struct NiNode;
-
-// Reference-counted base: the count follows the vtable and slot 1 frees the object.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 // The object attached to a scene object at 0x100; it points back at its owner.
 struct NiCollisionObject : NiRefObject

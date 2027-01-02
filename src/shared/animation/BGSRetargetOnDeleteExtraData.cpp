@@ -19,7 +19,7 @@ extern "C" void NiExtraData_ctor(void* a);
 
 class BGSRetargetOnDeleteExtraData {
 public:
-    virtual void dummy() {}
+    virtual void dummy();
     char pad[0x1d];
 };
 

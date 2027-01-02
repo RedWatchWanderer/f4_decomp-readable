@@ -1802,17 +1802,6 @@ namespace Scaleform
         template <class T>
         class Matrix2x4;
 
-        // src: PDB 1.10.155 (class Color: the raw value; the copy constructor is user-declared)
-        class Color
-        {
-        public:
-            Color() : Raw(0) {}
-            Color(unsigned long c) : Raw(c) {}
-            Color(const Color& c) : Raw(c.Raw) {}
-
-            unsigned long Raw;
-        };
-
         class Primitive;
         class PrimitiveBatch;
         class PrimitiveFill;
@@ -4245,30 +4234,9 @@ void Scaleform::Render::D3D1x::HAL::PopRenderTarget(unsigned int flags)
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry {
 namespace Scaleform
 {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void HeapOperation08();
-    virtual void HeapOperation10();
-    virtual void HeapOperation18();
-    virtual void HeapOperation20();
-    virtual void HeapOperation28();
-    virtual void HeapOperation30();
-    virtual void HeapOperation38();
-    virtual void HeapOperation40();
-    virtual void HeapOperation48();
-    virtual void HeapOperation50();
-    virtual void HeapOperation58();
-    virtual void Free(void* address);
-};
 
 
-class RefCountVImpl
-{
-public:
-    void Release() const;
-};
+class RefCountVImpl;
 
 extern "C" void Scaleform_RefCountImpl_Release(const RefCountVImpl* p);
 

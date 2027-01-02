@@ -2,6 +2,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -31,6 +34,7 @@
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
 #include "NewOverloads.h"
 
 // @f4 0x140780b80  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:87
@@ -2064,38 +2068,13 @@ void NavmeshSearchTriangleFlagFilter::NavmeshSearchTriangleFlagFilter_dtor()
 // @f4 0x140783790  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct PathingRequestClosePoint {
+struct PathingRequestClosePoint : public BSIntrusiveRefCounted {
     virtual ~PathingRequestClosePoint();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_PathingRequestClosePoint {
-    PathingRequestClosePoint* pPtr;
-
-    BSTSmartPointer_PathingRequestClosePoint* BSTSmartPointer_operator_assign_NavMeshSearchClosePoint(const BSTSmartPointer_PathingRequestClosePoint& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_PathingRequestClosePoint* BSTSmartPointer_PathingRequestClosePoint::BSTSmartPointer_operator_assign_NavMeshSearchClosePoint(const BSTSmartPointer_PathingRequestClosePoint& aRhs)
-{
-    PathingRequestClosePoint* newObject = aRhs.pPtr;
-    PathingRequestClosePoint* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint::PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint::PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint::PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140783980
 namespace ns_AStarNode_scalar_deleting_dtor_BSFastNavmeshTriLocation {

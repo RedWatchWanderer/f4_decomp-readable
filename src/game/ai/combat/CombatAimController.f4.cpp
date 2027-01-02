@@ -1040,14 +1040,6 @@ template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates;  // name and value type inferred
-    BSSpinLock Lock;            // name inferred
-    unsigned int uiUnknown38;  // meaning unknown
-    unsigned int uiUnknown3C;  // meaning unknown
-};
-
 enum COMBAT_STANCE : unsigned int;
 
 class CombatController : public CombatEventSource
@@ -2062,14 +2054,6 @@ template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates;  // name and value type inferred
-    BSSpinLock Lock;            // name inferred
-    unsigned int uiUnknown38;  // meaning unknown
-    unsigned int uiUnknown3C;  // meaning unknown
-};
-
 enum COMBAT_STANCE : unsigned int;
 
 class CombatController : public CombatEventSource
@@ -2318,16 +2302,6 @@ public:
 template<class K, class V> struct BSTDefaultScatterTable : public BSTScatterTableBase<K, V> {};
 template<class K, class V, template<class, class> class S> class BSTHashMap : public BSTHashMapTraits<K, V>, public S<K, V>
 {
-};
-
-// src: PC_PDB_2019 CombatEventSource (64 bytes)
-class CombatEventSource
-{
-public:
-    BSTHashMap<unsigned int, BSTSmallArray<CombatDelegateBase,2>*, BSTDefaultScatterTable> Map;   // 0x0
-    BSSpinLock Lock;                    // 0x30
-    unsigned int uiRegisteredEvents;    // 0x38
-    unsigned int uiModifiedCount;       // 0x3c
 };
 
 class CombatAimController;
@@ -2877,14 +2851,6 @@ template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates;  // name and value type inferred
-    BSSpinLock Lock;            // name inferred
-    unsigned int uiUnknown38;  // meaning unknown
-    unsigned int uiUnknown3C;  // meaning unknown
-};
-
 enum COMBAT_STANCE : unsigned int;
 
 class CombatController : public CombatEventSource
@@ -3253,15 +3219,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *m_pObject;

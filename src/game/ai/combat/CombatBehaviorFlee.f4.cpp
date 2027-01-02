@@ -418,7 +418,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -711,7 +711,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -892,25 +892,6 @@ public:
 
 class CombatCoverLocation : public RefCounted
 {
-};
-
-class CombatCoverSearch : public RefCounted
-{
-};
-
-class CombatCoverSearchResult : public RefCounted
-{
-public:
-	bool GetResult(NiPointer<CombatCoverLocation>& arspLocation);
-};
-
-
-class CombatEnterCoverPathController : public CombatPathController
-{
-public:
-	CombatEnterCoverPathController(CombatCoverLocation* apLocation, float af1, float af2, float af3, float af4);
-
-	uint8_t pad10[0x40 - 0x10];
 };
 
 template <class T>
@@ -1717,22 +1698,7 @@ struct CombatBehaviorStack
 	};
 };
 
-class CombatController
-{
-public:
-	uint8_t pad00[0x68];
-	BSPointerHandle<Actor> hAttacker;
-	BSPointerHandle<Actor> hTarget;
-	uint8_t pad70[0x178 - 0x70];
-	Actor* spCachedAttacker;
-	Actor* spCachedTarget;
-
-	ActorPtrOrHandle<Actor> GetAttacker() const
-	{
-		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
-	}
-};
+class CombatController;
 
 struct CombatBehaviorTree
 {
@@ -3115,7 +3081,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -3596,12 +3562,6 @@ public:
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
-};
-
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    CombatBehaviorStack stack;
 };
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
@@ -4551,8 +4511,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {
@@ -4747,15 +4705,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 struct BSIntrusiveRefCounted
 {

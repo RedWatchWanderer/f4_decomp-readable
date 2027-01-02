@@ -61,6 +61,9 @@
 #include "layout/BSTSmartPointer_ActiveEffect.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "TESObjectREFR.h"
+#include "types/ContainerObject.h"
+#include "types/TESContainer.h"
 #include "types/MenuCursor.h"
 
 class UpdateHPGainFunctor;
@@ -2608,11 +2611,6 @@ bool UIUtils_lambda_ecb1a0ce_helper_func_cdecl(void* aHandle)
 // @f4 0x1412c31d0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add_TESObjectREFR {
 // A reference-counted object the array keeps pointers to.
-struct TESObjectREFR {
-    void* dispatch;
-    uint64_t unk08[4];
-    long m_uiRefCount;
-};
 
 // The array's element: keeps its object alive for as long as it is stored.
 struct NiPointer_TESObjectREFR {
@@ -2621,7 +2619,7 @@ struct NiPointer_TESObjectREFR {
     explicit NiPointer_TESObjectREFR(TESObjectREFR* value) : m_pObject(value)
     {
         if (value)
-            _InterlockedIncrement(&value->m_uiRefCount);
+            _InterlockedIncrement((long*)&value->m_uiRefCount);
     }
 };
 
@@ -2953,22 +2951,9 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     TESBoundObject* pObject;
     Stack* spStackData;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
-
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
@@ -3009,15 +2994,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_30b8e011(TESContainer* list,
 namespace ns_TESContainer_ForEachContainerObject_lambda_b99633af {
 namespace BSContainer { enum ForEachResult {Stop,Continue}; }
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
-class ExtraDataList {
-public:
- void GetUniqueID(unsigned short&,unsigned int&)const;
- BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalReference()const;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class TESBoundObject:public TESForm {};
-class BGSNote:public TESBoundObject {};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {
@@ -3087,22 +3065,9 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     TESBoundObject* pObject;
     Stack* spStackData;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
-
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {

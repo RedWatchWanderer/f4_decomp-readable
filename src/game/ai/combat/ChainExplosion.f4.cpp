@@ -473,9 +473,9 @@ public:
     NiPointer& operator=(T* object)
     {
         if (m_pObject != object) {
+            T* previous = m_pObject;
             if (object)
                 object->IncRefCount();
-            T* previous = m_pObject;
             m_pObject = object;
             if (previous)
                 previous->DecRefCount();

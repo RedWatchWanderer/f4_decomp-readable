@@ -10,10 +10,6 @@
 
 class NiAVObject;
 class PlayerCharacter;
-enum BIPED_OBJECT : int
-{
-    BO_QUIVER = 40
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct ReferenceSlots
 {

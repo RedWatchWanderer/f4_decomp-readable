@@ -95,7 +95,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rEntry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -174,12 +174,6 @@ private:
     uint8_t unknown030[0xe0];
 };
 
-// src: PDB 1.10.155 (base, the virtual destructor, members; the size, 0x8)
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();
-};
-
 // src: PDB 1.10.155 (base, the virtual destructor and its slots, DoUpdatePathingRequest, UpdatePathingRequest
 // and its parameter, DenormalizeSpeed and its parameter; the size, 0x8)
 template <class T, template <class> class TPolicy>
@@ -193,45 +187,6 @@ struct BSTSmartPointerIntrusiveRefCount
 
 template <class T>
 struct BSTSmartPointerPolicyUnused;
-
-struct IMovementState : public IMovementInterface
-{
-    virtual ~IMovementState();
-    virtual unsigned int DoGetNumericID() const = 0;
-    virtual void DoGetPathingLocation(BSPathingLocation&) const = 0;
-    virtual void DoGetLocation(NiPoint3&) const = 0;
-    virtual void DoGetEulerAngles(NiPoint3&) const = 0;
-    virtual float DoGetMovementSpeed() const = 0;
-    virtual float DoGetAnimationSpeed() const = 0;
-    virtual float DoGetCurrentSpeed() const = 0;
-    virtual void DoGetRotationSpeed(NiPoint3&) const = 0;
-    virtual void DoGetMovementRotation(NiPoint3&) const = 0;
-    virtual bool DoGetCurrentMaxSpeeds(unsigned int&) const = 0;
-    virtual float DoGetMovementRadius() const = 0;
-    virtual float DoGetMovementWidth() const = 0;
-    virtual float DoGetMovementLength() const = 0;
-    virtual float DoGetMovementHeight() const = 0;
-    virtual float DoGetMovementPitch() const = 0;
-    virtual float DoGetLookingHeight() const = 0;
-    virtual float DoGetPathingRadius() const = 0;
-    virtual bool DoMakeDefaultMovementParameters(unsigned int&) const = 0;
-    virtual unsigned int DoGetDefaultMovementParameters() const = 0;
-    virtual float DoGetFlightAngleGain() const = 0;
-    virtual unsigned int DoGetCharacterState() const = 0;
-    virtual bool DoGetUseVelocityObstacles() const = 0;
-    virtual unsigned int DoGetCollisionFilter() const = 0;
-    virtual bool DoCanRotate() const = 0;
-    virtual bool DoUpdatePathingRequest(const NiPointer<CombatPathingRequest>&) const = 0;
-    virtual void DoGetFaceTargetSource(NiPoint3&, NiPoint3&) const = 0;
-    virtual bool DoGetFaceTargetAllowRoll() const = 0;
-    virtual bool DoShouldDecelerateToStop(const float, float&) const = 0;
-    virtual void DoGetMaxAngles(NiPoint3&) const = 0;
-    virtual void DoGetLookingLocation(NiPoint3&) const = 0;
-    virtual bool DoGetSprinting() const = 0;
-    virtual bool DoIsHovering() const = 0;
-
-    float DenormalizeSpeed(float afSpeed) const;
-};
 
 // src: PDB 1.10.155 (base, the virtual destructor, GetMaxSpeed in slot 1, the size, 0x10)
 class IMovementParameters
@@ -361,23 +316,6 @@ public:
 
     NiPointer<CombatPathController> spNextController;  // 10
 };
-
-
-// src: PDB 1.10.155 (base, the constructor and its parameters, members at their offsets, the size, 0x18)
-class CombatPathStateChangeEvent : public CombatEventT<CombatPathStateChangeEvent>
-{
-public:
-    CombatPathStateChangeEvent(Actor* apAttacker, CombatPath* apPath, unsigned int auiOldState, unsigned int auiNewState)
-        : pAttacker(apAttacker), pPath(apPath), uiOldState(auiOldState), uiNewState(auiNewState)
-    {
-    }
-
-    Actor* pAttacker;          // 00
-    CombatPath* pPath;         // 08
-    unsigned int uiOldState;   // 10
-    unsigned int uiNewState;   // 14
-};
-
 
 
 // src: PDB 1.10.155 (base, members, the enumerations' names, the size, 0x40)

@@ -384,11 +384,7 @@ public:
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
 };
 
-class hkAabb {
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
+class hkAabb;
 
 
 template <typename T>
@@ -502,17 +498,7 @@ struct hknpShapeQueryInfo {
     }
 };
 
-struct hknpCollisionQuery {
-    uint64_t m_filter;
-    uint64_t m_word1;
-    uint64_t m_filterData_m_userData;
-    uint8_t m_levelOfDetail;
-    uint8_t m_flagsAndPad[7];
-};
-
-struct hknpAabbQuery : public hknpCollisionQuery {
-    hkAabb m_aabb;
-};
+struct hknpAabbQuery;
 
 class hknpDecoratorShape : public hknpShape {
 public:
@@ -668,17 +654,7 @@ struct hknpShapeQueryInfo {
     }
 };
 
-struct hknpCollisionQuery {
-    uint64_t m_filter;
-    uint64_t m_word1;
-    uint64_t m_filterData_m_userData;
-    uint8_t m_levelOfDetail;
-    uint8_t m_flagsAndPad[7];
-};
-
-struct hknpAabbQuery : public hknpCollisionQuery {
-    hkAabb m_aabb;
-};
+struct hknpAabbQuery;
 
 class hknpDecoratorShape : public hknpShape {
 public:
@@ -820,9 +796,7 @@ hknpShapeSignals* hknpMaskedShape::getMutationSignals()
 namespace ns_hknpMaskedShape_buildSurfaceGeometry {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct BuildSurfaceGeometryConfig {
-    uint8_t unknown000[0x18];
-};
+struct BuildSurfaceGeometryConfig;
 
 struct hkGeometry {
     uint64_t unknown000;

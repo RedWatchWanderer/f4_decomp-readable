@@ -717,9 +717,6 @@ CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddValueNode_CombatInventory
 
 // @f4 0x1410dc180  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_TYPE {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -768,9 +765,6 @@ void* CombatBehaviorTree_AddValueNodeT_TYPE(void* result, const char* apName, vo
 
 // @f4 0x1410dc270  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatBehaviorEquipContext {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;

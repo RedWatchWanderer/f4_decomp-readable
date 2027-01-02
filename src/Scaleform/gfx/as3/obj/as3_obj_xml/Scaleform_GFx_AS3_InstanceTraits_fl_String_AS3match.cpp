@@ -972,9 +972,6 @@ void RefCountBaseGC<Stat>::Release() const
     Decrement();
     ReleaseInternal();
 }
-class ASRefCountCollector : public RefCountCollector<Mem_Stat>
-{
-};
 typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
 class GASRefCountBase : public GASRefCountBaseType
 {
@@ -988,12 +985,6 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
     typedef ArrayLH_POD<UPInt, StatMV_VM_AbcFile_Mem>  TOpCode;
 typedef const TOpCode::ValueType*   TOpCodeVTP;
-class MethodInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class TraitInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
 class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
 {
 };

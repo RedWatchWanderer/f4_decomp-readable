@@ -27,6 +27,7 @@
 #include "enums/ANGLE_DIRECTION.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
 #include "types/BSNavmeshMath.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424cca70  bspathfinding/BSPathSmootherPOV.cpp:114
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -644,7 +645,7 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
             float flongestArc = farc1Length < farc2Length ? farc1Length : farc2Length;
             if (farc1Length > real_41200000 && farc2Length > real_41200000 &&
                 !(arPrevPOV.eType == BSPathSmootherPOV::POV_TYPE_2 && arNextPOV.eType == BSPathSmootherPOV::POV_TYPE_5))
-                flongestArc = farc1Length > farc2Length ? farc1Length : farc2Length;
+                flongestArc = BSMAX(farc1Length, farc2Length);
             if (flongestArc < fUnit)
                 flongestArc = fUnit;
 

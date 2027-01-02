@@ -49,9 +49,7 @@ struct SolveStateHdr {
   float frictionFraction, firstNormalImpulse;
   float *normalImpulse(int i) { return &firstNormalImpulse + i; }
 };
-struct ConvergeState {
-  hkSimdFloat32 maxDv;
-};
+struct ConvergeState;
 struct Stats;
 struct JacAngular {
   hkVector4f m_angular[2];

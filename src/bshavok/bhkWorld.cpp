@@ -1670,7 +1670,6 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
 
 // @f4 0x141d6e780  bshavok/bhkWorld.cpp:1652
 namespace ns_bhkWorld_SethkOrigin {
-struct hkVector4f { char pad00[0x10]; };   // the members used here
 
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void hknpWorld_shiftBroadPhase(__int64, __int64, __int64, int);
@@ -3422,12 +3421,6 @@ namespace ns_bhkWorld_CreatePhysicsSystemInstance {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-
-struct hkMemoryAllocator
-{
-    virtual void Release();
-    virtual void* blockAlloc(size_t bytes);
-};
 
 struct ThreadData
 {
@@ -6106,21 +6099,6 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9 {
 struct NiAVObject;
 struct NiNode;
 
-// Reference-counted base: the count follows the vtable and slot 1 frees the object.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
-
 // The object attached to a scene object at 0x100; it points back at its owner.
 struct NiCollisionObject : NiRefObject
 {
@@ -8216,10 +8194,7 @@ public:
 class hclWorld
 {
 public:
-    struct Options
-    {
-        hkBool m_onTheFlyNotifications;
-    };
+    struct Options;
 
     hclWorld(const Options& options) throw();
     virtual ~hclWorld();
@@ -8838,46 +8813,24 @@ void bhkBlockStreamAllocator_2048_dtor(bhkBlockStreamAllocator_2048* self)
 
 // @f4 0x141d784d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpCharacterProxy {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hknpCharacterProxy_ObjectInteraction {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+// hknpCharacterProxy::ObjectInteraction
+struct ObjectInteraction
+{
+    char unknown[0x30];
 };
-
-void hkArray_dtor_hknpCharacterProxy(hkArray_hknpCharacterProxy_ObjectInteraction* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 48);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_dtor_hknpCharacterProxy
+template hkArray<ns_hkArray_dtor_hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141d78530  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor {
-struct hkArray_hclFullClothJob {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hclFullClothJob
+{
+    char unknown[0x40];
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor(hkArray_hclFullClothJob* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor::hclFullClothJob, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141d785e0  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner

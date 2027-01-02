@@ -181,12 +181,6 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryAllocator_dtor();
 
-struct hkMemoryAllocator {
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* object, uint32_t size) = 0;
-};
-
 struct ThreadData {
     void* unk00;
     void* unk08;
@@ -219,12 +213,6 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryAllocator_dtor();
 
-struct hkMemoryAllocator {
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* object, uint32_t size) = 0;
-};
-
 struct ThreadData {
     void* unk00;
     void* unk08;
@@ -256,12 +244,6 @@ namespace ns_hkContainerTempAllocator_Allocator_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryAllocator_dtor();
-
-struct hkMemoryAllocator {
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* object, uint32_t size) = 0;
-};
 
 struct ThreadData {
     void* unk00;

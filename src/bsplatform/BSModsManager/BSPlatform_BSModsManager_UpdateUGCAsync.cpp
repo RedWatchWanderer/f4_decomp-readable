@@ -98,7 +98,7 @@ extern void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserv
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(void *, size_t);
 
 namespace bnet_std {
-struct void_t {};
+struct void_t;
 } // namespace bnet_std
 struct UpdateCallback;
 namespace BSPlatform {

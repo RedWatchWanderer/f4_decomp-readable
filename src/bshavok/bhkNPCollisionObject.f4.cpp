@@ -681,15 +681,7 @@ bool bhkNPCollisionObject::GetTransform(hkTransformf& arTransf) const
 
 // @f4 0x141d81170  bshavok/bhkNPCollisionObject.cpp:67
 namespace ns_bhkNPCollisionObject_UpdateWorldData {
-// Scene-graph side (NetImmerse). Layouts as used by this function.
-class NiUpdateData {
-public:
-    float fTime;
-    class NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
+class NiUpdateData;
 
 class __declspec(align(16)) NiMatrix3 {
 public:

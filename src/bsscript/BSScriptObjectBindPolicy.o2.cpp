@@ -1,4 +1,6 @@
 // Functions of bsscript/BSScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <utility>
@@ -50,6 +52,8 @@
 #include "layout/BSScript_MergedBoundScript.h"
 #include "layout/BSTSmartPointer_BoundScript.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1426ab6d0
 namespace ns_std_vector_operator_assign_MediaLink {
@@ -1920,10 +1924,7 @@ void* std_vector_end_UgcReleaseNote(PointerStruct* src, void* dst)
 
 // @f4 0x1426b2fc0
 namespace ns_std_vector_erase_FixedString_10 {
-struct Entry {
-    void* m_dynamicBuffer__Myfirst;
-    void (*m_dynamicBuffer__Mylast)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -2008,10 +2009,7 @@ Iter Vec::std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_eras
 
 // @f4 0x1426b3120
 namespace ns_std_vector_erase_MediaImageFile {
-struct Entry {
-    void* object;
-    void (*release)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -9509,9 +9507,7 @@ void __cdecl atexit_BSFixedString_QEmptyString_empty();
 
 namespace BSScript {
 
-struct IHandleReaderWriter {
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 
 class BoundScript {
 public:
@@ -10677,13 +10673,9 @@ namespace BSContainer
 
 namespace BSScript
 {
-    class BSStorage
-    {
-    };
+    class BSStorage;
 
-    class IHandleReaderWriter
-    {
-    };
+    struct IHandleReaderWriter;
 
     class BoundScript
     {
@@ -10998,7 +10990,7 @@ struct EntryView
     uint8_t* occupied;
 };
 
-struct ClearAttachedScriptsFunctor {};
+struct ClearAttachedScriptsFunctor;
 
 static inline void FreeMemory(void* memory)
 {
@@ -12457,9 +12449,8 @@ struct SharedMember
 };
 
 // Shared data with its reference count first.
-struct BSScript_BoundScript
+struct BSScript_BoundScript : public BSIntrusiveRefCounted
 {
-    long uiRefCount;
     uint32_t pad04;
     SharedMember member;  // 0x08
 
@@ -12482,9 +12473,7 @@ SharedDataPointer& SharedDataPointer::BSTSmartPointer_operator_assign_BSScriptOb
     BSScript_BoundScript* ptmp = data;
     if (apRhs != ptmp)
     {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        data = apRhs;
+        data = BSTSmartPointerIntrusiveRefCount<BSScript_BoundScript>::Acquire(apRhs);
         if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
             delete ptmp;
     }

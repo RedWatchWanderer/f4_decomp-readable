@@ -191,18 +191,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Unk00();
-    virtual void CleanUp();
-    virtual void RecycleChildren();
-    virtual void GetDialogueTopicSelection();
-    virtual void GetHoldPositionLocation();
-    virtual void QType();
-    virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
-};
+class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -544,12 +533,20 @@ extern "C" uint64_t      autoRegBGSProcedureFollow;
 extern "C" uint32_t      S17_BGSProcedureFollow;
 extern "C" void          atexit_BGSProcedureFollow_InitSDM_autoRegBGSProcedureFollow();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -620,18 +617,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Unk00();
-    virtual void CleanUp();
-    virtual void RecycleChildren();
-    virtual void GetDialogueTopicSelection();
-    virtual void GetHoldPositionLocation();
-    virtual void QType();
-    virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
-};
+class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -881,12 +867,20 @@ extern "C" uint64_t      autoRegBGSProcedureFollowTo;
 extern "C" uint32_t      S18_BGSProcedureFollow;
 extern "C" void          atexit_BGSProcedureFollowTo_InitSDM_autoRegBGSProcedureFollowTo();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>

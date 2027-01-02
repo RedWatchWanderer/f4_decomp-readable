@@ -2216,7 +2216,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2281,9 +2281,6 @@ class RefCountImplCore
 {
 };
 class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -2435,9 +2432,6 @@ class HashSetLH : public HashSet<C, HashF, AltHashF, AllocatorLH<C, SID>, Entry>
 namespace Scaleform {
 namespace Render {
 namespace Text {
-struct ImageDesc : public RefCountBaseNTS<ImageDesc, StatRender_Text_Mem>
-{
-};
 class TextFormat : public NewOverrideBase<StatRender_Text_Mem>
 {
 private:
@@ -3444,7 +3438,7 @@ public:
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
     static MemoryHeap*  __stdcall GetHeapByAddress(const void* p)  { return Scaleform_Memory_pGlobalHeap->GetAllocHeap(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3508,9 +3502,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -3529,6 +3521,10 @@ class RefCountImplCore
 };
 class RefCountNTSImplCore
 {
+protected:
+    mutable int    RefCount;
+public:
+     virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -3539,7 +3535,7 @@ public:
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
 public:
-    inline void    AddRef() const ;
+    inline void    AddRef() const { RefCount++; }
      void    Release() const;
 };
 template<class Base, int StatType>
@@ -3723,8 +3719,10 @@ protected:
     Ptr<HTMLImageTagDesc>           pImageDesc;
     Ptr<FontHandle>                 pFontHandle;
     UInt32                          ColorV;
-    float                           LetterSpacing;
+    short                           LetterSpacing;
     UInt16                          FontSize;
+    unsigned char                   FormatFlags;
+    UInt16                          PresentMask;
 public:
     TextFormat(MemoryHeap* pheap = 0);
     TextFormat(const TextFormat& srcfmt, Allocator* allocator = 0);
@@ -3993,7 +3991,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4053,12 +4051,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
 template<class C>
 class Ptr
 {
@@ -6744,7 +6736,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -6809,9 +6801,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -6844,7 +6834,7 @@ public:
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
 public:
-    inline void    AddRef() const ;
+    inline void    AddRef() const { RefCount++; }
      void    Release() const;
 };
 template<class Base, int StatType>

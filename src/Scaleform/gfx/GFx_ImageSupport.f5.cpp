@@ -76,9 +76,6 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAlloc : public SysAllocBase
-{
-};
 class SysAllocPaged : public SysAllocBase
 {
 };
@@ -123,7 +120,7 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 { return Scaleform_Memory_pGlobalHeap; }
     static void  __stdcall Free(void *p)                          { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase

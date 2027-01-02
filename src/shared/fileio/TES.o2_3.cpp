@@ -19,6 +19,10 @@
 #include "NiPointer.h"
 #include "shared/RefPtr.h"
 #include "layout/TES.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/LoadedAreaBound.h"
+#include "types/NiTexture.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1400f70a0  shared/fileio/TES.cpp:3263
 namespace ns_TES_PurgeBufferedCells {
@@ -1051,69 +1055,24 @@ void BSTEventSource_LoadingStatusChanged_Event::BSTEventSource_LoadingStatusChan
 }   // namespace ns_BSTEventSource_LoadingStatusChanged_Event_dtor
 
 // @f4 0x1401066e0  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_ImageSpaceModifierInstance_dtor {
-// A reference-counted object that deletes itself through its second virtual function.
-struct NiRefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis();
+template NiPointer<ImageSpaceModifierInstance>::~NiPointer();
 
-    long m_uiRefCount;
-};
-
-// A counted reference; dropping the last one deletes the object.
-struct NiPointer_ImageSpaceModifierInstance {
-    ~NiPointer_ImageSpaceModifierInstance();
-
-    NiRefObject* m_pObject;
-};
-
-NiPointer_ImageSpaceModifierInstance::~NiPointer_ImageSpaceModifierInstance()
-{
-    NiRefObject* released = m_pObject;
-    if (released && _InterlockedDecrement(&released->m_uiRefCount) == 0)
-        released->DeleteThis();
-}
-}   // namespace ns_NiPointer_ImageSpaceModifierInstance_dtor
 
 // @f4 0x140106700  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_LoadedAreaBound_dtor {
-struct LoadedAreaBound { virtual void slot0();virtual void DeleteThis();long m_uiRefCount; }; struct NiPointer_LoadedAreaBound { LoadedAreaBound* m_pObject;void NiPointer_LoadedAreaBound_dtor(); };void NiPointer_LoadedAreaBound::NiPointer_LoadedAreaBound_dtor(){ LoadedAreaBound* current=m_pObject; if(current && _InterlockedDecrement(&current->m_uiRefCount)==0) current->DeleteThis(); }
-}   // namespace ns_NiPointer_LoadedAreaBound_dtor
+template NiPointer<LoadedAreaBound>::~NiPointer();
+
 
 // @f4 0x140106720  gamebryo/corelibs/nimain/nismartpointer.h:119
-// Release a reference and delete the object when its count reaches zero.
-struct RefObject271 {
-    virtual void Slot00();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
+namespace ns_NiPointer_NiDirectionalLight_dtor {
+// Only the counted base of the class matters here.
+class NiDirectionalLight : public NiRefObject {};
+}   // namespace ns_NiPointer_NiDirectionalLight_dtor
+template NiPointer<ns_NiPointer_NiDirectionalLight_dtor::NiDirectionalLight>::~NiPointer();
 
-struct Pointer271 {
-    RefObject271* m_pObject;
-    void NiPointer_NiDirectionalLight_dtor();
-};
-
-void Pointer271::NiPointer_NiDirectionalLight_dtor()
-{
-    RefObject271* object = m_pObject;
-    if (object && !InterlockedDecrement(&object->m_uiRefCount))
-        object->DeleteThis();
-}
 
 // @f4 0x140106740  gamebryo/corelibs/nimain/nismartpointer.h:119
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<NiTexture>::~NiPointer();
 
-void NiPointer_NiTexture_dtor(RefCounted** apObject)
-{
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
 
 // @f4 0x140106760  bsmain/Setting.h:1033
 namespace ns_SettingT_INIPrefSettingCollection_dtor {
@@ -1246,149 +1205,25 @@ BSTSmartPointer* BSTSmartPointer::BSTSmartPointer_operator_assign_TESModelDB(IOT
 }   // namespace ns_BSTSmartPointer_operator_assign_TESModelDB
 
 // @f4 0x1401069e0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSFadeNode_operator_assign_TES {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSFadeNode>& NiPointer<BSFadeNode>::operator=(BSFadeNode*);
 
-struct NiPointer_BSFadeNode {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSFadeNode* NiPointer_BSFadeNode_operator_assign_TES(NiPointer_BSFadeNode* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSFadeNode_operator_assign_TES
 
 // @f4 0x140106a20  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<ImageSpaceModifierInstance>&
+    NiPointer<ImageSpaceModifierInstance>::operator=(const NiPointer<ImageSpaceModifierInstance>&);
+
 
 // @f4 0x140106a60  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_LoadedAreaBound_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<LoadedAreaBound>& NiPointer<LoadedAreaBound>::operator=(LoadedAreaBound*);
 
-struct NiPointer_LoadedAreaBound {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_LoadedAreaBound* NiPointer_LoadedAreaBound_operator_assign(NiPointer_LoadedAreaBound* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_LoadedAreaBound_operator_assign
 
 // @f4 0x140106aa0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(const NiPointer<NiAVObject>&);
+
 
 // @f4 0x140106ae0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiTexture_operator_assign_TES {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiTexture>& NiPointer<NiTexture>::operator=(NiTexture*);
 
-struct NiPointer_NiTexture {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiTexture* NiPointer_NiTexture_operator_assign_TES(NiPointer_NiTexture* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiTexture_operator_assign_TES
 
 // @f4 0x140106b20  bsmain/Setting.h:1055
 namespace ns_SettingT_INIPrefSettingCollection_operator_assign_uint {

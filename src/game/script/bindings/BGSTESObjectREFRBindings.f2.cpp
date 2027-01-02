@@ -632,7 +632,7 @@ template<class T, class A> class BSTArray {
 public:
     template<class U> unsigned int Add(U);
 };
-struct ActorValueInfo {};
+class ActorValueInfo;
 class Cond { void* vptr; public:
     float get() { return ((float(*)(Cond*))(*(void***)this)[3])(this); }
     float check(ActorValueInfo* a) { return ((float(*)(Cond*, ActorValueInfo*))(*(void***)this)[1])(this, a); }

@@ -1746,7 +1746,7 @@ void Setting_dtor(void* obj);
 
 template <class T> class SettingT {
 public:
-    virtual void Unk0() {}
+    virtual void Unk0();
 };
 template class SettingT<INISettingCollection>;
 

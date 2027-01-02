@@ -556,7 +556,7 @@ BSPCGamepadDevice* BSPCGamepadDevice_scalar_deleting_dtor(BSPCGamepadDevice* sel
 // src: RTTI (??_7BSInputDevice@@6B@ vtable reference in the target).
 // The input device base object; only the fields the initializer touches are named.
 struct BSInputDevice {
-    virtual void vfunc() {}
+    virtual void vfunc();
     void* unk08;
     void* unk10;
     void* field18;
@@ -591,7 +591,7 @@ BSInputDevice::BSInputDevice(int arg)
 
 // @f4 0x141b321c0
 namespace ns_BSPCGamepadDeviceHandler_scalar_deleting_dtor {
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern void* BSPCGamepadDeviceHandler_vftable[];extern void* BSInputDevice_vftable[];
+extern void* BSPCGamepadDeviceHandler_vftable[];extern void* BSInputDevice_vftable[];
 struct BSPCGamepadDeviceDelegate{virtual void Initialize();virtual void Poll();virtual void Shutdown();virtual void IsConnected();virtual void DeleteThis(unsigned);};
 struct Part18{void* field00;void* field08;void* DeviceButtons_pTerminator;void* field18;void* DeviceButtons_pTable;void* field28;void BSTScatterTableBase_dtor_BSInputDevice();};struct Part48{void* field00;void* field08;void* ButtonNameIDMap_pTerminator;void* field18;void* ButtonNameIDMap_pTable;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void BSTScatterTableBase_dtor_BSFixedStringCS_uint();};struct BSPCGamepadDeviceHandler{void* vtable;void* field08;void* field10;Part18 a;Part48 b;BSPCGamepadDeviceDelegate* pCurrentPCGamePadDelegate;void BSInputDevice_ClearButtonMap();BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned);};BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned flags){vtable=BSPCGamepadDeviceHandler_vftable;if(pCurrentPCGamePadDelegate)pCurrentPCGamePadDelegate->DeleteThis(1);vtable=BSInputDevice_vftable;BSInputDevice_ClearButtonMap();b.BSTScatterTableBase_dtor_BSFixedStringCS_uint();a.BSTScatterTableBase_dtor_BSInputDevice();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_BSPCGamepadDeviceHandler_scalar_deleting_dtor

@@ -1863,7 +1863,7 @@ bool MagicItem_IsFlagSet(void *object, uint32_t index) {
 
 // @f4 0x14006afc0  shared/magic/AlchemyItem.h:98
 namespace ns_AlchemyItem_IsFood {
-struct AlchemyItem { void* vtbl; };
+class AlchemyItem;
 
 bool AlchemyItem_IsFood(AlchemyItem* self)
 {

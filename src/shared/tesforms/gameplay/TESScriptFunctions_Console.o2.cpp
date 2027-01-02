@@ -3210,10 +3210,7 @@ struct TypeInfo
     SmartPtr* __restrict parent;
 };
 
-struct String
-{
-    uint8_t pData[8];
-};
+struct String;
 
 extern uint8_t sEmptyStateNameC_TESScriptFunctions_Console[];
 uint8_t BSScript_ObjectTypeInfo_GetStateFunction(void*, const String&, const String&, SmartPtrHolder&, bool);
@@ -5138,11 +5135,7 @@ template <class T, class Allocator, uint32_t PAGE_SIZE>
 class BSTObjectArena : public Allocator
 {
 public:
-    struct Page
-    {
-        char cElements[sizeof(T) * PAGE_SIZE];
-        Page* pNext;
-    };
+    struct Page;
 
     uint32_t GetSize() const { return uiSize; }
 
@@ -12885,11 +12878,6 @@ struct Stack {
     uint8_t flags;
 };
 
-struct Item {
-    void* pObject;
-    Stack* spStackData;
-};
-
 struct Lambda {
     TESObjectREFR** refr;
     TESBoundObject** object;
@@ -15883,13 +15871,6 @@ struct SetPapyrusVarFunctor {
     void* value;
     SetPapyrusVarFunctor(const SetPapyrusVarFunctor& other) throw()
         : object(other.object), name(other.name), value(other.value) {}
-};
-}
-
-namespace std {
-template <class T> struct _Callable_obj {
-    T callee;
-    _Callable_obj(const T& value) throw() : callee(value) {}
 };
 }
 

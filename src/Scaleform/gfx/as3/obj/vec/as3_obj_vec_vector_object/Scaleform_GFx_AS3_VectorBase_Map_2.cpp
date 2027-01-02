@@ -150,10 +150,6 @@ class CallFrame;
 class GlobalSlotIndex;
 class PropRef;
 
-struct SlotInfo {
-    enum Attribute {};
-};
-
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -269,7 +265,7 @@ public:
         kVTableIndClosure = 17
     };
 
-    struct VStruct {};
+    struct VStruct;
     union V1U {
         bool VBool;
         long VInt;
@@ -457,9 +453,6 @@ public:
 
 class Object : public GASRefCountBase {
 public:
-    struct DynAttrsKey {
-        class HashFunctor {};
-    };
     class UserDataHolder;
 
     const Traits& GetTraits() const { return *pTraits; }

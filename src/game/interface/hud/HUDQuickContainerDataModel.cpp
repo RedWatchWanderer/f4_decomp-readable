@@ -1,5 +1,8 @@
 // Functions of game/interface/hud/HUDQuickContainerDataModel in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BaseFormComponent.h"
@@ -73,6 +76,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 template <class T> struct ArrayQuickSortFunctor;
 
@@ -4333,12 +4337,6 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
 namespace ns_HUDQuickContainerDataModel_lambda_0aa34b34_operator_call {
 class FormKey;
 
-// src: modding community (TESForm: form type byte at +0x1a)
-struct TESForm {
-    char unk00[0x1a];
-    uint8_t cFormType;  // 1a
-};
-
 // src: reasoned name. A record that points at its form at +0xe0.
 struct TESObjectREFR {
     char unk00[0xe0];
@@ -6592,9 +6590,7 @@ extern "C" {
 DroppedItemList* ExtraDataList_GetDroppedItemList(void* extraDataList);
 __declspec(noalias) void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(unsigned int* handle, BSPointerHandleSmartPointer* out);
 bool ExtraDataList_GetIsPlayableDroppedWeapon(TESObjectREFR* object);
-void BGSInventoryItem_ctor_ExtraDataList(void* item, void* form, void* extraList, unsigned int count);
 void TESObjectREFR_AddTemporaryInventoryItem(void* container, void* item);
-void BGSInventoryItem_dtor(void* item);
 void BSSimpleList_RemoveAll(void* list, void* unused1, void* unused2);
 }
 
@@ -6623,11 +6619,9 @@ void ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(void* thisPtr, const DropI
                     unsigned char questFlag = (unsigned char)((formFlags >> 5) & 1);
                     if (batteryFlag == 0 && questFlag == 0)
                     {
-                        BGSInventoryItem item;
-                        BGSInventoryItem_ctor_ExtraDataList(&item, object->data_pObjectReference, object->spExtraList, 1);
+                        BGSInventoryItem item((::TESBoundObject*)object->data_pObjectReference, (::ExtraDataList*)object->spExtraList, 1);
                         TESObjectREFR_AddTemporaryInventoryItem(arFunc->arContainer, &item);
                         *arFunc->addedTempItem = true;
-                        BGSInventoryItem_dtor(&item);
                     }
                 }
 
@@ -11639,38 +11633,13 @@ extern "C" Obj* BSTOptional_ViewCasterUpdateData_operator_assign(Obj* self, Obj*
 // @f4 0x140a9dc90  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct IMultiActivateUser {
+struct IMultiActivateUser : public BSIntrusiveRefCounted {
     virtual ~IMultiActivateUser();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_IMultiActivateUser {
-    IMultiActivateUser* pPtr;
-
-    BSTSmartPointer_IMultiActivateUser* BSTSmartPointer_operator_assign_HUDQuickContainerDataModel(const BSTSmartPointer_IMultiActivateUser& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_IMultiActivateUser* BSTSmartPointer_IMultiActivateUser::BSTSmartPointer_operator_assign_HUDQuickContainerDataModel(const BSTSmartPointer_IMultiActivateUser& aRhs)
-{
-    IMultiActivateUser* newObject = aRhs.pPtr;
-    IMultiActivateUser* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel::IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel::IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel::IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140a9dcd0
 namespace ns_MultiActivateManager_ButtonInfo_operator_assign {

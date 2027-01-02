@@ -199,11 +199,7 @@ public:
 namespace BSResource {
     unsigned int QPathSeparator();
 
-    class Location {
-    public:
-        void* pVTable;
-        bool bMounted;
-    };
+    class Location;
 
     namespace CacheDrive {
         class Op {
@@ -352,11 +348,7 @@ namespace BSResource {
 
     unsigned int QPathSeparator();
 
-    class Location {
-    public:
-        virtual ~Location();
-        bool bMounted;
-    };
+    class Location;
 
     class ICacheDriveOp : public BSIntrusiveRefCounted {
     public:

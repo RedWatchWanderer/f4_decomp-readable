@@ -105,10 +105,6 @@ namespace BSModelDB
     // src: PDB 1.10.155 (struct DBTraits, its nested ArgsType; the size, 0x1)
     struct DBTraits
     {
-        struct ArgsType
-        {
-            uint8_t unknown000[0x10];
-        };
     };
 }
 

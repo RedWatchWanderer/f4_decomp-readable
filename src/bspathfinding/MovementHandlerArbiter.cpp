@@ -780,7 +780,7 @@ void MovementAgent_ctor(void* object);
 
 struct MovementHandlerAgent
 {
-    virtual void unknown000() {}
+    virtual void unknown000();
     uint8_t unknown008[0x10];
     void* unknown018;
 

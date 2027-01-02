@@ -434,8 +434,7 @@ int32_t hkbLuaBase_unloadScript(LuaOptions* options)
 // @f4 0x1419f8980  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:369
 namespace ns_hkbLuaBase_changeLuaPath {
 namespace hkbInternal {
-struct lua_State {
-};
+struct lua_State;
 }
 
 extern "C" void hkbInternal_lua_pushstring(hkbInternal::lua_State* L);
@@ -2475,10 +2474,10 @@ void hkbLuaBase_accessCharacter_LuaOptions(uint64_t L)
 
 // @f4 0x1419fb270  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:1133
 namespace ns_hkbLuaBase_accessSkeleton_hkbCharacter {
-namespace hkbInternal { struct lua_State { }; }
+namespace hkbInternal { struct lua_State; }
 struct hkbCharacterSetup { unsigned char pad[0x20]; void* m_animationSkeleton; };
 struct hkbCharacter { unsigned char pad[0x78]; hkbCharacterSetup* m_setup; };
-class hkaSkeleton { };
+class hkaSkeleton;
 
 extern "C" void hkbLuaBase_hklua_error(hkbInternal::lua_State* L, int available,
                               const void* message);
@@ -2864,11 +2863,6 @@ public:
   hkArray<int> m_eventInfos;
   hkArray<hkbVariableBounds> m_variableBounds;
 };
-class hkbSymbolIdMap : public hkReferencedObject {
-public:
-  virtual int getExternal(int) const;
-  virtual int getInternal(int) const;
-};
 class hkbBehaviorGraph {
 public:
   char m_nodeState[200];
@@ -3122,12 +3116,6 @@ public:
 	hkArray<hkStringPtr,hkContainerHeapAllocator> m_floatSlots;
 	hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;
 	hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;
-};
-class hkaBone
-{
-public:
-	hkStringPtr m_name;
-	hkBool m_lockTranslation;
 };
 class hkbGeneratorOutput
 {
@@ -4162,9 +4150,7 @@ int hkbLuaBase_hkVector4_dot3(void* __restrict L)
 // @f4 0x1419fce00  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:43
 namespace ns_hkbLuaBase_hkVector4_setDot3 {
 
-struct lua_State {
-    uint8_t unk00[0x100];
-};
+struct lua_State;
 
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 void* hkbLuaBase_hkVector4_check(void*, int);
@@ -5812,79 +5798,7 @@ namespace hkbInternal {
 	};
 }
 namespace hkbInternal {
-	struct HksObject
-	{
-		unsigned int t;
-		hkbInternal::HksValue v;
-	};
-}
-namespace hkbInternal { namespace hks {
-	struct ApiStack
-	{
-		hkbInternal::HksObject* top;
-		hkbInternal::HksObject* base;
-		hkbInternal::HksObject* alloc_top;
-		hkbInternal::HksObject* bottom;
-	};
-}}
-namespace hkbInternal { namespace hks {
-	class CallStack
-	{
-	public:
-		struct ActivationRecord;
-		hkbInternal::hks::CallStack::ActivationRecord* m_records;
-		hkbInternal::hks::CallStack::ActivationRecord* m_lastrecord;
-		hkbInternal::hks::CallStack::ActivationRecord* m_current;
-		const hkbInternal::hksInstruction* m_current_lua_pc;
-		const hkbInternal::hksInstruction* m_hook_return_addr;
-		int m_hook_level;
-	};
-}}
-namespace hkbInternal { namespace hks {
-	class GenericChunkHeader
-	{
-	public:
-		unsigned __int64 m_flags;
-	};
-}}
-namespace hkbInternal { namespace hks {
-	class ChunkHeader : public hkbInternal::hks::GenericChunkHeader
-	{
-	public:
-		hkbInternal::hks::ChunkHeader* m_next;
-	};
-}}
-namespace hkbInternal { namespace hks {
-	struct DebugHook
-	{
-		void* m_callback;
-		int m_mask;
-		int m_count;
-		int m_counter;
-		bool m_inuse;
-		const hkbInternal::hksInstruction* m_prevPC;
-	};
-}}
-namespace hkbInternal {
-	struct lua_State : public hkbInternal::hks::ChunkHeader
-	{
-		enum Status {};
-		hkbInternal::hks::HksGlobal* m_global;
-		hkbInternal::hks::CallStack m_callStack;
-		hkbInternal::hks::ApiStack m_apistack;
-		hkbInternal::hks::UpValue* pending;
-		hkbInternal::HksObject globals;
-		hkbInternal::HksObject m_cEnv;
-		hkbInternal::hks::CallSite* m_callsites;
-		int m_numberOfCCalls;
-		void* m_context;
-		hkbInternal::hks::InternString* m_name;
-		hkbInternal::lua_State* m_next;
-		hkbInternal::lua_State* m_nextStateStack;
-		hkbInternal::lua_State::Status m_status;
-		hkbInternal::HksError m_error;
-		hkbInternal::hks::DebugHook m_debugHook;
-	};
+	struct lua_State;
 }
 int hkbLuaBase::hkQuaternion_mul(hkbInternal::lua_State * L)
 {
@@ -7181,79 +7095,7 @@ namespace hkbInternal {
 	};
 }
 namespace hkbInternal {
-	struct HksObject
-	{
-		unsigned int t;
-		hkbInternal::HksValue v;
-	};
-}
-namespace hkbInternal { namespace hks {
-	struct ApiStack
-	{
-		hkbInternal::HksObject* top;
-		hkbInternal::HksObject* base;
-		hkbInternal::HksObject* alloc_top;
-		hkbInternal::HksObject* bottom;
-	};
-}}
-namespace hkbInternal { namespace hks {
-	class CallStack
-	{
-	public:
-		struct ActivationRecord;
-		hkbInternal::hks::CallStack::ActivationRecord* m_records;
-		hkbInternal::hks::CallStack::ActivationRecord* m_lastrecord;
-		hkbInternal::hks::CallStack::ActivationRecord* m_current;
-		const hkbInternal::hksInstruction* m_current_lua_pc;
-		const hkbInternal::hksInstruction* m_hook_return_addr;
-		int m_hook_level;
-	};
-}}
-namespace hkbInternal { namespace hks {
-	class GenericChunkHeader
-	{
-	public:
-		unsigned __int64 m_flags;
-	};
-}}
-namespace hkbInternal { namespace hks {
-	class ChunkHeader : public hkbInternal::hks::GenericChunkHeader
-	{
-	public:
-		hkbInternal::hks::ChunkHeader* m_next;
-	};
-}}
-namespace hkbInternal { namespace hks {
-	struct DebugHook
-	{
-		void* m_callback;
-		int m_mask;
-		int m_count;
-		int m_counter;
-		bool m_inuse;
-		const hkbInternal::hksInstruction* m_prevPC;
-	};
-}}
-namespace hkbInternal {
-	struct lua_State : public hkbInternal::hks::ChunkHeader
-	{
-		enum Status {};
-		hkbInternal::hks::HksGlobal* m_global;
-		hkbInternal::hks::CallStack m_callStack;
-		hkbInternal::hks::ApiStack m_apistack;
-		hkbInternal::hks::UpValue* pending;
-		hkbInternal::HksObject globals;
-		hkbInternal::HksObject m_cEnv;
-		hkbInternal::hks::CallSite* m_callsites;
-		int m_numberOfCCalls;
-		void* m_context;
-		hkbInternal::hks::InternString* m_name;
-		hkbInternal::lua_State* m_next;
-		hkbInternal::lua_State* m_nextStateStack;
-		hkbInternal::lua_State::Status m_status;
-		hkbInternal::HksError m_error;
-		hkbInternal::hks::DebugHook m_debugHook;
-	};
+	struct lua_State;
 }
 // Lua binding: a:setMulMulInverse(b, c).
 int hkbLuaBase::hkQsTransform_setMulMulInverse(hkbInternal::lua_State * L)
@@ -8251,13 +8093,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -8280,13 +8115,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

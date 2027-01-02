@@ -105,7 +105,7 @@ public:
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -116,8 +116,11 @@ namespace Scaleform {
 class RefCountImplCore
 {
 protected:
-    int    RefCount;
+    volatile int    RefCount;
 public:
+     RefCountImplCore() : RefCount(1) {}
+     // a copied object starts with a count of its own
+     RefCountImplCore(const RefCountImplCore&) : RefCount(1) {}
      virtual ~RefCountImplCore();
 };
 class RefCountNTSImplCore
@@ -133,9 +136,6 @@ class RefCountVImpl : public RefCountImplCore
 {
 public:
     virtual void      AddRef();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -329,6 +329,11 @@ struct ComplexFill : public RefCountBase<ComplexFill, StatRender_TreeCache_Mem>
     Ptr<Image>          pImage;
     Ptr<GradientData>   pGradient;
     Matrix2F            ImageMatrix;
+    struct ImageFillMode
+    {
+        unsigned char Fill;
+    };
+    ImageFillMode       FillMode;
     unsigned            BindIndex;
 };
 struct FillStyleType

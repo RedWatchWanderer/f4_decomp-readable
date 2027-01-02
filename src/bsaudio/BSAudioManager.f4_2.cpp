@@ -15,12 +15,7 @@ struct BSAudioManager;
 
 struct BSISoundDescriptor
 {
-    struct ExtraResolutionData
-    {
-        uint32_t uiTypeID;
-        unsigned char pad04[4];
-        void* pPayload;
-    };
+    struct ExtraResolutionData;
 
     struct Resolution;
 

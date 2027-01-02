@@ -1346,10 +1346,6 @@ extern "C" void AIProcess_ClearFaceAnimationData(AIProcess_ClearFaceAnimationDat
 
 // @f4 0x140e6fb80  game/ai/AIProcess_MiddleHigh.cpp:1249
 namespace ns_AIProcess_GetIdleDoneOnce {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
@@ -7492,10 +7488,6 @@ extern "C" void AIProcess_SetFurnitureIndex(AIProcess* rcx, uint32_t aiIndex)
 
 // @f4 0x140e75790  game/ai/AIProcess_MiddleHigh.cpp:4837
 namespace ns_AIProcess_GetFurnitureEntryLeftFootFirst {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
@@ -8881,15 +8873,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -8924,20 +8916,26 @@ public:
 };
 
 template <class T, class Manager>
-bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(HandleType &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned iBits = aHandle.iBits;
-  if (iBits) {
-    const unsigned iIndex = iBits & 0x1fffff;
-    const unsigned iAge = iBits & 0x3e00000;
-    HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
-      spSmartPointerOut = 0;
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.m_pObject != 0;
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(HandleType &aHandle, NiPointer<T> &spSmartPointerOut) throw()
+{
+    const unsigned int bits = aHandle.iBits;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->uiRefCount) >> 11) != index)
+        {
+            aHandle.iBits = 0;
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.m_pObject != 0;
 }
 class TESForm {
 public:
@@ -9287,10 +9285,6 @@ bool AIProcess_GetEndIdlesPlayed(const void *object) {
 
 // @f4 0x140e77fa0  game/ai/AIProcess_MiddleHigh.cpp:5808
 namespace ns_AIProcess_GetAlphaMult {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
@@ -10179,10 +10173,6 @@ void AIProcess_TryReserveProjectileClones(AIProcess* object)
 
 // @f4 0x140e785d0  game/ai/AIProcess_MiddleHigh.cpp:3672
 namespace ns_AIProcess_GetArchetypeChangeType {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
@@ -11895,10 +11885,6 @@ int AIProcess::GetWardState() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0xf8)
 
 // @f4 0x140e79650  game/ai/AIProcess_MiddleHigh.cpp:6250
 namespace ns_AIProcess_GetMaxWardPower {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct MiddleHighProcessData {
@@ -13788,7 +13774,6 @@ class TESBoundObject;
 class MiddleLowProcessData;
 
 // src: PC_PDB_2019 (the reference's base classes and object data).
-class BSHandleRefObject : public NiRefObject {};
 
 template <class Event>
 class BSTEventSink {
@@ -13807,12 +13792,6 @@ public:
     BSSpinLock lock;
     bool notifying;
 };
-
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -14239,16 +14218,6 @@ public:
 	virtual ~NiRefObject();
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void DecRefCount()
-	{
-		if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-			DeleteThis();
-	}
 };
 
 class NiPointer_Actor;
@@ -14773,10 +14742,6 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor *apActor,
 // @f4 0x140e80650  game/ai/AIProcess_MiddleHigh.cpp:6812
 namespace ns_AIProcess_CheckforNewPackage_MiddleHigh {
 class Actor;
-class TESObjectREFR : public TESForm {
-public:
-  void InitDefaultWorn(bool, bool);
-};
 struct SitSleepMethods {
   void *movementMethods[36];
   unsigned (*DoGetSitSleepState)(const class ActorState *);
@@ -15269,15 +15234,6 @@ struct MiddleHighProcessData
     uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
     uint64_t : 64; uint32_t : 32;
     ObjectRefHandle hCurrentFurniture;
-};
-
-// src: PC_PDB_2019, Actor base names and positions.
-class MagicTarget
-{
-protected:
-    virtual ~MagicTarget();
-    uint64_t : 64;
-    uint64_t : 64;
 };
 
 class ActorState
@@ -16567,7 +16523,7 @@ class TESForm {
 public:
     static TESForm* GetFormByNumericID(unsigned int formID);
 };
-class TESBoundObject : public TESForm {};
+class TESBoundObject;
 
 class BGSLoadGameBuffer {
 public:
@@ -16824,10 +16780,7 @@ public:
   T *ptr;
 };
 
-class TESModel {
-public:
-  char data[8];
-};
+class TESModel;
 
 struct BSModelDB {
   struct DBTraits {
@@ -19948,11 +19901,6 @@ void ActiveEffectList_ForEach_lambda_d9fb5679(ActiveEffectList* list, const Func
 
 // @f4 0x140e89820  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e094dfab {
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct Item
 {
@@ -20801,8 +20749,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.spStackData)
                 rItem.spStackData->uiCount = uiCount < 1 ? 1 : uiCount;
             eResult = rFunctor(rScratchItem);

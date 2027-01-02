@@ -6,6 +6,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NDEBUG    // the game was built without the checks of DirectXMath.h
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSScrapArray.h"
@@ -57,8 +58,8 @@ public:
             pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) {
-        T* pOld = pObject;
-        if (pOld != apObject) {
+        if (pObject != apObject) {
+            T* pOld = pObject;
             if (apObject)
                 apObject->IncRefCount();
             pObject = apObject;
@@ -110,11 +111,6 @@ public:
     unsigned char pad_0030[0x90];
     NiPoint3 Angle;   // 0xc0 (data.Angle)
     unsigned char pad_00cc[0x44];
-};
-class IMovementState {
-public:
-    virtual ~IMovementState();
-    void GetDirectionAngles(NiPoint3& arAngles, bool abHeadingOnly) const;
 };
 class ActorState : public IMovementState {
 public:
@@ -906,36 +902,11 @@ template <uint32_t N> class BSTSmallArrayHeapAllocator
     } ExtendedBuffer;
 };
 
-// src: PC_PDB_2019 TESForm
-class TESForm
-{
-  public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
-
 // src: PC_PDB_2019 TESObjectREFR
 class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
-
-
-// src: PC_PDB_2019 ActorState
-class ActorState
-{
-  public:
-    virtual ~ActorState();
-
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-};
 
 
 // src: PC_PDB_2019 BSTArray

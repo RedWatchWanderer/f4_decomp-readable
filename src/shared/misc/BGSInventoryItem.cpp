@@ -5,6 +5,9 @@
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
@@ -42,6 +45,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1401a5530  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -483,11 +488,6 @@ bool BGSInventoryItem_Stack::HaveEquivalentStackData(
 
 // @f4 0x1401a5980  shared/misc/BGSInventoryItem.cpp:575
 namespace ns_BGSInventoryItem_Stack_HasKeyword {
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {};
 class BGSInventoryItem {
 public:
@@ -1328,13 +1328,6 @@ bool BGSInventoryItem::IsQuestObject(unsigned int auiStackID) const
 
 // @f4 0x1401a63e0  shared/misc/BGSInventoryItem.cpp:271
 namespace ns_BGSInventoryItem_CanBePickedUp {
-
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 struct Stack
 {
@@ -3037,11 +3030,7 @@ struct BGSInventoryItem
     void Enchant(EnchantmentItem* apEnch) const;
 };
 
-struct Item
-{
-    void* pObject;
-    BGSInventoryItem::StackPointer spStackData;
-};
+struct Item;
 
 struct BSTSmartPointer_BGSInventoryItem_Stack
 {
@@ -5496,38 +5485,13 @@ void BSTEventSource_BGSInventoryItemEvent_Event::BSTEventSource_BGSInventoryItem
 // @f4 0x1401a9f30  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct Stack {
+struct Stack : public BSIntrusiveRefCounted {
     virtual ~Stack();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BGSInventoryItem_Stack {
-    Stack* pPtr;
-
-    BSTSmartPointer_BGSInventoryItem_Stack* BSTSmartPointer_operator_assign_BGSInventoryItem(const BSTSmartPointer_BGSInventoryItem_Stack& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BGSInventoryItem_Stack* BSTSmartPointer_BGSInventoryItem_Stack::BSTSmartPointer_operator_assign_BGSInventoryItem(const BSTSmartPointer_BGSInventoryItem_Stack& aRhs)
-{
-    Stack* newObject = aRhs.pPtr;
-    Stack* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1401a9f70  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)

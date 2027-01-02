@@ -126,7 +126,7 @@ template <class T> class hkRelArray {
     hkUint16 m_offset;
 };
 
-class hkcdVertex : public hkVector4f {};
+class hkcdVertex;
 class hknpConvexShape : public hknpShape {
   public:
     const hkcdVertex *getVertices() const { return m_vertices.begin(); }

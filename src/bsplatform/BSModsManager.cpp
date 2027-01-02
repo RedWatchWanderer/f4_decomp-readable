@@ -33,6 +33,8 @@
 #include "enums/bnet_Language.h"
 #include "types/BSSystemFileStorage.h"
 #include "BSFixedString.h"
+#include "shared/bnet_types.h"
+#include <xutility>
 
 // @f4 0x14257cbc0  bsplatform/BSModsManager.cpp:54
 namespace ns_BSPlatform_BSModsManager_ctor {
@@ -2139,10 +2141,7 @@ enum BNetError : uint64_t {
     BNET_ERROR_NONE = 0
 };
 
-class HttpResponseInfo {
-public:
-    uint64_t pad;
-};
+class HttpResponseInfo;
 
 class UgcCategory {
 public:
@@ -5160,20 +5159,7 @@ public:
     static __forceinline T* New(A1 arg1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(arg1); }
 };
 
-class UniquePtrFactory
-{
-public:
-    template <class T>
-    static UniquePtr<T> Create(T* p);
-};
 }
-
-class CallbackFactory
-{
-public:
-    template <class T, class A1>
-    static UniquePtr<T> Create(A1 a1);
-};
 
 }
 
@@ -9083,64 +9069,10 @@ void std_Uninit_copy_Platform_Scalar_ptr_iterator_tag(void* _First, void* _Last,
 }   // namespace ns_std_Uninit_copy_Platform_Scalar_ptr_iterator_tag
 
 // @f4 0x14258a700  VC/xmemory:371
-namespace ns_std_Uninit_copy_move_iterator_char {
-struct std_move_iterator
-{
-    char* current;
-    char& operator*() const { return *current; }
-    std_move_iterator& operator++() { ++current; return *this; }
-    bool operator!=(const std_move_iterator& o) const { return current != o.current; }
-};
-
-char* std_Uninit_copy_move_iterator_char(std_move_iterator _First, std_move_iterator _Last, char* _Dest, Alloc& _Al)
-{
-    char* start = _Dest;
-    try
-    {
-        for (; _First != _Last; ++_Dest, ++_First)
-        {
-            if (_Dest)
-                *_Dest = *_First;
-        }
-    }
-    catch (...)
-    {
-        for (; start != _Dest; ++start)
-            ;
-        throw;
-    }
-    return _Dest;
-}
-}   // namespace ns_std_Uninit_copy_move_iterator_char
+template char *std::_Uninit_copy<std::move_iterator<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char> > > >,char *,bnet::_impl::StdAllocator<char> >(std::move_iterator<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char> > > >, std::move_iterator<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<char> > > >, char *, std::_Wrap_alloc<bnet::_impl::StdAllocator<char> > &, std::_Nonscalar_ptr_iterator_tag);
 
 // @f4 0x14258a740  VC/xmemory:623
-namespace ns_std_Uninit_def_fill_n_char_Nonscalar_ptr_iterator_tag {
-namespace bnet { namespace _impl {
-template <class T> class StdAllocator { public: typedef T value_type; };
-} }
-
-namespace std {
-struct _Nonscalar_ptr_iterator_tag {};
-template <class A> struct _Wrap_alloc : public A {};
-
-// src: PC_PDB_2019 0x14258a740
-template <class _FwdIt, class _Diff, class _Alloc, class _Ty>
-void _Uninit_def_fill_n(_FwdIt _First, _Diff _Count, _Wrap_alloc<_Alloc>& _Al, _Ty*, _Nonscalar_ptr_iterator_tag)
-{
-    _FwdIt _Next = _First;
-    try {
-        for (; 0 < _Count; --_Count, ++_First)
-            ::new ((void*)&*_First) _Ty();
-    } catch (...) {
-        for (; _Next != _First; ++_Next)
-            ;
-        throw;
-    }
-}
-
-template void _Uninit_def_fill_n<char*, unsigned __int64, bnet::_impl::StdAllocator<char>, char>(char*, unsigned __int64, _Wrap_alloc<bnet::_impl::StdAllocator<char> >&, char*, _Nonscalar_ptr_iterator_tag);
-}
-}   // namespace ns_std_Uninit_def_fill_n_char_Nonscalar_ptr_iterator_tag
+template void std::_Uninit_def_fill_n<char *,unsigned __int64,bnet::_impl::StdAllocator<char>,char>(char *, unsigned __int64, std::_Wrap_alloc<bnet::_impl::StdAllocator<char> > &, char *, std::_Nonscalar_ptr_iterator_tag);
 
 // @f4 0x14258a770  VC/xmemory:649
 namespace ns_std_Uninit_def_fill_n_char_Scalar_ptr_iterator_tag {
@@ -9228,87 +9160,10 @@ template BnetString64* std::_Uninit_move<BnetString64*, BnetString64*, bnet::_im
 }   // namespace ns_std_Uninit_move_FixedString_64
 
 // @f4 0x14258a840  VC/xmemory:426
-namespace ns_std_Uninit_move_Platform_Nonscalar_ptr_iterator_tag {
-// src: PC_PDB_2019 0x14258a840
-
-namespace bnet
-{
-    enum Platform
-    {
-        Platform_None = 0
-    };
-
-    namespace _impl
-    {
-        template <class T>
-        class StdAllocator
-        {
-        public:
-            typedef T value_type;
-
-            // Placement-constructs one element at the destination.
-            template <class U>
-            void construct(U* dest, const U& value)
-            {
-                if (dest)
-                    ::new (dest) U(value);
-            }
-
-            // Trivial elements need no destruction.
-            template <class U>
-            void destroy(U* dest)
-            {
-                (void)dest;
-            }
-        };
-    }
-
-    template <class Alloc>
-    class WrapAlloc : public Alloc
-    {
-    public:
-        template <class U>
-        void construct(U* dest, const U& value)
-        {
-            Alloc::construct(dest, value);
-        }
-
-        template <class U>
-        void destroy(U* dest)
-        {
-            Alloc::destroy(dest);
-        }
-    };
+namespace bnet {
+    enum Platform : int;
 }
-
-namespace std
-{
-    struct _Nonscalar_ptr_iterator_tag
-    {
-    };
-}
-
-bnet::Platform* std_Uninit_move_Platform(bnet::Platform* _First, bnet::Platform* _Last, bnet::Platform* _Dest,
-                              bnet::WrapAlloc<bnet::_impl::StdAllocator<bnet::Platform> >& _Al,
-                              bnet::Platform*, std::_Nonscalar_ptr_iterator_tag)
-{
-    bnet::Platform* next = _Dest;
-
-    try
-    {
-        for (; _First != _Last; ++_Dest, ++_First)
-            _Al.construct(_Dest, *_First);
-    }
-    catch (...)
-    {
-        for (; next != _Dest; ++next)
-            _Al.destroy(next);
-        throw;
-    }
-
-    return _Dest;
-}
-}   // namespace ns_std_Uninit_move_Platform_Nonscalar_ptr_iterator_tag
+template bnet::Platform *std::_Uninit_move<enum bnet::Platform *,enum bnet::Platform *,bnet::_impl::StdAllocator<enum bnet::Platform>,enum bnet::Platform>(bnet::Platform *, bnet::Platform *, bnet::Platform *, std::_Wrap_alloc<bnet::_impl::StdAllocator<enum bnet::Platform> > &, bnet::Platform *, std::_Nonscalar_ptr_iterator_tag);
 
 // @f4 0x14258a880  VC/xmemory:448
 namespace ns_std_Uninit_move_Platform_Scalar_ptr_iterator_tag {
@@ -9909,35 +9764,10 @@ void std_allocator_traits_destroy_FixedString_128(void* _Al, bnet__impl_FixedStr
 }   // namespace ns_std_allocator_traits_destroy_FixedString_128
 
 // @f4 0x14258ba60  VC/vector:1256
-namespace ns_std_vector_insert_Platform {
-struct forward_iterator_tag {
-};
-
-struct std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform;
-void std_vector_Insert_Platform(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform* vector, int32_t* where, const int32_t* first, const int32_t* last, forward_iterator_tag tag);
-
-struct IntIterator {
-    __forceinline IntIterator(int32_t* ptr) : ptr(ptr) {}
-
-    int32_t* ptr;
-};
-
-struct std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform {
-    IntIterator std_vector_insert_Platform(IntIterator where, const int32_t* first, const int32_t* last);
-
-    int32_t* _Myfirst;
-    int32_t* _Mylast;
-    int32_t* _Myend;
-};
-
-// src: VS2012 <vector> (insert(where, first, last))
-IntIterator std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::std_vector_insert_Platform(IntIterator where, const int32_t* _First, const int32_t* _Last) {
-    ptrdiff_t _Off = where.ptr - _Myfirst;
-    forward_iterator_tag tag;
-    std_vector_Insert_Platform(this, where.ptr, _First, _Last, tag);
-    return IntIterator(_Myfirst + _Off);
+namespace bnet {
+    enum Platform : int;
 }
-}   // namespace ns_std_vector_insert_Platform
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<enum bnet::Platform> > > std::vector<enum bnet::Platform,bnet::_impl::StdAllocator<enum bnet::Platform> >::insert<enum bnet::Platform *>(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<enum bnet::Platform> > >, bnet::Platform *, bnet::Platform *);
 
 // @f4 0x14258bf50  VC/xutility:3433
 namespace ns_std_rotate_char {
@@ -14874,31 +14704,8 @@ extern "C" void std_unique_ptr_dtor_BSDownloadRequest(void* rcx)
 }   // namespace ns_std_unique_ptr_dtor_BSDownloadRequest
 
 // @f4 0x142591600  VC/Memory:1398
-namespace ns_std_unique_ptr_dtor_BSSystemFileStorage {
-struct std_unique_ptr_BSSystemFileStorage { BSSystemFileStorage* _Myptr; };   // the members used here
-
-struct std_auto_ptr_Json_CharReader_dtor_VirtualTable
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-};
-
-extern "C" void std_auto_ptr_Json_CharReader_dtor_VirtualMethod(void* rdx, int32_t edx);
-
-extern "C" void std_unique_ptr_dtor_BSSystemFileStorage(std_unique_ptr_BSSystemFileStorage* rcx)
-{
-    void* obj = rcx->_Myptr;
-
-    if (obj != nullptr)
-    {
-        std_auto_ptr_Json_CharReader_dtor_VirtualTable* vtable = *(std_auto_ptr_Json_CharReader_dtor_VirtualTable**)obj;
-        void* method_ptr = vtable->unk00;
-        ((void (*)(void*, int32_t))method_ptr)(obj, 1);
-    }
-}
-}   // namespace ns_std_unique_ptr_dtor_BSSystemFileStorage
+class BSSystemFileStorage;
+template std::unique_ptr<BSSystemFileStorage,std::default_delete<BSSystemFileStorage> >::~unique_ptr(void);
 
 // @f4 0x142591620  VC/Memory:1398
 namespace ns_std_unique_ptr_dtor_BSUploadRequest {

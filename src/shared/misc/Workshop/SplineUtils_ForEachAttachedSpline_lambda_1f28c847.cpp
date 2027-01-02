@@ -315,7 +315,7 @@ public:
     operator TESObjectREFR*() const { return m_pObject; }
     void operator=(TESObjectREFR* apRef)
     {
-        if (apRef != m_pObject)
+        if (m_pObject != apRef)
         {
             TESObjectREFR* old = m_pObject;
             if (apRef)

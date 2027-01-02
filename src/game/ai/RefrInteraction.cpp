@@ -598,8 +598,8 @@ template <class T> class NiPointer {
             ptr->Release();
     }
     void Set(T *value) throw() {
-        T *old = ptr;
-        if (old != value) {
+        if (ptr != value) {
+            T *old = ptr;
             if (value)
                 value->IncRefCount();
             ptr = value;
@@ -841,14 +841,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -1446,8 +1446,8 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefHandle();
             m_pObject = apObject;

@@ -3799,6 +3799,9 @@ int32_t ActorMagicCaster_lambda_019470d1_operator_call(void** owner)
 }   // namespace ns_ActorMagicCaster_lambda_019470d1_operator_call
 
 // @f4 0x140c550b0  game/magic/ActorMagicCaster.cpp:114
+class ActionQueue;
+class ActorState;
+class BGSAnimationSequencer;
 namespace ns_SourceActionMap_DoAction {
 class TESFile;
 
@@ -3843,6 +3846,9 @@ public:
     };
 
     virtual ~ActionInput() throw();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action,
@@ -3882,6 +3888,7 @@ public:
 
     virtual ~BGSActionData() throw() {}
     virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 
 private:
     __m128i actionState;
@@ -3899,6 +3906,9 @@ public:
     }
 
     virtual ~TESActionData() throw() {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
 

@@ -146,11 +146,7 @@ public:
     AIProcess* pCurrentProcess;   // +0x300
 };
 
-struct DISMEMBER_DATA {
-    int iLimb;
-    int iCause;
-    BSPointerHandle<Actor> hKiller;
-};
+struct DISMEMBER_DATA;
 
 // One packed argument slot: every argument takes 8 bytes (guessed layout).
 union BSPackedTaskArg {

@@ -416,6 +416,8 @@ struct XML_ParserStruct {
   XML_Char m_namespaceSeparator;
   XML_Parser m_parentParser;
   XML_ParsingStatus m_parsingStatus;
+  XML_Bool m_isParamEntity;
+  XML_Bool m_useForeignDTD;
   enum XML_ParamEntityParsing m_paramEntityParsing;
   unsigned long m_hash_secret_salt;
 };
@@ -618,7 +620,7 @@ struct XML_ParserStruct {
 #define XmlGetAttributes(enc, ptr, attsMax, atts) (((enc)->getAtts)(enc, ptr, attsMax, atts))
 char *poolStoreString(STRING_POOL *pool, const ENCODING *enc, const char *ptr, const char *end);
 enum XML_Error storeAttributeValue(XML_Parser parser, const ENCODING *enc, XML_Bool isCdata, const char *ptr, const char *end, STRING_POOL *pool);
-int poolGrow(STRING_POOL *pool);
+XML_Bool FASTCALL poolGrow(STRING_POOL *pool);
 XML_Char *poolCopyString(STRING_POOL *pool, const XML_Char *s);
 ATTRIBUTE_ID *getAttributeId(XML_Parser parser, const ENCODING *enc, const char *start, const char *end);
 int setElementTypePrefix(XML_Parser parser, ELEMENT_TYPE *elementType);

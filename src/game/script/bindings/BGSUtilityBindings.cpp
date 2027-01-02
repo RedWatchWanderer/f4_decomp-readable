@@ -3137,7 +3137,7 @@ public:
     RawType GetRawType() const;
 };
 
-class IVirtualMachine {};
+class IVirtualMachine;
 
 class Variable {
     void Assign(const Variable& other);
@@ -4114,15 +4114,7 @@ bool BSScript_NativeFunction3::MarshallAndDispatch(
 // @f4 0x141456aa0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_StaticFunctionTag_BSFixedString {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;

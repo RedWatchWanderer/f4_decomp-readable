@@ -243,7 +243,7 @@ public:
     void* pForm;
 };
 
-struct TESObjectREFR { };
+class TESObjectREFR;
 
 struct TESForm
 {

@@ -1,5 +1,7 @@
 // Functions of shared/ai/PackageDataCustom in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <stdint.h>
@@ -42,6 +44,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14071fe20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -281,11 +285,6 @@ namespace ns_TESCustomPackageData_dtor {
 struct TESCustomPackageData;
 class IProcedureTreeItem;
 struct BGSPackageDataNameMap;
-
-struct BGSPackageDataList
-{
-	char data[0x18];
-};
 
 struct TESCustomPackageData
 {
@@ -764,13 +763,6 @@ public:
     void SetProcedure(IProcedure* apProcedure);
 };
 
-// src: symbol map (BGSProcedureTreeBranch)
-class BGSProcedureTreeBranch : public IProcedureTreeItem
-{
-public:
-    virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
-};
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit> ProcedureFactory;
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;
 
@@ -975,13 +967,6 @@ class BGSProcedureTreeProcedure : public IProcedureTreeItem
 {
 public:
     void SetProcedure(IProcedure* apProcedure);
-};
-
-// src: symbol map (BGSProcedureTreeBranch)
-class BGSProcedureTreeBranch : public IProcedureTreeItem
-{
-public:
-    virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
 };
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit> ProcedureFactory;
@@ -1794,14 +1779,6 @@ class PackageDataTarget : public PackageDataTargetBase, public IPackageData
 public:
     uint8_t pad10[0x18 - 0x10];
     PackageTarget* pTarget;             // 18
-};
-
-// src: PC_PDB_2019 (PACKAGE_DATA)
-struct PACKAGE_DATA
-{
-    uint32_t iPackFlags;                // 00
-    char cPackType;                     // 04
-    uint8_t pad05[0x10 - 0x05];
 };
 
 // src: PC_PDB_2019 (TESPackage)
@@ -2727,9 +2704,7 @@ BGSPackageDataNameMap::~BGSPackageDataNameMap() throw()
 
 // @f4 0x140722420  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PackageDataCustom {
-struct BGSPackageDataNameMap {
-    uint32_t uiRefCount;
-};
+struct BGSPackageDataNameMap : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BGSPackageDataNameMap {
     BGSPackageDataNameMap* pPtr;
@@ -2743,9 +2718,7 @@ BSTSmartPointer_BGSPackageDataNameMap* BSTSmartPointer_operator_assign_PackageDa
     BGSPackageDataNameMap* incoming = aRhs->pPtr;
     BGSPackageDataNameMap* ptmp = handle->pPtr;
     if (incoming != ptmp) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BGSPackageDataNameMap>::Acquire(incoming);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BGSPackageDataNameMap_dtor(ptmp);
             MemoryManager::Instance().Deallocate(ptmp, false);

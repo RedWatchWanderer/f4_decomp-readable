@@ -385,12 +385,6 @@ namespace hkcdDynamicTree
 	// src: PDB 1.10.155 (class and members)
 	struct AnisotropicMetric
 	{
-		// src: PDB 1.10.155 (class and members)
-		struct MetricData
-		{
-			hkVector4 m_center;
-			hkVector4 m_extent;
-		};
 	};
 
 	// src: PDB 1.10.155 (class and members)
@@ -2036,20 +2030,22 @@ int hkcdStaticTree::Tree<STORAGE>::findLeafByValue(int value) const
 
 // Defined in this unit and called out of line (hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_getNodeAabb): decodes the AABB of a node by walking down from the root.
 template <typename STORAGE>
-void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec3Axis4& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + (node.m_data & 0xfe) };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + (this->m_nodes[currentNode].m_data & 0xfe);
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 
 struct hknpCompressedMeshShapeTreeDataRun
@@ -3123,20 +3119,22 @@ int hkcdStaticTree::Tree<STORAGE>::findLeafByValue(int value) const
 
 // Defined in this unit and called out of line (hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_getNodeAabb): decodes the AABB of a node by walking down from the root.
 template <typename STORAGE>
-void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec3Axis4& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + (node.m_data & 0xfe) };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + (this->m_nodes[currentNode].m_data & 0xfe);
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 
 struct hknpCompressedMeshShapeTreeDataRun
@@ -4214,20 +4212,22 @@ int hkcdStaticTree::Tree<STORAGE>::findLeafByValue(int value) const
 }
 
 template <typename STORAGE>
-void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec3Axis4& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + (node.m_data & 0xfe) };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + (this->m_nodes[currentNode].m_data & 0xfe);
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 
 struct hknpCompressedMeshShapeTreeDataRun
@@ -4400,24 +4400,7 @@ struct hknpShapeQueryInfo
 	hkVector4f m_shapeScaleOffset;
 };
 
-class hknpCollisionFilter : public hkReferencedObject
-{
-	public:
-
-		struct FilterInput
-		{
-			hknpQueryFilterData m_filterData;
-			hkPadSpu<const hknpBody*> m_body;
-			hkPadSpu<const hknpShape*> m_rootShape;
-			hkPadSpu<const hknpShape*> m_parentShape;
-			hkPadSpu<hknpShapeKey> m_shapeKey;
-			hkPadSpu<const hknpShape*> m_shape;
-		};
-
-		virtual int filterBodyPairs(void* pairs, int numPairs, void* world) const;
-		virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
-			const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
-};
+class hknpCollisionFilter;
 
 class hknpShapeTagCodec : public hkReferencedObject
 {
@@ -5275,20 +5258,22 @@ int hkcdStaticTree::Tree<STORAGE>::findLeafByValue(int value) const
 
 // Defined in this unit and called out of line (hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_getNodeAabb): decodes the AABB of a node by walking down from the root.
 template <typename STORAGE>
-void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec3Axis4& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + (node.m_data & 0xfe) };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + (this->m_nodes[currentNode].m_data & 0xfe);
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 
 struct hknpCompressedMeshShapeTreeDataRun
@@ -6367,20 +6352,22 @@ int hkcdStaticTree::Tree<STORAGE>::findLeafByValue(int value) const
 
 // Defined in this unit and called out of line (hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_getNodeAabb): decodes the AABB of a node by walking down from the root.
 template <typename STORAGE>
-void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec3Axis4& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + (node.m_data & 0xfe) };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + (this->m_nodes[currentNode].m_data & 0xfe);
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 
 struct hknpCompressedMeshShapeTreeDataRun
@@ -7466,20 +7453,22 @@ int hkcdStaticTree::Tree<STORAGE>::findLeafByValue(int value) const
 
 // Defined in this unit and called out of line (hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_getNodeAabb): decodes the AABB of a node by walking down from the root.
 template <typename STORAGE>
-void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec3Axis4& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + (node.m_data & 0xfe) };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + (this->m_nodes[currentNode].m_data & 0xfe);
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 
 struct hknpCompressedMeshShapeTreeDataRun
@@ -8410,20 +8399,22 @@ int Tree<StorageType>::findLeafByValue(int value) const
 }
 
 template <typename StorageType>
-void Tree<StorageType>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void Tree<StorageType>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + node.getDelta() };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + this->m_nodes[currentNode].getDelta();
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 } // namespace hkcdStaticTree
 
@@ -10416,20 +10407,22 @@ int hkcdStaticTree::Tree<STORAGE>::findLeafByValue(int value) const
 
 // Defined in this unit and called out of line (hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_getNodeAabb): decodes the AABB of a node by walking down from the root.
 template <typename STORAGE>
-void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec3Axis4& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + (node.m_data & 0xfe) };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + (this->m_nodes[currentNode].m_data & 0xfe);
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 
 struct hknpCompressedMeshShapeTreeDataRun
@@ -11439,20 +11432,22 @@ int hkcdStaticTree::Tree<STORAGE>::findLeafByValue(int value) const
 
 // Defined in this unit and called out of line (hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_getNodeAabb): decodes the AABB of a node by walking down from the root.
 template <typename STORAGE>
-void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec3Axis4& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + (node.m_data & 0xfe) };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + (this->m_nodes[currentNode].m_data & 0xfe);
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 
 struct hknpCompressedMeshShapeTreeDataRun
@@ -12476,20 +12471,22 @@ int hkcdStaticTree::Tree<STORAGE>::findLeafByValue(int value) const
 
 // Defined in this unit and called out of line (hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_getNodeAabb): decodes the AABB of a node by walking down from the root.
 template <typename STORAGE>
-void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int nodeIndex, hkAabb& aabbOut) const
+void hkcdStaticTree::Tree<STORAGE>::getNodeAabb(int node, hkAabb& aabb) const
 {
-	hkAabb aabb = this->m_domain;
-	int index = 0;
-	while (index != nodeIndex)
+	hkAabb currentAabb = this->m_domain;
+	int currentNode = 0;
+	while (currentNode != node)
 	{
-		const Codec3Axis4& node = this->m_nodes[index];
-		const int children[2] = { index + 1, index + (node.m_data & 0xfe) };
-		index = children[nodeIndex >= children[1] ? 1 : 0];
+		int childrenIndex[2];
+		childrenIndex[0] = currentNode + 1;
+		childrenIndex[1] = currentNode + (this->m_nodes[currentNode].m_data & 0xfe);
+		int nextNode = childrenIndex[node >= childrenIndex[1] ? 1 : 0];
 		hkAabb childAabb;
-		Codec3Axis::unpack(aabb, this->m_nodes[index], childAabb);
-		aabb = childAabb;
+		Codec3Axis::unpack(currentAabb, this->m_nodes[nextNode], childAabb);
+		currentNode = nextNode;
+		currentAabb = childAabb;
 	}
-	aabbOut = aabb;
+	aabb = currentAabb;
 }
 
 struct hknpCompressedMeshShapeTreeDataRun

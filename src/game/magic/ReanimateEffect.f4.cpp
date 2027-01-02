@@ -34,6 +34,10 @@
 #include "BSHandleRefObject.h"
 
 // @f4 0x140c7b5e0  game/magic/ReanimateEffect.cpp:143
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_ReanimateEffect_Start {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -158,14 +162,7 @@ public:
 // IAnimationGraphManagerHolder::SetGraphVariable, int value form (not bound in the symbol map)
 bool IAnimationGraphManagerHolder_SetGraphVariable_int(IAnimationGraphManagerHolder* apHolder, const BSFixedString& arName, int aiValue);
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -434,6 +431,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data aData);
@@ -468,6 +468,8 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 
     uint32_t uiFlags;
 };
@@ -480,6 +482,10 @@ public:
     {
     }
 
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 
@@ -713,13 +719,6 @@ public:
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
-};
-
-
-// src: PC_PDB_2019 IMovementState
-class IMovementState {
-public:
-    virtual ~IMovementState();
 };
 
 

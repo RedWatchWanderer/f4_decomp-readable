@@ -173,18 +173,7 @@ void NiPSysAgeDeathModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c6a0b0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:167
-class OutputStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual uint64_t DoWrite(const void* data, uint64_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
+class OutputStream;
 
 class SaveContext {
 public:

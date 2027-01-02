@@ -5,7 +5,6 @@
 #include "TESObjectREFR.h"
 
 class AIProcess;
-enum COMMAND_REFUSAL_TYPE {};
 enum DIALOGUE_SUBTYPE {};
 enum DIALOGUE_TYPE {};
 class TESObjectCONT;

@@ -1505,67 +1505,7 @@ template <class T>
 struct BSTSet : BSTHashMapTraits<T>, BSTScatterTableBase<T> {};
 
 class TESFileArray;
-class TESForm
-{
-public:
-    // Unknown virtuals keep their offsets in the primary table.
-    virtual ~TESForm();
-    virtual void UnknownVirtual008();
-    virtual void UnknownVirtual010();
-    virtual void UnknownVirtual018();
-    virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028();
-    virtual void UnknownVirtual030();
-    virtual void UnknownVirtual038();
-    virtual void UnknownVirtual040();
-    virtual void UnknownVirtual048();
-    virtual void UnknownVirtual050();
-    virtual void UnknownVirtual058();
-    virtual void UnknownVirtual060();
-    virtual void UnknownVirtual068();
-    virtual void UnknownVirtual070();
-    virtual void UnknownVirtual078();
-    virtual void UnknownVirtual080();
-    virtual void UnknownVirtual088();
-    virtual void UnknownVirtual090();
-    virtual void UnknownVirtual098();
-    virtual void UnknownVirtual0A0();
-    virtual void UnknownVirtual0A8();
-    virtual void UnknownVirtual0B0();
-    virtual void UnknownVirtual0B8();
-    virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8();
-    virtual void UnknownVirtual0D0();
-    virtual void UnknownVirtual0D8();
-    virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8();
-    virtual void UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual void UnknownVirtual110();
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void UnknownVirtual140();
-    virtual void SetAltered(bool abAltered);
 
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString cFullName;
-};
 
 class TESObjectREFR;
 
@@ -1601,10 +1541,6 @@ public:
     TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
 };
 
-
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 struct OBJ_REFR
 {
@@ -2183,7 +2119,7 @@ void TESDataHandler::FindAndInsertFiles(const char *apDirectory) throw() {
 namespace ns_TESDataHandler_SortFileListByParentage {
 class TESFile;typedef BSSimpleList<TESFile*> List;
 class TESFile{public:bool TESFile_GetMaster();void TESFile_GenIndexTable(List*,unsigned);unsigned GetIndexCount();TESFile* GetIndexFile(unsigned);};
-struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};
+
 inline void* Allocate(size_t n){return operator new(n);}void BSSimpleList_TESFile_RemoveAll(List*,bool,bool);
 struct Node:List{Node(TESFile* p){m_item=p;m_pkNext=0;}static void* operator new(size_t n){return Allocate(n);}};
 struct Array:BSTArrayHeapAllocator,BSTArrayBase{};
@@ -2392,7 +2328,7 @@ void TESDataHandler::CreateThreadSafeFiles()
 
 // @f4 0x140116b30  shared/fileio/TESDataHandler.cpp:3657
 namespace ns_TESDataHandler_CountCheckedFiles {
-struct TESFile {};
+class TESFile;
 
 bool TESFile_GetMaster(TESFile* item);
 bool TESFile_GetChecked(TESFile* item);
@@ -12701,11 +12637,7 @@ void BGSRelationship_ClearRelationshipMap()
 namespace ns_BSLensFlareSpriteRenderData_ClearTexture {
 extern "C" void BSResource_RHandleType_operator_assign_TESDataHandler(void* self, uint32_t value);
 
-struct NiTexture {
-    virtual void unused0();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct NiTexture : public NiRefObject {};
 
 struct BSLensFlareSpriteRenderData {
     uint64_t unk00;
@@ -12717,18 +12649,12 @@ struct BSLensFlareSpriteRenderData {
     uint64_t unk30;
     uint64_t TextureName;
     uint64_t hTexture;
-    NiTexture* spLoadedTexture;
+    NiPointer<NiTexture> spLoadedTexture;
 };
 
 extern "C" void BSLensFlareSpriteRenderData_ClearTexture(BSLensFlareSpriteRenderData* self)
 {
-    NiTexture* ptr = self->spLoadedTexture;
-    if (ptr != nullptr) {
-        self->spLoadedTexture = nullptr;
-        if (_InterlockedDecrement(&ptr->m_uiRefCount) == 0) {
-            ptr->DeleteThis();
-        }
-    }
+    self->spLoadedTexture = nullptr;
     BSResource_RHandleType_operator_assign_TESDataHandler(&self->hTexture, 0);
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_ClearTexture

@@ -257,11 +257,6 @@ struct hksInstruction {
     uint8_t m_data[16];
 };
 
-// src: PC_PDB_2019 (hkbInternal::HksObject), 16 bytes
-struct HksObject {
-    uint8_t m_data[16];
-};
-
 namespace hks {
 
 // src: PC_PDB_2019 (hkbInternal::hks::Method)
@@ -312,28 +307,7 @@ void hkbInternal::hks::Visitor::post(Method::Array<const hksInstruction>& obj)
 namespace ns_hkbInternal_hks_Visitor_post_ResumeData_Entry {
 namespace hkbInternal {
 
-// src: PC_PDB_2019 (hkbInternal::hksInstruction)
-struct hksInstruction {
-    uint8_t m_data[16];
-};
-
-// src: PC_PDB_2019 (hkbInternal::HksObject), 16 bytes
-struct HksObject {
-    uint8_t m_data[16];
-};
-
 namespace hks {
-
-// src: PC_PDB_2019 (hkbInternal::hks::Method)
-class Method {
-public:
-    // src: PC_PDB_2019 (hkbInternal::hks::Method::Array<T>), 16 bytes
-    template <class T>
-    class Array {
-    public:
-        uint8_t m_data[16];
-    };
-};
 
 // src: PC_PDB_2019 (hkbInternal::hks::InternString), 56 bytes
 class InternString {
@@ -371,16 +345,6 @@ void hkbInternal::hks::Visitor::post(ResumeData_Entry& obj)
 // @f4 0x141a5b690  Havok/script/vm/virtualmachine/visitors/HeapVisitor.h:397
 namespace ns_hkbInternal_hks_Visitor_post_hksInstruction {
 namespace hkbInternal {
-
-// src: PC_PDB_2019 (hkbInternal::hksInstruction)
-struct hksInstruction {
-    uint8_t m_data[16];
-};
-
-// src: PC_PDB_2019 (hkbInternal::HksObject), 16 bytes
-struct HksObject {
-    uint8_t m_data[16];
-};
 
 namespace hks {
 
@@ -432,16 +396,6 @@ void hkbInternal::hks::Visitor::post(Method::Array<Method*>& obj)
 namespace ns_hkbInternal_hks_Visitor_post_uint {
 namespace hkbInternal {
 
-// src: PC_PDB_2019 (hkbInternal::hksInstruction)
-struct hksInstruction {
-    uint8_t m_data[16];
-};
-
-// src: PC_PDB_2019 (hkbInternal::HksObject), 16 bytes
-struct HksObject {
-    uint8_t m_data[16];
-};
-
 namespace hks {
 
 // src: PC_PDB_2019 (hkbInternal::hks::Method)
@@ -491,11 +445,6 @@ void hkbInternal::hks::Visitor::post(Method::Array<unsigned int>& obj)
 // @f4 0x141a5b6b0  Havok/script/vm/virtualmachine/visitors/HeapVisitor.h:399
 namespace ns_hkbInternal_hks_Visitor_post_Method_Array {
 namespace hkbInternal {
-
-// src: PC_PDB_2019 (hkbInternal::hksInstruction)
-struct hksInstruction {
-    uint8_t m_data[16];
-};
 
 // src: PC_PDB_2019 (hkbInternal::HksObject), 16 bytes
 struct HksObject {
@@ -551,16 +500,6 @@ void hkbInternal::hks::Visitor::post(Method::Array<HksObject>& obj)
 // @f4 0x141a5b6c0  Havok/script/vm/virtualmachine/visitors/HeapVisitor.h:411
 namespace ns_hkbInternal_hks_Visitor_post_Array_InternString {
 namespace hkbInternal {
-
-// src: PC_PDB_2019 (hkbInternal::hksInstruction)
-struct hksInstruction {
-    uint8_t m_data[16];
-};
-
-// src: PC_PDB_2019 (hkbInternal::HksObject), 16 bytes
-struct HksObject {
-    uint8_t m_data[16];
-};
 
 namespace hks {
 
@@ -695,11 +634,7 @@ namespace hkbInternal {
 namespace hks {
 
 struct StructProto;
-struct ProtoList {
-    StructProto** m_protoList;
-    unsigned short m_protoSize;
-    unsigned short m_protoAllocSize;
-};
+struct ProtoList;
 
 class Visitor {
 protected:
@@ -854,10 +789,7 @@ namespace hks {
 
 // src: PC_PDB_2019 (hkbInternal::hks::Method), a struct
 struct Method {
-    // src: PC_PDB_2019 (hkbInternal::hks::Method::DebugInfo)
-    struct DebugInfo {
-        uint8_t m_data[16];
-    };
+    struct DebugInfo;
 };
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
@@ -881,11 +813,7 @@ namespace ns_hkbInternal_hks_Visitor_post_StringTable {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::StringTable), a class
-class StringTable {
-public:
-    uint8_t m_data[16];
-};
+class StringTable;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -908,10 +836,7 @@ namespace ns_hkbInternal_hks_Visitor_post_DebugInfo {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::HksClosure), a struct
-struct HksClosure {
-    uint8_t m_data[16];
-};
+struct HksClosure;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -934,10 +859,7 @@ namespace ns_hkbInternal_hks_Visitor_post_HashTable {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::HashTable), a struct
-struct HashTable {
-    uint8_t m_data[16];
-};
+struct HashTable;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -960,10 +882,7 @@ namespace ns_hkbInternal_hks_Visitor_post_HksClosure {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::Method), a struct
-struct Method {
-    uint8_t m_data[16];
-};
+struct Method;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -3126,10 +3045,7 @@ namespace hks {
 // src: PC_PDB_2019 (hkbInternal::hks::CallStack)
 class CallStack {
 public:
-    // src: PC_PDB_2019 (hkbInternal::hks::CallStack::ActivationRecord)
-    struct ActivationRecord {
-        uint8_t m_data[16];
-    };
+    struct ActivationRecord;
 };
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
@@ -3190,10 +3106,7 @@ namespace hks {
 // src: PC_PDB_2019 (hkbInternal::hks::GarbageCollector), 336 bytes
 class GarbageCollector {
 public:
-    // src: PC_PDB_2019 (hkbInternal::hks::GarbageCollector::GreyStack)
-    struct GreyStack {
-        uint8_t m_data[16];
-    };
+    struct GreyStack;
 };
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
@@ -3217,10 +3130,7 @@ namespace ns_hkbInternal_hks_Visitor_pre_ApiStack {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::ApiStack)
-struct ApiStack {
-    uint8_t m_data[16];
-};
+struct ApiStack;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -3245,9 +3155,7 @@ namespace hks {
 
 // src: PC_PDB_2019 (hkbInternal::hks::Method), a struct
 struct Method {
-    struct LocalInfo {
-        uint8_t m_data[16];
-    };
+    struct LocalInfo;
 };
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
@@ -3271,10 +3179,7 @@ namespace ns_hkbInternal_hks_Visitor_pre_HksObject {
 // src: PC_PDB_2019 0x141a5be50
 namespace hkbInternal {
 
-struct HksObject {
-    unsigned int t;
-    unsigned char v[8];
-};
+struct HksObject;
 
 namespace hks {
 
@@ -3317,10 +3222,7 @@ namespace hks {
 
 // src: PC_PDB_2019 (hkbInternal::hks::HksClosure), a struct
 struct HksClosure {
-    // src: PC_PDB_2019 (hkbInternal::hks::HksClosure::MethodCache)
-    struct MethodCache {
-        uint8_t m_data[16];
-    };
+    struct MethodCache;
 };
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
@@ -3344,10 +3246,7 @@ namespace ns_hkbInternal_hks_Visitor_pre_ProtoList {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::ResumeData_Closure), a struct
-struct ResumeData_Closure {
-    uint8_t m_data[16];
-};
+struct ResumeData_Closure;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -3370,10 +3269,7 @@ namespace ns_hkbInternal_hks_Visitor_pre_ResumeData_CClosure {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::ResumeData_CClosure), a struct
-struct ResumeData_CClosure {
-    uint8_t m_data[16];
-};
+struct ResumeData_CClosure;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -3396,10 +3292,7 @@ namespace ns_hkbInternal_hks_Visitor_pre_ResumeData_Closure {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::ResumeData_Table), a struct
-struct ResumeData_Table {
-    uint8_t m_data[16];
-};
+struct ResumeData_Table;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -3422,10 +3315,7 @@ namespace ns_hkbInternal_hks_Visitor_pre_ResumeData_State {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::ResumeData_State), a struct
-struct ResumeData_State {
-    uint8_t m_data[16];
-};
+struct ResumeData_State;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -3451,10 +3341,7 @@ namespace hks {
 // src: PC_PDB_2019 (hkbInternal::hks::GarbageCollector), 336 bytes
 class GarbageCollector {
 public:
-    // src: PC_PDB_2019 (hkbInternal::hks::GarbageCollector::ResumeStack)
-    struct ResumeStack {
-        uint8_t m_data[16];
-    };
+    struct ResumeStack;
 };
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
@@ -3604,10 +3491,7 @@ namespace ns_hkbInternal_hks_Visitor_pre_HashTable {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::HashTable), a struct
-struct HashTable {
-    uint8_t m_data[16];
-};
+struct HashTable;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -3630,10 +3514,7 @@ namespace ns_hkbInternal_hks_Visitor_pre_HksClosure {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::Method), a struct
-struct Method {
-    uint8_t m_data[16];
-};
+struct Method;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -3682,10 +3563,7 @@ namespace ns_hkbInternal_hks_Visitor_pre_Method {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::WeakStack_Entry), a struct
-struct WeakStack_Entry {
-    uint8_t m_data[16];
-};
+struct WeakStack_Entry;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -3733,10 +3611,7 @@ void hkbInternal::hks::Visitor::pre(UserData* obj)
 namespace ns_hkbInternal_hks_Visitor_pre_WeakStack_Entry {
 namespace hkbInternal {
 
-// src: PC_PDB_2019 (hkbInternal::lua_State), 232 bytes
-struct lua_State {
-    uint8_t m_data[232];
-};
+struct lua_State;
 
 namespace hks {
 
@@ -5052,10 +4927,7 @@ namespace hkbInternal { namespace hks {
 
 struct HashTable
 {
-    struct Node
-    {
-        int m_unused;
-    };
+    class Node;
     void setNextNodeInChain(const Node* node, Node* next);
 };
 
@@ -5686,31 +5558,10 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal {
-	struct lua_State : public hkbInternal::hks::ChunkHeader
-	{
-		enum Status {};
-		hkbInternal::hks::HksGlobal* m_global;
-		hkbInternal::hks::CallStack m_callStack;
-		hkbInternal::hks::ApiStack m_apistack;
-		hkbInternal::hks::UpValue* pending;
-		hkbInternal::HksObject globals;
-		hkbInternal::HksObject m_cEnv;
-		hkbInternal::hks::CallSite* m_callsites;
-		int m_numberOfCCalls;
-		void* m_context;
-		hkbInternal::hks::InternString* m_name;
-		hkbInternal::lua_State* m_next;
-		hkbInternal::lua_State* m_nextStateStack;
-		hkbInternal::lua_State::Status m_status;
-		hkbInternal::HksError m_error;
-		hkbInternal::hks::DebugHook m_debugHook;
-	};
+	struct lua_State;
 }
 namespace hkbInternal {
-	struct hksInstruction
-	{
-		unsigned int code;
-	};
+	struct hksInstruction;
 }
 namespace hkbInternal { namespace hks {
 	struct HashTable : public hkbInternal::hks::ChunkHeader
@@ -5733,11 +5584,6 @@ namespace hkbInternal { namespace hks {
 	public:
 		hkbInternal::hks::HashTable * ensureBackTableForNumberInsert(hkbInternal::lua_State * s, unsigned int arraySize, unsigned int hashSize, float key);
 		hkbInternal::HksValue m_slotStorage[2];
-	};
-}}
-namespace hkbInternal { namespace hks {
-	struct Metatable
-	{
 	};
 }}
 namespace hkbInternal { namespace hks {
@@ -6322,10 +6168,7 @@ namespace ns_hkbInternal_hks_Visitor_target_ApiStack {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::ApiStack), a struct
-struct ApiStack {
-    uint8_t m_data[16];
-};
+struct ApiStack;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -6350,9 +6193,7 @@ namespace hks {
 
 // src: PC_PDB_2019 (hkbInternal::hks::Method), a struct
 struct Method {
-    struct LocalInfo {
-        uint8_t m_data[16];
-    };
+    struct LocalInfo;
 };
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
@@ -6375,10 +6216,7 @@ void hkbInternal::hks::Visitor::target(Method::LocalInfo& obj)
 namespace ns_hkbInternal_hks_Visitor_target_HksObject {
 namespace hkbInternal {
 
-// src: PC_PDB_2019 (hkbInternal::HksObject), 16 bytes
-struct HksObject {
-    uint8_t m_data[16];
-};
+struct HksObject;
 
 namespace hks {
 
@@ -6403,10 +6241,7 @@ namespace ns_hkbInternal_hks_Visitor_target_Method_LocalInfo {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::ProtoList), a struct
-struct ProtoList {
-    uint8_t m_data[16];
-};
+struct ProtoList;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -6431,9 +6266,7 @@ namespace hks {
 
 // src: PC_PDB_2019 (hkbInternal::hks::HksClosure), a struct
 struct HksClosure {
-    struct MethodCache {
-        uint8_t m_data[16];
-    };
+    struct MethodCache;
 };
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
@@ -6457,10 +6290,7 @@ namespace ns_hkbInternal_hks_Visitor_target_ProtoList {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::ResumeData_Closure), a struct
-struct ResumeData_Closure {
-    uint8_t m_data[16];
-};
+struct ResumeData_Closure;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -6501,18 +6331,9 @@ struct lua_State;
 
 namespace hks {
 
-struct ResumeData_Header {
-    uint64_t data;
-};
 struct HashTable;
 
-struct ResumeData_Table {
-    ResumeData_Header h;       // +0
-    HashTable* m_table;        // +8
-    unsigned int m_arrayIndex; // +16
-    unsigned int m_hashIndex;  // +20
-    int m_weakness;            // +24
-};
+struct ResumeData_Table;
 
 class Visitor {
 public:
@@ -6748,10 +6569,7 @@ void Visitor::hkbInternal_hks_Visitor_target_UserData()
 namespace ns_hkbInternal_hks_Visitor_target_WeakStack_Entry {
 namespace hkbInternal {
 
-// src: PC_PDB_2019 (hkbInternal::lua_State), 232 bytes
-struct lua_State {
-    uint8_t m_data[232];
-};
+struct lua_State;
 
 namespace hks {
 
@@ -6776,10 +6594,7 @@ namespace ns_hkbInternal_hks_Visitor_target_cclosure {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::cclosure), a struct
-struct cclosure {
-    uint8_t m_data[16];
-};
+struct cclosure;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -6857,11 +6672,7 @@ namespace ns_hkbInternal_hks_Visitor_target_LuaPlus {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::UpValue), a class
-class UpValue {
-public:
-    uint8_t m_data[16];
-};
+class UpValue;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -6884,11 +6695,7 @@ namespace ns_hkbInternal_hks_Visitor_target_StructInst {
 namespace hkbInternal {
 namespace hks {
 
-// src: PC_PDB_2019 (hkbInternal::hks::StructInst), a class
-class StructInst {
-public:
-    uint8_t m_data[16];
-};
+class StructInst;
 
 // src: PC_PDB_2019 (hkbInternal::hks::Visitor), 24 bytes
 class Visitor {
@@ -7034,10 +6841,7 @@ int hkbInternal_hks_tonumber(HksObject* node, float* dd)
 // @f4 0x141a5d950  Havok/script/vm/virtualmachine/visitors/ChunkVisitor.h:23
 namespace ns_hkbInternal_hks_ChunkVisitor_visit_chunk {
 namespace hkbInternal { namespace hks {
-class GenericChunkHeader {
-public:
-    unsigned __int64 m_flags;
-};
+class GenericChunkHeader;
 class ChunkVisitor {
 public:
     virtual ~ChunkVisitor() {}

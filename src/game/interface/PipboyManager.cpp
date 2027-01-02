@@ -280,9 +280,7 @@ template <class Event>
 class BSTEventSink { // src: RTTI
 public:
     virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*) {
-        return kContinue;
-    }
+    virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*);
 };
 
 class BSInputEventUser { // src: RTTI
@@ -2376,13 +2374,9 @@ struct NiPointer_NiNode { // src: PDB 1.10.155
     NiAVObject* m_pObject; // +0x00
 };
 
-struct PlayerCharacter { // src: PDB 1.10.155
-    void* vtable; // +0x00
-};
+class PlayerCharacter;
 
-struct PowerArmorGeometry { // src: PDB 1.10.155
-    char pad0[1];
-};
+class PowerArmorGeometry;
 
 struct EffectControl { // src: PDB 1.10.155
     char pad0[0x40];

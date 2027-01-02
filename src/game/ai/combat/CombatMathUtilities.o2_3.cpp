@@ -2710,14 +2710,6 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
 class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
@@ -2726,18 +2718,6 @@ class Box : public Shape {
 public:
   NiMatrix3 Orientation;
   NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -2808,34 +2788,10 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
 class Cone : public Shape {
 public:
   LineSegment Segment;
   float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -2909,24 +2865,6 @@ public:
 class Point : public Shape {
 public:
   NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
 };
 class HalfSpace : public Shape {
 public:
@@ -3097,34 +3035,9 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
 class AABB : public Shape {
 public:
   NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -3195,14 +3108,6 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
 class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
@@ -3211,18 +3116,6 @@ class Box : public Shape {
 public:
   NiMatrix3 Orientation;
   NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -3559,31 +3452,6 @@ class Point : public Shape {
 public:
   NiPoint3 m_Point;
 };
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
-};
 class Sphere : public Shape {
 public:
   NiPoint3 Center;
@@ -3836,34 +3704,9 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
 class AABB : public Shape {
 public:
   NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -3934,14 +3777,6 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
 class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
@@ -3950,18 +3785,6 @@ class Box : public Shape {
 public:
   NiMatrix3 Orientation;
   NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -4032,34 +3855,10 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
 class Cone : public Shape {
 public:
   LineSegment Segment;
   float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -4236,31 +4035,6 @@ class Point : public Shape {
 public:
   NiPoint3 m_Point;
 };
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
-};
 class Sphere : public Shape {
 public:
   NiPoint3 Center;
@@ -4330,34 +4104,9 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
 class AABB : public Shape {
 public:
   NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -4428,14 +4177,6 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
 class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
@@ -4444,18 +4185,6 @@ class Box : public Shape {
 public:
   NiMatrix3 Orientation;
   NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -4616,34 +4345,10 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class Point : public Shape {
-public:
-  NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
 class Cone : public Shape {
 public:
   LineSegment Segment;
   float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -4717,24 +4422,6 @@ public:
 class Point : public Shape {
 public:
   NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
 };
 class HalfSpace : public Shape {
 public:
@@ -4815,31 +4502,6 @@ public:
 class Point : public Shape {
 public:
   NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -6166,31 +5828,6 @@ public:
 class Point : public Shape {
 public:
   NiPoint3 m_Point;
-};
-class AABB : public Shape {
-public:
-  NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
-class Box : public Shape {
-public:
-  NiMatrix3 Orientation;
-  NiPoint3 Center, HalfExtents;
-};
-class Cone : public Shape {
-public:
-  LineSegment Segment;
-  float fRadius1, fRadius2;
-};
-class HalfSpace : public Shape {
-public:
-  // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
-  NiPoint3 Point;
 };
 class Sphere : public Shape {
 public:
@@ -11589,12 +11226,6 @@ public:
     float fRadius;
 };
 
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     LineSegment Segment;
@@ -11611,13 +11242,6 @@ public:
     float fAngleCos;
     float fAngleSin;
     float fLength;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
 };
 
 class __declspec(align(16)) Box : public ShapeT<Box> {
@@ -11657,14 +11281,7 @@ template <> struct SweptTypeID<SweptShape<Cone> > { static __forceinline uint32_
 template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box; } };
 }  // namespace
 
-class Parallelogram {
-public:
-    LineSegment Segment;
-    NiPoint3 Vector;
-
-    Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Vector(arTrans) {}
-};
+class Parallelogram;
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
 float CalculateDistanceSquared(const LineSegment& arSeg, const NiPoint3& arPt);
@@ -11876,12 +11493,6 @@ public:
     float fRadius;
 };
 
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     LineSegment Segment;
@@ -11898,13 +11509,6 @@ public:
     float fAngleCos;
     float fAngleSin;
     float fLength;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
 };
 
 class __declspec(align(16)) Box : public ShapeT<Box> {
@@ -11944,14 +11548,7 @@ template <> struct SweptTypeID<SweptShape<Cone> > { static __forceinline uint32_
 template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box; } };
 }  // namespace
 
-class Parallelogram {
-public:
-    LineSegment Segment;
-    NiPoint3 Vector;
-
-    Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Vector(arTrans) {}
-};
+class Parallelogram;
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
 float CalculateDistanceSquared(const LineSegment& arSeg, const NiPoint3& arPt);

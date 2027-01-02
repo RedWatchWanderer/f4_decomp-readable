@@ -25,24 +25,6 @@ struct hclDualQuaternion
 	hkVector4f m_dual;
 };
 
-class SimdSkinOutput
-{
-public:
-	static __forceinline void transformDirection(const hkVector4f& vIn, const hkQuaternionf& q, hkVector4f& vOut)
-	{
-		hkVector4f uv;
-		uv.setCross(q.m_vec, vIn);
-		uv.addMul(vIn, q.m_vec.getComponent(3));
-		hkVector4f uuv;
-		uuv.setCross(q.m_vec, uv);
-		vOut.setAddMul(vIn, uuv, hkSimdFloat32::getConstant<HK_QUADREAL_2>());
-	}
-	static __forceinline void storeBlend(void* ptr, const hkVector4f& vec)
-	{
-		*static_cast<hkVector4f*>(ptr) = vec;
-	}
-};
-
 class FloatSkinOutput
 {
 public:

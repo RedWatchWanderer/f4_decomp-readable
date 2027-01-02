@@ -2,6 +2,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
@@ -29,6 +31,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/NavmeshBoundsBuildObstacleOperation.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 // @f4 0x142548fc0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:57
 namespace ns_MovementPlannerAgentNavmeshBounds_ctor {
@@ -1474,10 +1477,8 @@ void CheckPathAgainstPolygonFunctor::CheckPathAgainstPolygonFunctor_dtor()
 
 // @f4 0x14254a7c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_NavmeshBoundsBuildObstacleOperation {
-struct NavmeshBoundsBuildObstacleOperation
-{
-    long uiRefCount;
-};
+struct NavmeshBoundsBuildObstacleOperation : public BSIntrusiveRefCounted
+{};
 
 void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(NavmeshBoundsBuildObstacleOperation* buffer);
 
@@ -1493,9 +1494,7 @@ BufferReference& BufferReference::BSTSmartPointer_operator_assign_NavmeshBoundsB
     NavmeshBoundsBuildObstacleOperation* ptmp = buffer;
     if (apRhs != ptmp)
     {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        buffer = apRhs;
+        buffer = BSTSmartPointerIntrusiveRefCount<NavmeshBoundsBuildObstacleOperation>::Acquire(apRhs);
         BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(ptmp);
     }
     return *this;

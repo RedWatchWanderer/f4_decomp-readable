@@ -217,15 +217,6 @@ public:
 };
 
 
-// src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    int m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;   // bit 0: SIMD-aligned vectors
-};
-
 // src: reasoned (16 bytes)
 struct hclTriangleBuffer
 {
@@ -469,15 +460,6 @@ public:
     char* m_capacityMinus16;
 };
 
-
-// src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    int m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;   // bit 0: SIMD-aligned vectors
-};
 
 // src: reasoned (16 bytes)
 struct hclTriangleBuffer

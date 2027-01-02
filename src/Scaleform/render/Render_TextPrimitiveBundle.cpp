@@ -591,11 +591,7 @@ namespace Scaleform
 		class MatrixPoolImpl
 		{
 		public:
-			class HMatrix
-			{
-			public:
-				void* pHandle;
-			};
+			class HMatrix;
 		};
 
 		class Primitive
@@ -842,10 +838,7 @@ struct TextEmitBuffer
     uint64_t PEBuffer_pItem;
 };
 
-struct HAL
-{
-    void** vtbl;
-};
+struct HAL;
 
 typedef void (*CallbackStartMethod)(HAL* self, void* context);
 typedef void (*CallbackMethod)(HAL* self);

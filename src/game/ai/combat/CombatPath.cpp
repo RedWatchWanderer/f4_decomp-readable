@@ -5,6 +5,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -90,6 +92,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
 #include "fields/BGSSaveGameBuffer.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x1411d8d40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1646,9 +1649,7 @@ bool CombatPath::GetPathDestination(BSPathingLocation& arDestination) const
 namespace ns_CombatPath_AddAvoidNode {
 extern "C" void CombatPathingRequest_AddAvoidNode(void* self, void* arg);
 
-struct CombatPath {
-    void* vtable;
-};
+class CombatPath;
 
 struct RefObj {
     void* vtable;
@@ -2702,11 +2703,7 @@ struct CombatPathController : CombatObject
 	virtual void Shutdown(CombatPath*);
 };
 
-struct CombatEventSource
-{
-	void* eventVtable;
-	bool NotifyInternal(const CombatPathStateChangeEvent&);
-};
+class CombatEventSource;
 
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(CombatPath::Handle*, NiPointer<Actor>*);
 extern "C" bool CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(CombatEventSource*, const CombatPathStateChangeEvent&);
@@ -4027,6 +4024,7 @@ struct CombatPathDestinationLocation;
 
 ProcessBlock* Pathing_MakePathingLocation_BGSWorldLocation(void* a_manager, ProcessBlock* a_out, CombatPathDestinationLocation* a_template) throw();
 
+class BGSWorldLocation;
 struct CombatPathDestinationLocation
 {
     void CombatPathDestinationLocation_SetupRequest(CombatPath* a_owner);
@@ -4347,7 +4345,7 @@ class CombatPathDestinationRef : public CombatPathDestinationLocation
 {
 public:
     CombatPathDestinationRef(TESObjectREFR* apRef, float afRadius) throw();
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     RefHandle hRef;
     AITimer UpdateRefTimer;
 };
@@ -4424,7 +4422,7 @@ inline void GetRef(uint32_t handle, TESObjectREFR*& outRef) {
 
 class CombatPathDestinationRef {
 public:
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     BGSWorldLocation location;
     float fRadius;
     uint32_t pad24;
@@ -4829,7 +4827,7 @@ public:
 // A destination at a reference.  src: PC_PDB_2019 CombatPathDestinationRef
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
 
     void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     {
@@ -7741,11 +7739,10 @@ extern "C" void CombatPathManager_QueuedPathData_dtor(QueuedPathData* self)
 }   // namespace ns_CombatPathManager_QueuedPathData_dtor
 
 // @f4 0x1411e1230  bssystem/BSTSmartPointer.h:194
-struct Shared
+struct Shared : public BSIntrusiveRefCounted
 {
     void* BSActorPathingMessageQueue_scalar_deleting_dtor(uint32_t flags); // deleting destructor
 
-    volatile long uiRefCount; // 0x00
 };
 
 // A counted pointer whose target keeps its count at offset 0.
@@ -7763,12 +7760,8 @@ SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr
     Shared* ptmp = object;
     if (incoming != ptmp)
     {
-        if (incoming)
-        {
-            _InterlockedIncrement(&incoming->uiRefCount);
-        }
-        object = incoming;
-        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
+        object = BSTSmartPointerIntrusiveRefCount<Shared>::Acquire(incoming);
+        if (ptmp && ptmp->DecRef() == 0)
         {
             ptmp->BSActorPathingMessageQueue_scalar_deleting_dtor(1);
         }
@@ -7777,39 +7770,14 @@ SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr
 }
 
 // @f4 0x1411e1270  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_CombatPathController_operator_assign {
+// Only the counted base of the class matters here.
+class CombatPathController : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatPathController_operator_assign
+template NiPointer<ns_NiPointer_CombatPathController_operator_assign::CombatPathController>&
+    NiPointer<ns_NiPointer_CombatPathController_operator_assign::CombatPathController>::operator=(
+        ns_NiPointer_CombatPathController_operator_assign::CombatPathController*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatPathController_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1411e12c0
 namespace ns_CombatPathManager_QueuedPathData_operator_assign {
@@ -8972,11 +8940,7 @@ public:
         uint64_t value;
     };
 
-    struct Entry
-    {
-        Pair pair;
-        Entry* Value_spRequest;
-    };
+    struct Entry;
 
     // The last argument receives the removed key and value (this callee does not fill it).
     bool BSTScatterTableKernel_ConditionalRemoveAt_CombatPath(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);

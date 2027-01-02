@@ -237,9 +237,7 @@ void BGSProcedureFind::InitActorLocation(BGSProcessContext* arContext)
 
 // @f4 0x1406d1c10  shared/ai/BGSProcedureFind.cpp:182
 namespace ns_BGSProcedureFind_InitActorAnimPose {
-struct BGSProcedureFind {
-    void* vtable;
-};
+class BGSProcedureFind;
 
 extern "C" void BGSProcedureFind_InitActorAnimPose(BGSProcedureFind* self, layout::BGSProcessContext* arContext)
 {
@@ -316,12 +314,20 @@ extern "C" uint64_t      autoRegBGSProcedureFind;
 extern "C" uint32_t      S32_BGSProcedureFind;
 extern "C" void          atexit_BGSProcedureFind_InitSDM_autoRegBGSProcedureFind();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -1077,8 +1083,8 @@ BSContainer::ForEachResult ContainerObjectLambda::BGSProcedureFind_lambda_c4051f
     if (apContObj)
     {
         BGSInventoryItem& rItem = ritem;
-        const unsigned int uiCount = apContObj->uiCount;
-        rItem.pObject = apContObj->pObject;
+        const unsigned int uiCount = apContObj->i_count;
+        rItem.pObject = apContObj->pObj;
         if (rItem.pStackData)
             rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
         eResult = arFunctor(ritem);

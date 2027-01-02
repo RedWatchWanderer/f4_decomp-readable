@@ -31,6 +31,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/CombatBlackboardKey.h"
 #include "types/CombatArea.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140ffb880  game/ai/combat/CombatArea.cpp:208
 namespace ns_CombatAreaShape_SetupPathingRequest {
@@ -296,11 +297,6 @@ class HandleManager;
 
 // Only the members this function needs.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -562,11 +558,6 @@ class HandleManager;
 
 // Only the members this function needs.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -1434,7 +1425,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -1677,8 +1668,8 @@ bool CombatAreaHoldPosition::CheckActiveAreaValid()
 				if (!(fTime >= InvalidateAreaTimer.fTargetTime))
 				{
 					float fMinimum = InvalidateAreaTimer.GetElapsedTime() + fCombatAreaHoldPreferredPositionInvalidateBufferTime_uValue_str;
-					fTime = fTime > fMinimum ? fTime : fMinimum;
-					fTime = fTime >= InvalidateAreaTimer.fTargetTime ? InvalidateAreaTimer.fTargetTime : fTime;
+					fTime = BSMAX(fTime, fMinimum);
+					fTime = BSMIN(fTime, InvalidateAreaTimer.fTargetTime);
 				}
 				InvalidateAreaTimer.fTargetTime = fTime;
 				bValid = !InvalidateAreaTimer.IsExpired();
@@ -1966,14 +1957,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {

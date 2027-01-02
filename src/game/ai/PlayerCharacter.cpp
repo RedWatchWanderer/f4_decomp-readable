@@ -135,6 +135,7 @@
 #include "layout/NiPointer_BSLight.h"
 #include "layout/PlayerCharacter.h"
 #include "layout/TES.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140e958a0  VC/time.inl:132
 // The linker folds every out-of-line copy of the VC++ 2012 CRT inline
@@ -3557,7 +3558,7 @@ bool PlayerCharacter_ReloadWeapon(PlayerCharacter* self, BGSObjectInstanceT_TESO
         {
             unsigned int limit = Actor_GetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT);
             int32_t count = self->EquippingAmmoCount;
-            Actor_SetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT, limit < (unsigned int)count ? limit : (unsigned int)count);
+            Actor_SetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT, BSMIN(limit, (unsigned int)count));
             self->EquippingAmmoCount = -1;
         }
     }
@@ -7801,15 +7802,13 @@ public:
     }
     NiPointer& operator=(T* apObject) throw()
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -18784,10 +18783,6 @@ public:
   void MoveActorsToJailMarker(TESObjectREFR *apDoor, TESObjectREFR *apMarkercheck, bool abSetWaiting) throw();
 };
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-class TES {
-public:
-  bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered) throw();
-};
 extern Actor *pPlayer;
 class AIProcess {
 public:
@@ -19550,7 +19545,7 @@ bool PlayerCharacter::ObjectCloseEnoughToPickUp(TESObjectREFR const* apRef) cons
         _mm_store_ps(&delta.x, vDelta);
 
         // Reach is the larger of the player's pick-up distance and the base reach.
-        float fMax = fActivatePickLength_G_uValue_str > this->fTelekinesisDistance ? fActivatePickLength_G_uValue_str : this->fTelekinesisDistance;
+        float fMax = BSMAX(fActivatePickLength_G_uValue_str, this->fTelekinesisDistance);
 
         float fSqrDist = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
         if (fSqrDist <= fMax * fMax)
@@ -24286,29 +24281,9 @@ enum QUEST_TYPE
 
 class TESQuest;
 
-// src: PDB 1.10.155 (class and its size, 0x2f0; QUEST_DATA at 0xf0; methods GetActive and QQuestType)
-class TESQuest
-{
-public:
-    // src: PC_PDB_2019 0x1405d6aa0
-    bool GetActive() const;
-    QUEST_TYPE QQuestType() const;
+class TESQuest;
 
-    unsigned char unknown000[0xf0];
-    QUEST_DATA data;
-    unsigned char unknown0f8[0x2f0 - 0xf8];
-};
-
-// src: PDB 1.10.155 (class and its size, 0x28; member pOwnerQuest)
-class BGSQuestObjective
-{
-public:
-    TESQuest* GetOwner() const;
-
-    unsigned char unknown000[8];
-    TESQuest* pOwnerQuest;
-    unsigned char unknown010[0x28 - 0x10];
-};
+class BGSQuestObjective;
 
 // src: PDB 1.10.155 (the destructor, the constructors, methods QObjective, QOwner and QState, the members, the size, 0x10)
 class BGSInstancedQuestObjective
@@ -25708,10 +25683,7 @@ struct MenuOpenCloseEvent {
     bool bOpening;
 };
 
-// The player character.  Only the field used by this function is modelled.
-struct PlayerCharacter {
-    char padding[0x190];
-};
+class PlayerCharacter;
 
 // Two flags carried in the lookup request.
 struct QueryFlags {

@@ -610,12 +610,7 @@ public:
     uint8_t unknown048[0x50];
 };
 
-// src: PDB 1.10.155 (class PipboyThrottleManager: ValueMap; size 0x30)
-class PipboyThrottleManager
-{
-public:
-    BSTHashMap<unsigned int, IPipboyThrottledValue*, BSTDefaultScatterTable> ValueMap;
-};
+class PipboyThrottleManager;
 
 // src: PDB 1.10.155 (class BGSQuestObjective: pOwnerQuest)
 class BGSQuestObjective

@@ -381,14 +381,14 @@ public:
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
   void Set(T *apObject) {
-    T *pold = m_pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
+      if (m_pObject != apObject) {
+          T *pold = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
   }
 };
 
@@ -408,20 +408,26 @@ extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEn
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
-                              NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.uiHandle) {
-      unsigned int uiindex = aHandle.uiHandle & 0x1fffff;
-      unsigned int uiage = aHandle.uiHandle & 0x3e00000;
-      BSHandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
-      spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
-      if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
-        spSmartPointerOut.Set(0);
-        aHandle.uiHandle = 0;
+                                NiPointer<T> &spSmartPointerOut)
+  {
+      const unsigned int bits = aHandle.uiHandle;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          BSHandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.pObject));
+          if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              aHandle.uiHandle = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    } else
-      spSmartPointerOut.Set(0);
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -1071,10 +1077,7 @@ public:
     T* pPtr;
 };
 
-class TESFile {
-public:
-    uint8_t unk[0x338];
-};
+class TESFile;
 extern uint32_t MaskDwordAt334By1(const uint32_t* file);
 
 class TESForm {
@@ -2386,14 +2389,6 @@ namespace ns_TESObjectCELL_IDecalRefFunctor_operator_call {
 // addr: 0x1403b6390
 // src: RTTI, PC_PDB_2019 0x1403b6390
 
-struct BSHandleRefObject
-{
-    virtual void V00() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-};
-
-
 struct BSPointerHandleSmartPointer
 {
     TESObjectREFR* m_pObject;
@@ -2450,15 +2445,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -2833,15 +2826,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -3835,15 +3826,6 @@ public:
     iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
     iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
 };
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
-
 
 template <class T>
 class NiPointer
@@ -6992,15 +6974,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -10646,11 +10626,6 @@ class TESFormBase {
 public:
   virtual ~TESFormBase();
   char pad[0x20];
-};
-class TESForm {
-public:
-  char pad[0x1a];
-  unsigned char cFormType;
 };
 
 class TESObjectREFR {

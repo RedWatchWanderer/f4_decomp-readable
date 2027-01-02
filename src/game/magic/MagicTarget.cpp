@@ -1,5 +1,8 @@
 // Functions of game/magic/MagicTarget in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSSoundHandle.h"
@@ -69,6 +72,7 @@
 #include "layout/EffectSetting_EffectSettingData.h"
 #include "BSTArray.inl"
 #include "BSHandleRefObject.h"
+#include "BSTSmartPointer.h"
 
 namespace StartSpellHelpers { class SpellEffectGatherFunctor; }
 
@@ -1934,15 +1938,6 @@ public:
 };
 
 
-class ActiveEffectReferenceEffectController
-{
-public:
-    virtual ~ActiveEffectReferenceEffectController();
-    ActiveEffect* activeEffect;
-    NiPoint3 explosionLocation;
-    bool useExplosionLocation;
-};
-
 class ActiveEffect : public BSIntrusiveRefCounted
 {
 public:
@@ -2558,9 +2553,7 @@ namespace ns_MagicTarget_HandleTransferEffect {
 extern "C" void ActiveEffectList_Insert(void* self, void* arg);
 extern "C" void ActiveEffectList_Remove(void* self, void* arg);
 
-struct MagicTarget {
-    void* vtable;
-};
+class MagicTarget;
 
 struct Cls_b {
     void* vtable;
@@ -2975,15 +2968,15 @@ public:
       pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pold = pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
+      if (pObject != apObject) {
+          T *pold = pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return pObject; }
   T *operator->() const { return pObject; }
@@ -8922,14 +8915,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// ActiveEffectReferenceEffectController: the hit effects of an active effect.  src: PC_PDB_2019 (32 bytes)
-struct ActiveEffectReferenceEffectController {
-    void* vtable;
-    ActiveEffect* pEffect;
-    void* unk10;
-    void* unk18;
-};
-
 // A magic effect active on a target.  src: PC_PDB_2019 (class ActiveEffect: BSIntrusiveRefCounted at 0x08, uiFlags at 0x84)
 class NiNode;
 class MagicItem;
@@ -11521,38 +11506,13 @@ void BSTArray_dtor_ActiveEffect(RefCountedItemArray* array)
 // @f4 0x140c72490  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct ActiveEffect {
+struct ActiveEffect : public BSIntrusiveRefCounted {
     virtual ~ActiveEffect();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_ActiveEffect {
-    ActiveEffect* pPtr;
-
-    BSTSmartPointer_ActiveEffect* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const BSTSmartPointer_ActiveEffect& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_ActiveEffect* BSTSmartPointer_ActiveEffect::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const BSTSmartPointer_ActiveEffect& aRhs)
-{
-    ActiveEffect* newObject = aRhs.pPtr;
-    ActiveEffect* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget::ActiveEffect, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget::ActiveEffect, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget::ActiveEffect, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140c724d0  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)

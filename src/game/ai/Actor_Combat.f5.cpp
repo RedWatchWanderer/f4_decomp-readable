@@ -23,6 +23,9 @@
 #include "enums/BIPED_OBJECT.h"
 #include "enums/WEAPON_TYPE.h"
 #include "types/ImageSpaceModifierInstance.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140dfd890  game/ai/Actor_Combat.cpp:2712
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -35,11 +38,8 @@ class BGSInventoryList;
 class BGSEquipSlot;
 class BipedAnim;
 class BSTSmartPointerIntrusiveRefCountDummy;
-class ExtraDataList;
 class HandleManager;
-class NiPoint3;
 class TESBoundObject;
-class TESObjectCELL;
 class TESObjectWEAP;
 class TESAmmo;
 class TBO_InstanceData;
@@ -670,15 +670,6 @@ class TESFurniture
 {
 public:
     static bool CanUseForCombat(const TESObjectREFR& furniture);
-};
-
-// src: PDB 1.10.155 (ExtraDataList member used here)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    float GetHealthPerc() const;
-
-    uint8_t unknown008[0x20];
 };
 
 // src: PDB 1.10.155 (BGSEntryPoint member used here)
@@ -1414,7 +1405,7 @@ class AlchemyItem;
 class TESBoundObject : public TESForm {};
 class MagicItem : public TESBoundObject {};
 class AlchemyItem : public MagicItem {};
-class EnchantmentItem : public MagicItem {};
+class EnchantmentItem;
 
 template <class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
@@ -1487,8 +1478,8 @@ public:
     NiPointer() : m_pObject(0) {}
     void Set(T *apObject)
     {
-        T *pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T *pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -1523,20 +1514,25 @@ class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &arHandle,
-                                NiPointer<T> &arSmartPointerOut)
+                                    NiPointer<T> &arSmartPointerOut)
     {
-        if (arHandle.iBits) {
-            unsigned int uiindex = arHandle.iBits & 0x1fffff;
-            unsigned int uiage = arHandle.iBits & 0x3e00000;
-            HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
-            arSmartPointerOut.Set(static_cast<T *>(entry.pObject));
-            if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-                (arSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
-                arSmartPointerOut.Set(0);
+        const unsigned int bits = arHandle.iBits;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arSmartPointerOut.Set(static_cast<T*>(entry.pObject));
+            if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != age || (static_cast<unsigned int>(arSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+            {
                 arHandle.iBits = 0;
+                arSmartPointerOut.Set(0);
             }
-        } else
+        }
+        else
+        {
             arSmartPointerOut.Set(0);
+        }
         return arSmartPointerOut.m_pObject != 0;
     }
 };
@@ -1872,8 +1868,6 @@ namespace BSContainer
     };
 }
 
-class TESForm;
-class TESBoundObject;
 class BGSEquipSlot;
 
 
@@ -1890,15 +1884,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData: virtual destructor, then the intrusive count)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 
 // src: PC_PDB_2019 (BSTSmartPointer<T,BSTSmartPointerIntrusiveRefCount>)
@@ -1909,7 +1894,7 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement((long*)&pObject->uiRefCount) == 0)
             delete pObject;
     }
 
@@ -1929,13 +1914,6 @@ class BGSEquipType
 {
 public:
     static unsigned int GetEquipSlotIndex(const BGSObjectInstance& arInstance, const BGSEquipSlot* apSlot);
-};
-
-class BaseExtraList
-{
-public:
-    bool HasExtra(uint8_t aeType) const;
-    uint8_t pad00[0x18];
 };
 
 class ExtraDataList

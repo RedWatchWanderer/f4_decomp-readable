@@ -3833,9 +3833,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
 
 
 
-struct Object
-{
-};
+struct Object;
 
 struct ContextScope
 {

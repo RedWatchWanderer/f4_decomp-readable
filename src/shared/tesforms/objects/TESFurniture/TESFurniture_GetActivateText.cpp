@@ -21,15 +21,6 @@ public:
     uint16_t sMaxLen;
 };
 
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    const char* pData;
-};
-
-
 class IKeywordFormBase
 {
 public:

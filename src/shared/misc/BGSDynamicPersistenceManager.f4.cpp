@@ -635,12 +635,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class and member names)
-class BGSLargeRefData {
-public:
-    static bool IsLargeRef(TESObjectREFR* apRef);
-};
-
-// src: PC_PDB_2019 (class and member names)
 template <class T1, class T2>
 struct BSTTuple {
     T1 first;

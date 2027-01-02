@@ -174,10 +174,6 @@ class hkcdPlanarGeometry : public hkcdPlanarEntity
 {
 public:
     struct VertexStorage;
-    // Havok/geometry/collide/datastructures/planar/geometry/hkcdplanargeometry.h:33  (size 0x20)
-    struct VertexStorage : public hkReferencedObject, public hkArray<hkVector4d,hkContainerHeapAllocator>
-    {
-    };
     // virtual list not emitted: base hkcdPlanarEntity has none here either
     bool check2dIntersection(hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> const & polygonId1, hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> const & polygonId2) const;   // callee 0x141f09430
     hkcdPlanarGeometryPredicates::Orientation classify(hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> polygonId, hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> planeId) const;   // callee 0x141f06eb0
@@ -187,15 +183,6 @@ public:
     hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;   // 0x18
     hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;   // 0x20
     hkRefPtr<hkcdPlanarGeometry::VertexStorage> m_vertices;   // 0x28
-};
-// Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h:21  (size 0x40)
-class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
-{
-public:
-    hkVector4f m_offsetAndScale;   // 0x10
-    hkArray<hkcdPlanarGeometryPrimitives::Plane,hkContainerHeapAllocator> m_planes;   // 0x20
-    hkcdPlanarGeometryPredicates::OrientationCacheBase<12>* m_cache;   // 0x30
-    hkCriticalSection* m_criticalAccess;   // 0x38
 };
 
 

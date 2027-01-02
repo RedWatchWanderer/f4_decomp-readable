@@ -727,7 +727,7 @@ void SPECIALMenu_VirtualKeyboardUserCancelled(void* apData)
 namespace ns_SPECIALMenu_UpdateMenu {
 struct Movie;
 struct Scaleform_GFx_Value;
-struct ObjectInterface { void* methods; Movie* movie; };
+struct ObjectInterface;
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Scaleform_GFx_Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Scaleform_GFx_Value*, void*);
 bool Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uint32_t, Scaleform_GFx_Value*);

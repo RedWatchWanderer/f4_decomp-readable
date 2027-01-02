@@ -9,7 +9,6 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 class hknpShape;
 class hknpCompoundShape;
 class hknpStaticCompoundShapeInternals;
-struct hknpDynamicCompoundShapeInternals {};
 class hknpBody;
 class hkcdVertex;
 
@@ -290,7 +289,6 @@ public:
 
 template <typename STORAGE>
 struct Tree {
-    struct Slot {};
 
     struct NodeContext {
         hkAabb m_aabb;                         // 0x00
@@ -333,8 +331,6 @@ struct Tree {
 };
 }
 
-struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
-struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int STACK_SIZE, typename STACK_ITEM>

@@ -620,11 +620,7 @@ namespace BSScript
 // Calendar::pinstanceS
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
-class GameVM
-{
-public:
-    unsigned int GetCurrentVMTime() const;
-};
+class GameVM;
 
 
 extern BSScript::Variable BSScript_Variable_QNoneValue_noneVar;

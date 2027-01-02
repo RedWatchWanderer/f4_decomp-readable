@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "enums/SHAPE_TYPES.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141dd5da0  bshavok/bhkBipedOrientationController.cpp:27
 // SetSizeImpl: bhkBipedOrientationController, virtual slot 1 (src: RTTI).
@@ -143,8 +144,7 @@ public:
 void bhkBipedOrientationController::SetSizeImpl(OrientationState* arCharCon, float afSize)
 {
     float limit = arCharCon->fHeight * 0.5f;
-    if (afSize >= limit)
-        afSize = limit;
+    afSize = BSMIN(afSize, limit);
     if (!(afSize > 0.0f))
         afSize = arCharCon->fRadius;
     if (afSize != arCharCon->fDestRadius) {

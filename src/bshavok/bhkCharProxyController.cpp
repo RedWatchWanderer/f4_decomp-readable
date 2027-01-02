@@ -226,7 +226,7 @@ public:
 class ReferencedObjectStandIn {
 public:
     ReferencedObjectStandIn() : refCount(0xFFFF0001) {}
-    virtual void DummyRef() {}
+    virtual void DummyRef();
 protected:
     uint32_t refCount;
 };
@@ -2378,11 +2378,6 @@ struct Member270_Object
 	char data[0x90];
 };
 
-struct hkVector4f
-{
-	char data[0x8];
-};
-
 struct bhkCharProxyController
 {
 	char pad00[0x270];
@@ -3357,10 +3352,7 @@ struct AlignedHeapArrayParts {
     BSTArrayBase base;  // 10
 };
 
-// src: reasoned name. One 0x50-byte item of the array.
-struct AddDynamicBodyContactCmd {
-    char unk[0x50];
-};
+struct AddDynamicBodyContactCmd;
 
 void BSTArray_ConstructItems_AddDynamicBodyContactCmd(AlignedHeapArrayParts* array, uint32_t index, uint32_t count, const AddDynamicBodyContactCmd& value);  // constructs items
 

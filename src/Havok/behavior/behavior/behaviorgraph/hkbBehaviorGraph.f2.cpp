@@ -149,15 +149,6 @@ struct hkbNodeInfo
 	unsigned char m_countParents;
 	hkFlags<hkbNodeInfo::Flags,signed char> m_flags;
 };
-struct hkbNodeChildInfo
-{
-	hkbNode* m_node;
-	hkbNode* m_nodeClone;
-	hkBool m_ignoreEvents;
-	hkBool m_reset;
-	hkBool m_syncToParent;
-	hkBool m_stopped;
-};
 class hkbGeneratorSyncInfo
 {
 public:

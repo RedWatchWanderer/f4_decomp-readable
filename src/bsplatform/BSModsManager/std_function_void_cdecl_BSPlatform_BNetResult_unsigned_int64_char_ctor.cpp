@@ -2,6 +2,7 @@
 #define _VARIADIC_MAX 10
 #include <functional>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x142585c20
 // std::function<void (BSPlatform::BNetResult, unsigned __int64, char const*)>'s constructor from the
@@ -10,14 +11,6 @@
 
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
 
-// The engine's operator new: every allocation goes through MemoryManager.
-inline void* operator new(size_t size)
-{
-    void* p = MemoryManager::Instance().Allocate(size, 0, false);
-    if (!p)
-        std::_Xbad_alloc();
-    return p;
-}
 
 namespace BSPlatform {
 enum BNetResult { BNET_SUCCESS = 0 };

@@ -1,3 +1,5 @@
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -13,6 +15,7 @@
 #include "shared/BSIntToType.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "BSTArray.inl"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 
 // src: PC_PDB_2019 0x14160eef0 (function name, parameter and the locals)
@@ -330,7 +333,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class BoundAnimationData: the base, the destructor and the members; the size, 0x38)
 class BoundAnimationData : public BSIntrusiveRefCounted
 {
 public:

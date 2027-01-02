@@ -44,29 +44,9 @@ public:
     Script* pCurrentScript;   // 0x70
     BSSimpleList<SCRIPT_LINE *> listLines;   // 0x78
 };
-struct ScriptVariable
-{
-    SCRIPT_LOCAL data;   // 0x0
-    BSStringT<char,-1, ::DynamicMemoryManagementPol> cName;   // 0x10
-};
-struct SCRIPT_REFERENCED_OBJECT
-{
-    BSStringT<char,-1, ::DynamicMemoryManagementPol> cEditorID;   // 0x0
-    TESForm* pForm;   // 0x10
-    unsigned int uiVariableID;   // 0x18
-};
-struct SCRIPT_LINE
-{
-    unsigned int uiLineNumber;   // 0x0
-    char pLine[512];   // 0x4
-    unsigned int uiSize;   // 0x204
-    unsigned int uiOffset;   // 0x208
-    char pOutput[512];   // 0x20c
-    unsigned int uiOutputSize;   // 0x40c
-    SCRIPT_OUTPUT sExpression;   // 0x410
-    unsigned int uiRefObjectIndex;   // 0x414
-    SCRIPT_ERROR eScriptError;   // 0x418
-};
+struct ScriptVariable;
+struct SCRIPT_REFERENCED_OBJECT;
+struct SCRIPT_LINE;
 
 static inline bool IsEmpty(const BSSimpleList<SCRIPT_REFERENCED_OBJECT *> * apList)
 {

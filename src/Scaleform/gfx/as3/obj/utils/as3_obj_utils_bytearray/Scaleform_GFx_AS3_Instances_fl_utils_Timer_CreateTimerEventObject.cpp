@@ -8,12 +8,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-    // src: PC_PDB_2019 (Scaleform::GFx::ASString: one node pointer)
-    class ASString
-    {
-    public:
-        void* pNode;
-    };
+    class ASString;
 
 namespace AS3
 {

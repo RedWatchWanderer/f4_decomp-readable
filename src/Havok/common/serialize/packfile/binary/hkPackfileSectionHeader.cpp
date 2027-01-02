@@ -210,11 +210,6 @@ public:
         void* data;
     };
 
-    struct Import
-    {
-        const char* name;
-        void** location;
-    };
 };
 }   // namespace ns_hkArray_hkResource_Export_hkContainerHeapAllocator_expandOne
 template ns_hkArray_hkResource_Export_hkContainerHeapAllocator_expandOne::hkResource::Export& hkArray<ns_hkArray_hkResource_Export_hkContainerHeapAllocator_expandOne::hkResource::Export, hkContainerHeapAllocator>::expandOne();
@@ -224,11 +219,6 @@ namespace ns_hkArray_hkResource_Import_hkContainerHeapAllocator_expandOne {
 class hkResource
 {
 public:
-    struct Export
-    {
-        const char* name;
-        void* data;
-    };
 
     struct Import
     {

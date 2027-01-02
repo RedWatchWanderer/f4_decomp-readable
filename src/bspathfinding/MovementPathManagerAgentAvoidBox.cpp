@@ -1,4 +1,7 @@
 // Functions of bspathfinding/MovementPathManagerAgentAvoidBox in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -20,6 +23,8 @@
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/MovementPathManagerAgentReturnData.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 class BSPathingLockData;
 
@@ -996,25 +1001,14 @@ AxisBounds* MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox(AxisBoun
 }
 
 // @f4 0x14254ca60  bssystem/BSTSmartPointer.h:175
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox(RefCounted** apThis, RefCounted* apObject)
-{
-	RefCounted* ptmp = *apThis;
-	if (apObject != ptmp)
-	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->uiRefCount);
-		*apThis = apObject;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
+template const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(RefCounted*);
+
 
 // @f4 0x14254cc90  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:338
 namespace ns_IsTeleportDoorOnPath_operator_call {

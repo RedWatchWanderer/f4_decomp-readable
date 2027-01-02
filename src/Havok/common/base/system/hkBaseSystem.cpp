@@ -269,12 +269,6 @@ namespace ns_hkDummySingletoncreate {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void* blockAlloc(uint32_t size);
-};
-
 struct ThreadData
 {
     uint8_t unknown000[0x58];
@@ -404,13 +398,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

@@ -141,12 +141,20 @@ extern "C" uint64_t      autoRegBGSProcedureHeadtrack;
 extern "C" uint32_t      S14_BGSProcedureHeadtrack;
 extern "C" void          atexit_BGSProcedureHeadtrack_InitSDM_autoRegBGSProcedureHeadtrack();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -259,7 +267,7 @@ namespace ns_BGSProcedureHeadtrackExecState_LoadGame {
 extern "C" void AITimeStamp_LoadGame(void*);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
-struct BGSProcedureHeadtrackExecState { char pad[0xc]; uint8_t val; };
+class BGSProcedureHeadtrackExecState;
 
 void BGSProcedureHeadtrackExecState_LoadGame(BGSProcedureHeadtrackExecState* src, void* apLoadGameBuffer)
 {

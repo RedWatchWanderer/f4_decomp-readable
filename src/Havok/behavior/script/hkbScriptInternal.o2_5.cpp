@@ -108,12 +108,7 @@ struct Debugger
     DebugInstance* m_head;
 };
 
-struct lua_State
-{
-    uint64_t m_flags;
-    uint64_t m_next;
-    void* m_global;
-};
+struct lua_State;
 
 struct hkbInternal_hks_DebugInstance
 {
@@ -800,9 +795,7 @@ namespace hkbInternal {
 struct lua_State;
 int hksi_lua_toboolean(lua_State* state, int index);
 
-struct hksInstruction {
-	unsigned int code;
-};
+struct hksInstruction;
 
 struct HksObject {
 	unsigned int t;
@@ -4529,13 +4522,7 @@ namespace hkbInternal
 
         class Metatable;
 
-        class InternString : public GenericChunkHeader
-        {
-        public:
-            unsigned __int64 m_lengthbits;  // 0x08
-            unsigned int m_hash;            // 0x10
-            char m_data[30];                // 0x14
-        };
+        class InternString;
 
         class GarbageCollector
         {
@@ -10140,7 +10127,7 @@ namespace ns_hkbInternal_hks_Parser_parseSubexpression {
 namespace hkbInternal {
 namespace hks {
 class InternString;
-class CompilerToken { public: int m_id; int pad; void* value; };
+class CompilerToken;
 class CompilerLexer { public: void readToken(); };
 }
 }

@@ -3,6 +3,7 @@
 #include <random>
 #include <string.h>
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b13b50  bscore/BSStringUtilities.cpp:15
 bool BSStringUtilities_IsWhitespace(char acTestChar)
@@ -130,8 +131,8 @@ bool BSStringUtilities_FindStrippedEnds(const char* apString, size_t* aruiStart,
             case ' ':
                 break;
             default:
-                uistart = uistart < uipos ? uistart : uipos;
-                end = end > uipos ? end : uipos;
+                uistart = BSMIN(uistart, uipos);
+                end = BSMAX(end, uipos);
                 break;
             }
         }

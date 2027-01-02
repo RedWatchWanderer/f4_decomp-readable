@@ -26,6 +26,7 @@
 #include "shared/RefCounted.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/HeapStats.h"
+#include "shared/bscoremath.h"
 
 namespace CompactingStore { class BatchDeallocateOperation; }
 
@@ -1426,8 +1427,7 @@ void Store::CompactingStore_Store_TryDecommit()
     uint64_t uiaddr = (uint64_t)block + 0x18;
     uint64_t uistartDecommit = pAllocEndMin;
     uint64_t aligned = (uiaddr + 0xffff) & 0xffff0000ULL;
-    if (aligned > uistartDecommit)
-        uistartDecommit = aligned;
+    uistartDecommit = BSMAX(aligned, uistartDecommit);
     if (uistartDecommit >= uiaddr && uistartDecommit < uiendDecommit)
     {
         uint64_t uisizeDecommit = uiendDecommit - uistartDecommit;
@@ -1544,7 +1544,7 @@ struct FreeBlock {
     FreeBlock* pLeft; // here a list link: prev
     FreeBlock* pRight; // here a list link: next
 };
-struct BlockHeader { unsigned __int64 uiSize; };
+struct BlockHeader;
 class Store {
 public:
     char pad0[56];

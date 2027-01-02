@@ -21,6 +21,7 @@
 #include "enums/BSPlatform_BizInt.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/WARNING_TYPES.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412a07e0  game/interface/menus/MainMenu.cpp:1506
 namespace ns_MainMenu_ProcessMessage {
@@ -477,7 +478,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
 
 // @f4 0x1412a1020  game/interface/menus/MainMenu.cpp:1863
 namespace ns_MainMenu_Call {
-struct ObjectInterface { void* methods; void* pMovieRoot; };
+struct ObjectInterface;
 struct Value;
 void Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
@@ -1827,10 +1828,7 @@ namespace BSPlatform {
         const char* text;     // +38
     };
 
-    // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
-    class BSBethesdaPlatform {
-    public:
-    };
+    class BSBethesdaPlatform;
 }
 // The platform singleton.  src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform* pinstanceS)
 extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;

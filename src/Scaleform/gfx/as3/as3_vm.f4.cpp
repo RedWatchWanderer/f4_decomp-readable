@@ -1305,27 +1305,6 @@ template <class T, int SID> struct AllocatorLH {};
 template <class T, int SID> struct AllocatorGH {};
 template <class T, int SID> struct AllocatorDH {};
 
-class String {
-public:
-    struct DataDesc {
-        uint64_t Size;
-        volatile int32_t RefCount;
-        char Data[1];
-    };
-    uintptr_t HeapTypeBits;
-
-    __forceinline DataDesc* GetData() const {
-        return reinterpret_cast<DataDesc*>(HeapTypeBits & ~static_cast<uintptr_t>(3));
-    }
-    __forceinline uint64_t GetSize() const {
-        return GetData()->Size & 0x7fffffffffffffffULL;
-    }
-    __forceinline const char* ToCStr() const {
-        return GetData()->Data;
-    }
-    static uint64_t BernsteinHashFunctionCIS(const void* pdataIn, uint64_t size, uint64_t seed);
-};
-
 template <class T>
 class IdentityHash {
 public:
@@ -1415,18 +1394,11 @@ public:
     template <class K>
     void RemoveAlt(const K& key);
 
-    struct Iterator {
-        HashSetBase* pHash;
-        int64_t Index;
-
-        template <class K>
-        void RemoveAlt(const K& key);
-    };
 };
 
 namespace GFx {
 class Resource { public: void Release(); };
-class MovieDefImpl : public Resource {};
+class MovieDefImpl;
 namespace AS3 {
 class MovieRoot {
 public:
@@ -5457,16 +5429,6 @@ namespace Scaleform
             unsigned int Size;
         };
 
-        // src: PDB 1.10.155 (class, member pNode, the destructor)
-        class ASString
-        {
-        public:
-            ~ASString() { pNode->Release(); }
-
-        private:
-            ASStringNode* pNode;
-        };
-
         namespace AS3
         {
             template <int Id>
@@ -5562,12 +5524,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    // src: PDB 1.10.155 (class, base)
-                    class Namespace : public GASRefCountBase
-                    {
-                    public:
-                        unsigned char unknown028[0x40];
-                    };
+                    class Namespace;
                 }
             }
 
@@ -5603,31 +5560,6 @@ namespace Scaleform
 
             private:
                 T* pObject;
-            };
-
-            // src: PDB 1.10.155 (class, member Result, the constructors, the destructor)
-            class CheckResult
-            {
-            public:
-                CheckResult(bool result) : Result(result) {}
-                CheckResult(const CheckResult& other) : Result(other.Result) {}
-                ~CheckResult() {}
-
-            private:
-                bool Result;
-            };
-
-            // src: PDB 1.10.155 (class, member Index, the constructor from a number, Get, IsValid)
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(__int64 v) : Index(v) {}
-
-                unsigned long Get() const { return static_cast<unsigned long>(Index); }
-                bool IsValid() const { return Index >= 0; }
-
-            private:
-                __int64 Index;
             };
 
             // src: PDB 1.10.155 (class, members Flags, Bonus and value, the constructors, the destructor, the kind
@@ -6195,14 +6127,6 @@ public:
         if (--RefCount == 0)
             ReleaseNode();
     }
-};
-
-class ASString
-{
-public:
-    ~ASString() { pNode->Release(); }
-
-    ASStringNode* pNode;
 };
 
 namespace AS3 {
@@ -7230,10 +7154,6 @@ public:
     ASStringNode* pNode;
 };
 
-struct ASStringHashFunctor
-{
-};
-
 namespace AS3
 {
 template <int Stat>
@@ -7440,10 +7360,6 @@ public:
     ~ASString() { pNode->Release(); }
 
     ASStringNode* pNode;
-};
-
-struct ASStringHashFunctor
-{
 };
 
 namespace AS3
@@ -13801,10 +13717,7 @@ struct ASString
     ASStringNode* pNode;
 };
 
-struct Value
-{
-    char data[0x20];
-};
+struct Value;
 
 struct DynAttrsKey
 {
@@ -16411,12 +16324,7 @@ namespace Scaleform
             {
             };
 
-            // src: PDB 1.10.155 (class, base)
-            class Traits : public GASRefCountBase
-            {
-            public:
-                unsigned char unknown028[0x60];
-            };
+            class Traits;
 
             // src: PDB 1.10.155 (class, base, members RefCount and pObject, Release): the proxy a weak value holds
             class WeakProxy : public NewOverrideBase<328>
@@ -20335,7 +20243,7 @@ private:
 namespace Scaleform {
 class String {
 protected:
-  struct DataDesc { };
+  struct DataDesc;
   union {
     DataDesc* pData;
     UPInt     HeapTypeBits;
@@ -24437,10 +24345,6 @@ public:
     ASStringNode* pNode;
 };
 
-struct ASStringHashFunctor
-{
-};
-
 namespace AS3
 {
 template <int Stat>
@@ -26074,15 +25978,6 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    // src: PDB 1.10.155 (class, base, members LocalName and Ns, GetLocalName)
-                    class QName : public Object
-                    {
-                    public:
-                        const ASString& GetLocalName() const { return LocalName; }
-
-                        ASString LocalName;
-                        SPtr<Namespace> Ns;
-                    };
                 }
             }
 
@@ -26141,10 +26036,7 @@ namespace Scaleform
                 AS3Builtin_valueOf = 25
             };
 
-            // src: PDB 1.10.155 (class, base)
-            class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
-            {
-            };
+            class StringManager;
 
             // src: PDB 1.10.155 (class, members StringManagerRef and PublicNamespace, GetStringManager,
             // GetPublicNamespace); the members between are gaps
@@ -27694,28 +27586,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -31023,11 +30893,6 @@ namespace Scaleform
             Ptr<ASMovieRootBase> pASMovieRoot;
         };
 
-        // src: PDB 1.10.155 (class, base)
-        class MovieImpl : public Movie
-        {
-        };
-
         class Value;
 
         namespace AS3
@@ -31976,11 +31841,6 @@ namespace Scaleform
         public:
             unsigned char unknown000[0x18];
             Ptr<ASMovieRootBase> pASMovieRoot;
-        };
-
-        // src: PDB 1.10.155 (class, base)
-        class MovieImpl : public Movie
-        {
         };
 
         class Value;
@@ -37122,18 +36982,6 @@ public:
 
 private:
     __int64 Index;
-};
-
-// src: PDB 1.10.155 (class, member Index, the constructor from an absolute index, Get)
-class GlobalSlotIndex
-{
-public:
-    explicit GlobalSlotIndex(AbsoluteIndex ind) : Index(ind.Get() + 1) {}
-
-    unsigned long Get() const { return Index; }
-
-private:
-    unsigned long Index;
 };
 
 // src: PDB 1.10.155 (class, the traits slot table, a gap)
@@ -43447,16 +43295,7 @@ protected:
     unsigned char unknown018[0x10];
 };
 
-// src: PDB 1.10.155 (class, member pASMovieRoot, GetStringManager); the members before it are one gap
-class MovieImpl
-{
-public:
-    ASStringManager* GetStringManager() { return pASMovieRoot->GetStringManager(); }
-
-private:
-    unsigned char unknown000[0x18];
-    ASMovieRootBase* pASMovieRoot;
-};
+class MovieImpl;
 
 class InteractiveObject;
 class AvmDisplayObjBase;
@@ -43479,21 +43318,6 @@ public:
 enum FocusMovedType
 {
     GFx_FocusMovedByKeyboard = 2
-};
-
-// src: PDB 1.10.155 (struct, members PrevKeyCode, KeyCode, KeyboardIndex, KeysState, ManualFocus,
-// InclFocusEnabled and Initialized); the members before them are one gap
-struct ProcessFocusKeyInfo
-{
-    unsigned char unknown000[0x30];
-    unsigned long PrevKeyCode;
-    unsigned long KeyCode;
-    unsigned char KeyboardIndex;
-    unsigned char KeysState;
-    bool ManualFocus;
-    bool InclFocusEnabled;
-    bool Initialized;
-    unsigned char unknown03d[3];
 };
 
 // src: PDB 1.10.155 (class, enumerators IdCode, members Id, WcharCode, KeyCode, TouchID, RollOverCnt,
@@ -43774,17 +43598,7 @@ public:
     virtual bool OnUnloading(bool) = 0;
 };
 
-// src: PDB 1.10.155 (class, base, virtual slots ActsAsButton to IsTabable); the slots this function does not
-// call are named by their vtable offsets
-class AvmInteractiveObjBase : public AvmDisplayObjBase
-{
-public:
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void OnFocus(InteractiveObject::FocusEventType, InteractiveObject*, unsigned int, FocusMovedType) = 0;
-};
+class AvmInteractiveObjBase;
 
 namespace AS3
 {
@@ -44776,28 +44590,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -46902,7 +46694,7 @@ public:
  enum Code{B=66,C=67,M=77,T=84,U=85,Left=37,Insert=45,KeyCount=229};
 };
 inline UPInt __cdecl SFstrlen(const char*str){return strlen(str);}
-class String{};
+class String;
 class StringDataPtr{
 public:
  StringDataPtr(const char*pstr)
@@ -46921,8 +46713,8 @@ class Event:public NewOverrideBase<Stat_Default_Mem>{
 public:
  enum EventType{Unknown=0,SetFocus=8,KillFocus=9};
 };
-class OrientationEvent:public Event{};
-class AppLifecycleEvent:public Event{};
+class OrientationEvent;
+class AppLifecycleEvent;
 class KeyboardState:public RefCountBase<KeyboardState,Stat_Default_Mem>{
 public:
  class IListener{
@@ -53226,12 +53018,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    // src: PDB 1.10.155 (class, base)
-                    class Namespace : public GASRefCountBase
-                    {
-                    public:
-                        unsigned char unknown028[0x40];
-                    };
+                    class Namespace;
                 }
             }
 
@@ -54073,7 +53860,6 @@ public:
   static MemoryHeap *Scaleform_Memory_pGlobalHeap;
   static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
 template<int Stat> class NewOverrideBase {
 public:
        void operator delete(void *p) { Scaleform::Memory::Free(p); }
@@ -54158,7 +53944,7 @@ private:
 namespace Scaleform {
 class String {
 protected:
-  struct DataDesc { };
+  struct DataDesc;
   union { DataDesc* pData; };
 };
 class StringDataPtr {
@@ -57294,11 +57080,7 @@ namespace Scaleform
                 unsigned long Index;
             };
 
-            // src: PDB 1.10.155 (struct, the native method record a thunk value points at)
-            struct ThunkInfo
-            {
-                unsigned char unknown000[0x10];
-            };
+            struct ThunkInfo;
 
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor)
             class CheckResult
@@ -57832,15 +57614,7 @@ namespace Scaleform
                     eConvertNullToObjectError = 1009
                 };
 
-                class Error
-                {
-                public:
-                    Error(VM::ErrorID id, VM& vm);
-
-                private:
-                    VM::ErrorID ID;
-                    ASString Message;
-                };
+                class Error;
 
                 Traits& GetValueTraits(const Value& v) const;
 
@@ -58723,15 +58497,6 @@ private:
     __int64 Index;
 };
 
-// src: PDB 1.10.155 (class, member Index, the constructor from an absolute index, Get)
-class GlobalSlotIndex
-{
-public:
-
-private:
-    unsigned long Index;
-};
-
 namespace Abc
 {
 // src: PDB 1.10.155 (struct, member kind, GetType, the Type enumerators)
@@ -58752,15 +58517,7 @@ struct TraitInfo
     unsigned char unknown001[0x2f];
 };
 
-// src: PDB 1.10.155 (struct, the indexes of a multiname in the constant pool)
-class Multiname
-{
-public:
-    long Ind;
-    unsigned char unknown004[4];
-    long NameIndex;
-    unsigned char unknown00c[4];
-};
+class Multiname;
 }
 
 // src: PDB 1.10.155 (class, the bind types of a slot, the bit field of the first word, IsCode, IsMethod, the
@@ -60085,11 +59842,7 @@ namespace Scaleform
                 unsigned long Index;
             };
 
-            // src: PDB 1.10.155 (struct, the native method record a thunk value points at)
-            struct ThunkInfo
-            {
-                unsigned char unknown000[0x10];
-            };
+            struct ThunkInfo;
 
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor)
             class CheckResult
@@ -60643,15 +60396,7 @@ namespace Scaleform
                     eConvertNullToObjectError = 1009
                 };
 
-                class Error
-                {
-                public:
-                    Error(VM::ErrorID id, VM& vm);
-
-                private:
-                    VM::ErrorID ID;
-                    ASString Message;
-                };
+                class Error;
 
                 Traits& GetValueTraits(const Value& v) const;
 
@@ -60687,27 +60432,7 @@ namespace Scaleform
                 };
             }
 
-            // src: PDB 1.10.155 (class, members Kind, Obj and Name, the constructor from the machine, SetRTNameUnsafe,
-            // ContainsNamespace)
-            class Multiname
-            {
-            public:
-                explicit Multiname(VM& vm)
-                    : Kind(Abc::MN_QName)
-                    , Obj(vm.PublicNamespace.GetPtr())
-                    , Name()
-                {
-                }
-                ~Multiname();
-
-                void SetRTNameUnsafe(const Value& name);
-                bool ContainsNamespace(const Instances::fl::Namespace& ns) const;
-
-            private:
-                Abc::MultinameKind Kind;
-                SPtr<GASRefCountBase> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             // src: PDB 1.10.155 (class, the tagged slot pointer and slot index, This, the copy constructor from a
             // slot, the found test)
@@ -63826,9 +63551,6 @@ public:
     unsigned char unknown068[8];
 };
 
-class DisplayObjectContainer : public DisplayObject
-{
-};
 }
 }
 
@@ -66254,9 +65976,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    class Namespace : public RefCounted
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -67208,9 +66928,6 @@ namespace Scaleform {
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -67254,29 +66971,15 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-class SysAlloc : public SysAllocBase
-{
-};
 template<class A, class B>
 class SysAllocBase_SingletonSupport : public B
 {
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -67454,13 +67157,7 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -67533,9 +67230,6 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
 }}
 namespace Scaleform
 {
@@ -67608,12 +67302,6 @@ struct ThunkInfo;
 namespace Abc
 {
     typedef SInt32 SInd;
-    class MiInd
-    {
-    };
-    class MbiInd
-    {
-    };
 }
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
@@ -67635,94 +67323,6 @@ namespace InstanceTraits
 {
     class Traits;
 }
-class Value
-{
-public:
-    typedef Double Number;
-private:
-    union V1U
-    {
-        bool VBool;
-        SInt32 VInt;
-        UInt32 VUInt;
-        ASStringNode* VStr;
-        Object* VObj;
-        Class* VClass;
-        Instances::Function* VFunct;
-        const ThunkInfo* VThunk;
-        Instances::ThunkFunction* VThunkFunct;
-        Instances::fl::Namespace* VNs;
-        InstanceTraits::Traits* ITr;
-        ClassTraits::Traits* CTr;
-    };
-    union V2U
-    {
-        Object* VObj;
-        const Traits* pTraits;
-    };
-    struct VStruct
-    {
-        V1U _1;
-        V2U _2;
-    };
-    union VU
-    {
-    public:
-        VU() {}
-        VU(bool v) { VS._1.VBool = v; }
-        VU(SInt32 v) { VS._1.VInt = v; }
-        VU(UInt32 v) { VS._1.VUInt = v; }
-        VU(float v) { VNumber = v; }
-        VU(Number v) { VNumber = v; }
-        VU(ASStringNode* v) { VS._1.VStr = v; }
-        VU(Object* v) { VS._1.VObj = v; }
-        VU(Class* v) { VS._1.VClass = v; }
-        VU(Instances::Function* v) { VS._1.VFunct = v; }
-        VU(const ThunkInfo& v) { VS._1.VThunk = &v; }
-        VU(Instances::ThunkFunction* v) { VS._1.VThunkFunct = v; }
-        VU(Instances::fl::Namespace* v) { VS._1.VNs = v; }
-        VU(InstanceTraits::Traits& tr) { VS._1.ITr = &tr; }
-        VU(ClassTraits::Traits& tr) { VS._1.CTr = &tr; }
-        VU(Object* p, const ThunkInfo& f)
-        {
-            VS._2.VObj = p;
-            VS._1.VThunk = &f;
-        }
-        VU(Object* p, SInt32 v)
-        {
-            VS._2.VObj = p;
-            VS._1.VInt = v;
-        }
-        VU(SInt32 v, const Traits& tr)
-        {
-            VS._2.pTraits = &tr;
-            VS._1.VInt = v;
-        }
-    public:
-        operator bool&() { return VS._1.VBool; }
-        operator bool() const { return VS._1.VBool; }
-        operator SInt32&() { return VS._1.VInt; }
-        operator SInt32() const { return VS._1.VInt; }
-        operator UInt32&() { return VS._1.VUInt; }
-        operator UInt32() const { return VS._1.VUInt; }
-        operator UPInt() const { return VS._1.VUInt; }
-        operator Number&() { return VNumber; }
-        operator Number() const { return VNumber; }
-        operator ASStringNode*() const { return VS._1.VStr; }
-        operator Object*() const { return VS._1.VObj; }
-        operator Class*() const { return VS._1.VClass; }
-        operator Instances::Function*() const { return VS._1.VFunct; }
-        operator const ThunkInfo&() const { return *VS._1.VThunk; }
-        operator Instances::ThunkFunction*() const { return VS._1.VThunkFunct; }
-        operator Instances::fl::Namespace*() const { return VS._1.VNs; }
-        Instances::Function* GetFunct() const { return VS._1.VFunct; }
-        const ThunkInfo& GetThunkFunct() const { return *VS._1.VThunk; }
-        const Traits& GetTraits() const { return *VS._2.pTraits; }
-    public:
-        double  VNumber;
-        VStruct VS;
-    };
-};
 template <int Stat> class RefCountCollector;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -67808,9 +67408,6 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
-class NamespaceSetInfo
-{
-};
 enum MultinameKindBits
 {
     MN_NS_Mask      = 0x03,
@@ -67820,121 +67417,35 @@ enum MultinameKindBits
     MN_NameLate     = 0x04,
     MN_Attr         = 0x08
 };
-class Multiname
-{
-};
-class StringView
-{
-};
-class ConstPool : public NewOverrideBase<StatMV_VM_AbcConstPool_Mem>
-{
-};
+class Multiname;
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
     typedef ArrayLH_POD<UPInt, StatMV_VM_AbcFile_Mem>  TOpCode;
-class MethodInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class MethodTable : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class TraitTable : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasCode : public HasTraits
-{
-};
-class ClassTable : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class MethodBodyInfo : public HasTraits
-{
-};
-class MethodBodyTable : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class NamespaceSet : public GASRefCountBase
 {
 };
-class Multiname
-{
-};
-class PropRef
-{
-};
+class Multiname;
 enum FindPropAttr
 {
     FindGet,
     FindSet,
     FindCall,
 };
-class Object : public GASRefCountBase
-{
-};
 }}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-class ASStringNodePtrHashFunc
-{
-};
-class Slots
-{
-};
-class Traits : public GASRefCountBase, public Slots
-{
-};
-namespace ClassTraits
-{
-    class Traits : public AS3::Traits
-    {
-    };
-}
-}}}
+namespace Scaleform { namespace GFx { }}
 namespace Scaleform {
 template <class Allocator>
 class FixedBitSetBase
 {
 };
 }
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace InstanceTraits
-{
-    class Traits : public AS3::Traits
-    {
-    };
-    class CTraits : public Traits
-    {
-    };
-}
-class Instance : public AS3::Object
-{
-};
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-class VSBase
-{
-};
-class VRFBase
-{
-public:
-    typedef Value ValueType;
-};
-}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 template<class C, int SID = Stat_Default_Mem>
@@ -67956,21 +67467,6 @@ private:
     AbcMultinameHash<SPtr<Instances::fl::Namespace>, StatMV_VM_VMAbcFile_Mem> IntNamespaces;
     ArrayLH<SPtr<NamespaceSet>, StatMV_VM_VMAbcFile_Mem> IntNamespaceSets;
 };
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace TR
-{
-    class StackReader
-    {
-    };
-    class MnReader
-    {
-    };
-    struct ReadValue : public StackReader
-    {
-    };
-}
 }}}
 namespace Scaleform {
 struct MemPoolImmediateFree
@@ -69743,11 +69239,7 @@ namespace Scaleform
                 unsigned long Index;
             };
 
-            // src: PDB 1.10.155 (struct, the native method record a thunk value points at)
-            struct ThunkInfo
-            {
-                unsigned char unknown000[0x10];
-            };
+            struct ThunkInfo;
 
             // src: PDB 1.10.155 (class, members Flags, Bonus and value, the closure constructors, the destructor, the
             // kind enumerators, GetKind, AsThunk, Assign, the release helpers)
@@ -72261,22 +71753,7 @@ namespace Scaleform
                 }
             }
 
-            class StringManager
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-                ASString CreateString(const char* pstr, UPInt length) { return pStringManager->CreateString(pstr, length); }
-
-                ASStringNode* Builtins[65];
-                ASStringManager* pStringManager;
-            };
-
-            struct TypeInfo
-            {
-                void* unk00[2];
-                const char* Name;
-                const char* PkgName;
-            };
+            class StringManager;
 
             class VMAppDomain;
             class Multiname;
@@ -72339,37 +71816,10 @@ namespace Scaleform
             }
 
             // stand-in: the value stack keeps a pointer to its top value
-            class VSBase
-            {
-            public:
-                Value& Top() const { return *pCurrent; }
-                __forceinline void PopBack()
-                {
-                    Top().ReleaseIfRefCounted();
-                    --pCurrent;
-                }
-                // drops the top without releasing it (its reference was picked)
-                __forceinline void Drop() { --pCurrent; }
-
-                Value* pCurrent;
-            };
+            class VSBase;
 
             namespace Instances
             {
-                namespace fl
-                {
-                    // stand-in: only the local name and the namespace are reached here
-                    class QName : public AS3::Object
-                    {
-                    public:
-                        const ASString& GetLocalName() const { return LocalName; }
-                        Namespace* GetNamespace() const { return pNamespace; }
-
-                        void* unk30[2];
-                        ASString LocalName;
-                        Namespace* pNamespace;
-                    };
-                }
             }
 
             class VMFile
@@ -72913,9 +72363,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -73008,7 +72455,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -73113,11 +72560,6 @@ inline UPInt __cdecl SFstrlen(const char* str)
 }
 }
 namespace Scaleform {
-class String
-{
-};
-}
-namespace Scaleform {
 template<class C, class HashF>
 class HashsetEntry
 {
@@ -73206,9 +72648,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -74859,9 +74298,6 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAlloc : public SysAllocBase
-{
-};
 class SysAllocPaged : public SysAllocBase
 {
 };
@@ -74910,7 +74346,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -75026,9 +74462,6 @@ template<class C, class HashF = FixedSizeHash<C>,
 class HashSetBase
 {
 public:
-    struct Iterator : public ConstIterator
-    {
-    };
 };
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
@@ -75107,9 +74540,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -76838,11 +76268,7 @@ namespace Scaleform
                 mutable int RefCount;
                 GASRefCountBase* pObject;
             };
-            // src: PDB 1.10.155 (struct, the native method record a thunk value points at)
-            struct ThunkInfo
-            {
-                unsigned char unknown000[0x10];
-            };
+            struct ThunkInfo;
 
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor, the conversion to bool)
             class CheckResult
@@ -80505,23 +79931,7 @@ void Value::ReleaseWeakRef()
 
 namespace Abc
 {
-// src: PDB 1.10.155 (struct, member kind, GetType, the Type enumerators)
-struct TraitInfo
-{
-    enum Type
-    {
-        tSlot = 0,
-        tMethod = 1,
-        tGetter = 2,
-        tSetter = 3,
-        tClass = 4,
-        tFunction = 5,
-        tConst = 6
-    };
-
-    unsigned char kind;
-    unsigned char unknown001[0x2f];
-};
+class TraitInfo;
 }
 
 // src: PDB 1.10.155 (class, the bit fields and members, the binding-type enumerators, IsClass, GetDataType)
@@ -82132,19 +81542,7 @@ namespace Scaleform
                 Traits_QName = 12
             };
 
-            // src: PDB 1.10.155 (class, base, members Flags and TraitsType, GetTraitsType, IsInstanceTraits); the members
-            // between are gaps; the class-traits flag is bit 5 (a literal, the PDB lacks the enumerator)
-            class Traits : public GASRefCountBase
-            {
-            public:
-                BuiltinTraitsType GetTraitsType() const { return TraitsType; }
-                bool IsInstanceTraits() const { return (Flags & 0x20) == 0; }
-
-                unsigned char unknown028[0x48];
-                mutable __int64 Flags;
-                BuiltinTraitsType TraitsType;
-                unsigned char unknown07c[0x4c];
-            };
+            class Traits;
 
             // src: PDB 1.10.155 (class, base, member pTraits, GetTraits); the members after it are one gap
             class Object : public GASRefCountBase
@@ -82155,22 +81553,6 @@ namespace Scaleform
                 SPtr<Traits> pTraits;
                 unsigned char unknown030[0x10];
             };
-
-            namespace Instances
-            {
-                namespace fl
-                {
-                    // src: PDB 1.10.155 (class, base, members LocalName and Ns, GetLocalName)
-                    class QName : public Object
-                    {
-                    public:
-                        const ASString& GetLocalName() const { return LocalName; }
-
-                        ASString LocalName;
-                        SPtr<Namespace> Ns;
-                    };
-                }
-            }
 
             bool IsQNameObject(const Value& v);
 
@@ -82209,56 +81591,11 @@ namespace Scaleform
             {
             };
 
-            // src: PDB 1.10.155 (class, base)
-            class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
-            {
-            };
+            class StringManager;
 
             struct TypeInfo;
 
             extern const TypeInfo Scaleform_GFx_AS3_fl_TypeErrorTI;   // fl::TypeErrorTI (src: PDB 1.10.155)
-
-            // src: PDB 1.10.155 (class, members StringManagerRef, PublicNamespace and DefXMLNamespace, the ErrorID
-            // enumeration and its two enumerators, the nested class Error with ID, Message and its constructor,
-            // GetStringManager, GetPublicNamespace, GetDefXMLNamespace, ThrowTypeError, ThrowErrorInternal); the members
-            // between are gaps
-            class VM
-            {
-            public:
-                enum ErrorID
-                {
-                    eNotImplementedError = 1001,
-                    eInvalidArgumentError = 1508
-                };
-
-                class Error
-                {
-                public:
-                    Error(VM::ErrorID id, VM& vm);
-
-                private:
-                    VM::ErrorID ID;
-                    ASString Message;
-                };
-
-                StringManager& GetStringManager() const { return StringManagerRef; }
-                Instances::fl::Namespace& GetPublicNamespace() const { return *PublicNamespace; }
-                Instances::fl::Namespace* GetDefXMLNamespace() const { return DefXMLNamespace; }
-
-                void ThrowTypeError(const Error& e);
-
-            private:
-                void ThrowErrorInternal(const Error& e, const TypeInfo& ti);
-
-            public:
-                unsigned char unknown000[0x10];
-                StringManager& StringManagerRef;
-                unsigned char unknown018[0x190];
-                SPtr<Instances::fl::Namespace> PublicNamespace;
-                unsigned char unknown1b0[0xd0];
-                SPtr<Instances::fl::Namespace> DefXMLNamespace;
-                unsigned char unknown288[0x48];
-            };
 
             // src: PDB 1.10.155 (class, members Kind, Obj and Name, IsAnyType)
             class Multiname
@@ -82744,28 +82081,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -83395,28 +82710,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -86734,23 +86027,7 @@ void Value::ReleaseWeakRef()
 
 namespace Abc
 {
-// src: PDB 1.10.155 (struct, member kind, GetType, the Type enumerators)
-struct TraitInfo
-{
-    enum Type
-    {
-        tSlot = 0,
-        tMethod = 1,
-        tGetter = 2,
-        tSetter = 3,
-        tClass = 4,
-        tFunction = 5,
-        tConst = 6
-    };
-
-    unsigned char kind;
-    unsigned char unknown001[0x2f];
-};
+class TraitInfo;
 }
 
 // src: PDB 1.10.155 (class, the bit fields and members, the binding-type enumerators, IsClass, GetDataType)
@@ -91469,10 +90746,7 @@ public:
 };
 namespace Instances
 {
-// src: PDB 1.10.155 (class, base)
-class Function : public Object
-{
-};
+class Function;
 namespace fl
 {
 // src: PDB 1.10.155 (class, base)
@@ -91848,9 +91122,6 @@ public:
     Ptr<GFx::DisplayObject> pDispObj;
     unsigned char unknown068[8];
 };
-class DisplayObjectContainer : public DisplayObject
-{
-};
 }
 }
 // src: PDB 1.10.155 (class, members of the slot, GetSlotValueUnsafe, the ValTarget enumerators)
@@ -91865,57 +91136,7 @@ public:
     CheckResult GetSlotValueUnsafe(VM& vm, Value& value, const Value& thisValue, const VTable* vt = 0, ValTarget vtt = valGet) const;
     unsigned char unknown000[0x28];
 };
-// src: PDB 1.10.155 (class, members pSI / pValue / pObject, SlotIndex and This, the constructors, IsFound,
-// IsAsValue, IsAsObject, GetAsValue, GetAsObject, GetSlotValueUnsafe); a pointer with the low bit set is a value,
-// with the next bit set an object
-class PropRef
-{
-public:
-    PropRef() : pSI(0), SlotIndex(0) {}
-    bool IsFound() const
-    {
-        return !(This.IsUndefined() || (IsAsValue() && GetAsValue() == 0) || (IsAsObject() && GetAsObject() == 0));
-    }
-    bool IsAsValue() const { return (reinterpret_cast<unsigned __int64>(pValue) & ValueFlagMask) != 0; }
-    bool IsAsObject() const { return (reinterpret_cast<unsigned __int64>(pValue) & ObjectFlagMask) != 0; }
-    Value* GetAsValue() const { return reinterpret_cast<Value*>(reinterpret_cast<unsigned __int64>(pValue) & ~ValueFlagMask); }
-    Object* GetAsObject() const { return reinterpret_cast<Object*>(reinterpret_cast<unsigned __int64>(pValue) & ~ObjectFlagMask); }
-    // the value of the property found: asks the slot, or copies the value or object the reference holds
-    CheckResult GetSlotValueUnsafe(VM& vm, Value& value, SlotInfo::ValTarget vtt = SlotInfo::valGet) const
-    {
-        bool result = true;
-        switch (reinterpret_cast<unsigned __int64>(pValue) & 3U)
-        {
-        case SlotInfoFlagMask:
-            result = pSI->GetSlotValueUnsafe(vm, value, This, 0, vtt);
-            break;
-        case ValueFlagMask:
-            value.AssignUnsafe(*GetAsValue());
-            break;
-        case ObjectFlagMask:
-            value.AssignUnsafe(GetAsObject());
-            break;
-        default:
-            break;
-        }
-        return result;
-    }
-private:
-    enum
-    {
-        SlotInfoFlagMask = 0,
-        ValueFlagMask = 1U,
-        ObjectFlagMask = 2U
-    };
-    union
-    {
-        const SlotInfo* pSI;
-        Value* pValue;
-        Object* pObject;
-    };
-    unsigned __int64 SlotIndex;
-    Value This;
-};
+class PropRef;
 // src: PDB 1.10.155 (function)
 void FindGOProperty(PropRef& result, VM& vm, const ArrayLH<Instances::fl::GlobalObject*, 2, ArrayDefaultPolicy>& globals,
                     const Multiname& mn, const ClassTraits::Traits* ctr);
@@ -92552,24 +91773,6 @@ namespace Scaleform
         inline T Min(T a, T b) { return (a < b) ? a : b; }
     }
 
-    class StringDataPtr
-    {
-    public:
-        StringDataPtr(const char* pstr, UPInt sz) : pStr(pstr), Size(sz) {}
-
-        const char* ToCStr() const { return pStr; }
-        UPInt GetSize() const { return Size; }
-        SPInt FindLastChar(char c, UPInt initialPos = ~UPInt(0)) const;
-        StringDataPtr GetTrimLeft(UPInt size) const
-        {
-            const UPInt lsize = Alg::Min(Size, size);
-            return StringDataPtr(pStr + lsize, Size - lsize);
-        }
-
-        const char* pStr;
-        UPInt Size;
-    };
-
     class MemoryHeap
     {
     public:
@@ -92949,22 +92152,7 @@ namespace Scaleform
                 }
             }
 
-            class StringManager
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-                ASString CreateString(const char* pstr, UPInt length) { return pStringManager->CreateString(pstr, length); }
-
-                ASStringNode* Builtins[65];
-                ASStringManager* pStringManager;
-            };
-
-            struct TypeInfo
-            {
-                void* unk00[2];
-                const char* Name;
-                const char* PkgName;
-            };
+            class StringManager;
 
             // stand-in: only the fields reached here
             class VM
@@ -93762,28 +92950,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -97045,13 +96211,6 @@ namespace Scaleform
     typedef unsigned long UInt32;
     typedef long SInt32;
 
-    class StringDataPtr
-    {
-    public:
-        const char* pStr;
-        UPInt Size;
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -98201,7 +97360,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase {
@@ -98295,13 +97454,7 @@ private:
 };
 }
 namespace Scaleform {
-class StringDataPtr {
-public:
-    StringDataPtr(const char* pstr);
-public:
-    const char* ToCStr() const  ;
-    UPInt       GetSize() const ;
-};
+class StringDataPtr;
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -102077,24 +101230,6 @@ namespace Scaleform
         inline T Min(T a, T b) { return (a < b) ? a : b; }
     }
 
-    class StringDataPtr
-    {
-    public:
-        StringDataPtr(const char* pstr, UPInt sz) : pStr(pstr), Size(sz) {}
-
-        const char* ToCStr() const { return pStr; }
-        UPInt GetSize() const { return Size; }
-        SPInt FindLastChar(char c, UPInt initialPos = ~UPInt(0)) const;
-        StringDataPtr GetTrimLeft(UPInt size) const
-        {
-            const UPInt lsize = Alg::Min(Size, size);
-            return StringDataPtr(pStr + lsize, Size - lsize);
-        }
-
-        const char* pStr;
-        UPInt Size;
-    };
-
     template <class T>
     class Pickable
     {
@@ -102280,10 +101415,7 @@ namespace Scaleform
                 Traits* pTraits;
             };
 
-            struct WeakProxy
-            {
-                int RefCount;
-            };
+            class WeakProxy;
 
             class Value
             {
@@ -102416,22 +101548,7 @@ namespace Scaleform
                 }
             }
 
-            class StringManager
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-                ASString CreateString(const char* pstr, UPInt length) { return pStringManager->CreateString(pstr, length); }
-
-                ASStringNode* Builtins[65];
-                ASStringManager* pStringManager;
-            };
-
-            struct TypeInfo
-            {
-                void* unk00[2];
-                const char* Name;
-                const char* PkgName;
-            };
+            class StringManager;
 
             // stand-in: only the fields reached here
             class VM
@@ -102499,14 +101616,6 @@ namespace Scaleform
                     };
                 }
             }
-
-            class VMFile
-            {
-            public:
-                ASString GetInternedString(UPInt ind);
-                Instances::fl::Namespace& GetInternedNamespace(UPInt ind);
-                NamespaceSet& GetInternedNamespaceSet(UPInt ind);
-            };
 
             class Multiname
             {
@@ -106292,28 +105401,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -107616,13 +106703,7 @@ struct TypeInfo
     const TypeInfo** Implements;
 };
 
-struct ThunkInfo
-{
-    void* Method;
-    const TypeInfo** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-};
+struct ThunkInfo;
 
 template <int Stat> class RefCountCollector;
 
@@ -111342,7 +110423,7 @@ public:
   static MemoryHeap *pGlobalHeap;
   static void         __stdcall Free(void *p)                    { return pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat> class NewOverrideBase {
 public:
@@ -111428,7 +110509,7 @@ protected:
 template<class T, int SID=Stat_Default_Mem, class SizePolicy=ArrayDefaultPolicy>
 class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> > { };
 }
-namespace Scaleform { class String { }; }
+namespace Scaleform { class String; }
 namespace Scaleform { namespace GFx {
 class EventId;
 class InteractiveObject;
@@ -112884,28 +111965,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -113497,28 +112556,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -114108,28 +113145,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -114729,28 +113744,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -115341,28 +114334,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -115957,28 +114928,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -116569,28 +115518,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -117362,28 +116289,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -117977,28 +116882,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -118048,16 +116931,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            class StringManager
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-                ASString CreateString(const char* pstr, UPInt length) { return pStringManager->CreateString(pstr, length); }
-                const ASString& GetBuiltin(int ind) const { return reinterpret_cast<const ASString&>(Builtins[ind]); }
-
-                ASStringNode* Builtins[65];
-                ASStringManager* pStringManager;
-            };
+            class StringManager;
 
             struct ThunkInfo;
             struct TypeInfo;
@@ -119693,28 +118567,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -120437,28 +119289,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -121061,28 +119891,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -121710,28 +120518,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -122820,28 +121606,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -122891,16 +121655,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            class StringManager
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-                ASString CreateString(const char* pstr, UPInt length) { return pStringManager->CreateString(pstr, length); }
-                const ASString& GetBuiltin(int ind) const { return reinterpret_cast<const ASString&>(Builtins[ind]); }
-
-                ASStringNode* Builtins[65];
-                ASStringManager* pStringManager;
-            };
+            class StringManager;
 
             struct ThunkInfo;
             struct TypeInfo;
@@ -123370,28 +122125,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -123441,16 +122174,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            class StringManager
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-                ASString CreateString(const char* pstr, UPInt length) { return pStringManager->CreateString(pstr, length); }
-                const ASString& GetBuiltin(int ind) const { return reinterpret_cast<const ASString&>(Builtins[ind]); }
-
-                ASStringNode* Builtins[65];
-                ASStringManager* pStringManager;
-            };
+            class StringManager;
 
             struct ThunkInfo;
             struct TypeInfo;
@@ -124340,28 +123064,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -124952,28 +123654,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -125585,28 +124265,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -126278,14 +124936,7 @@ namespace Scaleform
                 Value* pCurrent;
             };
 
-            class XMLSupport
-            {
-            public:
-                bool IsEnabled() const { return Enabled; }
-
-                char unk00[0x28];
-                bool Enabled;
-            };
+            class XMLSupport;
 
             class VMFile
             {
@@ -126325,25 +124976,7 @@ namespace Scaleform
                 bool Result;
             };
 
-            // stand-in: only the DeleteProperty slot is reached here
-            class Object
-            {
-            public:
-                virtual void vf00();
-                virtual void vf08();
-                virtual void vf10();
-                virtual void vf18();
-                virtual void vf20();
-                virtual void vf28();
-                virtual void vf30();
-                virtual void vf38();
-                virtual CheckResult DeleteProperty(const Multiname& prop_name);
-
-                Traits& GetTraits() const { return *pTraits; }
-
-                void* unk08[4];
-                Traits* pTraits;
-            };
+            class Object;
 
             struct WeakProxy
             {
@@ -126856,28 +125489,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -128239,9 +126850,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    class Namespace : public RefCounted
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -129238,28 +127847,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -129309,16 +127896,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            class StringManager
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-                ASString CreateString(const char* pstr, UPInt length) { return pStringManager->CreateString(pstr, length); }
-                const ASString& GetBuiltin(int ind) const { return reinterpret_cast<const ASString&>(Builtins[ind]); }
-
-                ASStringNode* Builtins[65];
-                ASStringManager* pStringManager;
-            };
+            class StringManager;
 
             namespace InstanceTraits
             {
@@ -130032,16 +128610,6 @@ namespace Scaleform
             };
 
             class Multiname;
-
-            class CheckResult
-            {
-            public:
-                CheckResult(bool result) : Result(result) {}
-                ~CheckResult() {}
-                operator bool() const { return Result; }
-
-                bool Result;
-            };
 
             // stand-in: only the DeleteProperty slot is reached here
             class Object
@@ -131367,22 +129935,6 @@ namespace Scaleform
                 SPtr<Traits> pTraits;
                 unsigned char unknown030[0x10];
             };
-
-            namespace Instances
-            {
-                namespace fl
-                {
-                    // src: PDB 1.10.155 (class, base, members LocalName and Ns, GetLocalName)
-                    class QName : public Object
-                    {
-                    public:
-                        const ASString& GetLocalName() const { return LocalName; }
-
-                        ASString LocalName;
-                        SPtr<Namespace> Ns;
-                    };
-                }
-            }
 
             // The object a value holds, with a reference taken
             inline void Value::AddRefObject() const
@@ -133145,50 +131697,6 @@ namespace Scaleform
     };
 
 
-    namespace SIMD
-    {
-        namespace SSE
-        {
-            // src: PDB 1.10.155 (class, Prefetch, PrefetchObj)
-            class InstructionSet
-            {
-            public:
-                // One cache line at the address plus the offset, brought into the second-level cache
-                static void Prefetch(const void* p, int offset)
-                {
-                    _mm_prefetch(static_cast<const char*>(p) + offset, _MM_HINT_T1);
-                }
-
-                // Every 32-byte line of the object, the last one first (objects up to eight lines)
-                template <class T>
-                static void PrefetchObj(const T* obj)
-                {
-                    switch ((sizeof(T) - 1) / 32)
-                    {
-                    default:
-                    case 7:
-                        Prefetch(obj, 7 * 32);
-                    case 6:
-                        Prefetch(obj, 6 * 32);
-                    case 5:
-                        Prefetch(obj, 5 * 32);
-                    case 4:
-                        Prefetch(obj, 4 * 32);
-                    case 3:
-                        Prefetch(obj, 3 * 32);
-                    case 2:
-                        Prefetch(obj, 2 * 32);
-                    case 1:
-                        Prefetch(obj, 1 * 32);
-                    case 0:
-                        Prefetch(obj, 0);
-                    }
-                }
-            };
-        }
-
-    }
-
     // src: PDB 1.10.155 (class template, the picked reference)
     template <class PickedType>
     class Pickable;
@@ -133387,18 +131895,6 @@ namespace Scaleform
 
                 SPtr<Traits> pTraits;
                 unsigned char unknown030[0x10];
-            };
-
-            // src: PDB 1.10.155 (class, member Result, the constructors, the destructor)
-            class CheckResult
-            {
-            public:
-                CheckResult(bool r) : Result(r) {}
-                CheckResult(const CheckResult& other) : Result(other.Result) {}
-                ~CheckResult() {}
-
-            private:
-                bool Result;
             };
 
             // src: PDB 1.10.155 (class, member Index, the constructors, Get, IsValid, the comparison with a count)
@@ -135050,14 +133546,7 @@ namespace Scaleform
                 Value* pCurrent;
             };
 
-            class XMLSupport
-            {
-            public:
-                bool IsEnabled() const { return Enabled; }
-
-                char unk00[0x28];
-                bool Enabled;
-            };
+            class XMLSupport;
 
             class VMFile
             {
@@ -135068,19 +133557,7 @@ namespace Scaleform
                 VM* VMRef;
             };
 
-            class Traits
-            {
-            public:
-                bool IsDynamic() const { return (((unsigned __int64)Flags >> 1) & 1) != 0; }
-                // Traits flag bit 5 clear (the bit is not otherwise named here)
-                bool IsFlag5Clear() const { return ((unsigned char)~(unsigned char)((unsigned __int64)Flags >> 5) & 1) != 0; }
-                enum { Traits_XMLList = 14 };
-                int GetTraitsType() const { return TraitsType; }
-
-                void* unk00[14];
-                __int64 Flags;
-                int TraitsType;
-            };
+            class Traits;
 
             class Multiname;
 
@@ -135094,25 +133571,7 @@ namespace Scaleform
                 bool Result;
             };
 
-            // stand-in: only the DeleteProperty slot is reached here
-            class Object
-            {
-            public:
-                virtual void vf00();
-                virtual void vf08();
-                virtual void vf10();
-                virtual void vf18();
-                virtual void vf20();
-                virtual void vf28();
-                virtual void vf30();
-                virtual void vf38();
-                virtual CheckResult DeleteProperty(const Multiname& prop_name);
-
-                Traits& GetTraits() const { return *pTraits; }
-
-                void* unk08[4];
-                Traits* pTraits;
-            };
+            class Object;
 
             struct WeakProxy
             {
@@ -135529,28 +133988,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -136189,28 +134626,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -138472,28 +136887,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -139145,10 +137538,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    // src: PDB 1.10.155 (class, base)
-                    class Namespace : public GASRefCountBase
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -139578,14 +137968,7 @@ namespace Scaleform
                 Value* pCurrent;
             };
 
-            class XMLSupport
-            {
-            public:
-                bool IsEnabled() const { return Enabled; }
-
-                char unk00[0x28];
-                bool Enabled;
-            };
+            class XMLSupport;
 
             class VMFile
             {
@@ -139622,25 +138005,7 @@ namespace Scaleform
                 bool Result;
             };
 
-            // stand-in: only the DeleteProperty slot is reached here
-            class Object
-            {
-            public:
-                virtual void vf00();
-                virtual void vf08();
-                virtual void vf10();
-                virtual void vf18();
-                virtual void vf20();
-                virtual void vf28();
-                virtual void vf30();
-                virtual void vf38();
-                virtual CheckResult DeleteProperty(const Multiname& prop_name);
-
-                Traits& GetTraits() const { return *pTraits; }
-
-                void* unk08[4];
-                Traits* pTraits;
-            };
+            class Object;
 
             struct WeakProxy
             {
@@ -141018,28 +139383,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -141953,28 +140296,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -142611,28 +140932,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -143996,28 +142295,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -144742,28 +143019,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -145560,7 +143815,6 @@ public:
     } value;
 };
 
-struct NamespaceInfo { int Ind; int unk04; unsigned __int64 unk08; };
 struct Multiname { int Ind; int NextIndex; unsigned __int64 unk08; };
 
 struct InstanceInfo
@@ -146669,13 +144923,6 @@ namespace Scaleform
                     protected:
                         Object(InstanceTraits::Traits& traits);
                     };
-                }
-            }
-
-            namespace Instances
-            {
-                namespace fl
-                {
                 }
             }
 
@@ -148816,28 +147063,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -148922,14 +147147,7 @@ namespace Scaleform
                     eVectorFixedError = 1126
                 };
 
-                class Error
-                {
-                public:
-                    Error(ErrorID id, VM& vm);
-
-                    int ID;
-                    ASString Message;
-                };
+                class Error;
 
                 StringManager& GetStringManager() const { return StringManagerRef; }
                 InstanceTraits::Traits& GetITraitsNumber() const;
@@ -149490,28 +147708,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -150173,10 +148369,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    // src: PDB 1.10.155 (class, base)
-                    class Namespace : public GASRefCountBase
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -150994,28 +149187,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;
@@ -151654,15 +149825,7 @@ public:
     ~ASString() { pNode->Release(); }
 };
 
-// src: PDB 1.10.155 (class, CreateConstStringNode, CreateConstString); its members are one gap
-class ASStringManager
-{
-public:
-    ASStringNode* CreateConstStringNode(const char*, size_t, unsigned long);
-    ASString CreateConstString(const char* text) { return ASString(CreateConstStringNode(text, strlen(text), 0)); }
-
-    unsigned char unknown000[0xa0];
-};
+class ASStringManager;
 
 namespace AS3
 {
@@ -152260,17 +150423,6 @@ protected:
     Value* pRF;
 };
 
-// src: PDB 1.10.155 (class, base, Reserve, ReleaseReserved); the members after the base are one gap
-class ValueRegisterFile : public VRFBase
-{
-public:
-    void Reserve(unsigned short);
-    void ReleaseReserved(unsigned short);
-
-private:
-    unsigned char unknown010[0x18];
-};
-
 // src: PDB 1.10.155 (the constructor from a value stack)
 // the top value of the stack moves into the new value, and the stack drops it (the library defines it in its
 // header after the register file class)
@@ -152524,14 +150676,7 @@ namespace Scaleform
                 Value* pCurrent;
             };
 
-            class XMLSupport
-            {
-            public:
-                bool IsEnabled() const { return Enabled; }
-
-                char unk00[0x28];
-                bool Enabled;
-            };
+            class XMLSupport;
 
             class VMFile
             {
@@ -152572,25 +150717,7 @@ namespace Scaleform
                 bool Result;
             };
 
-            // stand-in: only the DeleteProperty slot is reached here
-            class Object
-            {
-            public:
-                virtual void vf00();
-                virtual void vf08();
-                virtual void vf10();
-                virtual void vf18();
-                virtual void vf20();
-                virtual void vf28();
-                virtual void vf30();
-                virtual void vf38();
-                virtual CheckResult DeleteProperty(const Multiname& prop_name);
-
-                Traits& GetTraits() const { return *pTraits; }
-
-                void* unk08[4];
-                Traits* pTraits;
-            };
+            class Object;
 
             struct WeakProxy
             {
@@ -153565,28 +151692,6 @@ namespace Scaleform
         bool AlignLeft : 1;
         bool SharpSign : 1;
         char* ValueStr;
-    };
-
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
     };
 
     namespace GFx
@@ -155003,10 +153108,6 @@ namespace Scaleform
 {
     namespace GFx
     {
-        struct ASStringHashFunctor
-        {
-            UPInt operator()(const ASString& str) const { return str.pNode->HashFlags; }
-        };
 
         namespace AS3
         {
@@ -155449,10 +153550,6 @@ namespace Scaleform
 {
     namespace GFx
     {
-        struct ASStringHashFunctor
-        {
-            UPInt operator()(const ASString& str) const { return str.pNode->HashFlags; }
-        };
 
         namespace AS3
         {

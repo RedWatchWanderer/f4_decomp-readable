@@ -2778,15 +2778,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   T *operator->() const throw() { return m_pObject; }
   operator T *() const throw() { return m_pObject; }
@@ -8848,11 +8848,6 @@ struct Object;
 struct BGSEquipIndex;
 struct TBO_InstanceData;
 
-struct Object
-{
-    int m0;
-};
-
 struct BGSEquipIndex
 {
     int uiIndex;
@@ -13135,7 +13130,7 @@ struct FactoryManager
 // Base of every creator the factory can build.
 struct CreatorBase
 {
-    virtual void Create() {}
+    virtual void Create();
 };
 
 FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
@@ -23598,7 +23593,7 @@ public:
         BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((char*)BSTSingletonImplicit_QInstance_IHandlerFunctor() + 8, &name, self);
     }
 
-    virtual void Unregister() {}
+    virtual void Unregister();
 };
 
 template class AutoRegisterFactory<EndSummonAnimationCreator, AnimationFactoryManager>;

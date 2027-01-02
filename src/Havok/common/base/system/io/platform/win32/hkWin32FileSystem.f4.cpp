@@ -254,7 +254,7 @@ namespace hkUtf8 {
 
 class hkFileSystem {
 public:
-    struct Entry {};
+    struct Entry;
 
     class Iterator : public hkReferencedObject {
     public:

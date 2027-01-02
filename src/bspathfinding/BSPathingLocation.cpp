@@ -1080,9 +1080,7 @@ namespace ns_BSPathingLocation_ResolveNavMeshInfoOnly {
 
 class BSNavmeshBounds {
 public:
-  struct NavMeshBoundsTriangle {
-    unsigned short indices[3];
-  };
+  struct NavMeshBoundsTriangle;
   NiPoint3 BoundingBoxMin, BoundingBoxMax;
   NavMeshBoundsTriangle *pTriangles;
   NiPoint3 *pVertices;

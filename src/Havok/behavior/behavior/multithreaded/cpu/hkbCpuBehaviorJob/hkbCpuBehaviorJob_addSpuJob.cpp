@@ -385,20 +385,8 @@ public:
         JOB_LOW_PRIORITY = 1
     };
     enum WaitPolicy {};
-    struct JobQueueEntry : public hkJob
-    {
-        unsigned char m_data[240];   // 0x10
-    };
-    struct DynamicData
-    {
-        short m_numActiveJobs[15];   // 0x0
-        int m_masterThreadFinishingFlags;   // 0x20
-        hkJobQueue::WaitPolicy m_waitPolicy;   // 0x24
-        hkBool m_outOfMemory;   // 0x28
-        unsigned short m_numThreadsWaiting[5];   // 0x2a
-        hkQueue<hkJobQueue::JobQueueEntry> m_jobQueue[20];   // 0x38
-        unsigned char pad_0218[0x8];
-    };
+    struct JobQueueEntry;
+    struct DynamicData;
     struct CustomJobType
     {
         hkJobType m_jobType;   // 0x0

@@ -867,7 +867,6 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
 
 // @f4 0x1425354c0
 namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor {
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 extern void* MovementMessageActivateDoor_vftable_MovementMessageDoor[];extern void* MovementMessageActivateDoor_vftable_IPathFollowerAction[];extern void* MovementMessageDoor_vftable[];
 struct BSPathingDoor{virtual ~BSPathingDoor();long uiRefCount;};
 struct Part{void* vtable;void IPathFollowerAction_dtor();};
@@ -977,7 +976,7 @@ class __declspec(novtable) MovementMessageDoor : public MovementMessage
 {
 public:
     MovementMessageDoor() throw() : spDoor_pPtr(0) {}
-    virtual void GetMessageType() {}
+    virtual void GetMessageType();
     uint64_t spDoor_pPtr;
 };
 
@@ -986,9 +985,9 @@ class MovementMessageActivateDoor : public MovementMessageDoor, public IPathFoll
 {
 public:
     MovementMessageActivateDoor() throw() {}
-    virtual void v0() {}
-    virtual void v1() {}
-    virtual void a0() {}
+    virtual void v0();
+    virtual void v1();
+    virtual void a0();
 };
 
 class Creator

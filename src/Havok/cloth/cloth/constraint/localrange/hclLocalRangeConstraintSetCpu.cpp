@@ -2405,14 +2405,6 @@ namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclFloatVectorAccessor_EmptyF
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
-
 struct hclTriangleBuffer
 {
     void* m_bufferStart;
@@ -2630,14 +2622,6 @@ namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclSimdVectorAccessor_EmptyFu
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
-
 struct hclTriangleBuffer
 {
     void* m_bufferStart;
@@ -2666,9 +2650,6 @@ enum hclConstraintSetType
 class hclConstraintSet : public hkReferencedObject
 {
 public:
-    class EmptyFunctor
-    {
-    };
 
     hkStringPtr m_name;
     hkEnum<hclConstraintSetType, unsigned int> m_type;
@@ -2863,14 +2844,6 @@ void hclLocalRangeConstraintSet::_applyCpu_P<hclSimdVectorAccessor, hclConstrain
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
-
 struct hclTriangleBuffer
 {
     void* m_bufferStart;
@@ -3026,13 +2999,6 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -3188,14 +3154,6 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_hclSimdVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -3353,14 +3311,6 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_hclSimdVectorAccessor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
-
 struct hclTriangleBuffer
 {
     void* m_bufferStart;
@@ -3517,14 +3467,6 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
-
 struct hclTriangleBuffer
 {
     void* m_bufferStart;
@@ -3680,14 +3622,6 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {
@@ -3858,14 +3792,6 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclSimdVectorAccessor, hclSimdVect
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_hclFloatVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
-
 struct hclTriangleBuffer
 {
     void* m_bufferStart;
@@ -4021,14 +3947,6 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_hclFloatVectorAccessor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    unsigned int m_numElements;
-    unsigned char m_stride;
-    unsigned int m_flags;
-};
 
 struct hclTriangleBuffer
 {

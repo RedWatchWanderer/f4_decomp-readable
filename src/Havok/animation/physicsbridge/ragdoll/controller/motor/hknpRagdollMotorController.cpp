@@ -338,17 +338,6 @@ public:
 		return (constraintIndex < 0) ? hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>::invalid() : m_constraintIds[constraintIndex];
 	}
 };
-class hknpPhysicsSystemData : public hkReferencedObject
-{
-public:
-	hkArray<hknpMaterial,hkContainerHeapAllocator> m_materials;
-	hkArray<hknpMotionProperties,hkContainerHeapAllocator> m_motionProperties;
-	hkArray<hknpMotionCinfo,hkContainerHeapAllocator> m_motionCinfos;
-	hkArray<hknpBodyCinfo,hkContainerHeapAllocator> m_bodyCinfos;
-	hkArray<hknpConstraintCinfo,hkContainerHeapAllocator> m_constraintCinfos;
-	hkArray<hkRefPtr<hkReferencedObject const >,hkContainerHeapAllocator> m_referencedObjects;
-	hkStringPtr m_name;
-};
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
 	hkArray<unsigned int,hkContainerHeapAllocator> m_words;
@@ -457,11 +446,6 @@ struct _RTL_CRITICAL_SECTION
 	void* OwningThread;
 	void* LockSemaphore;
 	unsigned __int64 SpinCount;
-};
-class hkCriticalSection
-{
-public:
-	_RTL_CRITICAL_SECTION m_section;
 };
 struct hknpWorldCinfo
 {

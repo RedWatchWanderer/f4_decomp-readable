@@ -42,6 +42,7 @@
 #include "types/BSPathingNode.h"
 #include "types/CombatPath.h"
 #include "TESObjectREFR.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1408467a0  game/ai/combat/CombatBehaviorChargingMovement.cpp:416
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -517,7 +518,7 @@ void CombatBehaviorContextChargingMovement::Update()
     else
     {
         float fTime = fTimeInCloseProximityToTarget - appTimer_fDelta;
-        fTimeInCloseProximityToTarget = fTime >= 0.0f ? fTime : 0.0f;
+        fTimeInCloseProximityToTarget = BSMAX(0.0f, fTime);
     }
 
     if (fdistSqFromTarget <= fgoCloseIfNotHittingDistanceSq)
@@ -528,7 +529,7 @@ void CombatBehaviorContextChargingMovement::Update()
     else
     {
         float fTime = fTimeNearTargetWithoutHitting - appTimer_fDelta;
-        fTimeNearTargetWithoutHitting = fTime < 0.0f ? 0.0f : fTime;
+        fTimeNearTargetWithoutHitting = BSMAX(0.0f, fTime);
     }
 
     ProblematicFlipThrowTargets.Update();
@@ -867,14 +868,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -917,13 +910,6 @@ class CombatState
 {
 public:
     float GetUnreachableTargetDistance(Actor* apTarget) const;
-};
-
-class CombatAIFormulas
-{
-public:
-    static float CalcRelentDistance(Actor* apAttacker, Actor* apTarget);
-    static float CalcGoCloseIfNotHittingDistance(Actor* apAttacker, Actor* apTarget);
 };
 
 class CombatTargetLocation : public NiRefObject {};
@@ -978,25 +964,6 @@ public:
     }
     T* operator->() const { return pPtr; }
     T* pPtr;
-};
-
-
-class BSPathingStart
-{
-public:
-    BSPathingLocation Location;              // +00
-    float Tangent;                           // +30
-};
-
-class BSPathingGoal
-{
-public:
-    NiPoint3 TargetPoint;                    // +00
-    float fTargetAngleTolerance;             // +0c
-    BSPathingLocation Location;              // +10
-    float fZDelta;                           // +40
-    float fGoalRadius;                       // +44
-    float fNormalizedSpeedAtGoal;            // +48
 };
 
 
@@ -1118,14 +1085,6 @@ public:
     }
 };
 
-
-// shared/tesforms/world/bgsworldlocation.h
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // +00
-    TESForm* pSpace;  // +10
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -1384,14 +1343,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -1429,19 +1380,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-class CombatState
-{
-public:
-    float GetUnreachableTargetDistance(Actor* apTarget) const;
-};
-
-class CombatAIFormulas
-{
-public:
-    static float CalcRelentDistance(Actor* apAttacker, Actor* apTarget);
-    static float CalcGoCloseIfNotHittingDistance(Actor* apAttacker, Actor* apTarget);
-};
 
 class CombatTargetLocation : public NiRefObject {};
 class CombatTargetSelectorPreferred : public NiRefObject
@@ -2450,14 +2388,14 @@ public:
       m_pObject->DecRefCount();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (value != old) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 struct HandleEntry {
@@ -2469,20 +2407,26 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &result) {
-    unsigned bits = aHandle.iBits;
-    if (bits) {
-      unsigned index = bits & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      result.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || ((entry.state ^ bits) & 0x3e00000) ||
-          (result.m_pObject->m_uiRefCount >> 11) != index) {
-        aHandle.iBits = 0;
-        result.Set(0);
+                    NiPointer<T> &result)
+  {
+      const unsigned int bits = aHandle.iBits;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          result.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(result.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              aHandle.iBits = 0;
+              result.Set(0);
+          }
       }
-    } else
-      result.Set(0);
-    return result.m_pObject != 0;
+      else
+      {
+          result.Set(0);
+      }
+      return result.m_pObject != 0;
   }
 };
 struct ReferenceMethods {

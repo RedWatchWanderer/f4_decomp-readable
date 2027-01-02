@@ -24,16 +24,7 @@ struct TlsSlot {
     uint8_t* limit;
 };
 
-struct JobQueueEntry {
-    uint8_t unk00[0x10];
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    uint8_t unk28[0x20];
-    float unk48;
-    uint8_t unk4c[6];
-    uint8_t unk52;
-};
+struct JobQueueEntry;
 
 extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue, JobQueueEntry* nextJobOut)
 {

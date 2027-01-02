@@ -26,8 +26,6 @@ public:
     uint32_t CurrentPathingNodes_iSize;
 };
 
-class NullPathBuilderTracker {};
-
 class BSPathingRequest
 {
 public:

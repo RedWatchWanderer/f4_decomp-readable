@@ -282,19 +282,18 @@ class BSPointerHandleManagerInterface {
 public:
     // @f4-second-body 0x14000ac90
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arOut) {
-        uint32_t bits = arHandle.iBits;
-        if (!bits) {
-            arOut = 0;
-            return false;
-        }
-        uint32_t idx = bits & 0x1fffff;
-        uint32_t age = bits & 0x3e00000;
-        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
-        NiRefObject* hobj = entry.pObj;
-        T* ptr = hobj ? (T*)(hobj - 0x20) : 0;
-        arOut = ptr;
-        if (!(entry.uiFlags & 0x4000000) || (entry.uiFlags & 0x3e00000) != age ||
-            ((uint32_t)At<NiRefObject>(arOut, 0x20).uiRefCount >> 11) != idx) {
+        const uint32_t bits = arHandle.iBits;
+        if (bits) {
+            const uint32_t idx = bits & 0x1fffff;
+            const uint32_t age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
+            NiRefObject* hobj = entry.pObj;
+            arOut = hobj ? reinterpret_cast<T*>(reinterpret_cast<char*>(hobj) - 0x20) : 0;
+            if (!(entry.uiFlags & 0x4000000) || (entry.uiFlags & 0x3e00000) != age ||
+                ((uint32_t)At<NiRefObject>(arOut, 0x20).uiRefCount >> 11) != idx) {
+                arOut = 0;
+            }
+        } else {
             arOut = 0;
         }
         return arOut != 0;

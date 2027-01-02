@@ -21,26 +21,7 @@ namespace Scaleform
         unsigned StatId;
     };
 
-    // stand-in: only the auto-heap allocation (slot 14) is reached here
-    class MemoryHeap
-    {
-    public:
-        virtual void vf00();
-        virtual void vf08();
-        virtual void vf10();
-        virtual void vf18();
-        virtual void vf20();
-        virtual void vf28();
-        virtual void vf30();
-        virtual void vf38();
-        virtual void vf40();
-        virtual void vf48();
-        virtual void vf50();
-        virtual void vf58();
-        virtual void vf60();
-        virtual void vf68();
-        virtual void* AllocAutoHeap(const void* paddr, UPInt size, const AllocInfo* pinfo);
-    };
+    class MemoryHeap;
 }
 
 // Scaleform::Memory::pGlobalHeap
@@ -212,13 +193,7 @@ namespace Scaleform
             T M[4][4];
         };
 
-        class Cxform
-        {
-        public:
-            Cxform();
-
-            float M[2][4];
-        };
+        class Cxform;
 
         class MatrixPoolImpl
         {
@@ -306,15 +281,7 @@ namespace Scaleform
             CacheableBound_Succeeded
         };
 
-        class TreeCacheNode
-        {
-        public:
-            void CalcViewMatrix(Matrix3x4<float>* m, Matrix4x4<float>* m2) const;
-            MaskEffectState calcMaskBounds(Rect<float>* maskBounds, Matrix2x4<float>* boundsMatrix, const Matrix3x4<float>& viewMatrix, const Matrix4x4<float>& projMatrix);
-            MatrixPoolImpl::MatrixPool& GetMatrixPool() const;
-            void CalcCxform(Cxform& cx) const;
-            CacheableBoundResult calcCacheableBounds(Rect<float>* bounds, Matrix2x4<float>* boundsMatrix, const Matrix3x4<float>& viewMatrix, const Matrix4x4<float>& projMatrix, Rect<float>* frameRect = 0);
-        };
+        class TreeCacheNode;
 
         // stand-in for CacheEffect: its vftable is unnamed, so it is stored here by hand
         class SF_NOVTABLE CacheEffect

@@ -120,11 +120,6 @@ struct StateData
 	char data[0xc];
 };
 
-struct NiPoint3
-{
-	char data[0x8];
-};
-
 struct MovementHandlerAgentDirectControl
 {
 	char pad00[0x10];

@@ -1,4 +1,5 @@
 #include <functional>
+#include "NewOverloads.h"
 
 class Actor;
 class ActorValueInfo;

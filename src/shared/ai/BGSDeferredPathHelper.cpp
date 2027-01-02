@@ -1,5 +1,8 @@
 // Functions of shared/ai/BGSDeferredPathHelper in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -24,6 +27,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x14000c490  bsmain/BSModelDB.h:365
 namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor {
@@ -1182,63 +1186,25 @@ BSTSmartPointer_BSActorPathingMessageQueue* BSTSmartPointer_operator_assign_BSAc
 
 // @f4 0x14000d750  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
     virtual ~BSPathingRequest();
-    long uiRefCount;
 };
-
-struct BSTSmartPointer_BSPathingRequest
-{
-    BSPathingRequest* pPtr;
-};
-
-BSTSmartPointer_BSPathingRequest* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper(BSTSmartPointer_BSPathingRequest* target, BSTSmartPointer_BSPathingRequest* aRhs)
-{
-    BSPathingRequest* newPointer = aRhs->pPtr;
-    BSPathingRequest* ptmp = target->pPtr;
-    if (newPointer != ptmp)
-    {
-        if (newPointer != NULL)
-            _InterlockedIncrement(&newPointer->uiRefCount);
-        target->pPtr = newPointer;
-        if (ptmp != NULL)
-        {
-            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
-                delete ptmp;
-        }
-    }
-    return target;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper::BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper::BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper::BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14000d790  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2 {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
     virtual ~BSPathingRequest();
-    long uiRefCount;
 };
-
-struct BSTSmartPointer_BSPathingRequest
-{
-    BSPathingRequest* pPtr;
-};
-
-BSTSmartPointer_BSPathingRequest* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(BSTSmartPointer_BSPathingRequest* holder, BSPathingRequest* apRhs)
-{
-    BSPathingRequest* ptmp = holder->pPtr;
-    if (apRhs != ptmp)
-    {
-        if (apRhs != NULL)
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        holder->pPtr = apRhs;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-            delete ptmp;
-    }
-    return holder;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2::BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2::BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2::BSPathingRequest*);
 
 // @f4 0x14000d7d0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper {
@@ -1739,10 +1705,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

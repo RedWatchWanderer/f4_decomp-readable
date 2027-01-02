@@ -123,11 +123,6 @@ struct PipboyDataManager {
     ObjectArray inventoryObjects;
 };
 
-struct TESForm {
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
-
 struct BGSInventoryItem {
     TESForm* pObject;
 };

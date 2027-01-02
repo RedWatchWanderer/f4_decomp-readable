@@ -269,16 +269,6 @@ extern "C" uint8_t BaseFormComponent_vftable[];
 // src: reasoned name
 extern "C" void TESTexture_dtor(void* texture) throw();
 
-// The texture record embedded at offset 8; its fourth virtual (slot 3) is the
-// release hook the destructor runs first.  src: reasoned name
-struct TESIcon
-{
-    virtual void T0();
-    virtual void T1();
-    virtual void T2();
-    virtual void ClearDataComponent();
-};
-
 // A message icon: a vtable slot followed by the embedded texture.
 // src: reasoned name
 struct BGSMessageIcon

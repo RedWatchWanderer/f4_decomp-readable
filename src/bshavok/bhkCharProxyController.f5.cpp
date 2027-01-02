@@ -517,11 +517,7 @@ template <class T0, class T1> struct BSTDefaultScatterTable;
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap {
 public:
-    struct Entry {
-        T0 Key;
-        T1 Value;
-        Entry* pNext;
-    };
+    struct Entry;
     // The symbols list only empty base classes at 0x0, 0x8 and 0x20.
     void* unk00;
     unsigned int unk08;

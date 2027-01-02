@@ -44,10 +44,7 @@ bool NiBox_operator_ne()
 // @f4 0x141bfbb10  gamebryo/corelibs/nicollision/NiBox.cpp:193
 extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
-struct Target {
-    uint8_t unk00[0x30];
-    uint64_t unk30;
-};
+struct Target;
 
 struct Sub {
     void** vtable;

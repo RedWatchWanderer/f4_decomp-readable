@@ -237,14 +237,6 @@ namespace Scaleform
             ResourceLib* pLib;
         };
 
-        class CharacterDef : public Resource
-        {
-        public:
-            CharacterDef() : Id(ResourceId::InvalidId) {}
-
-            ResourceId Id;
-        };
-
         class ShapeDataInterface : public RefCountVImpl
         {
         public:

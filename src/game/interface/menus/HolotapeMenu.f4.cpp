@@ -459,10 +459,7 @@ public:
     uint8_t unknown020[0x48];
 };
 
-// src: PDB 1.10.155 (base)
-class BGSNote : public TESBoundObject
-{
-};
+class BGSNote;
 
 // src: PDB 1.10.155 (members, the copy constructor)
 template <int IndexBits, int AgeBits>
@@ -1096,14 +1093,6 @@ const BSFixedString& QPauseMenu();
 namespace Scaleform {
 namespace GFx {
 class Movie;
-
-// The base of the Flash callback handlers.  src: PC_PDB_2019 Scaleform::GFx::FunctionHandler
-class FunctionHandler {
-public:
-    virtual ~FunctionHandler();
-
-    void* pRefCountImpl;
-};
 
 // A user-interface value.  src: PC_PDB_2019 Scaleform::GFx::Value; f4decomp_symbols.json (ObjectInterface members)
 class Value {

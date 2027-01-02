@@ -1251,11 +1251,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -2856,14 +2855,6 @@ class BSPathingRequest;
 class CombatObject;
 class CombatObjectSaveLoadManager;
 
-// The raw block a save game buffer fills.
-class BGSSaveLoadBuffer
-{
-public:
-    void* pBuffer;                  // 0x00
-};
-
-
 // A pathing object that carries its own reference count after its vtable.
 class BSPathingRequest
 {
@@ -3019,15 +3010,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 template <class T>
 class NiPointer

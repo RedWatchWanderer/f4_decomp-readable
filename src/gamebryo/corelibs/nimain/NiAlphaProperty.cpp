@@ -17,6 +17,8 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiStream.h"
 #include "types/NiProperty.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141baaf90  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:29
 namespace ns_NiAlphaProperty_CreateClone {
@@ -366,24 +368,12 @@ void NiAlphaProperty_SDMInit()
 
 // @f4 0x141bab3a0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:216
 namespace ns_NiAlphaProperty_SDMShutdown {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* NiAlphaProperty_ms_spDefault;
+extern NiPointer<NiRefObject> NiAlphaProperty_ms_spDefault;
 
 void NiAlphaProperty_SDMShutdown()
 {
-	NiRefObject* pObject = NiAlphaProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiAlphaProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	NiAlphaProperty_ms_spDefault = 0;
 }
 }   // namespace ns_NiAlphaProperty_SDMShutdown
 

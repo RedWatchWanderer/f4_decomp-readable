@@ -87,10 +87,6 @@ public:
     hkVector4f m_angularVelocity;                                          // 0x60
 };
 
-struct hknpMotionIdBaseDiscriminant {};
-
-
-
 struct hknpBodyCinfo
 {
     hknpBodyCinfo(const hknpBodyCinfo&);

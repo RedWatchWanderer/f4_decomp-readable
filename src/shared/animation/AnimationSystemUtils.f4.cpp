@@ -247,7 +247,7 @@ namespace AnimationSystemUtils
         bool bResult = false;
         BSScrapArray<BGSBehaviorRootData> rootDataA;
         rootDataA.Reserve(16);
-        if (arObjectToCheck.GetBehaviorRootData(true, &rootDataA))
+        if (arObjectToCheck.GetBehaviorRootData(true, reinterpret_cast< ::BSScrapArray< ::BGSBehaviorRootData>&>(rootDataA)))
         {
             rootDataA.ForEach([&](const BGSBehaviorRootData& arRootData) -> BSContainer::ForEachResult
             {

@@ -57,6 +57,7 @@
 #include "layout/hknpBodyId.h"
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140f9bc80  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:205
 namespace ns_BSRagdollContactListenerModifierInterface_ctor {
@@ -170,7 +171,6 @@ extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA;   // Contact
 extern BSIRagdollContactListenerModifierSingleton* BSIRagdollContactListenerModifierSingleton_pInstanceS;   // the registered modifier
 
 class BSRagdollContactListenerModifierInterface;
-extern BSRagdollContactListenerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;      // pinstanceS
 
 // src: PC_PDB_2019 (BSRagdollContactListenerModifierInterface)
 class BSRagdollContactListenerModifierInterface : public BSIRagdollContactListenerModifierSingleton
@@ -184,10 +184,7 @@ public:
 void BSRagdollContactListenerModifierInterface::KillSDM()
 {
     BSIRagdollContactListenerModifierSingleton_pInstanceS = 0;
-    if (BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface) {
-        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface->~BSRagdollContactListenerModifierInterface();
-        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = 0;
-    }
+    BSTSingletonSDM<BSRagdollContactListenerModifierInterface, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     ContactListenerDataA.Clear(true);
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterface_KillSDM
@@ -480,16 +477,6 @@ public:
     uint8_t unknown0d8[0x690 - 0xd8];
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
     uint8_t unknown6c8[0x6d0 - 0x6c8];
-};
-
-// src: PDB 1.10.155
-class hkCommand
-{
-public:
-    unsigned short m_sizePaddedTo16;
-    unsigned char m_filterBits;
-    unsigned char m_primaryType;
-    unsigned short m_secondaryType;
 };
 
 // src: PDB 1.10.155
@@ -2385,10 +2372,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_bhkPhysicsSystem(BSTBTreePolicy* pool, voi
 namespace ns_BSTBTreePolicy_IterateNode_bhkPhysicsSystem {
 int BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(void* a, void* b);
 
-struct Node {
-    void* Entries[6];
-    Node* kids[1];
-};
+struct Node;
 
 int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(Node* apNode, void** arFunctor)
 {
@@ -3206,21 +3190,8 @@ void hkBitField_dtor(hkBitField* array) {
 }   // namespace ns_hkBitField_dtor
 
 // @f4 0x140f9f0c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<bhkPhysicsSystem>& NiPointer<bhkPhysicsSystem>::operator=(const NiPointer<bhkPhysicsSystem>&);
+
 
 // @f4 0x140f9f110  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_BSRagdollContactListenerModifier_operator_assign(SharedObject** slot, SharedObject* object)

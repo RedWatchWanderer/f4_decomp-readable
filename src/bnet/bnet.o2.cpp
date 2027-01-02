@@ -6781,8 +6781,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 namespace ns_bnet_VerifyLinkRequest_scalar_deleting_dtor {
 void FreeDefaultAlignedAllocation(void* a_ptr);
 
-namespace bnet_std { struct void_t {}; }
-
 namespace bnet
 {
 	class HttpResponseInfo;
@@ -12510,7 +12508,7 @@ class Callback
 public:
     Callback() : iRequestID(-1), bDone(false), result(), iStatus(0), iCode(-1), info() {}
     virtual ~Callback() {}
-    virtual void Invoke() {}
+    virtual void Invoke();
 
     int64_t iRequestID;   // 0x08
     bool bDone;           // 0x10

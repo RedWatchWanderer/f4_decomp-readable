@@ -490,10 +490,7 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(BSTArray* apArg1, unsign
 
 // @f4 0x1425326a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_VelocityObstacle {
-// A 0xA8-byte item of the array.
-struct Item {
-    uint64_t unk00;
-};
+struct Item;
 
 void VelocityObstacle_ObstaclePolygon_dtor(Item* item);
 

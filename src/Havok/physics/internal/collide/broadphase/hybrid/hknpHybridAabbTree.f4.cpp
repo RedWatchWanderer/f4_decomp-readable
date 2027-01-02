@@ -105,11 +105,6 @@ public:
 };
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// A mass and inertia at a place.  src: modding community (Buffout 4 PDB); layout src: reasoned
-class hkMassElement {
-public:
-    unsigned char pad00[0x50];
-};
 
 template hkLocalArray<hkAabb16>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_hkAabb16_ctor

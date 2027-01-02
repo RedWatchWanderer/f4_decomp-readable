@@ -399,9 +399,6 @@ public:
 	hknpMotionPropertiesLibrary::MotionPropertiesRemovedSignal m_entryRemovedSignal;
 	hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations> m_entries;
 };
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
-};
 template<> struct hkFreeListArrayElement<hknpMotionProperties>
 {
     hknpMotionProperties m_value;

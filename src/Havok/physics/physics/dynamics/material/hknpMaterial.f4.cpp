@@ -44,10 +44,6 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
 protected:
@@ -143,14 +139,6 @@ public:
     hkStringPtr& operator=(const char* s);
     const char* m_stringAndFlag;
 };
-
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
-
 
 // Fills n bytes at dst with c.  The game's copy of Havok's hkString::memSet (src: modding community, Buffout 4
 // PDB); the shared symbol map does not bind that name, so it is called through its address placeholder.

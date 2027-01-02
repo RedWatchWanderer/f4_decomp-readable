@@ -1,5 +1,8 @@
 // Functions of bsscript/BSScriptObjectTypeInfo in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -173,12 +176,6 @@ private:
         };
     };
 
-    struct VariableInfo {
-        BSFixedString name;
-        TypeInfo type;
-        bool isConst;
-    };
-
     template <class T>
     const T* LinearSearch(const T* entries, unsigned count, const char* name) const;
     template <class T>
@@ -265,9 +262,7 @@ namespace ns_BSScript_ObjectTypeInfo_HasVariable {
 namespace BSScript {
     class ObjectTypeInfo {
     public:
-        struct VariableInfo {
-            char pad[24];
-        };
+        struct VariableInfo;
 
         char pad00[64];
 
@@ -751,7 +746,7 @@ namespace BSScript {
 class IComplexType { public: virtual ~IComplexType(); int pad; };
 class ObjectTypeInfo : public IComplexType {
 public:
-    struct PropertyInfo { char pad[0x18]; };
+    struct PropertyInfo;
     bool HasProperty(const BSFixedString& asName, bool abCheckValid) const;
     BSFixedString sName; void* pParentTypeInfo; BSFixedString sDocString; void* kPropertyGroups[3];
     unsigned int eLinkedValid : 2;
@@ -780,9 +775,7 @@ bool ObjectTypeInfo::HasProperty(const BSFixedString& asName, bool abCheckValid)
 // @f4 0x1426f3970  bsscript/BSScriptObjectTypeInfo.cpp:1072
 namespace ns_BSScript_ObjectTypeInfo_GetProperty {
 namespace BSScript {
-struct PropertyTypeInfo {
-	void* sParentObjName;
-};
+class PropertyTypeInfo;
 }
 
 struct BSScript_ObjectTypeInfo_PropertyInfo {
@@ -3888,51 +3881,25 @@ void BSScript_MemberArrayBuilderFunctor_dtor(MemberArrayBuilderFunctor* self)
 
 // @f4 0x1426fa2c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_BSScript_IFunction {
-    RefObject* pPtr;
-
-    BSTSmartPointer_BSScript_IFunction* BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_BSScript_IFunction* BSTSmartPointer_BSScript_IFunction::BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(RefObject* apRhs)
+struct IFunction : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~IFunction();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo::IFunction, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo::IFunction, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo::IFunction*);
 
 // @f4 0x1426fa300  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_BSScript_ObjectTypeInfo {
-    RefObject* pPtr;
-
-    BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_BSScript_ObjectTypeInfo::BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo(RefObject* apRhs)
+struct ObjectTypeInfo : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~ObjectTypeInfo();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo::ObjectTypeInfo*);
 
 // @f4 0x1426fa360  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_BSScriptObjectTypeInfo {
@@ -4413,12 +4380,7 @@ namespace BSScript
         struct PropertyInfo { BSFixedString sName; BSFixedString sGroup; BSFixedString sDoc; uint64_t uiInfo[6]; };
         struct StaticFunctionInfo { void* pFunction; };
         struct EmptyStateMemberFunctionInfo { void* pFunction; };
-        struct NamedStateInfo
-        {
-            BSFixedString name;
-            uint32_t uiMemberFunctionCount : 9;
-            uint32_t uiMemberFunctionOffset : 23;
-        };
+        struct NamedStateInfo;
 
         const UserFlagInfo* GetUserFlagIter() const { return static_cast<const UserFlagInfo*>(pData); }
         const VariableInfo* GetVariableIter() const { return reinterpret_cast<const VariableInfo*>(GetUserFlagIter() + uiUserFlagCount); }

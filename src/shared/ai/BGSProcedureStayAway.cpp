@@ -38,6 +38,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
 #include "NewOverloads.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -180,12 +181,20 @@ extern "C" uint64_t      autoRegBGSProcedureStayAway;
 extern "C" uint32_t      S17_BGSProcedureStayAway;
 extern "C" void          atexit_BGSProcedureStayAway_InitSDM_autoRegBGSProcedureStayAway();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -376,7 +385,7 @@ void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
   IntData *pData3 = static_cast<IntData *>(Parameters.GetParam(3, ppackData));
   IntData *pData1 = static_cast<IntData *>(Parameters.GetParam(1, ppackData));
   rexecState->fData14 =
-      pDistance->value > fAIDistanceRadiusMinLocation_uValue_str ? pDistance->value : fAIDistanceRadiusMinLocation_uValue_str;
+      BSMAX(pDistance->value, fAIDistanceRadiusMinLocation_uValue_str);
   rexecState->iData18 = pData3->value;
   rexecState->iData10 = pData1->value;
   rexecState->bData38 = GetBool(arContext, 4);
@@ -526,12 +535,6 @@ public:
 };
 
 class CustomActorPackageData;
-
-
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
-};
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)

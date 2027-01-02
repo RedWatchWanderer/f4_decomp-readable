@@ -133,12 +133,7 @@ public:
     BSPointerHandleSmartPointer(const H& ahHandle) { TManagerInterface::GetSmartPointer(ahHandle, *this); }
 };
 
-// src: PDB 1.10.155 (class NiAVObject: base; the size, 0x120)
-class NiAVObject : public NiRefObject
-{
-public:
-    uint8_t unknown010[0x120 - 0x10];
-};
+class NiAVObject;
 
 // src: PDB 1.10.155 (struct hknpBodyId: the base's member m_value; the size, 0x4)
 struct hknpBodyId

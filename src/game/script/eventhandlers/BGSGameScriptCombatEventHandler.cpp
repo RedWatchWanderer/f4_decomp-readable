@@ -61,6 +61,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_HitRegistrationList.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include <functional>
+#include "BSTSmartPointer.h"
 
 class BGSProjectile;
 
@@ -246,9 +248,9 @@ class CombatEventHandler : public BSTSingletonSDM<CombatEventHandler, BSTSinglet
 {
 public:
     CombatEventHandler();
-    void HandleEvent(TESHitEvent*) override {}
-    void HandleEvent(TESMagicEffectApplyEvent*) override {}
-    void HandleEvent(BGSRadiationDamageEvent*) override {}
+    void HandleEvent(TESHitEvent*) override;
+    void HandleEvent(TESMagicEffectApplyEvent*) override;
+    void HandleEvent(BGSRadiationDamageEvent*) override;
 
     BSTSmartPointer<void> pVM;
     EventGroup hit;
@@ -2226,8 +2228,8 @@ bool GameScript_HitFilterSet_CheckFilterAndRemove(NativeThunk* thunk, void* apCa
 namespace ns_GameScript_HitFilterSet_Save {
 namespace BSScript
 {
-    struct IVMSaveLoadInterface { virtual void Slot00(); };
-    struct IHandleReaderWriter { virtual void Slot00(); };
+    class IVMSaveLoadInterface;
+    struct IHandleReaderWriter;
 }
 
 struct StreamBuffer
@@ -2479,10 +2481,7 @@ struct SourcePointer
     }
 };
 
-struct Manager
-{
-    uint8_t unk00;
-};
+struct Manager;
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_GameVM;
 
@@ -5352,9 +5351,6 @@ struct Args {
     uint32_t* aeBashHitFilter;
     uint32_t* aeBlockHitFilter;
     uint8_t* abMatchFilter;
-};
-
-struct Target {
 };
 
 extern "C" void GameScript_AddToMapAndCall_HitFilterSet(void* target, void* fn, void** args);
@@ -13582,11 +13578,7 @@ public:
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 typedef BSTSmartPointer<HitFilterSet, BSTSmartPointerIntrusiveRefCount> HitFilterSetPtr;
 
-// src: PC_PDB_2019 (GameScript::SortBySaveIDFunctor; SaveMap does not use it)
-struct SortBySaveIDFunctor
-{
-    const BSScript::IVMSaveLoadInterface* saveLoad;
-};
+class SortBySaveIDFunctor;
 
 // The key-save lambda: writes the key object's save ID.  src: PC_PDB_2019 (<lambda_d3ac920323600563096ad98bae52a445>)
 struct lambda_d3ac920323600563096ad98bae52a445
@@ -13847,11 +13839,7 @@ public:
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 typedef BSTSmartPointer<MagicEffectApplyFilterSet, BSTSmartPointerIntrusiveRefCount> MagicEffectApplyFilterSetPtr;
 
-// src: PC_PDB_2019 (GameScript::SortBySaveIDFunctor; SaveMap does not use it)
-struct SortBySaveIDFunctor
-{
-    const BSScript::IVMSaveLoadInterface* saveLoad;
-};
+class SortBySaveIDFunctor;
 
 // The key-save lambda: writes the key object's save ID.  src: PC_PDB_2019 (<lambda_a93e9d24ccf3292806f50092f1fb0717>)
 struct lambda_a93e9d24ccf3292806f50092f1fb0717
@@ -16339,190 +16327,64 @@ extern "C" void GameScript_DispatchAndClean_dtor_MagicEffectApplyRegistrationLis
 }   // namespace ns_GameScript_DispatchAndClean_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x1412ff910  VC/functional:515
-namespace ns_std_Func_class_dtor_HitRegistrationList {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_HitRegistrationList(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace GameScript {
+    namespace Internal {
+        class HitRegistrationList;
     }
 }
-}   // namespace ns_std_Func_class_dtor_HitRegistrationList
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template std::_Func_class<void,BSTSmartPointer<GameScript::Internal::HitRegistrationList,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1412ff940  VC/functional:515
-namespace ns_std_Func_class_dtor_MagicEffectApplyRegistrationList {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_MagicEffectApplyRegistrationList(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace GameScript {
+    namespace Internal {
+        class MagicEffectApplyRegistrationList;
     }
 }
-}   // namespace ns_std_Func_class_dtor_MagicEffectApplyRegistrationList
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template std::_Func_class<void,BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1412ff970  VC/functional:515
-namespace ns_std_Func_class_dtor_RadiationDamageRegistrationList {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_RadiationDamageRegistrationList(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace GameScript {
+    namespace Internal {
+        class RadiationDamageRegistrationList;
     }
 }
-}   // namespace ns_std_Func_class_dtor_RadiationDamageRegistrationList
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template std::_Func_class<void,BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1412ffa00  VC/functional:637
-namespace ns_std_function_dtor_HitRegistrationList {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_HitRegistrationList();
-};
-
-void std_function::std_function_dtor_HitRegistrationList()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace GameScript {
+    namespace Internal {
+        class HitRegistrationList;
     }
 }
-}   // namespace ns_std_function_dtor_HitRegistrationList
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template std::function<void(BSTSmartPointer<GameScript::Internal::HitRegistrationList,BSTSmartPointerIntrusiveRefCount> const &)>::~function(void);
 
 // @f4 0x1412ffa50  VC/functional:637
-namespace ns_std_function_dtor_MagicEffectApplyRegistrationList {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_MagicEffectApplyRegistrationList();
-};
-
-void std_function::std_function_dtor_MagicEffectApplyRegistrationList()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace GameScript {
+    namespace Internal {
+        class MagicEffectApplyRegistrationList;
     }
 }
-}   // namespace ns_std_function_dtor_MagicEffectApplyRegistrationList
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template std::function<void(BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList,BSTSmartPointerIntrusiveRefCount> const &)>::~function(void);
 
 // @f4 0x1412ffaa0  VC/functional:637
-namespace ns_std_function_dtor_RadiationDamageRegistrationList {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_RadiationDamageRegistrationList();
-};
-
-void std_function::std_function_dtor_RadiationDamageRegistrationList()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace GameScript {
+    namespace Internal {
+        class RadiationDamageRegistrationList;
     }
 }
-}   // namespace ns_std_function_dtor_RadiationDamageRegistrationList
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template std::function<void(BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList,BSTSmartPointerIntrusiveRefCount> const &)>::~function(void);
 
 // @f4 0x1412ffb50
 namespace ns_GameScript_HitFilterSet_dtor {

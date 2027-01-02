@@ -49629,44 +49629,10 @@ void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_dtor(hkcdStaticTree_Tree
 
 // @f4 0x14156fed0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpShapeKeyMask_hkContainerHeapAllocator_dtor {
-struct hkMemoryAllocator
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void bufFree(void *block, unsigned int bytes);
-};
-
-extern "C" char hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hknpShapeKeyMask_ptr
-{
-    void *m_data;
-    unsigned int m_size;
-    unsigned int m_capacityAndFlags;
-
-    // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
-    void hkArray_hknpShapeKeyMask_hkContainerHeapAllocator_dtor();
-};
-
-void hkArray_hknpShapeKeyMask_ptr::hkArray_hknpShapeKeyMask_hkContainerHeapAllocator_dtor()
-{
-    unsigned int cap = this->m_capacityAndFlags;
-    this->m_size = 0;
-
-    if ((int)cap >= 0) {
-        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
-        this->m_data = 0;
-        this->m_capacityAndFlags = 0x80000000;
-        return;
-    }
-
-    this->m_data = 0;
-    this->m_capacityAndFlags = 0x80000000;
-}
+class hknpShapeKeyMask;
 }   // namespace ns_hkArray_hknpShapeKeyMask_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hknpShapeKeyMask_hkContainerHeapAllocator_dtor::hknpShapeKeyMask*, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x14156ff30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdStaticTree_Codec3Axis6_hkContainerHeapAllocator_dtor {
@@ -49721,47 +49687,25 @@ void TripleArray::hkArray_hkcdStaticTree_Codec3Axis6_hkContainerHeapAllocator_dt
 
 // @f4 0x14156ff90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_dtor {
-struct hkArray_hkcdDynamicTree_CodecRawUlong {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+// hkcdDynamicTree::CodecRawUlong
+struct CodecRawUlong
+{
+    char unknown[0x40];
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_dtor(hkArray_hkcdDynamicTree_CodecRawUlong* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_dtor::CodecRawUlong, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x14156fff0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DynamicStorage6_NodeContext {
-struct hkArray {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+// hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext
+struct NodeContext
+{
+    char unknown[0x40];
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hkcdStaticTree_DynamicStorage6(hkArray* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_dtor_DynamicStorage6_NodeContext
+template hkArray<ns_hkArray_dtor_DynamicStorage6_NodeContext::NodeContext, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141570050  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DynamicStoragePtr_SAHBin {
@@ -49869,24 +49813,14 @@ void hkArray_dtor_DynamicStoragePtr_SAHTask(hkArray* self)
 
 // @f4 0x1415701d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DynamicStorage6_Slot {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_Slot {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+// hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot
+struct Slot
+{
+    char unknown[0x30];
 };
-
-void hkArray_dtor_Slot(hkArray_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_Slot* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 48);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_dtor_DynamicStorage6_Slot
+template hkArray<ns_hkArray_dtor_DynamicStorage6_Slot::Slot, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141570230  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_dtor {

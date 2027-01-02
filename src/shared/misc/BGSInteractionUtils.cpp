@@ -266,7 +266,7 @@ struct OutEntry {
 };
 
 struct InteractionCombatDataCollectFunctor {
-    virtual void Run() {}
+    virtual void Run();
     void* Identifier;
     void* rCombatData;
     bool bSuccess;
@@ -3084,9 +3084,6 @@ public:
 };
 
 struct BSTArrayBase {  // src: RTTI
-    struct IAllocatorFunctor {  // src: RTTI
-        virtual bool Allocate(uint32_t count, uint32_t elemSize) = 0;
-    };
 
     uint32_t size;
 

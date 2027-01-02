@@ -338,13 +338,6 @@ public:
     const char* m_data;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment);         // Allocate
-    void Deallocate(void* memory);                             // Deallocate
-};
-
 // src: RTTI (TESDescription)
 class TESDescription
 {

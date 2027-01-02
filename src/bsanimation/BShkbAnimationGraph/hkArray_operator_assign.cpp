@@ -71,17 +71,6 @@ namespace hkTrait
     };
 }
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& strRef);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& string);
-
-    const char* m_stringAndFlag;
-};
-
 class hkReferencedObject
 {
 public:
@@ -285,22 +274,6 @@ public:
     }
 };
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
-
-class hkQuaternionf
-{
-public:
-    void operator=(const hkQuaternionf& q) { m_vec = q.m_vec; }
-
-    hkVector4f m_vec;
-};
-
 template<typename BITS, typename STORAGE>
 class hkFlags
 {
@@ -315,18 +288,6 @@ public:
     STORAGE m_storage;
 };
 
-
-class hkHalf
-{
-public:
-    short m_value;
-};
-
-class hkUFloat8
-{
-public:
-    hkUint8 m_value;
-};
 
 template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
 struct hkHandle

@@ -1,8 +1,9 @@
-#include "NewOverloads.h"
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling#include "NewOverloads.h"
 #include <string>
 #include <vector>
 
 #include <cstdio>
+#include "NewOverloads.h"
 class FutBinaryFileC {
   public:
     explicit FutBinaryFileC(const std::string &fileId);

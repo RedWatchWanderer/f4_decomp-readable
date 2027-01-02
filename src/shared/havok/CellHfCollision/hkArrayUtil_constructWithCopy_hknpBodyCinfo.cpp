@@ -19,12 +19,6 @@ namespace hkTrait
     };
 }
 
-class hkBool
-{
-public:
-    char m_bool;
-};
-
 template<typename BITS, typename STORAGE>
 class hkFlags
 {

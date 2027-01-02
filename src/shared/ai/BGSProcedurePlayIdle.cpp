@@ -242,12 +242,20 @@ extern "C" uint64_t      autoRegBGSProcedurePlayIdle;
 extern "C" uint32_t      S14_BGSProcedurePlayIdle;
 extern "C" void          atexit_BGSProcedurePlayIdle_InitSDM_autoRegBGSProcedurePlayIdle();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -1819,7 +1827,7 @@ void BGSProcedureTyped_QExpectedParamTypeName_kProcedurePlayIdleParamTypes(unsig
 namespace ns_BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataTargetSelector {
 // src: RTTI vtable ??_7?$BGSPackageDataTypeCheck@VBGSPackageDataTargetSelector@@V1@@@6B@
 class BGSPackageDataTargetSelector {};
-template<class A, class B> class BGSPackageDataTypeCheck { public: virtual void f() {} };
+template<class A, class B> class BGSPackageDataTypeCheck { public: virtual void f();};
 typedef BGSPackageDataTypeCheck<BGSPackageDataTargetSelector, BGSPackageDataTargetSelector> T;
 extern int BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector;
 extern char atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;

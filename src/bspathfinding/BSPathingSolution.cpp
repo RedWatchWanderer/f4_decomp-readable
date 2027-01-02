@@ -1413,10 +1413,6 @@ public:
 
 class BSPathingSpline {
 public:
-    class SqrLengthFromPointFunctor {
-    public:
-        const NiPoint3& rPoint;
-    };
 
     BSPathingSpline();
     void SetKeys(

@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "NiPoint2.h"
 #include "types/BSNavmeshMath.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424c4370  bspathfinding/BSNavmeshMath.cpp:2652
 namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains {
@@ -549,10 +550,9 @@ bool BSNavmeshMath::CheckSegmentsOverlap(NiPoint3 const& arSegment1Start, NiPoin
     {
         const float finverseLength = 1.0f / fsegment1LengthSquared;
         const float fOverlapStart = finverseLength * fdot1;
-        arfOverlapStart = fOverlapStart > 0.0f ? fOverlapStart : 0.0f;
+        arfOverlapStart = BSMAX(fOverlapStart, 0.0f);
         float fOverlapEnd = finverseLength * fdot2;
-        if (fOverlapEnd >= 1.0f)
-            fOverlapEnd = 1.0f;
+        fOverlapEnd = BSMIN(fOverlapEnd, 1.0f);
         arfOverlapEnd = fOverlapEnd;
         return true;
     }

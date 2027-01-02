@@ -233,9 +233,7 @@ void hkbClipGenerator::deactivate(const hkbContext& context)
 
 // @f4 0x1418ab4f0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1213
 namespace ns_hkbClipGenerator_isValid {
-class hkaSkeleton : public hkReferencedObject
-{
-};
+class hkaSkeleton;
 
 class hkaAnimation : public hkReferencedObject
 {
@@ -1187,20 +1185,7 @@ public:
     hkBool m_hasOutputBinding;   // 0x24
     hkBool m_initializedOffsets;   // 0x25
 };
-struct hkbNodeInfo
-{
-    enum Flags {};   // enumerators are not in the PDB facts
-    hkbNode* m_nodeTemplate;   // 0x0
-    hkbNode* m_nodeClone;   // 0x8
-    hkbBehaviorGraph* m_behavior;   // 0x10
-    hkbNode* m_rootwardmostParentClone;   // 0x18
-    hkbNode* m_parentClone;   // 0x20
-    hkArray<hkbNodeChildInfo,hkContainerHeapAllocator> m_activeChildren;   // 0x28
-    short m_index;   // 0x38
-    unsigned char m_numParents;   // 0x3a
-    unsigned char m_countParents;   // 0x3b
-    hkFlags<hkbNodeInfo::Flags,signed char> m_flags;   // 0x3c
-};
+struct hkbNodeInfo;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -1208,15 +1193,6 @@ public:
     class GlobalTransitionData;
     struct StateMachineInfo;
     enum VariableMode {};   // enumerators are not in the PDB facts
-    class GlobalTransitionData : public hkReferencedObject
-    {
-    public:
-        hkArray<hkbBehaviorGraph::StateMachineInfo,hkContainerHeapAllocator> m_stateMachineInfos;   // 0x10
-        hkArray<int,hkContainerHeapAllocator> m_eventlessGlobalTransitionStateMachineIndices;   // 0x20
-        hkPointerMap<hkbStateMachine *,int,hkContainerHeapAllocator> m_stateMachineTemplateToIndexMap;   // 0x30
-        hkPointerMap<int,hkArray<int,hkContainerHeapAllocator> *,hkContainerHeapAllocator> m_eventToStateMachineInfoIndices;   // 0x40
-        hkPointerMap<unsigned short,hkbStateMachine *,hkContainerHeapAllocator> m_idToStateMachineTemplateMap;   // 0x50
-    };
     hkbNode * getNodeTemplate(hkbNode const * nodeClone) const;   // callee 0x14173dbe0
     hkEnum<hkbBehaviorGraph::VariableMode,signed char> m_variableMode;   // 0x88
     hkArray<unsigned short,hkContainerHeapAllocator> m_uniqueIdPool;   // 0x90
@@ -1253,41 +1229,7 @@ public:
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
 };
-struct hkbNodeChildInfo
-{
-    hkbNode* m_node;   // 0x0
-    hkbNode* m_nodeClone;   // 0x8
-    hkBool m_ignoreEvents;   // 0x10
-    hkBool m_reset;   // 0x11
-    hkBool m_syncToParent;   // 0x12
-    hkBool m_stopped;   // 0x13
-};
-class hkbGeneratorSyncInfo
-{
-public:
-    struct ActiveInterval;
-    struct SyncPoint;
-    struct SyncPoint
-    {
-        int m_id;   // 0x0
-        float m_time;   // 0x4
-    };
-    struct ActiveInterval
-    {
-        hkbGeneratorSyncInfo::SyncPoint m_syncPoints[2];   // 0x0
-        float m_fraction;   // 0x10
-    };
-    hkbGeneratorSyncInfo::SyncPoint m_syncPoints[16];   // 0x0
-    float m_duration;   // 0x80
-    float m_localTime;   // 0x84
-    float m_playbackSpeed;   // 0x88
-    char m_numSyncPoints;   // 0x8c
-    hkBool m_isCyclic;   // 0x8d
-    hkBool m_isMirrored;   // 0x8e
-    hkBool m_isAdditive;   // 0x8f
-    hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;   // 0x90
-    float m_nativePlaybackSpeed;   // 0xa4
-};
+class hkbGeneratorSyncInfo;
 class hkbClipTriggerArray : public hkReferencedObject
 {
 public:
@@ -1307,11 +1249,7 @@ public:
     hkBool m_acyclic;   // 0x19
     hkBool m_isAnnotation;   // 0x1a
 };
-class hkSemaphore
-{
-public:
-    void* m_semaphore;   // 0x0
-};
+class hkSemaphore;
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
 public:
@@ -1372,16 +1310,8 @@ public:
     hkArray<short,hkContainerHeapAllocator> m_partitionIndices;   // 0x40
     hkEnum<hkaAnimationBinding::BlendHint,signed char> m_blendHint;   // 0x50
 };
-class hkaAnimationControlListener
-{
-public:
-    virtual ~hkaAnimationControlListener();   // the vptr at 0 (declared only)
-};
-class hkaDefaultAnimationControlListener
-{
-public:
-    virtual ~hkaDefaultAnimationControlListener();   // the vptr at 0 (declared only)
-};
+class hkaAnimationControlListener;
+class hkaDefaultAnimationControlListener;
 class hkaDefaultAnimationControlMapperData : public hkReferencedObject
 {
 public:
@@ -3284,13 +3214,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -3313,13 +3236,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -3344,13 +3260,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -3374,13 +3283,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -3403,13 +3305,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

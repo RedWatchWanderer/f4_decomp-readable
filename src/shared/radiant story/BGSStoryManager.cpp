@@ -478,13 +478,6 @@ namespace BSCRC32
 
 
 
-class BGSStoryManagerTreeForm : public TESForm
-{
-    unsigned int uiLastVisitorID;
-};
-
-
-
 class BGSStoryManagerEventNode : public BGSStoryManagerBranchNode
 {
 public:
@@ -1142,7 +1135,7 @@ class BGSStoryManagerTreeVisitor {
 public:
     BGSStoryManagerTreeVisitor()
         : unk08(0), unk10(0xffffffff), unk18(0), unk38(0), unk40(0), unk48(0), unk50(0), unk58(0) {}
-    virtual void Unk_00() {}
+    virtual void Unk_00();
 
     PeriodicUpdateTimer* unk08;
     uint32_t unk10;
@@ -1174,7 +1167,7 @@ struct QuestFinderSubObject {
 class BGSStoryManagerQuestFinder : public BGSStoryManagerTreeVisitor {
 public:
     BGSStoryManagerQuestFinder();
-    virtual void Unk_00() {}
+    virtual void Unk_00();
 
     QuestFinderSubObject NumQuestsStarted;
     QuestFinderSubObject KnownFailures;

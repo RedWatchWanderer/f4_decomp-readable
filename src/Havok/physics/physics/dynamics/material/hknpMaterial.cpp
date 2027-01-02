@@ -134,12 +134,7 @@ struct TlsBlock {
     hkMemoryAllocator* allocator;
 };
 
-struct hknpRefMaterial {
-    void* vtable;
-    uint16_t unk08;
-    uint16_t memSize;
-    char pad0c[0x4];
-};
+class hknpRefMaterial;
 
 hknpRefMaterial* hknpRefMaterial_scalar_deleting_dtor(hknpRefMaterial* self, int flags)
 {

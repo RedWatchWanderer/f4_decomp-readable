@@ -392,11 +392,6 @@ struct hknpBody {
     uint32_t m_collisionFilterInfo; // +0x44, low 7 bits are the collision layer
 };
 
-struct TESForm {
-    char unknown00[0x1a];
-    uint8_t cFormType;           // +0x1a
-};
-
 extern "C" TESObjectREFR* pcachedREFR;
 extern "C" bool bcachedResult;
 
@@ -1562,10 +1557,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointe
 // @f4 0x140c74480  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CountActorValueEffects {
 struct Entry;
-struct CountActorValueEffects {
-    const void* pActorValue;
-    bool bFound;
-};
+struct CountActorValueEffects;
 
 struct ActiveEffectList {
     Entry** DataA_pBuffer;

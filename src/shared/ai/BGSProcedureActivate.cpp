@@ -322,9 +322,7 @@ extern "C" void BGSProcedureActivate_InitActorLocation(BGSProcedureActivate* sel
 namespace ns_BGSProcedureActivate_Process {
 extern "C" void BGSProcedureActivateExecState_Process(void* self, void* arg);
 
-struct BGSProcedureActivate {
-    void* vtable;
-};
+class BGSProcedureActivate;
 
 struct Inner {
     uint8_t unk00[0x30];
@@ -412,12 +410,20 @@ extern "C" uint64_t      autoRegBGSProcedureActivate;
 extern "C" uint32_t      S17_BGSProcedureActivate;
 extern "C" void          atexit_BGSProcedureActivate_InitSDM_autoRegBGSProcedureActivate();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -1879,13 +1885,9 @@ extern "C" long _InterlockedExchangeAdd(volatile long* Addend, long Value);
 struct Actor;
 struct RefInterface;
 
-struct BGSKeyword {
-    unsigned char unk00;
-};
+class BGSKeyword;
 
-struct Handle {
-    unsigned char unk00;
-};
+struct Handle;
 
 struct RefVtable {
     void* unk00;

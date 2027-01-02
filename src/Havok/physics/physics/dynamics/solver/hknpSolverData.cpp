@@ -178,9 +178,6 @@ public:
     {
     };
 
-    class Reader : public hkBlockStreamBase::Reader
-    {
-    };
 };
 
 struct hknpBodyId
@@ -624,11 +621,7 @@ void hknpSolverData::addImmediateContactConstraint(hknpBodyId bodyIdA, hknpBodyI
 namespace ns_hknpSolverData_addImmediateContactConstraintUsingJacobian {
 extern const hkUint8 hknpSpaceSplitter_s_cellPairToLinkIdlookup[][17];   // grid cell pair to link index
 
-class hkThreadLocalBlockStreamAllocator
-{
-public:
-    void clear();
-};
+class hkThreadLocalBlockStreamAllocator;
 
 class hkBlockStreamBase
 {
@@ -758,9 +751,6 @@ public:
     {
     };
 
-    class Reader : public hkBlockStreamBase::Reader
-    {
-    };
 };
 
 struct hknpBodyId
@@ -2675,15 +2665,7 @@ public:
 	unsigned char pad_0048[0x8];
 };
 namespace hkBlockStreamBase {
-	struct Block
-	{
-		unsigned int m_numElementsAndBytesUsed;
-		int m_blockIndexInStream;
-		hkBlockStreamBase::Block* m_next;
-		hkBlockStreamAllocator* m_allocator;
-		hkBlockStreamBase::Stream* m_blockStream;
-		unsigned char m_data[4064];
-	};
+	struct Block;
 }
 void hknpGrid<hknpCsContactJacRange>::setSize(int size)
 {

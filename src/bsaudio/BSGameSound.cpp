@@ -1,6 +1,9 @@
 // Functions of bsaudio/BSGameSound in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
@@ -16,6 +19,8 @@
 #include "shared/BSISoundCategory.h"
 #include "types/BSGameSound.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x141aeeaf0  bsaudio/BSGameSound.cpp:257
 namespace ns_BSGameSound_OpenResult {
@@ -163,18 +168,6 @@ short BSGameSound::CalcEffectiveVolumeMillibels() const {
 
 // @f4 0x141aeeec0  bsaudio/BSGameSound.cpp:367
 namespace ns_BSGameSound_UpdateFrequencyModifier {
-
-struct Source {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual float GetLimit();      // 0x20 slot below
-};
 
 struct Actor {
   virtual void v0();
@@ -1560,26 +1553,14 @@ int32_t BSTArray_unsigned_int::FindFirstGreaterThanSorted_unsigned_int_BSTArrayH
 }   // namespace ns_FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator
 
 // @f4 0x141aefc20  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_BSGameSound(RefObject* other);
+struct BSAudioDataSrcBase : public BSIntrusiveRefCounted
+{
+    virtual ~BSAudioDataSrcBase();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSGameSound(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<BSAudioDataSrcBase, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<BSAudioDataSrcBase, BSTSmartPointerIntrusiveRefCount>::operator=(BSAudioDataSrcBase*);
+
 
 // @f4 0x141aefc60
 void BSGameSound_dtor(void*, int);

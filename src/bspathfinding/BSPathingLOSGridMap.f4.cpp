@@ -23,6 +23,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "enums/BSContainer.h"
 #include "BSTObjectArena.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x14251b6d0  bspathfinding/BSPathingLOSGridMap.cpp:529
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
@@ -301,44 +302,68 @@ struct BSTScatterTableKernel : BSTScatterTableBase<Traits> {
     template <class Functor>
     bool SetAt(entry_type* apTable, unsigned int aHashValue, const key_type& aKey, const mapped_type& aValue, Functor& arFunctor)
     {
-        if (!apTable)
-            return false;
-        entry_type* entry = &apTable[aHashValue & (this->uiSize - 1)];
-        if (!entry->pNext) {
-            entry->key = aKey;
-            entry->value = aValue;
-            entry->pNext = this->pTerminator;
-            --this->uiFree;
-            return true;
-        }
-        entry_type* p = entry;
-        do {
-            if (p->key == aKey) {
-                p->value = aValue;
-                return true;
+        bool result = false;
+        if (apTable)
+        {
+            entry_type* head = &apTable[aHashValue & (this->uiSize - 1)];
+            if (!head->pNext)
+            {
+                entry_type* const next = this->pTerminator;
+                head->key = aKey;
+                head->value = aValue;
+                head->pNext = next;
+                --this->uiFree;
+                result = true;
             }
-            p = p->pNext;
-        } while (p != this->pTerminator);
-        entry_type* fresh = BSTScatterTableKernel_GetNewEntry_BSPathingLOSGrid(apTable);
-        if (!fresh)
-            return false;
-        unsigned int hash = Traits::hash_policy::CalculateHash(entry->key);
-        entry_type* home = &apTable[hash & (this->uiSize - 1)];
-        if (entry == home) {
-            fresh->key = aKey;
-            fresh->value = aValue;
-            fresh->pNext = entry->pNext;
-            entry->pNext = fresh;
-        } else {
-            while (home->pNext != entry)
-                home = home->pNext;
-            memcpy_s(fresh, sizeof(entry_type), entry, sizeof(entry_type));
-            home->pNext = fresh;
-            entry->key = aKey;
-            entry->value = aValue;
-            entry->pNext = this->pTerminator;
+            else
+            {
+                entry_type* entry = head;
+                do
+                {
+                    if (entry->key == aKey)
+                    {
+                        entry->value = aValue;
+                        result = true;
+                    }
+                    else
+                    {
+                        entry = entry->pNext;
+                    }
+                } while (!result && entry != this->pTerminator);
+                if (!result)
+                {
+                    entry = BSTScatterTableKernel_GetNewEntry_BSPathingLOSGrid(apTable);
+                    if (entry)
+                    {
+                        unsigned int hash = Traits::hash_policy::CalculateHash(head->key);
+                        entry_type* home = &apTable[hash & (this->uiSize - 1)];
+                        if (head == home)
+                        {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            entry_type* const next = head->pNext;
+                            entry->key = aKey;
+                            entry->value = aValue;
+                            entry->pNext = next;
+                            head->pNext = entry;
+                        }
+                        else
+                        {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->pNext != head)
+                                home = home->pNext;
+                            memcpy_s(entry, sizeof(entry_type), head, sizeof(entry_type));
+                            home->pNext = entry;
+                            entry_type* const next = this->pTerminator;
+                            head->key = aKey;
+                            head->value = aValue;
+                            head->pNext = next;
+                        }
+                        result = true;
+                    }
+                }
+            }
         }
-        return true;
+        return result;
     }
 };
 
@@ -544,18 +569,10 @@ bool BSPathingLOSGridMap::Setup(const MeshArena &aNavMeshes) {
 namespace ns_BSPathingLOSGrid_Setup_BSTSmartPointer {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
-class BSPathingStreamWrite;
 
-class BSNavmesh;
 BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh* navMesh);
 
 // src: PC_PDB_2019 0x1424b6fa0
-class BSNavmesh {
-public:
-    uint32_t GetGridCellCount() const;
-    BSNavmeshInfo* QNavmeshInfo() { return BSNavmesh_QNavmeshInfo(this); }
-};
 
 // src: PC_PDB_2019 0x14251c1c0
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1146,12 +1163,6 @@ struct FlagArray
 {
     BSTArrayHeapAllocator allocator;   // 0x00
     BSTArrayBase base;                 // 0x10
-};
-
-struct BSPathingLocation
-{
-    char pad00[0x28];
-    uint16_t usTriangle;                 // 0x28
 };
 
 struct Source;
