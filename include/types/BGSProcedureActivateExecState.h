@@ -14,6 +14,7 @@ class IAIWorldLocation;
 class BGSProcedureActivateExecState
 {
 public:
+    BGSProcedureActivateExecState();
     virtual ~BGSProcedureActivateExecState();
     virtual void CleanUp(BGSProcedureCleanUpContext &);
     virtual void RecycleChildren();

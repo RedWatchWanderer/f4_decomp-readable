@@ -9,6 +9,7 @@ class BSPathingLocation;
 class PathingRequestHide : public PathingRequest
 {
 public:
+    PathingRequestHide();
     virtual ~PathingRequestHide();
 
     BSPathingLocation ThreatLocation;   // 0x140

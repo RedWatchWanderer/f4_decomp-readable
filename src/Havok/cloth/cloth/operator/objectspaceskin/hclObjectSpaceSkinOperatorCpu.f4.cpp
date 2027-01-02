@@ -9,7 +9,7 @@ struct Allocator {virtual void slot0();virtual void blockAlloc();virtual void bl
 template<class T>struct Array {T* data;int count,capacity;void Clear(Allocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.bufFree(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 // src: target vtable sequence hclObjectSpaceSkinOperator -> hclOperator -> hkBaseObject.
 struct BaseMember {void* field0;void hkStringPtr_dtor();};
-struct hclOperator:hkBaseObject {void* field8;BaseMember member;void* field18;virtual ~hclOperator(){member.hkStringPtr_dtor();}};
+struct hclOperator:hkBaseObject {void* field8;BaseMember m_name;void* field18;virtual ~hclOperator(){m_name.hkStringPtr_dtor();}};
 struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28,field30,field38;};
 struct Member {void* field0;void hclObjectSpaceDeformer_dtor();};
 struct hclObjectSpaceSkinOperator:hclOperator {Array<Entry> m_boneFromSkinMeshTransforms;Array<unsigned short> m_transformSubset;void* field40;Member m_objectSpaceDeformer_m_fourBlendEntries_m_data;virtual ~hclObjectSpaceSkinOperator();};

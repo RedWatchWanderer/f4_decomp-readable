@@ -18,6 +18,7 @@
 #include "types/NiCamera.h"
 #include "enums/DETECTION_PRIORITY.h"
 #include "enums/GUN_STATE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140efc210  game/ai/PlayerCharacter_Combat.cpp:533
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -759,10 +760,7 @@ void PlayerCharacter::UpdateImageSpaceIronsights(float afPickDistance)
                     remaining = step;
             }
             float fnewDist = remaining + fcurrentDist;
-            if (fnewDist > maximum)
-                fnewDist = maximum;
-            else if (fnewDist < 0.0f)
-                fnewDist = 0.0f;
+            BSClamp(fnewDist, 0.0f, maximum);
             spIronsightsDOFInstance->strength = fnewDist;
         }
     }

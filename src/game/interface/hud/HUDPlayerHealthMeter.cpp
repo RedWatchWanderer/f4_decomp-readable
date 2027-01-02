@@ -29,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct CurrentRadsPercentOfLethal;
@@ -1766,7 +1767,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1774,10 +1774,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRad
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadsPercentOfLethal

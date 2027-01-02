@@ -7,6 +7,7 @@
 class BGSMusicSilenceTrack : public BGSMusicTrack
 {
 public:
+    BGSMusicSilenceTrack();
     virtual ~BGSMusicSilenceTrack();
 
     float fDuration;   // 0x18

@@ -16,6 +16,7 @@
 #include "types/hknpCollisionQueryType.h"
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140fb6f60  game/ai/combat/FlameProjectile.cpp:335
 namespace ns_FlameProjectile_FindFlameConeAngle {
@@ -247,8 +248,8 @@ public:
     __forceinline hknpAllHitsCollector() { reset(); }
     ~hknpAllHitsCollector() throw() { reset(); }
     void reset() {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
 };
 
@@ -340,8 +341,8 @@ public:
             m_pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) throw() {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -470,8 +471,7 @@ bool FlameProjectile::RunTargetPick()
         if (bhkWorld_PickObject(pbhkWorld, pd) && Projectile_ProcessTargetPick(pd, this)) {
             bResult = true;
             float fDistance = bhkPickData_GetHitFraction_bhkWorld(&pd) * (pickPoints[i] - origin).Length();
-            if (fClosest >= fDistance)
-                fClosest = fDistance;
+            fClosest = BSMIN(fClosest, fDistance);
         }
     }
     if (fMaxRange > 0.0f)

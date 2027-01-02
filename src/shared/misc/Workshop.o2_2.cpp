@@ -235,14 +235,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -6105,38 +6105,22 @@ void* std_Func_impl_Get_lambda_f84b8c60(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_f84b8c60
 
 // @f4 0x14024f980  VC/functional:515
-namespace ns_std_Func_class_Local_GridAdjacencyMapNode {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_GridAdjacencyMapNode();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_GridAdjacencyMapNode()
-{
-    return _Impl == this;
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Local_GridAdjacencyMapNode
+namespace PowerUtils {
+    struct GridAdjacencyMapNode;
+}
+template bool std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridAdjacencyMapNode &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x14024f990  VC/functional:515
-namespace ns_std_Func_class_Local_GridConnection {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_GridConnection();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_GridConnection()
-{
-    return _Impl == this;
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Local_GridConnection
+namespace PowerUtils {
+    struct GridConnection;
+}
+template bool std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridConnection const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x14024f9a0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_054c0f92 {
@@ -6614,70 +6598,22 @@ void* std_Func_impl_Target_type_lambda_f84b8c60()
 }
 
 // @f4 0x140250030  VC/functional:515
-namespace ns_std_Func_class_Tidy_GridAdjacencyMapNode {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_GridAdjacencyMapNode(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_GridAdjacencyMapNode
+namespace PowerUtils {
+    struct GridAdjacencyMapNode;
+}
+template void std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridAdjacencyMapNode &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140250060  VC/functional:515
-namespace ns_std_Func_class_Tidy_GridConnection {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_GridConnection(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_GridConnection
+namespace PowerUtils {
+    struct GridConnection;
+}
+template void std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridConnection const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140250090  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpShapeInstance_clearAndDeallocate {

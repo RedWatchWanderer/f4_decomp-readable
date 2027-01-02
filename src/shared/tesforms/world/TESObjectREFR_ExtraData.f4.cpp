@@ -360,9 +360,8 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -1043,7 +1042,7 @@ struct RADIO_DATA {
     float fMinWeakSignalRange;
     float fMaxWeakSignalRange;
     union {
-        bool useEmitterLocation;
+        bool bIgnoreDistanceCheck;
         uint32_t flags;
     };
 };
@@ -1089,7 +1088,7 @@ bool TESObjectREFR::GetTransmitterData(RADIO_DATA& arOutData) const
                     arOutData.fRadioStation = sourceRadio->data.fRadioStation;
                     arOutData.fMinWeakSignalRange = prepeaterExtra->InnerRadius;
                     arOutData.fMaxWeakSignalRange = prepeaterExtra->OuterRadius;
-                    arOutData.useEmitterLocation = prepeaterExtra->UnlimitedRange;
+                    arOutData.bIgnoreDistanceCheck = prepeaterExtra->UnlimitedRange;
                 }
                 source->DecRefCount();
             }
@@ -1836,7 +1835,7 @@ public:
   bool IsAnOwner(const Actor *, bool, bool) const;
 };
 extern bool AIProcess_GetCommandWorkShopState(const AIProcess *);
-enum PACKAGE_OBJECT_TYPE { POT_NONE };
+enum PACKAGE_OBJECT_TYPE { POTYPE_NONE };
 struct FactionDispatch {
   void *preceding[266];
   bool (*IsInFaction)(const Actor *, const TESFaction *);
@@ -1925,9 +1924,9 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
       data.objectReference->cFormType == Door) {
     REFR_LOCK *plock = GetLock();
     if (plock && (plock->cFlags & 1)) {
-      PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
+      PACKAGE_OBJECT_TYPE eUseItem = POTYPE_NONE;
       if (plock->pKey && apTestOwner &&
-          apTestOwner->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem)) {
+          apTestOwner->HasObjects(plock->pKey, POTYPE_NONE, 1, 0, eUseItem)) {
         bretval = true;
         goto done;
       }
@@ -2734,15 +2733,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -3119,15 +3118,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }

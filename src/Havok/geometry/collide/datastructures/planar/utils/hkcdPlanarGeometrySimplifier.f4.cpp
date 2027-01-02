@@ -308,7 +308,7 @@ public:
     hkArray<Vertex> m_vertices;
     hkArray<Line> m_lines;
     hkArray<Edge> m_edges;
-    VPolygonCollection m_polygons;
+    VPolygonCollection m_polys;
 };
 
 typedef hkcdVertexGeometry::VPolygonCollectionBase::VPolygonId VPolygonId;
@@ -458,7 +458,7 @@ bool Simplifier::buildSimplifyingSolidForBoundedGroup(hkcdPlanarSolid& solidOut,
     tempPolyIds.reserve(count);
     tempPolyIds.setSizeUnchecked(count);
     for (int i = count - 1; i >= 0; --i) {
-        const PolygonId id = vertexGeometry->m_polygons.getSourcePolygonId(vPolyIds[i]);
+        const PolygonId id = vertexGeometry->m_polys.getSourcePolygonId(vPolyIds[i]);
         const hkcdPlanarGeometryPolygonCollection::Polygon& polygon = polygons.getPolygon(id);
         pPolyIds[i] = id;
         supportPlaneId = polygon.getSupportPlaneId();

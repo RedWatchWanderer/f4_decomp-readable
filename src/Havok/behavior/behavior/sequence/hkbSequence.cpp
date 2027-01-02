@@ -405,7 +405,7 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_43[0x43 - 0x08];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_58[0x58 - 0x44];
 };
 
@@ -435,7 +435,7 @@ hkbSequence::hkbSequence(hkFinishLoadedObjectFlag flag)
 {
     if (flag.m_finishing)
     {
-        m_flagsByte = 0x62;
+        m_type = 0x62;
     }
 }
 }   // namespace ns_hkbSequence_ctor_hkFinishLoadedObjectFlag

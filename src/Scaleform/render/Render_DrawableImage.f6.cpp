@@ -1169,8 +1169,16 @@ public:
 template<int Stat>
 class NewOverrideBase { };
 
-class Waitable { };
-class AcquireInterface { };
+class Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
+{
+    struct HandlerArray;
+    HandlerArray* pHandlers;
+};
+class AcquireInterface
+{
+public:
+    virtual ~AcquireInterface();
+};
 class MutexImpl;
 class WaitConditionImpl;
 class Mutex : public Waitable, public AcquireInterface
@@ -2404,8 +2412,16 @@ public:
 template<int Stat>
 class NewOverrideBase { };
 
-class Waitable { };
-class AcquireInterface { };
+class Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
+{
+    struct HandlerArray;
+    HandlerArray* pHandlers;
+};
+class AcquireInterface
+{
+public:
+    virtual ~AcquireInterface();
+};
 class MutexImpl;
 class WaitConditionImpl;
 class Mutex : public Waitable, public AcquireInterface
@@ -3231,7 +3247,7 @@ struct DICommand_FillRect : public DICommandImpl<DICommand_FillRect>
         : DICommandImpl<DICommand_FillRect>(image), ApplyRect(rect), FillColor(color)
     { }
 
-    virtual DICommandType GetType() const { return DICommandType_Map; }
+    virtual DICommandType GetType() const;
     virtual unsigned GetCPUCaps() const { return 1; }
     virtual void ExecuteSW(DICommandContext& context, ImageData& dest, ImageData** src = 0) const;
     virtual void ExecuteHW(DICommandContext& context) const;

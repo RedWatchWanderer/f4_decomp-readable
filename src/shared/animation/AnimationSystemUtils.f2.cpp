@@ -13,6 +13,7 @@
 #include "types/AnimationClipDataSingleton.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/SyncPointTypes.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1407fff40  shared/animation/AnimationSystemUtils.cpp:424
 namespace ns_AnimationSystemUtils_GetTimesForClipDataFromEvent {
@@ -420,8 +421,7 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
             if (distance < 0.0f)
             {
                 distance += sqrtf(nextSq);
-                if (distance <= 0.0f)
-                    distance = 0.0f;
+                distance = BSMAX(distance, 0.0f);
             }
             const float distanceSq = distance * distance;
             if (distanceSq <= nextSq)

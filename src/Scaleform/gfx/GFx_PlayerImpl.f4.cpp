@@ -1779,6 +1779,7 @@ public:
         Ptr<TreeNode>            TransformParent;
         Ptr<DisplayObjectBase>   Obj;
         Ptr<DisplayObjContainer> OriginalParent;
+        int                      OrigParentDepth;
     };
     enum MultitouchInputMode
     {

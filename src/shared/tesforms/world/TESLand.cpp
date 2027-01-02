@@ -79,6 +79,7 @@
 #include "types/NavMeshArray.h"
 #include "layout/TESObjectLAND.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3117,8 +3118,8 @@ void MergeLandTextureLayers(const LandTexture *apDefText, LandTexture **apTextA,
       apTexWeightA[itex][vertex] = apTexWeightA[itex - 1][vertex];
     }
     int remainder = 255 - iinvbaseweight;
-    remainder = remainder < 0 ? 0 : remainder;
-    apTexWeightA[0][vertex] = static_cast<unsigned char>(remainder > 255 ? 255 : remainder);
+    remainder = BSMAX(0, remainder);
+    apTexWeightA[0][vertex] = static_cast<unsigned char>(BSMIN(255, remainder));
   }
 }
 }   // namespace ns_TESObjectLAND_MergeMatchingTextures
@@ -5055,16 +5056,12 @@ void NiBound::SetCenterAndRadius(const NiPoint3& kCenter, float fRadius)
 // @f4 0x1403aa920  gamebryo/corelibs/nimain/BSGeometry.h:135
 namespace ns_BSGeometry_SetProperty {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiShadeProperty {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiShadeProperty : public NiRefObject {};
 
 // An object holding a counted pointer at +0x138.  src: reasoned name
 struct BSGeometry {
     char unknown000[0x138];
-    NiShadeProperty* object;
+    NiPointer<NiShadeProperty> object;
 
     void BSGeometry_SetProperty(NiShadeProperty* other);
 };
@@ -5072,14 +5069,7 @@ struct BSGeometry {
 // Takes a reference to the new object and releases the old one.
 void BSGeometry::BSGeometry_SetProperty(NiShadeProperty* apProp)
 {
-    NiShadeProperty* old = object;
-    if (old != apProp) {
-        if (apProp)
-            _InterlockedIncrement(&apProp->m_uiRefCount);
-        object = apProp;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    object = apProp;
 }
 }   // namespace ns_BSGeometry_SetProperty
 

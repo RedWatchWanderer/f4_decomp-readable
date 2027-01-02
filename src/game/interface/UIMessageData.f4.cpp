@@ -460,7 +460,7 @@ enum UI_MESSAGE_TYPE {
     UIMT_SHOW = 1,
     UIMT_RESHOW = 2,
     UIMT_HIDE = 3,
-    kForceHide = 4
+    UIMT_FORCE_HIDE = 4
 };
 
 // The queue of messages for the menus.  class key unknown (no RTTI)

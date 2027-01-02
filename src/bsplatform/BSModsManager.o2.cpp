@@ -1,3 +1,4 @@
+#define _VARIADIC_MAX 10
 // Functions of bsplatform/BSModsManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NewOverloads.h"
@@ -33,6 +34,7 @@
 #include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
 #include "shared/NonscalarPtrIteratorTag.h"
 #include "enums/bnet_LoggerSeverity.h"
+#include <memory>
 
 // @f4 0x142592060  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedString.h:78
 namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_BSModsManager {
@@ -6829,32 +6831,19 @@ void** std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_2(LinkedObjectD* self
 }
 
 // @f4 0x142598180  VC/functional:239
-namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_3 {
-// src: reasoned name: accessor returning the address of the member at offset 0x08.
-
-struct std__Func_impl {
-    void* m_vftable;  // 0x00
-    void* m_value;    // 0x08
-};
-
-void** std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_3(std__Func_impl* self) {
-    return &self->m_value;
+namespace BSPlatform {
+    class BSModsManager;
+    enum BNetResult : int;
+    class BSUserContent;
 }
-}   // namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_3
+template const void *std::_Func_impl<std::_Callable_obj<std::_Bind<1,void,std::_Pmf_wrap<void ( BSPlatform::BSModsManager::*)(enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSUserContent const &,enum BSPlatform::BNetResult *,BSPlatform::BSUserContent *),void,BSPlatform::BSModsManager,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSUserContent const &,enum BSPlatform::BNetResult *,BSPlatform::BSUserContent *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>,BSPlatform::BSModsManager * const,std::_Ph<1> &,std::_Ph<2> &,std::_Ph<3> &,enum BSPlatform::BNetResult *,BSPlatform::BSUserContent *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>,0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSUserContent const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSUserContent const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Get(void) const;
 
 // @f4 0x142598190  VC/functional:239
-namespace ns_std_Func_impl_Get_Pmf_wrap_BSModsManager {
-// src: reasoned name: accessor returning the address of the member at offset 0x08.
-
-struct std__Func_impl {
-    void* m_vftable;  // 0x00
-    void* m_value;    // 0x08
-};
-
-void** std_Func_impl_Get_Pmf_wrap_BSModsManager(std__Func_impl* self) {
-    return &self->m_value;
+namespace BSPlatform {
+    class BSModsManager;
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_impl_Get_Pmf_wrap_BSModsManager
+template const void *std::_Func_impl<std::_Callable_obj<std::_Bind<1,void,std::_Pmf_wrap<void ( BSPlatform::BSModsManager::*)(enum BSPlatform::BNetResult,unsigned __int64,enum BSPlatform::BNetResult *),void,BSPlatform::BSModsManager,enum BSPlatform::BNetResult,unsigned __int64,enum BSPlatform::BNetResult *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>,BSPlatform::BSModsManager * const,std::_Ph<1> &,std::_Ph<2> &,enum BSPlatform::BNetResult *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>,0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Get(void) const;
 
 // @f4 0x1425981a0  VC/functional:239
 // The callable node whose data pointer sits at offset 0x08.
@@ -6870,18 +6859,13 @@ void** std_Func_impl_Get_BSModsManager_3(FuncImplHolder* self)
 }
 
 // @f4 0x1425981b0  VC/functional:239
-namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_4 {
-// src: reasoned name: accessor returning the address of the member at offset 0x08.
-
-struct std__Func_impl {
-    void* m_vftable;  // 0x00
-    void* m_value;  // 0x08
-};
-
-void** std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_4(std__Func_impl* self) {
-    return &self->m_value;
+namespace BSPlatform {
+    class BSModsManager;
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_impl_Get_Callable_obj_Bind_1_BSModsManager_4
+template<class T0, int N1, template<class> class T2> class BSStringT;
+template<class T0> class DynamicMemoryManagementPol;
+template const void *std::_Func_impl<std::_Callable_obj<std::_Bind<1,void,std::_Pmf_wrap<void ( BSPlatform::BSModsManager::*)(enum BSPlatform::BNetResult,unsigned __int64,char const *,enum BSPlatform::BNetResult *,BSStringT<char,-1,DynamicMemoryManagementPol> *),void,BSPlatform::BSModsManager,enum BSPlatform::BNetResult,unsigned __int64,char const *,enum BSPlatform::BNetResult *,BSStringT<char,-1,DynamicMemoryManagementPol> *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>,BSPlatform::BSModsManager * const,std::_Ph<1> &,std::_Ph<2> &,std::_Ph<3> &,enum BSPlatform::BNetResult *,BSStringT<char,-1,DynamicMemoryManagementPol> *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>,0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Get(void) const;
 
 // @f4 0x1425981c0  VC/tuple:521
 void* std_tuple_Get_rest_BSStringT_char_1_BSModsManager(void* value)
@@ -9788,20 +9772,7 @@ void bnet_UniquePtr_bnet_UgcPagedContentListResult_reset(CallbackSlot* slot) {
 }
 
 // @f4 0x14259b040  VC/Memory:1584
-namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_reset {
-struct std_unique_ptr_unsigned_char_0 {
-    void* _Myptr;
-};
-
-extern "C" void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_reset(std_unique_ptr_unsigned_char_0* self, void* _Ptr)
-{
-    void* old = self->_Myptr;
-    if (_Ptr != old) {
-        operator delete[](old);
-        self->_Myptr = _Ptr;
-    }
-}
-}   // namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_reset
+template void std::unique_ptr<unsigned char [0],std::default_delete<unsigned char [0]> >::reset(unsigned char *);
 
 // @f4 0x14259b0a0  VC/Memory:1432
 struct Deletable

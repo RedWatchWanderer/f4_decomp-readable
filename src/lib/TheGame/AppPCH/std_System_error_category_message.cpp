@@ -1,5 +1,7 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <string>
+#include "NewOverloads.h"
 
 namespace std { __declspec(dllimport) const char* __cdecl _Winerror_map(int); }
 

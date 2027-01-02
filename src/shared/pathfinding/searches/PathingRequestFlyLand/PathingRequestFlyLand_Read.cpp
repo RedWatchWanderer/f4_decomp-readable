@@ -8,7 +8,7 @@
 #include "TESObjectREFR.h"
 
 
-template <uint32_t uiBits, uint32_t uiAgeBits>
+template <int uiBits, int uiAgeBits>
 class BSUntypedPointerHandle
 {
 public:

@@ -23,6 +23,7 @@
 #include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 #include "enums/DIALOGUE_TYPE.h"
 #include "NiPointer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140ca2d00  game/dialogue/MenuTopic.cpp:670
 namespace ns_MenuTopicManager_SetCanSkip {
@@ -149,8 +150,7 @@ class BSHandleRefObject : public NiRefObject {
 public:
     void IncRef() { IncRefCount(); }
     void DecRef() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(count & 0x3ff))
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -176,15 +176,15 @@ public:
       ptr->DecRef();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = ptr;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRef();
-      ptr = apObject;
-      if (pOld)
-        pOld->DecRef();
-    }
-    return *this;
+      if (ptr != apObject) {
+          T *pOld = ptr;
+          if (apObject)
+              apObject->IncRef();
+          ptr = apObject;
+          if (pOld)
+              pOld->DecRef();
+      }
+      return *this;
   }
   NiPointer& operator=(const NiPointer& other) {
     if (other.ptr != ptr) {
@@ -216,20 +216,25 @@ public:
 
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
-    const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  const unsigned int iBits = aHandle.value;
-  if (iBits) {
-    const unsigned int iIndex = iBits & 0x1fffff;
-    const unsigned int iAge = iBits & 0x3e00000;
-    BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.ptr);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
-      spSmartPointerOut = 0;
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.ptr != 0;
+    const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut)
+{
+    const unsigned int bits = aHandle.value;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.ptr);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != index)
+        {
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.ptr != 0;
 }
 
 template <class T> NiPointer<T>::NiPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &h) : ptr(0) {
@@ -542,15 +547,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -767,15 +770,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1289,7 +1290,6 @@ namespace ns_MenuTopicManager_FinishLoadGame {
 // src: PC_PDB_2019 0x140ca46e0 (function name, local name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, slots, bases, layouts)
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
@@ -1348,7 +1348,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -1373,32 +1373,6 @@ public:
     }
 };
 
-
-// src: PDB 1.10.155 (bases, slots 74 to 91, GetCurrentScene and SetCurrentScene in slots 92 and 93)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    virtual void unknown250();
-    virtual void unknown258();
-    virtual void unknown260();
-    virtual void unknown268();
-    virtual void unknown270();
-    virtual void unknown278();
-    virtual void unknown280();
-    virtual void unknown288();
-    virtual void unknown290();
-    virtual void unknown298();
-    virtual void unknown2a0();
-    virtual void unknown2a8();
-    virtual void unknown2b0();
-    virtual void unknown2b8();
-    virtual void unknown2c0();
-    virtual void unknown2c8();
-    virtual void unknown2d0();
-    virtual void unknown2d8();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-};
 
 // src: PDB 1.10.155 (base)
 class Actor : public TESObjectREFR

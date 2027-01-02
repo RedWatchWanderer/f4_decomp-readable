@@ -3,6 +3,7 @@
 #include <vector>
 #include "shared/CbBase.h"
 #include "enums/bnet_LoggerSeverity.h"
+#include "enums/bnet_Platform.h"
 
 // @f4 0x14262d400
 namespace bnet_std { struct void_t; }
@@ -51,7 +52,6 @@ template<class T, bool Copyable = true> struct Optional {
 
 using _impl::FixedString;
 using _impl::FixedVector;
-enum Platform { Android, XboxOne, PlayStation4, WINDOWS, IOS, LINUX, BNET, NINTENDONETWORK };
 class UgcEditInfo {
 public:
     FixedString<128> m_title;
@@ -86,7 +86,7 @@ public:
 }
 class JsonBuilder {
     FixedString<4096> m_json;
-    enum Mode { Object, Array };
+    enum Mode { EditingObject, EditingArray };
     struct LevelData { Mode mode; bool needSeparator; };
     FixedVector<LevelData, 6> m_editionStack;
 public:
@@ -173,9 +173,9 @@ public:
 
 inline const char *PlatformName(Platform platform) {
     switch (platform) {
-    case Android: return "ANDROID";
-    case XboxOne: return "XB1";
-    case PlayStation4: return "PS4";
+    case GOOGLEPLAY: return "ANDROID";
+    case XBOXLIVE: return "XB1";
+    case PLAYSTATIONNETWORK: return "PS4";
     case WINDOWS: return "WINDOWS";
     case IOS: return "iOS";
     case LINUX: return "LINUX";

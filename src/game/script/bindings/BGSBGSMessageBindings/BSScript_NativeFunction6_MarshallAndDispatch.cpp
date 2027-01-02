@@ -29,7 +29,7 @@ class IComplexType;
 class ObjectTypeInfo;
 class TypeInfo {
 public:
-    enum RawType { Integer = 3, Float = 4 };
+    enum RawType { INT = 3, FLOAT = 4 };
     RawType GetRawType() const;
 private:
     union { RawType rawType; IComplexType* complexType; };
@@ -41,7 +41,7 @@ public:
     const BSFixedString& AsStringReference() const;
     float AsFloat() const {
         float fResult;
-        if (VarType.GetRawType() == TypeInfo::Float)
+        if (VarType.GetRawType() == TypeInfo::FLOAT)
             fResult = floatValue;
         else
             fResult = 0.0f;
@@ -49,7 +49,7 @@ public:
     }
     int AsInt() const {
         int iResult;
-        if (VarType.GetRawType() == TypeInfo::Integer)
+        if (VarType.GetRawType() == TypeInfo::INT)
             iResult = static_cast<int>(uiValue);
         else
             iResult = 0;

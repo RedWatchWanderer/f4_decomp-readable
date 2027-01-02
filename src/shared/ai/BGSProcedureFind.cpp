@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureFind in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -9,7 +13,6 @@
 #include "NiPointer.h"
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/ContainerObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
@@ -44,6 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 #include "NewOverloads.h"
 
 // @f4 0x1406d1a50  bsmain/BSModelDB.h:365
@@ -257,6 +261,7 @@ extern "C" void BGSProcedureFind_InitActorAnimPose(BGSProcedureFind* self, layou
 
 // @f4 0x1406d2260  shared/ai/BGSProcedureFind.cpp:123
 namespace ns_BGSProcedureFind_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureFind; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -314,12 +319,20 @@ extern "C" uint64_t      autoRegBGSProcedureFind;
 extern "C" uint32_t      S32_BGSProcedureFind;
 extern "C" void          atexit_BGSProcedureFind_InitSDM_autoRegBGSProcedureFind();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -1075,8 +1088,8 @@ BSContainer::ForEachResult ContainerObjectLambda::BGSProcedureFind_lambda_c4051f
     if (apContObj)
     {
         BGSInventoryItem& rItem = ritem;
-        const unsigned int uiCount = apContObj->uiCount;
-        rItem.pObject = apContObj->pObject;
+        const unsigned int uiCount = apContObj->i_count;
+        rItem.pObject = apContObj->pObj;
         if (rItem.pStackData)
             rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
         eResult = arFunctor(ritem);
@@ -1309,6 +1322,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_c4051fff(TESContainer* array
 
 // @f4 0x1406d3550  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureFind {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 // src: RTTI (the vtables this constructor stores, from the shared symbol map)
 class BGSProcedureFind;
 
@@ -1636,18 +1650,8 @@ void* BGSProcedureFind::BGSProcedureFind_scalar_deleting_dtor(unsigned int flags
 }   // namespace ns_BGSProcedureFind_scalar_deleting_dtor
 
 // @f4 0x1406d3a90  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureFind_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureFind;
+template void BSTDerivedCreator<BGSProcedureFind, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406d3ab0  shared/ai/IPackageData.h:148
 namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataObjectList {

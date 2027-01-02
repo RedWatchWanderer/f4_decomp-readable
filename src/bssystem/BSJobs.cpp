@@ -884,7 +884,7 @@ void JobThread::RunJob() {
 namespace ns_BSJobs_lambda_5220284c_operator_call {
 namespace BSThread {
     enum StackSize {
-        kDefault = 0
+        INHERIT_MAIN = 0
     };
 }
 

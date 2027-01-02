@@ -50,7 +50,7 @@ class VertexBuffer : public Buffer {};
 
 class BSD3DResourceCreator {
 public:
-  enum ResourceType { Vertex };
+  enum ResourceType { VertexBuffer };
   struct BufferCreationRequest {
     BSGraphics::Buffer *pBufferToProcess;
     ResourceType TypeToCreate;
@@ -108,7 +108,7 @@ VertexBuffer *Renderer::CreateVertexBuffer(unsigned &auiDataSize, void *apData,
       memset(attributes, 0, attributeSize * 2);
     }
     BSD3DResourceCreator::BufferCreationRequest bufferCreationRequest;
-    bufferCreationRequest.TypeToCreate = BSD3DResourceCreator::Vertex;
+    bufferCreationRequest.TypeToCreate = BSD3DResourceCreator::VertexBuffer;
     bufferCreationRequest.DataSize = attributeSize;
     bufferCreationRequest.bBypassHeap = BSD3DResourceCreator_bCreateBypassHeap;
     VertexBuffer *result = static_cast<VertexBuffer *>(
@@ -130,7 +130,7 @@ VertexBuffer *Renderer::CreateVertexBuffer(unsigned &auiDataSize, void *apData,
     return &empty;
   }
   BSD3DResourceCreator::BufferCreationRequest bufferCreationRequest;
-  bufferCreationRequest.TypeToCreate = BSD3DResourceCreator::Vertex;
+  bufferCreationRequest.TypeToCreate = BSD3DResourceCreator::VertexBuffer;
   bufferCreationRequest.DataSize = auiDataSize;
   bufferCreationRequest.bBypassHeap = BSD3DResourceCreator_bCreateBypassHeap;
   VertexBuffer *result = static_cast<VertexBuffer *>(

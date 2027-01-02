@@ -9,15 +9,10 @@
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // @f4 0x140146630  shared/formcomponents/BGSPerkRankArray.cpp:250
 
-namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
-}
 
 // One perk of a form and its rank.
 struct PerkRankData {
@@ -122,8 +117,8 @@ void BGSPerkRankArray::InitComponent(TESForm* apOwner) {
         InitItemPerkRankDataVisitor visitor;
         visitor.pVtable = InitItemPerkRankDataVisitor_vftable;
         visitor.pOwner = apOwner;
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
-        for (uint32_t i = 0; i < uiPerkCount && eResult == BSContainer::FOR_EACH_CONTINUE; ++i) {
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (uint32_t i = 0; i < uiPerkCount && eResult == BSContainer::Continue; ++i) {
             eResult = visitor.pVtable[0](&visitor, &pPerksA[i]);
         }
 

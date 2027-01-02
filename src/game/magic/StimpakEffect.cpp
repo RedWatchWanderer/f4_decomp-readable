@@ -299,7 +299,7 @@ void ActorValue_ForEachActorValue_lambda_f5375c30(GroupUpdate* arFunctor, int32_
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_f958ac1b {
 // TESDataHandler::ForEachFormOfType<<lambda_f958ac1b9a50e8ca60b992ac0668e1d6> >
 // src: PC_PDB_2019 0x140c84b70
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 class ActorValueInfo
 {
@@ -341,7 +341,7 @@ struct Lambda
             if ((iType == 10 || pInfo->eAVType == iType) && !pInfo->IsFlag1())
                 rOuter.pThis->ValueModifierEffect::ModifyActorValue(rOuter.rpTarget, rOuter.rfValue, pInfo);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -370,7 +370,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const Lambda& arFunc
     FormArray& kArray = formArrays[aeType];
     for (TESForm** it = kArray.begin(), **last = kArray.end(); it != last; ++it)
     {
-        if (arFunc(*it) == BSContainer::kStop)
+        if (arFunc(*it) == BSContainer::Stop)
             break;
     }
 }

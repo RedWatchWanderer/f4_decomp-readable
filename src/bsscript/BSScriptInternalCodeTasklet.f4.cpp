@@ -514,7 +514,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -771,7 +771,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -1002,7 +1002,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -1507,7 +1507,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -1738,7 +1738,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -1969,7 +1969,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -2385,7 +2385,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -3036,7 +3036,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -3266,7 +3266,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -3679,7 +3679,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -5980,7 +5980,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {

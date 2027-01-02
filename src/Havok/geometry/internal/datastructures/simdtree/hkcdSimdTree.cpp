@@ -4100,33 +4100,8 @@ static_assert(sizeof(hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres) == 8,
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
 // @f4 0x141844c40  Havok/common/base/container/array/hkarray.inl:533
-namespace ns_hkArray_bool_hkContainerHeapAllocator_dtor {
-// src: PC_PDB_2019 0x141844c40
+template hkArray<bool, hkContainerHeapAllocator>::~hkArray();
 
-extern char hkContainerHeapAllocator_s_alloc[];
-
-
-class hkArray_bool {
-public:
-    bool* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArray_bool_hkContainerHeapAllocator_dtor(hkArray_bool* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        HeapAllocator* allocator = reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->Free(self->m_data,
-            (self->m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(bool)));
-        self->m_data = 0;
-        self->m_capacityAndFlags = 0x80000000;
-        return;
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArray_bool_hkContainerHeapAllocator_dtor
 
 // @f4 0x141844cb0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_int_64_hkContainerHeapAllocator_dtor {

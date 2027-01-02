@@ -39,6 +39,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTScrapHashMap.h"
+#include <functional>
 
 namespace BSScript { namespace Internal { struct SuspendedStack; } }
 
@@ -4229,19 +4230,12 @@ void std_Func_impl_Do_call_lambda_b16391e4(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_b16391e4
 
 // @f4 0x14276cd10  VC/functional:515
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_BSTSmartPointer();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_BSTSmartPointer()
-{
-    return _Impl == 0;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template bool std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x14276cd20  VC/xrefwrap:326
 // Returns the object it is given.

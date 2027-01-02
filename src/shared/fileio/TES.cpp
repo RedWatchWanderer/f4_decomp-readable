@@ -1482,7 +1482,7 @@ namespace ns_TES_GetCellPriority {
 enum IO_TASK_PRIORITY
 {
     IO_TASK_PRIORITY_VERY_HIGH = 1,
-    kDefaultCellPriority = 5
+    IO_TASK_PRIORITY_VERY_LOW = 5
 };
 
 class NiNode;
@@ -1547,7 +1547,7 @@ extern const IO_TASK_PRIORITY gridPrioityA[7];
 IO_TASK_PRIORITY TES::GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apPos)
 {
     const unsigned short kInteriorCell = 1;  // src: reasoned from the cell flags
-    IO_TASK_PRIORITY priority = kDefaultCellPriority;
+    IO_TASK_PRIORITY priority = IO_TASK_PRIORITY_VERY_LOW;
     if (apCell && (apPos || (pInteriorCell != nullptr) ==
                                 (static_cast<unsigned char>(apCell->sCellFlags) & kInteriorCell)))
     {
@@ -3825,7 +3825,7 @@ public:
 };
 
 // src: reasoned name for the task priority used when preloading cells
-enum IO_TASK_PRIORITY { kCellPreloadPriority = 5 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_VERY_LOW = 5 };
 
 // src: PC_PDB_2019 (member declaration)
 class ExteriorCellLoader {
@@ -3901,7 +3901,7 @@ void TES::PreloadWorld(TESWorldSpace* apWorld, int aiCellX, int aiCellY, bool ab
 
     if (abBufferSingleCell) {
         pExteriorCellLoader->QueueCellLoad(nullptr, apWorld, static_cast<short>(aiCellX),
-            static_cast<short>(aiCellY), true, kCellPreloadPriority, true);
+            static_cast<short>(aiCellY), true, IO_TASK_PRIORITY_VERY_LOW, true);
         return;
     }
 
@@ -3954,7 +3954,7 @@ void TES::PreloadWorld(TESWorldSpace* apWorld, int aiCellX, int aiCellY, bool ab
         for (short x = static_cast<short>(-radius); x <= radius; ++x) {
             for (short y = static_cast<short>(-radius); y <= radius; ++y) {
                 pExteriorCellLoader->QueueCellLoad(nullptr, apWorld, static_cast<short>(aiCellX + x),
-                    static_cast<short>(aiCellY + y), true, kCellPreloadPriority, false);
+                    static_cast<short>(aiCellY + y), true, IO_TASK_PRIORITY_VERY_LOW, false);
             }
         }
     }

@@ -619,7 +619,7 @@ struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree:
 
 class hknpDynamicCompoundShapeData : public hkReferencedObject {
 public:
-    hknpDynamicCompoundShapeTree m_tree;
+    hknpDynamicCompoundShapeTree m_aabbTree;
 };
 
 class hknpStaticCompoundShapeData : public hkReferencedObject {
@@ -1088,7 +1088,7 @@ struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree:
 
 class hknpDynamicCompoundShapeData : public hkReferencedObject {
 public:
-    hknpDynamicCompoundShapeTree m_tree;
+    hknpDynamicCompoundShapeTree m_aabbTree;
 };
 
 class hknpStaticCompoundShapeData : public hkReferencedObject {
@@ -1855,7 +1855,7 @@ struct hknpStaticCompoundShapeTree : hkcdStaticTree::Tree<hkcdStaticTree::Dynami
 class hknpStaticCompoundShapeData : public hkReferencedObject
 {
 public:
-    hknpStaticCompoundShapeTree uiUnknown10;  // meaning unknown
+    hknpStaticCompoundShapeTree m_aabbTree;
 };
 
 class hkRefCountedProperties;
@@ -1901,7 +1901,7 @@ struct hkFreeListArray
 
 struct hknpShapeSignals
 {
-    void* uiUnknown00;  // meaning unknown
+    void* m_shapeMutated;
     void* uiUnknown08;  // meaning unknown
 };
 
@@ -1940,7 +1940,7 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::calcAabbImpl<
     const hkLong instanceStride = 128;
 
     aabbOut.setEmpty();
-    const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->uiUnknown10;
+    const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->m_aabbTree;
     if (tree.uiUnknown00.getSize() != 0)
     {
         hkInplaceArray<NodeContext, 32> stack;

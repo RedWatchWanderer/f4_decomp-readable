@@ -56,7 +56,7 @@ class ActorValue
 public:
     enum AVType
     {
-        AVTYPE_CONDITION = 5
+        CONDITION = 5
     };
 
     static unsigned int GetAVTypeCount(AVType aeType);
@@ -232,7 +232,7 @@ template <class F> struct ActorValueOfTypeFunctor
 // src: PC_PDB_2019 (ActorValue::ForEachActorValue)
 template <class F> void ActorValue::ForEachActorValue(const F& arFunctor, AVType aeType)
 {
-    if (aeType == AVTYPE_CONDITION)
+    if (aeType == CONDITION)
     {
         for (ActorValueInfo* pInfo : BSTSingletonImplicit<ActorValue>::QInstance().ConditionActorValuesA)
         {
@@ -268,7 +268,7 @@ namespace
 void RedoUndoLimbCrippledEffects(Actor& arActor, bool abRedo)
 {
     BSScrapArray<float> fPreModifiedConditionValues;
-    fPreModifiedConditionValues.SetSize(ActorValue::GetAVTypeCount(ActorValue::AVTYPE_CONDITION));
+    fPreModifiedConditionValues.SetSize(ActorValue::GetAVTypeCount(ActorValue::CONDITION));
     uint32_t i = 0;
     for (ActorValueInfo* pInfo : BSTSingletonImplicit<ActorValue>::QInstance().ConditionActorValuesA)
     {
@@ -293,6 +293,6 @@ void RedoUndoLimbCrippledEffects(Actor& arActor, bool abRedo)
     }
     i = 0;
     RestoreConditionFunctor kRestore = { fPreModifiedConditionValues, i, arActor };
-    ActorValue::ForEachActorValue(kRestore, ActorValue::AVTYPE_CONDITION);
+    ActorValue::ForEachActorValue(kRestore, ActorValue::CONDITION);
 }
 }

@@ -7,11 +7,11 @@
 #include "types/MiddleLowProcessData.h"
 #include "types/HighProcessData.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140d81990  game/ai/Actor.cpp:12922
 class TESCustomPackageData;
 
-enum PTYPE { PTYPE_KEEP_AN_EYE_ON = 0x12 };
 
 class TESPackage {
 public:
@@ -147,8 +147,8 @@ void Actor::InitiateKeepAnEyeOnPackage(Actor* apActorToPursue, const IPackageDat
     AIProcess* pproc = pCurrentProcess;
     TESPackage* poriginalPackage = pproc ? pproc->CurrentPackage.pPackage : 0;
 
-    TESPackage* pPackage = TESPackage::CreatePackage(PTYPE_KEEP_AN_EYE_ON);
-    pPackage->SetPackType(PTYPE_KEEP_AN_EYE_ON);
+    TESPackage* pPackage = TESPackage::CreatePackage(PTYPE_CUSTOM);
+    pPackage->SetPackType(PTYPE_CUSTOM);
     pPackage->iPackFlags |= 6;
     if (poriginalPackage) {
         pPackage->pCombatStyle = poriginalPackage->pCombatStyle;

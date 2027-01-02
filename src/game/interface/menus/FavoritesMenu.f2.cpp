@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/FavoritesMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x14126f930  game/interface/menus/FavoritesMenu.cpp:113
 class BSFixedString {
@@ -48,7 +49,6 @@ const BSFixedString& QQuickkeyRight();
 namespace InterfaceStrings { const BSFixedString& QFavoritesMenu(); }
 namespace UIUtils { void PlayMenuSound(const char* sound); }
 
-enum UI_MESSAGE_TYPE { kShow = 1 };
 class BSUIMessageData {
 public:
     static void SendUIMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, unsigned data);
@@ -78,7 +78,7 @@ public:
     bool UseQuickkeyItem(int index);
 
 private:
-    enum FAVORITE_SLOT { kLeft = 2, kRight = 3, kUp = 8, kDown = 9, kInvalidSlot = 12 };
+    enum FAVORITE_SLOT { FS_LEFT_1 = 2, FS_RIGHT_1 = 3, FS_UP_1 = 8, FS_DOWN_1 = 9, FS_COUNT = 12 };
     FAVORITE_SLOT GetQuickkeyIndexFromString(const BSFixedString& userEvent);
 };
 
@@ -86,20 +86,20 @@ private:
 void FavoritesManager::HandleEvent(const ButtonEvent* apEvent)
 {
     if (apEvent->IsUp()) {
-        if (GetQuickkeyIndexFromString(apEvent->QUserEvent()) != kInvalidSlot) {
+        if (GetQuickkeyIndexFromString(apEvent->QUserEvent()) != FS_COUNT) {
             if (!UseQuickkeyItem(GetQuickkeyIndexFromString(apEvent->QUserEvent())))
                 UIUtils::PlayMenuSound("UIMenuCancel");
         } else {
-            FAVORITE_SLOT queuedQuickkey = kInvalidSlot;
+            FAVORITE_SLOT queuedQuickkey = FS_COUNT;
             if (apEvent->QUserEvent() == UserEvents::QQuickkeyUp())
-                queuedQuickkey = kUp;
+                queuedQuickkey = FS_UP_1;
             else if (apEvent->QUserEvent() == UserEvents::QQuickkeyDown())
-                queuedQuickkey = kDown;
+                queuedQuickkey = FS_DOWN_1;
             else if (apEvent->QUserEvent() == UserEvents::QQuickkeyLeft())
-                queuedQuickkey = kLeft;
+                queuedQuickkey = FS_LEFT_1;
             else if (apEvent->QUserEvent() == UserEvents::QQuickkeyRight())
-                queuedQuickkey = kRight;
-            BSUIMessageData::SendUIMessage(InterfaceStrings::QFavoritesMenu(), kShow, queuedQuickkey);
+                queuedQuickkey = FS_RIGHT_1;
+            BSUIMessageData::SendUIMessage(InterfaceStrings::QFavoritesMenu(), UIMT_SHOW, queuedQuickkey);
         }
     }
     apEvent->SetHandled();

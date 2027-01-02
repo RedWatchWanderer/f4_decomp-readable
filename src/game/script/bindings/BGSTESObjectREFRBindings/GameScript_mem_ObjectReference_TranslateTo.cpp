@@ -95,7 +95,7 @@ namespace TESObjectREFRTranslationEvent
 {
 enum REFR_TRANSLATION_EVENT_TYPE
 {
-    kFailed = 0
+    REFR_TRANSLATION_FAIL = 0
 };
 }
 
@@ -216,7 +216,7 @@ void mem_ObjectReference_TranslateTo(BSScript::IVirtualMachine* apVM, unsigned i
             BSScript::Internal::CachedErrorMessageImpl<const char*> message("Failed to setup moving reference because it has no parent cell or no 3D");
             apVM->PostErrorToLogger(message, auiStackID, 2);
         }
-        TESObjectREFR_Events::SendTranslationEvent(spself, TESObjectREFRTranslationEvent::kFailed);
+        TESObjectREFR_Events::SendTranslationEvent(spself, TESObjectREFRTranslationEvent::REFR_TRANSLATION_FAIL);
     }
     // Q14: Release the handle reference before the loaded scene object.
     spself.Release();

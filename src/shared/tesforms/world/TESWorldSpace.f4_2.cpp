@@ -26,6 +26,8 @@
 #include "NiPoint3.h"
 
 // @f4 0x1404902c0  shared/tesforms/world/TESWorldSpace.cpp:194
+class BaseFormComponent;
+class TESForm;
 namespace ns_TESWorldSpace_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -34,6 +36,13 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESForm();
     virtual ~TESForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
+    virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
     uint8_t pad08[0x12];
@@ -44,6 +53,12 @@ public:
 class TESFullName : public BaseFormComponent {
 public:
     virtual ~TESFullName();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
@@ -59,6 +74,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESTexture();
     virtual ~TESTexture();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     void* textureName;
 };
 // Gamebryo's heap.  src: PC_PDB_2019 (bound name)

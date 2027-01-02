@@ -42,6 +42,8 @@
 #include "layout/hknpBodyId.h"
 #include "layout/std_list_pair_double.h"
 #include "BSTArray.inl"
+#include <list>
+#include <map>
 
 // @f4 0x140256b70  shared/nvflex/CollisionGeometryCache.cpp:381
 namespace ns_NVFlex_CollisionGeometryCache_PushToDevice {
@@ -5162,92 +5164,16 @@ void* std_Tree_val_Right_pair(UnkObject* _Pnode) {
 }   // namespace ns_std_Tree_val_Right_pair
 
 // @f4 0x14025d3a0  VC/xtree:2133
-namespace ns_std_Tree_Rmost_Tmap_traits_char {
-struct Target
-{
-    uint8_t unk00[0x10];
-    uint8_t member; // 0x10
-};
-
-struct std__Tree
-{
-    uint8_t* std_Tree_Rmost_Tmap_traits_char() const;
-
-    Target* _Myhead; // 0x00
-};
-
-// The address of the target's member at 0x10.
-uint8_t* std__Tree::std_Tree_Rmost_Tmap_traits_char() const
-{
-    return &_Myhead->member;
-}
-}   // namespace ns_std_Tree_Rmost_Tmap_traits_char
+template std::_Tree_node<std::pair<char const * const,double>,void *> *&std::_Tree<std::_Tmap_traits<char const *,double,std::less<char const *>,std::allocator<std::pair<char const * const,double> >,0> >::_Rmost(void) const;
 
 // @f4 0x14025d3b0  VC/xtree:2133
-namespace ns_std_Tree_Rmost_long {
-struct Target
-{
-    uint8_t unk00[0x10];
-    uint8_t member; // 0x10
-};
-
-struct std__Tree
-{
-    uint8_t* std_Tree_Rmost_long() const;
-
-    Target* _Myhead; // 0x00
-};
-
-// The address of the target's member at 0x10.
-uint8_t* std__Tree::std_Tree_Rmost_long() const
-{
-    return &_Myhead->member;
-}
-}   // namespace ns_std_Tree_Rmost_long
+template std::_Tree_node<std::pair<char const * const,std::pair<long,double> >,void *> *&std::_Tree<std::_Tmap_traits<char const *,std::pair<long,double>,std::less<char const *>,std::allocator<std::pair<char const * const,std::pair<long,double> > >,0> >::_Rmost(void) const;
 
 // @f4 0x14025d3c0  VC/xtree:2138
-namespace ns_std_Tree_Root_Tmap_traits_char {
-struct Target
-{
-    uint8_t unk00[0x8];
-    uint8_t member; // 0x08
-};
-
-struct std__Tree
-{
-    uint8_t* std_Tree_Root_Tmap_traits_char() const;
-
-    Target* _Myhead; // 0x00
-};
-
-// The address of the target's member at 0x8.
-uint8_t* std__Tree::std_Tree_Root_Tmap_traits_char() const
-{
-    return &_Myhead->member;
-}
-}   // namespace ns_std_Tree_Root_Tmap_traits_char
+template std::_Tree_node<std::pair<char const * const,double>,void *> *&std::_Tree<std::_Tmap_traits<char const *,double,std::less<char const *>,std::allocator<std::pair<char const * const,double> >,0> >::_Root(void) const;
 
 // @f4 0x14025d3d0  VC/xtree:2138
-namespace ns_std_Tree_Root_long {
-struct Target
-{
-    uint8_t unk00[0x8];
-    uint8_t member; // 0x08
-};
-
-struct std__Tree
-{
-    uint8_t* std_Tree_Root_long() const;
-
-    Target* _Myhead; // 0x00
-};
-
-// The address of the target's member at 0x8.
-uint8_t* std__Tree::std_Tree_Root_long() const
-{
-    return &_Myhead->member;
-}
-}   // namespace ns_std_Tree_Root_long
+template std::_Tree_node<std::pair<char const * const,std::pair<long,double> >,void *> *&std::_Tree<std::_Tmap_traits<char const *,std::pair<long,double>,std::less<char const *>,std::allocator<std::pair<char const * const,std::pair<long,double> > >,0> >::_Root(void) const;
 
 // @f4 0x14025d3e0  VC/xtree:2143
 namespace ns_std_Tree_Rrotate_char_double {
@@ -5770,29 +5696,7 @@ void hknpCompoundShape::hknpCompoundShape_getAllInstanceIds(hkArray_hkHandle_sho
 }   // namespace ns_hknpCompoundShape_getAllInstanceIds
 
 // @f4 0x14025ddb0  VC/list:1291
-namespace ns_std_list_pop_back {
-struct std__List_node_std_pair_double_double_void_ptr {
-    std__List_node_std_pair_double_double_void_ptr* _Next;
-    std__List_node_std_pair_double_double_void_ptr* _Prev;
-};
-
-struct std_list_std_pair_double_double {
-    std__List_node_std_pair_double_double_void_ptr* _Myhead;
-    uint64_t _Mysize;
-};
-
-extern "C" void std_list_pop_back(std_list_std_pair_double_double* self)
-{
-    std__List_node_std_pair_double_double_void_ptr* sentinel = self->_Myhead;
-    std__List_node_std_pair_double_double_void_ptr* node = sentinel->_Prev;
-    if (node != sentinel) {
-        node->_Prev->_Next = node->_Next;
-        node->_Next->_Prev = node->_Prev;
-        operator delete(node);
-        --self->_Mysize;
-    }
-}
-}   // namespace ns_std_list_pop_back
+template void std::list<std::pair<double,double>,std::allocator<std::pair<double,double> > >::pop_back(void);
 
 // @f4 0x14025de40  VC/list:1036
 namespace ns_std_list_push_back {

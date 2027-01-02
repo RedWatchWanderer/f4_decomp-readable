@@ -9,6 +9,8 @@
 #include <new>
 #include <string.h>
 #include <stdlib.h>
+#include "enums/BSStorageDefs_ErrorCode.h"
+#include "enums/BSStorageDefs_SeekMode.h"
 
 class BSFixedStringCS {
 public:
@@ -37,10 +39,6 @@ inline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
     return BSFixedStringCS_QEmptyString_empty;
 }
 
-namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
-enum SeekMode { kStart, kCurrent, kEnd };
-}
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:
@@ -174,7 +172,7 @@ Result ReadInfo(const BSStorage& aSource, ArchiveInfo& arOutInfo)
             } else {
                 arOutInfo.Add(ArchiveInfo::FileInfo(relativeFilename, size));
                 if (size)
-                    continueReading = aSource.Seek(size, BSStorageDefs::kCurrent) ? CANT_READ : SUCCESS;
+                    continueReading = aSource.Seek(size, BSStorageDefs::CUR) ? CANT_READ : SUCCESS;
             }
         }
     }

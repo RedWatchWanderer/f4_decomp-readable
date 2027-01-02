@@ -34,6 +34,7 @@
 #include "enums/BSContainer.h"
 #include "enums/PROCESS_TYPE.h"
 #include "layout/CombatTarget.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141024ba0  game/ai/combat/CombatGroup.cpp:446
 namespace ns_CombatSearchLocation_GetModifiedScore {
@@ -65,8 +66,7 @@ float CombatSearchLocation::CombatSearchLocation_GetModifiedScore(void* arMember
         base = -1.0f;
     float d = BGSWorldLocation_GetDistanceSquared(arMemberWorldLoc, this);
     float m = fCombatSearchLocationScoreMaxRadius_uValue_str * fCombatSearchLocationScoreMaxRadius_uValue_str;
-    if (d >= m)
-        d = m;
+    d = BSMIN(d, m);
     return base - d / (fCombatSearchLocationScoreRadius_uValue_str * fCombatSearchLocationScoreRadius_uValue_str);
 }
 }   // namespace ns_CombatSearchLocation_GetModifiedScore

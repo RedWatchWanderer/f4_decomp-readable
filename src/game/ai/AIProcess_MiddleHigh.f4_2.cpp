@@ -387,7 +387,7 @@ public:
 
 enum PACKAGE_OBJECT_TYPE
 {
-    POT_NONE = 0
+    POTYPE_NONE = 0
 };
 
 struct ObjectstoAcquire
@@ -560,8 +560,8 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
                         if (!AsActor(spref)) {
                             if (robject.eType == ACQUIRE_TYPE_NOOWNED_CONTAINER) {
                                 robject.eType = ACQUIRE_TYPE_PICKPOCKET;
-                                PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
-                                if (!Actor_HasObjects(arResults.pActor, pLockpick, POT_NONE, 1, 0, eUseItem) && TESObjectREFR_GetLock(spref))
+                                PACKAGE_OBJECT_TYPE eUseItem = POTYPE_NONE;
+                                if (!Actor_HasObjects(arResults.pActor, pLockpick, POTYPE_NONE, 1, 0, eUseItem) && TESObjectREFR_GetLock(spref))
                                     bAdd = false;
                             } else {
                                 robject.eType = ACQUIRE_TYPE_STEALGROUND;
@@ -617,7 +617,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 
 enum PACKAGE_OBJECT_TYPE
 {
-    PACKAGE_OBJECT_WORN_ITEMS = 17
+    POTYPE_WEAR = 17
 };
 enum ACQUIRE_OBJECT_TYPE
 {

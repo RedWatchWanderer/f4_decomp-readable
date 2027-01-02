@@ -29,6 +29,7 @@
 #include "NiPoint2.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 // @f4 0x14083e400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATSCameraStates_lambda_3917b636_operator_call {
@@ -279,14 +280,9 @@ void VATSCamera::ModFuncEulerAngleSpring::Execute(StateOutput& arOutput, ModFunc
     arOutput.Rotation.ToEulerAnglesZYX(eulerRotation.components[2], eulerRotation.components[1], eulerRotation.components[0]);
     const float pi = 3.14159265358979323846f;
     const float negativePi = -pi;
-    const float fullTurn = 2.0f * pi;
     for (unsigned int axis = 0; axis < 3; ++axis) {
         float fangleDelta = arInput.position.components[axis] - eulerRotation.components[axis];
-        if (fangleDelta > pi) {
-            fangleDelta = fmodf(fangleDelta - negativePi, fullTurn) - pi;
-        } else if (!(fangleDelta >= negativePi)) {
-            fangleDelta = fmodf(fangleDelta - negativePi, fullTurn) + pi;
-        }
+        BSWrap(fangleDelta, negativePi, pi);
         arInput.position.components[axis] = fangleDelta;
     }
     arInput.Simulate(arInput.fTimeDelta, NiPoint3_ZERO);

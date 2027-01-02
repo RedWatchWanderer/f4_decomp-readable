@@ -32,6 +32,7 @@
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 #include "NewOverloads.h"
 
 // @f4 0x140842090  bsmain/BSQueuedResourceCollection.h:216
@@ -293,9 +294,7 @@ void AimModel::ApplyShotRecoil() {
   totalRecoilRad.x += impulse.x;
   totalRecoilRad.y += impulse.y;
   float limit = fAimModelRecoilMaxYawDeg_uValue_str * DEG_TO_RAD_AimModel;
-  totalRecoilRad.x = totalRecoilRad.x > limit   ? limit
-               : totalRecoilRad.x >= 0.0f ? totalRecoilRad.x
-                                    : 0.0f;
+  BSClamp(totalRecoilRad.x, 0.0f, limit);
   TargetRecoilRad = totalRecoilRad;
   float spread = AimModelData_fAimModelConeIncreasePerShot + fFireConeSize;
   fFireConeSize = spread > 1.0f ? 1.0f : spread;
@@ -389,7 +388,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
       fironSightsMultiplier = AimModelData_fAimModelConeIronSightsMultiplier;
       CameraState *state = BSTSingletonSDMBase_pinstanceS_PlayerCamera->state;
       if (state && state->id >= 8 && !(pPlayer->flags & 4))
-        fironSightsMultiplier = fironSightsMultiplier > fAimModelPlayer3rdSightsConeMultMin_uValue_str ? fironSightsMultiplier : fAimModelPlayer3rdSightsConeMultMin_uValue_str;
+        fironSightsMultiplier = BSMAX(fironSightsMultiplier, fAimModelPlayer3rdSightsConeMultMin_uValue_str);
     } else {
       fironSightsMultiplier = fAimModelAIIronSightsConeMult_uValue_str;
     }

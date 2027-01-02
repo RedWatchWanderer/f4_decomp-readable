@@ -705,14 +705,14 @@ struct BGSChargenUtils {
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t rTargetActor;  // 58
-    TESNPC* inner;  // 60
+    TESNPC* pTargetNPC;  // 60
 
     void BGSChargenUtils_GetBodyMorphRegionValue();
 };
 
 void BGSChargenUtils::BGSChargenUtils_GetBodyMorphRegionValue()
 {
-    inner->TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph();
+    pTargetNPC->TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph();
 }
 }   // namespace ns_BGSChargenUtils_GetBodyMorphRegionValue
 
@@ -2046,7 +2046,7 @@ struct NiPoint3 {
 extern NiPoint3 NiPoint3_ZERO;
 namespace BGSCharacterMorph {
 enum Axis {
-  Axis_PosX, Axis_PosY, Axis_PosZ, Axis_RotX, Axis_RotY, RotZ, Axis_ScaleX, Axis_ScaleY, Axis_ScaleZ
+  Axis_PosX, Axis_PosY, Axis_PosZ, Axis_RotX, Axis_RotY, Axis_RotZ, Axis_ScaleX, Axis_ScaleY, Axis_ScaleZ
 };
 struct Transform {
   NiPoint3 kPosition, kRotation, kScale;
@@ -2160,7 +2160,7 @@ void BGSChargenUtils::SetFacialBoneRegionValue(unsigned auiID, Axis aeAxis,
     case Axis_RotY:
       ktransform.kRotation.y = afValue;
       break;
-    case RotZ:
+    case Axis_RotZ:
       ktransform.kRotation.z = afValue;
       break;
     case Axis_ScaleX:

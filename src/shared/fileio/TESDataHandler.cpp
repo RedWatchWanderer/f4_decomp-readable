@@ -7324,12 +7324,12 @@ public:
     BSTFormArray unk40;
     uint64_t unk58;
     uint64_t pObjectList;
-    BSTFormArray formArrays[159];
+    BSTFormArray pFormArrayA[159];
 };
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
-    BSTFormArray& forms = formArrays[aeType];
+    BSTFormArray& forms = pFormArrayA[aeType];
     for (TESForm* pform : forms) {
         if (pform) {
             TESForm_InitItem(pform);
@@ -7401,12 +7401,12 @@ public:
     BSTFormArray unk40;
     uint64_t unk58;
     uint64_t pObjectList;
-    BSTFormArray formArrays[159];
+    BSTFormArray pFormArrayA[159];
 };
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
-    BSTFormArray& forms = formArrays[aeType];
+    BSTFormArray& forms = pFormArrayA[aeType];
     for (TESForm* pform : forms) {
         if (pform) {
             BGSScene_CopyInheritedPhasesAndActions(pform);
@@ -7523,12 +7523,12 @@ public:
     BSTFormArray unk40;
     uint64_t unk58;
     uint64_t pObjectList;
-    BSTFormArray formArrays[159];
+    BSTFormArray pFormArrayA[159];
 };
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
-    BSTFormArray& forms = formArrays[aeType];
+    BSTFormArray& forms = pFormArrayA[aeType];
     for (TESForm* pform : forms) {
         if (pform) {
             TESQuest_InitSearchTables(pform);
@@ -12637,11 +12637,7 @@ void BGSRelationship_ClearRelationshipMap()
 namespace ns_BSLensFlareSpriteRenderData_ClearTexture {
 extern "C" void BSResource_RHandleType_operator_assign_TESDataHandler(void* self, uint32_t value);
 
-struct NiTexture {
-    virtual void unused0();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct NiTexture : public NiRefObject {};
 
 struct BSLensFlareSpriteRenderData {
     uint64_t unk00;
@@ -12653,18 +12649,12 @@ struct BSLensFlareSpriteRenderData {
     uint64_t unk30;
     uint64_t TextureName;
     uint64_t hTexture;
-    NiTexture* spLoadedTexture;
+    NiPointer<NiTexture> spLoadedTexture;
 };
 
 extern "C" void BSLensFlareSpriteRenderData_ClearTexture(BSLensFlareSpriteRenderData* self)
 {
-    NiTexture* ptr = self->spLoadedTexture;
-    if (ptr != nullptr) {
-        self->spLoadedTexture = nullptr;
-        if (_InterlockedDecrement(&ptr->m_uiRefCount) == 0) {
-            ptr->DeleteThis();
-        }
-    }
+    self->spLoadedTexture = nullptr;
     BSResource_RHandleType_operator_assign_TESDataHandler(&self->hTexture, 0);
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_ClearTexture

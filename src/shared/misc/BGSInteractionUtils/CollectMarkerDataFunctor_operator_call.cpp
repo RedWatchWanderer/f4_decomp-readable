@@ -173,7 +173,7 @@ namespace BGSAnimationSubGraphDataSingleton
 {
 enum Role
 {
-    FurnitureRole = 2
+    SGR_FURNITURE = 2
 };
 }
 // The fourth lane of each rotation column is zero.
@@ -1108,7 +1108,7 @@ BSContainer::ForEachResult CollectMarkerDataFunctor::operator()(unsigned int aiI
     if (bQueryMarker)
     {
         InteractionUtils::CollectInteractionData(rInteractingRace, InteractingSex, bQueryFirst,
-                                                 BGSAnimationSubGraphDataSingleton::FurnitureRole, uiMode,
+                                                 BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, uiMode,
                                                  &rInteractingRef, rInteractionRef, &filter, markerData);
     }
 

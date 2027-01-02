@@ -3384,25 +3384,10 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_28(CountedCell25a4* se
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_28
 
 // @f4 0x1425a5e20  VC/utility:270
-namespace ns_std_make_pair_BSPlatform_BNetResult_char_29 {
-// std_make_pair_BSPlatform_BNetResult_char_29: fills an (ID, pointer) pair and returns it.
-
-struct std_pair_BSPlatform_BNetResult_char_ptr
-{
-    std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_29(const unsigned int& a_id, void* a_pointer);
-
-    unsigned int first;
-    void* second;
-};
-
-std_pair_BSPlatform_BNetResult_char_ptr* std_pair_BSPlatform_BNetResult_char_ptr::std_make_pair_BSPlatform_BNetResult_char_29(const unsigned int& _Val1, void* _Val2)
-{
-    unsigned int id = _Val1;
-    second = _Val2;
-    this->first = id;
-    return this;
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_29
+template std::pair<enum BSPlatform::BNetResult,char const *> std::make_pair<enum BSPlatform::BNetResult,char const (&)[29]>(BSPlatform::BNetResult &&, const char (&)[29]);
 
 // @f4 0x1425a5e30  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_30 {

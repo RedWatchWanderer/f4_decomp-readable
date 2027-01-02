@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureWander in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -7,7 +11,6 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "shared/BGSTypedItem.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/Collector.h"
 #include "shared/EntryManager.h"
 #include "shared/HandleEntry.h"
@@ -21,7 +24,6 @@
 #include "BSFixedString.h"
 #include "shared/IAIWorldLocation.h"
 #include "TESForm.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IBSTCreator.h"
 #include "Actor.h"
 #include "shared/Form.h"
@@ -33,8 +35,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 #include "types/BSPathingGoal.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NewOverloads.h"
 
@@ -427,6 +431,7 @@ void Procedure::BGSProcedureWander_InitExecState(BGSProcessContext& arContext)
 
 // @f4 0x140714f60  shared/ai/BGSProcedureWander.cpp:82
 namespace ns_BGSProcedureWander_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureWander; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -484,12 +489,20 @@ extern "C" uint64_t      autoRegBGSProcedureWander;
 extern "C" uint32_t      S14_BGSProcedureWander;
 extern "C" void          atexit_BGSProcedureWander_InitSDM_autoRegBGSProcedureWander();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -746,6 +759,13 @@ void BGSProcedureWanderExecState::BGSProcedureWanderExecState_Init(IAIWorldLocat
 
 // @f4 0x140715310  shared/ai/BGSProcedureWander.cpp:450
 namespace ns_BGSProcedureWanderExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -918,6 +938,13 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
 
 // @f4 0x140715460  shared/ai/BGSProcedureWander.cpp:470
 namespace ns_BGSProcedureWanderExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -1556,20 +1583,17 @@ uint32_t BGSProcedureWander_lambda_55b30771_operator_call(Functor* self, Form** 
 }   // namespace ns_BGSProcedureWander_lambda_55b30771_operator_call
 
 // @f4 0x140716590  bssystem/BSTSmartPointer.h:224
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
 	RefCounted* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -1975,18 +1999,8 @@ void* BGSProcedureWanderExecState_scalar_deleting_dtor(BGSProcedureWanderExecSta
 }   // namespace ns_BGSProcedureWanderExecState_scalar_deleting_dtor
 
 // @f4 0x140716b20  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureWander_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureWander;
+template void BSTDerivedCreator<BGSProcedureWander, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x140716b40  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes {

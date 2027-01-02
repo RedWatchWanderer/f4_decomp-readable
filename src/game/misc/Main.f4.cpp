@@ -41,6 +41,7 @@
 #include "types/PlayerRegionState.h"
 #include "types/ShadowSceneNode.h"
 #include "types/HUDSubtitleDisplayEvent.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140d36e50  game/misc/Main.cpp:10141
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1111,8 +1112,8 @@ public:
             m_pObject->Release();
     }
     void Set(T *value) {
-        T *old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            T *old = m_pObject;
             if (value)
                 _InterlockedIncrement(&value->refCount);
             m_pObject = value;
@@ -1172,19 +1173,25 @@ bool QActorInPowerArmor(const Actor &arActor);
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle, NiPointer<T> &out) {
-        if (handle.value) {
-            unsigned index = handle.value & 0x1fffff;
-            unsigned age = handle.value & 0x3e00000;
-            HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-            out.Set(static_cast<T *>(entry.object));
-            if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-                (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
-                out.Set(0);
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle, NiPointer<T> &out)
+    {
+        const unsigned int bits = handle.value;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            out.Set(static_cast<T*>(entry.object));
+            if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->refCount) >> 11) != index)
+            {
                 handle.value = 0;
+                out.Set(0);
             }
-        } else
+        }
+        else
+        {
             out.Set(0);
+        }
         return out.m_pObject != 0;
     }
 };
@@ -1902,7 +1909,6 @@ extern Main* appMain;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern unsigned int uESMPageCacheMaxPageCount_uValue_str;
 extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern MovementNavmeshBoundsManager* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
 extern NiNode* BSParticleSystemManager_spInstance;
@@ -2001,10 +2007,7 @@ void Main::PerformGameReset()
 		BreakableFXManager::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->ClearData();
 		EffectSettingCollection::Reset();
-		if (BSTSingletonSDMBase_pinstanceS_GameVM) {
-			BSTSingletonSDMBase_pinstanceS_GameVM->~GameVM();
-			BSTSingletonSDMBase_pinstanceS_GameVM = 0;
-		}
+		BSTSingletonSDM<GameVM, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseAllTES(true);
 		BSSystemFileStreamer::UncacheAll(true);
 		TESPageCache* pCache = appMain->pPageCache;
@@ -2015,14 +2018,8 @@ void Main::PerformGameReset()
 		if (uESMPageCacheMaxPageCount_uValue_str != 0) {
 			appMain->pPageCache = new TESPageCache(uESMPageCacheMaxPageCount_uValue_str);
 		}
-		if (BSTSingletonSDMBase_pinstanceS_DynamicNavmesh) {
-			BSTSingletonSDMBase_pinstanceS_DynamicNavmesh->~DynamicNavmesh();
-			BSTSingletonSDMBase_pinstanceS_DynamicNavmesh = 0;
-		}
-		if (BSTSingletonSDMBase_pinstanceS_Calendar) {
-			BSTSingletonSDMBase_pinstanceS_Calendar->~Calendar();
-			BSTSingletonSDMBase_pinstanceS_Calendar = 0;
-		}
+		BSTSingletonSDM<DynamicNavmesh, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+		BSTSingletonSDM<Calendar, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESWaterSystem->DisableWaterSystem(true, true);
 		BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager->RemoveAllPendingOperations();
 		BSParticleSystemManager_spInstance->DetachAllChildren();

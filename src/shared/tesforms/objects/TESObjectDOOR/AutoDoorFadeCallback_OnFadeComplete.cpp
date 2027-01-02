@@ -54,18 +54,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
+        if (pObject != apObject) {
             T* pOld = pObject;
+            if (apObject)
+                apObject->IncRefCount();
             pObject = apObject;
             if (pOld)
-            {
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

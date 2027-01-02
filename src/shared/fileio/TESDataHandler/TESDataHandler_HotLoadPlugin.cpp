@@ -28,6 +28,7 @@
 #include "shared/ArrayEqualFunctor.h"
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryManagerTreeForm.h"
+#include "shared/bscoremath.h"
 
 inline int BSstrcpy(char* apDest, size_t auiSize, const char* apSrc)
 {
@@ -44,12 +45,6 @@ inline int BSstricmp(const char* apStr1, const char* apStr2)
     return _stricmp(apStr1, apStr2);
 }
 
-template <class T>
-inline T BSMIN(T a, T b)
-{
-    return a < b ? a : b;
-}
-
 class GridCellArray;
 class NiAVObject;
 class NiNode;
@@ -61,15 +56,6 @@ class PeriodicUpdateTimer;
 class PlayerCharacter;
 class QueuedPromoteQuestTask;
 
-enum IO_TASK_PRIORITY : int
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5
-};
 
 namespace BSContainer
 {
@@ -1237,7 +1223,7 @@ static_assert(offsetof(ProcessLists, HighActorHandleArray) == 0x40, "ProcessList
 class NiFile
 {
 public:
-    enum OpenMode { Read = 0 };
+    enum OpenMode { READ_ONLY = 0 };
 };
 
 struct FORM
@@ -1763,7 +1749,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
         SetSaveLoad(true);
         if (pFile->IsCompiledFile())
         {
-            pFile->OpenTES(NiFile::Read, false);
+            pFile->OpenTES(NiFile::READ_ONLY, false);
             allFormsIter = TESForm_pAllForms->Begin();
             allFormsEnd = TESForm_pAllForms->End();
             pForm = 0;
@@ -1820,7 +1806,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
                 TESForm_pAllForms->GetAt(pluginFormsIter, pForm);
                 if (TESFile* pmaster = static_cast<TESFormHelper*>(pForm)->TESForm_GetOwnerMaster())
                 {
-                    pmaster->OpenTES(NiFile::Read, false);
+                    pmaster->OpenTES(NiFile::READ_ONLY, false);
                     if (pmaster->FindForm(pForm))
                         ConstructObject(pmaster, false, pForm, false);
                 }
@@ -1845,7 +1831,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
     }
     else
     {
-        pFile = new TESFile(sLocalMasterPath_uValue_str, szFileName, 0, NiFile::Read, 0);
+        pFile = new TESFile(sLocalMasterPath_uValue_str, szFileName, 0, NiFile::READ_ONLY, 0);
         if (!GetFileList()->IsInList(pFile))
             GetFileList()->AddTail(pFile);
         bNeedsCompile = true;
@@ -1855,7 +1841,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
     {
         if (bNeedsCompile)
         {
-            pFile->OpenTES(NiFile::Read, false);
+            pFile->OpenTES(NiFile::READ_ONLY, false);
             AddCompiledFile(pFile);
             pFile->GenIndexTable(&listFiles, true);
             pFile->SetChecked(true);

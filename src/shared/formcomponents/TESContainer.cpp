@@ -724,7 +724,7 @@ bool TESContainer_ContainerCanHoldType(int32_t aType)
 // @f4 0x14014f2a0  shared/formcomponents/TESContainer.cpp:1266
 namespace ns_TESContainer_ContainerCanHoldForm {
 class TESFileArray;
-enum ENUM_FORM_ID { kLIGH = 34, kPROJ = 51 };
+enum ENUM_FORM_ID { LIGH_ID = 34, PROJ_ID = 51 };
 class TESObjectREFR;
 class TESForm : public BaseFormComponent {
     TESFileContainer SourceFiles;
@@ -821,9 +821,9 @@ bool TESContainer::ContainerCanHoldForm(const TESForm* apForm)
     if (apForm) {
         if (const TESObjectREFR* pref = apForm->AsReference())
             canHold = ContainerCanHoldForm(pref->data.pObjectReference);
-        else if (apForm->GetFormType() == kLIGH)
+        else if (apForm->GetFormType() == LIGH_ID)
             canHold = (static_cast<const TESObjectLIGH*>(apForm)->data.flags & OBJ_LIGH::kCanCarry) != 0;
-        else if (apForm->GetFormType() == kPROJ)
+        else if (apForm->GetFormType() == PROJ_ID)
             canHold = (static_cast<const BGSProjectile*>(apForm)->Data.flags & BGSProjectileData::kCanBePickedUp) != 0;
         else
             canHold = ContainerCanHoldType(apForm->GetFormType());

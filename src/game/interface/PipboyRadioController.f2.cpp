@@ -3,6 +3,7 @@
 #include <float.h>
 #include "BSFixedString.h"
 #include "types/PipboyRadioController.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140c3f2c0  game/interface/PipboyRadioController.cpp:33
 
@@ -60,10 +61,7 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
     float minFreq = BGSAudio_QPipboyRadioMinFrequency();
 
     float target = afStation;
-    if (target > maxFreq)
-        target = maxFreq;
-    else if (target < minFreq)
-        target = minFreq;
+    BSClamp(target, minFreq, maxFreq);
 
     if (fprevFreq != target)
     {

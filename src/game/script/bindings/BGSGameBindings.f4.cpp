@@ -4176,7 +4176,7 @@ namespace GameScript
         virtual ~DelayFunctor();
         virtual void Run() = 0;
         virtual bool IsLatent() const = 0;
-        virtual bool NeedsSave() const { return false; }
+        virtual bool NeedsSave() const;
         virtual bool Save(class BSStorage& a_storage) const = 0;
         virtual bool Load(const class BSStorage& a_storage, unsigned int a_version, bool& a_done) = 0;
         virtual unsigned int GetFunctorTypeID() const = 0;
@@ -4298,7 +4298,7 @@ namespace GameScript
         virtual ~DelayFunctor();
         virtual void Run() = 0;
         virtual bool IsLatent() const = 0;
-        virtual bool NeedsSave() const { return false; }
+        virtual bool NeedsSave() const;
         virtual bool Save(class BSStorage& a_storage) const = 0;
         virtual bool Load(const class BSStorage& a_storage, unsigned int a_uiVersion, bool& a_abDone) = 0;
         virtual bool EditsSavedGames() const = 0;

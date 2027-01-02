@@ -1,3 +1,5 @@
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -14,6 +16,7 @@
 #include "shared/BSIntToType.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "BSTArray.inl"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 

@@ -63,6 +63,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTHashMap.h"
+#include "types/BSMultiBound.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1627,8 +1628,7 @@ public:
   long refCount;
   void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
   __forceinline void DecRefCount() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -1660,14 +1660,14 @@ public:
     return *this;
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
   __forceinline ~NiPointer() throw() {
     if (ptr)
@@ -1803,43 +1803,49 @@ public:
   // Clear a stale handle when resolving a mutable reference.
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.bits;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
-              index) {
-        aHandle.bits = 0;
-        spSmartPointerOut.Set(0);
+                    NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.bits;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.ptr->refCount) >> 11) != index)
+          {
+              aHandle.bits = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.ptr != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.ptr != 0;
   }
 
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-      NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.bits;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(entry.object);
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
-              index) {
-        spSmartPointerOut.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+        NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.bits;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(entry.object);
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.ptr->refCount) >> 11) != index)
+          {
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.ptr != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.ptr != 0;
   }
 };
 
@@ -4172,8 +4178,8 @@ struct BSAnimationGraphEventQueueEntry {
 namespace BSContainer {
     // src: reasoned iteration results
     enum ForEachResult {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -4184,12 +4190,12 @@ namespace {
 
         BSContainer::ForEachResult operator()(BShkbAnimationGraph& graph)
         {
-            BSContainer::ForEachResult result = BSContainer::kContinue;
+            BSContainer::ForEachResult result = BSContainer::Continue;
             ProjectDBData* state = graph.pProjectDBData;
             const bool hasUserControlledClip = state && state->bHasUserControlledClipGenerators;
             if (hasUserControlledClip) {
                 found = hasUserControlledClip;
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
             }
             return result;
         }
@@ -4203,7 +4209,7 @@ namespace AnimationSystemUtils {
 
         BSContainer::ForEachResult operator()(BShkbAnimationGraph* const& graph) const
         {
-            BSContainer::ForEachResult result = BSContainer::kContinue;
+            BSContainer::ForEachResult result = BSContainer::Continue;
             if (graph && *BShkbAnimationGraph_GetGraphTypeImpl(graph) == BShkbAnimationGraph_GraphTypeName) {
                 result = rFunctor(*graph);
             }
@@ -4258,9 +4264,9 @@ void BSAnimationGraphManager::ForEachAnimationGraph(
     {
         BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
 
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (uint32_t uigraph = 0; uigraph < spGraphA.size; ++uigraph) {
-            if (result != BSContainer::kContinue) {
+            if (result != BSContainer::Continue) {
                 break;
             }
 
@@ -5297,56 +5303,12 @@ uint64_t QueuedNodeAttaches_dtor(uint64_t self)
 }   // namespace ns_QueuedNodeAttaches_dtor
 
 // @f4 0x1403e77a0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSMultiBound>& NiPointer<BSMultiBound>::operator=(const NiPointer<BSMultiBound>&);
+
 
 // @f4 0x1403e77e0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSMultiBoundNode>& NiPointer<BSMultiBoundNode>::operator=(BSMultiBoundNode*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1403e79f0  shared/animation/animationsystemutils_visitor.h:28
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledClipGenerator {

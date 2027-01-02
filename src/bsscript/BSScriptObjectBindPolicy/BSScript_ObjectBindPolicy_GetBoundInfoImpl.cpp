@@ -17,12 +17,8 @@
 #include "BSTEventSink.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/MEM_CONTEXT.h"
 
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator used here)
-enum MEM_CONTEXT
-{
-    MC_VM_BIND = 0x16
-};
 
 // the thread-local current memory context
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -115,8 +111,8 @@ namespace BSScript
     public:
         enum DiffType
         {
-            DT_NONE = 0,
-            DT_FULL = 3
+            DIFF_ADD = 0,
+            DIFF_DELETE = 3
         };
 
         ~BoundScript() { ClearProperties(); }
@@ -689,7 +685,7 @@ namespace BSScript
         IObjectHandlePolicy& rkHandlePolicy = pVM->GetObjectHandlePolicy(); // Q14: the handle policy read once
         if (auiCObjHandle != rkHandlePolicy.EmptyHandle())
         {
-            AutoMemContext kMemContext(MC_VM_BIND, true, 0, 0);
+            AutoMemContext kMemContext(MC_VM_BINDING, true, 0, 0);
             unsigned __int64 uiParentHandle = rkHandlePolicy.GetParentHandle(auiCObjHandle); // Q14: the parent handle read once
 
             BSAutoLock<BSSpinLock> kLock(kAttachedScriptsLock);
@@ -718,7 +714,7 @@ namespace BSScript
                 if (kchildScripts.GetAt(pcurScript->QType(), spchildScript) && spchildScript)
                 {
                     BoundScript::DiffType eDiffType = spchildScript->QDiffType();
-                    if (eDiffType != BoundScript::DT_FULL && eDiffType != BoundScript::DT_NONE)
+                    if (eDiffType != BoundScript::DIFF_DELETE && eDiffType != BoundScript::DIFF_ADD)
                         kmergedScripts.SetAt(pcurScript->QType(), MergedBoundScript(spchildScript, pcurScript));
                 }
                 else

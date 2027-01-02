@@ -9,8 +9,8 @@
 #include "types/ExtraDataList.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/BSResource_ErrorCode.h"
 
-enum IO_TASK_PRIORITY {};
 class QueuedFile {
   public:
     virtual ~QueuedFile();
@@ -55,7 +55,6 @@ class TESObjectCELL : public TESForm {
 };
 
 namespace BSResource {
-enum ErrorCode { Success, NotExist, Busy = 6, Unsupported = 8 };
 struct FileID {
     unsigned uiFile, uiExt;
     FileID(unsigned, unsigned);
@@ -108,11 +107,11 @@ template <class T, class DB> class RHandleType {
         return state == 0 || state == 0x50000000;
     }
     ErrorCode status() const {
-        ErrorCode result = NotExist;
+        ErrorCode result = EC_NOT_EXIST;
         if (pEntry) {
             unsigned state = pEntry->state();
             if (state != 0x50000000)
-                result = state == 0x30000000 || state == 0x40000000 ? Success : Busy;
+                result = state == 0x30000000 || state == 0x40000000 ? EC_NONE : EC_BUSY;
         }
         return result;
     }
@@ -210,7 +209,7 @@ extern CDX *BSTSingletonSDMBase_pinstanceS_CDX;
 
 static __forceinline BSResource::ErrorCode request(Handle &arHandle, const BSResource::ID &id) {
     using namespace BSResource;
-    ErrorCode result = Unsupported;
+    ErrorCode result = EC_UNSUPPORTED;
     CellEntry *entry = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_Data(Database::Get()->cache, id, BSResource_REntryCache_NoOpFunctor_Data);
     if (entry) {
         if (arHandle.pEntry == entry)
@@ -226,9 +225,9 @@ BSResource::ErrorCode UpdateRequest(Handle &arHandle, NiPointer<QueuedFile> &ars
                                     const TESObjectCELL *apCell, IO_TASK_PRIORITY aePriority) {
     using namespace BSResource;
     ErrorCode result = arHandle.status();
-    if (result == Success) {
+    if (result == EC_NONE) {
         arspTask = nullptr;
-    } else if (result == NotExist) {
+    } else if (result == EC_NOT_EXIST) {
         CDXInfoKey cellKey(apCell);
         const uint64_t bits = cellKey.HighBits;
         ExtraCombinedRefs *refs;
@@ -241,7 +240,7 @@ BSResource::ErrorCode UpdateRequest(Handle &arHandle, NiPointer<QueuedFile> &ars
         if (refs) {
             ID id(unsigned(bits) & ~0x7fU, unsigned(bits >> 32));
             result = request(arHandle, id);
-            if (result == NotExist) {
+            if (result == EC_NOT_EXIST) {
                 arspTask = new LoadTask(Handle(arHandle), apCell->GetFormID(), refs, aePriority);
                 QueuedFile *task = arspTask;
                 if (!BSTSingletonSDMBase_pinstanceS_CDX->BatchRequest(cellKey, aePriority, static_cast<LoadTask *>(task))) {
@@ -254,9 +253,9 @@ BSResource::ErrorCode UpdateRequest(Handle &arHandle, NiPointer<QueuedFile> &ars
                     arHandle = 0;
                     arspTask = nullptr;
                 } else {
-                    result = Busy;
+                    result = EC_BUSY;
                 }
-            } else if (result == Success) {
+            } else if (result == EC_NONE) {
                 arspTask = nullptr;
             }
         } else {

@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/PlayerCamera.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14083e560  game/ai/camera/VATSCameraStates.cpp:106
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -156,7 +157,7 @@ void ModFuncLookAtRefr::Execute(StateOutput &arOutput, Data &arInput) {
                                        -MovementUtils::ComputePitchFromVector(targetDir), 0.0f);
   float ffov = atanf(extent * 0.5f / distance) * RAD_TO_DEG_VATSCameraStates * 2.0f;
   const float aspect = float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight);
-  ffov *= aspect > 1.0f ? aspect : 1.0f;
+  ffov *= BSMAX(aspect, 1.0f);
   if (ffov > fDefaultFOV_uValue_str)
     ffov = fDefaultFOV_uValue_str;
   else if (ffov < fVATSTargetSelectMinFOVDegrees_uValue_str)

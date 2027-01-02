@@ -3921,7 +3921,7 @@ public:
 class BSShaderProperty {
 public:
     enum TextureTypeEnum {
-        kTextureType_Diffuse = 0
+        TEXTYPE_DIFFUSE = 0
     };
 };
 
@@ -5270,15 +5270,10 @@ void BSGrassShaderProperty::SetTextureFile()
 
 // @f4 0x1427ca230  bsshader/shaders/BSLightingShaderProperty.h:330
 namespace ns_BSLightingShaderProperty_SetTextureSet {
-class BSTextureSet {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();  // slot 1
-    volatile long m_uiRefCount;     // 08
-};
+class BSTextureSet : public NiRefObject {};
 struct Data {
     char pad00[0x78];
-    BSTextureSet* object;  // 78
+    NiPointer<BSTextureSet> object;  // 78
 };
 struct BSLightingShaderProperty {
     char pad00[0x58];
@@ -5290,16 +5285,7 @@ struct BSLightingShaderProperty {
 void BSLightingShaderProperty::SetTextureSet(BSTextureSet* apTextureSet)
 {
     Data* data = pMaterial;
-    BSTextureSet* old = data->object;
-    if (old != apTextureSet) {
-        if (apTextureSet) {
-            _InterlockedIncrement(&apTextureSet->m_uiRefCount);
-        }
-        data->object = apTextureSet;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
-            old->DeleteThis();
-        }
-    }
+    data->object = apTextureSet;
 }
 }   // namespace ns_BSLightingShaderProperty_SetTextureSet
 

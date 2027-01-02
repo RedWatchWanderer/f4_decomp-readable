@@ -19,6 +19,7 @@
 #include "types/BSTGlobalEvent.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x141b1afc0  bscore/bscore.cpp:19
 extern unsigned char bCoreInitialized;
@@ -42,20 +43,16 @@ void BSCore_InitSDM()
 namespace ns_BSCore_KillSDM {
 class BSTGlobalEvent {
 public:
-    virtual void Slot00(unsigned int flags);
+    virtual ~BSTGlobalEvent();
 };
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern bool bCoreInitialized;
 
 // src: reasoned; destroys the global heap (slot 0 with 0) and clears it, once it was created. Name unknown.
 void BSCore_KillSDM()
 {
     if (bCoreInitialized) {
-        if (BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) {
-            BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->Slot00(0);
-            BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer = 0;
-        }
+        BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer>::KillSDM();
         bCoreInitialized = false;
     }
 }

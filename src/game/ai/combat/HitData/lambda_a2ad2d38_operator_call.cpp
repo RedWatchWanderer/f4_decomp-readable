@@ -3,6 +3,9 @@
 #include "BSTArray_inst.h"
 #include "ActorValue.h"
 #include "BSTSingletonImplicit.h"
+#include "enums/EffectArchetypes_ArchetypeID.h"
+#include "enums/MagicSystem_CastingType.h"
+#include "enums/MagicSystem_Delivery.h"
 
 class ActorValueInfo;
 class EffectItem;
@@ -16,28 +19,6 @@ namespace BSContainer
     };
 }
 
-namespace MagicSystem
-{
-    enum CastingType
-    {
-        kConstantEffect = 0,
-        kFireAndForget = 1
-    };
-
-    enum Delivery
-    {
-        kSelf = 0,
-        kTouch = 1
-    };
-}
-
-namespace EffectArchetypes
-{
-    enum ArchetypeID
-    {
-        kValueModifier = 0
-    };
-}
 
 template <>
 class BSTArray<EffectItem*, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -168,7 +149,7 @@ struct AddEffectMagnitude
 
     BSContainer::ForEachResult operator()(EffectItem* pEffect) const
     {
-        if (pEffect && pEffect->pEffectSetting->data.eArchetype == EffectArchetypes::kValueModifier && ((unsigned char)(pEffect->pEffectSetting->data.iFlags >> 2) & 1))
+        if (pEffect && pEffect->pEffectSetting->data.eArchetype == EffectArchetypes::VALUE_MODIFIER && ((unsigned char)(pEffect->pEffectSetting->data.iFlags >> 2) & 1))
         {
             if (pEffect->pEffectSetting->QPrimaryAV() == ActorValue::QInstance().pHEALTH || pEffect->pEffectSetting->QPrimaryAV() == ActorValue::QInstance().pRADS)
             {
@@ -190,7 +171,7 @@ struct lambda_a2ad2d38d737966876fc69c69aeaa0d5
 // src: PC_PDB_2019 0x140fc1ed0
 BSContainer::ForEachResult lambda_a2ad2d38d737966876fc69c69aeaa0d5::operator()(EnchantmentItem* apEnchantment) const
 {
-    if (apEnchantment && apEnchantment->GetCastingType() == MagicSystem::kFireAndForget && apEnchantment->GetDelivery() == MagicSystem::kTouch)
+    if (apEnchantment && apEnchantment->GetCastingType() == MagicSystem::FIRE_AND_FORGET && apEnchantment->GetDelivery() == MagicSystem::TOUCH)
     {
         AddEffectMagnitude AddEffect = { fTotal };
         apEnchantment->listOfEffects.ForEach(AddEffect);

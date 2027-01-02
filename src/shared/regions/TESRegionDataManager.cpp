@@ -14,7 +14,7 @@
 namespace ns_TESRegionDataManager_ctor {
 class TESRegionDataManager {
 public:
-    virtual void dummy() {}
+    virtual void dummy();
     uint64_t pLastLoadedRegion;
     TESRegionDataManager() : pLastLoadedRegion(0) {}
 };

@@ -848,8 +848,8 @@ public:
     __forceinline hknpAllHitsCollector() { reset(); }
     ~hknpAllHitsCollector() throw() { reset(); }
     void reset() {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
     void addHit(const hknpCollisionResult &);
     bool hasHit() const;

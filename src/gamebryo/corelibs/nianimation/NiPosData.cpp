@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "types/NiPosKey.h"
 #include "shared/NiBinaryStream.h"
+#include "NiPointer.h"
 
 // @f4 0x141c2fba0  gamebryo/corelibs/nianimation/NiPosData.cpp:107
 namespace ns_NiPosData_LoadBinary {
@@ -478,21 +479,14 @@ void CreateNS_NiPosData_Create(void)
 }
 
 // @f4 0x141c30150  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiPosData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NiPosData_operator_assign {
+// Only the counted base of the class matters here.
+class NiPosData : public NiRefObject {};
+}   // namespace ns_NiPointer_NiPosData_operator_assign
+template NiPointer<ns_NiPointer_NiPosData_operator_assign::NiPosData>&
+    NiPointer<ns_NiPointer_NiPosData_operator_assign::NiPosData>::operator=(
+        const NiPointer<ns_NiPointer_NiPosData_operator_assign::NiPosData>&);
+
 
 // @f4 0x142af1430  gamebryo/corelibs/nianimation/NiPosData.cpp:20
 struct TypeRegistration;

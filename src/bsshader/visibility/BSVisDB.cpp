@@ -1,4 +1,6 @@
 // Functions of bsshader/visibility/BSVisDB in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -26,6 +28,8 @@
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 namespace BSResource { struct ID; }
 
@@ -617,8 +621,8 @@ namespace BSResource
     public:
         enum RequestAction
         {
-            kActionNone = 0,
-            kActionLoad = 1
+            RA_NONE = 0,
+            RA_LOAD = 1
         };
 
         ErrorCode RequestEntryAction(EntryBase* apEntry, RequestAction& arResult, unsigned int aPriority) const;
@@ -642,10 +646,10 @@ namespace BSResource
                                HandleType& arResult,
                                unsigned int aPriority)
         {
-            RequestAction eAction = kActionNone;
+            RequestAction eAction = RA_NONE;
             ErrorCode eError = RequestEntryAction(apEntry, eAction, aPriority);
             arResult = apEntry;
-            if (eAction == kActionLoad)
+            if (eAction == RA_LOAD)
                 eError = QueueToStreamer(apNameText, apEntry, aPriority, arArgs);
             return eError;
         }
@@ -2603,10 +2607,8 @@ void BSResource_Streamer_dtor_BSPrecomputedVisibility(Object* object)
 
 // @f4 0x1427b84d0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSVisDB {
-struct BSPrecomputedVisibility_CellVisibilityData
-{
-    volatile long uiRefCount;
-};
+struct BSPrecomputedVisibility_CellVisibilityData : public BSIntrusiveRefCounted
+{};
 
 struct ResourcePointer
 {
@@ -2622,11 +2624,7 @@ ResourcePointer& ResourcePointer::BSTSmartPointer_operator_assign_BSVisDB(BSPrec
     BSPrecomputedVisibility_CellVisibilityData* previous = resource;
     if (apRhs != previous)
     {
-        if (apRhs)
-        {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        resource = apRhs;
+        resource = BSTSmartPointerIntrusiveRefCount<BSPrecomputedVisibility_CellVisibilityData>::Acquire(apRhs);
 
         if (previous && !_InterlockedDecrement(&previous->uiRefCount))
         {

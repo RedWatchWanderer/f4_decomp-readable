@@ -563,8 +563,8 @@ class PlayerControls {
 public:
     enum LERP_GRAPH {
         LG_MOVEMENT_THIRD = 0,
-        LERP_GRAPH_1 = 1,
-        LERP_GRAPH_2 = 2
+        LG_MOVEMENT_FIRST = 1,
+        LG_LOOKING = 2
     };
 
 #pragma pack(push, 4)
@@ -669,6 +669,10 @@ float PlayerControls_GetLerpGraphValue(const SampleTable& table, int channel, fl
 }
 
 // @f4 0x140f42ef0  game/ai/movement/PlayerControls.cpp:2404
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_PlayerControls_CanPerformAction {
 // Private types until the shared headers define them.
 enum DEFAULT_OBJECT { DO_UNUSED01 = 0 };
@@ -691,6 +695,9 @@ protected:
     ActionInput(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target, Data data) throw();
 public:
     virtual ~ActionInput() throw();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     char body[0x20];
 };
 
@@ -710,11 +717,17 @@ struct BGSActionData : ActionInput, ActionStrings {
     BGSActionData(ActionInput::ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target, ActionInput::Data data)
         : ActionInput(priority, source, action, target, data) {}
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 };
 
 struct TESActionData : BGSActionData {
     TESActionData(ActionInput::ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target, ActionInput::Data data)
         : BGSActionData(priority, source, action, target, data) {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
 };
 

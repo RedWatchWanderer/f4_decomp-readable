@@ -18,10 +18,10 @@ namespace BSScript
     public:
         enum DiffType
         {
-            DT_NONE = 0,
-            DT_DIFF = 1,
-            DT_REMOVED = 2,
-            DT_FULL = 3
+            DIFF_ADD = 0,
+            DIFF_EDIT = 1,
+            DIFF_INHERITED = 2,
+            DIFF_DELETE = 3
         };
 
         class SimpleValue
@@ -254,12 +254,12 @@ void BSScript_MergeScripts(const BSScript::BoundScript* apkChild, const BSScript
         return;
     }
 
-    BoundScript::DiffType ediffType = apkChild ? apkChild->eDiffType : BoundScript::DT_REMOVED;
+    BoundScript::DiffType ediffType = apkChild ? apkChild->eDiffType : BoundScript::DIFF_INHERITED;
 
     switch (ediffType)
     {
-    case BoundScript::DT_NONE:
-    case BoundScript::DT_FULL:
+    case BoundScript::DIFF_ADD:
+    case BoundScript::DIFF_DELETE:
         {
             PropertyValueMap kretVal(apkChild->uiPropertyCount);
             for (unsigned int i = 0, n = apkChild->uiPropertyCount; i < n; ++i)
@@ -271,8 +271,8 @@ void BSScript_MergeScripts(const BSScript::BoundScript* apkChild, const BSScript
         }
         break;
 
-    case BoundScript::DT_DIFF:
-    case BoundScript::DT_REMOVED:
+    case BoundScript::DIFF_EDIT:
+    case BoundScript::DIFF_INHERITED:
         {
             PropertyValueMap kretVal((apkChild ? apkChild->uiPropertyCount : 0) + (apkParent ? apkParent->uiPropertyCount : 0));
             if (apkParent)
@@ -284,7 +284,7 @@ void BSScript_MergeScripts(const BSScript::BoundScript* apkChild, const BSScript
                     kretVal.SetAt(apkParent->QProperties()[i].sName, kinheritedValue);
                 }
             }
-            if (apkChild && ediffType == BoundScript::DT_DIFF)
+            if (apkChild && ediffType == BoundScript::DIFF_EDIT)
             {
                 for (unsigned int i = 0, n = apkChild->uiPropertyCount; i < n; ++i)
                 {

@@ -103,7 +103,7 @@ extern int ContainerMenuBase_lambda_6b86165f_operator_call(const HealthCompare *
 class ContainerMenuBase {
 public:
   class ItemSorter {
-    enum SORT_ON_FIELD { Name, Damage, Rate, Range, Accuracy, Value, Weight };
+    enum SORT_ON_FIELD { SOF_ALPHABETICALLY, SOF_DAMAGE, SOF_ROF, SOF_RANGE, SOF_ACCURACY, SOF_VALUE, SOF_WEIGHT };
     SORT_ON_FIELD CurrentSortA[14];
     unsigned CurrentTab;
     static int Sort(unsigned, unsigned, unsigned, unsigned, SORT_ON_FIELD);
@@ -171,10 +171,10 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
     WeightCompare WeightSorter;
     HealthCompare HealthSorter;
     switch (aSortField) {
-    case Name:
+    case SOF_ALPHABETICALLY:
       result = CompareNames(pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
       break;
-    case Damage: {
+    case SOF_DAMAGE: {
       float damageA[2] = {0.0f, 0.0f};
       for (unsigned i = 0; i < 2; ++i) {
         const BGSInventoryItem *item = pitemA[i];
@@ -195,9 +195,9 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
       result = Compare(damageA[1], damageA[0]);
       break;
     }
-    case Rate:
-    case Range:
-    case Accuracy: {
+    case SOF_ROF:
+    case SOF_RANGE:
+    case SOF_ACCURACY: {
       float itemValueA[2] = {0.0f, 0.0f};
       bool itemValueValidA[2] = {false, false};
       for (unsigned i = 0; i < 2; ++i) {
@@ -208,13 +208,13 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
               weapon, item->GetInstanceData(i == 0 ? auiEntry1StackID : auiEntry2StackID));
           BGSObjectInstance weapInstance(itemInstance.pObject, itemInstance.spInstanceData);
           const TBO_InstanceData *data = weapInstance.GetInstanceData();
-          if (aSortField == Rate) {
+          if (aSortField == SOF_ROF) {
             itemValueValidA[i] = true;
             itemValueA[i] = CombatFormulas_GetWeaponDisplayRateOfFire(*weapon, data);
-          } else if (aSortField == Range) {
+          } else if (aSortField == SOF_RANGE) {
             itemValueValidA[i] = true;
             itemValueA[i] = CombatFormulas_GetWeaponDisplayRange(weapInstance);
-          } else if (aSortField == Accuracy) {
+          } else if (aSortField == SOF_ACCURACY) {
             itemValueValidA[i] = true;
             itemValueA[i] = CombatFormulas_GetWeaponDisplayAccuracy(weapInstance, 0);
           }
@@ -230,10 +230,10 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
         result = 0;
       break;
     }
-    case Value:
+    case SOF_VALUE:
       result = CompareValues(pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
       break;
-    case Weight:
+    case SOF_WEIGHT:
       result = ContainerMenuBase_lambda_45b371ad_operator_call(&WeightSorter, pitemA[0], auiEntry1StackID, pitemA[1], auiEntry2StackID);
       break;
     }

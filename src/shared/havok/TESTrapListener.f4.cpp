@@ -641,15 +641,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1707,8 +1705,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1790,8 +1788,8 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
         iterator curr = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*curr, bshouldDelete);
@@ -1934,7 +1932,7 @@ struct RemoveFoundTrigger
             if (spTrigger && spTarget)
                 TESObjectREFR_Events::SendTriggerLeave(spTrigger, spTarget);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const BSPointerHandle<TESObjectREFR> hRemoveTrigger;

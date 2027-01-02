@@ -2,14 +2,13 @@
 #include "Setting.h"
 #include <stdarg.h>
 #include "types/BSTimer.h"
+#include "enums/WARNING_TYPES.h"
 
 // src: Windows SDK (winuser.h)
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void* hWnd, const char* lpText, const char* lpCaption, unsigned int uType);
 
 // src: PC_PDB_2019 (class name)
 class IMessageBoxCallback;
-// src: PC_PDB_2019 (enum name)
-enum WARNING_TYPES { WARNING_NONE = 0 };
 // Shows the game's own message boxes.  src: PC_PDB_2019 (class name)
 class MessageMenuManager {
 public:
@@ -60,7 +59,7 @@ int BGSMessageBox::BGSMessageBox(unsigned int uiType, const char* apText, const 
             break;
         }
         if (cType != 0 && cType != 2) {
-            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", apText, 0, WARNING_NONE, pButton1, pButton2, pButton3, 0, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", apText, 0, WARN_DEFAULT, pButton1, pButton2, pButton3, 0, false);
         } else if (!BSGraphics_bFullScreen_uValue_str) {
             ibutton = MessageBoxA(0, apText, apCaption, uiType);
         }

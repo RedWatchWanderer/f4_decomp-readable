@@ -21,6 +21,8 @@ extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 #include "AIProcess.h"
 #include "hkcdRay.h"
 #include "types/hknpCollisionQueryType.h"
+#include "enums/GUN_STATE.h"
+#include "enums/bhkCollisionQuery_ResultsState.h"
 
 namespace DirectX {
 struct XMVECTORI32 {
@@ -91,7 +93,6 @@ public:
   unsigned short group;
 };
 
-enum GUN_STATE { GUN_SIGHTED = 6, GUN_FIRE_SIGHTED = 8 };
 
 struct ActorMethods {
   void *methods[0xc7];
@@ -197,10 +198,10 @@ struct hknpCollisionResult {
 class hknpCollisionQueryCollector : public hkBaseObject {
 public:
   hknpCollisionQueryCollector() : m_hints(0) {}
-  virtual void addHit(const hknpCollisionResult &);
+  virtual void reset() = 0;
+  virtual void addHit(const hknpCollisionResult &) = 0;
   unsigned m_hints;
   hkSimdFloat32 m_earlyOutThreshold;
-  virtual void reset() = 0;
 };
 class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 public:
@@ -210,8 +211,8 @@ public:
   __forceinline hknpAllHitsCollector() { reset(); }
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+    m_hits.clear();
   }
 };
 
@@ -234,7 +235,6 @@ public:
   char requestTail[0x10];
 };
 namespace bhkCollisionQuery {
-enum ResultsState { RESULTS_INVALID, RESULTS_READY, RESULTS_PENDING, RESULTS_FAILED };
 bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest &arRequest);
 ResultsState GetResults(const bhkCollisionQueryResultHandle &arRequestHandle, bhkCollisionQueryResult &arResults,
                         bhkCollisionQueryRequest *apOriginalRequest);
@@ -338,7 +338,7 @@ public:
 // src: PC_PDB_2019 0x140843de0
 void AimModelPlayerComponent::Update(float afDeltaSec) {
   Actor *actor = pModel->rActor;
-  bool inIronSights = actor->nGunState == GUN_SIGHTED || actor->nGunState == GUN_FIRE_SIGHTED;
+  bool inIronSights = actor->nGunState == GUN_STATE_SIGHTED || actor->nGunState == GUN_STATE_FIRING_SIGHTED;
   if (!bPrevInIronSights && inIronSights) {
     ActorTargetCollector &collector = TargetCollector;
     collector.Initialize();
@@ -373,7 +373,7 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
       if (target.hRaycast.ullData != ~0ULL) {
         bhkCollisionQueryResult result;
         bhkCollisionQuery::ResultsState eresultState = bhkCollisionQuery::GetResults(target.hRaycast, result, 0);
-        if (eresultState == bhkCollisionQuery::RESULTS_READY) {
+        if (eresultState == bhkCollisionQuery::RS_READY) {
           target.bRaycastDone = true;
           bool bblocked = false;
           if (result.HasHit() && pworld && pworld->spWorldNP) {
@@ -384,7 +384,7 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
             bblocked = target.spActor != phitRef;
           }
           target.bBlocked = bblocked;
-        } else if (eresultState == bhkCollisionQuery::RESULTS_FAILED) {
+        } else if (eresultState == bhkCollisionQuery::RS_EXPIRED) {
           target.bRaycastDone = true;
           target.bBlocked = false;
         }

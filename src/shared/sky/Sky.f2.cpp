@@ -23,6 +23,7 @@
 #include "types/TESClimate.h"
 #include "types/Sky.h"
 #include "types/TESWeather.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14064bf20  shared/sky/Sky.cpp:3199
 namespace ns_SkySound_Play {
@@ -168,7 +169,7 @@ public:
         DAY = 1,
         SUNSET = 2,
         NIGHT = 3,
-        CT_EARLY_SUNRISE = 4,
+        EARLY_SUNRISE = 4,
         LATE_SUNRISE = 5,
         EARLY_SUNSET = 6,
         LATE_SUNSET = 7,
@@ -465,7 +466,7 @@ public:
         SM_INTERIOR,
         SM_SKYDOME_ONLY,
         SM_FULL,
-        SKY_MODE_WORLD_MAP
+        SM_COUNT
     };
 
     virtual ~Sky();
@@ -548,7 +549,7 @@ void Sky::SetMode(SKY_MODE aeNewMode)
     }
 
     const bool bgoingToFullOrSkydome = aeNewMode == SM_SKYDOME_ONLY || aeNewMode == SM_FULL;
-    if ((eMode == SM_NONE || eMode == SM_INTERIOR || eMode == SKY_MODE_WORLD_MAP) && bgoingToFullOrSkydome) {
+    if ((eMode == SM_NONE || eMode == SM_INTERIOR || eMode == SM_COUNT) && bgoingToFullOrSkydome) {
         ReloadAllTextures();
         if (pClouds) {
             pClouds->bForceUpdate = true;
@@ -556,7 +557,7 @@ void Sky::SetMode(SKY_MODE aeNewMode)
         if (pSun && pSun->spSunBaseNode) {
             pSun->spSunBaseNode->SetAppCulled(aeNewMode == SM_SKYDOME_ONLY);
         }
-    } else if ((eMode == SM_SKYDOME_ONLY || eMode == SM_FULL || eMode == SKY_MODE_WORLD_MAP) &&
+    } else if ((eMode == SM_SKYDOME_ONLY || eMode == SM_FULL || eMode == SM_COUNT) &&
                (aeNewMode == SM_NONE || aeNewMode == SM_INTERIOR)) {
         eMode = aeNewMode;
         if (pPrecip) {
@@ -2056,8 +2057,7 @@ void Sky::SetColor(NiColor& aColor, COLOR_BLEND* apColorBlend, float afAddFlash)
         aColor.b = 0.0f;
     aColor.Clamp();
 
-    if (afAddFlash > 1.0f)
-        afAddFlash = 1.0f;
+    afAddFlash = BSMIN(1.0f, afAddFlash);
     if (afAddFlash > 0.0f)
     {
         aColor.r += afAddFlash;
@@ -2067,20 +2067,11 @@ void Sky::SetColor(NiColor& aColor, COLOR_BLEND* apColorBlend, float afAddFlash)
         {
             const float fScale = 1.0f / 255.0f;
             const float fMaxR = pCurrentWeather->kLightningColor.r * fScale;
-            if (aColor.r > fMaxR)
-                aColor.r = fMaxR;
-            else if (aColor.r < 0.0f)
-                aColor.r = 0.0f;
+            BSClamp(aColor.r, 0.0f, fMaxR);
             const float fMaxG = pCurrentWeather->kLightningColor.g * fScale;
-            if (aColor.g > fMaxG)
-                aColor.g = fMaxG;
-            else if (aColor.g < 0.0f)
-                aColor.g = 0.0f;
+            BSClamp(aColor.g, 0.0f, fMaxG);
             const float fMaxB = pCurrentWeather->kLightningColor.b * fScale;
-            if (aColor.b > fMaxB)
-                aColor.b = fMaxB;
-            else if (aColor.b < 0.0f)
-                aColor.b = 0.0f;
+            BSClamp(aColor.b, 0.0f, fMaxB);
             return;
         }
     }
@@ -2780,7 +2771,7 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
         if (fDistance < fFadeStart) {
             float fFadeLength = fSkyStaticFadeLength.uValue.f;
             float fFade = fDistance - (fFadeStart - fFadeLength);
-            fFade = fFade > 0.0f ? fFade : 0.0f;
+            fFade = BSMAX(fFade, 0.0f);
             falpha *= fFade / fFadeLength;
         }
         if (!GetFlag(22) || (falpha > 0.0f && falpha < 1.0f)) {
@@ -2837,10 +2828,7 @@ float Sky::GetCurrentWeatherDuration() const
     if (pCurrentClimate && pCurrentWeather)
     {
         float fadjustedVolatility = (float)pCurrentClimate->ucData_4 * pCurrentWeather->fVolatilityMult;
-        if (fadjustedVolatility > 255.0f)
-            fadjustedVolatility = 255.0f;
-        else if (fadjustedVolatility < 0.0f)
-            fadjustedVolatility = 0.0f;
+        BSClamp (fadjustedVolatility, 0.0f, 255.0f);
 
         fduration = (fWeatherDurationMax_uValue_str - fWeatherDurationMin_uValue_str) * (255.0f - fadjustedVolatility) * 0.003921569f + fWeatherDurationMin_uValue_str;
     }
@@ -2886,7 +2874,7 @@ public:
 		DAY = 1,
 		SUNSET = 2,
 		NIGHT = 3,
-		kTime4 = 4,
+		EARLY_SUNRISE = 4,
 		LATE_SUNRISE = 5,
 		EARLY_SUNSET = 6,
 		LATE_SUNSET = 7
@@ -2903,10 +2891,10 @@ void GetTimes(float afGameHour, TESWeather::ColorTime& aeTime1, TESWeather::Colo
 		float first = quarter + afSunriseBegin;
 		if (afGameHour < first) {
 			aeTime1 = TESWeather::NIGHT;
-			aeTime2 = TESWeather::kTime4;
+			aeTime2 = TESWeather::EARLY_SUNRISE;
 			afWeight1 = (first - afGameHour) / quarter;
 		} else if (afGameHour < mid) {
-			aeTime1 = TESWeather::kTime4;
+			aeTime1 = TESWeather::EARLY_SUNRISE;
 			aeTime2 = TESWeather::SUNRISE;
 			afWeight1 = (mid - afGameHour) / quarter;
 		} else if (afGameHour < third) {

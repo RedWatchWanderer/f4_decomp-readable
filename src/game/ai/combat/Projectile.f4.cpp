@@ -1958,8 +1958,7 @@ public:
     virtual void DeleteThis();
     void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
     void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) & 0x3ff) == 0)
             DeleteThis();
     }
     unsigned refCount;
@@ -2136,8 +2135,8 @@ struct SmartPtr {
     __forceinline SmartPtr(unsigned ahHandle) : m_pObject(0) { ResolveHandle(&ahHandle, *this); }
     ~SmartPtr() { if (m_pObject) m_pObject->DecRefCount(); }
     void Set(TESObjectREFR* value) {
-        TESObjectREFR* old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            TESObjectREFR* old = m_pObject;
             if (value)
                 value->IncRefCount();
             m_pObject = value;
@@ -3465,8 +3464,8 @@ public:
 
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+    m_hits.clear();
   }
 };
 
@@ -3900,8 +3899,8 @@ public:
   __forceinline hknpAllHitsCollector() { reset(); }
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+    m_hits.clear();
   }
 };
 
@@ -5335,11 +5334,11 @@ public:
 
     virtual void reset()
     {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
     virtual void addHit(const hknpCollisionResult& hit);
-    virtual bool hasHit() const { return m_hits.getSize() != 0; }
+    virtual bool hasHit() const { return m_hits.getSize() ? true : false; }
     virtual int getNumHits() const { return m_hits.getSize(); }
     virtual const hknpCollisionResult* getHits() const { return m_hits.begin(); }
 
@@ -6477,8 +6476,8 @@ public:
   __forceinline hknpAllHitsCollector() { reset(); }
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+    m_hits.clear();
   }
 };
 class NiAVObject;

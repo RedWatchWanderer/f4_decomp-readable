@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x140f014f0  game/ai/PlayerCharacter_Combat.cpp:1695
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
@@ -55,7 +56,7 @@ void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const ActorTargetF
         float scale = fraction * (fMagnetismFalloffBorderMaxMult_uValue_str - fMagnetismFalloffBorderMinMult_uValue_str) + fMagnetismFalloffBorderMinMult_uValue_str;
         float minimumRadius = fMagnetismMinActorWidth_uValue_str;
         float radius = Actor_GetWidth(apActor);
-        float ffalloffRange = ((minimumRadius > radius ? minimumRadius : radius) * 0.5f + afMagnetismFalloffBorder) * scale;
+        float ffalloffRange = ((BSMAX(minimumRadius, radius)) * 0.5f + afMagnetismFalloffBorder) * scale;
         if (ffalloffRange > 0.0f) {
             NiMatrix3 deltaRot;
             NiMatrix3_FromEulerAnglesZXY(&deltaRot, arRotationDelta.z, arRotationDelta.x, 0.0f);

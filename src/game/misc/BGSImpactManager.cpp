@@ -44,6 +44,7 @@
 #include "BSScrapArray.inl"
 #include "fields/BGSImpactData.h"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 #include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
@@ -135,8 +136,7 @@ bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* apSo
     float dz = listener.z - arLocation.z;
     float score = dx * dx + dy * dy + dz * dz;
     float falloff = BGSSoundDescriptorForm_GetMaxAudibleDistance(apSoundForm);
-    if (!(falloff > 1.0f))
-        falloff = 1.0f;
+    falloff = BSMAX(falloff, 1.0f);
     score /= falloff * falloff;
     for (uint32_t i = 0; i < Entries_iSize; ++i)
     {

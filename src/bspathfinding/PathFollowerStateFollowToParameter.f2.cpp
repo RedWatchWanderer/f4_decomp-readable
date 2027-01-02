@@ -9,6 +9,7 @@
 #include <math.h>
 #include "NiPoint3A.h"
 #include "IMovementState.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1425682e0  bspathfinding/PathFollowerStateFollowToParameter.cpp:296
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -294,8 +295,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
           float fmaxDelta = (*reinterpret_cast<const MovementStateMethods *const *>(arData.rMovementState))
                             ->GetMaxSpeed(arData.rMovementState) *
                         0.033f * arData.fTimeDelta;
-          if (!(magnitude < fmaxDelta))
-            magnitude = fmaxDelta;
+          magnitude = BSMIN(magnitude, fmaxDelta);
           v = _mm_mul_ps(v, _mm_set1_ps(magnitude));
           float vY = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55));
           float vX = _mm_cvtss_f32(v);

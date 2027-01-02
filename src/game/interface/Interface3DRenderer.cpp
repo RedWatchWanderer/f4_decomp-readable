@@ -462,16 +462,12 @@ void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
 // @f4 0x140ae5f30  game/interface/Interface3DRenderer.cpp:424
 namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiAVObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiAVObject : public NiRefObject {};
 
 // An object holding a counted pointer at +0x78.  src: reasoned name
 struct Renderer {
     char unknown000[0x78];
-    NiAVObject* spWorldAttachedElementRoot;
+    NiPointer<NiAVObject> spWorldAttachedElementRoot;
 
     void Interface3D_Renderer_MainScreen_SetWorldAttached3D(NiAVObject* other);
 };
@@ -479,14 +475,7 @@ struct Renderer {
 // Takes a reference to the new object and releases the old one.
 void Renderer::Interface3D_Renderer_MainScreen_SetWorldAttached3D(NiAVObject* apRoot3D)
 {
-    NiAVObject* old = spWorldAttachedElementRoot;
-    if (old != apRoot3D) {
-        if (apRoot3D)
-            _InterlockedIncrement(&apRoot3D->m_uiRefCount);
-        spWorldAttachedElementRoot = apRoot3D;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spWorldAttachedElementRoot = apRoot3D;
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D
 
@@ -985,30 +974,18 @@ void Renderer::Offscreen_Set3D(NiAVObject* ap3D)
 
 // @f4 0x140ae64f0  game/interface/Interface3DRenderer.cpp:456
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CountedObject {
-public:
-    virtual ~CountedObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
+class CountedObject : public NiRefObject {};
 
 // src: reasoned name. An object holding a counted reference at +0x88.
 struct HolderAt88 {
     char unk00[0x88];
-    CountedObject* spOffscreenElement;  // 88
+    NiPointer<CountedObject> spOffscreenElement;  // 88
 };
 
 // src: reasoned name (a reset, written out). Forgets the reference at +0x88 and releases it.
 void Interface3D_Renderer_Offscreen_Clear3D(HolderAt88* holder)
 {
-    CountedObject* held = holder->spOffscreenElement;
-    if (held) {
-        holder->spOffscreenElement = 0;
-        if (_InterlockedDecrement(&held->m_uiRefCount) == 0) {
-            held->DeleteThis();
-        }
-    }
+    holder->spOffscreenElement = 0;
 }
 
 // @f4 0x140ae6960  game/interface/Interface3DRenderer.cpp:544
@@ -1448,10 +1425,10 @@ struct OldScreenEffectControlStorage
 
 namespace Interface3D
 {
-    enum BackgroundMode { BM_NONE = 0 };
+    enum BackgroundMode { BG_LIVE = 0 };
     enum PostEffect { PE_NONE = 0 };
     enum HighlightEffect { HE_NONE = 0 };
-    enum OffscreenMenuSize { OMS_FULLSCREEN = 0 };
+    enum OffscreenMenuSize { OM_PIPBOY = 0 };
     enum ScreenMode { SM_NONE = 0 };
     enum OffscreenMenuBlendMode { OMBM_NONE = 0 };
 
@@ -2282,13 +2259,13 @@ namespace Interface3D
     // Only the values this function tests are known; the names are guesses.
     enum BackgroundMode
     {
-        BGMODE_SOLID_COLOR = 2
+        BG_SOLID_COLOR = 2
     };
 
     enum PostEffect
     {
-        POSTFX_FORWARD_A = 2,
-        POSTFX_FORWARD_B = 3
+        PE_HUD_GLASS = 2,
+        PE_HUD_GLASS_WITH_MOD = 3
     };
 
     enum HighlightEffect {};
@@ -2510,8 +2487,8 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
         BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
         switch (postfx)
         {
-        case POSTFX_FORWARD_A:
-        case POSTFX_FORWARD_B:
+        case PE_HUD_GLASS:
+        case PE_HUD_GLASS_WITH_MOD:
             BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(0, BSGraphics::SRTM_DEFAULT, 0, false);
             break;
         default:
@@ -2520,7 +2497,7 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
                 BSGraphics_gRenderer.ClearDepthStencil(BSGraphics::CLEAR_DEPTH_STENCIL_TARGET_ALL);
             break;
         }
-        if (bgmode == BGMODE_SOLID_COLOR)
+        if (bgmode == BG_SOLID_COLOR)
             BSGraphics_gRenderer.ClearColor();
         BSGraphics_gRenderer.Flush();
 
@@ -2529,8 +2506,8 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
 
         switch (postfx)
         {
-        case POSTFX_FORWARD_A:
-        case POSTFX_FORWARD_B:
+        case PE_HUD_GLASS:
+        case PE_HUD_GLASS_WITH_MOD:
             if (!bDefRenderMainScreen)
             {
                 if (AlwaysRenderWhenEnabled
@@ -3841,7 +3818,7 @@ namespace ns_ArrayPartitionRecursive_Interface3D {
 // src: PC_PDB_2019 0x140aeab40
 
 enum UI_DEPTH_PRIORITY {
-	UI_DEPTH_PRIORITY_DEFAULT = 0
+	UIDP_UNDEFINED = 0
 };
 
 namespace Interface3D {
@@ -4699,80 +4676,14 @@ void LightParams::Interface3D_Renderer_LightParams_dtor()
 }   // namespace ns_Interface3D_Renderer_LightParams_dtor
 
 // @f4 0x140aeb9c0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_ShadowSceneNode_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
+template NiPointer<ShadowSceneNode>& NiPointer<ShadowSceneNode>::operator=(ShadowSceneNode*);
 
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_ShadowSceneNode_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
-}   // namespace ns_NiPointer_ShadowSceneNode_operator_assign
 
 // @f4 0x140aebae0  VC/functional:515
-namespace ns_std_Func_class_operator_call_Interface3D {
-// std::_Func_class<void, Interface3D::Renderer *>::operator()
-// src: PDB 1.10.155
-
-namespace Interface3D
-{
-// src: PDB 1.10.155
-class Renderer;
-} // namespace Interface3D
-
-// Type-erased target of a std::function<void(Interface3D::Renderer *)>.
-// The virtual slots follow std::_Func_base of this toolset: _Copy, _Move, _Do_call, _Target_type, _Delete_this.
-class RendererCallableBase
-{
-public:
-	virtual RendererCallableBase* Copy(void* where) = 0;
-	virtual RendererCallableBase* Move(void* where) = 0;
-	virtual void DoCall(Interface3D::Renderer*& renderer) = 0;
-	virtual const std::type_info& TargetType() const = 0;
-	virtual void DeleteThis(bool deallocate) = 0;
-};
-
-// std::function<void(Interface3D::Renderer *)>: inline storage for a small target, then the target itself.
-class std__Func_class
-{
-public:
-	void operator()(Interface3D::Renderer* renderer) const;
-
-	void* _Space[3];
-	RendererCallableBase* _Impl;
-};
-
-void std__Func_class::operator()(Interface3D::Renderer* renderer) const
-{
-	RendererCallableBase* const impl = _Impl;
-	if (impl == nullptr)
-		std::_Xbad_function_call();
-	impl->DoCall(renderer);
+namespace Interface3D {
+    class Renderer;
 }
-}   // namespace ns_std_Func_class_operator_call_Interface3D
+template void std::_Func_class<void,Interface3D::Renderer *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(Interface3D::Renderer *) const;
 
 // @f4 0x140aebb10
 namespace ns_Interface3D_Renderer_LightParams_scalar_deleting_dtor {

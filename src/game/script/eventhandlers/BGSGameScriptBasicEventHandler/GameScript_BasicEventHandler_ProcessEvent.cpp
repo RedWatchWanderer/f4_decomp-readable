@@ -429,8 +429,8 @@ struct TESTrapHitEvent : public TESTriggerEvent
 {
     enum TrapHitEventType
     {
-        kStart = 0,
-        kStop = 1
+        TRAP_HIT_START = 0,
+        TRAP_HIT_END = 1
     };
 
     TrapHitEventType eEventType;    // +0x10

@@ -4371,11 +4371,11 @@ namespace hkGeometryProcessingInternals
     // An edge hash entry; all fields start invalid (-1).
     struct HashedEdgeValue
     {
-        HashedEdgeValue() : m_a(-1), m_b(-1), m_value(-1) {}
+        HashedEdgeValue() : m_a(-1), m_b(-1), m_c(-1) {}
 
         int m_a;
         int m_b;
-        int m_value;
+        int m_c;
     };
 }
 }   // namespace ns_hkArrayBase_hkGeometryProcessingInternals_HashedEdgeValue_expandOne
@@ -5427,11 +5427,11 @@ namespace hkGeometryProcessingInternals
     // An edge hash entry; all fields start invalid (-1).
     struct HashedEdgeValue
     {
-        HashedEdgeValue() : m_a(-1), m_b(-1), m_value(-1) {}
+        HashedEdgeValue() : m_a(-1), m_b(-1), m_c(-1) {}
 
         int m_a;
         int m_b;
-        int m_value;
+        int m_c;
     };
 }
 }   // namespace ns_hkArray_expandOne_HashedEdgeValue

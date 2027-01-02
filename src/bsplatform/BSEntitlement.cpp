@@ -31,6 +31,7 @@
 #include "shared/Pointer.h"
 #include "shared/TargetStruct.h"
 #include "shared/Alloc.h"
+#include "enums/bnet_EntitlementsType_Status.h"
 
 // @f4 0x1425f6880
 namespace ns_std_vector_Reallocate_BNetErrorResult {
@@ -1188,13 +1189,13 @@ void BSEntitlement::SetEntitlement(const Item* arItem)
     iEntitlementId = arItem->m_entitlementId;
     iMappingId = arItem->m_mappingId;
     switch (arItem->m_status) {
-    case 0:
+    case bnet::EntitlementsType::Active:
         eStatus = 0;
         break;
-    case 1:
+    case bnet::EntitlementsType::Inactive:
         eStatus = 1;
         break;
-    case 2:
+    case bnet::EntitlementsType::All:
         eStatus = 2;
         break;
     default:

@@ -39,6 +39,8 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "NewOverloads.h"
+#include "NiPointer.h"
+#include "types/BSLight.h"
 
 // @f4 0x14031f9d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLight_lambda_3917b636_operator_call {
@@ -1230,39 +1232,8 @@ ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_TESObjectLIGH_34_dtor
 
 // @f4 0x140322d60  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSLight {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSLight>& NiPointer<BSLight>::operator=(BSLight*);
 
-struct RefCell42a {
-    BSLight* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, BSLight* apObject)
-{
-    BSLight* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140322da0  bsmain/Setting.h:1052
 void SettingHandlerMap_SettingUpdated(void*, int);

@@ -60749,7 +60749,6 @@
 "/O2",
 "/GS-",
 "/MD",
-"/EHsc",
 "/GR"
 ],
 "functions":[
@@ -95434,7 +95433,8 @@
 "/GS-",
 "/MD",
 "/EHsc",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {

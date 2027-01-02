@@ -325,7 +325,7 @@ extern const char str_Copy_error_s[], str_OnComplete_s[];
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void *);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
 namespace BSResource {
-enum ErrorCode { Success, EC_FILE_ERROR = 3 };
+enum ErrorCode { EC_NONE, EC_FILE_ERROR = 3 };
 struct Info {
   _FILETIME ModifyTime, CreateTime;
   ByteCount uiFileSize;
@@ -396,11 +396,11 @@ public:
   unsigned flags;
   bool CreateStream(const char *path, BSTSmartPointer<Stream> &dest) {
     Location *location = 0;
-    return path && DoCreateStream(path, dest, location, true, 0) == Success;
+    return path && DoCreateStream(path, dest, location, true, 0) == EC_NONE;
   }
   bool CreateAsyncStream(const char *path, BSTSmartPointer<AsyncStream> &dest) {
     Location *location = 0;
-    return path && DoCreateAsyncStream(path, dest, location, true, 0) == Success;
+    return path && DoCreateAsyncStream(path, dest, location, true, 0) == EC_NONE;
   }
 };
 class LooseFileLocation : public Location {
@@ -574,15 +574,15 @@ ErrorCode BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(Cache
                         const BSTSmartPointer<Stream> &arspDest, const StandardFunctor &arFunctor,
                         const OpPtr &arspOp) {
   ErrorCode result = arFunctor.spSource->Open();
-  if (result == Success) {
+  if (result == EC_NONE) {
     ByteCount remaining = arFunctor.uiStreamSize;
     ByteCount bufferSize = arCtx.uiBufferSize;
     ByteCount uiread = 0, uiwrite = 0;
     arspOp->OnStart(arCtx.rCacheDrive);
-    while (remaining && result == Success && !self->bCancel) {
+    while (remaining && result == EC_NONE && !self->bCancel) {
       if (!(arFunctor.spSource->flags & 1) &&
-          arFunctor.spSource->DoRead(arCtx.pBuffer, bufferSize, uiread) == Success &&
-          (arspDest->flags & 1) && arspDest->DoWrite(arCtx.pBuffer, uiread, uiwrite) == Success &&
+          arFunctor.spSource->DoRead(arCtx.pBuffer, bufferSize, uiread) == EC_NONE &&
+          (arspDest->flags & 1) && arspDest->DoWrite(arCtx.pBuffer, uiread, uiwrite) == EC_NONE &&
           uiwrite == uiread) {
         arspOp->OnProgress(arCtx.rCacheDrive, uiread);
         remaining -= uiread;
@@ -597,7 +597,7 @@ ErrorCode BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(Cache
       }
       arCtx.TestProgress();
     }
-    if (result == Success && !self->bCancel) {
+    if (result == EC_NONE && !self->bCancel) {
       CacheDrive::VMessage(str_OnComplete_s, arspOp->Path.QString());
       arCtx.rCacheDrive.FlushCache();
       arspOp->OnComplete(arCtx.rCacheDrive);
@@ -665,7 +665,7 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
       StreamBase *src = op->spAsyncSource;
       if (!src)
         src = op->spSource;
-      if (src && src->DoGetInfo(sourceInfo) == Success) {
+      if (src && src->DoGetInfo(sourceInfo) == EC_NONE) {
         char path[260];
         strcpy_s(path, sizeof path, op->pDestLocation->prefix.QString());
         strcat_s(path, sizeof path, op->Path.QString());

@@ -77,7 +77,7 @@ class hkbBehaviorGraph : public hkbGenerator {
         hkbBehaviorGraph* m_behaviorTemplate;
         hkArray<short>* m_eventlessGlobalTransitions;
         hkPointerMap<int, short>* m_eventToGlobalTransitionMap;
-        hkArray<int>* nested;
+        hkArray<int>* m_childStateMachineInfoIndices;
         int m_parentStateMachineInfoIndex, m_stateIndexInParent;
     };
     struct GlobalTransitionData : hkReferencedObject {
@@ -101,8 +101,8 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
         result = generatorToNestedStateMachineInfoIndexMap.getWithDefault(generator, -1);
         if (result >= 0 && parentStateMachineInfoIndex != -1) {
             StateMachineInfo& info = global->m_stateMachineInfos[parentStateMachineInfoIndex];
-            if (!info.nested) info.nested = new hkArray<int>(info.m_stateMachineTemplate->m_states.getSize(), -1);
-            (*info.nested)[childIndex] = result;
+            if (!info.m_childStateMachineInfoIndices) info.m_childStateMachineInfoIndices = new hkArray<int>(info.m_stateMachineTemplate->m_states.getSize(), -1);
+            (*info.m_childStateMachineInfoIndices)[childIndex] = result;
         }
     } else {
         generatorToIndexMap.insert(generator, generatorToIndexMap.getSize());
@@ -124,8 +124,8 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
             global->m_stateMachineTemplateToIndexMap.insert(machine, result);
             if (parentStateMachineInfoIndex != -1) {
                 StateMachineInfo& info = machines[parentStateMachineInfoIndex];
-                if (!info.nested) info.nested = new hkArray<int>(info.m_stateMachineTemplate->m_states.getSize(), -1);
-                (*info.nested)[childIndex] = result;
+                if (!info.m_childStateMachineInfoIndices) info.m_childStateMachineInfoIndices = new hkArray<int>(info.m_stateMachineTemplate->m_states.getSize(), -1);
+                (*info.m_childStateMachineInfoIndices)[childIndex] = result;
             }
             parentStateMachineInfoIndex = result;
             count = machine->m_states.getSize();

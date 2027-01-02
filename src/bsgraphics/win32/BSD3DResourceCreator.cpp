@@ -210,7 +210,7 @@ private:
 
 class BSD3DResourceCreator {
 public:
-    enum EscalationResourceId { kBuffer, kStructuredBuffer };
+    enum EscalationResourceId { Buffer, StructuredBuffer };
 
     struct ResourceToEscalatePriority {
         EscalationResourceId ResourceId;
@@ -236,10 +236,10 @@ void BSD3DResourceCreator::EscalatePriorityForResource(const void* apResourcePtr
     if (pResourceToEscalate) {
         pResourceToEscalate->ResourceId = aResourceId;
         switch (aResourceId) {
-        case kBuffer:
+        case Buffer:
             pResourceToEscalate->buffer = static_cast<const BSGraphics::Buffer*>(apResourcePtr);
             break;
-        case kStructuredBuffer:
+        case StructuredBuffer:
             pResourceToEscalate->structuredBuffer = static_cast<const BSGraphics::StructuredBuffer*>(apResourcePtr);
             break;
         }

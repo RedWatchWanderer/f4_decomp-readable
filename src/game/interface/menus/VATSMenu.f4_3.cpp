@@ -16,6 +16,14 @@
 #include "types/BGSBodyPart.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "shared/UIShaderColors.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
+#include "types/BSInputEnableLayer.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/BSInputEventSingleUser.h"
+#include "types/HUDPerkVaultBoyData.h"
+#include "types/ImageSpaceModifierInstance.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x140bd69b0  game/interface/menus/VATSMenu.cpp:1313
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,7 +34,11 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedStringCS : public BSFixedString {
+class BSFixedStringCS {
+public:
+    ~BSFixedStringCS();
+
+    BSStringPool::Entry* pData;
 };
 
 template <class T>

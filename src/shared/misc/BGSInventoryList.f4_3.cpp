@@ -8,6 +8,8 @@
 #include "BSReadWriteLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "BSTEventSource.h"
+#include "BSPointerHandle.h"
+#include "BSUntypedPointerHandle_21_5.h"
 #include "types/BGSInventoryItem.h"
 
 // @f4 0x1401abb40  shared/misc/BGSInventoryList.cpp:105
@@ -37,13 +39,6 @@ struct BGSInventoryListEvent {
 };
 
 
-// src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 4 bytes)
-template <class T, class Base>
-class BSPointerHandle {
-public:
-    uint32_t id;
-};
-
 // src: PC_PDB_2019 (class BGSInventoryList, 128 bytes, base BSTEventSource<BGSInventoryListEvent::Event>)
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 public:
@@ -54,7 +49,7 @@ public:
 
     BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;
     float fCachedWeight;
-    BSPointerHandle<class TESObjectREFR, class BSUntypedPointerHandle> hOwner;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOwner;
     mutable BSReadWriteLock RWLock;
 };
 

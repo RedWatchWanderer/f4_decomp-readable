@@ -1,5 +1,7 @@
 // Functions of shared/ai/PackageDataCustom in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <stdint.h>
@@ -42,6 +44,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14071fe20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2700,9 +2704,7 @@ BGSPackageDataNameMap::~BGSPackageDataNameMap() throw()
 
 // @f4 0x140722420  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PackageDataCustom {
-struct BGSPackageDataNameMap {
-    uint32_t uiRefCount;
-};
+struct BGSPackageDataNameMap : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BGSPackageDataNameMap {
     BGSPackageDataNameMap* pPtr;
@@ -2716,9 +2718,7 @@ BSTSmartPointer_BGSPackageDataNameMap* BSTSmartPointer_operator_assign_PackageDa
     BGSPackageDataNameMap* incoming = aRhs->pPtr;
     BGSPackageDataNameMap* ptmp = handle->pPtr;
     if (incoming != ptmp) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BGSPackageDataNameMap>::Acquire(incoming);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BGSPackageDataNameMap_dtor(ptmp);
             MemoryManager::Instance().Deallocate(ptmp, false);

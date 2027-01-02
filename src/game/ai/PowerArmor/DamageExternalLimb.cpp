@@ -33,9 +33,8 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -99,12 +98,6 @@ public:
     int eAVType;
 };
 
-namespace BGSBodyPartDefs
-{
-enum LIMB_ENUM
-{
-};
-}
 
 class BGSBodyPart
 {
@@ -187,7 +180,7 @@ class BGSEntryPoint
 public:
     enum ENTRY_POINT
     {
-        kModTargetDamage = 0x73
+        MOD_OUTGOING_LIMB_DAMAGE = 0x73
     };
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
 };
@@ -243,7 +236,7 @@ void DamageExternalLimb(Actor& arHitActor, const HitData& arHitData, BGSBodyPart
         if (spaggressor)
         {
             BGSObjectInstance targetInstance(&arHitActor, 0);
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModTargetDamage, spaggressor, &targetInstance,
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_OUTGOING_LIMB_DAMAGE, spaggressor, &targetInstance,
                                             pweaponObject ? &rweapon : &unarmedInstance, &flimbDamage);
         }
         float flimbConditionPre = arHitActor.GetActorValue(*plimbCondition);

@@ -258,7 +258,7 @@ int hkParserBuffer::read(int size)
 struct hkParserBuffer {
     uint8_t unk00[0x14];
     int32_t m_lexemeStart;
-    uint8_t* end;
+    uint8_t* m_pos;
     uint8_t* m_buffer_m_data;
     uint8_t unk28[0x10];
     uint32_t m_row;
@@ -267,7 +267,7 @@ struct hkParserBuffer {
 
 void hkParserBuffer_lexemeCommit(hkParserBuffer* state)
 {
-    uint8_t* end = state->end;
+    uint8_t* end = state->m_pos;
     for (uint8_t* current = state->m_buffer_m_data + state->m_lexemeStart; current < end; ++current)
     {
         uint8_t c = *current;
@@ -277,7 +277,7 @@ void hkParserBuffer_lexemeCommit(hkParserBuffer* state)
             state->m_col = 0;
         }
     }
-    state->m_lexemeStart = static_cast<int32_t>(state->end - state->m_buffer_m_data);
+    state->m_lexemeStart = static_cast<int32_t>(state->m_pos - state->m_buffer_m_data);
 }
 
 // @f4 0x141941d10  Havok/common/serialize/util/xml/hkParserBuffer.cpp:108

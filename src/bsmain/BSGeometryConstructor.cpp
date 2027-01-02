@@ -430,7 +430,7 @@ struct NiPoint3 {
 class BSArrowConstructor : public BSShapeConstructor {
 public:
     BSArrowConstructor(float w, const NiPoint3& d) : Vector(d) { fSize = w; }
-    virtual void CreateTriangleData() {}
+    virtual void CreateTriangleData();
     float fSize;
     NiPoint3 Vector;
 };

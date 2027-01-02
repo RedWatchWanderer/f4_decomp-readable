@@ -50,6 +50,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/TESContainer.h"
 
 // @f4 0x1404e05e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -382,23 +383,14 @@ namespace ns_ScriptLocals_ClearVariableList {
 // Script local variable storage used by a running script instance.
 
 
-// Per-instance script variable and action storage.  // src: PDB 1.10.155
-struct ScriptLocals
-{
-    Script* m_pMasterScript;
-    char m_cFlags;
-    BSSimpleList<void*>* m_pActionList;
-    BSSimpleList<SCRIPT_LOCAL*>* m_pLocalList;
-    SCRIPT_EFFECT_DATA* m_pScriptEffectData;
-
-    void ClearVariableList();  // src: PDB 1.10.155
-};
-
 void BSSimpleList_SCRIPT_LOCAL_dtor(BSSimpleList<SCRIPT_LOCAL*>* node);
+
+}   // namespace ns_ScriptLocals_ClearVariableList
 
 // Empties the variable list, freeing every stored value and the list nodes.
 void ScriptLocals::ClearVariableList()
 {
+    using namespace ns_ScriptLocals_ClearVariableList;
     BSSimpleList<SCRIPT_LOCAL*>* list = m_pLocalList;
     if (list != nullptr)
     {
@@ -430,7 +422,7 @@ void ScriptLocals::ClearVariableList()
         m_pLocalList = nullptr;
     }
 }
-}   // namespace ns_ScriptLocals_ClearVariableList
+
 
 // @f4 0x1404e0ce0  shared/tesforms/gameplay/TESScript.cpp:353
 namespace ns_ScriptLocals_CopyActionList {
@@ -721,14 +713,6 @@ bool ScriptLocals::IsReferenceVariable(uint32_t auiID)
 
 // @f4 0x1404e1320  shared/tesforms/gameplay/TESScript.cpp:594
 namespace ns_ScriptLocals_LoadGame {
-
-// src: PC_PDB_2019 (ACTION_OBJECT)
-struct ACTION_OBJECT
-{
-    TESForm* pForm;     // 00
-    uint32_t iFlags;   // 08
-};
-
 
 class ScriptLocals;
 
@@ -1056,24 +1040,12 @@ namespace ns_Script_ClearData {
 void Script_ClearVariableList(void* script);
 void Script_ClearAllReferenceObjects(void* script);
 
-// Script (RTTI: ??_R0?AVScript@@@8). Only the fields touched here are modelled.
-struct Script {
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* m_text;
-    void* m_data;
-
-    void ReleaseReferences();
-};
+}   // namespace ns_Script_ClearData
 
 // Clears the script's two global references under the shared lock.  // src: RTTI (Script), virtual slot 8
-void Script::ReleaseReferences()
+void Script::ClearData()
 {
+    using namespace ns_Script_ClearData;
     void* ref = m_data;
     ourFree(ref);
 
@@ -1083,7 +1055,7 @@ void Script::ReleaseReferences()
     Script_ClearVariableList(this);
     return Script_ClearAllReferenceObjects(this);
 }
-}   // namespace ns_Script_ClearData
+
 
 // @f4 0x1404e1820  shared/tesforms/gameplay/TESScript.cpp:985
 namespace ns_Script_Init {
@@ -1627,20 +1599,8 @@ bool Script::Load(TESFile* pFile)
 }   // namespace ns_Script_Load
 
 // @f4 0x1404e2250  shared/tesforms/gameplay/TESScript.cpp:1579
-namespace ns_Script_SetText {
 // src: PC_PDB_2019 0x1404e2250
 // void Script::SetText(const char* newText): replaces the script's source text with a copy of newText.
-
-// src: PC_PDB_2019 (Script : TESForm); only the field this function uses.
-class Script
-{
-public:
-    void SetText(const char* newText);
-
-    void* vtable;          // 00 (TESForm)
-    char formData[0x30];   // 08 (TESForm)
-    char* m_text;            // 38
-};
 
 void Script::SetText(const char* newText)
 {
@@ -1658,7 +1618,7 @@ void Script::SetText(const char* newText)
         m_text = 0;
     }
 }
-}   // namespace ns_Script_SetText
+
 
 // @f4 0x1404e2350  shared/tesforms/gameplay/TESScript.cpp:1662
 namespace ns_Script_CloneLocals {
@@ -1743,12 +1703,6 @@ ScriptLocals* Script::CloneLocals()
 
 // @f4 0x1404e2410  shared/tesforms/gameplay/TESScript.cpp:1675
 namespace ns_Script_CreateLocalList {
-// src: PDB 1.10.155
-struct SCRIPT_LOCAL {
-    unsigned int uiID;
-    float fValue;
-    bool bIsInteger;
-};
 
 // src: PDB 1.10.155
 struct ScriptVariable {
@@ -2273,7 +2227,6 @@ namespace ns_Script_ParseParameters {
 // when it is optional and the rest still fail.
 
 class ConsoleLog;
-class TESContainer;
 
 // src: local parameter type table, 88 entries indexed by SCRIPT_PARAM_TYPE
 struct ScriptParamInfo
@@ -2291,12 +2244,6 @@ class ConsoleLog
 {
 public:
     void PrintLine(const char* format, ...);
-};
-
-class TESContainer
-{
-public:
-    static bool ContainerCanHoldType(ENUM_FORM_ID formType);
 };
 
 struct SCRIPT_REFERENCED_OBJECT
@@ -3780,16 +3727,12 @@ struct TESDataHandler {
 // The data handler.  src: reasoned
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-// A console script.  src: RTTI
-class Script {
-public:
-    // Script::ClearAllProfilerTimers  // src: modding community (Buffout 4 PDB)
-    static void ClearAllProfilerTimers();
-};
+}   // namespace ns_Script_ClearAllProfilerTimers
 
 // Clears the profiler timers of every script.
 void Script::ClearAllProfilerTimers()
 {
+    using namespace ns_Script_ClearAllProfilerTimers;
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
         for (TESForm* script : BSTSingletonSDMBase_pinstanceS_TESDataHandler->scripts) {
             if (script && !ClearProfilerTimersFunctor(script)) {
@@ -3798,7 +3741,7 @@ void Script::ClearAllProfilerTimers()
         }
     }
 }
-}   // namespace ns_Script_ClearAllProfilerTimers
+
 
 // @f4 0x1404e5190  shared/tesforms/gameplay/TESScript.cpp:3210
 namespace ns_Script_ClearOptimizations {

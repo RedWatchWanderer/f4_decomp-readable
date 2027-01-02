@@ -4637,35 +4637,45 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(Entry* table, unsigned int hash, const Key& key, F& functor)
 {
-    bool removed = false;
-    if (table) {
+    bool result = false;
+    if (table)
+    {
         Entry* entry = GetEntry(table, hash);
-        if (!entry->IsEmpty()) {
+        if (!entry->IsEmpty())
+        {
             Entry* previous = 0;
-            do {
-                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
-                    if (functor(entry->GetValue())) {
-                        Entry* next = entry->GetNext();
-                        removed = true;
-                        if (next == sentinel) {
-                            if (previous)
-                                previous->SetNext(sentinel);
-                            entry->BSTScatterTableEntry_dtor_BSScript_BoundScript();
-                        } else {
-                            entry->BSTScatterTableEntry_dtor_BSScript_BoundScript();
-                            entry->Relocate(*next);
-                            next->SetNext(0);
-                        }
-                        ++freeCount;
+            do
+            {
+                if (Traits::Hasher::Equal(entry->GetKey(), key))
+                {
+                    result = functor(entry->GetValue());
+                    if (!result)
+                        break;
+                    Entry* next = entry->GetNext();
+                    if (next == sentinel)
+                    {
+                        if (previous)
+                            previous->SetNext(sentinel);
+                        entry->BSTScatterTableEntry_dtor_BSScript_BoundScript();
                     }
-                    break;
+                    else
+                    {
+                        // the second entry of the chain moves into the slot of the removed one
+                        entry->BSTScatterTableEntry_dtor_BSScript_BoundScript();
+                        entry->Relocate(*next);
+                        next->SetNext(0);
+                    }
+                    ++freeCount;
                 }
-                previous = entry;
-                entry = entry->GetNext();
-            } while (entry != sentinel);
+                else
+                {
+                    previous = entry;
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
         }
     }
-    return removed;
+    return result;
 }
 
 template <class Traits>

@@ -130,7 +130,7 @@ class MultiActivateManager
     enum BUTTON_INDEX
     {
         BTN_A,
-        kCancel,
+        BTN_B,
         BTN_X,
         BTN_Y
     };
@@ -190,7 +190,7 @@ void CompanionListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIndex,
             aData.TextStr.Set(pCommandText, 0);
             aData.IsEnabled = IsAvailable(spref.m_pObject, CompanionDisableMenuCommandDO_SC_pForm);
             break;
-        case MultiActivateManager::kCancel:
+        case MultiActivateManager::BTN_B:
             aData.TextStr.Set("$CANCEL", 0);
             aData.IsEnabled = true;
             break;

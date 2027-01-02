@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/gameplay/TESConditionFunctions in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include <intrin.h>
@@ -43,6 +46,9 @@
 #include "layout/BGSObjectInstance.h"
 #include "layout/EquippedItem.h"
 #include "layout/PlayerCharacter.h"
+#include <functional>
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -1138,7 +1144,6 @@ namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99 {
 // TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99: when the owner has its shared data, adds a_item to the data's list under the
 // data's lock.
 
-
 void BSReadWriteLock_LockForRead(ReadWriteLock* a_lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* a_lock) throw();
 
@@ -1462,7 +1467,6 @@ namespace ns_BGSListForm_ForEachInList_GetItemCountFunctor {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class Unknown_ScrapAllocator {
 public:
@@ -1476,7 +1480,6 @@ struct Unknown_Functor {
     const void* const* vtable;
     Unknown_ScrapAllocator* allocator;
 };
-
 
 // The forms a container holds that the condition counts.  src: PC_PDB_2019 (anonymous namespace)::GetItemCountFunctor
 struct GetItemCountFunctor {
@@ -1737,7 +1740,6 @@ namespace ns_GetItemCountFunctor_ctor {
 // BSTArrayBase constructor (not declared in BSTArray.h yet).
 void BSTArrayBase_ctor(BSTArrayBase* array);
 
-
 // A BSScrapArray of forms.
 struct GetItemCountFunctor {
     BSScrapArrayAllocator allocator;  // 00
@@ -1923,66 +1925,21 @@ void BSTThreadScrapFunction_BSContainer_ForEachResult_BSScript_Object::BSTThread
 }   // namespace ns_BSTThreadScrapFunction_dtor_BSContainer_ForEachResult
 
 // @f4 0x1404dd370  VC/functional:515
-namespace ns_std_Func_class_dtor_BSContainer_ForEachResult {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSContainer_ForEachResult(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSContainer_ForEachResult
+namespace BSScript {
+    class Object;
+}
+template std::_Func_class<enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1404dd3b0  VC/functional:637
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor {
-struct std_function_BSContainer_ForEachResult_BSScript_Object
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor();
-};
-
-void std_function_BSContainer_ForEachResult_BSScript_Object::std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSContainer { enum ForEachResult {}; }
+namespace BSScript { class Object; }
 }   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor
+template std::function<ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor::BSContainer::ForEachResult(ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor::BSScript::Object*)>::~function();
+
 
 // @f4 0x1404dd410
 namespace ns_FindAliasWithScript_dtor {
@@ -2057,37 +2014,14 @@ void BSScript_Object_operator_delete(void* apMem)
 
 // @f4 0x1404dd520  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct RefCounted : public BSIntrusiveRefCounted {
     virtual ~RefCounted();
-    long uiRefCount;  // 08
 };
 
-// NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    RefCounted* pPtr;
+template const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&);
 
-    SmartPointer* BSTSmartPointer_operator_assign_TESConditionFunctions(const SmartPointer& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_TESConditionFunctions(const SmartPointer& other)
-{
-    RefCounted* newObject = other.pPtr;
-    RefCounted* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 
 // @f4 0x1404dd700  shared/tesforms/gameplay/TESConditionFunctions.cpp:1570
 namespace ns_CheckIfItemIsEquippedFunctor_operator_call {
@@ -2302,7 +2236,6 @@ struct Container {
     BSTArrayBase base;
 };
 
-
 int GetItemCountFunctor_operator_call_TESForm(Container* self, Item* apFormListForm)
 {
     if (apFormListForm)
@@ -2409,6 +2342,10 @@ struct TBO_InstanceData
     int uiRefCount; // +0x8
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void* EquippedItem_scalar_deleting_dtor(EquippedItem* apArg1, int apArg2)
 {
@@ -2431,7 +2368,11 @@ void* EquippedItem_scalar_deleting_dtor(EquippedItem* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -2465,8 +2406,11 @@ struct ObjectTypeInfo
     int uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESObjectREFRDef_IAliasFunctor_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int apArg2)
@@ -2482,16 +2426,20 @@ void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int 
     BSFixedString_dtor(&apArg1->m18);
     if (apArg1->pScriptType != 0)
     {
-        ObjectTypeInfo* scriptType = apArg1->pScriptType;
+        ObjectTypeInfo* value4 = apArg1->pScriptType;
         if (_InterlockedDecrement((long*)&apArg1->pScriptType->uiRefCount) == 0)
         {
-            scriptType->vf0(1);
+            value4->vf0(1);
         }
     }
     apArg1->m0 = TESObjectREFRDef_IAliasFunctor_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -2638,7 +2586,6 @@ struct TBO_InstanceData
     virtual void vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 void BSScrapArrayAllocator_Deallocate(BSTArray_EquippedItem_BSScrapArrayAllocator*);
 
@@ -2788,7 +2735,7 @@ namespace BSScript {
 class TypeInfo {
 public:
     // The raw type codes.  src: reasoned (int 3 and bool 5, read from the code)
-    enum RawType { kNone = 0, kObject = 1, kString = 2, kInt = 3, kFloat = 4, kBool = 5 };
+    enum RawType { NONE = 0, OBJECT = 1, STRING = 2, INT = 3, FLOAT = 4, BOOL = 5 };
 
     // BSScript::TypeInfo::GetRawType  // src: modding community (Buffout 4 PDB)
     RawType BSScript_TypeInfo_GetRawType() const;
@@ -2823,7 +2770,7 @@ template <>
 bool TypeTraits<bool>::ExtractFromVariable(Variable& akVar, IVirtualMachine& vm)
 {
     bool result = false;
-    if (akVar.VarType.BSScript_TypeInfo_GetRawType() == TypeInfo::kBool) {
+    if (akVar.VarType.BSScript_TypeInfo_GetRawType() == TypeInfo::BOOL) {
         result = akVar.uiValue.p != 0;
     }
     return result;
@@ -2864,7 +2811,6 @@ unsigned ActorState::GetFlyState() const
 // @f4 0x1404ddfa0  game/ai/ActorState.h:45
 namespace ns_ActorState_GetFlying {
 // Same code as 0x140dc3af0 (matched). Original: ActorState::GetFlying
-
 
 extern "C" bool ActorState_GetFlying(TargetStruct* self)
 {
@@ -3234,27 +3180,6 @@ void* FixedStrings_QBip01Spine()
 {
     return FixedStrings_strBip01Spine;
 }
-
-// @f4 0x1404de7c0  bscore/BSTSmallArray.inl:77
-namespace ns_BSTSmallArrayHeapAllocator_104_QBuffer {
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_104_QBuffer();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_104_QBuffer()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_104_QBuffer
 
 // @f4 0x1404de7e0  game/ai/Actor.h:2578
 namespace ns_Actor_QCheckAddEffectDualCast {
@@ -5055,37 +4980,13 @@ void* std_Func_impl_Target_type_lambda_f95be250()
 }   // namespace ns_std_Func_impl_Target_type_lambda_f95be250
 
 // @f4 0x1404dee80  VC/functional:515
-namespace ns_std_Func_class_Tidy_BSContainer_ForEachResult {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSContainer_ForEachResult(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSContainer_ForEachResult
+namespace BSScript {
+    class Object;
+}
+template void std::_Func_class<enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1404deec0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_f95be250 {

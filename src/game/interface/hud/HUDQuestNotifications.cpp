@@ -35,6 +35,7 @@
 #include "layout/BSTOptional_HUDNotificationDisplayData.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ObjectivesInWayOfXP;
@@ -3784,7 +3785,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ObjectivesInWayOfXP > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3792,10 +3792,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Objectives
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ObjectivesInWayOfXP> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ObjectivesInWayOfXP
@@ -3844,7 +3841,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ObjectivesInWayOfXP >* BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3852,10 +3848,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ObjectivesInWayOfXP >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ObjectivesInWayOfXP>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ProcessEvent

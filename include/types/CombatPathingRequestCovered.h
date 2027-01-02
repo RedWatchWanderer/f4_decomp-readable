@@ -13,6 +13,7 @@ class CombatNavmeshSearch;
 class CombatPathingRequestCovered : public CombatPathingRequest
 {
 public:
+    CombatPathingRequestCovered();
     virtual ~CombatPathingRequestCovered();
     virtual void FinishedSearch(CombatNavmeshSearch *);
     virtual void LoadGame(BGSLoadGameBuffer *);

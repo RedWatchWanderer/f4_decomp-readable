@@ -3472,12 +3472,12 @@ public:
     };
     class Line {
     public:
-        bool IsData8() const { return ((Flags >> 31) & 1) != 0; }
+        bool IsData8() const { return ((MemSize >> 31) & 1) != 0; }
         unsigned GetNumGlyphs() const { return IsData8() ? Data8.GlyphsCount : Data32.GlyphsCount; }
         void* GetGlyphs() const { return IsData8() ? (void*)Data8.Glyphs : (void*)Data32.Glyphs; }
         FormatDataEntry* GetFormatData() const;
         GlyphIterator Begin() const;
-        unsigned Flags;   // 00
+        unsigned MemSize;   // 00
         union {
             struct { unsigned GlyphsCount; uint8_t pad[0x22]; uint8_t Glyphs[1]; } Data32;   // count 04, glyphs 2a
             struct { uint8_t pad[0x18]; uint8_t GlyphsCount; uint8_t pad2; uint8_t Glyphs[1]; } Data8;   // count 1c, glyphs 1e
@@ -12773,7 +12773,14 @@ protected:
         Shift_Display   = 11,
         Mask_Bullet     = 0x8000
     };
-    UInt16 PresentMask;
+    unsigned  RefCount;
+    unsigned* pTabStops;
+    UInt16    BlockIndent;
+    SInt16    Indent;
+    SInt16    Leading;
+    UInt16    LeftMargin;
+    UInt16    RightMargin;
+    UInt16    PresentMask;
 public:
     AlignType GetAlignment() const     { return (AlignType)((PresentMask & Mask_Align) >> Shift_Align); }
 };
@@ -12792,6 +12799,13 @@ class Paragraph : public NewOverrideBase<StatRender_Text_Mem>
 public:
     const ParagraphFormat* GetFormat() const { return pFormat.GetPtr(); }
 private:
+    class TextBuffer
+    {
+        wchar_t* pText;
+        UPInt    Size;
+        UPInt    Allocated;
+    };
+    TextBuffer              Text;
     Ptr<ParagraphFormat>    pFormat;
 };
 class StyledText : public RefCountBaseNTS<StyledText, StatRender_Text_Mem>
@@ -12811,6 +12825,7 @@ public:
     }
     unsigned GetParagraphsCount() const { return (unsigned)Paragraphs.GetSize(); }
 protected:
+    class Allocator*        pTextAllocator;     // a Ptr<Allocator> in the record
     ParagraphArrayType      Paragraphs;
 };
 }}}

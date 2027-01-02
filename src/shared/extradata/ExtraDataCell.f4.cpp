@@ -19,7 +19,7 @@ class BSExtraData
 {
 public:
     virtual ~BSExtraData() {}
-    virtual int GetType() const { return 0; }
+    virtual int GetType() const;
 
     BSExtraData* next;   // 0x08
     long         unk10;  // 0x10

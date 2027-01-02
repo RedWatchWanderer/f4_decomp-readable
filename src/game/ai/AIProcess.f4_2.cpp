@@ -10,6 +10,7 @@
 #include "types/ActorPackageData.h"
 #include "types/CachedValues.h"
 #include "ENUM_FORM_ID.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 // @f4 0x140e2bcb0  game/ai/AIProcess.cpp:2388
 class TESPackage;
@@ -90,11 +91,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -162,10 +162,6 @@ public:
     void UpdatePackageData(TESPackage* apPackage);
 };
 
-enum PACKAGE_PROCEDURE_TYPE
-{
-    PACKAGE_PROCEDURE_TYPE_NONE = -1
-};
 
 class Procedure
 {
@@ -299,7 +295,7 @@ void AIProcess::LoadPackageFromExtraData(Actor* apMob)
         apMob->AddChangeFlagsForPackage(CurrentPackage.pPackage);
         int iindex = apMob->QExtraList()->GetPackageExtraIndex();
         PACKAGE_PROCEDURE_TYPE eprocType = QProcedureType(CurrentPackage.pPackage);
-        if (eprocType != PACKAGE_PROCEDURE_TYPE_NONE && iindex >= Procedure::GetProcedureCount(eprocType))
+        if (eprocType != PACKAGE_PROCEDURE_NONE && iindex >= Procedure::GetProcedureCount(eprocType))
             iindex = 0;
         CurrentPackage.iCurrentProcedureIndex = iindex;
 

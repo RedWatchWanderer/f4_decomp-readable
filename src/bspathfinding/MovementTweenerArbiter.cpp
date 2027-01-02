@@ -640,7 +640,6 @@ public:
     virtual void* GetInterface(const void* apID);
 };
 
-
 // src: PC_PDB_2019 (MovementCorrection, reduced; field names reasoned from use)
 struct MovementCorrection
 {
@@ -700,7 +699,6 @@ private:
     T* pPtr;
 };
 
-
 // src: RTTI for MovementAgent. The interface lookup uses the arbiter type as its key.
 class MovementAgent {
 public:
@@ -719,9 +717,6 @@ public:
 private:
     std::aligned_storage<16, 8>::type arbiterData;
 };
-
-
-
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -797,7 +792,6 @@ public:
         size -= auiCount;
     }
 };
-
 
 class MovementAgent
 {
@@ -925,8 +919,6 @@ void MovementTweenerArbiter::SaveGame(BSPathingStreamWrite& arStream)
 // @f4 0x1424f6db0  bspathfinding/MovementTweenerArbiter.cpp:501
 namespace ns_MovementTweenerArbiter_LoadGame {
 
-
-
 // A part of a movement controller that decides on the movement.  src: PC_PDB_2019 MovementArbiter
 class MovementArbiter : public BSIntrusiveRefCounted {
 public:
@@ -935,7 +927,6 @@ public:
 
     const IMovementState* pMovementState;
 };
-
 
 // How each type is read from a pathing stream.  src: f4decomp_symbols.json (BSPathingStream::Trait<float>::Read)
 namespace BSPathingStream {
@@ -957,8 +948,6 @@ namespace BSPathingStream {
         }
     };
 }
-
-
 
 // The data tracker of the tweener agents.  src: PC_PDB_2019 IMovementAgentDataTracker
 template <class Agent, class Data>
@@ -1174,7 +1163,6 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-
 struct MovementData
 {
     uint64_t unk00;
@@ -1191,7 +1179,6 @@ struct MovementHandlerOutputDataSmallDelta : public MovementData
     uint32_t unk34;
     uint64_t unk38;
 };
-
 
 struct MovementTweenerAgentOutputData
 {
@@ -1222,9 +1209,6 @@ public:
     uint64_t unknown008;
     const IMovementState* pMovementState;
 };
-
-
-
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1378,7 +1362,6 @@ extern "C" {
     extern const void* IMovementTweenerAgent_StageString;
 }
 
-
 extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(MovementTweenerAgent* self, BSFixedString* arStage)
 {
     if (arStage->pData == IMovementTweenerAgent_StageString)
@@ -1461,127 +1444,6 @@ uint32_t Find(IMovementTweenerAgentPtrArray& arArray, IMovementTweenerAgent*& ar
 }
 }   // namespace ns_Find_IMovementTweenerAgent_BSTArrayHeapAllocator_IMovementTweenerAgent
 
-// @f4 0x1424f74b0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementTweenerArbiter {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementTweenerArbiter;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementTweenerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public BSTDerivedCreator<MovementTweenerArbiter, MovementArbiter > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementArbiter>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementTweenerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementTweenerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementTweenerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementTweenerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementTweenerArbiter
-
-// @f4 0x1424f7500  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementTweenerArbiter {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementArbiter;
-class MovementTweenerArbiter;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementTweenerArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementArbiter>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementTweenerArbiter
-
 // @f4 0x1424f7550  bspathfinding/MovementArbiter.h:157
 namespace ns_AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor {
 // Vtables stored into the object during construction.
@@ -1614,6 +1476,12 @@ template BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1424f7860
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementTweenerArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1629,7 +1497,9 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1637,6 +1507,12 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 
 // @f4 0x1424f78b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementTweenerArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1652,7 +1528,9 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1660,6 +1538,12 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x1424f7900
 namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementTweenerArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1675,7 +1559,9 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1848,40 +1734,6 @@ template unsigned int BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::A
 // @f4 0x1424f7c80  bscore/BSTArray.inl:1188
 template void BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::Clear(bool);
 
-// @f4 0x1424f7cb0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Create {
-
-class MovementTweenerArbiter;
-
-
-MovementArbiter* MovementTweenerArbiter_ctor(void* memory);  // MovementTweenerArbiter's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementTweenerArbiter, MovementArbiter>'s vtable, shared by the factory classes built on it). Makes a new MovementTweenerArbiter on the
-// engine heap for this creator.
-MovementArbiter* Create(BSTDerivedCreator<MovementTweenerArbiter, MovementArbiter>* creator)
-{
-    void* memory = operator new(0x110);
-    if (memory) {
-        return MovementTweenerArbiter_ctor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Create
-
-// @f4 0x1424f7d00  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementArbiter_DESTRUCTOR_DECLARED
-#define MovementArbiter_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-
 // @f4 0x1424f7d20  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -2014,7 +1866,6 @@ void init_DEG_1_MovementTweenerArbiter()
 
 // @f4 0x142b3a220  bspathfinding/MovementTweenerArbiter.cpp:71
 
-
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting bUseTweenedAnimationsSC;   // INISetting "bUseTweenedAnimations:Pathfinding"
@@ -2100,7 +1951,6 @@ void atexit_autoRegisterMovementTweenerArbiter()
 
 // @f4 0x142c025e0
 namespace ns_atexit_bUseTweenedAnimationsSC {
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseTweenedAnimationsSC;

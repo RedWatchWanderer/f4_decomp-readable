@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <float.h>
 #include "types/VATS.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141244140  game/ai/camera/FirstPersonState.cpp:558
 extern float NI_HALF_PI_FirstPersonState;
@@ -130,16 +131,10 @@ void FirstPersonState::FirstPersonState_UpdateSittingRotation()
         if (pdoLimit && pdoLimit->maxYaw > 0.0f)
             flimit = pdoLimit->maxYaw;
         float minYaw = -flimit;
-        if (fSittingRotation > flimit)
-            fSittingRotation = flimit;
-        else if (fSittingRotation < minYaw)
-            fSittingRotation = minYaw;
+        BSClamp(fSittingRotation, minYaw, flimit);
         float maxDown = fSittingMaxLookingDown.uValue.f * DEG_TO_RAD_FirstPersonState;
         float maxUp = -(fPlayerMaxLookUp.uValue.f * DEG_TO_RAD_FirstPersonState);
-        if (fSittingPitch > maxDown)
-            fSittingPitch = maxDown;
-        else if (fSittingPitch < maxUp)
-            fSittingPitch = maxUp;
+        BSClamp(fSittingPitch, maxUp, maxDown);
     }
     else
     {
@@ -255,10 +250,7 @@ void FirstPersonState::CalculatePitchOffsetMult(float afTarget) {
     fCurrPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, afTarget, 0.0f, fframeDelta, faccel,
                                                         fmaxSpeed, afTarget * 0.01f, fmaxSpeed * 0.01f);
     const float minimum = f1stPitchOffsetTarget_G.uValue.f * 0.99f;
-    if (fCurrPitchOffsetMult > 1.01f)
-        fCurrPitchOffsetMult = 1.01f;
-    else if (!(fCurrPitchOffsetMult >= minimum))
-        fCurrPitchOffsetMult = minimum;
+    BSClamp(fCurrPitchOffsetMult, minimum, 1.01f);
 }
 }   // namespace ns_FirstPersonState_CalculatePitchOffsetMult
 

@@ -7,6 +7,7 @@
 class PathingRequestRotate : public PathingRequest
 {
 public:
+    PathingRequestRotate();
     virtual ~PathingRequestRotate();
 
 public:

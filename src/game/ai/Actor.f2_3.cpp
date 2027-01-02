@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/PROCESS_TYPE.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[64];
 
 // @f4 0x140d866a0  game/ai/Actor.cpp:5229
@@ -15,7 +16,6 @@ extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison
 extern "C" const float fHk2BSScaleSC_Actor;
 
 
-enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0 };
 
 class AIProcess {
 public:
@@ -62,7 +62,7 @@ private:
     }
     PROCESS_TYPE GetCurrentProcessType() const
     {
-        return pCurrentProcess ? pCurrentProcess->GetProcessType() : kInvalidProcess;
+        return pCurrentProcess ? pCurrentProcess->GetProcessType() : PROCESS_TYPE_NONE;
     }
 
     char beforeActorState[0x130];
@@ -80,7 +80,7 @@ float Actor::GetHeight() const
         NiPoint3 upper;
         NiPoint3 lower;
     } referenceBounds;
-    if (GetCurrentProcessType() == kHighProcess) {
+    if (GetCurrentProcessType() == PROCESS_TYPE_HIGH) {
         float height = pCurrentProcess->GetActorHeight();
         if (height == 0.0f) {
             const float extent = GetBoundMax(referenceBounds.upper).z - GetBoundMin(referenceBounds.lower).z;

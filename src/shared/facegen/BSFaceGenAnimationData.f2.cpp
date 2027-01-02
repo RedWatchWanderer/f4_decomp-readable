@@ -6,6 +6,8 @@
 #include <string.h>
 #include "SEX.h"
 #include "types/LipSynchAnim.h"
+#include "enums/BSFaceGenAnimationUtils_UpdateFromLipResult.h"
+#include "enums/FaceEmotionalIdles_TransitionRequestResult.h"
 
 // @f4 0x140667e50  shared/facegen/BSFaceGenAnimationData.cpp:611
 struct LipResourceEntry {
@@ -29,7 +31,6 @@ namespace FaceEmotionalIdles {
 struct InstanceData {
   unsigned uiInstanceHandle;
 };
-enum TransitionRequestResult { TR_FAILED };
 TransitionRequestResult TransitionToState(const BSFixedString &arState,
                                           const InstanceData &arData,
                                           float afTransitionTime) throw();
@@ -46,7 +47,6 @@ struct UpdateChannelsFromLipFile {
   const float fBlendOutTime;
   SEX eSex;
 };
-enum UpdateFromLipResult { Unavailable = -1, Playing, Finished };
 UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
                                           float afDeltaTime,
                                           const FaceEmotionalIdles::InstanceData &arEmotionalData) throw();
@@ -100,13 +100,13 @@ bool BSFaceGenAnimationData::UpdateMorphsFromLip(float afDeltaTime) {
       BSFaceGenAnimationUtils::UpdateChannelsFromLip(data, afDeltaTime, EmotionalIdleHandle);
   bool bChanged;
   float *pcspRaw = CurrentSpeechMorphData;
-  if (result == BSFaceGenAnimationUtils::Playing || BSAudioManager_QInstance().QSoundIgnoresLip()) {
+  if (result == BSFaceGenAnimationUtils::ChannelsChanged || BSAudioManager_QInstance().QSoundIgnoresLip()) {
     fCurrentSpeechTime = data.fCurrentTime;
     bChanged = true;
   } else {
     bChanged = false;
   }
-  if (result == BSFaceGenAnimationUtils::Unavailable) {
+  if (result == BSFaceGenAnimationUtils::LipFileNotAvailable) {
     if (ucLipSynchState == LIP_SYNC_STATE_ENDING) {
       float fDecay = fAllowedBlendLipMorphOutSpeedPerSecond_uValue_str * afDeltaTime;
       bool bAny = false;

@@ -61,7 +61,7 @@ struct hknpQueryFilterData
 class hknpCollisionFilter : public hkReferencedObject
 {
 public:
-    enum Type { TYPE_BS_CUSTOM = 4 };
+    enum Type { TYPE_USER = 4 };
     hkEnum<Type, unsigned char> m_type;
 };
 
@@ -115,7 +115,7 @@ class hknpBSCustomCollisionFilter : public hknpCollisionFilter
 public:
     hknpBSCustomCollisionFilter()
     {
-        m_type = TYPE_BS_CUSTOM;
+        m_type = TYPE_USER;
         CollideAgainstLayers = 0;
         CustomFilter.uiFilter = 0;
         IgnoreNoCollisionFlag = false;
@@ -138,29 +138,32 @@ struct hknpCollisionResult
 {
     struct BodyInfo
     {
-        BodyInfo()
-            : m_bodyId(0x7fffffff)
-            , m_shapeMaterialId(0xffff)
-            , m_shapeKey(0xffffffff)
-            , m_shapeCollisionFilterInfo(0)
-            , m_shapeUserData(0)
-        {}
+        BodyInfo() { reset(); }
         hknpBodyId m_bodyId;
         hknpMaterialId m_shapeMaterialId;
         hkPadSpu<unsigned int> m_shapeKey;
         hkPadSpu<unsigned int> m_shapeCollisionFilterInfo;
         hkPadSpu<unsigned __int64> m_shapeUserData;
+
+        void reset()
+        {
+            m_bodyId = hknpBodyId(0x7fffffff);
+            m_shapeKey = 0xffffffff;
+            m_shapeMaterialId = hknpMaterialId(0xffff);
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
     };
 
     void reset()
     {
-        m_position.setZero();
-        m_normal.setZero();
-        m_fraction = 3.40282e38f;
         m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
-        m_queryBodyInfo = BodyInfo();
-        m_hitBodyInfo = BodyInfo();
+        m_fraction = 3.40282e38f;
+        m_position.setZero();
+        m_normal.setZero();
+        m_queryBodyInfo.reset();
+        m_hitBodyInfo.reset();
     }
 
     hkVector4f m_position;

@@ -26,6 +26,7 @@
 #include "types/NiTimeController.h"
 #include "types/ShadowSceneNode.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1428d9820  bsshader/BSShadowFrustumLight.cpp:192
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -311,7 +312,7 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
     const float fraction = focusShadowSize / uitargetHeight;
     NiCamera::Port port(0, 0, 0, 0);
     port.m_right = fraction > 1.0f ? 1.0f : fraction;
-    port.m_top = fraction > 1.0f ? 1.0f : fraction;
+    port.m_top = BSMIN(1.0f, fraction);
     shadowMapData->spCamera->m_kPort = port;
 
     NiUpdateData kupdata;

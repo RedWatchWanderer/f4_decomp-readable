@@ -28,13 +28,13 @@ struct ObjectstoAcquire;
 struct Owner;
 class TESPackage;
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_0 = 0 };
-enum PACK_TARG_TYPE { PACK_TARG_TYPE_0 = 0, PACK_TARG_TYPE_3 = 3 };
-enum PACK_LOC_TYPE { PACK_LOC_TYPE_3 = 3 };
-enum PROCESS_TYPE { PROCESS_TYPE_3 = 3 };
 
 #include "NiPointer.h"
 #include "enums/PTYPE.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 
 template<class Handle> class BSPointerHandleManager;

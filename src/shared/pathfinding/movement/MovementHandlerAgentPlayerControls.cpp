@@ -121,7 +121,6 @@ private:
     unsigned char state[0x10];
 };
 
-
 class __declspec(novtable) IMovementSetPlayerControls {
 public:
     virtual void SetControls() = 0;
@@ -131,7 +130,6 @@ class __declspec(novtable) IMovementQueryDesiredDeltas {
 public:
     virtual void QueryDeltas() = 0;
 };
-
 
 class __declspec(novtable) HandlerBase_MovementHandlerAgent_ctor
     : public MovementAgent, public IMovementHandlerAgent, public IMovementSetPlayerControls,
@@ -857,50 +855,6 @@ void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, ui
     return status;
 }
 
-// @f4 0x140284fb0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
-// vtable of AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentPlayerControls;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_MovementAgent();
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the MovementAgent
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_MovementHandlerAgentPlayerControls(const void** creator, const BSFixedString& arIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, arIdentifier, &self);
-    *creator = &AutoRegisterCreator_vftable_MovementHandlerAgentPlayerControls;
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls
-
-// @f4 0x140285000  bssystem/bstfactory.h:205
-// vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_MovementAgent();
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-// (constructor): registers the creator under its key with the MovementAgent factory manager.
-const void** AutoRegisterFactory_MovementHandlerAgentPlayerControls(const void** creator, const BSFixedString& key)
-{
-    *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, key, &self);
-    return creator;
-}
-
 // @f4 0x140285050  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor {
 // Vtables stored into the object during construction.
@@ -944,7 +898,6 @@ struct CurrentMovementData {
     NiPoint3A MovementSpeed;
     NiPoint3A RotationSpeed;
 };
-
 
 namespace Movement {
 struct MaxSpeeds {
@@ -1198,47 +1151,6 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Movement
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_scalar_deleting_dtor
 
-// @f4 0x140285940  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls {
-class MovementAgent;
-
-MovementAgent* MovementHandlerAgentPlayerControls_ctor(void* memory);
-
-class PlayerControlsAgentCreator
-{
-public:
-    MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls() const;
-};
-
-MovementAgent* PlayerControlsAgentCreator::BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls() const
-{
-    const size_t playerControlsAgentSize = 0x90;
-
-    void* memory = operator new(playerControlsAgentSize);
-    return memory ? MovementHandlerAgentPlayerControls_ctor(memory) : 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls
-
-// @f4 0x140285990  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls {
-class MovementHandlerAgentPlayerControls
-{
-public:
-    virtual ~MovementHandlerAgentPlayerControls();
-};
-
-class MovementHandlerAgentPlayerControlsCreator
-{
-public:
-    void BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls(MovementHandlerAgentPlayerControls* agent);
-};
-
-void MovementHandlerAgentPlayerControlsCreator::BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls(MovementHandlerAgentPlayerControls* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls
-
 // @f4 0x1402859b0  bspathfinding/IMovementState.h:100
 namespace ns_IMovementState_GetCurrentMaxSpeeds {
 struct IMovementState {
@@ -1254,7 +1166,6 @@ struct IMovementState {
     virtual void s9();
     virtual void DoGetCurrentMaxSpeeds();
 };
-
 
 void IMovementState_GetCurrentMaxSpeeds(__int64 self)
 {
@@ -1272,7 +1183,6 @@ struct IMovementState {
     virtual void s3();
     virtual void DoGetEulerAngles();
 };
-
 
 void IMovementState_GetEulerAngles(__int64 self)
 {
@@ -1321,7 +1231,6 @@ struct IMovementState
     virtual void DoGetSprinting();
     void GetSprinting();
 };
-
 
 void IMovementState::GetSprinting()
 {
@@ -1456,7 +1365,6 @@ struct BSPathingStreamRead {
     virtual void s9();
     virtual void DoRead();
 };
-
 
 void BSPathingStream_Trait_bool_Read(__int64 arStream)
 {
@@ -1607,7 +1515,6 @@ void InitINISetting_fThirdPersonTransitionExtraAngularSpeed()
 
 // @f4 0x1429bee70  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:63
 namespace ns_init_bDoPlayerControlsPickIdleSC {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

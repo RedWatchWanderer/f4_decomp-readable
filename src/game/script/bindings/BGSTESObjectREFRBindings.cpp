@@ -7651,8 +7651,8 @@ class CachedErrorMessageImpl : public ErrorMessageBase_BSScript_ICachedErrorMess
 {
 public:
     CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor(&text); }
-    virtual void Dummy0() {}
-    virtual void Dummy1() {}
+    virtual void Dummy0();
+    virtual void Dummy1();
     T value;
     FixedString text;
 };
@@ -10229,7 +10229,7 @@ void GameScript_A0x4e78afc4_Reload3DHelper(TESObjectREFR* arRef)
 {
     TESObjectREFR* match = (arRef->cFormType == ACHR_ID) ? arRef : nullptr;
     if (match)
-        return arRef->Set3DUpdateFlag(0x37);
+        return arRef->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(0x37));
 
     arRef->Set3D(0, 1);
 
@@ -17130,7 +17130,7 @@ class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
     enum AVType {
         CONDITION = 5,
-        kAll = 10
+        TYPE_COUNT = 10
     };
 
     // ForEachActorValue<lambda> (its lambda type name cannot be written in source)
@@ -17191,7 +17191,7 @@ struct FilteredActorValueVisitor {
     FilteredActorValueVisitor(const SumDamageLambda& arFunctor, ActorValue::AVType aeType) : rFunctor(arFunctor), eType(aeType) {}
     __forceinline BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if ((eType == ActorValue::kAll || apInfo->eAVType == (uint32_t)eType) && !apInfo->GetIsHidden())
+        if ((eType == ActorValue::TYPE_COUNT || apInfo->eAVType == (uint32_t)eType) && !apInfo->GetIsHidden())
             return rFunctor.BGSTESObjectREFRBindings_lambda_e7061bee_operator_call(apInfo);
         return BSContainer::Continue;
     }
@@ -18627,7 +18627,7 @@ struct InventoryStackState {
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
-    kNPC_ = 0x2d
+    NPC__ID = 0x2d
 };
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
@@ -18665,7 +18665,7 @@ struct UniqueIDOwner0ec14f25 {
             TESForm*** slot = found;
             result = BSContainer::Stop;
             TESForm* owner = stack.spExtra->ExtraDataList_GetOwner();
-            if (owner && owner->cFormType == kNPC_) {
+            if (owner && owner->cFormType == NPC__ID) {
                 **slot = owner;
             }
         }

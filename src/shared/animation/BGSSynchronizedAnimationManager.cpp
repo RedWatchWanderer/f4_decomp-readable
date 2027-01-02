@@ -1,6 +1,9 @@
 // Functions of shared/animation/BGSSynchronizedAnimationManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "BSReadWriteLock.h"
@@ -74,6 +77,7 @@
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
 #include "Actor.h"
+#include "BSTSmartPointer.h"
 
 class hkbCharacter;
 template <class L, class R> struct ArrayEqualFunctor;
@@ -147,15 +151,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   T *operator->() const throw() { return m_pObject; }
   operator T *() const throw() { return m_pObject; }
@@ -199,7 +203,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   }
   return spSmartPointerOut.m_pObject != 0;
 }
-
 
 extern void AIProcess_ResetDeferredKillStatus(AIProcess *self) throw();
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void *self) throw();
@@ -602,7 +605,6 @@ public:
     bool operator!=(const BSPointerHandle& arOther) const { return this->iBits != arOther.iBits; }
 };
 
-
 // src: PDB 1.10.155 (the interface: GetSmartPointer and its parameters, the handle-reference overload)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -743,7 +745,6 @@ struct CharacterData
     bool bForcedTo3rdPerson;
     uint8_t unknown146[0xa];
 };
-
 
 // src: PDB 1.10.155 (class, bases, members, size 0xc0, SwitchPlayerPerspective)
 class BGSSynchronizedAnimationInstance : public BSIntrusiveRefCounted, public BSTEventSink<BSTransformDeltaEvent>
@@ -1079,11 +1080,9 @@ public:
     unsigned int iHandle;
 };
 
-
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1177,7 +1176,6 @@ public:
 // src: PC_PDB_2019, manager bases
 class AnimationDataSetupEvent;
 class AnimationDataCleanupEvent;
-
 
 // src: PC_PDB_2019, manager layout
 class BGSSynchronizedAnimationManager :
@@ -1406,7 +1404,6 @@ void BGSSynchronizedAnimationManager::Revert()
 namespace ns_BGSSynchronizedAnimationManager_SceneEventData_ctor_NiTransform {
 void BSFixedString_ctor_2(BSFixedString* result, const BSFixedString& source);
 
-
 namespace BGSSynchronizedAnimationManager
 {
 struct SceneEventData
@@ -1585,7 +1582,6 @@ struct AnimationRegistry {
     char animationMap[8];
 };
 
-
 extern AnimationRegistry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern void BSResource_ID_ctor_char_BSResourceID(BSResource_ID*, const char*);
 extern void BSResource_EntryDBBase_DirectoryForEachStream_lambda_7be37b06(void*, uint32_t, BSResource_ID**);
@@ -1648,7 +1644,6 @@ void SynchronizedAnimationSingleton::KillSDM()
         BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton = 0;
     }
 }
-
 
 // @f4 0x1408129e0  shared/animation/BGSSynchronizedAnimationManager.cpp:2667
 // Does nothing (an empty override or callback).
@@ -2110,7 +2105,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                       8> >
 {
 };
-
 
 namespace BGSSynchronizedAnimationManager
 {
@@ -3044,52 +3038,6 @@ int SegmentedRecordArray_IndexOfId(BSTObjectArena_CharacterData_BSTObjectArenaSc
 }
 }   // namespace ns_Find_CharacterData
 
-// @f4 0x1408150e0  bscore/bstarrayalg.h:197
-// src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start,
-    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor) {
-    uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < fields[4] && result == UINT32_MAX; ++i) {
-        const uint32_t* data = (fields[0] & 0x80000000u) ? (fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
-            result = i;
-        }
-    }
-    return result;
-}
-
-// @f4 0x140815140  bscore/bstarrayalg.h:220
-namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator_8 {
-struct BSTArray
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    union
-    {
-        uint32_t* heapEntries;
-        uint32_t localEntries[2];
-    };
-    uint32_t iSize;
-};
-
-int Find_BSPointerHandle_8(BSTArray* arArray, const uint32_t& arValue)
-{
-    uint32_t count = arArray->iSize;
-    int found = -1;
-    for (uint32_t i = 0; i < count && found == -1; ++i)
-    {
-        uint32_t* entries;
-        if (arArray->flags & 0x80000000u)
-            entries = arArray->localEntries;
-        else
-            entries = arArray->heapEntries;
-        if (entries[i] == arValue)
-            found = (int)i;
-    }
-    return found;
-}
-}   // namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator_8
-
 // @f4 0x1408151a0  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_BSTObjectArenaHeapAlignAlloc {
 struct BSTScatterTableDefaultKVStorage {};
@@ -3166,7 +3114,6 @@ static inline unsigned int SceneEventHash(BSFixedString const& aKey)
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
 };
-
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits {
@@ -4331,18 +4278,6 @@ uint8_t* InitializeAlignedArrayFor150ByteEntries(uint8_t* fields, uint32_t aiRes
 }
 }   // namespace ns_BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_ctor
 
-// @f4 0x1408164e0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_TESObjectREFR_8 {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor_TESObjectREFR_8(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_8
-
 // @f4 0x140816510  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BGSSynchronizedAnimationInstance {
 void BSTArrayHeapAllocator_ctor(void* alloc);
@@ -4570,7 +4505,6 @@ public:
     };
 };
 
-
 template <class First, class Second>
 struct BSTTuple
 {
@@ -4695,7 +4629,6 @@ public:
     BSFixedString(const BSFixedString& rhs);
     const char* pData;
 };
-
 
 template <class T, class Allocator>
 class BSTArray {
@@ -5170,7 +5103,6 @@ void BSTTuple_dtor_BSFixedString(MemberChain* object)
 // @f4 0x140817a80
 namespace ns_CharacterData_dtor {
 
-
 struct HeapArray
 {
     BSTArrayHeapAllocator allocator;
@@ -5228,26 +5160,15 @@ void SyncData_dtor(SyncData* record)
 }   // namespace ns_SyncData_dtor
 
 // @f4 0x140817b60  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_BGSSynchronizedAnimationInstance(RefObject* other);
+struct BGSSynchronizedAnimationInstance : public BSIntrusiveRefCounted
+{
+    virtual ~BGSSynchronizedAnimationInstance();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSSynchronizedAnimationInstance(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<BGSSynchronizedAnimationInstance, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<BGSSynchronizedAnimationInstance, BSTSmartPointerIntrusiveRefCount>::operator=(
+        BGSSynchronizedAnimationInstance*);
+
 
 // @f4 0x140817bd0
 namespace ns_BGSSynchronizedAnimationManager_SceneEventData_operator_assign {
@@ -5841,7 +5762,6 @@ struct AlignedHeapArrayParts {
     BSTArrayBase base;  // 10
 };
 
-
 void BSTArray_ConstructItems_CharacterData(AlignedHeapArrayParts* array, uint32_t index, uint32_t count, const CharacterData& value);  // constructs items
 
 // src: reasoned name (BSTArray<T, A>::push_back, one instance of the template). Makes room for one 0x150-byte item
@@ -5856,20 +5776,6 @@ uint32_t BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Add(Al
     return iindex;
 }
 }   // namespace ns_BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Add
-
-// @f4 0x140818870  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSPointerHandle_8 {
-extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
-struct BSTArray { uint32_t capacity; uint32_t padding; union { uint32_t* heap; uint32_t inlineData[2]; }; uint32_t count; };
-struct Allocator { void* vtable; BSTArray* array; };
-uint32_t BSTArrayBase_AddUninitialized(uint32_t*, Allocator*, uint32_t, uint32_t);
-uint32_t BSTArray_Add_BSPointerHandle_8(BSTArray* array, const layout::BSPointerHandle_TESObjectREFR* aValue) {
- Allocator allocator = { BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, array };
- uint32_t iindex = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity & 0x7fffffff, 4);
- if (iindex != uint32_t(-1)) { uint32_t* data = (array->capacity & 0x80000000) ? array->inlineData : array->heap; uint32_t* slot = data + iindex; if (slot) *slot = aValue->iBits; }
- return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSPointerHandle_8
 
 // @f4 0x1408188f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTSmartPointer_BGSSynchronizedAnimationInstance_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
@@ -6045,36 +5951,6 @@ uint32_t BSTArray_AddUninitialized_CharacterData(AlignedHeapArrayParts* array)
     return array->base.AddUninitialized(allocator, capacity, 0x150);
 }
 }   // namespace ns_BSTArray_AddUninitialized_CharacterData
-
-// @f4 0x140818cc0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_8 {
-// The small-block allocator of a 32-bit-handle array. Its first word holds the capacity
-// with the top bit set when the sole element is stored inline instead of on the heap.
-// include/ does not model this allocator type yet.  src: RTTI
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlags;
-    uint32_t pad0C;
-    union {
-        uint32_t* heapData;
-        uint32_t inlineData;
-    };
-};
-
-// The array object: its allocator first, then the shared element-count base.
-struct HandleArray {
-    BSTSmallArrayHeapAllocator<8> allocator;
-    BSTArrayBase base;
-};
-
-// Adds one uninitialized 32-bit handle to the array and returns its index.
-uint32_t BSTArray_AddUninitialized_TESObjectREFR(HandleArray* self)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> functor(&self->allocator);
-    return self->base.AddUninitialized(functor, self->allocator.capacityAndFlags & 0x7FFFFFFF, sizeof(uint32_t));
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_8
 
 // @f4 0x140818d00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSSynchronizedAnimationManager {
@@ -6297,42 +6173,6 @@ void BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(BSTA
     }
 }
 }   // namespace ns_BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear
-
-// @f4 0x1408190f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_TESObjectREFR_8 {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x8 bytes inline (count after the inline space).
-struct SmallArray8 : public BSTSmallArrayHeapAllocator<0x8>, public BSTArrayBase {
-};
-
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);  // frees the heap block of a small array
-
-// src: reasoned name (BSTSmallArray<T>::clear, one instance of the template, written out as a free function; the
-// items need no destructor). Empties the array, freeing the heap block when asked to.
-void BSTArray_Clear_BSPointerHandle_8(SmallArray8* array, bool abFreeMemory)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    if (data) {
-        if (abFreeMemory) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        }
-        array->size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_TESObjectREFR_8
 
 // @f4 0x140819130  bscore/BSTArray.inl:1188
 struct RefCountedObject {

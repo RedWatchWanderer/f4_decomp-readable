@@ -803,9 +803,9 @@ namespace VelocityObstacle
     // src: PC_PDB_2019 (VelocityObstacle::MovingSphere, 28 bytes: a sphere and its Velocity)
     struct MovingSphere
     {
-        MovingSphere(NiPoint3 aPosition, float afRadius, NiPoint3 aVelocity) : Position(aPosition), fRadius(afRadius), Velocity(aVelocity) {}
+        MovingSphere(NiPoint3 aPosition, float afRadius, NiPoint3 aVelocity) : Center(aPosition), fRadius(afRadius), Velocity(aVelocity) {}
 
-        NiPoint3 Position;   // 0x00
+        NiPoint3 Center;   // 0x00
         float fRadius;       // 0x0c
         NiPoint3 Velocity;   // 0x10
     };
@@ -827,7 +827,7 @@ namespace VelocityObstacle
         // src: PC_PDB_2019 0x1425642a0
         bool BuildVOForMovingSphere(const MovingSphere& arMyData, const MovingSphere& arTargetData, ObstacleMovingSphere& arOutObstacle)
         {
-            ObstacleMovingSphere kVO(arTargetData.Position, arTargetData.fRadius, arTargetData.Velocity);
+            ObstacleMovingSphere kVO(arTargetData.Center, arTargetData.fRadius, arTargetData.Velocity);
             kVO.SphereData.fRadius += arMyData.fRadius;
             arOutObstacle = kVO;
             return true;
@@ -1076,7 +1076,6 @@ struct Unknown_Functor {
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-
 // A BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120> >.  src: PC_PDB_2019 BSTArray<NiPoint3,BSTSmallArrayHeapAllocator<120> >
 class Unknown_Array {
 public:
@@ -1154,17 +1153,6 @@ Unknown_Array* Unknown_Array::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_c
     return this;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle
-
-// @f4 0x142566280  bscore/BSTArray.inl:43
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-void* BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle_2(void* self) {
-    *(int32_t*)self = 0x80000000;
-    BSTArrayBase_ctor((uint8_t*)self + 0x80);
-    return self;
-}
 
 // @f4 0x1425662e0  bscore/BSTSmallArray.inl:165
 void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle(void* apThis);
@@ -1520,37 +1508,6 @@ unsigned int BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add(Object* 
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add
 
-// @f4 0x142566ce0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add {
-extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
-extern uint32_t BSTArrayBase_AddUninitialized(void* pArrayBase, void* pFunctor, uint32_t uSize, uint32_t uElemSize);
-
-struct AllocatorFunctor {
-    void* m_o0;
-    void* m_o8;
-};
-
-
-uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add(void* pThis, const NiPoint3* aValue) {
-    uint32_t uSize = *(uint32_t*)pThis & 0x7FFFFFFF;
-    AllocatorFunctor functor;
-    functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
-    functor.m_o8 = pThis;
-
-    uint32_t iindex = BSTArrayBase_AddUninitialized((char*)pThis + 0x80, &functor, uSize, 0xC);
-    if (iindex != 0xFFFFFFFF) {
-        void* pData = (*(uint32_t*)pThis & 0x80000000) ? (void*)((char*)pThis + 8) : *(void**)((char*)pThis + 8);
-        NiPoint3* pElem = (NiPoint3*)((char*)pData + (uint64_t)iindex * 0xC);
-        if (pElem) {
-            pElem->x = aValue->x;
-            pElem->y = aValue->y;
-            pElem->z = aValue->z;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add
-
 // @f4 0x142566d70  bscore/BSTArray.inl:616
 namespace ns_BSTArray_Add_VelocityObstacle_672 {
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
@@ -1632,19 +1589,6 @@ template unsigned int BSTArray<BSScrapArray<BSFastNavmeshVertHandle>*, BSScrapAr
 // @f4 0x142566ee0  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::AddUninitialized();
 
-// @f4 0x142566f20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_AddUninitialized {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_AddUninitialized(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x80)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0xc);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_AddUninitialized
-
 // @f4 0x142566f60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_VelocityObstacle_672 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
@@ -1688,92 +1632,12 @@ struct ObstaclePolygon {
 }   // namespace ns_BSTArray_AddUninitialized_VelocityObstacle
 template unsigned int BSTArray<ns_BSTArray_AddUninitialized_VelocityObstacle::ObstaclePolygon, BSTArrayHeapAllocator>::AddUninitialized();
 
-// @f4 0x142567020  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 672); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Allocate
-
 // @f4 0x142567030  bscore/BSTArray.inl:1188
 template<class T0> class BSScrapArray;
 template void BSTArray<BSScrapArray<BSFastNavmeshVertHandle>*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142567060  bscore/BSTArray.inl:1188
 template void BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::Clear(bool);
-
-// @f4 0x142567090  bscore/BSTArray.inl:1188
-// BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator_142567090 {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-};
-
-struct SmallArray_142567090 {
-    void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator_142567090 ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 80
-};
-
-void SmallArray_142567090::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Clear(bool a_freeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (a_freeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-
-// @f4 0x142567260  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Deallocate
 
 // @f4 0x142567270  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -1783,12 +1647,6 @@ template void BSTArray<BSScrapArray<BSFastNavmeshVertHandle>*, BSScrapArrayAlloc
 // @f4 0x142567280  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-
-// @f4 0x142567290  bscore/BSTArray.inl:1452
-// Does nothing (an empty override or callback).
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_DestructItems()
-{
-}
 
 // @f4 0x1425672a0  bscore/BSTArray.inl:519
 template BSFastNavmeshVertHandle& BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::GetFirst();
@@ -1802,18 +1660,6 @@ template bool BSTArray<BSScrapArray<BSFastNavmeshVertHandle>*, BSScrapArrayAlloc
 
 // @f4 0x142567300  bscore/BSTArray.inl:1486
 template bool BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::InitialReserve(unsigned int);
-
-// @f4 0x142567340  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_InitialReserve {
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
-bool ReserveInlineArrayForCByteEntries_142567340(uint8_t* fields, uint32_t aiReserveSize) {
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable, fields};
-    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x80), callback, aiReserveSize, 0xc);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_InitialReserve
 
 // @f4 0x142567380  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert {
@@ -1860,46 +1706,6 @@ template void BSTArray<BSScrapArray<BSFastNavmeshVertHandle>*, BSScrapArrayAlloc
 
 // @f4 0x142567540  bscore/BSTArray.inl:451
 template bool BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
-
-// @f4 0x142567580  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetAllocSize {
-// The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
-// class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;
-    uint32_t unused4;
-    union {
-        void* heap;
-        char local[N];
-    };
-    uint32_t GetCapacity() const
-    {
-        return capacityAndFlag & 0x7FFFFFFF;
-    }
-    void* GetData()
-    {
-        if (capacityAndFlag & 0x80000000) {
-            return local;
-        }
-        return heap;
-    }
-};
-
-struct Array_142567580 : public BSTSmallArrayHeapAllocator<0x78>, public BSTArrayBase {
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes an array of 12-byte items with a 0x78-byte inline buffer to `count` items (BSTArrayBase_SetAllocSize).
-void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetAllocSize(Array_142567580* array, uint32_t aiAllocSize)
-{
-    uint32_t capacity = array->GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x78> > functor(array);
-    BSTArrayBase_SetAllocSize(array, functor, capacity, aiAllocSize, 0xC);
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetAllocSize
 
 // @f4 0x1425675c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_VelocityObstacle_672 {
@@ -1956,74 +1762,6 @@ struct ObstaclePolygon {
 };
 }   // namespace ns_BSTArray_SetAllocSize_VelocityObstacle
 template bool BSTArray<ns_BSTArray_SetAllocSize_VelocityObstacle::ObstaclePolygon, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
-
-// @f4 0x142567680  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize {
-struct NiPoint3;  // NiPoint3
-
-// The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // BSTSmallArrayHeapAllocatorCore::Allocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Allocate(uint32_t count, uint32_t itemSize, uint32_t localSize);
-    // BSTSmallArrayHeapAllocatorCore::Reallocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    bool Allocate(uint32_t count, uint32_t itemSize) { return BSTSmallArrayHeapAllocatorCore_Allocate(count, itemSize, LocalSize); }
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-    {
-        return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, LocalSize);
-    }
-
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>
-struct NiPoint3ArraySmall120 : BSTSmallArrayHeapAllocator<120>, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NiPoint3ArraySmall120::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else {
-        uint32_t capacity = GetCapacity();
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = Allocate(aiNewSize, 12  /* sizeof(NiPoint3) */);
-            } else {
-                bres = Reallocate(aiNewSize, size, 0, 0, 12  /* sizeof(NiPoint3) */);
-            }
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize
 
 // @f4 0x142b40550  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_VelocityObstacle {

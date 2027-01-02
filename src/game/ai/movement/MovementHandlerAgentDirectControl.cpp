@@ -26,7 +26,6 @@ private:
     unsigned char state[0x10];
 };
 
-
 class __declspec(novtable) HandlerAgentBase_MovementHandlerAgent_ctor
     : public MovementAgent, public IMovementHandlerAgent {
 public:
@@ -581,7 +580,6 @@ extern "C" void RampValueAndDecrementTimer_float(float* arValue, float* arTarget
 
 // @f4 0x140f386d0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:123
 
-
 void RampValueAndDecrementTimer_NiPoint3(NiPoint3& arValue, const NiPoint3& arTargetValue, float& afTimer, float afDeltaTime)
 {
     if (afTimer > afDeltaTime) {
@@ -592,127 +590,6 @@ void RampValueAndDecrementTimer_NiPoint3(NiPoint3& arValue, const NiPoint3& arTa
         afTimer = 0.0f;
     }
 }
-
-// @f4 0x140f387b0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentDirectControl {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementHandlerAgentDirectControl;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentDirectControl
-
-// @f4 0x140f38800  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentDirectControl {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgent;
-class MovementHandlerAgentDirectControl;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentDirectControl
 
 // @f4 0x140f38850  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectControl_ctor {
@@ -982,56 +859,6 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_scalar_dele
     return apArg1;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_scalar_deleting_dtor
-
-// @f4 0x140f38b80  bssystem/bstcreatefactory.h:110
-class MovementHandlerAgentDirectControl;
-class MovementAgent;
-
-extern MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_ctor(void* storage);
-
-template <class Derived, class Base>
-class BSTDerivedCreator;
-
-template <>
-class BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual MovementHandlerAgentDirectControl* Create();
-};
-
-// src: RTTI identifies the creator and both types. Create is named for the allocation and construction.
-MovementHandlerAgentDirectControl* BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::Create()
-{
-    const int initialized = 2;
-
-    const size_t objectSize = 0x78;
-    void* storage = operator new(objectSize);
-    if (storage) {
-        return MovementHandlerAgentDirectControl_ctor(storage);
-    }
-    return nullptr;
-}
-
-// @f4 0x140f38bd0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectControl {
-class MovementHandlerAgentDirectControl;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-
-// src: RTTI (.?AVMovementAgent@@)
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>* creator, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectControl
 
 // @f4 0x142aaeaa0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentDirectControl {

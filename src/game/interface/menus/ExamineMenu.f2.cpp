@@ -17,6 +17,7 @@
 #include "types/BGSKeyword.h"
 #include "types/ShowingFeaturedItemVaultBoyEvent.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140b1a6f0  game/interface/menus/ExamineMenu.cpp:3063
 namespace ns_ExamineMenu_RewardExperienceForBuildingConstructibleObject {
@@ -46,8 +47,7 @@ void ExamineMenu::RewardExperienceForBuildingConstructibleObject(const BGSConstr
         float fxp = 1.0f;
         if (!(xp < 1.0f))
             fxp = xp;
-        if (fxp >= afMax)
-            fxp = afMax;
+        fxp = BSMIN(fxp, afMax);
         xp = fxp;
         pPlayer->RewardExperience(xp, false, 0, 0);
     }
@@ -631,13 +631,11 @@ void ExamineMenu::AdjustZoom(bool aIn, float aModifier) {
     if (aIn) {
         fNewZoom = fOldZoom - appTimer_fDelta * fInspectModeZoomDelta_uValue_str * aModifier;
         float fLimit = fInspectModeMinZoomDistance_uValue_str * _3DModelManager_MaxZoomModifier;
-        if (fNewZoom <= fLimit)
-            fNewZoom = fLimit;
+        fNewZoom = BSMAX(fNewZoom, fLimit);
     } else {
         fNewZoom = appTimer_fDelta * fInspectModeZoomDelta_uValue_str * aModifier + fOldZoom;
         float fLimit = -(fInspectModeMaxZoomDistance_uValue_str * _3DModelManager_MinZoomModifier);
-        if (fNewZoom >= fLimit)
-            fNewZoom = fLimit;
+        fNewZoom = BSMIN(fNewZoom, fLimit);
     }
     Inventory3D.Zoom(fNewZoom - fOldZoom);
     ZoomDistance = fNewZoom;

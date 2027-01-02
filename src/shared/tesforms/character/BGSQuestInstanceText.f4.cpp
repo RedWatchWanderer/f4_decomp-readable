@@ -267,11 +267,10 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -308,7 +307,7 @@ typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
 {
-    bool IsInUse() const { return (uiBits >> 26) & 1; }
+    unsigned int IsInUse() const { return uiBits & 0x4000000; }
     unsigned int QAge() const { return uiBits & 0x3e00000; }
 
     unsigned int uiBits;

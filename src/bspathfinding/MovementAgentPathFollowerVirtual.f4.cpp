@@ -78,7 +78,7 @@ public:
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent,
                                          public IMovementQueryPathFollowing, public IMovementSetPathFollowing {
 public:
-    enum PATH_FOLLOWER_STATE { kState0, kState1, kState2, kStateStopped };
+    enum PATH_FOLLOWER_STATE { PATH_FOLLOWER_STATE_IDLE, PATH_FOLLOWER_STATE_FOLLOWING_VIRTUAL_PATH, PATH_FOLLOWER_STATE_PATH_COMPLETE, PATH_FOLLOWER_STATE_PATH_INTERRUPTED };
 
     // src: PDB signature
     virtual STOP_MOVING_RESULT StopMoving(STOP_MOVING_PREFERENCE aePreference);
@@ -95,7 +95,7 @@ IMovementSetPathFollowing::STOP_MOVING_RESULT MovementAgentPathFollowerVirtual::
     BSAutoWriteLock kLock(&Lock);
     STOP_MOVING_RESULT eResult = STOP_MOVING_NO_CHANGE;
     if (aePreference == STOP_MOVING_ALWAYS) {
-        eState = kStateStopped;
+        eState = PATH_FOLLOWER_STATE_PATH_INTERRUPTED;
         spRequest = 0;
         spPath = 0;
         eResult = STOP_MOVING_PATH_WILL_FAIL;

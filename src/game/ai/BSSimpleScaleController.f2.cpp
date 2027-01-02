@@ -50,7 +50,7 @@ public:
     void* unk18;
     float m_fHiKeyTime;
     float startTime;       // 24
-    float lastUpdate;      // 28
+    float m_fLastTime;      // 28
     float m_fWeightedLastTime;
     void* unk30;
     ScaledObject* target;  // 38
@@ -65,7 +65,7 @@ public:
 void Update(BSSimpleScaleController* controller)
 {
     ScaledObject* ptarget = controller->target;
-    controller->lastUpdate = fCellAppTime;
+    controller->m_fLastTime = fCellAppTime;
     if (!ptarget) {
         return;
     }

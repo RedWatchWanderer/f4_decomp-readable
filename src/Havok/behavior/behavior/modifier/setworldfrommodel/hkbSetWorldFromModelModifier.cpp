@@ -28,10 +28,10 @@ extern const hkVector4f g_vectorfConstants_2_m128_f32_0;     // g_vectorfConstan
 // src: RTTI.
 class hkbModifier : public hkbNode_ctor_hkbNodeType_ {
 public:
-    hkbModifier() throw() : hkbNode_ctor_hkbNodeType_(0x58), enabled(true) {}
+    hkbModifier() throw() : hkbNode_ctor_hkbNodeType_(0x58), m_enable(true) {}
     virtual void Update();
 protected:
-    hkBool enabled;               // 0x50
+    hkBool m_enable;               // 0x50
     char pad51[15];
 };
 
@@ -192,7 +192,7 @@ void hkbSetWorldFromModelModifier_predictiveModify(hkbSetWorldFromModelModifier*
 // Tells the behavior graph which kind of node this is.
 enum hkbNodeType : unsigned char
 {
-    HKB_NODE_TYPE_SET_WORLD_FROM_MODEL = 0x58
+    HKB_NODE_TYPE_SET_WORLD_FROM_MODEL_MODIFIER = 0x58
 };
 
 class hkbNode
@@ -203,7 +203,7 @@ public:
 
 protected:
     char m_reserved[0x3B];
-    unsigned char m_nodeType;   // +0x43
+    unsigned char m_type;   // +0x43
 };
 
 class hkbModifier : public hkbNode
@@ -219,7 +219,7 @@ public:
     virtual void nodeUpdate();
 
 private:
-    char m_reserved[8];                 // 0x58
+    char m_nodeInfo[8];                 // 0x58
     float m_translation[4];             // 0x60
     float m_rotation[4];                // 0x70
     bool m_setTranslation;              // 0x80
@@ -232,7 +232,7 @@ hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier(hkFinishLoadedObjectF
     // A loaded modifier has to be tagged with its type again.
     if (flag.m_finishing)
     {
-        m_nodeType = HKB_NODE_TYPE_SET_WORLD_FROM_MODEL;
+        m_type = HKB_NODE_TYPE_SET_WORLD_FROM_MODEL_MODIFIER;
     }
 }
 

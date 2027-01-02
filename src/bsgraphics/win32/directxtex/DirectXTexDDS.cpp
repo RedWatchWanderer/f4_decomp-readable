@@ -905,8 +905,8 @@ struct LegacyDDS
 extern const LegacyDDS g_LegacyDDSMap[44];   // g_LegacyDDSMap
 
 const uint32_t DDS_PAL8 = 0x20;
-const uint32_t DDS_FLAGS_NO_LEGACY_EXPANSION = 0x1;
-const uint32_t DDS_FLAGS_NO_R10B10G10A2_FIXUP = 0x2;
+const uint32_t DDS_FLAGS_NO_LEGACY_EXPANSION = 0x2;
+const uint32_t DDS_FLAGS_NO_R10B10G10A2_FIXUP = 0x4;
 
 static DXGI_FORMAT _GetDXGIFormat(const DDS_PIXELFORMAT& ddpf, unsigned long flags, unsigned long* convFlags)
 {
@@ -1986,21 +1986,4 @@ void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_Delete(vo
 }
 
 // @f4 0x141d3b1a0  VC/Memory:1584
-namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset {
-struct std_unique_ptr_unsigned_int_0
-{
-    void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* newData);
-
-    void* _Myptr;
-};
-
-void std_unique_ptr_unsigned_int_0::std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* _Ptr)
-{
-    void* old = _Myptr;
-    if (_Ptr != old)
-    {
-        operator delete[](old);
-        _Myptr = _Ptr;
-    }
-}
-}   // namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset
+template void std::unique_ptr<unsigned int [0],std::default_delete<unsigned int [0]> >::reset(unsigned int *);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3A.h"
 #include <math.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x142534790  bspathfinding/BSPathingFaceTarget.cpp:85
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -23,7 +24,7 @@ static inline float VectorLength(__m128 vector) {
 struct BSPathingFaceTarget {
     void ComputeTargetAngle(const NiPoint3A &, const NiPoint3A &, const NiPoint3A &,
                             const NiPoint3A &, NiPoint3 &, bool) const;
-    enum FACE_TARGET_TYPE { None, Angle, FacePoint, FacePointXY };
+    enum FACE_TARGET_TYPE { FACE_TARGET_NONE, FACE_TARGET_ANGLE, FACE_TARGET_POINT, FACE_TARGET_POINT_HEADING };
     FACE_TARGET_TYPE eType;
     NiPoint3 Point;
     float fAngle;
@@ -45,8 +46,8 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
     arRetAngle.y = 0;
     arRetAngle.z = initialHeading;
     switch (eType) {
-    case FacePoint:
-    case FacePointXY: {
+    case FACE_TARGET_POINT:
+    case FACE_TARGET_POINT_HEADING: {
         __declspec(align(16)) NiPoint3A sourcLocAdj;
         sourcLocAdj = _mm_load_ps(&arSourceLocationC.x);
         float dx = Point.x - arActorLocationC.x;
@@ -81,7 +82,7 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
                 pi = 3.1415927f;
             }
             const unsigned &type = eType;
-            if (type == FacePoint) {
+            if (type == FACE_TARGET_POINT) {
                 float fangleC = -NiASin(vec.z / length);
                 if (abAllowRoll) {
                     arRetAngle.x = fabsf(cosf(fsourceZOffsetC)) * fangleC;
@@ -94,7 +95,7 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
             }
         }
     } break;
-    case Angle:
+    case FACE_TARGET_ANGLE:
         arRetAngle.z = fAngle;
         break;
     }
@@ -132,10 +133,7 @@ bool BSPathingFaceTarget::BSPathingFaceTarget_IsWithinTolerance(IMovementState* 
     BSPathingFaceTarget_ComputeTargetAngle_IMovementState(this, arState, &targetAngle);
     arState->DoGetEulerAngles(&euler);
     float fdeltaAngle = targetAngle.z - euler.z;
-    if (fdeltaAngle > 3.1415927f)
-        fdeltaAngle = fmodf(fdeltaAngle - -3.1415927f, 6.2831855f) - 3.1415927f;
-    else if (fdeltaAngle < -3.1415927f)
-        fdeltaAngle = fmodf(fdeltaAngle - -3.1415927f, 6.2831855f) + 3.1415927f;
+    BSWrap(fdeltaAngle, -3.1415927f, 3.1415927f);
     if (-fAngleToleranceCCW > fdeltaAngle || fdeltaAngle > fAngleToleranceCW)
         return false;
     return true;

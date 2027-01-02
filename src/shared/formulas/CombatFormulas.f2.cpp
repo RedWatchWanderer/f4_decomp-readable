@@ -13,6 +13,7 @@
 #include "BSTSingletonImplicit.h"
 #include "Actor.h"
 #include "TESForm.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14065fa90  shared/formulas/CombatFormulas.cpp:1488
 namespace ns_CombatFormulas_CalcWeaponAnimationSpeed {
@@ -282,8 +283,7 @@ float CombatFormulas::CalcResistedPercentage(const ActorValueInfo& arResistance,
             float fdivisor = factors.fResistanceFactor * afResistancePoints + factors.fResistanceBase;
             if (fdivisor != 0.0f)
                 fReduction = powf((factors.fDamageFactor * afDamage + factors.fDamageBase) / fdivisor, factors.fReductionExp);
-            if (fReduction >= factors.fMaxDamageReduction)
-                fReduction = factors.fMaxDamageReduction;
+            fReduction = BSMIN(fReduction, factors.fMaxDamageReduction);
             if (fReduction > factors.fMinDamageReduction)
                 return fReduction;
             return factors.fMinDamageReduction;
@@ -291,10 +291,9 @@ float CombatFormulas::CalcResistedPercentage(const ActorValueInfo& arResistance,
     }
     else
     {
-        float fResistance = afResistancePoints > 0.0f ? afResistancePoints : 0.0f;
+        float fResistance = BSMAX(afResistancePoints, 0.0f);
         fResistance *= 0.01f;
-        if (fResistance > 1.0f)
-            fResistance = 1.0f;
+        fResistance = BSMIN(1.0f, fResistance);
         fResult -= fResistance;
     }
     return fResult;
@@ -307,7 +306,7 @@ float BSRandom_Float(float, float);
 float CombatFormulas_GetRandomBetween(float afMin, float afMax)
 {
     float fuseMin = afMin < afMax ? afMin : afMax;
-    float fuseMax = afMin > afMax ? afMin : afMax;
+    float fuseMax = BSMAX(afMin, afMax);
     if (fuseMin != fuseMax) {
         return BSRandom_Float(fuseMin, fuseMax);
     }
@@ -849,10 +848,7 @@ float CombatFormulasResistanceLambda::CombatFormulas_lambda_a0c20160_operator_ca
 		float fMult = powf((fLimbDamageFactor_uValue_str * afPreResistDamage + fLimbDamageBase_uValue_str) / fdamageDenominator, fLimbArmorDmgReductionExp_uValue_str);
 		const float fMax = 1.0f - fLimbMinDamageReduction_uValue_str;
 		const float fMin = 1.0f - fLimbMaxDamageReduction_uValue_str;
-		if (fMult > fMax)
-			fMult = fMax;
-		else if (fMult < fMin)
-			fMult = fMin;
+		BSClamp(fMult, fMin, fMax);
 		fResult = fMult * afPreResistDamage;
 	}
 	return fResult;

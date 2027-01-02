@@ -14,6 +14,7 @@ class BSFixedString;
 class MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent
 {
 public:
+    MovementPathManagerAgentAvoidBox();
     virtual ~MovementPathManagerAgentAvoidBox();
     virtual void Activate();
     virtual void ClearPath();

@@ -70,7 +70,7 @@ public:
 
     uint8_t unknown008[0x68];
     NiTransform m_kWorld;                        // 070
-    uint8_t unknown0AC[0x94];
+    uint8_t unknown0B0[0x90];
     NiPointer<BSSkin::Instance> spSkinInstance;  // 140
     void* pRendererData;                         // 148
     unsigned __int64 uiVertexDesc;               // 150
@@ -81,7 +81,7 @@ public:
 class BSTriShape : public BSGeometry
 {
 public:
-    uint8_t unknown160[4];
+    unsigned int TriangleCount;  // 160
     unsigned short VertexCount;  // 164
 };
 

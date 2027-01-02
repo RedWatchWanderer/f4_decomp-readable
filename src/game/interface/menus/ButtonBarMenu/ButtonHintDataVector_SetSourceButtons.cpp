@@ -24,7 +24,7 @@ public:
 
     enum ValueType
     {
-        TypeUndefined = 0,
+        VT_Undefined = 0,
         ManagedFlag = 0x40
     };
 
@@ -46,7 +46,7 @@ public:
     {
         if (IsManagedValue())
             ReleaseManagedValue();
-        Type = TypeUndefined;
+        Type = VT_Undefined;
     }
     const Value& operator=(const Value& arSource);
 
@@ -60,7 +60,7 @@ public:
     {
         if (IsManagedValue())
             ReleaseManagedValue();
-        Type = TypeUndefined;
+        Type = VT_Undefined;
     }
 
     ObjectInterface* pObjectInterface;

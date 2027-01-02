@@ -11,6 +11,7 @@
 #include <DirectXMath.h>
 #include <new>
 #include "types/ScrapHeap.h"
+#include "enums/BSResource_ErrorCode.h"
 
 template <class T> struct ScrapBuffer {
     T *pPtr;
@@ -26,7 +27,6 @@ template <class T> struct ScrapBuffer {
 class NiTexture : public NiRefObject {};
 
 namespace BSResource {
-enum ErrorCode { E_NONE = 0 };
 
 template <class T> class EntryDB {};
 

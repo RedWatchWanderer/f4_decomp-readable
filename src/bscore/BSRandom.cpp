@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <windows.h>
+#include <memory>
 
 // @f4 0x141b12b10  bscore/BSRandom.cpp:44
 namespace ns_BSRandom_Init {
@@ -279,79 +280,10 @@ float std_Nrand(Timeline* _Eng, uint32_t _Emin, float _Inc)
 }   // namespace ns_std_Nrand
 
 // @f4 0x141b13390  VC/Random:1375
-namespace ns_std_mersenne_twister_operator_call {
-// Returns the next value of the engine's 32-bit Mersenne Twister (the standard mt19937 parameters): refills the
-// history when it is used up, then tempers the next history word.
-
-struct std_mersenne_twister
-{
-	enum
-	{
-		kN = 624,
-		kM = 397
-	};
-
-	void std_mersenne_twister_Refill_lower();  // refills the lower half of the history
-	uint32_t std_mersenne_twister_operator_call();
-
-	void RefillUpper()
-	{
-		for (int32_t i = kN; i < 2 * kN; ++i) {
-			uint32_t mixed = (_Ax[i - kN] & 0x80000000) | (_Ax[i - kN + 1] & 0x7FFFFFFF);
-			_Ax[i] = (mixed >> 1) ^ (mixed & 1 ? 0x9908B0DF : 0) ^ _Ax[i - kN + kM];
-		}
-	}
-
-	uint32_t _Idx;               // 0000
-	uint32_t _Ax[2 * kN];     // 0004
-	uint32_t _Dxval;          // 1384
-};
-
-uint32_t std_mersenne_twister::std_mersenne_twister_operator_call()
-{
-	if (_Idx == kN)
-		RefillUpper();
-	else if (2 * kN <= _Idx)
-		std_mersenne_twister_Refill_lower();
-
-	uint32_t _Res = _Ax[_Idx++];
-	_Res ^= (_Res >> 11) & _Dxval;
-	_Res ^= (_Res << 7) & 0x9D2C5680;
-	_Res ^= (_Res << 15) & 0xEFC60000;
-	_Res ^= _Res >> 18;
-	return _Res;
-}
-}   // namespace ns_std_mersenne_twister_operator_call
+template unsigned int std::mersenne_twister<unsigned int,32,624,397,31,2567483615,11,7,2636928640,15,4022730752,18>::operator()(void);
 
 // @f4 0x141b13460  VC/xutility:3489
-namespace ns_std_Rng_from_urng_Get_all_bits {
-struct std__Rng_from_urng
-{
-    void* _Ref;
-    uint64_t _Bits;
-    uint32_t _Bmask;
-};
-
-uint32_t std_mersenne_twister_operator_call(void* object);
-
-uint32_t std_Rng_from_urng_Get_all_bits(std__Rng_from_urng* context)
-{
-    uint32_t _Ret = 0;
-    uint64_t _Num = 0;
-    do
-    {
-        _Ret <<= context->_Bits;
-        uint32_t value;
-        do
-        {
-            value = std_mersenne_twister_operator_call(context->_Ref);
-        } while (value > context->_Bmask);
-        _Num += context->_Bits;
-        _Ret |= value;
-    } while (_Num < 0x20);
-    return _Ret;
-}
-}   // namespace ns_std_Rng_from_urng_Get_all_bits
+template unsigned int std::_Rng_from_urng<unsigned int,std::mersenne_twister_engine<unsigned int,32,624,397,31,2567483615,11,4294967295,7,2636928640,15,4022730752,18,1812433253> >::_Get_all_bits(void);
 
 // @f4 0x141b134c0  VC/xutility:3504
 // src: PC_PDB_2019 0x141b134c0
@@ -390,53 +322,10 @@ int std_mersenne_twister_engine_min()
 }
 
 // @f4 0x141b13700  VC/Random:1335
-namespace ns_std_mersenne_twister_seed {
-struct std_mersenne_twister
-{
-    uint32_t _Idx;
-    uint32_t seed;
-    uint32_t values[0x26f];
-};
-
-void std_mersenne_twister_seed(std_mersenne_twister* block, uint32_t _X0, uint32_t _Fx)
-{
-    block->seed = _X0;
-    uint32_t _Ix = 1;
-    uint32_t* current = block->values;
-    for (uint64_t remaining = 0x26f; remaining != 0; --remaining)
-    {
-        _X0 ^= _X0 >> 0x1e;
-        _X0 = _X0 * _Fx + _Ix++;
-        *current = _X0;
-        ++current;
-    }
-    block->_Idx = 0x270;
-}
-}   // namespace ns_std_mersenne_twister_seed
+template void std::mersenne_twister<unsigned int,32,624,397,31,2567483615,11,7,2636928640,15,4022730752,18>::seed(unsigned long, unsigned int);
 
 // @f4 0x141b13750  VC/Random:1558
-struct std_mersenne_twister_engine_seed_Struct {
-    uint32_t _Idx;
-    uint32_t _Ax_0;
-    uint32_t state[0x270];
-};
-
-extern "C" void std_mersenne_twister_engine_seed(std_mersenne_twister_engine_seed_Struct* self, uint32_t seed)
-{
-    self->_Ax_0 = seed;
-    uint32_t value = seed;
-    uint32_t i = 1;
-    uint32_t* p = self->state;
-    for (uint64_t n = 0x26F; n != 0; --n) {
-        uint32_t high = value >> 30;
-        value ^= high;
-        value = value * 0x6C078965U + i;
-        ++i;
-        *p = value;
-        ++p;
-    }
-    self->_Idx = 0x270;
-}
+template void std::mersenne_twister_engine<unsigned int,32,624,397,31,2567483615,11,4294967295,7,2636928640,15,4022730752,18,1812433253>::seed(unsigned long);
 
 // @f4 0x142aecd40  bscore/BSRandom.cpp:32
 namespace ns_init_Float2PIDist {

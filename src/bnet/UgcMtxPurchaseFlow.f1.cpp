@@ -1,6 +1,7 @@
 // Functions of bnet/UgcMtxPurchaseFlow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x142688800
 
@@ -34,10 +35,6 @@ struct NonThreadSafe;
 struct ErrorPropagation;
 }
 
-enum BNetError
-{
-    kBNetErrorNone
-};
 
 template <class T>
 class ArrayView
@@ -128,9 +125,9 @@ public:
     typedef void (O::*Method)(R& result, HttpResponseInfo info);
 
     CallbackBind(O* obj, Method method) : m_obj(obj), m_method(method) {}
-    virtual void Invoke(R& result, HttpResponseInfo info) {}
-    virtual void Cancel() const {}
-    virtual void Fail() const {}
+    virtual void Invoke(R& result, HttpResponseInfo info);
+    virtual void Cancel() const;
+    virtual void Fail() const;
     virtual UniquePtr<C> Clone() const;
 
     O* m_obj;

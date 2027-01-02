@@ -95,6 +95,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -230,8 +231,7 @@ uint32_t ActorRelativeToPlayer_GetNActors(uint32_t* apDest, uint32_t auiCount, f
     Entry* psrc = ActorRelativeToPlayer_ActorsA[buffer].entries;
     uint32_t uicount = auiCount;
     uint32_t count = ActorRelativeToPlayer_uiCount[buffer];
-    if (count < uicount)
-        uicount = count;
+    uicount = BSMIN(count, uicount);
     uint32_t uifound = 0;
     while (uicount != 0)
     {
@@ -2948,14 +2948,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 struct HandleEntry {

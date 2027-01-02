@@ -160,16 +160,12 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
 // @f4 0x141cbbe70  bsmain/BSPortalGraph.cpp:178
 namespace ns_BSPortalGraphEntry_SetRoomRoot {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct BSMultiBoundRoom {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct BSMultiBoundRoom : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct BSPortalGraphEntry {
     char unknown000[0x30];
-    BSMultiBoundRoom* spMultiBoundRoomRoot;
+    NiPointer<BSMultiBoundRoom> spMultiBoundRoomRoot;
 
     void BSPortalGraphEntry_SetRoomRoot(BSMultiBoundRoom* other);
 };
@@ -177,14 +173,7 @@ struct BSPortalGraphEntry {
 // Takes a reference to the new object and releases the old one.
 void BSPortalGraphEntry::BSPortalGraphEntry_SetRoomRoot(BSMultiBoundRoom* apRoom)
 {
-    BSMultiBoundRoom* old = spMultiBoundRoomRoot;
-    if (old != apRoom) {
-        if (apRoom)
-            _InterlockedIncrement(&apRoom->m_uiRefCount);
-        spMultiBoundRoomRoot = apRoom;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spMultiBoundRoomRoot = apRoom;
 }
 }   // namespace ns_BSPortalGraphEntry_SetRoomRoot
 
@@ -743,9 +732,9 @@ public:
 	RefArray lMultiBoundRoomList;
 	RefArray m_kAlwaysRenderChildren;
 	NiRefObject* spPortalNodeRoot;
-	RefArray array78;
-	RefArray array90;
-	RefArray arrayA8;
+	RefArray kAttachAlwaysRenderQueue;
+	RefArray kDetachAlwaysRenderQueue;
+	RefArray kUnboundNodes;
 	uint32_t uiWorldID;
 };
 
@@ -761,9 +750,9 @@ BSPortalGraph::~BSPortalGraph() throw()
 		ReleaseRef(ref);
 	}
 	uiWorldID = 0;
-	BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&arrayA8);
-	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&array90);
-	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&array78);
+	BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&kUnboundNodes);
+	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&kDetachAlwaysRenderQueue);
+	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&kAttachAlwaysRenderQueue);
 	ReleaseRef(spPortalNodeRoot);
 	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&m_kAlwaysRenderChildren);
 	BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor(&lMultiBoundRoomList);

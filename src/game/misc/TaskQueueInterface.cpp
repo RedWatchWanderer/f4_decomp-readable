@@ -67,6 +67,7 @@
 #include "types/Hazard.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/TaskQueueInterface.h"
+#include "types/BSTextureSet.h"
 #include "SCRIPT_PARAMETER.h"
 #include "TESObjectREFR.h"
 #include "types/SCRIPT_FUNCTION.h"
@@ -5872,8 +5873,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -6001,8 +6002,8 @@ public:
     template <class F>
     void ForEachImpl(F& aFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (Iterator it = begin(), itEnd = end(); it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (Iterator it = begin(), itEnd = end(); it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->key, it->key);
     }
 
@@ -6068,7 +6069,7 @@ public:
         BSContainer::ForEachResult operator()(const Key& arKey, const Key&) const
         {
             rFunctor(arKey);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         const F& rFunctor;
     };
@@ -7660,39 +7661,8 @@ void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 }
 
 // @f4 0x140d64fa0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSTextureSet {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSTextureSet>& NiPointer<BSTextureSet>::operator=(BSTextureSet*);
 
-struct RefCell42a {
-    BSTextureSet* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a* self, BSTextureSet* apObject)
-{
-    BSTextureSet* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140d65020  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call {

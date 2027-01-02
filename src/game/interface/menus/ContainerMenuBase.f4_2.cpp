@@ -275,8 +275,8 @@ struct PartialUpdateRemoveFunctor;
 
 namespace BSContainer {
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -336,8 +336,8 @@ public:
     void ConditionalRemove(const PartialUpdateRemoveFunctor& aFunctor, bool abRemoveFast)
     {
         iterator it = begin();
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        while (it != end() && result == BSContainer::kContinue) {
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        while (it != end() && result == BSContainer::Continue) {
             bool bShouldDelete = false;
             result = aFunctor(*it, bShouldDelete);
             if (bShouldDelete) {
@@ -426,7 +426,7 @@ struct PartialUpdateRemoveFunctor
         } else {
             ++ruiIndex;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const PartialUpdateArgs& rArgs;

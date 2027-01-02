@@ -61,6 +61,8 @@
 #include "BSTArray.inl"
 #include "types/DECAL_CREATION_DATA.h"
 #include "types/DecalData.h"
+#include "types/BSTempEffectParticle.h"
+#include "types/BSTriShape.h"
 
 // @f4 0x140180530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
@@ -198,7 +200,7 @@ struct BGSDecalManager {
     uint32_t uiSkinnedDecalsThisFrame;
     uint32_t uiDecalCount;
     uint32_t uiSkinnedDecalCount;
-    BSTCommonStaticMessageQueue pendingSkinnedDecals;
+    BSTCommonStaticMessageQueue PendingSkinnedDecalAttachQueue;
     DecalArray unk2180;
     DecalArray unk2198;
     uint32_t uiDecalNodeARemoveIter;
@@ -218,7 +220,7 @@ BGSDecalManager* BGSDecalManager::BGSDecalManager_ctor() {
     uiSkinnedDecalsThisFrame = 0;
     uiDecalCount = 0;
     uiSkinnedDecalCount = 0;
-    pendingSkinnedDecals.Construct();
+    PendingSkinnedDecalAttachQueue.Construct();
     unk2180.Construct();
     unk2198.Construct();
     uiDecalNodeARemoveIter = 0;
@@ -1843,6 +1845,10 @@ template <class T, unsigned int N>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>
 {
 public:
+    virtual bool Push(const T&);
+    virtual bool TryPush(const T&);
+    virtual bool Pop(T&);
+    virtual bool TryPop(T&);
     // Storage the lockless queue object is constructed into (placement new in the manager's constructor).
     __declspec(align(128)) char cQueueBuffer[0x2000];
     void* pQueue;
@@ -4178,187 +4184,33 @@ void BSMultiBoundAABB_operator_delete(void* ptr)
 
 // @f4 0x140186250  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSDeferredDecal_BSDFDecal {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSDeferredDecal_BSDFDecal* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(NiPointer_BSDeferredDecal_BSDFDecal* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+namespace BSDeferredDecal { class BSDFDecal : public NiRefObject {}; }
 }   // namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_operator_assign
+template NiPointer<ns_NiPointer_BSDeferredDecal_BSDFDecal_operator_assign::BSDeferredDecal::BSDFDecal>&
+    NiPointer<ns_NiPointer_BSDeferredDecal_BSDFDecal_operator_assign::BSDeferredDecal::BSDFDecal>::operator=(
+        ns_NiPointer_BSDeferredDecal_BSDFDecal_operator_assign::BSDeferredDecal::BSDFDecal*);
+
 
 // @f4 0x140186290  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTempEffect_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSTempEffect>& NiPointer<BSTempEffect>::operator=(const NiPointer<BSTempEffect>&);
+
 
 // @f4 0x1401862d0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSTempEffect>& NiPointer<BSTempEffect>::operator=(BSTempEffect*);
 
-struct NiPointer_BSTempEffect {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSTempEffect* NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2(NiPointer_BSTempEffect* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2
 
 // @f4 0x140186310  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSTempEffectParticle_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSTempEffectParticle>& NiPointer<BSTempEffectParticle>::operator=(BSTempEffectParticle*);
 
-struct NiPointer_BSTempEffectParticle {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSTempEffectParticle* NiPointer_BSTempEffectParticle_operator_assign(NiPointer_BSTempEffectParticle* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSTempEffectParticle_operator_assign
 
 // @f4 0x140186350  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager {
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTriShape_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
-}   // namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager
+template NiPointer<BSTriShape>& NiPointer<BSTriShape>::operator=(const NiPointer<BSTriShape>&);
+
 
 // @f4 0x140186390  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSTriShape>& NiPointer<BSTriShape>::operator=(BSTriShape*);
 
-struct NiPointer_BSTriShape {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSTriShape* NiPointer_BSTriShape_operator_assign_BGSDecalManager_2(NiPointer_BSTriShape* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager_2
 
 // @f4 0x1401863e0  gamebryo/corelibs/nimain/NiPoint3.h:232
 // Four floats held as one 16-byte vector.

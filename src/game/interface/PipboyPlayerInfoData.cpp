@@ -34,6 +34,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3392,7 +3393,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3400,10 +3400,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >::Proce
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PerkPointIncreaseEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent

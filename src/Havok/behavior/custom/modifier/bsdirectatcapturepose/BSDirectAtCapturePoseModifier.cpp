@@ -47,7 +47,7 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_43[0x43 - 0x08];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_50[0x50 - 0x44];
 };
 
@@ -63,7 +63,7 @@ BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(hkFinishLoadedObjec
 {
     if (flag.m_finishing)
     {
-        m_flagsByte = 0x81;
+        m_type = 0x81;
     }
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag
@@ -201,14 +201,14 @@ struct hkbNode
 
 struct __declspec(align(8)) hkbModifier : hkbNode
 {
-    uint8_t m_bFlag50;      // 0x50
+    uint8_t m_enable;      // 0x50
     uint8_t m_auPadding[7]; // 0x51..0x57
 
     hkbModifier(const hkbModifier& other)
         : hkbNode(other)
     {
         *(char**)this = hkbModifier_vftable;
-        m_bFlag50 = other.m_bFlag50;
+        m_enable = other.m_enable;
     }
 };
 

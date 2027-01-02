@@ -19,6 +19,7 @@
 #include "BSExtraData.h"
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSSoundTagComponent.h"
+#include "enums/MEM_CONTEXT.h"
 
 class Actor;
 class NiAVObject;
@@ -37,8 +38,6 @@ struct ActorValueChangedEvent;
 
 void* AllocateDefaultAlignedBytes(size_t auiSize);
 
-// The memory context the thread allocates for (thread-local).  src: PC_PDB_2019 (enum key)
-enum MEM_CONTEXT { MEM_CONTEXT_FORM_ACTIVATE = 0x5f };
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -390,7 +389,7 @@ void PlayMenuSound(const BGSSoundDescriptorForm* apSound, bool abCheckSuppressio
 }
 
 struct BGSEntryPoint {
-    enum ENTRY_POINT { MOD_HARVEST_COUNT = 0x57 };
+    enum ENTRY_POINT { MOD_INGREDIENTS_HARVESTED = 0x57 };
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
 };
 
@@ -465,7 +464,7 @@ public:
 // src: PC_PDB_2019 0x1401620f0
 bool TESProduceForm::HandleActivate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef) const
 {
-    AutoMemContext memContext(MEM_CONTEXT_FORM_ACTIVATE, false, nullptr, 0);
+    AutoMemContext memContext(MC_GAME_INVENTORY, false, nullptr, 0);
     bool result = false;
     PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(false, true);
     Actor* pactor = apActionRef ? apActionRef->AsActor() : nullptr;
@@ -498,7 +497,7 @@ bool TESProduceForm::HandleActivate(TESObjectREFR* apItemActivated, TESObjectREF
                 TESBoundObject* produceItem = pProduceItem;
                 float fharvestCount = 1.0f;
                 BGSObjectInstance itemInstance(produceItem, nullptr);
-                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_HARVEST_COUNT, pactor, &itemInstance, &fharvestCount);
+                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_INGREDIENTS_HARVESTED, pactor, &itemInstance, &fharvestCount);
                 int wholeCount = static_cast<int>(fharvestCount);
                 unsigned short harvestCount = static_cast<unsigned short>(wholeCount + (fharvestCount - static_cast<float>(wholeCount) >= 0.5f));
                 if (produceItem->cFormType == LVLI_ID) {

@@ -379,9 +379,8 @@ public:
     // takes a reference to the new object before it lets go of the old one
     NiPointer& operator=(T* pObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
+        if (m_pObject != pObject) {
+            T* pOld = m_pObject;
             if (pObject)
                 pObject->IncRefCount();
             m_pObject = pObject;
@@ -436,7 +435,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;

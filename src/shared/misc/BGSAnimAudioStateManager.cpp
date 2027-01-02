@@ -1,5 +1,8 @@
 // Functions of shared/misc/BGSAnimAudioStateManager in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -41,6 +44,8 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/BSContainer.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 
 // @f4 0x14016c090  bsmain/BSQueuedResourceCollection.h:216
@@ -1244,8 +1249,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_AnimSoundEntry {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1254,7 +1259,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1306,7 +1311,7 @@ struct ReleaseSounds788da6c5 {
     BSContainer::ForEachResult operator()(BSFixedString& name, BSTSmartPointer<AnimSoundEntry>& entry)
     {
         entry->sound.Release(true);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 
@@ -1329,8 +1334,8 @@ void AnimSoundTable::BSTScatterTableBase_ForEachImpl_AnimSoundEntry<ReleaseSound
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -2287,8 +2292,7 @@ extern "C" void* BSTScatterTableEntry_operator_assign_AnimSoundEntry(void* self,
 namespace ns_BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager {
 extern "C" void BSFixedString_dtor(void* self);
 
-struct RefCounted {
-    volatile long uiRefCount;
+struct RefCounted : public BSIntrusiveRefCounted {
     uint32_t hSound_iSoundID;
     uint64_t unk08;
     uint64_t NodeName;
@@ -2299,12 +2303,9 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartP
     RefCounted* incoming = *aRhs;
     RefCounted* ptmp = *self;
     if (incoming != ptmp) {
-        if (incoming != nullptr) {
-            _InterlockedIncrement(&incoming->uiRefCount);
-        }
-        *self = incoming;
+        *self = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(incoming);
         if (ptmp != nullptr) {
-            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+            if (ptmp->DecRef() == 0) {
                 BSFixedString_dtor(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
                 MemoryManager::Instance().Deallocate(ptmp, false);
             }
@@ -2318,8 +2319,7 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartP
 namespace ns_BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager_2 {
 extern "C" void BSFixedString_dtor(void* self);
 
-struct RefCounted {
-    volatile long refCount;
+struct RefCounted : public BSIntrusiveRefCounted {
     uint32_t unk04;
     uint64_t unk08;
     uint64_t unk10;
@@ -2329,12 +2329,9 @@ extern "C" RefCounted* BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPo
 {
     RefCounted* ptmp = *self;
     if (apRhs != ptmp) {
-        if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->refCount);
-        }
-        *self = apRhs;
+        *self = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(apRhs);
         if (ptmp != nullptr) {
-            if (_InterlockedDecrement(&ptmp->refCount) == 0) {
+            if (ptmp->DecRef() == 0) {
                 BSFixedString_dtor(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
                 MemoryManager::Instance().Deallocate(ptmp, false);
             }
@@ -3495,8 +3492,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3608,8 +3605,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 

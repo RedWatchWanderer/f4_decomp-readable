@@ -494,9 +494,8 @@ public:
     }
     TESObjectREFRPtr& operator=(TESObjectREFR* apObject)
     {
-        TESObjectREFR* pPrevious = m_pObject;
-        if (pPrevious != apObject)
-        {
+        if (m_pObject != apObject) {
+            TESObjectREFR* pPrevious = m_pObject;
             if (apObject)
                 apObject->handleRefObject.IncRefCount();
             m_pObject = apObject;
@@ -1067,7 +1066,7 @@ public:
     enum MARKER_SCOPE { MS_WORLD, MS_LOCAL };
 };
 
-enum MARKER_TYPE { kPlayer = 0x56 };
+enum MARKER_TYPE { MARKER_PLAYER_LOCATION = 0x56 };
 
 class PipboyMapData {
 public:
@@ -1104,7 +1103,7 @@ void PipboyMapMenu::UpdatePlayerMarker(Scaleform::GFx::Value& arMarkerArray, Sca
     const PipboyObject& marker = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->MapData.GetPlayerMarker(aeScope);
     Scaleform::GFx::Value sfPlayerMarker;
     apMovie->CreateObject(&sfPlayerMarker);
-    UpdateMarker(sfPlayerMarker, marker, "", kPlayer);
+    UpdateMarker(sfPlayerMarker, marker, "", MARKER_PLAYER_LOCATION);
     sfPlayerMarker.SetMember("rotation", Scaleform::GFx::Value(marker.GetPrimitiveMember<float>(PipboyMapData_MarkerRotationKeySC)->Value));
     arMarkerArray.PushBack(sfPlayerMarker);
 }
@@ -1241,7 +1240,7 @@ namespace MapMarker {
 }
 
 enum MARKER_TYPE {
-    kMarkerType_PlayerSet = 0x55  // src: reasoned name
+    MARKER_PLAYER_SET = 0x55  // src: reasoned name
 };
 
 // Holds the Pip-Boy map's local and world marker objects.
@@ -1530,7 +1529,7 @@ void PipboyMapMenu::UpdateCustomMarker(Scaleform::GFx::Value& arMarkerArray, Sca
     if (static_cast<PipboyPrimitiveValue<bool>*>(isSet)->value) {
         Scaleform::GFx::Value sfCustomMarker;
         Scaleform_GFx_Movie_CreateObject(apMovie, &sfCustomMarker, 0, 0, 0);
-        UpdateMarker(sfCustomMarker, *markerObject, "$PlayerSetMarkerName", kMarkerType_PlayerSet);
+        UpdateMarker(sfCustomMarker, *markerObject, "$PlayerSetMarkerName", MARKER_PLAYER_SET);
         arMarkerArray.PushBack(sfCustomMarker);
     }
 }
@@ -1661,7 +1660,7 @@ public:
     enum MARKER_SCOPE { MS_WORLD, MS_LOCAL };
 };
 
-enum MARKER_TYPE { kPowerArmor = 0x57 };
+enum MARKER_TYPE { MARKER_POWER_ARMOR_LOCATION = 0x57 };
 
 class PipboyMapData {
 public:
@@ -1693,7 +1692,7 @@ void PipboyMapMenu::UpdatePowerArmorMarker(Scaleform::GFx::Value& arMarkerArray,
     if (rpowerArmorMarker.GetPrimitiveMember<bool>(PipboyMapData_MarkerVisibleKeySC)->Value) {
         Scaleform::GFx::Value sfPowerArmorMarker;
         apMovie->CreateObject(&sfPowerArmorMarker);
-        UpdateMarker(sfPowerArmorMarker, rpowerArmorMarker, "$PowerArmorMarkerName", kPowerArmor);
+        UpdateMarker(sfPowerArmorMarker, rpowerArmorMarker, "$PowerArmorMarkerName", MARKER_POWER_ARMOR_LOCATION);
         arMarkerArray.PushBack(sfPowerArmorMarker);
     }
 }
@@ -2797,7 +2796,7 @@ public:
 template <>
 const PipboyPrimitiveValue<BGSLocalizedString>* PipboyObject::GetPrimitiveMember<BGSLocalizedString>(const BSFixedString& arName) const;
 
-enum MARKER_TYPE { MT_DOOR = 0x51 };
+enum MARKER_TYPE { MARKER_DOOR = 0x51 };
 
 class PipboyMapMenu
 {
@@ -2821,7 +2820,7 @@ int PipboyMapMenu_lambda_8c8900bb_operator_call(const DoorMarkerClosure& arClosu
         Scaleform_GFx_Movie_CreateObject(arClosure.rpMovie, &arClosure.rMarker, 0, 0, 0);
         {
             BSFixedStringCS kName(apDoorMarker->GetPrimitiveMember<BGSLocalizedString>(PipboyMapData_MarkerNameKeySC)->Value);
-            PipboyMapMenu::UpdateMarker(arClosure.rMarker, *apDoorMarker, BGSLocalizedString(kName).QString(), MT_DOOR);
+            PipboyMapMenu::UpdateMarker(arClosure.rMarker, *apDoorMarker, BGSLocalizedString(kName).QString(), MARKER_DOOR);
         }
         arClosure.rMarkerArray.PushBack(arClosure.rMarker);
     }

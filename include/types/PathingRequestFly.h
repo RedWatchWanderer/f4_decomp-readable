@@ -12,6 +12,7 @@ class TESIdleForm;
 class PathingRequestFly : public PathingRequest
 {
 public:
+    PathingRequestFly();
     virtual ~PathingRequestFly();
     virtual void CopyTo(BSPathingRequest *) const;
     virtual unsigned int GetType() const;

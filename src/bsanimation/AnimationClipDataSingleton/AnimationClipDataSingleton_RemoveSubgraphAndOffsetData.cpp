@@ -1,3 +1,5 @@
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -13,6 +15,7 @@
 #include "shared/BSIntToType.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "BSTArray.inl"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 
 // src: PC_PDB_2019 0x14160eef0 (function name, parameter and the locals)
@@ -330,7 +333,19 @@ public:
     T* pPtr;
 };
 
-class BoundAnimationData;
+class BoundAnimationData : public BSIntrusiveRefCounted
+{
+public:
+    ~BoundAnimationData();
+
+    uint8_t unknown008[0x10];
+    uint8_t unknown018[0x10];
+    BSFixedString AnimationFilepath;    // 28
+    float Duration;                     // 30
+    unsigned char EventCount;           // 34
+    bool bBindingsAddedToSingleton;     // 35
+    uint8_t unknown036[0x2];
+};
 
 
 

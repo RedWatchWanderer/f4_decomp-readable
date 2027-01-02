@@ -10027,21 +10027,8 @@ void NiStreamSaveBinary_BSGraphics_TextureAddressMode(NiStream* kStream, void* c
 }   // namespace ns_NiStreamSaveBinary_BSGraphics_TextureAddressMode
 
 // @f4 0x14282b870  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSTextureSet>& NiPointer<BSTextureSet>::operator=(const NiPointer<BSTextureSet>&);
+
 
 // @f4 0x14282b8c0
 namespace ns_BSLightingShaderMaterialBase_scalar_deleting_dtor {

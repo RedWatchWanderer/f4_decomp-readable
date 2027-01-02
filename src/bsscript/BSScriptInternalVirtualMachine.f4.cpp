@@ -16076,7 +16076,7 @@ template <class T>
 class CachedErrorMessageImpl : public ICachedErrorMessage {
 public:
     CachedErrorMessageImpl(T const& aFunctor) throw() : m_functor(aFunctor), m_msg() {}
-    virtual void GetErrorMsg(BSFixedString& arMsg) const {}
+    virtual void GetErrorMsg(BSFixedString& arMsg) const;
 
     T m_functor;
     BSFixedString m_msg;
@@ -16447,7 +16447,7 @@ template <class T>
 class CachedErrorMessageImpl : public ICachedErrorMessage {
 public:
     CachedErrorMessageImpl(T aData) : kData(aData), kCachedMsg() {}
-    virtual void GetErrorMsg(BSFixedString& arMessage) const {}
+    virtual void GetErrorMsg(BSFixedString& arMessage) const;
 
     T kData;
     BSFixedString kCachedMsg;
@@ -16972,7 +16972,7 @@ namespace BSScript
 
         long uiRefCount;
         BSFixedString sName;                                // src: PDB 1.10.155 (name)
-        BSTSmartPointer<ObjectTypeInfo> spParentTypeInfo;   // name guessed
+        BSTSmartPointer<ObjectTypeInfo> pParentTypeInfo;   // name guessed
     };
 
     namespace Internal
@@ -17006,7 +17006,7 @@ namespace BSScript
                                                              const BSTSmartPointer<ObjectTypeInfo>& apObjType)
             {
                 BSTSmartPointer<ObjectTypeInfo> pparentType;
-                pparentType = apObjType->spParentTypeInfo;
+                pparentType = apObjType->pParentTypeInfo;
                 if (pparentType)
                 {
                     BSTSmartPointer<ScriptNode> pparentNode;

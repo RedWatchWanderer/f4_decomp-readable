@@ -129,7 +129,7 @@ public:
 class CombatSearchLocation
 {
 public:
-    enum TYPE { kUnknown };
+    enum TYPE { ALERT_TARGET };
     BGSWorldLocation location;
     ActorHandle hActor;
     TYPE type;

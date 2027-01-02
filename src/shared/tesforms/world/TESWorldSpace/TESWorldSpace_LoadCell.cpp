@@ -3,14 +3,12 @@
 #include <new>
 #include "types/BGSLocation.h"
 #include "types/FORM.h"
+#include "enums/MEM_CONTEXT.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
 class IOManager;
 
-enum MEM_CONTEXT {
-    MEM_CONTEXT_WORLD = 0x67
-};
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -178,7 +176,7 @@ public:
 
 // src: PC_PDB_2019 0x140492560
 TESObjectCELL* TESWorldSpace::LoadCell(int aiInX, int aiInY) {
-    AutoMemContext oMemContext(MEM_CONTEXT_WORLD);
+    AutoMemContext oMemContext(MC_GAME_CELL);
 
     int32_t iX = static_cast<int16_t>(aiInX);
     uint32_t uiKey = (static_cast<uint32_t>(iX) << 16) | static_cast<uint16_t>(aiInY);

@@ -10,6 +10,7 @@ struct MovementHandlerAgentUpdateDataSmallDelta;
 class MovementHandlerAgentAngleGain : public MovementHandlerAgent
 {
 public:
+    MovementHandlerAgentAngleGain();
     virtual ~MovementHandlerAgentAngleGain();
     static const BSFixedString &QClassAgentType();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &);

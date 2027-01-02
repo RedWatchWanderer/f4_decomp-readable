@@ -5,6 +5,10 @@
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
 #include "BSFixedString.h"
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 
 // src: PC_PDB_2019 0x140e86640 (Game/AI/AIProcess_MiddleHigh.cpp)
 
@@ -17,7 +21,7 @@ class ActionInput
 public:
     enum ACTIONPRIORITY
     {
-        ACTIONPRIORITY_TRY_NOW = 2
+        AP_TRY = 2
     };
 
     // src: PC_PDB_2019 (ActionInput::Data)
@@ -32,6 +36,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
@@ -67,6 +74,8 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 };
 
 // src: PC_PDB_2019 (TESActionData)
@@ -79,6 +88,10 @@ public:
     {
     }
     virtual ~TESActionData() {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 
     unsigned int uiFlags;   // 58
@@ -124,7 +137,7 @@ namespace
         BGSDefaultObjectManager& kDefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
         ActionInput::Data kData;
         kData.fData = 0.0f;
-        TESActionData getUpAction(ActionInput::ACTIONPRIORITY_TRY_NOW, (TESObjectREFR*)&arActor, kDefaults.pActionGetUp, 0, kData);
+        TESActionData getUpAction(ActionInput::AP_TRY, (TESObjectREFR*)&arActor, kDefaults.pActionGetUp, 0, kData);
         getUpAction.DoIt();
         if (&arActor == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(11))
             BSTSingletonSDMBase_pinstanceS_VATS->SetMagicTimeSlowdown(0.0f, 0.0f);

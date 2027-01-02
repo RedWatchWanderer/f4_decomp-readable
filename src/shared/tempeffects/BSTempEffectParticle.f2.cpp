@@ -10,6 +10,7 @@
 #include "types/NiCamera.h"
 #include "types/BGSParticleObjectCloneTask.h"
 #include "enums/BSResource.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140734bf0  shared/tempeffects/BSTempEffectParticle.cpp:386
 namespace ns_BSTempEffectParticle_GetControllerLifetime {
@@ -78,8 +79,7 @@ float BSTempEffectParticle::GetControllerLifetime(NiAVObject* apAVObject)
     for (NiTimeController* ptimecontroller = apAVObject->GetControllers(); ptimecontroller; ptimecontroller = ptimecontroller->GetNext())
     {
         float fControllerLifetime = ptimecontroller->GetEndKeyTime() - ptimecontroller->GetBeginKeyTime();
-        if (fLifetime <= fControllerLifetime)
-            fLifetime = fControllerLifetime;
+        fLifetime = BSMAX(fLifetime, fControllerLifetime);
     }
 
     NiNode* pNode = apAVObject->IsNode();
@@ -92,8 +92,7 @@ float BSTempEffectParticle::GetControllerLifetime(NiAVObject* apAVObject)
             if (pchild)
             {
                 float fChildLifetime = GetControllerLifetime(pchild);
-                if (fLifetime <= fChildLifetime)
-                    fLifetime = fChildLifetime;
+                fLifetime = BSMAX(fLifetime, fChildLifetime);
             }
         }
     }

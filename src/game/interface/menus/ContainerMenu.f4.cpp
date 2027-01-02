@@ -88,6 +88,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/ITEM_REMOVE_REASON.h"
 #include "shared/BGSOpenCloseForm.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141263750  game/interface/menus/ContainerMenu.cpp:347
 namespace ns_ContainerMenu_ctor {
@@ -363,8 +364,8 @@ struct ContainerMenu {
     uint8_t unk5C[0x11c];
     BSGFxShaderFXTarget* pContainerList_mc__Myptr;
     uint8_t unk180[0x260];
-    ItemSet playerItems;
-    ItemSet containerItems;
+    ItemSet PartialPlayerUpdateList;
+    ItemSet PartialContainerUpdateList;
     uint32_t eMode;
     uint8_t unk414[0x14];
     BSPointerHandle_TESObjectREFR hContainerRef;
@@ -596,10 +597,10 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
             if (value == hPlayer.iBits || value == menu->hContainerRef.iBits) {
                 void* item = data->item;
                 if (item) {
-                    if (value == hPlayer.iBits && !Contains(&menu->playerItems, item))
-                        Insert(&menu->playerItems, item);
-                    else if (value == menu->hContainerRef.iBits && !Contains(&menu->containerItems, item))
-                        Insert(&menu->containerItems, item);
+                    if (value == hPlayer.iBits && !Contains(&menu->PartialPlayerUpdateList, item))
+                        Insert(&menu->PartialPlayerUpdateList, item);
+                    else if (value == menu->hContainerRef.iBits && !Contains(&menu->PartialContainerUpdateList, item))
+                        Insert(&menu->PartialContainerUpdateList, item);
                 } else {
                     SetVisible(menu, value == menu->hContainerRef.iBits);
                     menu->MenuObj.Invoke("InvalidateLists", 0, 0, 0);
@@ -1103,7 +1104,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
         bool banyTempStack = false;
         ForEachStack(arEntry, StackFunc(uistackCount, this, spdroppedItem, spcontainer, pitemAliasExtra, banyTempStack,
                                         data));
-        const unsigned int uicount = bplantExplosive ? 1 : (auiAmount < uistackCount ? auiAmount : uistackCount);
+        const unsigned int uicount = bplantExplosive ? 1 : (BSMIN(auiAmount, uistackCount));
         data.iNumber = uicount;
         if (abFromContainer)
           pPlayer->PlayPickUpSound(pobj, true, false);
@@ -2245,11 +2246,6 @@ public:
 };
 
 // src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 
 // src: PC_PDB_2019 0x14006b1f0 (QInstance); src: PDB 1.10.155 (class, base, QAGILITY, QPERCEPTION and the two members used)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -4659,11 +4655,6 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_32e381ea {
 
 // The heap allocator's buffer accessor and allocated size, which BSTArray.h declares, with the bodies of the game's own
 // copies (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
@@ -4973,15 +4964,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

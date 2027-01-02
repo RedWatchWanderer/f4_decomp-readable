@@ -50,6 +50,7 @@
 #include "enums/MagicSystem.h"
 #include "types/CombatInventoryItem.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141053a70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatMagicCaster_lambda_3917b636_operator_call {
@@ -504,7 +505,7 @@ void CombatMagicItemData::AddEffect(EffectItem* apEffect, CombatMagicEffectData*
     else
     {
         weight = (float)EffectItem_GetDuration(apEffect);
-        weight = (weight > 1.0f) ? weight : 1.0f;
+        weight = BSMAX(weight, 1.0f);
     }
 
     MagicItem* setting = apEffect->pEffectSetting;
@@ -1698,7 +1699,7 @@ public:
 
     uint32_t m_uiRefCount;
     CombatInventoryItemMagic* spMagicItem_m_pObject;
-    Actor* actor;
+    Actor* pMagic;
 
     bool CheckAlreadyCast(void* context);
 };
@@ -1708,7 +1709,7 @@ bool CombatMagicCaster::CheckAlreadyCast(void* apCombatController)
 {
     CombatHandlePtr_Actor sptarget(GetTarget(apCombatController));
     TESObjectREFR* held = sptarget.spObject.m_pObject;
-    bool result = CombatMagicCaster_CheckAlreadyCast_Actor(sptarget.pObject, actor);
+    bool result = CombatMagicCaster_CheckAlreadyCast_Actor(sptarget.pObject, pMagic);
     if (held)
         held->DecRefCount();
     return result;
@@ -2061,14 +2062,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(reinterpret_cast<long *>(&value->m_uiRefCount));
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(reinterpret_cast<long *>(&value->m_uiRefCount));
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 
@@ -2826,7 +2827,7 @@ struct CombatMagicCasterRestore
     virtual void Pad0();
     char pad08[8];
     CombatInventoryItemMagic* spMagicItem;       // 0x10
-    Actor* actor;         // 0x18
+    Actor* pMagic;         // 0x18
     uint32_t fCastStartTimeStamp;                 // 0x20
     float fTotalMagnitude;                  // 0x24
 
@@ -2840,7 +2841,7 @@ void CombatMagicCasterRestore::CombatMagicCasterRestore_NotifyStartCast(void* ap
     union { float f; uint32_t u; } start;
     start.f = AITimer_fTimer;
     fCastStartTimeStamp = start.u;
-    if (actor->GetCastingType() != 2)
+    if (pMagic->GetCastingType() != 2)
     {
         fTotalMagnitude = spMagicItem->fMagnitude + fTotalMagnitude;
         CombatMagicCasterRestore_CheckTotalMagnitude(this, apCombatController, 0.0f);
@@ -4482,14 +4483,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "shared/HandleManager.h"
+#include "enums/COMPILER_NAME.h"
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -34,14 +35,14 @@ public:
   T *m_pObject;
   NiPointer() : m_pObject(0) {}
   void Assign(T *p) {
-    T *old = m_pObject;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != p) {
+          T *old = m_pObject;
+          if (p)
+              p->IncRefCount();
+          m_pObject = p;
+          if (old)
+              old->DecRefCount();
+      }
   }
   ~NiPointer() {
     if (m_pObject)
@@ -97,7 +98,6 @@ extern RefHandle Console_hPickRef;
 class ScriptCompiler;
 extern ScriptCompiler *Console_pCompiler;
 extern bool Main_bGameDataLoaded;
-enum COMPILER_NAME { ScriptCompilerName, ConsoleCompilerName };
 class ScriptLocals {
 public:
   ~ScriptLocals() throw();
@@ -209,7 +209,7 @@ void Console::ExecuteQueuedCommand() throw() {
       BSPointerHandleManagerInterface<
           TESObjectREFR, HandleManager>::GetSmartPointer(Console_hPickRef,
                                                          sppickRef);
-      queued.command.CompileAndRun(Console_pCompiler, ConsoleCompilerName,
+      queued.command.CompileAndRun(Console_pCompiler, SYSTEM_WINDOW_COMPILER,
                                    sppickRef.m_pObject);
     } else {
       char pcommand[1024];
@@ -219,7 +219,7 @@ void Console::ExecuteQueuedCommand() throw() {
       if (queued.condition.pText &&
           static_cast<unsigned>(strlen(queued.condition.pText)) &&
           !queued.condition.CompilePartialScript(Console_pCompiler,
-                                                 ScriptCompilerName, 0)) {
+                                                 DEFAULT_COMPILER, 0)) {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Invalid ForEach command");
         continue;
       }

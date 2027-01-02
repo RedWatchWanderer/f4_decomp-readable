@@ -15,7 +15,7 @@ namespace BSScript
 class BoundScript
 {
 public:
-    enum DiffType { kUnchanged = 1 };  // enumerator name guessed; 1 is the constructed value
+    enum DiffType { DIFF_EDIT = 1 };  // enumerator name guessed; 1 is the constructed value
 
     class SimpleValue
     {

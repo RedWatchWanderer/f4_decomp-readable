@@ -109,7 +109,7 @@ class IVMSaveLoadInterface;
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0
+        NONE = 0
     };
 
     TypeInfo() { data = 0; }
@@ -128,7 +128,7 @@ public:
 // src: PC_PDB_2019 (class name)
 class Variable {
 public:
-    Variable() : VarType(TypeInfo::kNone), uiValue(0) {}
+    Variable() : VarType(TypeInfo::NONE), uiValue(0) {}
     ~Variable() { Cleanup(); }
 
     // src: PC_PDB_2019 0x1426ef530
@@ -198,7 +198,7 @@ namespace Internal {
 class IFuncCallQuery {
 public:
     enum CallType {
-        kMember = 0
+        METHOD = 0
     };
 
     virtual ~IFuncCallQuery();
@@ -212,7 +212,7 @@ public:
 // src: PC_PDB_2019 0x142794710
 void IFuncCallQuery::PreSave(IVMSaveLoadInterface& saveLoad) const
 {
-    CallType ecallType = kMember;
+    CallType ecallType = METHOD;
     BSTSmartPointer<ObjectTypeInfo> pobjType;
     BSFixedString sfuncName;
     Variable kself;

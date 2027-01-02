@@ -138,7 +138,7 @@ extern unsigned AllQuestStageDataMap_uiSize;
 extern PhaseEntry* AllQuestStageDataMap_pTerminator;
 
 namespace BSCRC32 { void GenerateCRC(unsigned&, uint64_t, unsigned); }
-struct TESScenePhaseEvent { enum ScenePhaseEventType { kBegin = 0, kEnd = 1 }; };
+struct TESScenePhaseEvent { enum ScenePhaseEventType { PHASE_BEGIN = 0, PHASE_END = 1 }; };
 namespace TESObjectREFR_Events
 {
     void SendScenePhase(unsigned, unsigned, TESScenePhaseEvent::ScenePhaseEventType, unsigned short,
@@ -185,7 +185,7 @@ bool BGSScenePhase::StartPhase(BGSScene* apParent, unsigned auiPhaseIndex)
                 stages = entry->value;
             BSTSmartPointer<REFREventCallbacks::IEventCallback> spcallback(
                 new ScenePhaseResultsCallBack(apParent->iFormID, auiPhaseIndex));
-            TESObjectREFR_Events::SendScenePhase(apParent->iFormID, auiPhaseIndex, TESScenePhaseEvent::kBegin,
+            TESObjectREFR_Events::SendScenePhase(apParent->iFormID, auiPhaseIndex, TESScenePhaseEvent::PHASE_BEGIN,
                                                 stages.usStartStage, spcallback);
             bScriptEndRun = true;
         }

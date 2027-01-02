@@ -36,7 +36,6 @@
 // @f4 0x1407ff8f0  shared/animation/AnimationSystemUtils.cpp:224
 namespace ns_AnimationSystemUtils_WillEventChangeState {
 
-
 struct BSIntrusiveRefCounted
 {
     mutable long refCount;
@@ -144,8 +143,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 // AnimationSystemUtils::GetClipInfoFromEvent: the clip that plays an animation event on a reference, if the event
@@ -154,9 +153,6 @@ namespace BSContainer
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-
-
-
 
 // A scrap-heap array: the allocator's block, then the element count (BSTArray<T, BSScrapArrayAllocator>).
 template <class T>
@@ -199,7 +195,7 @@ public:
     {
         for (iterator it = begin(), last = end(); it != last; ++it)
         {
-            if (aFunc(*it) != BSContainer::kContinue)
+            if (aFunc(*it) != BSContainer::Continue)
                 break;
         }
     }
@@ -247,7 +243,7 @@ namespace AnimationSystemUtils
         bool bResult = false;
         BSScrapArray<BGSBehaviorRootData> rootDataA;
         rootDataA.Reserve(16);
-        if (arObjectToCheck.GetBehaviorRootData(true, &rootDataA))
+        if (arObjectToCheck.GetBehaviorRootData(true, reinterpret_cast< ::BSScrapArray< ::BGSBehaviorRootData>&>(rootDataA)))
         {
             rootDataA.ForEach([&](const BGSBehaviorRootData& arRootData) -> BSContainer::ForEachResult
             {
@@ -263,7 +259,7 @@ namespace AnimationSystemUtils
                     arClipData.fCurrentTime = 0.0f;
                     arClipData.pAnimData = clipData.pAnimData;
                 }
-                return bResult ? BSContainer::kAbort : BSContainer::kContinue;
+                return bResult ? BSContainer::Stop : BSContainer::Continue;
             });
             if (bResult && WillEventChangeState(arObjectToCheck, arEventName))
                 return true;
@@ -279,7 +275,6 @@ namespace AnimationSystemUtils
 // @f4 0x1407ffb70  shared/animation/AnimationSystemUtils.cpp:271
 namespace ns_AnimationSystemUtils_GetClipInfo {
 
-
 namespace AnimationGraphData {
 struct WeightedClipData {
     SubgraphIdentifier subgraph;  // +0x00
@@ -292,9 +287,6 @@ struct WeightedClipData {
     uint64_t unk28;               // +0x28
 };
 }
-
-
-
 
 template <class T, class Alloc>
 class BSTArray {
@@ -409,7 +401,6 @@ namespace AnimationSystemUtils {
     };
 }
 
-
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
 public:
     virtual ~BSAnimationGraphManager();
@@ -469,16 +460,11 @@ namespace AnimationSystemUtils {
 // @f4 0x1408022c0  shared/animation/AnimationSystemUtils.cpp:931
 namespace ns_AnimationSystemUtils_GetProjectFromForm {
 
-
-
-
 class TESModel : public BaseFormComponent {
 public:
     virtual const char* GetModel() const;   // guess: name; returns the model path string
     static const char* GetModel(TESForm* apForm);
 };
-
-
 
 class TESNPC : public TESForm {
 public:
@@ -723,10 +709,6 @@ namespace ns_AnimationSystemUtils_GetRootBehaviorFilenameFromProject_BSStaticStr
 
 extern const char str_empty[];  // ""
 
-
-
-
-
 namespace FilePathUtilities
 {
     bool SplitExt(const char* apPath, BSStaticStringT<260>& arsName, BSStaticStringT<260>& arsExtension);
@@ -839,7 +821,6 @@ struct Unknown_ContextScope {
 // src: f4decomp_symbols.json
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
 
 // The block of a BSTSmallArray: up to 32 bytes kept in place, more on the heap.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocator<32>)
@@ -1079,8 +1060,6 @@ namespace ns_AnimationSystemUtils_GetDynamicAnimationFilenameForSubgraphOnly {
 
 // src: PC_PDB_2019 0x1408037f0
 
-
-
 class FixedLengthMemoryManagementPol {
 public:
     char Buffer[260];  // guessed name: inline storage written by Set and Join
@@ -1176,7 +1155,6 @@ bool AnimationSystemUtils::GetDynamicAnimationFilenameForSubgraphOnly(
 // @f4 0x140803cc0  shared/animation/AnimationSystemUtils.cpp:246
 namespace ns_AnimationSystemUtils_lambda_9f7e6d3f_operator_call {
 void BSFixedString_ctor(BSFixedString* str);
-
 
 struct AnimationClipDataSingleton_AnimationClipData
 {
@@ -1559,56 +1537,6 @@ void BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641(BSAnimationGraphMa
     }
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641
-
-// @f4 0x140806170  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Add {
-// The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return local ? localData : heapData; }
-
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-    union {
-        void* heapData;
-        char localData[N];
-    };
-};
-
-// BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32 >> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32 >>, its vtable set by hand.
-struct ArrayAllocatorFunctor {
-    const void* const* vtable;
-    BSTSmallArrayHeapAllocator<32 >* allocator;
-};
-
-// The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& value);
-};
-
-
-// src: PC_PDB_2019 0x140806170
-template <>
-uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32 >>::Add(const BSFixedString& aValue)
-{
-    ArrayAllocatorFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-    functor.allocator = this;
-    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSFixedString));
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (iindex != 0xFFFFFFFF) {
-        new (static_cast<BSFixedString*>(GetData()) + iindex) BSFixedString(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Add
 
 // @f4 0x142a6c200  shared/animation/AnimationSystemUtils.cpp:120
 namespace ns_init_strPlayerCharacterBehavior1stPGraphName {

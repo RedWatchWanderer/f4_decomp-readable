@@ -10,6 +10,7 @@ class hkbGeneratorOutput;
 class BGShkMatFadeController : public BShkFloatController
 {
 public:
+    BGShkMatFadeController();
     virtual ~BGShkMatFadeController();
     virtual void Sync(const hkbGeneratorOutput &);
     void Reset();

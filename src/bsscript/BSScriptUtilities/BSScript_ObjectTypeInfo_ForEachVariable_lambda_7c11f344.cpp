@@ -37,9 +37,9 @@ namespace BSScript
     public:
         enum ParentTraversalOrder
         {
-            kParentsFirst = 0,
+            PARENTS_FIRST = 0,
             THIS_TYPE_ONLY = 1,
-            kParentsLast = 2
+            PARENTS_LAST = 2
         };
 
         struct UserFlagInfo
@@ -100,7 +100,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachVariable<lambda_7c11
     BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (eLinkedValid == 3)
     {
-        if (aeTraverseParents == kParentsFirst && pParentTypeInfo)
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo)
         {
             eResult = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
         }
@@ -135,7 +135,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachVariable<lambda_7c11
             eResult = arFunctor(pCur->sName, pCur->kType, uUserFlags);
         }
 
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo && eResult == BSContainer::Continue)
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && eResult == BSContainer::Continue)
         {
             eResult = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
         }

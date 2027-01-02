@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include <string.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x141aedea0  bsaudio/BSAudioUtil.cpp:25
 // src: reasoned; scales the float by 1000.0 and truncates it to an int. Name unknown.
@@ -64,11 +65,7 @@ extern "C" float log10f(float x);
 
 short BSAudioUtil_AmplitudeToMillibels(float afAmplitude)
 {
-    if (afAmplitude > 1.0f) {
-        afAmplitude = 1.0f;
-    } else if (!(afAmplitude >= 0.00001f)) {
-        afAmplitude = 0.00001f;
-    }
+    BSClamp(afAmplitude, 0.00001f, 1.0f);
     short r = (short)(int)(log10f(afAmplitude) * 2000.0f);
     if (r > 0) {
         return 0;

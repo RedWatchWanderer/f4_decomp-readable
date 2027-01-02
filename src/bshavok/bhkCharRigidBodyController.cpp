@@ -41,12 +41,12 @@ extern "C" void hknpCharacterRigidBodyCinfo_ctor(void* self);
 
 // The vtable-bearing cinfo types.  src: RTTI
 struct bhkCharacterRigidBodyCinfo {
-    virtual void vf() {}
+    virtual void vf();
     bhkCharacterRigidBodyCinfo(int) {}
 };
 
 struct bhkCharRigidBodyControllerCinfo {
-    virtual void vf() {}
+    virtual void vf();
     bhkCharRigidBodyControllerCinfo(int) {}
 };
 

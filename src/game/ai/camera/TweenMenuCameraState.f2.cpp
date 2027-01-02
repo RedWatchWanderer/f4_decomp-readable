@@ -46,7 +46,7 @@ public:
         TCP_UP = 1,
         TCP_LEFT = 2,
         TCP_RIGHT = 3,
-        kTween_Down = 4,
+        TCP_DOWN = 4,
         TCP_UP_SELECTED = 5
     };
 
@@ -73,7 +73,7 @@ void TweenMenuCameraState::SetCameraPosition(TWEEN_CAMERA_POSITION aeNewPosition
         TargetAddedRot.x = -fTweenCamRotAngle_uValue_str;
         TargetAddedRot.y = 0.0f;
         break;
-    case kTween_Down:
+    case TCP_DOWN:
         TargetAddedRot.x = fTweenCamRotAngle_uValue_str;
         TargetAddedRot.y = 0.0f;
         break;

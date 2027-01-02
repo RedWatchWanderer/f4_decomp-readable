@@ -1,5 +1,8 @@
 // Functions of shared/pathfinding/navmeshinfo/NavMeshInfo in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -19,6 +22,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NewOverloads.h"
 
 // @f4 0x14074c1b0  shared/pathfinding/navmeshinfo/NavMeshInfo.cpp:33
@@ -305,26 +310,14 @@ BSTArray* BSTArray::BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerI
 }   // namespace ns_BSTArray_ctor_NavMeshInfo
 
 // @f4 0x14074d520  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
-
-    RefPtr* BSTSmartPointer_operator_assign_NavMeshInfo(RefObject* other);
+struct BSPathingDoor : public BSIntrusiveRefCounted
+{
+    virtual ~BSPathingDoor();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_NavMeshInfo(RefObject* other)
-{
-    RefObject* ptmp = object;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>::operator=(BSPathingDoor*);
+
 
 // @f4 0x14074d710
 void BSCompressedNavmeshBounds_dtor(void*, int);

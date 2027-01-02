@@ -24,6 +24,7 @@ class TESQuest;
 class BGSProcedureSandboxExecState : public BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureSandboxExecState();
     virtual ~BGSProcedureSandboxExecState();
     virtual void RecycleChildren();
     void Process(BGSProcessContext &);

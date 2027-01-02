@@ -190,7 +190,7 @@ enum PACKAGE_OBJECT_TYPE {
     POTYPE_FURN_CHAIR = 27
 };
 
-enum PACK_TARG_TYPE { kReferenceTarget = 0, kLinkedReferenceTarget = 3 };
+enum PACK_TARG_TYPE { PTT_REFERENCE = 0, PTT_LINKEDREF = 3 };
 
 class PackageTarget {
 public:
@@ -209,7 +209,7 @@ private:
     ObjectRefHandle GetTargReference() const;
 };
 
-enum PACKAGE_PROCEDURE_TYPE { kEatProcedure = 5, kExploreAcquireGeneric = 0x18 };
+enum PACKAGE_PROCEDURE_TYPE { PACKAGE_PROCEDURE_EAT = 5, PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC = 0x18 };
 
 struct PackageSchedule {
     char PSData_eMonth, PSData_eDayOfWeek, PSData_cDate, PSData_cHour, PSData_cMin;
@@ -331,7 +331,7 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                 }
                 if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false) && pPack->PackData_cPackType == TESPackage::kPackageMode3) {
                     SetProcedureIndexRunning(0);
-                } else if (pPack->procedureType == kExploreAcquireGeneric && pPack->packSched.PSData_iDuration == 0) {
+                } else if (pPack->procedureType == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC && pPack->packSched.PSData_iDuration == 0) {
                     AddToProcedureIndexRunning(apActor, 2);
                     return;
                 } else {
@@ -342,8 +342,8 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                     SetTargetForPackage(apActor);
 
                 if (pPack->PackData_cPackType == TESPackage::kPackageMode8 || pPack->PackData_cPackType == TESPackage::kPackageMode16) {
-                    if (pPack->pPackTarg && pPack->pPackTarg->GetTargType() != kReferenceTarget &&
-                        pPack->pPackTarg->GetTargType() != kLinkedReferenceTarget && !pPack->GetPackageSearchLocation()) {
+                    if (pPack->pPackTarg && pPack->pPackTarg->GetTargType() != PTT_REFERENCE &&
+                        pPack->pPackTarg->GetTargType() != PTT_LINKEDREF && !pPack->GetPackageSearchLocation()) {
                         ClearTarget();
                         AddToProcedureIndexRunning(apActor, 1);
                         goto finished;
@@ -404,7 +404,7 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                     SetActionHeadTrackTarget(apActor, lookAt);
                     if (this->pAcquireObject->eType == ObjectstoAcquire::kSteal)
                         ProcessSteal_High(apActor);
-                    else if (this->CurrentPackage.pPackage->procedureType == kEatProcedure)
+                    else if (this->CurrentPackage.pPackage->procedureType == PACKAGE_PROCEDURE_EAT)
                         ProcessActivate_High(apActor, false);
                     else
                         ProcessActivate_High(apActor, true);
@@ -418,7 +418,7 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
             finished:;
             }
         } else {
-            if (this->CurrentPackage.pPackage->procedureType == kExploreAcquireGeneric)
+            if (this->CurrentPackage.pPackage->procedureType == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                 AddToProcedureIndexRunning(apActor, 2);
             else
                 AddToProcedureIndexRunning(apActor, 1);

@@ -89,6 +89,11 @@ uint32_t CombatSuppressiveFireBehavior_GetObjectType()
 // @f4 0x1409b5a70  game/ai/combat/CombatTacticalUtilities.cpp:274
 namespace ns_CombatSuppressiveFireRequest_CreateSuppressiveFireBehavior {
 
+extern int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
+
 template <class T>
 class CombatFlagsT
 {
@@ -105,7 +110,6 @@ public:
 	};
 	CombatSuppressiveFireBehavior(Actor* a_suppressor, Actor* a_actor, const NiPoint3& a_threat, TYPE a_type, CombatFlagsT<int> a_flags) throw();
 };
-
 
 class CombatSuppressiveFireRequest
 {
@@ -130,7 +134,9 @@ public:
 // src: PC_PDB_2019 0x1409b5a70
 NiPointer<CombatSuppressiveFireBehavior> const& CombatSuppressiveFireRequest::CreateSuppressiveFireBehavior(Actor* apSuppressor)
 {
-	void* memory = operator new(0x38);
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	void* memory = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
 	CombatSuppressiveFireBehavior* behavior = new (memory) CombatSuppressiveFireBehavior(apSuppressor, pActor, ThreatLocation, eType, Flags);
 	spBehavior = behavior;
 	return spBehavior;
@@ -238,7 +244,6 @@ public:
   }
 };
 
-
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -249,14 +254,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 
@@ -335,7 +340,7 @@ public:
   ActorHandle hSuppressor;        // 1c
   ActorHandle hRequester;    // 20
   char pad24[0x2c - 0x24];
-  int eDialogueType;          // 2c
+  int eType;          // 2c
   unsigned Flags;           // 30
   bool TestFlag(unsigned auiBit) const throw() { return (Flags >> auiBit) & 1; }
 };
@@ -361,7 +366,7 @@ CombatSuppressiveFireBehavior *CombatTacticalUtilities::RequestSuppressiveFireBe
         !arRequest.pActor->TestFlag(14)) {
       bool bresult;
       {
-        const int eType = pbehavior->eDialogueType;
+        const int eType = pbehavior->eType;
         const int edialogueTopicArray[5] = {0x2a, 0x2a, 0x2a, 0x29, 0x2a};
         ActorHandle hTarget(pbehavior->hSuppressor.value);
         ActorRef sptarget(hTarget);
@@ -440,8 +445,6 @@ extern "C" bool CombatTacticalUtilities_CheckAlternateTarget()
 
 // @f4 0x1409b6460  game/ai/combat/CombatTacticalUtilities.cpp:517
 
-
-
 struct Checker;
 
 struct Options
@@ -517,7 +520,6 @@ struct BSTTuple
 class Actor;
 class CombatSuppressiveFireBehavior;
 class CombatSuppressiveFireRequest;
-
 
 class CombatController : public CombatEventSource
 {
@@ -973,7 +975,6 @@ void AllocateSufficient_Actor(HeapArrayForResize* arArray, uint32_t auiNumToAdd)
 namespace ns_ArrayPartitionRecursive_CombatController {
 // src: PC_PDB_2019 0x1409b7020
 
-
 template <class T1, class T2>
 struct BSTTuple {
 	T1 first;
@@ -1100,14 +1101,12 @@ void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_BSPointerHandle_Actor_CombatTacticalUtilities {
 // src: PC_PDB_2019 0x1409b7320
 
-
 template <unsigned int T_BITS, unsigned int T_FLAGS>
 class BSUntypedPointerHandle
 {
 public:
     unsigned int uiHandle;
 };
-
 
 template <class T1, class T2>
 struct BSTTuple
@@ -1312,7 +1311,6 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
-
 
 // A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -1709,7 +1707,7 @@ public:
     uint32_t uiGroupID;
     uint32_t uiGroupNum;
     MemberArray TargetArray;
-    MemberArray MemberArrayData;
+    MemberArray MemberArray;
     int CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* functor, Actor* ignore) const;
 };
 int CombatTacticalUtilities_lambda_be87cff8_operator_call(const void* functor, Actor* actor) throw();
@@ -1717,8 +1715,8 @@ int CombatTacticalUtilities_lambda_be87cff8_operator_call(const void* functor, A
 int CombatGroup::CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* arFunctor, Actor* apIgnoreMember) const
 {
     int result = 1;
-    for (uint32_t i = 0; i < MemberArrayData.base.size && result == 1; ++i) {
-        Actor* spmember = ((CombatMember*)MemberArrayData.allocator.data)[i].hActor.get();
+    for (uint32_t i = 0; i < MemberArray.base.size && result == 1; ++i) {
+        Actor* spmember = ((CombatMember*)MemberArray.allocator.data)[i].hActor.get();
         if (spmember) {
             if (spmember->IsInActiveCombat() && !spmember->IsDead(false) && spmember != apIgnoreMember)
                 result = CombatTacticalUtilities_lambda_be87cff8_operator_call(arFunctor, spmember);
@@ -1926,7 +1924,6 @@ public:
         return result;
     }
 };
-
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -2342,47 +2339,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -2430,7 +2434,6 @@ public:
         return result;
     }
 };
-
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -2589,47 +2592,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -2677,7 +2687,6 @@ public:
         return result;
     }
 };
-
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -2833,127 +2842,6 @@ Registrant* AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor(Registra
     return object;
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor
-
-// @f4 0x1409b8600  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatSuppressiveFireBehavior {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatSuppressiveFireBehavior;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatSuppressiveFireBehavior, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatSuppressiveFireBehavior, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatSuppressiveFireBehavior
-
-// @f4 0x1409b8650  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatSuppressiveFireBehavior {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatSuppressiveFireBehavior;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b86a0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSTTuple_BGSExplosion_float_ctor {
@@ -3433,7 +3321,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-
 // A number that starts at zero.  src: reasoned
 struct Counter {
     Counter() : value(0) {}
@@ -3507,17 +3394,6 @@ void CombatBlackboardMember_CreateObject_CombatTacticalUtilities(void* owner, Pl
 void CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2(void* owner, void** apObject)
 {
     new (apObject) void*(0);
-}
-
-// @f4 0x1409b9010  bssystem/bstcreatefactory.h:111
-// src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
-struct ObjectDeleter {
-    void BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const;
-};
-
-void ObjectDeleter::BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
-{
-    delete apCreatedObject;
 }
 
 // @f4 0x1409b9030  game/ai/combat/CombatBlackboard.h:59

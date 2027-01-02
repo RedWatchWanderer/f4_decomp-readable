@@ -50,7 +50,7 @@ struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual
 template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.bufFree(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 // src: target vtable sequence hclObjectSpaceSkinOperator -> hclOperator -> hkBaseObject.
 struct BaseMember {void* field0;void hkStringPtr_dtor();};
-struct hclOperator:hkBaseObject {void* field8;BaseMember member;void* field18;virtual ~hclOperator(){member.hkStringPtr_dtor();}};
+struct hclOperator:hkBaseObject {void* field8;BaseMember m_name;void* field18;virtual ~hclOperator(){m_name.hkStringPtr_dtor();}};
 struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28,field30,field38;};
 // src: original RTTI vtable symbols hclSimpleMeshBoneDeformOperator, hclOperator, hkBaseObject.
 struct hclSimpleMeshBoneDeformOperator:hclOperator {void* field20;Array<int> m_triangleBonePairs;Array<Entry> m_localBoneTransforms;virtual ~hclSimpleMeshBoneDeformOperator();};

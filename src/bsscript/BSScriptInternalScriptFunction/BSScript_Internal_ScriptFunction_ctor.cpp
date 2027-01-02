@@ -43,7 +43,7 @@ public:
     virtual unsigned GetRefCount();
     RefCountField refs;
     unsigned pad_;
-    enum FunctionType { kNormal };
+    enum FunctionType { FT_NORMAL };
 };
 namespace Internal {
 class ScriptFunction : IFunction {

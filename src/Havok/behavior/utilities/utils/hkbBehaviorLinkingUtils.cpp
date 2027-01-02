@@ -1454,44 +1454,10 @@ void hkArray_hkbBehaviorGraph_ptr::hkArray_hkbBehaviorGraph_hkContainerHeapAlloc
 
 // @f4 0x1418b5cb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbNode_hkContainerTempAllocator_dtor {
-struct hkMemoryAllocator
-{
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void *block, unsigned int bytes);
-};
-
-extern "C" char hkContainerTempAllocator_s_alloc;
-
-struct hkArray_hkbNode_ptr_hkContainerTempAllocator
-{
-    void *m_data;
-    unsigned int m_size;
-    unsigned int m_capacityAndFlags;
-
-    // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
-    void hkArray_hkbNode_hkContainerTempAllocator_dtor();
-};
-
-void hkArray_hkbNode_ptr_hkContainerTempAllocator::hkArray_hkbNode_hkContainerTempAllocator_dtor()
-{
-    unsigned int cap = this->m_capacityAndFlags;
-    this->m_size = 0;
-
-    if ((int)cap >= 0) {
-        hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
-        this->m_data = 0;
-        this->m_capacityAndFlags = 0x80000000;
-        return;
-    }
-
-    this->m_data = 0;
-    this->m_capacityAndFlags = 0x80000000;
-}
+class hkbNode;
 }   // namespace ns_hkArray_hkbNode_hkContainerTempAllocator_dtor
+template hkArray<ns_hkArray_hkbNode_hkContainerTempAllocator_dtor::hkbNode*, hkContainerTempAllocator>::~hkArray();
+
 
 // @f4 0x1418b5d10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbBehaviorLinkingUtils {
@@ -1996,7 +1962,7 @@ void hkArrayBase<hkbVariableBounds>::_pushBack(hkMemoryAllocator& alloc, hkbVari
 // @f4 0x1418b66a0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbEventInfo_pushBack {
 struct hkbEventInfo {
-    uint32_t f[1];   // size 0x4
+    uint32_t m_flags[1];   // size 0x4
 };
 }   // namespace ns_hkArrayBase_hkbEventInfo_pushBack
 template void hkArrayBase<ns_hkArrayBase_hkbEventInfo_pushBack::hkbEventInfo>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkbEventInfo_pushBack::hkbEventInfo&);
@@ -2383,7 +2349,7 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 // @f4 0x1418b6fb0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack {
 struct hkbEventInfo {
-    uint32_t f[1];   // size 0x4
+    uint32_t m_flags[1];   // size 0x4
 };
 }   // namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack
 template void hkArray<ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack::hkbEventInfo, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack::hkbEventInfo&);

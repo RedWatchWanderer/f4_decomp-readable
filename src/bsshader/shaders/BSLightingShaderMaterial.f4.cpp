@@ -217,7 +217,7 @@ class BSLightingShaderMaterial : public ShaderMaterialBase_BSLightingShaderMater
 public:
 
     BSLightingShaderMaterial() throw() {}
-    virtual void Dummy() {}
+    virtual void Dummy();
 
     static BSLightingShaderMaterial* Create();
 };

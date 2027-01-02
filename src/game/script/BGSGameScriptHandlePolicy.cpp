@@ -60,6 +60,8 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x1412e1cc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -113,15 +115,6 @@ bool BGSGameScriptHandlePolicy_lambda_4b841932_operator_call(void* context, Entr
 // @f4 0x1412e1d60  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct BGSBaseAlias {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void UpdateFromExternalAlias();          // 0x30
-};
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, BGSBaseAlias* apAlias)
@@ -136,15 +129,6 @@ int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, BGSBaseA
 // @f4 0x1412e1d90  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct BGSBaseAlias {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void UpdateFromExternalAlias();          // 0x30
-};
 
 // Closes the object when it exists; always reports success.
 int BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl(BGSBaseAlias* apAlias)
@@ -1785,11 +1769,6 @@ struct Object {
     void* pCurrentObj;   // +0x08
 };
 
-// The source argument whose first pointer is stored.  src: PDB 1.10.155 (name)
-struct BGSInventoryItem {
-    void* pObject;   // +0x00
-};
-
 extern "C" void BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor(BGSInventoryItem* arg, Object* self);
 
 // Stores the argument's pointer and reports whether the object's own is clear.
@@ -2112,11 +2091,6 @@ struct BGSInventoryItem {
 struct VisitState {
     void* pFoundRef;
     int eResult;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    void* pObj;
 };
 
 void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(BGSInventoryItem* cursor, VisitState* state);
@@ -2662,8 +2636,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.pStackData)
                 rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
             eResult = rVisitor(rScratchItem);
@@ -2703,7 +2677,6 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     void* pObject;
     Stack* spStackData;
@@ -2712,11 +2685,6 @@ struct BGSInventoryItem {
 struct FindRefrObjVisitor {
     uint64_t pFoundRef;
     int32_t eResult;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    TESBoundObject* pObj;
 };
 
 struct Context {
@@ -3338,51 +3306,54 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& arKey, const value_type& arValue, F& arFunctor)
 {
-    if (!apEntries)
-        return false;
-    entry_type* pBucket = &apEntries[auiHash & (this->uiCapacity - 1)];
-    if (!pBucket->pNext)
-    {
-        pBucket->kKey = arKey;
-        pBucket->kValue = arValue;
-        pBucket->pNext = this->pSentinel;
-        --this->uiFree;
-        return true;
-    }
-    entry_type* pEntry = pBucket;
-    do
-    {
-        if (pEntry->kKey == arKey)
-        {
-            pEntry->kValue = arValue;
-            return true;
+    bool result = false;
+    if (apEntries) {
+        entry_type* head = &apEntries[auiHash & (this->uiCapacity - 1)];
+        if (!head->pNext) {
+            entry_type* const next = this->pSentinel;
+            head->kKey = arKey;
+            head->kValue = arValue;
+            head->pNext = next;
+            --this->uiFree;
+            result = true;
+        } else {
+            entry_type* entry = head;
+            do {
+                if (entry->kKey == arKey) {
+                    entry->kValue = arValue;
+                    result = true;
+                } else {
+                    entry = entry->pNext;
+                }
+            } while (!result && entry != this->pSentinel);
+            if (!result) {
+                entry = GetNewEntry(apEntries);
+                if (entry) {
+                    entry_type* home = &apEntries[typename Traits::hash_policy()(head->kKey) & (this->uiCapacity - 1)];
+                    if (head == home) {
+                        // the slot holds the head of this key's own chain: the new entry becomes its second
+                        entry_type* const next = head->pNext;
+                        entry->kKey = arKey;
+                        entry->kValue = arValue;
+                        entry->pNext = next;
+                        head->pNext = entry;
+                    } else {
+                        // the slot holds an entry of another chain: that one moves to the free slot
+                        while (home->pNext != head)
+                            home = home->pNext;
+                        memcpy_s(entry, sizeof(entry_type), head, sizeof(entry_type));
+                        home->pNext = entry;
+                        entry_type* const next = this->pSentinel;
+                        head->kKey = arKey;
+                        head->kValue = arValue;
+                        head->pNext = next;
+                    }
+                    result = true;
+                }
+            }
         }
-        pEntry = pEntry->pNext;
-    } while (pEntry != this->pSentinel);
-
-    entry_type* pFree = GetNewEntry(apEntries);
-    if (!pFree)
-        return false;
-    entry_type* pHome = &apEntries[typename Traits::hash_policy()(pBucket->kKey) & (this->uiCapacity - 1)];
-    if (pBucket == pHome)
-    {
-        pFree->kKey = arKey;
-        pFree->kValue = arValue;
-        pFree->pNext = pBucket->pNext;
-        pBucket->pNext = pFree;
     }
-    else
-    {
-        entry_type* pPrev = pHome;
-        while (pPrev->pNext != pBucket)
-            pPrev = pPrev->pNext;
-        memcpy_s(pFree, sizeof(entry_type), pBucket, sizeof(entry_type));
-        pPrev->pNext = pFree;
-        pBucket->pNext = this->pSentinel;
-        pBucket->kKey = arKey;
-        pBucket->kValue = arValue;
-    }
-    return true;
+    return result;
 }
 
 struct BSTDefaultScatterTable;

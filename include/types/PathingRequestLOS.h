@@ -12,6 +12,7 @@ class BSPathingStreamRead;
 class PathingRequestLOS : public PathingRequest
 {
 public:
+    PathingRequestLOS();
     virtual ~PathingRequestLOS();
     virtual void Read(BSPathingStreamRead &);
 

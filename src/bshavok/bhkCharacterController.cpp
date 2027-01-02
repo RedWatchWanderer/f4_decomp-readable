@@ -1023,7 +1023,7 @@ struct bhkCharacterStateChangeEvent;
 class hknpCharacterStateManager;
 class hknpCharacterState {
 public:
-  enum hknpCharacterStateType { kStateOnGround };
+  enum hknpCharacterStateType { HK_CHARACTER_ON_GROUND };
 };
 class hknpCharacterContext {
 public:
@@ -2593,7 +2593,7 @@ struct MoveData {
 enum MOVE_RESULTS { MOVE_OK };
 class hknpCharacterState {
 public:
-    enum hknpCharacterStateType { InAir = 2 };
+    enum hknpCharacterStateType { HK_CHARACTER_IN_AIR = 2 };
 };
 class hknpCharacterContext {
 public:
@@ -2688,7 +2688,7 @@ public:
 MOVE_RESULTS bhkCharacterController::MoveImmobile(MoveData& arData, bool abAllowFalling)
 {
     MOVE_RESULTS result = MOVE_OK;
-    if (abAllowFalling && Context.getState() == hknpCharacterState::InAir) {
+    if (abAllowFalling && Context.getState() == hknpCharacterState::HK_CHARACTER_IN_AIR) {
         arData.Displacement.x = NiPoint3_ZERO;
         arData.Displacement.y = NiPoint3_ZERO_y;
         arData.Displacement.z = NiPoint3_ZERO_z;
@@ -2875,16 +2875,12 @@ extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* 
 // @f4 0x141d9a850  bshavok/bhkCharacterController.cpp:2459
 namespace ns_bhkCharacterController_SetSupportBody {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct bhkNPCollisionObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct bhkNPCollisionObject : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x390];
-    bhkNPCollisionObject* spSupportBody;
+    NiPointer<bhkNPCollisionObject> spSupportBody;
 
     void bhkCharacterController_SetSupportBody(bhkNPCollisionObject* other);
 };
@@ -2892,14 +2888,7 @@ struct bhkCharacterController {
 // Takes a reference to the new object and releases the old one.
 void bhkCharacterController::bhkCharacterController_SetSupportBody(bhkNPCollisionObject* apSupportBody)
 {
-    bhkNPCollisionObject* old = spSupportBody;
-    if (old != apSupportBody) {
-        if (apSupportBody)
-            _InterlockedIncrement(&apSupportBody->m_uiRefCount);
-        spSupportBody = apSupportBody;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spSupportBody = apSupportBody;
 }
 }   // namespace ns_bhkCharacterController_SetSupportBody
 
@@ -2918,16 +2907,12 @@ bhkNPCollisionObject* bhkCharacterController::GetSupportBody() { return spSuppor
 // @f4 0x141d9a8a0  bshavok/bhkCharacterController.cpp:2471
 namespace ns_bhkCharacterController_SetBumpedBody {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct bhkNPCollisionObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct bhkNPCollisionObject : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a0];
-    bhkNPCollisionObject* spBumpedBody;
+    NiPointer<bhkNPCollisionObject> spBumpedBody;
 
     void bhkCharacterController_SetBumpedBody(bhkNPCollisionObject* other);
 };
@@ -2935,14 +2920,7 @@ struct bhkCharacterController {
 // Takes a reference to the new object and releases the old one.
 void bhkCharacterController::bhkCharacterController_SetBumpedBody(bhkNPCollisionObject* apBumpedBody)
 {
-    bhkNPCollisionObject* old = spBumpedBody;
-    if (old != apBumpedBody) {
-        if (apBumpedBody)
-            _InterlockedIncrement(&apBumpedBody->m_uiRefCount);
-        spBumpedBody = apBumpedBody;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spBumpedBody = apBumpedBody;
 }
 }   // namespace ns_bhkCharacterController_SetBumpedBody
 
@@ -2961,16 +2939,12 @@ bhkNPCollisionObject* bhkCharacterController::GetBumpedBody() { return spBumpedB
 // @f4 0x141d9a8f0  bshavok/bhkCharacterController.cpp:2483
 namespace ns_bhkCharacterController_SetBumpedCharacterController {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct bhkNPCollisionObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct bhkNPCollisionObject : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a8];
-    bhkNPCollisionObject* spBumpedCharCollisionObject;
+    NiPointer<bhkNPCollisionObject> spBumpedCharCollisionObject;
 
     void bhkCharacterController_SetBumpedCharacterController(bhkNPCollisionObject* other);
 };
@@ -2978,14 +2952,7 @@ struct bhkCharacterController {
 // Takes a reference to the new object and releases the old one.
 void bhkCharacterController::bhkCharacterController_SetBumpedCharacterController(bhkNPCollisionObject* apCollisionObj)
 {
-    bhkNPCollisionObject* old = spBumpedCharCollisionObject;
-    if (old != apCollisionObj) {
-        if (apCollisionObj)
-            _InterlockedIncrement(&apCollisionObj->m_uiRefCount);
-        spBumpedCharCollisionObject = apCollisionObj;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spBumpedCharCollisionObject = apCollisionObj;
 }
 }   // namespace ns_bhkCharacterController_SetBumpedCharacterController
 
@@ -8075,9 +8042,9 @@ class hknpCharacterState
 public:
     enum hknpCharacterStateType
     {
-        STATE_DEFAULT = 0,
-        STATE_QUERY = 4,
-        STATE_LAST = 6
+        HK_CHARACTER_ON_GROUND = 0,
+        HK_CHARACTER_FLYING = 4,
+        HK_CHARACTER_USER_STATE_1 = 6
     };
 };
 
@@ -8100,7 +8067,7 @@ private:
 bool bhkCharacterController::QUseZ() const
 {
     const hknpCharacterState::hknpCharacterStateType estate = Context.getState();
-    return estate >= hknpCharacterState::STATE_QUERY && estate <= hknpCharacterState::STATE_LAST;
+    return estate >= hknpCharacterState::HK_CHARACTER_FLYING && estate <= hknpCharacterState::HK_CHARACTER_USER_STATE_1;
 }
 }   // namespace ns_bhkCharacterController_QUseZ
 

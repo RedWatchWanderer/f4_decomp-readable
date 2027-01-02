@@ -598,8 +598,8 @@ template <class T> class NiPointer {
             ptr->Release();
     }
     void Set(T *value) throw() {
-        T *old = ptr;
-        if (old != value) {
+        if (ptr != value) {
+            T *old = ptr;
             if (value)
                 value->IncRefCount();
             ptr = value;
@@ -733,7 +733,7 @@ template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSma
   public:
     T *ptr;
 };
-enum SYNC_STATUS { SYNC_DONE, SYNC_WAITING, SYNC_FAILED };
+enum SYNC_STATUS { SYNC_OK, SYNC_WAIT, SYNC_FAIL };
 class RefrInteraction {
   public:
     virtual void InteractionSlot0();
@@ -798,14 +798,14 @@ bool RefrInteraction::BeginInteraction(Actor *apActor, BSTSmartPointer<RefrInter
         TESActionData actionData(ActionInput::Normal, apActor, paction, sptarget.ptr, 0.0f);
         bool started;
         RefrInteraction *interaction;
-        SYNC_STATUS status = SYNC_FAILED;
+        SYNC_STATUS status = SYNC_FAIL;
         if (ready) {
             interaction = arspInteraction.ptr;
             status = interaction->BeginInteractionImpl(actionData, abInstant);
         }
-        if (status != SYNC_FAILED) {
+        if (status != SYNC_FAIL) {
             interaction->AssignHelper(true);
-            if (abInstant && status == SYNC_DONE)
+            if (abInstant && status == SYNC_OK)
                 interaction->BeginInteractionFinalizeImpl();
             started = true;
             TESActionData targetActionData(ActionInput::Normal, sptarget.ptr, paction, apActor, 0.0f);
@@ -841,14 +841,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -1446,8 +1446,8 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefHandle();
             m_pObject = apObject;
@@ -1620,7 +1620,7 @@ public:
     // src: PC_PDB_2019
     enum INTERACT_METHOD
     {
-        INTERACT_METHOD_NONE = 0,
+        MOUNT = 0,
     };
 
     static void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);

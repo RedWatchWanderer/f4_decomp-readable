@@ -3,6 +3,8 @@
 #include <type_traits>
 #include <new>
 #include "shared/BNetHttpResponse.h"
+#include "enums/bnet_LoggerSeverity.h"
+#include "enums/bnet_Platform.h"
 
 // @f4 0x142667b20
 // src: reasoned from the request descriptor and callback arguments.
@@ -39,7 +41,6 @@ template <size_t Capacity, int A, int B, class Allocator> class FixedString;
 }
 class HttpResponseInfo;
 struct GlobalInfo;
-enum Platform { kPlatformUnknown };
 template <class T> class UniquePtr;
 template <class Result, class Response> class Callback;
 
@@ -57,8 +58,6 @@ private:
     std::aligned_storage<0x215d0, 8>::type requestState;
 };
 
-// src: Logger::Log symbol and the fixed string diagnostic.
-enum LoggerSeverity { kWarning = 4 };
 class BdkMemoryLogT;
 class Logger
 {
@@ -183,8 +182,8 @@ inline void bnet::_impl::JsonBuilder::Append(const InlineString<1800>& value)
     const char* text = value.c_str();
     if (!text)
     {
-        if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= kWarning && bnet_Logger_s_maxDetail >= 0)
-            Logger::Log<BdkMemoryLogT>(kWarning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+        if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= Warning && bnet_Logger_s_maxDetail >= 0)
+            Logger::Log<BdkMemoryLogT>(Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     }
     else
     {

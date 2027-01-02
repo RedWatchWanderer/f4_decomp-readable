@@ -88,9 +88,9 @@ public:
 
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_IS_SITTING = 3,
+    SIT_SLEEP_IS_SLEEPING = 7
 };
 
 enum ACTOR_LIFE_STATE
@@ -1000,9 +1000,9 @@ namespace bhkCollisionQuery
 {
     enum ResultsState
     {
-        RESULTS_NONE = 0,
-        RESULTS_READY = 1,
-        RESULTS_PENDING = 2
+        RS_INVALID = 0,
+        RS_READY = 1,
+        RS_PENDING = 2
     };
 
     bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest& arRequest) throw();
@@ -1142,9 +1142,9 @@ void AIProcess::UpdateGunState(Actor& arActor)
         {
             bhkCollisionQueryResult collisionResult;
             bhkCollisionQuery::ResultsState eresult = bhkCollisionQuery::GetResults(pHigh->GunState_CollisionRequest, collisionResult, 0);
-            if (eresult != bhkCollisionQuery::RESULTS_PENDING)
+            if (eresult != bhkCollisionQuery::RS_PENDING)
             {
-                if (eresult == bhkCollisionQuery::RESULTS_READY && collisionResult.HasHit() != bgunDown)
+                if (eresult == bhkCollisionQuery::RS_READY && collisionResult.HasHit() != bgunDown)
                 {
                     if (arActor.ChangeGunState(bgunDown ? GUN_STATE_DOWN : GUN_STATE_NONE))
                         bgunDown = !bgunDown;

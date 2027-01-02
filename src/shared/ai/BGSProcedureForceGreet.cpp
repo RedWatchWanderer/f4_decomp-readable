@@ -285,14 +285,12 @@ struct NiPointerHolder
     }
 };
 
-
 struct BGSProcessParams
 {
     Actor* actor;        // 0x00
     uint64_t pQuest;      // 0x08
     TESPackage* package; // 0x10
 };
-
 
 class BGSProcessContext
 {
@@ -478,7 +476,6 @@ public:
 
 void BGSProcedureDialogueActivateExecState_Process(BGSProcedureDialogueActivateExecState* pState, BGSProcessContext& arContext);
 
-
 struct BGSProcessParams
 {
     Actor* rProcessingActor;
@@ -583,12 +580,20 @@ extern "C" uint64_t      autoRegBGSProcedureForceGreet;
 extern "C" uint32_t      S14_BGSProcedureForceGreet;
 extern "C" void          atexit_BGSProcedureForceGreet_InitSDM_autoRegBGSProcedureForceGreet();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -947,7 +952,6 @@ AutoRegisterCreator<BGSProcedureForceGreet, BSTCreateFactoryManager<BSFixedStrin
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureForceGreet {
 class BGSProcedureForceGreet;
 
-
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
 {
@@ -1051,8 +1055,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureForceGreetParamTypes>::BG
 // @f4 0x1406e16a0  shared/ai/BGSProcedureForceGreet.h:49
 namespace ns_BGSProcedureForceGreet_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureForceGreet)
-
-
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1204,20 +1206,6 @@ void* BGSProcedureForceGreet::BGSProcedureForceGreet_scalar_deleting_dtor(unsign
 	return this;
 }
 }   // namespace ns_BGSProcedureForceGreet_scalar_deleting_dtor
-
-// @f4 0x1406e1990  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406e19b0  shared/ai/BGSProcedure.h:354
 extern const BGSProcedureParamInfo kProcedureForceGreetParamTypes[];

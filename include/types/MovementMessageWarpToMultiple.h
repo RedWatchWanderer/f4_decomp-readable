@@ -12,6 +12,7 @@ class MovementMessageWarpToLocation;
 class MovementMessageWarpToMultiple : public MovementMessage
 {
 public:
+    MovementMessageWarpToMultiple();
     virtual ~MovementMessageWarpToMultiple();
     virtual void Write(BSPathingStreamWrite &) const;
 

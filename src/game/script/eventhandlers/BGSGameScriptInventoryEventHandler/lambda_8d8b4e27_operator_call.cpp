@@ -18,7 +18,7 @@ namespace BSScript
     public:
         enum Severity
         {
-            kInfo = 0
+            ERR_INFO = 0
         };
 
     private:
@@ -79,6 +79,6 @@ int InventoryErrorFunctor::BGSGameScriptInventoryEventHandler_lambda_8d8b4e27_op
     capture.owner = owner;
 
     CachedErrorMessageImpl message(&capture);
-    log->PostCachedError(*reinterpret_cast<const BSScript::ICachedErrorMessage*>(&message), BSScript::ErrorLogger::kInfo);
+    log->PostCachedError(*reinterpret_cast<const BSScript::ICachedErrorMessage*>(&message), BSScript::ErrorLogger::ERR_INFO);
     return BSContainer::Continue;
 }

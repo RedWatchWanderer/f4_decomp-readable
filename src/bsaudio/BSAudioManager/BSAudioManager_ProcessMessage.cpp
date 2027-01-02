@@ -21,6 +21,10 @@
 #include "shared/BSTScatterTableBase.h"
 #include "shared/IOTask.h"
 #include "shared/BSIAudioEffectChain.h"
+#include "enums/BSContainer_ForEachResult.h"
+#include "enums/BSISoundCategoryUtils_FadeType.h"
+#include "enums/MEM_CONTEXT.h"
+#include "enums/SOUND_MSG.h"
 
 // The audio manager's message pump: handles one queued sound message (51 kinds) on the audio thread and reports whether it
 // was processed, has to be queued again, or stops the thread.
@@ -52,7 +56,6 @@ public:
     long uiRefCount;   // 0x0
 };
 
-enum MEM_CONTEXT { MC_AUDIO = 0x2e };
 
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
@@ -135,10 +138,6 @@ public:
     T* pPtr;   // 0x0
 };
 
-namespace BSContainer
-{
-enum ForEachResult { STOP = 0, CONTINUE = 1 };
-}
 
 template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -412,16 +411,16 @@ protected:
     {
         typename Kernel::const_iterator it = this->begin();
         const typename Kernel::const_iterator last = this->end();
-        BSContainer::ForEachResult eresult = BSContainer::CONTINUE;
-        for (; it != last && eresult == BSContainer::CONTINUE; ++it)
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (; it != last && eresult == BSContainer::Continue; ++it)
             eresult = arFunctor(it->QKey(), it->QValue());
     }
     template <class F> __forceinline void ForEachImpl(F& arFunctor) const
     {
         typename Kernel::const_iterator it = this->begin();
         const typename Kernel::const_iterator last = this->end();
-        BSContainer::ForEachResult eresult = BSContainer::CONTINUE;
-        for (; it != last && eresult == BSContainer::CONTINUE; it.Next())
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (; it != last && eresult == BSContainer::Continue; it.Next())
             eresult = arFunctor(it->QKey(), it->QValue());
     }
 
@@ -530,10 +529,6 @@ public:
     virtual bool DoGetUseSoSDelay() const;   // +0x30
 };
 
-namespace BSISoundCategoryUtils
-{
-enum FadeType { FADE_DEFAULT = 0 };
-}
 
 class BSISoundCategory
 {
@@ -564,58 +559,6 @@ public:
     NiPoint3 m_kWorld_m_Translate;   // 0xa0
 };
 
-enum SOUND_MSG
-{
-    MINITIALIZE_PLATFORM = 1,
-    MTERMINATE_THREAD = 2,
-    MCATEGORY_FREQUENCY_MULT = 4,
-    MMUTE = 6,
-    MUNMUTE = 7,
-    MPLAY = 8,
-    MPAUSE = 9,
-    MUNPAUSE = 10,
-    MSTOP = 11,
-    MPLAY_AFTER = 12,
-    MSET_VOLUME = 13,
-    MFADE_VOLUME = 14,
-    MSET_FREQUENCY = 15,
-    MSET_FREQUENCY_VARIANCE = 16,
-    MVOLUME_LEVELS_CHANGED = 17,
-    MFADE_TO = 18,
-    MSET_POS = 19,
-    MSG_SET_BEAM_END = 20,
-    MSET_STATIC_ATTENUATION = 21,
-    MADD_SOUND_TO_LIST = 22,
-    MADD_SYNCED_PLAYBACK_SOUND = 23,
-    MRELEASE_SOUND_ID = 24,
-    MNON_FORWARDING_RELEASE_ID = 25,
-    MRELEASE_ALL = 26,
-    MRELEASE_GAMESOUND = 27,
-    MREGISTER_MOVING_SOUND = 28,
-    MUNREGISTER_MOVING_SOUND = 29,
-    MSTOP_MOVING_SOUNDS_ON_TARGET = 30,
-    MSWAP_MOVING_SOUND_TARGET = 31,
-    MSUSPEND_THREAD = 32,
-    MSET_LISTENER_POSITION = 33,
-    MSET_LISTENER_ORIENTATION_FRONT = 34,
-    MSET_LISTENER_ORIENTATION_TOP = 35,
-    MSET_COMPLETION_CALLBACK = 36,
-    MSEEK = 37,
-    MSET_AT_LISTENER = 38,
-    MSET_PRIORITY = 39,
-    MINVALIDATE_SOURCE = 40,
-    MSET_SPEED_OF_SOUND = 41,
-    MSET_CATEGORY = 42,
-    MSET_OUTPUT_MODEL = 43,
-    MSET_EFFECT_CHAIN = 44,
-    MSET_REVERB_INDEX = 45,
-    MCATEGORY_MESSAGE = 46,
-    MCATEGORY_FADE = 47,
-    MCLONE_SOUND = 48,
-    MSET_OPM_FREQUENCY_OVERRIDE = 49,
-    MSET_LOCATION_OVERRIDE = 50,
-    MCLEAR_LOCATION_OVERRIDE = 51
-};
 
 enum PROCESS_AUDIO_MESSAGE_RESULT
 {
@@ -1023,7 +966,7 @@ bool IsPossibleMultiMessage(SOUND_MSG aeMsg)
     case MSET_FREQUENCY_VARIANCE:
     case MFADE_TO:
     case MSET_POS:
-    case MSG_SET_BEAM_END:
+    case MSET_BEAM_END:
     case MSET_STATIC_ATTENUATION:
     case MRELEASE_SOUND_ID:
     case MREGISTER_MOVING_SOUND:
@@ -1161,7 +1104,7 @@ public:
     BSContainer::ForEachResult operator()(const uint32_t&, BSGameSound* apSound)
     {
         if (apSound->QSourceKey() == uiSourceKey && !(apSound->uiStateFlags.uiBits & 1)) rpFound = apSound;
-        return rpFound == 0 ? BSContainer::CONTINUE : BSContainer::STOP;
+        return rpFound == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
 
     uint64_t uiSourceKey;
@@ -1190,7 +1133,7 @@ void BSAudioManager::HandleRegisterMovingSound(uint32_t auiID, const NiPointer<N
         } else {
             BSSoundMessage* pmsg;
             {
-                AutoMemContext context(MC_AUDIO);
+                AutoMemContext context(MC_AUDIO_SYSTEM);
                 MessageSpinLock.Lock();
                 pmsg = pFreeMessages->Pop();
                 MessageSpinLock.Unlock();
@@ -1248,7 +1191,7 @@ uint16_t FadeMessageInterface::GetAttenuationAt(uint64_t auiTime)
 // src: PC_PDB_2019 0x141ace260
 PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMsg)
 {
-    AutoMemContext context(MC_AUDIO);
+    AutoMemContext context(MC_AUDIO_SYSTEM);
 
     if (!apMsg->QForwarded() && IsPossibleMultiMessage(apMsg->QMessage())) {
         apMsg->bitForwarded = 1;
@@ -1400,7 +1343,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
             NiAVObject* poldTarget = static_cast<NiAVObject*>(apMsg->pData);
             MovingRefrMap.ForEach([this, &spnewTarget, &poldTarget](const uint32_t& aruiID, const NiPointer<NiAVObject>& aspTarget) -> BSContainer::ForEachResult {
                 if (poldTarget == aspTarget) HandleRegisterMovingSound(aruiID, spnewTarget);
-                return BSContainer::CONTINUE;
+                return BSContainer::Continue;
             });
         }
         break;
@@ -1511,7 +1454,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
     case MVOLUME_LEVELS_CHANGED:
         SoundMap.ForEach([](const uint32_t&, BSGameSound* const& apSound) -> BSContainer::ForEachResult {
             apSound->SetVolume(apSound->fCurrentVolume);
-            return BSContainer::CONTINUE;
+            return BSContainer::Continue;
         });
         break;
 
@@ -1583,7 +1526,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_SET_BEAM_END:
+    case MSET_BEAM_END:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->SetBeamEnd(apMsg->GetVector3());
         break;
 

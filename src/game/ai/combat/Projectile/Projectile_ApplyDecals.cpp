@@ -28,6 +28,8 @@ void XMScalarSinCos(float *pSin, float *pCos, float Value);
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "types/hknpCollisionQueryType.h"
+#include "enums/DecalCaster_CUSTOM_PICK.h"
+#include "enums/bhkCollisionQuery_ResultsState.h"
 
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 extern float fBS2HkScaleSC_Projectile;
@@ -174,8 +176,8 @@ class hknpAllHitsCollector : public hknpCollisionQueryCollector {
     __forceinline hknpAllHitsCollector() { reset(); }
     ~hknpAllHitsCollector() { reset(); }
     void reset() {
-        m_hits.clear();
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+        m_hits.clear();
     }
 };
 
@@ -206,7 +208,6 @@ class bhkCollisionQueryRequest {
 };
 
 namespace bhkCollisionQuery {
-enum ResultsState { RESULTS_INVALID, RESULTS_READY, RESULTS_PENDING, RESULTS_FAILED };
 bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest &arRequest);
 ResultsState GetResults(const bhkCollisionQueryResultHandle &arRequestHandle, bhkCollisionQueryResult &arResults,
                         bhkCollisionQueryRequest *apOriginalRequest);
@@ -308,7 +309,6 @@ NiAVObject *GetAVObjectFromBodyID(const hknpBSWorld &arWorld, hknpBodyId aBodyId
 } // namespace bhkUtilFunctions
 
 namespace DecalCaster {
-enum CUSTOM_PICK { CUSTOM_PICK_DEFAULT = 0 };
 unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK aeCustomPick, bool abIgnoreActorRagdoll);
 void GetPenetrations(bhkWorld *apWorld, const NiPoint3A &arPos, float afRadius,
                      hknpCollisionQueryCollector &arCollector, unsigned __int64 aCustomCollideLayers);
@@ -559,10 +559,10 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
             bhkCollisionQueryResult decalResults;
             bhkCollisionQuery::ResultsState estate =
                 bhkCollisionQuery::GetResults(apImpactInstance->hImpactDecalQuery, decalResults, 0);
-            if (estate == bhkCollisionQuery::RESULTS_READY) {
+            if (estate == bhkCollisionQuery::RS_READY) {
                 decalResults.FillCollector(collector);
                 apImpactInstance->hImpactDecalQuery.ullData = ~0ui64;
-            } else if (estate != bhkCollisionQuery::RESULTS_PENDING) {
+            } else if (estate != bhkCollisionQuery::RS_PENDING) {
                 apImpactInstance->hImpactDecalQuery.ullData = ~0ui64;
             }
         } else {
@@ -579,7 +579,7 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
         // Explicit guard for function-local static decal collision layers (L0639).
         if (!(S23_Projectile & 1)) {
             S23_Projectile |= 1;
-            ullLayers = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_DEFAULT, true);
+            ullLayers = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_ACTORS, true);
             customDecalCollision_Projectile = ullLayers;
         } else {
             ullLayers = customDecalCollision_Projectile;

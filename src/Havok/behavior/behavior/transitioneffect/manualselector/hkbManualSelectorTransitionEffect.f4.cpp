@@ -17,8 +17,8 @@ class hkBaseObject {
 public:
     virtual ~hkBaseObject() {}
     virtual void v1() {}
-    virtual void getClassType() {}
-    virtual void destroy() {}
+    virtual void getClassType();
+    virtual void destroy();
 };
 
 class hkReferencedObject : public hkBaseObject {
@@ -463,7 +463,7 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_43[0x43 - 0x08];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_50[0x50 - 0x44];
 };
 
@@ -536,7 +536,7 @@ hkbManualSelectorTransitionEffect::hkbManualSelectorTransitionEffect(hkFinishLoa
     m_referenceBehavior = nullptr;
     if (flag.m_finishing)
     {
-        m_flagsByte = 0x32;
+        m_type = 0x32;
     }
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag

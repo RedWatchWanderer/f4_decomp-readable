@@ -14,6 +14,7 @@ class BSPathingStreamWrite;
 class PathingRequestClosestGoal : public PathingRequest
 {
 public:
+    PathingRequestClosestGoal();
     virtual ~PathingRequestClosestGoal();
     virtual void CopyTo(BSPathingRequest *) const;
     virtual unsigned int GetType() const;

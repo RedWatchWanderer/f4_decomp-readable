@@ -19,9 +19,9 @@ class Variable;
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0,
-        kObject = 1,
-        kString = 2
+        NONE = 0,
+        OBJECT = 1,
+        STRING = 2
     };
 
     RawType GetRawType() const;
@@ -93,7 +93,7 @@ SpellItem& BSScript::TypeTraits<SpellItem&>::ExtractFromVariable(BSScript::Varia
         atexit(&atexit_BSScript_TypeTraits_kinvalidValue_BGSActorBindings);
     }
 
-    bool b = akVar.VarType.GetRawType() == BSScript::TypeInfo::kObject;
+    bool b = akVar.VarType.GetRawType() == BSScript::TypeInfo::OBJECT;
     if (!b) goto fail0;
     if (!b) goto fail0;
 

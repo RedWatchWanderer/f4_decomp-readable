@@ -62,6 +62,8 @@ template ConcreteObjectFormFactory<BGSStoryManagerEventNode, 118, 93, 5>::Concre
 }   // namespace ns_ConcreteObjectFormFactory_BGSStoryManagerEventNode_118_93_5_ctor
 
 // @f4 0x1407f1a70  shared/radiant story/BGSStoryManagerEventNode.h:28
+class BaseFormComponent;
+class TESForm;
 namespace ns_BGSStoryManagerEventNode_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -70,6 +72,13 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESForm();
     virtual ~TESForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
+    virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
     uint8_t pad08[0x12];
@@ -133,6 +142,7 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSStoryManagerEventNode();
     virtual ~BGSStoryManagerEventNode();
+    virtual void InitializeData();
 
     const BGSRegisteredStoryEvent* pEvent;   // +60
 };

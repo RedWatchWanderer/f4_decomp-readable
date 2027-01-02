@@ -18,6 +18,7 @@ struct MovementPathManagerUpdateData;
 class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState
 {
 public:
+    MovementPathManagerArbiter();
     // src: PC_PDB_2019
     enum PATH_MANAGER_STATE
     {

@@ -323,8 +323,6 @@ void MovementPlannerAgentDirectControl::SetTargetSpeed(float afTargetSpeedMult)
 namespace ns_MovementPlannerAgentDirectControl_SetTargetAngle {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-
-
 // A point with all three components at the largest float: "no point".
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
@@ -357,7 +355,6 @@ struct BSPathingFaceTarget
     float    fAngleToleranceCCW;   // 0x14
     float    fAngleToleranceCW;   // 0x18
 };
-
 
 struct MovementVector
 {
@@ -402,7 +399,6 @@ public:
 
     BSReadWriteLock* pLock;
 };
-
 
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
@@ -917,27 +913,6 @@ MovementPlannerAgentDirectControl* BSTDerivedCreator<MovementPlannerAgentDirectC
     }
     return nullptr;
 }
-
-// @f4 0x140f3c990  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentDirectControl {
-class MovementPlannerAgentDirectControl;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-
-// src: RTTI (.?AVMovementAgent@@)
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>* creator, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentDirectControl
 
 // @f4 0x140f3c9b0  bspathfinding/movementtypes.h:172
 namespace ns_MovementVector_SetEulerAnglesAndSpeed {

@@ -97,7 +97,7 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 
-namespace BSResource { enum ErrorCode { RC_OK = 0 }; }
+namespace BSResource { enum ErrorCode { EC_NONE = 0 }; }
 
 namespace BSModelDB
 {

@@ -3545,33 +3545,14 @@ void CombatStaticBlackboardMemberArray_dtor_CombatBehaviorContextMagic(Arr* self
 }   // namespace ns_CombatStaticBlackboardMemberArray_dtor_CombatBehaviorContextMagic
 
 // @f4 0x141162da0  gamebryo/corelibs/nimain/nismartpointer.h:155
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
+namespace ns_NiPointer_CombatMagicCaster_operator_assign {
+// Only the counted base of the class matters here.
+class CombatMagicCaster : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatMagicCaster_operator_assign
+template NiPointer<ns_NiPointer_CombatMagicCaster_operator_assign::CombatMagicCaster>&
+    NiPointer<ns_NiPointer_CombatMagicCaster_operator_assign::CombatMagicCaster>::operator=(
+        ns_NiPointer_CombatMagicCaster_operator_assign::CombatMagicCaster*);
 
-struct ObjectPointer
-{
-    RefCountedObject* object;
-
-    ObjectPointer& NiPointer_CombatMagicCaster_operator_assign(RefCountedObject* apObject);
-};
-
-ObjectPointer& ObjectPointer::NiPointer_CombatMagicCaster_operator_assign(RefCountedObject* apObject)
-{
-    RefCountedObject* ptmp = object;
-    if (ptmp != apObject)
-    {
-        if (apObject)
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        object = apObject;
-        if (ptmp && !_InterlockedDecrement(&ptmp->m_uiRefCount))
-            ptmp->DeleteThis();
-    }
-    return *this;
-}
 
 // @f4 0x141162e00
 namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorContextMagic {

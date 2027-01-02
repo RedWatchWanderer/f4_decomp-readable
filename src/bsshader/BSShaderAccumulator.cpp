@@ -33,6 +33,7 @@
 #include "types/BSShaderManager.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x14282cdd0  bsshader/BSShaderAccumulator.cpp:164
 namespace ns_BSShaderAccumulator_dtor {
@@ -1053,8 +1054,8 @@ class BSBatchRenderer
 public:
 	enum GEOMETRY_GROUP_ENUM
 	{
-		GEOMETRY_GROUP_OPAQUE = 0,
-		GEOMETRY_GROUP_ALPHA  = 1,
+		GG_LODLAND = 0,
+		GG_LODOBJECTS  = 1,
 	};
 
 	void RegisterPassGeometryGroup(BSRenderPass* apPass, GEOMETRY_GROUP_ENUM aeGroup, bool abAttrGroup);
@@ -1140,10 +1141,10 @@ bool BSShaderAccumulator::RegisterObject_LODOnly(BSShaderAccumulator* apAccumula
 			switch (ppass->geometryGroup)
 			{
 			case 7:
-				eGroup = BSBatchRenderer::GEOMETRY_GROUP_OPAQUE;
+				eGroup = BSBatchRenderer::GG_LODLAND;
 				break;
 			case 8:
-				eGroup = BSBatchRenderer::GEOMETRY_GROUP_ALPHA;
+				eGroup = BSBatchRenderer::GG_LODOBJECTS;
 				break;
 			default:
 				goto next;
@@ -2799,31 +2800,17 @@ bool BSShaderAccumulator::GetPassesInGroup(int32_t aiGroup)
 
 // @f4 0x14282f200  bsshader/BSShaderAccumulator.cpp:2393
 namespace ns_BSShaderAccumulator_SetShadowLight {
-class BSLight {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();  // slot 1
-    volatile long m_uiRefCount;     // 08
-};
+class BSLight : public NiRefObject {};
 struct BSShaderAccumulator {
     char pad00[0x568];
-    BSLight* spShadowLight;  // 568
+    NiPointer<BSLight> spShadowLight;  // 568
     void SetShadowLight(BSLight* object);
 };
 
 // Sets the reference-counted object at +0x568.
 void BSShaderAccumulator::SetShadowLight(BSLight* apLight)
 {
-    BSLight* old = spShadowLight;
-    if (old != apLight) {
-        if (apLight) {
-            _InterlockedIncrement(&apLight->m_uiRefCount);
-        }
-        spShadowLight = apLight;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
-            old->DeleteThis();
-        }
-    }
+    spShadowLight = apLight;
 }
 }   // namespace ns_BSShaderAccumulator_SetShadowLight
 

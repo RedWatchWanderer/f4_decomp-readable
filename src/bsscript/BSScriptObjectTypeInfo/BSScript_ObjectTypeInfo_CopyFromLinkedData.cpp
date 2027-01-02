@@ -344,13 +344,13 @@ namespace BSScript
     public:
         enum RawType : int
         {
-            kNone = 0
+            NONE = 0
         };
 
         TypeInfo()
         {
             uData.pComplexTypeInfo = 0;
-            uData.eRawType = kNone;
+            uData.eRawType = NONE;
         }
 
         union
@@ -396,14 +396,14 @@ namespace BSScript
     public:
         enum Permissions : int
         {
-            kReadOnly = 0
+            NONE = 0
         };
 
         PropertyTypeInfo()
             : sParentObjName()
             , sPropertyName()
             , kType()
-            , ePermissions(kReadOnly)
+            , ePermissions(NONE)
             , kGetFunction()
             , kSetFunction()
             , uiAutoVarIndex(0xffffffff)

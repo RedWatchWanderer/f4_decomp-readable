@@ -71,6 +71,8 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTScrapHashMap.h"
+#include "NiPointer.h"
+#include "types/ShaderReferenceEffect.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace SpeechChallengeSucceeded { struct Event; }
@@ -719,6 +721,14 @@ namespace ns_BSTScatterTableBase_KillTable_PlayerCharacter {
 // and clear the slot's chain link; optionally give the slot array back to the
 // memory manager. Either way the table ends up with no entries left.
 
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+extern "C" {
+void MemoryManager_Deallocate(void* apManager, void* apBlock, bool abFree);
+void MemoryManager_UpdateInitState(void* apManager, unsigned int* apFence);
+}
+
 // A reference handle: the 32-bit encoded form of a reference.
 class BSPointerHandle
 {
@@ -745,7 +755,9 @@ public:
 // The memory manager's release path, as the smart pointer and the table use it.
 inline void ReleaseBlock(void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 inline void ReleaseTarget(VatsEffectTarget* apTarget)
@@ -1861,7 +1873,6 @@ public:
     NiTObjectArray m_kChildren;
 };
 
-
 uint32_t PlayerCharacter_lambda_72a26a41_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_72a26a41(NiAVObject* ap3D, Visitor* visitor)
@@ -2139,7 +2150,6 @@ namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerFirstSpeedSmoothedChannel {
 // src: PC_PDB_2019 0x140ed5840
 // src: public symbol name, PC_PDB_2019 0x140ed5840
 
-
 // BSIntrusiveRefCounted
 struct LocalBSIntrusiveRefCounted
 {
@@ -2204,7 +2214,6 @@ public:
     void* pData;
 };
 
-
 // src: RTTI
 struct BSAnimationGraphChannelData {
     BSAnimationGraphChannelData() : field8(0) {}
@@ -2215,8 +2224,8 @@ struct BSAnimationGraphChannelData {
 class BSAnimationGraphChannel : public BSAnimationGraphChannelData {
 public:
     BSAnimationGraphChannel(const BSFixedString& name) : ChannelName(name), iValue(0) {}
-    virtual void ChannelVirtual() {}
-    virtual void SmoothedVirtual() {}
+    virtual void ChannelVirtual();
+    virtual void SmoothedVirtual();
 
     BSFixedString ChannelName;
     uint32_t iValue;
@@ -2236,8 +2245,8 @@ template <class T1, class T2, template <class, class> class Channel>
 class BSTAnimationGraphDataChannel : public BSAnimationGraphChannel, public Channel<T1, T2> {
 public:
     BSTAnimationGraphDataChannel(const BSFixedString& name, void* field40, const uint32_t* value);
-    virtual void ChannelVirtual() {}
-    virtual void SmoothedVirtual() {}
+    virtual void ChannelVirtual();
+    virtual void SmoothedVirtual();
 
     void* rotObject;
 };
@@ -2429,18 +2438,6 @@ template BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSScrapArrayAllocator>
 // @f4 0x140ed5f40  bscore/BSTArray.inl:43
 class ImageSpaceModifierInstanceForm;
 template BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>::BSTArray();
-
-// @f4 0x140ed5f60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_ctor(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_ctor
 
 // @f4 0x140ed5f90  bscore/BSTArray.inl:43
 class TESImageSpaceModifier;
@@ -3793,7 +3790,6 @@ namespace ns_NiTMapBase_dtor_uchar {
 void NiFree(void* p);
 void NiTMapBase_RemoveAll_uchar(void* self);
 
-
 template <class Alloc, class K, class V>
 class NiTMapBase
 {
@@ -3952,13 +3948,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpBSMouseSpringAction_operator_new(hk_size_t nbytes)
@@ -3976,39 +3966,8 @@ void PlayerCharacter_operator_delete(void* ptr)
 }   // namespace ns_PlayerCharacter_operator_delete
 
 // @f4 0x140edc9f0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct ShaderReferenceEffect {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<ShaderReferenceEffect>& NiPointer<ShaderReferenceEffect>::operator=(ShaderReferenceEffect*);
 
-struct RefCell42a {
-    ShaderReferenceEffect* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ShaderReferenceEffect_operator_assign(RefCell42a* self, ShaderReferenceEffect* apObject)
-{
-    ShaderReferenceEffect* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140edcac0
 namespace ns_PLAYER_TARGET_LOC_operator_assign {
@@ -4394,8 +4353,6 @@ class BSPointerHandle
 public:
     Handle m_handle;
 };
-
-
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
 class Actor : public TESObjectREFR
@@ -5564,48 +5521,6 @@ template unsigned int BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BS
 // @f4 0x140edff10  bscore/BSTArray.inl:584
 namespace WeaponAttack { struct Event; }
 template unsigned int BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<WeaponAttack::Event>* const&);
-
-// @f4 0x140edff70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<32> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 4 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x28
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add
 
 // @f4 0x140edfff0  bscore/BSTArray.inl:602
 template unsigned int BSTArray<BSTTuple<int,int>, BSTArrayHeapAllocator>::Add(BSTTuple<int,int>&&);

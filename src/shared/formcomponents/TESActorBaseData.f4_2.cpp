@@ -42,6 +42,7 @@ class BaseFormComponent
 {
 public:
     virtual ~BaseFormComponent() {}
+    virtual unsigned int GetFormComponentType() const;
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
 };

@@ -54,12 +54,12 @@ namespace BSScript
     public:
         enum RawType
         {
-            kNone,
-            kObject,
-            kString,
-            kInt,
-            kFloat,
-            kBool
+            NONE,
+            OBJECT,
+            STRING,
+            INT,
+            FLOAT,
+            BOOL
         };
 
         TypeInfo() {}
@@ -76,7 +76,7 @@ namespace BSScript
         Variable(bool bValue)
         {
             kValue.i = bValue;
-            kType = TypeInfo(TypeInfo::kBool);
+            kType = TypeInfo(TypeInfo::BOOL);
         }
         ~Variable() { Cleanup(); }
 

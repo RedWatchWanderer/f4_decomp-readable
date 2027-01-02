@@ -18,6 +18,7 @@ struct TESSpellCastEvent;
 class BGSProcedureUseMagicExecState : public BGSTypedItem<BGSProcedureUseMagicExecState,IProcedureTreeExecState>, public BSTEventSink<TESSpellCastEvent>
 {
 public:
+    BGSProcedureUseMagicExecState();
     // src: PC_PDB_2019
     enum USEMAGIC_MOVEMENT_STATE
     {

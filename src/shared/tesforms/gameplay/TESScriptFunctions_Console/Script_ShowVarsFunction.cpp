@@ -153,16 +153,15 @@ public:
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // The console's alias walk takes one of these.  // src: reasoned
-class TESObjectREFRDef
+namespace TESObjectREFRDef
 {
-public:
     class IAliasFunctor
     {
     public:
         virtual ~IAliasFunctor() {}
         virtual BSContainer::ForEachResult operator()(const BGSRefAlias* arRefAlias) = 0;
     };
-};
+}
 
 // The engine's callable on the thread's scrap heap.  // src: reasoned
 template <class F>

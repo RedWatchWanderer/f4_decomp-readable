@@ -4286,7 +4286,7 @@ struct BSImagespaceShaderVLSScatterAccum {
 };
 
 namespace BSGraphics {
-enum ConstantGroupLevel { Geometry = 2 };
+enum ConstantGroupLevel { CONSTANT_GROUP_LEVEL_GEOMETRY = 2 };
 struct PixelShader {
     char header[0x58];
     unsigned char ConstantTable[32];
@@ -4383,7 +4383,7 @@ static inline void setConstant(ConstantGroup &group, unsigned slot, const __m128
 void BSImagespaceShaderVLSScatterAccum::SetupGeometry(BSRenderPass *__formal) {
     PixelShader *layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup &group = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::Geometry);
+    ConstantGroup &group = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (group.pBuffer) {
         MappedResource mapped;
         BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.pBuffer, 0, 4, 0, &mapped);
@@ -4681,7 +4681,7 @@ struct BSImagespaceShaderVLSSliceScatterRay {
 };
 
 namespace BSGraphics {
-enum ConstantGroupLevel { Geometry = 2 };
+enum ConstantGroupLevel { CONSTANT_GROUP_LEVEL_GEOMETRY = 2 };
 struct PixelShader {
     char header[0x58];
     unsigned char ConstantTable[32];
@@ -4778,7 +4778,7 @@ static inline void setConstant(ConstantGroup &group, unsigned slot, const __m128
 void BSImagespaceShaderVLSSliceScatterRay::SetupGeometry(BSRenderPass *__formal) {
     PixelShader *layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ConstantGroup &group = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::Geometry);
+    ConstantGroup &group = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (group.pBuffer) {
         MappedResource mapped;
         BSGraphics_pContext->methods->Map(BSGraphics_pContext, group.pBuffer, 0, 4, 0, &mapped);

@@ -108,9 +108,8 @@ public:
     // takes a reference to the new object before it lets go of the old one
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -179,7 +178,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -332,9 +331,8 @@ public:
     // takes a reference to the new object before it lets go of the old one
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -403,7 +401,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -2597,7 +2595,7 @@ public:
     BGSWorldLocation WorldLoc;    // 0x00
     ActorHandle hActor;           // 0x18
     TYPE eType;                   // 0x1c
-    AITimeStamp Time;             // 0x20
+    AITimeStamp fTimeStamp;             // 0x20
     float fRadius;                // 0x24
     unsigned int Flags;         // 0x28
 };
@@ -2662,7 +2660,7 @@ void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLo
     BSScrapArray<unsigned int> removeLocationArray;
     for (unsigned int i = 0; i < SearchLocations.size; ++i) {
         CombatSearchLocation& searchLoc = SearchLocations[i];
-        if (!(searchLoc.Time.fTimeStamp > -FLT_MAX) || searchLoc.Time.fTimeStamp >= real_7f7fffff)
+        if (!(searchLoc.fTimeStamp.fTimeStamp > -FLT_MAX) || searchLoc.fTimeStamp.fTimeStamp >= real_7f7fffff)
             continue;
         if (searchLoc.eType == aeType && searchLoc.hActor.iBits == hactor.iBits) {
             removeLocationArray.Add(i);
@@ -2671,10 +2669,10 @@ void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLo
             if (searchLoc.WorldLoc.GetModifiedDistanceSquared(arLocation, NiPoint3(1.0f, 1.0f, 0.25f)) >= fMaxDistance * fMaxDistance)
                 continue;
             float fScore;
-            if (!(searchLoc.Time.fTimeStamp > -FLT_MAX) || searchLoc.Time.fTimeStamp >= real_7f7fffff)
+            if (!(searchLoc.fTimeStamp.fTimeStamp > -FLT_MAX) || searchLoc.fTimeStamp.fTimeStamp >= real_7f7fffff)
                 fScore = -1.0f;
             else
-                fScore = pCombatSearchLocationScoreArray[searchLoc.eType]->uValue.f - (AITimer_fTimer - searchLoc.Time.fTimeStamp);
+                fScore = pCombatSearchLocationScoreArray[searchLoc.eType]->uValue.f - (AITimer_fTimer - searchLoc.fTimeStamp.fTimeStamp);
             if (fScore >= pCombatSearchLocationScoreArray[aeType]->uValue.f)
                 return;
             removeLocationArray.Add(i);
@@ -2688,7 +2686,7 @@ void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLo
     CombatSearchLocation kLocation;
     kLocation.hActor = apActor->GetActorHandle();
     kLocation.WorldLoc = arLocation;
-    kLocation.Time = kTime;
+    kLocation.fTimeStamp = kTime;
     kLocation.fRadius = afRadius;
     kLocation.eType = aeType;
     kLocation.Flags = 0;
@@ -2698,7 +2696,7 @@ void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLo
     for (unsigned int i = 0; i < removeLocationArray.size; ++i) {
         AITimeStamp kInvalid;
         kInvalid.fTimeStamp = -FLT_MAX;
-        SearchLocations[removeLocationArray[i]].Time = kInvalid;
+        SearchLocations[removeLocationArray[i]].fTimeStamp = kInvalid;
     }
 }
 }   // namespace ns_CombatGroup_AddSearchLocation
@@ -3684,7 +3682,7 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         unsigned uiIndex = uiHandle & 0x1fffff;
         unsigned uiAge = uiHandle & 0x3e00000;
         BSHandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        spSmartPointerOut = rEntry.pPointer ? (T *)(rEntry.pPointer - 0x20) : 0;
+        spSmartPointerOut = rEntry.pPointer ? reinterpret_cast<T *>(reinterpret_cast<char *>(rEntry.pPointer) - 0x20) : 0;
         unsigned uiEntryData = rEntry.uiEntryData;
         if (!((uiEntryData >> 26) & 1) || (uiEntryData & 0x3e00000) != uiAge ||
             ((unsigned)spSmartPointerOut.m_pObject->handleRef.m_uiRefCount >> 11) != uiIndex) {
@@ -3802,15 +3800,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -4241,11 +4237,10 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -4263,7 +4258,7 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
 {
-    bool IsInUse() const { return (uiBits >> 26) & 1; }
+    unsigned int IsInUse() const { return uiBits & 0x4000000; }
     unsigned int QAge() const { return uiBits & 0x3e00000; }
 
     unsigned int uiBits;
@@ -4831,15 +4826,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

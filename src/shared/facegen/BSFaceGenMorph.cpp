@@ -10,6 +10,7 @@
 #include "types/WrinkleWeightData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "NiPoint3.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1406821f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenMorph_lambda_3917b636_operator_call {
@@ -197,7 +198,7 @@ void ApplyWrinkleWeightsToGeometry(const WrinkleWeightData* apWrinkleData, float
         // Q14: the clamp as max then min of the stored weight (read again for the max, as an inline max/min expands):
         // a separate weight local swaps the xmm1/xmm2 roles in the unrolled tail (19 rows)
         const float fScaled = afModifierValue * apWrinkleData->pfData[uiSrcIndex];
-        const float fMax = (apWeights[uiVertIndex] > fScaled) ? apWeights[uiVertIndex] : fScaled;
+        const float fMax = BSMAX(apWeights[uiVertIndex], fScaled);
         apWeights[uiVertIndex] = (fMax > 1.0f) ? 1.0f : fMax;
     }
 }

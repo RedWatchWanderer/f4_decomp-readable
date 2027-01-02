@@ -3,6 +3,7 @@
 #include "NiPointer_NiTexture.h"
 #include "types/BSGeometry.h"
 #include "shared/BSShader.h"
+#include "enums/BSGraphics_ConstantGroupLevel.h"
 
 namespace DirectX {
 struct XMMATRIX {
@@ -106,7 +107,6 @@ struct ContextState {
   char cameraMatrices[0x7a0 - 0x6c0];
   DirectX::XMMATRIX viewProjection;
 };
-enum ConstantGroupLevel { GEOMETRY = 2 };
 class Context {
 public:
   char deviceData[0x1b70];
@@ -200,11 +200,11 @@ static inline void setTextureMode(unsigned stage) {
 void BSBloodSplatterShader::SetupGeometry(BSRenderPass *apCurrentPass) {
   PixelShader *ps = BSShader_pCurrentPixelShader;
   CheckCurrentThread();
-  ConstantGroup &pixel = BSGraphics_pCurContext->GetConstantBuffer(ps, GEOMETRY);
+  ConstantGroup &pixel = BSGraphics_pCurContext->GetConstantBuffer(ps, CONSTANT_GROUP_LEVEL_GEOMETRY);
   mapGroup(pixel);
   VertexShader *vs = BSShader_pCurrentVertexShader;
   CheckCurrentThread();
-  ConstantGroup &vertex = BSGraphics_pCurContext->GetConstantBuffer(vs, GEOMETRY);
+  ConstantGroup &vertex = BSGraphics_pCurContext->GetConstantBuffer(vs, CONSTANT_GROUP_LEVEL_GEOMETRY);
   mapGroup(vertex);
   DirectX::XMMATRIX kobjmat;
   const NiTransform &world = apCurrentPass->pGeometry->m_kWorld;

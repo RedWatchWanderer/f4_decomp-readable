@@ -2344,6 +2344,10 @@ void Actor::UpdateAnimationMovement(float afDelta)
 }   // namespace ns_Actor_UpdateAnimationMovement
 
 // @f4 0x140db80d0  game/ai/Actor.cpp:31102
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_Actor_SetSwimming {
 class BGSAction;
 class TESIdleForm;
@@ -2383,6 +2387,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY priority, TESObjectREFR* subject, BGSAction* action, TESObjectREFR* target, Data data);
@@ -2418,6 +2425,8 @@ public:
     {}
 
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 
 private:
     unsigned int flags;
@@ -2430,6 +2439,10 @@ public:
     {}
 
     virtual ~TESActionData() {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 

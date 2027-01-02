@@ -173,7 +173,6 @@ public:
   __forceinline BGSInventoryItem *end() { return DataA_iSize == 0 ? 0 : DataA_pBuffer + DataA_iSize; }
 };
 
-enum BIPED_OBJECT {};
 static inline unsigned int BipedObjectMask(BIPED_OBJECT aeObject) {
   unsigned int uiMask = 0;
   if (static_cast<unsigned int>(aeObject) <= 31)
@@ -183,7 +182,7 @@ static inline unsigned int BipedObjectMask(BIPED_OBJECT aeObject) {
 
 class BGSHeadPart : public TESForm {
 public:
-  enum HeadPartType { kHair = 3, kFacialHair = 4, kHeadRear = 7 };
+  enum HeadPartType { HeadPartHair = 3, HeadPartFacialHair = 4, HeadPartMeatcaps = 7 };
   char pad20[0x58];
   HeadPartArray ExtraParts;
   char pad90[0xe0];
@@ -202,9 +201,6 @@ public:
 };
 } // namespace HeadPart
 
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM { kHead = 1 };
-}
 class BGSBodyPart {
 public:
   static void HideShowMeatcap(NiAVObject *apObj, unsigned int aiShowIndex, unsigned int aiShowSubindex,
@@ -402,9 +398,9 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
       eResult = EnableSegments(pChild);
     }
   }
-  BGSHeadPart *pHair = pNPC->GetHeadPart(BGSHeadPart::kHair);
+  BGSHeadPart *pHair = pNPC->GetHeadPart(BGSHeadPart::HeadPartHair);
   if (!pHair)
-    pHair = pRace->GetDefaultHeadPart(pNPC->GetSex(), BGSHeadPart::kHair);
+    pHair = pRace->GetDefaultHeadPart(pNPC->GetSex(), BGSHeadPart::HeadPartHair);
   if (pHair) {
     NiAVObject *pHairObject = BSUtilities::GetObjectByName(pFaceGeometry, pHair->cFormEditorID, true, true);
     unsigned int uiHairObject = pRace->Data.eHairObject;
@@ -418,9 +414,9 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
     HeadPart::HideHeadPartFunctor doHideHairSidesPart(pFaceGeometry, uiHairSidesObject, bhideHairSides);
     ForEach(pHair->ExtraParts, doHideHairSidesPart);
   }
-  BGSHeadPart *pFacialHair = pNPC->GetHeadPart(BGSHeadPart::kFacialHair);
+  BGSHeadPart *pFacialHair = pNPC->GetHeadPart(BGSHeadPart::HeadPartFacialHair);
   if (!pFacialHair)
-    pFacialHair = pRace->GetDefaultHeadPart(pNPC->GetSex(), BGSHeadPart::kFacialHair);
+    pFacialHair = pRace->GetDefaultHeadPart(pNPC->GetSex(), BGSHeadPart::HeadPartFacialHair);
   if (pFacialHair) {
     NiAVObject *pbeardObj = BSUtilities::GetObjectByName(pFaceGeometry, pFacialHair->cFormEditorID, true, true);
     unsigned int uibeardObject = pRace->Data.eBeardObject;
@@ -429,11 +425,11 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
     HeadPart::HideHeadPartFunctor doHideHairPart(pFaceGeometry, uibeardObject, bhideBeard);
     ForEach(pFacialHair->ExtraParts, doHideHairPart);
   }
-  BGSHeadPart *pmeatcapPart = pNPC->GetHeadPart(BGSHeadPart::kHeadRear);
+  BGSHeadPart *pmeatcapPart = pNPC->GetHeadPart(BGSHeadPart::HeadPartMeatcaps);
   if (pmeatcapPart) {
     NiAVObject *pobj = BSUtilities::GetObjectByName(p3D, pmeatcapPart->cFormEditorID, true, true);
     BGSBodyPartData *pbpd = pNPC->pFormRace->GetBodyPartData();
-    BGSBodyPart *pHeadPart = pbpd ? pbpd->GetBodyPart(BGSBodyPartDefs::kHead) : 0;
+    BGSBodyPart *pHeadPart = pbpd ? pbpd->GetBodyPart(BGSBodyPartDefs::LIMB_HEAD_1) : 0;
     if (pobj && pHeadPart)
       BGSBodyPart::HideShowMeatcap(pobj, pHeadPart->Data_cGeometrySegmentIndex, 0, true, false);
   }

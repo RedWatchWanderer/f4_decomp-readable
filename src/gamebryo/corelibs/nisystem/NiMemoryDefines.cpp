@@ -2633,9 +2633,9 @@ namespace ns_NiExternalAlignedRealloc {
 
 enum NiMemEventType
 {
-    NI_EXTERNALALIGNEDMALLOC = 13,
-    NI_EXTERNALALIGNEDREALLOC = 14,
-    NI_EXTERNALALIGNEDFREE = 16
+    NI_EXTERNAL_ALIGNEDMALLOC = 13,
+    NI_EXTERNAL_ALGINEDREALLOC = 14,
+    NI_EXTERNAL_ALIGNEDFREE = 16
 };
 
 class NiAllocator
@@ -2691,12 +2691,12 @@ inline NiMemManager& NiMemManager::GetMemManager()
 inline void* NiExternalAlignedMalloc(size_t stSizeInBytes, size_t stAlignment)
 {
     return NiMemManager::GetMemManager().ExternalAllocate(stSizeInBytes, stAlignment,
-        NI_EXTERNALALIGNEDMALLOC, false, 0, -1, 0);
+        NI_EXTERNAL_ALIGNEDMALLOC, false, 0, -1, 0);
 }
 
 inline void NiExternalAlignedFree(void* pvMemory)
 {
-    NiMemManager::GetMemManager().m_pkAllocator->ExternalDeallocate(pvMemory, NI_EXTERNALALIGNEDFREE,
+    NiMemManager::GetMemManager().m_pkAllocator->ExternalDeallocate(pvMemory, NI_EXTERNAL_ALIGNEDFREE,
         (size_t)-1);
 }
 
@@ -2713,7 +2713,7 @@ void* _NiExternalAlignedRealloc(void* pvMem, size_t stSizeInBytes, size_t stAlig
     }
 
     return NiMemManager::GetMemManager().ExternalReallocate(pvMem, stSizeInBytes, stAlignment,
-        NI_EXTERNALALIGNEDREALLOC, false, (size_t)-1, 0, -1, 0);
+        NI_EXTERNAL_ALGINEDREALLOC, false, (size_t)-1, 0, -1, 0);
 }
 }   // namespace ns_NiExternalAlignedRealloc
 

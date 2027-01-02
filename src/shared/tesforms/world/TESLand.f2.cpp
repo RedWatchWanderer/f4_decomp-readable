@@ -308,10 +308,10 @@ struct hkMemoryRouter {
 };
 
 struct hkReferencedObject {
-    virtual void VFunc00() {}
+    virtual void VFunc00();
     virtual void VFunc08() {}
-    virtual void getClassType() {}
-    virtual void DeleteThisAndDeallocate() {}
+    virtual void getClassType();
+    virtual void DeleteThisAndDeallocate();
 
     union {
         struct {

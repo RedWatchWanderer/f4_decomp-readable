@@ -28,6 +28,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "NewOverloads.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1404bd050  shared/tesforms/gameplay/BGSSoundCategory.cpp:98
 namespace ns_BGSSoundCategory_dtor {
@@ -817,8 +818,7 @@ float BGSSoundCategory_GetMinFrequencyMult(const void *category) {
   float value = *reinterpret_cast<const float *>(object + 0x2C);
   while (node) {
     float candidate = *reinterpret_cast<const float *>(node + 0x5C);
-    if (!(value > candidate))
-      value = candidate;
+    value = BSMAX(value, candidate);
     node = *reinterpret_cast<const uint8_t *const *>(node + 0x38);
   }
   return value;

@@ -419,21 +419,8 @@ Pointer* NiPointer_BSMultiBoundShape_ctor(Pointer* ptr)
 }
 
 // @f4 0x141caa970  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_BSMultiBoundShape_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<BSMultiBoundShape>::~NiPointer();
 
-void NiPointer_BSMultiBoundShape_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace ns_NiPointer_BSMultiBoundShape_dtor
 
 // @f4 0x141caa990  gamebryo/corelibs/nimain/nismartpointer.h:179
 namespace ns_NiPointer_BSMultiBoundShape_operator_eq {

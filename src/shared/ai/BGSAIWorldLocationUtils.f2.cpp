@@ -32,6 +32,7 @@
 #include "types/EXTERIOR_DATA.h"
 #include "types/INTERIOR_DATA.h"
 #include "types/TESFullName.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1406a31d0  shared/ai/BGSAIWorldLocationUtils.cpp:45
 namespace ns_BGSAIWorldLocationUtils_IsRefAtLocationRef {
@@ -89,14 +90,11 @@ bool BGSAIWorldLocationUtils::IsRefAtLocationRef(TESObjectREFR& arTestRef, TESOb
             fMaxHeight = afRadius;
         TESBoundObject* pbound = arLocRef.data.pObjectReference;
         if (pbound->IsHeadingMarker() || pbound == pXMarker) {
-            if (afRadius <= fAIMarkerDestinationRadius.uValue.f)
-                afRadius = fAIMarkerDestinationRadius.uValue.f;
+            afRadius = BSMAX(afRadius, fAIMarkerDestinationRadius.uValue.f);
         } else if (arLocRef.IsFurniture()) {
-            if (afRadius <= fAIFurnitureDestinationRadius.uValue.f)
-                afRadius = fAIFurnitureDestinationRadius.uValue.f;
+            afRadius = BSMAX(afRadius, fAIFurnitureDestinationRadius.uValue.f);
         } else {
-            if (afRadius <= fAIDistanceRadiusMinLocation.uValue.f)
-                afRadius = fAIDistanceRadiusMinLocation.uValue.f;
+            afRadius = BSMAX(afRadius, fAIDistanceRadiusMinLocation.uValue.f);
         }
         if (NiAbs(arTestRef.data.Location.z - arLocRef.data.Location.z) <= fMaxHeight) {
             float dx = arTestRef.data.Location.x - arLocRef.data.Location.x;

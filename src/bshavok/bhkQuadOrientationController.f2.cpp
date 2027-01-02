@@ -6,6 +6,7 @@
 #include <float.h>
 #include <math.h>
 #include "types/bhkICharOrientationController.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141e16b70  bshavok/bhkQuadOrientationController.cpp:271
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -61,10 +62,7 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(
     if (velocity.normalizeIfNotZero<3>())
         fheadOn = (-velocity.dot<3>(headOnCheck)).getReal();
     rotation *= fheadOn;
-    if (rotation > 1.0f)
-        rotation = 1.0f;
-    else if (rotation < 0.0f)
-        rotation = 0.0f;
+    BSClamp(rotation, 0.0f, 1.0f);
     if (rotation > 0.0f) {
         hkVector4f sideTest;
         sideTest.setCross(toContact, curDirection);
@@ -255,10 +253,7 @@ float bhkQuadOrientationController::ComputeTiltUsingSupport(bhkCharacterControll
             fAngle = atanf(ftiltC / fDist);
             float fMax = DEG_TO_RAD_bhkQuadOrientationController * afClamp;
             float fMin = -fMax;
-            if (fAngle > fMax)
-                fAngle = fMax;
-            else if (fAngle < fMin)
-                fAngle = fMin;
+            BSClamp(fAngle, fMin, fMax);
         }
     }
 
@@ -266,7 +261,7 @@ float bhkQuadOrientationController::ComputeTiltUsingSupport(bhkCharacterControll
     if (fdeltaAngleC != 0.0f) {
         float fSpeed = arCharCon.fSpeedPct;
         float fClamped = fSpeed > 1.0f ? 1.0f : fSpeed;
-        float fBlend = fClamped < 0.25f ? 0.25f : fClamped;
+        float fBlend = BSMAX(0.25f, fClamped);
         fResult += fdeltaAngleC * afTiltMult * fBlend;
     }
     return fResult;

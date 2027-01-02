@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
+#include "enums/BSEventNotifyControl.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
 #include "ActorValueOwner.h"
@@ -189,6 +190,7 @@
 #include "layout/BSTSmartPointer_MovementControllerNPC.h"
 #include "layout/NiTFlags_unsigned_int.h"
 #include "layout/OBJ_REFR.h"
+#include "shared/bscoremath.h"
 #include "types/ExtraDismemberedLimbs.h"
 #include "fields/PlayerCharacter.h"
 
@@ -2993,8 +2995,8 @@ template <class T> class BSScrapArray;
 // src: PC_PDB_2019 TESActorBaseData flags seen through TESNPC
 enum SEX
 {
-    MALE = 0,
-    FEMALE = 1
+    SEX_MALE = 0,
+    SEX_FEMALE = 1
 };
 
 class TESNPC
@@ -3239,7 +3241,7 @@ public:
     {
         SEX sex = pObjectReference->GetSex();
         if (pObjectReference && pObjectReference->IsOppositeGenderAnims())
-            sex = (SEX)(sex == MALE);
+            sex = (SEX)(sex == SEX_MALE);
         return sex;
     }
 
@@ -3262,7 +3264,7 @@ void Actor::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKeywordA, c
 
     ActorTemplateData* ptemplate = GetVisualsRace();
     if (!ptemplate || !ptemplate->IsFlagSet9()) {
-        if (GetAnimationSex() == FEMALE) {
+        if (GetAnimationSex() == SEX_FEMALE) {
             const BGSKeyword* pfemaleKeyword = NPCUtils::GetFemaleKeyword();
             AddKeyword(arOutKeywordA, pfemaleKeyword);
         }
@@ -11715,8 +11717,8 @@ struct SmartPtr {
             m_pObject->DecRefCount();
     }
     void Set(TESObjectREFR *value) throw() {
-        TESObjectREFR *old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            TESObjectREFR *old = m_pObject;
             if (value)
                 value->IncRefCount();
             m_pObject = value;
@@ -13516,7 +13518,7 @@ public:
 	void AIProcess_FadeIn(Actor* apActor, bool abInstant);  // FadeIn
 	void AIProcess_SetElevatorFadeTimer(float afTime);  // SetElevatorFadeTimer
 	bool AIProcess_FadeUpdate(Actor* apActor, float afDelta);  // FadeUpdate
-	enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0, PROCESS_NONE = 4 };
+	enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0, PROCESS_TYPE_COUNT = 4 };
 	uint8_t unk00[0xDF];
 	unsigned char ucProcessLevel;
 	PROCESS_TYPE GetProcessLevel() const { return static_cast<PROCESS_TYPE>(ucProcessLevel); }
@@ -13560,7 +13562,7 @@ void Actor::Actor_UpdateNonRenderSafe(float)
 			else
 				currentProcess->AIProcess_SetElevatorFadeTimer(fTimer - appTimer_fDelta);
 		}
-		if ((currentProcess ? currentProcess->GetProcessLevel() : AIProcess::PROCESS_NONE) == AIProcess::PROCESS_TYPE_HIGH)
+		if ((currentProcess ? currentProcess->GetProcessLevel() : AIProcess::PROCESS_TYPE_COUNT) == AIProcess::PROCESS_TYPE_HIGH)
 			currentProcess->AIProcess_FadeUpdate(this, 0.0f);
 	}
 	if (pObjectReference)
@@ -14893,12 +14895,6 @@ bool Actor::GetAnimationMoveDelta(NiPoint3 &aMoveDelta) {
 }
 }   // namespace ns_Actor_GetAnimationMoveDelta
 
-// @f4 0x140d7f520  game/ai/Actor.cpp:7979
-enum BSEventNotifyControl
-{
-    Continue,
-    kNotifyStop
-};
 struct AnimationNotification;
 class NotificationReceiver
 {
@@ -23516,14 +23512,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -23719,24 +23715,22 @@ public:
 
 struct BSHandleRefObject : public NiRefObject {
   void ReleaseHandle() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
       DeleteThis();
   }
 };
 template <class T> class NiPointer {
 public:
   NiPointer &operator=(T *obj) {
-    T *old = m_pObject;
-    if (old != obj) {
-      if (obj)
-        obj->IncRefCount();
-      m_pObject = obj;
-      if (old)
-        old->ReleaseHandle();
-    }
-    return *this;
+      if (m_pObject != obj) {
+          T *old = m_pObject;
+          if (obj)
+              obj->IncRefCount();
+          m_pObject = obj;
+          if (old)
+              old->ReleaseHandle();
+      }
+      return *this;
   }
   NiPointer() : m_pObject(0) {}
   ~NiPointer() {
@@ -23785,23 +23779,25 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-    NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.iBits;
-  if (iBits) {
-    const unsigned int iIndex = iBits & 0x1fffff;
-    const unsigned int iAge = iBits & 0x3e00000;
-    BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
-        BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
-        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) !=
-            iIndex)
-      spSmartPointerOut = 0;
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.m_pObject != 0;
+    NiPointer<T> &spSmartPointerOut) throw()
+{
+    const unsigned int bits = aHandle.iBits;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+        {
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.m_pObject != 0;
 }
 
 template <class Interface>
@@ -25529,13 +25525,13 @@ void Actor::AdjustSpeedForFollowing(Actor *arLeader,
   float fdistanceToStop = afMinRadius;
   float actorSpeed = movement.methods->DoGetMovementSpeed(&movement);
   movement.methods->DoShouldDecelerateToStop(&movement, actorSpeed, fdistanceToStop);
-  if (fdistanceToStop > afMinRadius) afMinRadius = fdistanceToStop;
-  afMaxRadius = afMaxRadius > afMinRadius ? afMaxRadius : afMinRadius;
+  afMinRadius = BSMAX(fdistanceToStop, afMinRadius);
+  afMaxRadius = BSMAX(afMaxRadius, afMinRadius);
   float fslowdownZoneOuterRadius = (afMinRadius + afMaxRadius) * 0.5f;
   float leaderSpeed = arLeader->movement.methods->DoGetMovementSpeed(&arLeader->movement);
   float leaderScale = TESObjectREFR_GetScale(arLeader);
   leaderSpeed *= leaderScale / TESObjectREFR_GetScale(this);
-  if (fspeed > leaderSpeed) leaderSpeed = fspeed;
+  leaderSpeed = BSMAX(fspeed, leaderSpeed);
   bool special = (ActorState_DoGetMoveMode(&movement) & 0x80) != 0;
   float fmaxSpeed = (special ? fFollowRunMaxSpeedupMultiplier_uValue_str : fFollowWalkMaxSpeedupMultiplier_uValue_str) * leaderSpeed;
   float fminSpeed = (special ? fFollowRunMinSlowdownMultiplier_uValue_str : fFollowWalkMinSlowdownMultiplier_uValue_str) * leaderSpeed;
@@ -25545,7 +25541,7 @@ void Actor::AdjustSpeedForFollowing(Actor *arLeader,
     float fslowdownZoneWidth = fslowdownZoneOuterRadius - afMinRadius;
     if (fslowdownZoneWidth > 0.0f) {
       float base = fspeed;
-      if (base >= leaderSpeed) base = leaderSpeed;
+      base = BSMIN(base, leaderSpeed);
       fspeed = (fdistFromStopZone / fslowdownZoneWidth) * base;
     }
     else fspeed = fminSpeed;
@@ -25557,8 +25553,7 @@ void Actor::AdjustSpeedForFollowing(Actor *arLeader,
       fspeed = ((afDistToTarget - fslowdownZoneOuterRadius) / fmatchSpeedZoneWidth * fFollowExtraCatchUpSpeedMult_uValue_str + 1.0f) * leaderSpeed;
     else fspeed = leaderSpeed;
   }
-  if (fspeed > fmaxSpeed) fspeed = fmaxSpeed;
-  else if (!(fspeed >= fminSpeed)) fspeed = fminSpeed;
+  BSClamp(fspeed, fminSpeed, fmaxSpeed);
 }
 }   // namespace ns_Actor_AdjustSpeedForFollowing
 
@@ -30174,8 +30169,7 @@ bool Actor::IsRagdollAtRest()
             else
                 fRootVelocitySqr = 0.0f;   // Q14: mirrors inlined GetVelocitySqr and weights fRootVelocitySqr into xmm6
         }
-        if (!(fHeadVelocitySqr > fRootVelocitySqr))
-            fHeadVelocitySqr = fRootVelocitySqr;
+        fHeadVelocitySqr = BSMAX(fHeadVelocitySqr, fRootVelocitySqr);
         bool bres;
         bool bInWater = (((m_uFlags & 0x40000) >> 18) != 0);   // Q14: bool temp keeps shr/test al,1 and separate epilogues
         if (bInWater)

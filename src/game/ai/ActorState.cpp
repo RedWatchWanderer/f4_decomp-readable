@@ -22,12 +22,12 @@ namespace ns_ActorState_SetWeaponMagicDrawn {
 // src: CommonLibF4 Actor.h
 enum class WEAPON_STATE : uint32_t
 {
-    kSheathed,
-    kWantToDraw,
-    kDrawing,
-    kDrawn,
-    kWantToSheathe,
-    kSheathing
+    WEAPON_SHEATHED,
+    WEAPON_WANT_TO_DRAW,
+    WEAPON_DRAWING,
+    WEAPON_DRAWN,
+    WEAPON_WANT_TO_SHEATH,
+    WEAPON_SHEATHING
 };
 
 
@@ -52,8 +52,8 @@ public:
 
 bool ActorState::SetWeaponMagicDrawn(bool abTF)
 {
-    if (weaponState != (abTF ? WEAPON_STATE::kWantToSheathe : WEAPON_STATE::kWantToDraw))
-        weaponState = abTF ? WEAPON_STATE::kDrawn : WEAPON_STATE::kSheathed;
+    if (weaponState != (abTF ? WEAPON_STATE::WEAPON_WANT_TO_SHEATH : WEAPON_STATE::WEAPON_WANT_TO_DRAW))
+        weaponState = abTF ? WEAPON_STATE::WEAPON_DRAWN : WEAPON_STATE::WEAPON_SHEATHED;
     return true;
 }
 }   // namespace ns_ActorState_SetWeaponMagicDrawn

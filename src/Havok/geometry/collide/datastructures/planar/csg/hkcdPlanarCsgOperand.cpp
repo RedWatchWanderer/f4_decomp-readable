@@ -235,7 +235,7 @@ struct hkcdPlanarCsgOperand
     void* m_geometry; // +0x10
     void* m_danglingGeometry; // +0x18
     void* m_solid; // +0x20
-    uint8_t pad28[0x10];
+    uint8_t m_geomSources[0x10];
     hkcdConvexCellsTree3D* m_regions; // +0x38
     void setPlanesCollection(void* apArg2, void* apArg3);
 };
@@ -282,7 +282,7 @@ struct hkcdPlanarCsgOperand
     void* m_geometry; // +0x10
     void* m_danglingGeometry; // +0x18
     void* m_solid; // +0x20
-    uint8_t pad28[0x10];
+    uint8_t m_geomSources[0x10];
     hkcdConvexCellsTree3D* m_regions; // +0x38
     void shiftPlaneIds(int apArg2);
 };
@@ -417,7 +417,7 @@ struct hkcdPlanarCsgOperand
     void* m_geometry; // +0x10
     void* m_danglingGeometry; // +0x18
     void* m_solid; // +0x20
-    uint8_t pad28[0x10];
+    uint8_t m_geomSources[0x10];
     hkcdConvexCellsTree3D* m_regions; // +0x38
     void collectUsedPlaneIds(void* apArg2);
 };

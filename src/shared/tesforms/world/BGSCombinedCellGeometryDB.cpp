@@ -476,13 +476,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class NiRefObject
-{
-public:
-    virtual void Unused0();
-    virtual void DeleteThis();                 // +8
-    volatile long m_uiRefCount;                 // 0x08
-};
 
 class IOTask
 {
@@ -494,7 +487,7 @@ public:
 
 struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType
 {
-    NiRefObject* spNode;
+    NiPointer<NiRefObject> spNode;
     IOTask* spOwner;
 
     BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* other);
@@ -502,16 +495,7 @@ struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType
 
 BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* arRhs)
 {
-    NiRefObject* oldFirst = spNode;
-    NiRefObject* newFirst = arRhs->spNode;
-    if (oldFirst != newFirst)
-    {
-        if (newFirst)
-            _InterlockedIncrement(&newFirst->m_uiRefCount);
-        spNode = newFirst;
-        if (oldFirst && AtomicDecrement(&oldFirst->m_uiRefCount) == 0)
-            oldFirst->DeleteThis();
-    }
+    spNode = arRhs->spNode;
     IOTask* oldSecond = spOwner;
     IOTask* newSecond = arRhs->spOwner;
     if (oldSecond != newSecond)
@@ -7081,21 +7065,8 @@ RefCountedObjectPtr& RefCountedObjectPtr::operator=(PreloadTask* object)
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSCombinedCellGeometryDB
 
 // @f4 0x140365b40  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSFadeNode_operator_assign_BGSCombinedCellGeometryDB(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSFadeNode>& NiPointer<BSFadeNode>::operator=(const NiPointer<BSFadeNode>&);
+
 
 // @f4 0x140365b80  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign {

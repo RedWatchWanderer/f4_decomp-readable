@@ -11,7 +11,7 @@ class hkbNodeInternalStateInfo;
 // src: reasoned name (Havok behavior node type id 0x7e passed to hkbNode::hkbNode)
 enum hkbNodeType
 {
-    HKB_NODE_TYPE_BS_ALIGN_BONE_MODIFIER = 0x7e
+    HKB_NODE_TYPE_BS_ALIGN_BONE = 0x7e
 };
 
 // Havok behavior base classes (layouts only; hkbModifier is 0x58 bytes in the PDB).
@@ -59,7 +59,7 @@ public:
     // src: reasoned name (enumerator values not in the PDB facts)
     enum CONTEXT
     {
-        CONTEXT_0 = 0
+        None = 0
     };
 
     BSAlignBoneModifier();
@@ -82,8 +82,8 @@ public:
 
 // src: PC_PDB_2019 0x141f5b370
 BSAlignBoneModifier::BSAlignBoneModifier()
-    : hkbModifier(HKB_NODE_TYPE_BS_ALIGN_BONE_MODIFIER)
-    , m_context(CONTEXT_0)
+    : hkbModifier(HKB_NODE_TYPE_BS_ALIGN_BONE)
+    , m_context(None)
     , m_boneIndex(-1)
     , m_rotation(true)
     , m_translation(true)

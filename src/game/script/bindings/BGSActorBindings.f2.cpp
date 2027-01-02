@@ -2,10 +2,11 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "AIProcess.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14138a870  game/script/bindings/BGSActorBindings.cpp:2110
 namespace BSScript { class IVirtualMachine; }
-namespace BSScript { namespace ErrorLogger { enum Severity { kWarning = 1, kError = 2 }; } }
+namespace BSScript { namespace ErrorLogger { enum Severity { ERR_WARNING = 1, ERR_ERROR = 2 }; } }
 
 
 namespace GameScript
@@ -279,15 +280,12 @@ public:
 void GameScript_mem_Actor_SetAlpha(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, float arg1, bool arg2)
 {
 	if (apSelf->pCurrentProcess) {
-		if (arg1 > 1.0f)
-			arg1 = 1.0f;
-		else if (arg1 < 0.0f)
-			arg1 = 0.0f;
+		BSClamp(arg1, 0.0f, 1.0f);
 		if (!arg2)
 			arg1 += 2.0f;
 		apSelf->pCurrentProcess->SetAlphaMult(arg1);
 		apSelf->UpdateAlpha();
 	} else {
-		GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), "has no AI process and so cannot have its alpha set", apVM, auiStackID, BSScript::ErrorLogger::kError);
+		GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), "has no AI process and so cannot have its alpha set", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 	}
 }

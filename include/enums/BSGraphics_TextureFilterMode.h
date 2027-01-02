@@ -1,0 +1,16 @@
+// BSGraphics::TextureFilterMode
+// src: PDB
+#pragma once
+
+namespace BSGraphics {
+enum TextureFilterMode
+{
+    TEXTURE_FILTER_MODE_NEAREST = 0,
+    TEXTURE_FILTER_MODE_BILERP = 1,
+    TEXTURE_FILTER_MODE_TRILERP = 2,
+    TEXTURE_FILTER_MODE_ANISO = 3,
+    TEXTURE_FILTER_MODE_COMP_BILERP = 4,
+    TEXTURE_FILTER_MODE_COUNT = 5,
+    TEXTURE_FILTER_MODE_DEFAULT = 3,
+};
+}

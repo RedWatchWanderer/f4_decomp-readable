@@ -12795,14 +12795,14 @@ struct TESObjectREFR {
     uint64_t data_pObjectReference;  // E0
     uint64_t unkE8;  // E8
     uint64_t pLoadedData;  // F0
-    BGSInventoryList* inner;  // F8
+    BGSInventoryList* pInventoryList;  // F8
 
     void TESObjectREFR_GetInventoryDisplayFullName(TESBoundObject* apObject, unsigned int auiStackID);
 };
 
 void TESObjectREFR::TESObjectREFR_GetInventoryDisplayFullName(TESBoundObject* apObject, unsigned int auiStackID)
 {
-    inner->BGSInventoryList_GetDisplayFullName(apObject, auiStackID);
+    pInventoryList->BGSInventoryList_GetDisplayFullName(apObject, auiStackID);
 }
 }   // namespace ns_TESObjectREFR_GetInventoryDisplayFullName
 
@@ -15775,7 +15775,7 @@ public:
         virtual BSContainer::ForEachResult operator()(const BGSInventoryItem& item);
         BSContainer::ForEachResult operator()(const ExtraDataList& list);
 
-        OutfitArray items;
+        OutfitArray OutfitObjectCollectionA;
         uint32_t uiStackIndex;
         uint32_t uiOutfitID;
         TESBoundObject* pCurrentObject;
@@ -15792,7 +15792,7 @@ BSContainer::ForEachResult TESObjectREFR::HandleOutfitItemsFunctor::operator()(c
     if (poutfitExtra && poutfitExtra->iID == uiOutfitID) {
         SecondData second;
         SetSecondDataFn(const_cast<ExtraDataList&>(arExtra), uiStackIndex, second);
-        BSTArray_Add_HandleOutfitItemsFunctor(&items, pCurrentObject, second);
+        BSTArray_Add_HandleOutfitItemsFunctor(&OutfitObjectCollectionA, pCurrentObject, second);
         result = BSContainer::Stop;
     } else {
         ++uiStackIndex;

@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/DialogueMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "enums/bnet_EventLogType.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
 
 // @f4 0x14126b7c0  game/interface/menus/DialogueMenu.cpp:387
 class BSFixedString
@@ -18,7 +19,6 @@ const BSFixedString& QMultiActivateX();
 const BSFixedString& QMultiActivateY();
 }
 
-enum DIALOGUE_SUBTYPE { DS_PLACEHOLDER = 0 };
 
 class ButtonEvent
 {

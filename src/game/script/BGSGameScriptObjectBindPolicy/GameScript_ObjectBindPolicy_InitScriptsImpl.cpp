@@ -388,10 +388,10 @@ public:
     // src: PC_PDB_2019 (class name)
     enum DiffType
     {
-        kDiffNone = 0,
-        kDiffOther = 1,
-        kDiffOther2 = 2,
-        kDiffBoth = 3
+        DIFF_ADD = 0,
+        DIFF_EDIT = 1,
+        DIFF_INHERITED = 2,
+        DIFF_DELETE = 3
     };
 };
 
@@ -733,10 +733,10 @@ void ObjectBindPolicy::InitScriptsImpl(unsigned __int64 auiObject, const BSScrap
 
     for (const BSScript::MergedBoundScript& kScript : aBoundInfoA) {
         BSScript::BoundScript::DiffType ediffType = kScript.GetDiffType();
-        if (ediffType == BSScript::BoundScript::kDiffBoth)
+        if (ediffType == BSScript::BoundScript::DIFF_DELETE)
             continue;
         bfound = true;
-        bfirst = bfirst || ediffType == BSScript::BoundScript::kDiffNone || ediffType == BSScript::BoundScript::kDiffOther;
+        bfirst = bfirst || ediffType == BSScript::BoundScript::DIFF_ADD || ediffType == BSScript::BoundScript::DIFF_EDIT;
 
         BSFixedString sscriptType(kScript.GetType());
         const char* pScriptType = sscriptType.QString();   // Q14: the name read into a local before the VM call, so QString comes before the VM's table load, as in the game

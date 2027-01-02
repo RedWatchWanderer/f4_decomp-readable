@@ -12,6 +12,7 @@ class BSFixedString;
 class MovementHandlerAgentSprintActionTrigger : public MovementHandlerAgent, public IMovementSetSprinting
 {
 public:
+    MovementHandlerAgentSprintActionTrigger();
     // src: PC_PDB_2019
     enum SPRINT_AGENT_STATE
     {

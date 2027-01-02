@@ -64,12 +64,12 @@ public:
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0,
-        kObject = 1,
-        kString = 2,
-        kInt = 3,
-        kFloat = 4,
-        kBool = 5
+        NONE = 0,
+        OBJECT = 1,
+        STRING = 2,
+        INT = 3,
+        FLOAT = 4,
+        BOOL = 5
     };
 
     union Data {
@@ -102,7 +102,7 @@ public:
     Variable()
     {
         VarType.uData.pComplexType = 0;
-        VarType.uData.eRawType = TypeInfo::kNone;
+        VarType.uData.eRawType = TypeInfo::NONE;
         uiValue.raw = 0;
     }
 
@@ -114,7 +114,7 @@ public:
     Variable(const Variable& arRhs)
     {
         VarType.uData.pComplexType = 0;
-        VarType.uData.eRawType = TypeInfo::kNone;
+        VarType.uData.eRawType = TypeInfo::NONE;
         uiValue.raw = 0;
         Assign(arRhs);
     }
@@ -138,14 +138,14 @@ public:
 
     void SetSInt(int32_t aiVal)
     {
-        if (VarType.GetRawType() == TypeInfo::kInt) {
+        if (VarType.GetRawType() == TypeInfo::INT) {
             uiValue.raw = static_cast<uint32_t>(aiVal);
         }
     }
 
     void SetUInt(uint32_t auiVal)
     {
-        if (VarType.GetRawType() == TypeInfo::kInt) {
+        if (VarType.GetRawType() == TypeInfo::INT) {
             uiValue.raw = auiVal;
         }
     }
@@ -154,14 +154,14 @@ public:
     {
         union { float f; uint32_t u; } conv;
         conv.f = afVal;
-        if (VarType.GetRawType() == TypeInfo::kFloat) {
+        if (VarType.GetRawType() == TypeInfo::FLOAT) {
             uiValue.raw = conv.u;
         }
     }
 
     void SetBool(bool abVal)
     {
-        if (VarType.GetRawType() == TypeInfo::kBool) {
+        if (VarType.GetRawType() == TypeInfo::BOOL) {
             uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
@@ -251,7 +251,7 @@ template <>
 struct TypeTraits<int> {
     static __forceinline Variable PackToVariable(int aVal, IVirtualMachine&)
     {
-        TypeInfo ti(TypeInfo::kInt);
+        TypeInfo ti(TypeInfo::INT);
         Variable v(ti);
         v.SetSInt(aVal);
         return v;
@@ -262,7 +262,7 @@ template <>
 struct TypeTraits<unsigned int> {
     static __forceinline Variable PackToVariable(unsigned int aVal, IVirtualMachine&)
     {
-        TypeInfo ti(TypeInfo::kInt);
+        TypeInfo ti(TypeInfo::INT);
         Variable v(ti);
         v.SetUInt(aVal);
         return v;
@@ -273,7 +273,7 @@ template <>
 struct TypeTraits<float> {
     static __forceinline Variable PackToVariable(float aVal, IVirtualMachine&)
     {
-        TypeInfo ti(TypeInfo::kFloat);
+        TypeInfo ti(TypeInfo::FLOAT);
         Variable v(ti);
         v.SetFloat(aVal);
         return v;
@@ -284,7 +284,7 @@ template <>
 struct TypeTraits<bool> {
     static __forceinline Variable PackToVariable(bool aVal, IVirtualMachine&)
     {
-        TypeInfo ti(TypeInfo::kBool);
+        TypeInfo ti(TypeInfo::BOOL);
         Variable v(ti);
         v.SetBool(aVal);
         return v;
@@ -295,7 +295,7 @@ template <>
 struct TypeTraits<BSFixedString> {
     static __forceinline Variable PackToVariable(const BSFixedString& aVal, IVirtualMachine&)
     {
-        TypeInfo ti(TypeInfo::kString);
+        TypeInfo ti(TypeInfo::STRING);
         Variable v(ti);
         v.FromString(aVal);
         return v;
@@ -392,7 +392,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     typedef GameScript::RefrOrInventoryObj StorageType;
     static __forceinline bool Unpack(const Variable& arSelf, IVirtualMachine&, StorageType& arOut)
     {
-        if (arSelf.VarType.GetRawType() == TypeInfo::kObject) {
+        if (arSelf.VarType.GetRawType() == TypeInfo::OBJECT) {
             Object* pObj = arSelf.AsObjectReference().get();
             if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();

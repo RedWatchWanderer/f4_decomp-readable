@@ -14,6 +14,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/TESObject.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
+#include "SEX.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -40,8 +41,6 @@ public:
     T* pPtr;
 };
 
-enum SEX { kMale, kFemale };
-enum BIPED_OBJECT { kSlotCount = 32 };
 enum FormType { kArmor = 0x1d, kLight = 0x22 };
 
 
@@ -196,7 +195,7 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
         SEX sex = pnpc->GetSex();
 
         // Remove any conflicting pieces before attaching the new models.
-        for (unsigned int i = 0; i < kSlotCount; ++i) {
+        for (unsigned int i = 0; i < BIPED_OBJECT_EDITOR_COUNT; ++i) {
             BIPED_OBJECT slot = static_cast<BIPED_OBJECT>(i);
             if (!arArmor->bipedForm.HasPart(slot) || !object[i].Parent.pObject ||
                 object[i].Parent == arArmor || apArma == object[i].Parent.pObject)
@@ -209,7 +208,7 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
 
         // Only one slot should carry the armor instance. Other slots refer to the add-on.
         bool assignedArmor = false;
-        for (unsigned int i = 0; i < kSlotCount; ++i) {
+        for (unsigned int i = 0; i < BIPED_OBJECT_EDITOR_COUNT; ++i) {
             BIPED_OBJECT slot = static_cast<BIPED_OBJECT>(i);
             if (!apArma->HasPart(slot) || (firstPerson && !pnpc->raceForm.pFormRace->firstPersonParts.HasPart(slot)))
                 continue;
@@ -219,12 +218,12 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
             // A priority tie queries texture set zero even when the NPC uses the other priority.
             if (object[i].pArmorAddon && object[i].pArmorAddon != apArma &&
                 object[i].pArmorAddon->GetPriority(sex) == apArma->GetPriority(sex) &&
-                !object[i].pArmorAddon->GetTextureCount(kMale))
+                !object[i].pArmorAddon->GetTextureCount(SEX_MALE))
                 continue;
             // Each arm sets the parent instance together with its add-on.
             // The game tests the slot index against the slot count here although the loop bound
             // already limits it; the compare is kept as the game has it.
-            if (i > kSlotCount || (!assignedArmor && arArmor->bipedForm.HasPart(slot))) {
+            if (i > BIPED_OBJECT_EDITOR_COUNT || (!assignedArmor && arArmor->bipedForm.HasPart(slot))) {
                 object[i].Parent = arArmor;
                 object[i].pArmorAddon = apArma;
                 assignedArmor = true;

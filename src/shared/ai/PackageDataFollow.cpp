@@ -36,7 +36,7 @@ public:
         fTriggerRadius = v;
         pStartLocation = 0;
     }
-    virtual void Reset() {}
+    virtual void Reset();
     uint64_t pStartLocation;
     float fTriggerRadius;
 };

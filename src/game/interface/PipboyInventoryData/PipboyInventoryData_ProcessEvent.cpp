@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "enums/BSEventNotifyControl.h"
 #include "ActorValue.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
@@ -18,11 +19,6 @@ namespace ActorEquipManagerEvent
     struct Event;
 }
 
-enum BSEventNotifyControl
-{
-    Continue = 0,
-    Stop = 1
-};
 
 namespace ActorValueEvents
 {

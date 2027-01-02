@@ -5,6 +5,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Explosion
 #define HKMASKALIGN_SPECIAL_MEMBERS
+#define NDEBUG    // the game was built without the checks of DirectXMath.h
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
@@ -26,6 +27,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "enums/Explosion_Flags.h"
 #include "types/hknpCollisionQueryType.h"
+#include "enums/DecalCaster_CUSTOM_PICK.h"
 
 // Q14: the kit's NiPoint3A declares no alignment: a private subclass, aligned to 16 bytes, for the points used as SIMD values
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -564,11 +566,11 @@ public:
 
     virtual void reset()
     {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
     virtual void addHit(const hknpCollisionResult& hit);
-    virtual bool hasHit() const { return m_hits.getSize() > 0; }
+    virtual bool hasHit() const { return m_hits.getSize() ? true : false; }
     virtual int getNumHits() const { return m_hits.getSize(); }
     virtual const hknpCollisionResult* getHits() const { return m_hits.begin(); }
 
@@ -625,8 +627,8 @@ class bhkPickData
 public:
     enum COLLECTOR_TYPE
     {
-        COLLECTOR_ALL_HITS = 0,
-        COLLECTOR_CLOSEST = 3
+        ALL_HIT = 0,
+        INVALID = 3
     };
 
     bhkPickData(CFilter aFilter, const NiPoint3& arStart, const NiPoint3& arDirection, float afLength);
@@ -659,10 +661,6 @@ namespace BSRandom
 
 namespace DecalCaster
 {
-    enum CUSTOM_PICK
-    {
-        CUSTOM_PICK_DEFAULT = 0
-    };
     unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK ePick, bool bGenerate);
     void GetPenetrations(bhkWorld* apWorld, const NiPoint3A& arPoint, float afRadius, hknpCollisionQueryCollector& arCollector, unsigned __int64 auiLayers);
 }
@@ -1182,7 +1180,7 @@ void Explosion::ApplyImpactDecals()
                     AlignedPoint3A kUnitDir = GetUnitized(pickDir, pickLength);
                     bhkPickData pd(CFilter(0x6002d), origin, kUnitDir, pickLength);
                     pd.pnpCollector = &pickCollector;
-                    pd.eCollectorType = bhkPickData::COLLECTOR_ALL_HITS;
+                    pd.eCollectorType = bhkPickData::ALL_HIT;
                     NiPoint3 pickNormal = NiPoint3::ZERO;
                     unsigned int emat = 0;
                     bool bFound = false;
@@ -1245,7 +1243,7 @@ void Explosion::ApplyImpactDecals()
                                     if (!(S19_Explosion & 1))
                                     {
                                         S19_Explosion |= 1;
-                                        customDecalCollision_Explosion = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_DEFAULT, true);
+                                        customDecalCollision_Explosion = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_ACTORS, true);
                                     }
                                     DecalCaster::GetPenetrations(pworld, contactPoint, fdecalSize, collector, customDecalCollision_Explosion);
                                     NiMatrix3 rot;

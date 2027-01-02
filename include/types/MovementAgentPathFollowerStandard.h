@@ -7,6 +7,7 @@
 class MovementAgentPathFollowerStandard : public MovementAgent
 {
 public:
+    MovementAgentPathFollowerStandard();
     // src: PC_PDB_2019
     enum PATH_FOLLOWER_STATE
     {

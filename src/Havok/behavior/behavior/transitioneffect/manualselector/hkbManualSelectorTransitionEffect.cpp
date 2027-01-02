@@ -61,13 +61,13 @@ public:
     hkbCustomIdSelector* m_indexSelector;                // c0
     uint64_t m_unkC8;                                    // c8
     hkbTransitionEffect* m_currentTransitionEffect;                     // d0
-    hkbGenerator* m_fromGenerator;                               // d8
-    hkbGenerator* m_toGenerator;                                 // e0
+    hkbGenerator* m_parentStateMachine;                               // d8
+    hkbGenerator* m_referenceBehavior;                                 // e0
 };
 
 // src: PC_PDB_2019 0x141eee420
 hkbManualSelectorTransitionEffect::hkbManualSelectorTransitionEffect()
-    : hkbTransitionEffect(HKB_NODE_TYPE_MANUAL_SELECTOR_TRANSITION_EFFECT), m_selectedIndex(0), m_indexSelector(0), m_currentTransitionEffect(0), m_fromGenerator(0), m_toGenerator(0) {
+    : hkbTransitionEffect(HKB_NODE_TYPE_MANUAL_SELECTOR_TRANSITION_EFFECT), m_selectedIndex(0), m_indexSelector(0), m_currentTransitionEffect(0), m_parentStateMachine(0), m_referenceBehavior(0) {
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_ctor
 

@@ -24,6 +24,7 @@
 #include "enums/BackgroundColorTypes.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ApplyColorUpdateEvent;
@@ -1723,7 +1724,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1731,10 +1731,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ProcessEvent

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x1408c9750  game/ai/combat/CombatMathUtilities.cpp:1469
 struct NiPoint3 {
@@ -145,9 +146,9 @@ void CombatMathUtilities_CreateBoundingBox(const ScrapPoints &arLocationArray, f
     minimum = NiPoint3(minimum.x < offset.x ? minimum.x : offset.x,
                        minimum.y < offset.y ? minimum.y : offset.y,
                        minimum.z < offset.z ? minimum.z : offset.z);
-    maximum = NiPoint3(maximum.x > offset.x ? maximum.x : offset.x,
-                       maximum.y > offset.y ? maximum.y : offset.y,
-                       maximum.z > offset.z ? maximum.z : offset.z);
+    maximum = NiPoint3(BSMAX(maximum.x, offset.x),
+                       BSMAX(maximum.y, offset.y),
+                       BSMAX(maximum.z, offset.z));
   }
   const NiPoint3 hi = maximum + arOffset;
   NiPoint3 lo = minimum;

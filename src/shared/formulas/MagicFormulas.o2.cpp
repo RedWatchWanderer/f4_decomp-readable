@@ -25,6 +25,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 #include "ActorValue.h"
 
 // @f4 0x140665b30  bsmain/BSQueuedResourceCollection.h:216
@@ -183,7 +184,7 @@ extern float fMagicPCSkillCostScale_uValue_str;
 
 float MagicFormulas::AdjustMagicSpellCost(ActorValueOwner* apActor, float afSpellCost, int aiCasterSkill)
 {
-    int clamped = aiCasterSkill > 0 ? aiCasterSkill : 0;
+    int clamped = BSMAX(aiCasterSkill, 0);
     float scaledCount = (float)clamped;
 
     if (apActor != 0 && apActor->GetIsPlayerOwner())
@@ -308,7 +309,7 @@ extern const float fMagicDiseaseTransferBase_uValue_str;
 
 // Maps a 0-100 rating (clamped at 100) linearly: the lower the rating, the larger the result.
 float MagicFormulas_CalcDiseaseTransferChance(int32_t aiResistance) {
-    int32_t clamped = aiResistance < 100 ? aiResistance : 100;
+    int32_t clamped = BSMIN(aiResistance, 100);
     return static_cast<float>(100 - clamped) * fMagicDiseaseTransferMult_uValue_str + fMagicDiseaseTransferBase_uValue_str;
 }
 

@@ -12,6 +12,7 @@
 #include <emmintrin.h>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/DesiredMovementData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424f47c0  bspathfinding/MovementSelectIdleUtils.cpp:455
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -277,17 +278,6 @@ extern SettingT<INISettingCollection> fWeightOfSpeedPercentageToTiesS; // +8 = f
 extern SettingT<INISettingCollection> fWrongRotationalDirectionAdditiveToTiesS; // +8 = fWrongRotationalDirectionAdditiveToTiesS_uValue_str
 
 // Q14: stand-in for the engine's inline wrap of a value into a range (fmodf on either side)
-inline void BSWrap(float& aVal, const float aMin, const float aMax)
-{
-    if (aMin <= aMax)
-    {
-        if (aVal > aMax)
-            aVal = fmodf(aVal - aMin, aMax - aMin) + aMin;
-        else if (aVal < aMin)
-            aVal = fmodf(aVal - aMin, aMax - aMin) + aMax;
-    }
-}
-
 // Q14: stand-in for the engine's SIMD unitize of an aligned point that returns the length (zero when the length is
 // zero or infinite), with the same masks as DirectXMath
 inline float UnitizeXM(NiPoint3A& arPoint)
@@ -445,7 +435,7 @@ const IdleResultMovementData* MovementSelectIdleUtils::SelectClosestIdleToMoveme
         const float fDistance = LengthXM(rMovementData.Translation);
         const float fScaledDistance = fDistance * fStopDistanceFraction;
         // Q14: the larger value chosen into a local
-        const float fStopDistanceGuess = fScaledDistance > fMinPathDistance ? fScaledDistance : fMinPathDistance;
+        const float fStopDistanceGuess = BSMAX(fScaledDistance, fMinPathDistance);
         bool bvalidAnimEndpoint = fDistance - fStopDistanceGuess <= fDistanceToGoalC;
 
         if (bvalidAnimEndpoint && pPathFollowingInterfaceC && fDesiredSpeed >= fMinMovingSpeed && (bCheckFinalHeadingC || bCheckFinalMovementRotationC))
@@ -525,8 +515,8 @@ const IdleResultMovementData* MovementSelectIdleUtils::SelectClosestIdleToMoveme
         // Q14: score only candidates that passed both optional rotation checks
         if (bvalidAnimEndpoint)
         {
-            const float fOrientationScore = fAbsOrientationDifference / (fAbsDesiredOrientation > fSmallAngleS_MovementSelectIdleUtils ? fAbsDesiredOrientation : fSmallAngleS_MovementSelectIdleUtils) * 100.0f;
-            const float fAngleScore = fAbsAngleDifference / (fAbsDesiredAngle > fSmallAngleS_MovementSelectIdleUtils ? fAbsDesiredAngle : fSmallAngleS_MovementSelectIdleUtils) * 100.0f;
+            const float fOrientationScore = fAbsOrientationDifference / (BSMAX(fAbsDesiredOrientation, fSmallAngleS_MovementSelectIdleUtils)) * 100.0f;
+            const float fAngleScore = fAbsAngleDifference / (BSMAX(fAbsDesiredAngle, fSmallAngleS_MovementSelectIdleUtils)) * 100.0f;
             const float fEndSpeedScore = fEndSpeedDifference / (absDesiredSpeedC > fMinMovingSpeed ? absDesiredSpeedC : fMinMovingSpeed) * 100.0f;
             const float fStartSpeedScore = (fAbsCurrentSpeed >= fMinMovingSpeed) ? (fStartSpeedDifference / (fAbsCurrentSpeed > fMinMovingSpeed ? fAbsCurrentSpeed : fMinMovingSpeed) * 100.0f) : 100.0f;
             const float fRotationScore = ((rMovementData.AverageRotSpeed.z * rIdleSelectionMovementDataC.DesiredMovement.Orientation.z >= 0.0f) ? 0.0f : fWrongRotationalDirectionAdditiveToTiesS.Float()) * 100.0f;
