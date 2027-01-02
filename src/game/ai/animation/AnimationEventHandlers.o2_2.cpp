@@ -1,4 +1,10 @@
 // Functions of game/ai/animation/AnimationEventHandlers in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
@@ -8,6 +14,8 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "shared/FixedString.h"
+#include "IHandlerFunctor.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x140f82950
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_EjectShellCasingHandler {
@@ -469,7 +477,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightCrui
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_FlightHoveringHandler {
 // Virtual slot 0 (scalar deleting destructor) of the flight-hovering handler creator: runs the creator base
 // destructor and, when bit 0 of a_flags is set, returns the object to the pooled heap.
-
 
 struct HeapPool
 {
@@ -1209,7 +1216,6 @@ inline void GameHeapFree(void* memory)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
-
 
 // Animation-event handler interface.
 template <class Owner, class Key>
@@ -4129,7 +4135,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4164,7 +4169,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4207,7 +4211,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4248,7 +4251,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4291,7 +4293,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4332,7 +4333,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4375,7 +4375,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4416,7 +4415,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4459,7 +4457,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4500,7 +4497,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4543,7 +4539,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4584,7 +4579,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4627,7 +4621,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4668,7 +4661,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4711,7 +4703,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4752,7 +4743,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4801,7 +4791,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4848,7 +4837,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4897,7 +4885,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -4944,7 +4931,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4993,7 +4979,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5034,7 +5019,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5077,7 +5061,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5118,7 +5101,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5161,7 +5143,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5202,7 +5183,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5245,7 +5225,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5286,7 +5265,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5329,7 +5307,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5370,7 +5347,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5413,7 +5389,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5454,7 +5429,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5497,7 +5471,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5538,7 +5511,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5581,7 +5553,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5622,7 +5593,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5665,7 +5635,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5706,7 +5675,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5749,7 +5717,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5790,7 +5757,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5833,7 +5799,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5874,7 +5839,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5954,7 +5918,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -5995,7 +5958,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6038,7 +6000,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6079,7 +6040,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6122,7 +6082,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6163,7 +6122,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6206,7 +6164,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6247,7 +6204,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6290,7 +6246,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6331,7 +6286,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6374,7 +6328,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6415,7 +6368,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6458,7 +6410,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6499,7 +6450,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6542,7 +6492,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6583,7 +6532,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6626,7 +6574,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6667,7 +6614,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6710,7 +6656,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6751,7 +6696,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6794,7 +6738,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6835,7 +6778,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6878,7 +6820,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -6919,7 +6860,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6962,7 +6902,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7003,7 +6942,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7046,7 +6984,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7087,7 +7024,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7130,7 +7066,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7171,7 +7106,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7214,7 +7148,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7255,7 +7188,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7298,7 +7230,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7339,7 +7270,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7382,7 +7312,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7423,7 +7352,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7500,7 +7428,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7541,7 +7468,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7584,7 +7510,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7625,7 +7550,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7668,7 +7592,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7709,7 +7632,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7752,7 +7674,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7793,7 +7714,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7836,7 +7756,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7877,7 +7796,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7920,7 +7838,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -7961,7 +7878,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8004,7 +7920,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8045,7 +7960,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8088,7 +8002,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8129,7 +8042,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8172,7 +8084,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8213,7 +8124,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8256,7 +8166,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8298,7 +8207,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8339,7 +8247,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8388,7 +8295,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8436,7 +8342,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8477,7 +8382,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8520,7 +8424,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8561,7 +8464,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8604,7 +8506,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8645,7 +8546,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8688,7 +8588,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8729,7 +8628,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8772,7 +8670,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8813,7 +8710,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8856,7 +8752,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8897,7 +8792,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8940,7 +8834,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -8981,7 +8874,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9024,7 +8916,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9065,7 +8956,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9108,7 +8998,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9149,7 +9038,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9192,7 +9080,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9233,7 +9120,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9276,7 +9162,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9317,7 +9202,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9400,7 +9284,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9441,7 +9324,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9484,7 +9366,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9525,7 +9406,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9568,7 +9448,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9609,7 +9488,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9652,7 +9530,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9693,7 +9570,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9736,7 +9612,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9777,7 +9652,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9820,7 +9694,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9861,7 +9734,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9904,7 +9776,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -9945,7 +9816,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9988,7 +9858,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -10029,7 +9898,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10072,7 +9940,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -10114,7 +9981,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
@@ -10155,7 +10021,6 @@ class Actor;
 class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
-
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10241,4621 +10106,62 @@ void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(EventBinding* bind
     }
 }
 
-// @f4 0x140f875b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ActionActivateDoneHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char ActionActivateDoneHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_ActionActivateDoneHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &ActionActivateDoneHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ActionActivateDoneHandler
-
-// @f4 0x140f87610  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AddRagdollHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AddRagdollHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AddRagdollHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AddRagdollHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AddRagdollHandler
-
-// @f4 0x140f87670  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AlertStateChangeHandler {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline void* Allocate(size_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-}
-
-class AlertStateChangeHandler
-{
-public:
-    AlertStateChangeHandler() : state(0) {}
-    virtual ~AlertStateChangeHandler();
-
-private:
-    uint32_t state;
-};
-
-AlertStateChangeHandler* BSTDerivedCreator_Create_AlertStateChangeHandler()
-{
-    void* memory = Allocate(sizeof(AlertStateChangeHandler));
-    return memory ? new (memory) AlertStateChangeHandler : 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AlertStateChangeHandler
-
-// @f4 0x140f876d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AllowRotationHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AllowRotationHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AllowRotationHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AllowRotationHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AllowRotationHandler
-
-// @f4 0x140f87730  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AnimatedCameraDeltaStartHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AnimatedCameraDeltaStartHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler
-
-// @f4 0x140f87790  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AnimatedCameraEndHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AnimatedCameraEndHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AnimatedCameraEndHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AnimatedCameraEndHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AnimatedCameraEndHandler
-
-// @f4 0x140f877f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AnimatedCameraStartHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AnimatedCameraStartHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AnimatedCameraStartHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AnimatedCameraStartHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AnimatedCameraStartHandler
-
-// @f4 0x140f87850  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AnimationDrivenHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AnimationDrivenHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AnimationDrivenHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AnimationDrivenHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AnimationDrivenHandler
-
-// @f4 0x140f878b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AnimationObjectDrawHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AnimationObjectDrawHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AnimationObjectDrawHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AnimationObjectDrawHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AnimationObjectDrawHandler
-
-// @f4 0x140f87910  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AnimationObjectLoadHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AnimationObjectLoadHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AnimationObjectLoadHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AnimationObjectLoadHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AnimationObjectLoadHandler
-
-// @f4 0x140f87970  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AnticipateAttackHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AnticipateAttackHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AnticipateAttackHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AnticipateAttackHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AnticipateAttackHandler
-
-// @f4 0x140f879d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ArrowAttachHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char ArrowAttachHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_ArrowAttachHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &ArrowAttachHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ArrowAttachHandler
-
-// @f4 0x140f87a30  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ArrowDetachHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char ArrowDetachHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_ArrowDetachHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &ArrowDetachHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ArrowDetachHandler
-
-// @f4 0x140f87a90  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttachReferenceHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AttachReferenceHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AttachReferenceHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AttachReferenceHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttachReferenceHandler
-
-// @f4 0x140f87af0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler0 {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AttackStateChangeHandler0_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AttackStateChangeHandler0()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AttackStateChangeHandler0_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler0
-
-// @f4 0x140f87b50  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler1 {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AttackStateChangeHandler1_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AttackStateChangeHandler1()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AttackStateChangeHandler1_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler1
-
-// @f4 0x140f87bb0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler2 {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-struct AttackStateChangeHandler2
-{
-    virtual ~AttackStateChangeHandler2();
-    uint32_t referenceCount;
-    AttackStateChangeHandler2() : referenceCount(0) {}
-};
-
-AttackStateChangeHandler2* BSTDerivedCreator_Create_AttackStateChangeHandler2()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(AttackStateChangeHandler2), 0, false);
-    return memory ? new (memory) AttackStateChangeHandler2 : 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler2
-
-// @f4 0x140f87c10  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler3 {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AttackStateChangeHandler3_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AttackStateChangeHandler3()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AttackStateChangeHandler3_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler3
-
-// @f4 0x140f87c70  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler4 {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AttackStateChangeHandler4_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AttackStateChangeHandler4()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AttackStateChangeHandler4_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler4
-
-// @f4 0x140f87cd0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AttackStateChangeHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AttackStateChangeHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AttackStateChangeHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler
-
-// @f4 0x140f87d30  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttackStopHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AttackStopHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AttackStopHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AttackStopHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttackStopHandler
-
-// @f4 0x140f87d90  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttackWinEndHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AttackWinEndHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AttackWinEndHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AttackWinEndHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttackWinEndHandler
-
-// @f4 0x140f87df0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AttackWinStartHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AttackWinStartHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AttackWinStartHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AttackWinStartHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AttackWinStartHandler
-
-// @f4 0x140f87e50  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AwakeSoundFadeHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AwakeSoundFadeHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AwakeSoundFadeHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AwakeSoundFadeHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AwakeSoundFadeHandler
-
-// @f4 0x140f87eb0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AwakeSoundPauseHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AwakeSoundPauseHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AwakeSoundPauseHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AwakeSoundPauseHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AwakeSoundPauseHandler
-
-// @f4 0x140f87f10  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AwakeSoundResumeHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char AwakeSoundResumeHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_AwakeSoundResumeHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &AwakeSoundResumeHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AwakeSoundResumeHandler
-
-// @f4 0x140f87f70  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_AwakeSoundStopHandler {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-// Allocates from the game heap, setting the heap up first if needed.
-inline void* GameHeapAllocate(size_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-}
-
-class Actor;
-class BSFixedString;
-
-// Animation-event handler interface with an intrusive reference count.
-template <class Owner, class Key>
-class IHandlerFunctor
-{
-public:
-    IHandlerFunctor() : refCount(0) {}
-    virtual ~IHandlerFunctor() {}
-    virtual bool Handle(Owner* owner, const Key& key) = 0;
-
-    uint32_t refCount;  // 0x08
-};
-
-// Handler that stops the awake sound.
-class AwakeSoundStopHandler : public IHandlerFunctor<Actor, BSFixedString>
-{
-public:
-    bool Handle(Actor* owner, const BSFixedString& key);
-
-    void* operator new(size_t size) { return GameHeapAllocate(size); }
-};
-
-// BSTDerivedCreator<AwakeSoundStopHandler, IHandlerFunctor<Actor, BSFixedString>>.
-class AwakeSoundStopHandlerCreator
-{
-public:
-    IHandlerFunctor<Actor, BSFixedString>* BSTDerivedCreator_Create_AwakeSoundStopHandler();
-};
-
-// Creates a new handler on the game heap.
-IHandlerFunctor<Actor, BSFixedString>* AwakeSoundStopHandlerCreator::BSTDerivedCreator_Create_AwakeSoundStopHandler()
-{
-    return new AwakeSoundStopHandler;
-}
-}   // namespace ns_BSTDerivedCreator_Create_AwakeSoundStopHandler
-
-// @f4 0x140f87fd0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_BedEnterHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char BedEnterHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_BedEnterHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &BedEnterHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_BedEnterHandler
-
-// @f4 0x140f88030  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_BedFurnitureExitHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char BedFurnitureExitHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_BedFurnitureExitHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &BedFurnitureExitHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_BedFurnitureExitHandler
-
-// @f4 0x140f88090  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_BowDrawnHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char BowDrawnHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_BowDrawnHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &BowDrawnHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_BowDrawnHandler
-
-// @f4 0x140f880f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_BowReleaseHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char BowReleaseHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_BowReleaseHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &BowReleaseHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_BowReleaseHandler
-
-// @f4 0x140f88150  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_BowZoomStartHandler {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline void* Allocate(size_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-}
-
-struct __declspec(novtable) CameraInputHandler
-{
-    virtual ~CameraInputHandler() throw();
-    uint32_t flags;
-
-    CameraInputHandler() throw() : flags(0) {}
-};
-
-class BowZoomStartHandler : public CameraInputHandler
-{
-public:
-    virtual ~BowZoomStartHandler() throw();
-};
-
-BowZoomStartHandler* BSTDerivedCreator_Create_BowZoomStartHandler()
-{
-    void* memory = Allocate(sizeof(BowZoomStartHandler));
-    return memory ? new (memory) BowZoomStartHandler : 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_BowZoomStartHandler
-
-// @f4 0x140f881b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_BowZoomStopHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char BowZoomStopHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_BowZoomStopHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &BowZoomStopHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_BowZoomStopHandler
-
-// @f4 0x140f88210  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CameraOverrideStartHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char CameraOverrideStartHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_CameraOverrideStartHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &CameraOverrideStartHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CameraOverrideStartHandler
-
-// @f4 0x140f88270  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CameraOverrideStopHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char CameraOverrideStopHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_CameraOverrideStopHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &CameraOverrideStopHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CameraOverrideStopHandler
-
-// @f4 0x140f882d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CameraShakeHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char CameraShakeHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_CameraShakeHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &CameraShakeHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CameraShakeHandler
-
-// @f4 0x140f88330  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ChairEnterHandler {
-struct MemoryPool;
-
-class ChairEnterHandler
-{
-public:
-    virtual void unknown000();
-    uint32_t count;
-
-    ChairEnterHandler() : count(0) {}
-};
-
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void* MemoryManager_Allocate(MemoryPool* pool, uint32_t size, uint32_t flags, uint32_t reserved);
-
-extern MemoryPool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-ChairEnterHandler* BSTDerivedCreator_Create_ChairEnterHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ChairEnterHandler), 0, 0);
-    if (memory != NULL)
-        return new (memory) ChairEnterHandler();
-    return NULL;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ChairEnterHandler
-
-// @f4 0x140f88390  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ChairFurnitureExitHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t ChairFurnitureExitHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_ChairFurnitureExitHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(0x10));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(obj + 1) = 0;
-        obj[0] = ChairFurnitureExitHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ChairFurnitureExitHandler
-
-// @f4 0x140f883f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CullFurnitureBoneHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t CullFurnitureBoneHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_CullFurnitureBoneHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = CullFurnitureBoneHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CullFurnitureBoneHandler
-
-// @f4 0x140f88450  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CullWeaponsHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t CullWeaponsHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_CullWeaponsHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = CullWeaponsHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CullWeaponsHandler
-
-// @f4 0x140f884b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_DeathEmoteHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t DeathEmoteHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_DeathEmoteHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = DeathEmoteHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_DeathEmoteHandler
-
-// @f4 0x140f88510  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_DeathStopHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t DeathStopHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_DeathStopHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = DeathStopHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_DeathStopHandler
-
-// @f4 0x140f88570  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_DesyncInteractionHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t DesyncInteractionHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_DesyncInteractionHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = DesyncInteractionHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_DesyncInteractionHandler
-
-// @f4 0x140f885d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_DisableCharacterBumperHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t DisableCharacterBumperHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_DisableCharacterBumperHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = DisableCharacterBumperHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_DisableCharacterBumperHandler
-
-// @f4 0x140f88630  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_DisableCharacterPitchHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t DisableCharacterPitchHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_DisableCharacterPitchHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = DisableCharacterPitchHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_DisableCharacterPitchHandler
-
-// @f4 0x140f88690  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_DisableCollisionHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t DisableCollisionHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_DisableCollisionHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = DisableCollisionHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_DisableCollisionHandler
-
-// @f4 0x140f886f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_DoNotInterruptAnimationHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t DoNotInterruptAnimationHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_DoNotInterruptAnimationHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = DoNotInterruptAnimationHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_DoNotInterruptAnimationHandler
-
-// @f4 0x140f88750  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_EjectShellCasingHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t EjectShellCasingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_EjectShellCasingHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = EjectShellCasingHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_EjectShellCasingHandler
-
-// @f4 0x140f887b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_EnableCharacterBumperHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t EnableCharacterBumperHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_EnableCharacterBumperHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = EnableCharacterBumperHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_EnableCharacterBumperHandler
-
-// @f4 0x140f88810  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_EnableCharacterPitchHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t EnableCharacterPitchHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_EnableCharacterPitchHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = EnableCharacterPitchHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_EnableCharacterPitchHandler
-
-// @f4 0x140f88870  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_EnableCollisionHandler {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-// Initialises the heap the first time it is used.
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-
-template <class Owner, class Event>
-class IHandlerFunctor;
-
-// Intrusive reference count.
-struct BSIntrusiveRefCounted {
-    BSIntrusiveRefCounted() : refCount(0) {}
-
-    uint32_t refCount;
-};
-
-// Animation-event handler that turns an actor's collision back on.  src: RTTI
-class EnableCollisionHandler : public BSIntrusiveRefCounted {
-public:
-    EnableCollisionHandler() {}
-
-    virtual ~EnableCollisionHandler();
-    virtual bool ExecuteHandler(Actor& actor, const BSFixedString& event);
-};
-
-// Factory entry creating one derived handler type.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator {
-    virtual ~BSTDerivedCreator();
-    virtual Derived* Create();
-};
-
-// Allocates a new handler from the engine heap.
-template <>
-EnableCollisionHandler* BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString> >::Create()  // src: RTTI
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(EnableCollisionHandler), 0, false);
-    return memory ? new (memory) EnableCollisionHandler() : 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_EnableCollisionHandler
-
-// @f4 0x140f888d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_EndSummonAnimationHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t EndSummonAnimationHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_EndSummonAnimationHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = EndSummonAnimationHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_EndSummonAnimationHandler
-
-// @f4 0x140f88930  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FaceEmotionalIdleHandler {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
-class Actor;
-class BSFixedString;
-
-// The interface of the handlers run for a target and a key; reference-counted.  src: RTTI
-template <class Target, class Key>
-class __declspec(novtable) IHandlerFunctor {
-public:
-    IHandlerFunctor() : refCount(0) {}
-
-    virtual void Unknown0() = 0;
-
-    void* operator new(size_t size) { return MemoryManager_Allocate(GetMemoryManager(), size, 0, false); }
-
-    uint32_t refCount;
-};
-
-// The handler for emotional facial idles.  src: RTTI
-class FaceEmotionalIdleHandler : public IHandlerFunctor<Actor, BSFixedString> {
-public:
-    virtual void Unknown0();
-};
-
-// Creates objects of one derived type for a factory.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator {
-    virtual void Unknown0();
-    virtual Base* Create();
-};
-
-// src: RTTI (virtual function 1 of the creator: builds a new object of the derived type)
-template <class Derived, class Base>
-Base* BSTDerivedCreator<Derived, Base>::Create()
-{
-    return new Derived;
-}
-
-template IHandlerFunctor<Actor, BSFixedString>*
-BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, BSFixedString> >::Create();
-}   // namespace ns_BSTDerivedCreator_Create_FaceEmotionalIdleHandler
-
-// @f4 0x140f88990  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightActionEndHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightActionEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightActionEndHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightActionEndHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightActionEndHandler
-
-// @f4 0x140f889f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightActionEntryEndHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightActionEntryEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightActionEntryEndHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightActionEntryEndHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightActionEntryEndHandler
-
-// @f4 0x140f88a50  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightActionGrabHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightActionGrabHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightActionGrabHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightActionGrabHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightActionGrabHandler
-
-// @f4 0x140f88ab0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightActionHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightActionHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightActionHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightActionHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightActionHandler
-
-// @f4 0x140f88b10  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightActionReleaseHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern char FlightActionReleaseHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
-
-// Allocated object: vtable + refcount (0x10 bytes).
-struct Handler {
-    void* vtbl;
-    int refcount;
-};
-
-Handler* BSTDerivedCreator_Create_FlightActionReleaseHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (p) {
-        p->refcount = 0;
-        p->vtbl = &FlightActionReleaseHandler_vftable;
-        return p;
-    }
-    return p;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightActionReleaseHandler
-
-// @f4 0x140f88b70  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightCrashLandStartHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightCrashLandStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightCrashLandStartHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightCrashLandStartHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightCrashLandStartHandler
-
-// @f4 0x140f88bd0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightCruisingHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightCruisingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightCruisingHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightCruisingHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightCruisingHandler
-
-// @f4 0x140f88c30  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightHoveringHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightHoveringHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightHoveringHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightHoveringHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightHoveringHandler
-
-// @f4 0x140f88c90  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightLandEndHandler {
-// BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Create  // src: PDB 1.10.155
-// Allocates a FlightLandEndHandler and sets its reference count and vtable.
-
-extern int MemoryManager_Instance_uiinitFence;     // MemoryManager init fence
-extern char MemoryManager_Instance_cbuffer[];  // MemoryManager instance buffer
-extern void* FlightLandEndHandler_vftable;   // FlightLandEndHandler vftable
-
-void MemoryManager_UpdateInitState(char* buffer, int* fence);  // src: PDB 1.10.155 -> MemoryManager::UpdateInitState
-void* MemoryManager_Allocate(char* buffer, unsigned int size, void* a3, bool a4);  // src: PDB 1.10.155 -> MemoryManager::Allocate
-
-struct Handler
-{
-    void* vftable;
-    int uiRefCount;
-};
-
-void* BSTDerivedCreator_Create_FlightLandEndHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    Handler* result = (Handler*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x10u, nullptr, false);
-    if (result != nullptr)
-    {
-        result->uiRefCount = 0;
-        result->vftable = &FlightLandEndHandler_vftable;
-        return result;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightLandEndHandler
-
-// @f4 0x140f88cf0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightLandHandler {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-class FlightLandHandler {
-public:
-    virtual ~FlightLandHandler();
-    FlightLandHandler() : referenceCount(0) {}
-
-private:
-    uint32_t referenceCount;
-};
-
-FlightLandHandler* BSTDerivedCreator_Create_FlightLandHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FlightLandHandler), 0, false);
-    if (storage)
-        return new (storage) FlightLandHandler;
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightLandHandler
-
-// @f4 0x140f88d50  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightLandingHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightLandingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightLandingHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightLandingHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightLandingHandler
-
-// @f4 0x140f88db0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightPerchingHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightPerchingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightPerchingHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightPerchingHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightPerchingHandler
-
-// @f4 0x140f88e10  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_FlightTakeOffHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t FlightTakeOffHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_FlightTakeOffHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = FlightTakeOffHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_FlightTakeOffHandler
-
-// @f4 0x140f88e70  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_GetUpEndHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t GetUpEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_GetUpEndHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = GetUpEndHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_GetUpEndHandler
-
-// @f4 0x140f88ed0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_GetUpStartHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t GetUpStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_GetUpStartHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = GetUpStartHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_GetUpStartHandler
-
-// @f4 0x140f88f30  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_GunDownStateChangeHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t GunDownStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_GunDownStateChangeHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = GunDownStateChangeHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_GunDownStateChangeHandler
-
-// @f4 0x140f88f90  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_HeadTrackingOffHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t HeadTrackingOffHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_HeadTrackingOffHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = HeadTrackingOffHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_HeadTrackingOffHandler
-
-// @f4 0x140f88ff0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_HeadTrackingOnHandler {
-// BSTDerivedCreator_Create_HeadTrackingOnHandler: virtual function slot 1 of ?$BSTDerivedCreator@VHeadTrackingOnHandler@@V?$IHandlerFunctor@VActor@@VBSFixedString@@.
-// Lazily initialises the shared heap, allocates an object, and stamps the HeadTrackingOnHandler vftable.
-// src: RTTI (??_7HeadTrackingOnHandler@@6B@ vftable reference)
-extern int32_t MemoryManager_Instance_uiinitFence;                 // global allocator initialisation state
-extern uint8_t MemoryManager_Instance_cbuffer;                 // global allocator storage
-extern void MemoryManager_UpdateInitState(void* a1, void* a2);
-extern void* MemoryManager_Allocate(void* allocator, size_t size, uint32_t a3, uint32_t a4);
-extern void* HeadTrackingOnHandler_vftable;                   // ??_7HeadTrackingOnHandler@@6B@
-
-// The handler is a 16-byte object: vtable pointer at +0x00, one dword at +0x08.
-struct HeadTrackingOnHandler {
-    void* vtable;                             // +0x00
-    uint32_t uiRefCount;                         // +0x08
-};
-
-void* BSTDerivedCreator_Create_HeadTrackingOnHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* object = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-    if (object) {
-        HeadTrackingOnHandler* p = (HeadTrackingOnHandler*)object;
-        p->vtable = &HeadTrackingOnHandler_vftable;
-        p->uiRefCount = 0;
-        return object;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_HeadTrackingOnHandler
-
-// @f4 0x140f89050  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOffHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t HeadTrackingRotationOffHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_HeadTrackingRotationOffHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = HeadTrackingRotationOffHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOffHandler
-
-// @f4 0x140f890b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOnHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t HeadTrackingRotationOnHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_HeadTrackingRotationOnHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = HeadTrackingRotationOnHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOnHandler
-
-// @f4 0x140f89110  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_HitFrameHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t HitFrameHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_HitFrameHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = HitFrameHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_HitFrameHandler
-
-// @f4 0x140f89170  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_HolotapeLoadedHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t HolotapeLoadedHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_HolotapeLoadedHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = HolotapeLoadedHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_HolotapeLoadedHandler
-
-// @f4 0x140f891d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_IdleDialogueEnterHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t IdleDialogueEnterHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_IdleDialogueEnterHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = IdleDialogueEnterHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_IdleDialogueEnterHandler
-
-// @f4 0x140f89230  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_IdleDialogueExitHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t IdleDialogueExitHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_IdleDialogueExitHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = IdleDialogueExitHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_IdleDialogueExitHandler
-
-// @f4 0x140f89290  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_IdleFlavorHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t IdleFlavorHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_IdleFlavorHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = IdleFlavorHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_IdleFlavorHandler
-
-// @f4 0x140f892f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_InterruptCastHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t InterruptCastHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_InterruptCastHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = InterruptCastHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_InterruptCastHandler
-
-// @f4 0x140f89350  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_JumpAnimEventHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t JumpAnimEventHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_JumpAnimEventHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = JumpAnimEventHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_JumpAnimEventHandler
-
-// @f4 0x140f893b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_KillActorHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t KillActorHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_KillActorHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = KillActorHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_KillActorHandler
-
-// @f4 0x140f89410  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_KillMoveEndHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t KillMoveEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_KillMoveEndHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = KillMoveEndHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_KillMoveEndHandler
-
-// @f4 0x140f89470  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_KillMoveStartHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t KillMoveStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_KillMoveStartHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = KillMoveStartHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_KillMoveStartHandler
-
-// @f4 0x140f894d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_KnockdownHandler {
-// vtable of KnockdownHandler (src: RTTI)
-extern const void* const KnockdownHandler_vftable[];
-
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-// IHandlerFunctor<Actor, BSFixedString> subclass for knockdown animation events.
-struct KnockdownHandler {
-    const void* const* vtable; // 00
-    uint32_t refCount;         // 08
-};
-
-// src: RTTI BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString>> (creates one handler)
-KnockdownHandler* CreateKnockdownHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    KnockdownHandler* handler =
-        static_cast<KnockdownHandler*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(KnockdownHandler), 0, false));
-    if (handler) {
-        handler->refCount = 0;
-        handler->vtable = KnockdownHandler_vftable;
-        return handler;
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_KnockdownHandler
-
-// @f4 0x140f89530  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_KnockdownTargetHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t KnockdownTargetHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_KnockdownTargetHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = KnockdownTargetHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_KnockdownTargetHandler
-
-// @f4 0x140f89590  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_LeftHandSpellCastHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t LeftHandSpellCastHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_LeftHandSpellCastHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = LeftHandSpellCastHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_LeftHandSpellCastHandler
-
-// @f4 0x140f895f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_LeftHandSpellFireHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t LeftHandSpellFireHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_LeftHandSpellFireHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = LeftHandSpellFireHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_LeftHandSpellFireHandler
-
-// @f4 0x140f89650  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_LoopingActivateHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t LoopingActivateHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_LoopingActivateHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = LoopingActivateHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_LoopingActivateHandler
-
-// @f4 0x140f896b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_MotionDrivenHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MotionDrivenHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_MotionDrivenHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = MotionDrivenHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_MotionDrivenHandler
-
-// @f4 0x140f89710  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_MountDismountEndHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MountDismountEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_MountDismountEndHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = MountDismountEndHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_MountDismountEndHandler
-
-// @f4 0x140f89770  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_NPCAttachHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t NPCAttachHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_NPCAttachHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = NPCAttachHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_NPCAttachHandler
-
-// @f4 0x140f897d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_NPCDetachHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t NPCDetachHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_NPCDetachHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = NPCDetachHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_NPCDetachHandler
-
-// @f4 0x140f89830  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PairedAttackDialogueHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PairedAttackDialogueHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PairedAttackDialogueHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PairedAttackDialogueHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PairedAttackDialogueHandler
-
-// @f4 0x140f89890  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PairedStopHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PairedStopHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PairedStopHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PairedStopHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PairedStopHandler
-
-// @f4 0x140f898f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PerformActivationHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PerformActivationHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PerformActivationHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PerformActivationHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PerformActivationHandler
-
-// @f4 0x140f89950  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PickNewIdleHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PickNewIdleHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PickNewIdleHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PickNewIdleHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PickNewIdleHandler
-
-// @f4 0x140f899b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PipboyBootSequenceHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PipboyBootSequenceHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PipboyBootSequenceHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PipboyBootSequenceHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PipboyBootSequenceHandler
-
-// @f4 0x140f89a10  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PitchOverrideEndHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PitchOverrideEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PitchOverrideEndHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PitchOverrideEndHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PitchOverrideEndHandler
-
-// @f4 0x140f89a70  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PitchOverrideStartHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PitchOverrideStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PitchOverrideStartHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PitchOverrideStartHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PitchOverrideStartHandler
-
-// @f4 0x140f89ad0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PlayerBedEnterHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PlayerBedEnterHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PlayerBedEnterHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PlayerBedEnterHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PlayerBedEnterHandler
-
-// @f4 0x140f89b30  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PlayerChairEnterHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PlayerChairEnterHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PlayerChairEnterHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PlayerChairEnterHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PlayerChairEnterHandler
-
-// @f4 0x140f89b90  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PlayerFastEquipSoundHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PlayerFastEquipSoundHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PlayerFastEquipSoundHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PlayerFastEquipSoundHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PlayerFastEquipSoundHandler
-
-// @f4 0x140f89bf0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PlayerFurnitureExitHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PlayerFurnitureExitHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PlayerFurnitureExitHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PlayerFurnitureExitHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PlayerFurnitureExitHandler
-
-// @f4 0x140f89c50  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PlayerSightedStateChangeHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PlayerSightedStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PlayerSightedStateChangeHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PlayerSightedStateChangeHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PlayerSightedStateChangeHandler
-
-// @f4 0x140f89cb0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_PlayerSneakStateChangeHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PlayerSneakStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PlayerSneakStateChangeHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PlayerSneakStateChangeHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_PlayerSneakStateChangeHandler
-
-// @f4 0x140f89d10  bssystem/bstcreatefactory.h:110
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t PlayerTerminalEnterHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_PlayerTerminalEnterHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = PlayerTerminalEnterHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-
-// @f4 0x140f89d70  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_RagdollAndGetUpHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t RagdollAndGetUpHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_RagdollAndGetUpHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = RagdollAndGetUpHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_RagdollAndGetUpHandler
-
-// @f4 0x140f89dd0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_RagdollStartHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t RagdollStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_RagdollStartHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = RagdollStartHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_RagdollStartHandler
-
-// @f4 0x140f89e30  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ReadyStateChangeHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t ReadyStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_ReadyStateChangeHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = ReadyStateChangeHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ReadyStateChangeHandler
-
-// @f4 0x140f89e90  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_RecoilStopHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t RecoilStopHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_RecoilStopHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = RecoilStopHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_RecoilStopHandler
-
-// @f4 0x140f89ef0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ReevaluateGraphStateHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t ReevaluateGraphStateHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_ReevaluateGraphStateHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = ReevaluateGraphStateHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ReevaluateGraphStateHandler
-
-// @f4 0x140f89f50  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_RelaxedStateChangeHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t RelaxedStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_RelaxedStateChangeHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = RelaxedStateChangeHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_RelaxedStateChangeHandler
-
-// @f4 0x140f89fb0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ReloadCompleteHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t ReloadCompleteHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_ReloadCompleteHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = ReloadCompleteHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ReloadCompleteHandler
-
-// @f4 0x140f8a010  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ReloadStateChangeHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t ReloadStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_ReloadStateChangeHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = ReloadStateChangeHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ReloadStateChangeHandler
-
-// @f4 0x140f8a070  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_RemoveRagdollHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t RemoveRagdollHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_RemoveRagdollHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = RemoveRagdollHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_RemoveRagdollHandler
-
-// @f4 0x140f8a0d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_RightHandSpellCastHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t RightHandSpellCastHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_RightHandSpellCastHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = RightHandSpellCastHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_RightHandSpellCastHandler
-
-// @f4 0x140f8a130  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_RightHandSpellFireHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t RightHandSpellFireHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_RightHandSpellFireHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = RightHandSpellFireHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_RightHandSpellFireHandler
-
-// @f4 0x140f8a190  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_SandManKillHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t SandManKillHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_SandManKillHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = SandManKillHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_SandManKillHandler
-
-// @f4 0x140f8a1f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_SightedStateChangeHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t SightedStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_SightedStateChangeHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = SightedStateChangeHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_SightedStateChangeHandler
-
-// @f4 0x140f8a250  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_SneakStateChangeHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t SneakStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_SneakStateChangeHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = SneakStateChangeHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_SneakStateChangeHandler
-
-// @f4 0x140f8a2b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_StaggeredStopHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t StaggeredStopHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_StaggeredStopHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = StaggeredStopHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_StaggeredStopHandler
-
-// @f4 0x140f8a310  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_StartFloatingHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t StartFloatingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_StartFloatingHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = StartFloatingHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_StartFloatingHandler
-
-// @f4 0x140f8a370  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_StartPCapVoiceHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t StartPCapVoiceHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_StartPCapVoiceHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = StartPCapVoiceHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_StartPCapVoiceHandler
-
-// @f4 0x140f8a3d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_StopFloatingHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t StopFloatingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_StopFloatingHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = StopFloatingHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_StopFloatingHandler
-
-// @f4 0x140f8a430  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_StopMountCameraHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t StopMountCameraHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_StopMountCameraHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = StopMountCameraHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_StopMountCameraHandler
-
-// @f4 0x140f8a490  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_SyncDeferDeathHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t SyncDeferDeathHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_SyncDeferDeathHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = SyncDeferDeathHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_SyncDeferDeathHandler
-
-// @f4 0x140f8a4f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_SyncEarlyExitHandler {
-// BSTDerivedCreator<SyncEarlyExitHandler,IHandlerFunctor<Actor,BSFixedString>>::Create  // src: PDB 1.10.155
-// Allocates a SyncEarlyExitHandler and sets its reference count and vtable.
-
-extern int MemoryManager_Instance_uiinitFence;     // MemoryManager init fence
-extern char MemoryManager_Instance_cbuffer[];  // MemoryManager instance buffer
-extern void* SyncEarlyExitHandler_vftable;   // SyncEarlyExitHandler vftable
-
-void MemoryManager_UpdateInitState(char* buffer, int* fence);  // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void* MemoryManager_Allocate(char* buffer, unsigned int size, void* a3, bool a4);  // MemoryManager::Allocate  // src: PDB 1.10.155
-
-struct Handler
-{
-    void* vftable;
-    int uiRefCount;
-};
-
-void* BSTDerivedCreator_Create_SyncEarlyExitHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    Handler* result = (Handler*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x10u, nullptr, false);
-    if (result != nullptr)
-    {
-        result->uiRefCount = 0;
-        result->vftable = &SyncEarlyExitHandler_vftable;
-        return result;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_SyncEarlyExitHandler
-
-// @f4 0x140f8a550  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_UncullBoneHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t UncullBoneHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_UncullBoneHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = UncullBoneHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_UncullBoneHandler
-
-// @f4 0x140f8a5b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_UncullFurnitureBoneHandler {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-class UncullFurnitureBoneHandler {
-public:
-    virtual ~UncullFurnitureBoneHandler();
-    UncullFurnitureBoneHandler() : referenceCount(0) {}
-
-private:
-    uint32_t referenceCount;
-};
-
-UncullFurnitureBoneHandler* BSTDerivedCreator_Create_UncullFurnitureBoneHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(UncullFurnitureBoneHandler), 0, false);
-    if (storage)
-        return new (storage) UncullFurnitureBoneHandler;
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_UncullFurnitureBoneHandler
-
-// @f4 0x140f8a610  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_UncullWeaponsHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t UncullWeaponsHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_UncullWeaponsHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = UncullWeaponsHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_UncullWeaponsHandler
-
-// @f4 0x140f8a670  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_UpdateSightedHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t UpdateSightedHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_UpdateSightedHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = UpdateSightedHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_UpdateSightedHandler
-
-// @f4 0x140f8a6d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_UseStealthBoyHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t UseStealthBoyHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_UseStealthBoyHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = UseStealthBoyHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_UseStealthBoyHandler
-
-// @f4 0x140f8a730  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_UseStimpakHandler {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern const void* UseStimpakHandler_vftable[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-struct UseStimpakHandler
-{
-    const void* vtable;
-    uint32_t state;
-
-    UseStimpakHandler()
-    {
-        state = 0;
-        vtable = UseStimpakHandler_vftable;
-    }
-};
-
-UseStimpakHandler* BSTDerivedCreator_Create_UseStimpakHandler()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(UseStimpakHandler), 0, false);
-    return new (storage) UseStimpakHandler;
-}
-}   // namespace ns_BSTDerivedCreator_Create_UseStimpakHandler
-
-// @f4 0x140f8a790  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_VoiceSpellCastHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t VoiceSpellCastHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_VoiceSpellCastHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = VoiceSpellCastHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_VoiceSpellCastHandler
-
-// @f4 0x140f8a7f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_VoiceSpellFireHandler {
-// A voice-spell handler created through the type's factory.  src: RTTI (class key)
-class VoiceSpellFireHandler {
-public:
-    VoiceSpellFireHandler();
-    virtual void destroy();
-
-    uint32_t flags;   // 0x08
-};
-
-inline VoiceSpellFireHandler::VoiceSpellFireHandler() : flags(0) {}
-
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* heap, const void* level);
-void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, uint32_t flags);
-
-// Allocates a block from the engine heap (the debug check reports an unexpected heap state first).  src: reasoned name
-inline void* AllocBlock(uint32_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-// Factory entry for the voice-spell fire handler.  src: RTTI (??_7VoiceSpellFireHandler@@6B@)
-VoiceSpellFireHandler* createFireHandler()
-{
-    VoiceSpellFireHandler* handler = (VoiceSpellFireHandler*)AllocBlock(sizeof(VoiceSpellFireHandler));
-    if (handler) {
-        ::new (handler) VoiceSpellFireHandler();
-        return handler;
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_VoiceSpellFireHandler
-
-// @f4 0x140f8a850  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_WeaponAttachHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t WeaponAttachHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_WeaponAttachHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = WeaponAttachHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_WeaponAttachHandler
-
-// @f4 0x140f8a8b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_WeaponBeginDrawHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t WeaponBeginDrawHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_WeaponBeginDrawHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = WeaponBeginDrawHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_WeaponBeginDrawHandler
-
-// @f4 0x140f8a910  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_WeaponBeginSheatheHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t WeaponBeginSheatheHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_WeaponBeginSheatheHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = WeaponBeginSheatheHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_WeaponBeginSheatheHandler
-
-// @f4 0x140f8a970  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_WeaponDetachHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t WeaponDetachHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_WeaponDetachHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = WeaponDetachHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_WeaponDetachHandler
-
-// @f4 0x140f8a9d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_WeaponDrawHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t WeaponDrawHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_WeaponDrawHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = WeaponDrawHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_WeaponDrawHandler
-
-// @f4 0x140f8aa30  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_WeaponFireHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t WeaponFireHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_WeaponFireHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = WeaponFireHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_WeaponFireHandler
-
-// @f4 0x140f8aa90  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_WeaponSheatheHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t WeaponSheatheHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_WeaponSheatheHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = WeaponSheatheHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_WeaponSheatheHandler
-
-// @f4 0x140f8aaf0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_WeaponSwingHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t WeaponSwingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_WeaponSwingHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = WeaponSwingHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_WeaponSwingHandler
-
-// @f4 0x140f8ab50  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_ZeroPitchHandler {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t ZeroPitchHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
-}
-
-static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
-}
-
-void* BSTDerivedCreator_Create_ZeroPitchHandler(void) {
-    void** obj = static_cast<void**>(HeapAlloc(16));
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 0;
-        obj[0] = ZeroPitchHandler_vftable;
-        return obj;
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_Create_ZeroPitchHandler
-
 // @f4 0x140f8abb0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ActionActivateDoneHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ActionActivateDoneHandler;
-
 class Actor;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ActionActivateDoneHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ActionActivateDoneHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ActionActivateDoneHandler
+template void BSTDerivedCreator<ActionActivateDoneHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8abd0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AddRagdollHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AddRagdollHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AddRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AddRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AddRagdollHandler
+class Actor;
+template void BSTDerivedCreator<AddRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8abf0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AlertStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AlertStateChangeHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AlertStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AlertStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AlertStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<AlertStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ac10  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AllowRotationHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AllowRotationHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AllowRotationHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AllowRotationHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AllowRotationHandler
+class Actor;
+template void BSTDerivedCreator<AllowRotationHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ac30  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraDeltaStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AnimatedCameraDeltaStartHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AnimatedCameraDeltaStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AnimatedCameraDeltaStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraDeltaStartHandler
+class Actor;
+template void BSTDerivedCreator<AnimatedCameraDeltaStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ac50  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AnimatedCameraEndHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AnimatedCameraEndHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AnimatedCameraEndHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraEndHandler
+class Actor;
+template void BSTDerivedCreator<AnimatedCameraEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ac70  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AnimatedCameraStartHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AnimatedCameraStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AnimatedCameraStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraStartHandler
+class Actor;
+template void BSTDerivedCreator<AnimatedCameraStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ac90  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AnimationDrivenHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AnimationDrivenHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AnimationDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AnimationDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationDrivenHandler
+class Actor;
+template void BSTDerivedCreator<AnimationDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8acb0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AnimationObjectDrawHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AnimationObjectDrawHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AnimationObjectDrawHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AnimationObjectDrawHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationObjectDrawHandler
+class Actor;
+template void BSTDerivedCreator<AnimationObjectDrawHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8acd0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AnimationObjectLoadHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AnimationObjectLoadHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AnimationObjectLoadHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AnimationObjectLoadHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AnimationObjectLoadHandler
+class Actor;
+template void BSTDerivedCreator<AnimationObjectLoadHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8acf0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AnticipateAttackHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AnticipateAttackHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AnticipateAttackHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AnticipateAttackHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AnticipateAttackHandler
+class Actor;
+template void BSTDerivedCreator<AnticipateAttackHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ad10  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ArrowAttachHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class ArrowAttachHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ArrowAttachHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ArrowAttachHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ArrowAttachHandler
+class Actor;
+template void BSTDerivedCreator<ArrowAttachHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;

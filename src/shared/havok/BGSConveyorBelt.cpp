@@ -1,4 +1,8 @@
 // Functions of shared/havok/BGSConveyorBelt in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <typeinfo>
 #include "BSTArray.h"
@@ -36,6 +40,7 @@
 #include "enums/BSVisit.h"
 #include "enums/BGSConveyorBelt.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x140056dc0  shared/havok/BGSConveyorBelt.cpp:427
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
@@ -1624,23 +1629,9 @@ InitActionI* InitActionI::InitActionI_scalar_deleting_dtor(unsigned int a_flags)
 
 // @f4 0x140058bd0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("InitActionI_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy {
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef InitActionI_DESTRUCTOR_DECLARED
-#define InitActionI_DESTRUCTOR_DECLARED
-class InitActionI {
-public:
-    virtual ~InitActionI();
-};
-#endif
-
-void BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy(void*, InitActionI* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy
 #pragma pop_macro("InitActionI_DESTRUCTOR_DECLARED")
+namespace BGSConveyorBelt { class ConveyorBelt; }
+template void BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>::Destroy(const InitActionI*) const;
 
 // @f4 0x140058bf0  gamebryo/corelibs/nimain/NiAVObject.inl:448
 namespace ns_NiAVObject_GetCollisionObject {

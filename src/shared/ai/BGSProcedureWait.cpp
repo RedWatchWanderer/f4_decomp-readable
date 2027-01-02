@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureWait in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -7,7 +11,6 @@
 #include <stdint.h>
 #include <new>
 #include "shared/BGSNamedPackageData.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/Collector.h"
 #include "shared/IPackageData.h"
 #include "shared/IProcedure.h"
@@ -29,6 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x140713f50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureWait_lambda_3917b636_operator_call {
@@ -194,6 +198,7 @@ void BGSProcedureWait::Process(BGSProcessContext& arContext) const
 
 // @f4 0x140714120  shared/ai/BGSProcedureWait.cpp:52
 namespace ns_BGSProcedureWait_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureWait; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -1021,18 +1026,8 @@ void* BGSProcedureWait::BGSProcedureWait_scalar_deleting_dtor(unsigned int flags
 }   // namespace ns_BGSProcedureWait_scalar_deleting_dtor
 
 // @f4 0x140714b40  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureWait_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureWait;
+template void BSTDerivedCreator<BGSProcedureWait, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x140714b60  shared/ai/BGSProcedureWait.h:54
 namespace ns_BGSProcedureWait_GetMentalOnly {

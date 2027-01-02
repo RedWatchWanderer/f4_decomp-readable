@@ -1,4 +1,8 @@
 // Functions of bsanimation/BShkbHkxDB in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string>
@@ -45,6 +49,7 @@
 #include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
 #include "layout/BShkbHkxDB_ProjectDBData.h"
 #include "BSTScatterTable.h"
+#include "BSTCreateFactory.h"
 
 namespace BSResource { struct ID; }
 
@@ -4822,31 +4827,15 @@ void BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>::Destroy(BSFi
 
 // @f4 0x1414ac1f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
-#define BSAnimationDBData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
+namespace BShkbHkxDB { class ProjectDBData; }
+template void BSTDerivedCreator<BShkbHkxDB::ProjectDBData, BSAnimationDBData>::Destroy(const BSAnimationDBData*) const;
 
 // @f4 0x1414ac210  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
-#define BSAnimationDBData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
+namespace BShkbHkxDB { class hkxDBData; }
+template void BSTDerivedCreator<BShkbHkxDB::hkxDBData, BSAnimationDBData>::Destroy(const BSAnimationDBData*) const;
 
 // @f4 0x1414ac230  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSResource {

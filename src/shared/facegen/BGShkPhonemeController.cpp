@@ -141,7 +141,6 @@ public:
 
 extern const NiRTTI BSFaceGenNiNode_ms_RTTI;   // BSFaceGenNiNode::ms_RTTI
 
-
 class NiObject : public NiRefObject  // src: CommonLibF4
 {
 public:
@@ -409,49 +408,10 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BS
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController
 
-// @f4 0x140666db0  bssystem/bstcreatefactory.h:124
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGShkPhonemeController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
 extern const void* const AutoRegisterFactory_vftable_BGShkPhonemeController;
-// vtable of AutoRegisterCreator<BGShkPhonemeController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
-extern const void* const AutoRegisterCreator_vftable_BGShkPhonemeController;
-
 class BSFixedString;
-
 void* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGShkPhonemeController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the BShkNonTransformController
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGShkPhonemeController(const void** creator, const BSFixedString& key)
-{
-    *creator = &AutoRegisterFactory_vftable_BGShkPhonemeController;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BShkNonTransformController()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_BGShkPhonemeController;
-    return creator;
-}
-
-// @f4 0x140666e00  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGShkPhonemeController {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGShkPhonemeController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
-extern const void* const AutoRegisterFactory_vftable_BGShkPhonemeController;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_BShkNonTransformController();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGShkPhonemeController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
-// (constructor): registers the creator under its key with the BShkNonTransformController factory manager.
-const void** AutoRegisterFactory_BGShkPhonemeController(const void** creator, const BSFixedString& aIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGShkPhonemeController;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BShkNonTransformController()) + 8, aIdentifier, &self);
-    return creator;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGShkPhonemeController
 
 // @f4 0x140666f00  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
@@ -990,20 +950,6 @@ BShkNonTransformController* BSTDerivedCreator_Create_BGShkPhonemeController()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGShkPhonemeController
 
-// @f4 0x1406676e0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BShkNonTransformController_DESTRUCTOR_DECLARED
-#define BShkNonTransformController_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BGShkPhonemeController(void*, BShkNonTransformController* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
-
 // @f4 0x140667700  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_BShkNonTransformController {
 void BSFixedString_dtor(void*);
@@ -1153,7 +1099,6 @@ void* BGShkPhonemeController_QFaceGenNiNodeTarget(BGShkPhonemeController* self) 
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BShkNonTransformController;
 
@@ -1176,7 +1121,6 @@ public:
     Entry staticEntries[(N<=8?8:N<=16?16:N<=32?32:N<=64?64:N<=128?128:N<=256?256:N<=512?512:1024)];             // 20
     Entry* pEntries;                    // 620 (N = 64)
 };
-
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<BShkNonTransformController>, 32, BSTSingletonImplicit> FactoryInstance;
 

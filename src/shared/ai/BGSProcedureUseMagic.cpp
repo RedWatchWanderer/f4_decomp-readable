@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureUseMagic in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -12,7 +16,6 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/Form.h"
 #include "shared/IPackageData.h"
 #include "shared/IProcedure.h"
@@ -28,11 +31,9 @@
 #include "BSTEventSink.h"
 #include "shared/IAIWorldLocation.h"
 #include "BSPointerHandle.h"
-#include "shared/BSPathingRequest.h"
 #include "BSTArray_inst.h"
 #include "shared/BGSPackageDataList.h"
 #include "shared/IBSTCreator.h"
-#include "shared/BSPathingStreamRead.h"
 #include "AITimeStamp.h"
 #include "fields/BGSProcedureUseMagicExecState.h"
 #include "types/CustomActorPackageData.h"
@@ -47,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x14070b820  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -356,6 +358,7 @@ extern "C" void BGSProcedureUseMagic_Process(void* self, layout::BGSProcessConte
 
 // @f4 0x14070bb60  shared/ai/BGSProcedureUseMagic.cpp:143
 namespace ns_BGSProcedureUseMagic_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureUseMagic; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -903,6 +906,13 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
 
 // @f4 0x14070d0f0  shared/ai/BGSProcedureUseMagic.cpp:1063
 namespace ns_BGSProcedureUseMagicExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
@@ -1177,6 +1187,33 @@ void BGSProcedureUseMagicExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x14070d3e0  shared/ai/BGSProcedureUseMagic.cpp:1103
 namespace ns_BGSProcedureUseMagicExecState_LoadGame {
+class BSFixedString;
+class BSPathingStreamRead {
+public:
+    virtual bool DoRead(bool &);
+    virtual bool DoRead(char &);
+    virtual bool DoRead(unsigned char &);
+    virtual bool DoRead(short &);
+    virtual bool DoRead(unsigned short &);
+    virtual bool DoRead(int &);
+    virtual bool DoRead(unsigned int &);
+    virtual bool DoRead(__int64 &);
+    virtual bool DoRead(unsigned __int64 &);
+    virtual bool DoRead(float &);
+    virtual bool DoRead(BSFixedString &);
+    virtual bool DoReadNumericID(unsigned int &);
+    virtual bool DoReadNumericID(unsigned int &, bool &);
+    virtual bool DoReadPathingRequest(void *);
+    virtual bool DoReadPathingSolution(void *);
+    virtual bool DoReadPlayIdleResult(void *);
+    virtual ~BSPathingStreamRead();
+    virtual unsigned int GetType() const;
+    virtual unsigned int GetStaticDataVersionNumber() const;
+    virtual unsigned int GetDynamicDataVersionNumber() const;
+public:
+    bool ReadNumericID(unsigned int &, bool &);
+    bool ReadNumericID(unsigned int &);
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -2656,18 +2693,8 @@ void* BGSProcedureUseMagicExecState_scalar_deleting_dtor(BGSProcedureUseMagicExe
 }   // namespace ns_BGSProcedureUseMagicExecState_scalar_deleting_dtor
 
 // @f4 0x14070eb80  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureUseMagic;
+template void BSTDerivedCreator<BGSProcedureUseMagic, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x14070eba0  game/ai/Actor.h:2183
 namespace ns_Actor_GetMagicCaster_BGSEquipSlot {

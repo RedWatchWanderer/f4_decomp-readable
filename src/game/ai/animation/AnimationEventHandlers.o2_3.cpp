@@ -1,4 +1,10 @@
 // Functions of game/ai/animation/AnimationEventHandlers in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <new>
@@ -12,4360 +18,686 @@
 #include "enums/GUN_STATE.h"
 #include "types/TESBoundObject.h"
 #include "layout/PipboyManager.h"
+#include "BSFixedString.h"
+#include "IHandlerFunctor.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x140f8ad30  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ArrowDetachHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class ArrowDetachHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ArrowDetachHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ArrowDetachHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ArrowDetachHandler
+class Actor;
+template void BSTDerivedCreator<ArrowDetachHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ad50  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttachReferenceHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttachReferenceHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttachReferenceHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttachReferenceHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttachReferenceHandler
+class Actor;
+template void BSTDerivedCreator<AttachReferenceHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ad70  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttackStateChangeHandler0;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttackStateChangeHandler0, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttackStateChangeHandler0, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler0
+class Actor;
+template void BSTDerivedCreator<AttackStateChangeHandler0, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ad90  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler1 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttackStateChangeHandler1;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttackStateChangeHandler1, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttackStateChangeHandler1, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler1
+class Actor;
+template void BSTDerivedCreator<AttackStateChangeHandler1, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8adb0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler2 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttackStateChangeHandler2;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttackStateChangeHandler2, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttackStateChangeHandler2, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler2
+class Actor;
+template void BSTDerivedCreator<AttackStateChangeHandler2, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8add0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler3 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttackStateChangeHandler3;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttackStateChangeHandler3, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttackStateChangeHandler3, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler3
+class Actor;
+template void BSTDerivedCreator<AttackStateChangeHandler3, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8adf0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler4 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttackStateChangeHandler4;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttackStateChangeHandler4, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttackStateChangeHandler4, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler4
+class Actor;
+template void BSTDerivedCreator<AttackStateChangeHandler4, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ae10  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttackStateChangeHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttackStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttackStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttackStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<AttackStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ae30  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttackStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttackStopHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttackStopHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttackStopHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttackStopHandler
+class Actor;
+template void BSTDerivedCreator<AttackStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ae50  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttackWinEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttackWinEndHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttackWinEndHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttackWinEndHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttackWinEndHandler
+class Actor;
+template void BSTDerivedCreator<AttackWinEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ae70  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AttackWinStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AttackWinStartHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AttackWinStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AttackWinStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AttackWinStartHandler
+class Actor;
+template void BSTDerivedCreator<AttackWinStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ae90  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AwakeSoundFadeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AwakeSoundFadeHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AwakeSoundFadeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AwakeSoundFadeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AwakeSoundFadeHandler
+class Actor;
+template void BSTDerivedCreator<AwakeSoundFadeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8aeb0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AwakeSoundPauseHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AwakeSoundPauseHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AwakeSoundPauseHandler
+class Actor;
+template void BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8aed0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AwakeSoundResumeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AwakeSoundResumeHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AwakeSoundResumeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AwakeSoundResumeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AwakeSoundResumeHandler
+class Actor;
+template void BSTDerivedCreator<AwakeSoundResumeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8aef0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_AwakeSoundStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
 class AwakeSoundStopHandler;
-
-class BSFixedString;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<AwakeSoundStopHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<AwakeSoundStopHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_AwakeSoundStopHandler
+class Actor;
+template void BSTDerivedCreator<AwakeSoundStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af10  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_BedEnterHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class BedEnterHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<BedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<BedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_BedEnterHandler
+class Actor;
+template void BSTDerivedCreator<BedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af30  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_BedFurnitureExitHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class BedFurnitureExitHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<BedFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<BedFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_BedFurnitureExitHandler
+class Actor;
+template void BSTDerivedCreator<BedFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af50  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_BowDrawnHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class BowDrawnHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<BowDrawnHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<BowDrawnHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_BowDrawnHandler
+class Actor;
+template void BSTDerivedCreator<BowDrawnHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af70  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_BowReleaseHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class BowReleaseHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<BowReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<BowReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_BowReleaseHandler
+class Actor;
+template void BSTDerivedCreator<BowReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af90  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_BowZoomStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class BowZoomStartHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<BowZoomStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<BowZoomStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_BowZoomStartHandler
+class Actor;
+template void BSTDerivedCreator<BowZoomStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8afb0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_BowZoomStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class BowZoomStopHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<BowZoomStopHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<BowZoomStopHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_BowZoomStopHandler
+class Actor;
+template void BSTDerivedCreator<BowZoomStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8afd0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_CameraOverrideStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class CameraOverrideStartHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CameraOverrideStartHandler
+class Actor;
+template void BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8aff0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_CameraOverrideStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class CameraOverrideStopHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<CameraOverrideStopHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CameraOverrideStopHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CameraOverrideStopHandler
+class Actor;
+template void BSTDerivedCreator<CameraOverrideStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b010  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_CameraShakeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class CameraShakeHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<CameraShakeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CameraShakeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CameraShakeHandler
+class Actor;
+template void BSTDerivedCreator<CameraShakeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b030  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ChairEnterHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class ChairEnterHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ChairEnterHandler
+class Actor;
+template void BSTDerivedCreator<ChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b050  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ChairFurnitureExitHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class ChairFurnitureExitHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ChairFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ChairFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ChairFurnitureExitHandler
+class Actor;
+template void BSTDerivedCreator<ChairFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b070  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_CullFurnitureBoneHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class CullFurnitureBoneHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<CullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CullFurnitureBoneHandler
+class Actor;
+template void BSTDerivedCreator<CullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b090  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_CullWeaponsHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class CullWeaponsHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<CullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<CullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_CullWeaponsHandler
+class Actor;
+template void BSTDerivedCreator<CullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b0b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_DeathEmoteHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class DeathEmoteHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<DeathEmoteHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<DeathEmoteHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_DeathEmoteHandler
+class Actor;
+template void BSTDerivedCreator<DeathEmoteHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b0d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_DeathStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class DeathStopHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<DeathStopHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<DeathStopHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_DeathStopHandler
+class Actor;
+template void BSTDerivedCreator<DeathStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b0f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_DesyncInteractionHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class DesyncInteractionHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<DesyncInteractionHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<DesyncInteractionHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_DesyncInteractionHandler
+class Actor;
+template void BSTDerivedCreator<DesyncInteractionHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b110  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_DisableCharacterBumperHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class DisableCharacterBumperHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<DisableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<DisableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_DisableCharacterBumperHandler
+class Actor;
+template void BSTDerivedCreator<DisableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b130  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_DisableCharacterPitchHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class DisableCharacterPitchHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<DisableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<DisableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_DisableCharacterPitchHandler
+class Actor;
+template void BSTDerivedCreator<DisableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b150  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_DisableCollisionHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class DisableCollisionHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_DisableCollisionHandler
+class Actor;
+template void BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b170  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_DoNotInterruptAnimationHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class DoNotInterruptAnimationHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<DoNotInterruptAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<DoNotInterruptAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_DoNotInterruptAnimationHandler
+class Actor;
+template void BSTDerivedCreator<DoNotInterruptAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b190  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_EjectShellCasingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class EjectShellCasingHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<EjectShellCasingHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<EjectShellCasingHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_EjectShellCasingHandler
+class Actor;
+template void BSTDerivedCreator<EjectShellCasingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b1b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_EnableCharacterBumperHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class EnableCharacterBumperHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_EnableCharacterBumperHandler
+class Actor;
+template void BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b1d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_EnableCharacterPitchHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class EnableCharacterPitchHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<EnableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<EnableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_EnableCharacterPitchHandler
+class Actor;
+template void BSTDerivedCreator<EnableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b1f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_EnableCollisionHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class EnableCollisionHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_EnableCollisionHandler
+class Actor;
+template void BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b210  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_EndSummonAnimationHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class EndSummonAnimationHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<EndSummonAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<EndSummonAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_EndSummonAnimationHandler
+class Actor;
+template void BSTDerivedCreator<EndSummonAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b230  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FaceEmotionalIdleHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FaceEmotionalIdleHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FaceEmotionalIdleHandler
+class Actor;
+template void BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b250  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightActionEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightActionEndHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionEndHandler
+class Actor;
+template void BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b270  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightActionEntryEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightActionEntryEndHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionEntryEndHandler
+class Actor;
+template void BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b290  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightActionGrabHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightActionGrabHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionGrabHandler
+class Actor;
+template void BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b2b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightActionHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightActionHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionHandler
+class Actor;
+template void BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b2d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightActionReleaseHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightActionReleaseHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightActionReleaseHandler
+class Actor;
+template void BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b2f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightCrashLandStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightCrashLandStartHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightCrashLandStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightCrashLandStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightCrashLandStartHandler
+class Actor;
+template void BSTDerivedCreator<FlightCrashLandStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b310  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightCruisingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightCruisingHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightCruisingHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightCruisingHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightCruisingHandler
+class Actor;
+template void BSTDerivedCreator<FlightCruisingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b330  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightHoveringHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightHoveringHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightHoveringHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightHoveringHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightHoveringHandler
+class Actor;
+template void BSTDerivedCreator<FlightHoveringHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b350  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightLandEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightLandEndHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightLandEndHandler
+class Actor;
+template void BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b370  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightLandHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightLandHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightLandHandler
+class Actor;
+template void BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b390  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightLandingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightLandingHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightLandingHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightLandingHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightLandingHandler
+class Actor;
+template void BSTDerivedCreator<FlightLandingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b3b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightPerchingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightPerchingHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightPerchingHandler
+class Actor;
+template void BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b3d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_FlightTakeOffHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class FlightTakeOffHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_FlightTakeOffHandler
+class Actor;
+template void BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b3f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_GetUpEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class GetUpEndHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_GetUpEndHandler
+class Actor;
+template void BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b410  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_GetUpStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class GetUpStartHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<GetUpStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<GetUpStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_GetUpStartHandler
+class Actor;
+template void BSTDerivedCreator<GetUpStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b430  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_GunDownStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class GunDownStateChangeHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<GunDownStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<GunDownStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_GunDownStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<GunDownStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b450  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_HeadTrackingOffHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class HeadTrackingOffHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_HeadTrackingOffHandler
+class Actor;
+template void BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b470  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_HeadTrackingOnHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class HeadTrackingOnHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_HeadTrackingOnHandler
+class Actor;
+template void BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b490  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_HeadTrackingRotationOffHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class HeadTrackingRotationOffHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<HeadTrackingRotationOffHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<HeadTrackingRotationOffHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_HeadTrackingRotationOffHandler
+class Actor;
+template void BSTDerivedCreator<HeadTrackingRotationOffHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b4b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_HeadTrackingRotationOnHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class HeadTrackingRotationOnHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<HeadTrackingRotationOnHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<HeadTrackingRotationOnHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_HeadTrackingRotationOnHandler
+class Actor;
+template void BSTDerivedCreator<HeadTrackingRotationOnHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b4d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_HitFrameHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class HitFrameHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<HitFrameHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<HitFrameHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_HitFrameHandler
+class Actor;
+template void BSTDerivedCreator<HitFrameHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b4f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_HolotapeLoadedHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class HolotapeLoadedHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<HolotapeLoadedHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<HolotapeLoadedHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_HolotapeLoadedHandler
+class Actor;
+template void BSTDerivedCreator<HolotapeLoadedHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b510  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_IdleDialogueEnterHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class IdleDialogueEnterHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<IdleDialogueEnterHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<IdleDialogueEnterHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_IdleDialogueEnterHandler
+class Actor;
+template void BSTDerivedCreator<IdleDialogueEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b530  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_IdleDialogueExitHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class IdleDialogueExitHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<IdleDialogueExitHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<IdleDialogueExitHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_IdleDialogueExitHandler
+class Actor;
+template void BSTDerivedCreator<IdleDialogueExitHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b550  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_IdleFlavorHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class IdleFlavorHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<IdleFlavorHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<IdleFlavorHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_IdleFlavorHandler
+class Actor;
+template void BSTDerivedCreator<IdleFlavorHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b570  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_InterruptCastHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class InterruptCastHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<InterruptCastHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<InterruptCastHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_InterruptCastHandler
+class Actor;
+template void BSTDerivedCreator<InterruptCastHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b590  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_JumpAnimEventHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class JumpAnimEventHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<JumpAnimEventHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<JumpAnimEventHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_JumpAnimEventHandler
+class Actor;
+template void BSTDerivedCreator<JumpAnimEventHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b5b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_KillActorHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class KillActorHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<KillActorHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<KillActorHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_KillActorHandler
+class Actor;
+template void BSTDerivedCreator<KillActorHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b5d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_KillMoveEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class KillMoveEndHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<KillMoveEndHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<KillMoveEndHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_KillMoveEndHandler
+class Actor;
+template void BSTDerivedCreator<KillMoveEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b5f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_KillMoveStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class KillMoveStartHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_KillMoveStartHandler
+class Actor;
+template void BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b610  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_KnockdownHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class KnockdownHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_KnockdownHandler
+class Actor;
+template void BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b630  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_KnockdownTargetHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class KnockdownTargetHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_KnockdownTargetHandler
+class Actor;
+template void BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b650  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_LeftHandSpellCastHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class LeftHandSpellCastHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_LeftHandSpellCastHandler
+class Actor;
+template void BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b670  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_LeftHandSpellFireHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class LeftHandSpellFireHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_LeftHandSpellFireHandler
+class Actor;
+template void BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b690  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_LoopingActivateHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class LoopingActivateHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_LoopingActivateHandler
+class Actor;
+template void BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b6b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_MotionDrivenHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class MotionDrivenHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_MotionDrivenHandler
+class Actor;
+template void BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b6d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_MountDismountEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class MountDismountEndHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_MountDismountEndHandler
+class Actor;
+template void BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b6f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_NPCAttachHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class NPCAttachHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_NPCAttachHandler
+class Actor;
+template void BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b710  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_NPCDetachHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class NPCDetachHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_NPCDetachHandler
+class Actor;
+template void BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b730  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PairedAttackDialogueHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PairedAttackDialogueHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PairedAttackDialogueHandler
+class Actor;
+template void BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b750  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PairedStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PairedStopHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PairedStopHandler
+class Actor;
+template void BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b770  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PerformActivationHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PerformActivationHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PerformActivationHandler
+class Actor;
+template void BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b790  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PickNewIdleHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PickNewIdleHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PickNewIdleHandler
+class Actor;
+template void BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b7b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PipboyBootSequenceHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PipboyBootSequenceHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PipboyBootSequenceHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PipboyBootSequenceHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PipboyBootSequenceHandler
+class Actor;
+template void BSTDerivedCreator<PipboyBootSequenceHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b7d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PitchOverrideEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PitchOverrideEndHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PitchOverrideEndHandler
+class Actor;
+template void BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b7f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PitchOverrideStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PitchOverrideStartHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PitchOverrideStartHandler
+class Actor;
+template void BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b810  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PlayerBedEnterHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PlayerBedEnterHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PlayerBedEnterHandler
+class Actor;
+template void BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b830  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PlayerChairEnterHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PlayerChairEnterHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PlayerChairEnterHandler
+class Actor;
+template void BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b850  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PlayerFastEquipSoundHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PlayerFastEquipSoundHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PlayerFastEquipSoundHandler
+class Actor;
+template void BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b870  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PlayerFurnitureExitHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PlayerFurnitureExitHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PlayerFurnitureExitHandler
+class Actor;
+template void BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b890  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PlayerSightedStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PlayerSightedStateChangeHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PlayerSightedStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b8b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PlayerSneakStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PlayerSneakStateChangeHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PlayerSneakStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b8d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_PlayerTerminalEnterHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class PlayerTerminalEnterHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_PlayerTerminalEnterHandler
+class Actor;
+template void BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b8f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_RagdollAndGetUpHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class RagdollAndGetUpHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_RagdollAndGetUpHandler
+class Actor;
+template void BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b910  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_RagdollStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class RagdollStartHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_RagdollStartHandler
+class Actor;
+template void BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b930  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ReadyStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class ReadyStateChangeHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ReadyStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b950  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_RecoilStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class RecoilStopHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_RecoilStopHandler
+class Actor;
+template void BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b970  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ReevaluateGraphStateHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class ReevaluateGraphStateHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ReevaluateGraphStateHandler
+class Actor;
+template void BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b990  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_RelaxedStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class RelaxedStateChangeHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_RelaxedStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b9b0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ReloadCompleteHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class ReloadCompleteHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ReloadCompleteHandler
+class Actor;
+template void BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b9d0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ReloadStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class ReloadStateChangeHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ReloadStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b9f0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_RemoveRagdollHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class RemoveRagdollHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_RemoveRagdollHandler
+class Actor;
+template void BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ba10  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_RightHandSpellCastHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class RightHandSpellCastHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_RightHandSpellCastHandler
+class Actor;
+template void BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ba30  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_RightHandSpellFireHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class RightHandSpellFireHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_RightHandSpellFireHandler
+class Actor;
+template void BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ba50  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_SandManKillHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class SandManKillHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_SandManKillHandler
+class Actor;
+template void BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ba70  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_SightedStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class SightedStateChangeHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_SightedStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ba90  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_SneakStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class SneakStateChangeHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_SneakStateChangeHandler
+class Actor;
+template void BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bab0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_StaggeredStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class StaggeredStopHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_StaggeredStopHandler
+class Actor;
+template void BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bad0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_StartFloatingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class StartFloatingHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_StartFloatingHandler
+class Actor;
+template void BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8baf0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_StartPCapVoiceHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class StartPCapVoiceHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_StartPCapVoiceHandler
+class Actor;
+template void BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb10  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_StopFloatingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class StopFloatingHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_StopFloatingHandler
+class Actor;
+template void BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb30  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_StopMountCameraHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class StopMountCameraHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_StopMountCameraHandler
+class Actor;
+template void BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb50  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_SyncDeferDeathHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class SyncDeferDeathHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_SyncDeferDeathHandler
+class Actor;
+template void BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb70  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_SyncEarlyExitHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class SyncEarlyExitHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_SyncEarlyExitHandler
+class Actor;
+template void BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb90  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_UncullBoneHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class UncullBoneHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_UncullBoneHandler
+class Actor;
+template void BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bbb0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_UncullFurnitureBoneHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class UncullFurnitureBoneHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<UncullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<UncullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_UncullFurnitureBoneHandler
+class Actor;
+template void BSTDerivedCreator<UncullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bbd0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_UncullWeaponsHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class UncullWeaponsHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_UncullWeaponsHandler
+class Actor;
+template void BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bbf0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_UpdateSightedHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class UpdateSightedHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_UpdateSightedHandler
+class Actor;
+template void BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc10  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_UseStealthBoyHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class UseStealthBoyHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_UseStealthBoyHandler
+class Actor;
+template void BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc30  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_UseStimpakHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class UseStimpakHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_UseStimpakHandler
+class Actor;
+template void BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc50  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_VoiceSpellCastHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class VoiceSpellCastHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_VoiceSpellCastHandler
+class Actor;
+template void BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc70  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_VoiceSpellFireHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class VoiceSpellFireHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_VoiceSpellFireHandler
+class Actor;
+template void BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc90  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_WeaponAttachHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class WeaponAttachHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_WeaponAttachHandler
+class Actor;
+template void BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bcb0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_WeaponBeginDrawHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class WeaponBeginDrawHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_WeaponBeginDrawHandler
+class Actor;
+template void BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bcd0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_WeaponBeginSheatheHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class WeaponBeginSheatheHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_WeaponBeginSheatheHandler
+class Actor;
+template void BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bcf0  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_WeaponDetachHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class WeaponDetachHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_WeaponDetachHandler
+class Actor;
+template void BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bd10  bssystem/bstcreatefactory.h:111
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
 class Actor;
-
 class BSFixedString;
-
 class WeaponDrawHandler;
-
 template <class TDerived, class TBase> struct BSTDerivedCreator;
-
 template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
 class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
 public:
     virtual ~IHandlerFunctor() {}
 };
-
-// src: RTTI (slot 2 of BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
 void Destroy(BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
 {
     delete apCreatedObject;
 }
+class WeaponDrawHandler;
+class Actor;
+template void BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bd30  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_WeaponFireHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class WeaponFireHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_WeaponFireHandler
+class Actor;
+template void BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bd50  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_WeaponSheatheHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class WeaponSheatheHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_WeaponSheatheHandler
+class Actor;
+template void BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bd70  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_WeaponSwingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class WeaponSwingHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_WeaponSwingHandler
+class Actor;
+template void BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bd90  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_Destroy_ZeroPitchHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-class Actor;
-
-class BSFixedString;
-
 class ZeroPitchHandler;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class IHandlerFunctor;
-
-
-// src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
-template <>
-class IHandlerFunctor<Actor, BSFixedString> : public BSIntrusiveRefCounted {
-public:
-    virtual ~IHandlerFunctor() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>* creator, IHandlerFunctor<Actor, BSFixedString>* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_Destroy_ZeroPitchHandler
+class Actor;
+template void BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bdb0  shared/tesforms/objects/TESObjectWEAP.h:671
 namespace ns_TESObjectWEAP_GetEquipSound {

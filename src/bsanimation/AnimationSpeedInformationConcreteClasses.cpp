@@ -671,7 +671,6 @@ uint32_t BSTArray_Add_AnimationSpeedInformationConcreteClasses(ArrayObject* obje
 namespace ns_AddUnique_AnimationSpeedInformationTypes {
 // src: PC_PDB_2019 0x1416f0d60
 
-
 namespace AnimationSpeedInformationTypes
 {
 	struct RequestedSpeed
@@ -679,8 +678,6 @@ namespace AnimationSpeedInformationTypes
 		float fRequestedSpeed;	// 0x00
 	};
 }
-
-
 
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arValue);
@@ -1347,323 +1344,6 @@ int32_t SortedInsert_AnimationSpeedInformationTypes(SortedPointerArray* arArray,
 }
 }   // namespace ns_SortedInsert_AnimationSpeedInformationTypes
 
-// @f4 0x1416f18b0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CollectionAnimationSpeedContour {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_CollectionAnimationSpeedContour[];
-extern const void* const AutoRegisterCreator_vftable_CollectionAnimationSpeedContour[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_AnimationSpeedContour();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CollectionAnimationSpeedContour(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CollectionAnimationSpeedContour(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_CollectionAnimationSpeedContour;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSTSingletonImplicit_QInstance_AnimationSpeedContour()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_CollectionAnimationSpeedContour;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CollectionAnimationSpeedContour
-
-// @f4 0x1416f1900  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_IndividualClipAnimationSpeedContour {
-class AnimationSpeedContour;
-class BSFixedString;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class IndividualClipAnimationSpeedContour;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSFixedString& key, IBSTCreator<AnimationSpeedContour>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_AnimationSpeedContour();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContour >, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > > : public BSTDerivedCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContour > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<AnimationSpeedContour>* creator = this;
-        BSTSingletonImplicit_QInstance_AnimationSpeedContour()->creators.BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<IndividualClipAnimationSpeedContour, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > > : public AutoRegisterFactory<BSTDerivedCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContour >, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<IndividualClipAnimationSpeedContour, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContour >, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_IndividualClipAnimationSpeedContour
-
-// @f4 0x1416f1950  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_SpeedSampledAnimationSpeedContour {
-class AnimationSpeedContour;
-class BSFixedString;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class SpeedSampledAnimationSpeedContour;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSFixedString& key, IBSTCreator<AnimationSpeedContour>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_AnimationSpeedContour();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<SpeedSampledAnimationSpeedContour, AnimationSpeedContour >, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > > : public BSTDerivedCreator<SpeedSampledAnimationSpeedContour, AnimationSpeedContour > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<AnimationSpeedContour>* creator = this;
-        BSTSingletonImplicit_QInstance_AnimationSpeedContour()->creators.BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<SpeedSampledAnimationSpeedContour, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > > : public AutoRegisterFactory<BSTDerivedCreator<SpeedSampledAnimationSpeedContour, AnimationSpeedContour >, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<SpeedSampledAnimationSpeedContour, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<SpeedSampledAnimationSpeedContour, AnimationSpeedContour >, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_SpeedSampledAnimationSpeedContour
-
-// @f4 0x1416f19a0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CollectionAnimationSpeedContour {
-class AnimationSpeedContour;
-class BSFixedString;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CollectionAnimationSpeedContour;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSFixedString& key, IBSTCreator<AnimationSpeedContour>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_AnimationSpeedContour();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CollectionAnimationSpeedContour, AnimationSpeedContour >, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<AnimationSpeedContour>* creator = this;
-    BSTSingletonImplicit_QInstance_AnimationSpeedContour()->creators.BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CollectionAnimationSpeedContour
-
-// @f4 0x1416f19f0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_IndividualClipAnimationSpeedContour {
-class AnimationSpeedContour;
-class BSFixedString;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class IndividualClipAnimationSpeedContour;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSFixedString& key, IBSTCreator<AnimationSpeedContour>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_AnimationSpeedContour();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContour >, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<AnimationSpeedContour>* creator = this;
-    BSTSingletonImplicit_QInstance_AnimationSpeedContour()->creators.BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_IndividualClipAnimationSpeedContour
-
-// @f4 0x1416f1a40  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour {
-struct AnimationContourRegistration;
-
-extern const void* const AutoRegisterFactory_vftable_SpeedSampledAnimationSpeedContour[];
-
-struct FactoryManager
-{
-    const void* dispatch;
-    FactoryRegistry& Registry()
-    {
-        return *reinterpret_cast<FactoryRegistry*>(this + 1);
-    }
-};
-
-FactoryManager* BSTSingletonImplicit_QInstance_AnimationSpeedContour();
-void BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(FactoryRegistry& registry, const FixedString& name,
-                   AnimationContourRegistration* const& creator);
-
-struct AnimationContourRegistration
-{
-    const void* dispatch;
-
-    AnimationContourRegistration* AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour(const FixedString& name);
-};
-
-AnimationContourRegistration* AnimationContourRegistration::AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour(const FixedString& aIdentifier)
-{
-    dispatch = AutoRegisterFactory_vftable_SpeedSampledAnimationSpeedContour;
-    AnimationContourRegistration* creator = this;
-    BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(BSTSingletonImplicit_QInstance_AnimationSpeedContour()->Registry(), aIdentifier, creator);
-    return this;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour
-
 // @f4 0x1416f1a90  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
@@ -2037,7 +1717,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<AnimationSpeedContour>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2069,7 +1748,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<AnimationSpeedContour>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2100,7 +1778,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 
 // src: RTTI (IBSTCreator<AnimationSpeedContour>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2341,7 +2018,6 @@ private:
     char reserved[0x60];
 };
 
-
 // src: RTTI
 class IndividualClipAnimationSpeedContour : public AnimationContourBase_AnimationSpeedContour_dtor {
 public:
@@ -2558,7 +2234,6 @@ public:
     LocalBSTArray() throw() {}
 };
 
-
 class AnimationSpeedContour_ctor_
 {
 public:
@@ -2681,7 +2356,6 @@ public:
     char pad08[0x58 - 0x8];
 };
 
-
 // src: RTTI (class name)
 class Array : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_ {};
 
@@ -2719,46 +2393,13 @@ AnimationSpeedContour* BSTDerivedCreator<SpeedSampledAnimationSpeedContour, Anim
 }
 }   // namespace ns_BSTDerivedCreator_Create_SpeedSampledAnimationSpeedContour
 
-// @f4 0x1416f29d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef AnimationSpeedContour_DESTRUCTOR_DECLARED
-#define AnimationSpeedContour_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour(void*, AnimationSpeedContour* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
-// @f4 0x1416f29f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef AnimationSpeedContour_DESTRUCTOR_DECLARED
-#define AnimationSpeedContour_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_IndividualClipAnimationSpeedContour(void*, AnimationSpeedContour* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
-// @f4 0x1416f2a10  bssystem/bstcreatefactory.h:111
 #pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef AnimationSpeedContour_DESTRUCTOR_DECLARED
-#define AnimationSpeedContour_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour(void*, AnimationSpeedContour* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
 // @f4 0x1416f2a30  bscore/BSTArray.inl:1452
@@ -3221,7 +2862,6 @@ void BSFixedString_dtor(void *object);
 void atexit_SpeedSampledAnimationSpeedContourNameSC() { BSFixedString_dtor(&SpeedSampledAnimationSpeedContourNameSC); }
 
 // @f4 0x142bfc800
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxSpeedAdjustmentPercentS;

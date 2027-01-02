@@ -537,7 +537,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-
 class BSWriteLocker
 {
 public:
@@ -630,7 +629,6 @@ public:
                                                  BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >,
                                                  8> > mTable;
 };
-
 
 class AnimationClipDataSingleton : public BSTEventSink<AnimationDataSetupEvent>, public BSTEventSink<AnimationDataCleanupEvent>,
                                     public BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>
@@ -1399,7 +1397,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
         return uiHash;
     }
 };
-
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -2375,7 +2372,6 @@ bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFi
 namespace ns_BSTArray_ConstructItems_float_BSFixedString {
 struct StringPoolEntry;
 
-
 FixedString* BSFixedString_ctor_2(FixedString* destination, const FixedString& source);
 
 struct BSTTuple_float_BSFixedString
@@ -2424,7 +2420,6 @@ struct SortedEntryList {
     void* pScrapHeap;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-
 
     void QuickSort(SortedEntryCompare& compare, uint32_t lo, uint32_t hi)
     {
@@ -2925,7 +2920,6 @@ namespace ns_BSTScatterTableBase_KillTable_ClipGeneratorData_BSContainer {
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, ClipGeneratorData const *, ...>, 8>
 //     ::KillTable<BSContainer::HashMapDeleter<BSFixedString, ClipGeneratorData const *> >
 // src: PDB 1.10.155
-
 
 // ClipGeneratorData begins with its BoundAnimationName. // src: PDB 1.10.155
 struct ClipGeneratorData
@@ -3749,128 +3743,6 @@ template bool BSTDefaultScrapScatterTable<BSFixedString, BSTTuple<float, bool>>:
 // @f4 0x141614ff0  bscore/BSTScatterTable.h:1058
 template bool BSTDefaultScatterTable<BSFixedString, BSFixedString>::TableBase::SetAtImpl(const BSFixedString&, const BSFixedString&, BSTDefaultScatterTable<BSFixedString, BSFixedString>::TableKernel::NoOpPreviousValueFunctor&);
 
-// @f4 0x1416150c0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_SubgraphAndOffsetDBData {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class SubgraphAndOffsetDBData;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSFixedString& key, IBSTCreator<BSAnimationDBData>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<SubgraphAndOffsetDBData, BSAnimationDBData >, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32 > > : public BSTDerivedCreator<SubgraphAndOffsetDBData, BSAnimationDBData > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<BSAnimationDBData>* creator = this;
-        BSTSingletonImplicit_QInstance_BSAnimationDBData()->creators.BSTScatterTableBase_SetAtImpl_BSAnimationDBData(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<SubgraphAndOffsetDBData, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32 > > : public AutoRegisterFactory<BSTDerivedCreator<SubgraphAndOffsetDBData, BSAnimationDBData >, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<SubgraphAndOffsetDBData, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<SubgraphAndOffsetDBData, BSAnimationDBData >, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_SubgraphAndOffsetDBData
-
-// @f4 0x141615110  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_SubgraphAndOffsetDBData {
-class BSAnimationDBData;
-class BSFixedString;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class SubgraphAndOffsetDBData;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSFixedString& key, IBSTCreator<BSAnimationDBData>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<SubgraphAndOffsetDBData, BSAnimationDBData >, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<BSAnimationDBData>* creator = this;
-    BSTSingletonImplicit_QInstance_BSAnimationDBData()->creators.BSTScatterTableBase_SetAtImpl_BSAnimationDBData(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_SubgraphAndOffsetDBData
-
 // @f4 0x141615160  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_float_BSFixedString_ctor_uint {
 class ScrapHeap;
@@ -4018,7 +3890,6 @@ struct ScratchStorage
 
     ScratchStorage() : heap(0), entries(0), capacity(0) {}
 };
-
 
 struct ScratchAllocatorBinding
 {
@@ -5707,7 +5578,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-
 // src: RTTI (IBSTCreator<BSAnimationDBData>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -6560,20 +6430,6 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, L
 
 // @f4 0x141618550  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, ClipGeneratorData const*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, ClipGeneratorData const*, BSTScatterTableDefaultKVStorage>*) const;
-
-// @f4 0x1416185a0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
-#define BSAnimationDBData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1416185c0  bscore/BSTScatterTable.h:211
 struct SubgraphClipData;

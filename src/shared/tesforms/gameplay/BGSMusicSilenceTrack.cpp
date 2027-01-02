@@ -32,7 +32,6 @@ namespace ns_BGSMusicSilenceTrack_Load {
 // FLTV subrecord gives the duration.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 class TESFile
 {
@@ -81,7 +80,6 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* apFile)
 namespace ns_BGSMusicSilenceTrack_DoUpdate {
 extern unsigned long long (*imp_GetTickCount64)();
 
-
 class BGSMusicSilenceTrack
 {
 public:
@@ -119,7 +117,6 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoUpdate()
 namespace ns_BGSMusicSilenceTrack_DoPlay {
 // Plays the silent track: resumed from a pause, its play time moves on by the paused time; otherwise it starts now. Its status becomes playing (1).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 // Private stand-ins until include/ has the types.
 
@@ -175,7 +172,6 @@ namespace ns_BGSMusicSilenceTrack_DoPause {
 // Pauses the silent track: remembers the tick count at the pause and sets the status to paused (2).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (BSIMusicTrack); trackStatus after CommonLibF4 FormComponents.h
@@ -224,43 +220,14 @@ void Object_1404b8a90::BGSMusicSilenceTrack_DoFinish()
     value = 4;
 }
 
-// @f4 0x1404b8aa0  bssystem/bstcreatefactory.h:124
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
-// vtable of AutoRegisterCreator<BGSMusicSilenceTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
-
 void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
 
-// src: RTTI AutoRegisterCreator<BGSMusicSilenceTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the BSIMusicTrack
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSMusicSilenceTrack(const void** creator, const unsigned int& key)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSIMusicTrack()) + 8, key, &self);
-    *creator = &AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
-    return creator;
-}
-
-// @f4 0x1404b8af0  bssystem/bstfactory.h:205
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
-
 void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
-// (constructor): registers the creator under its key with the BSIMusicTrack factory manager.
-const void** AutoRegisterFactory_BGSMusicSilenceTrack(const void** creator, const unsigned int& key)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSIMusicTrack()) + 8, key, &self);
-    return creator;
-}
 
 // @f4 0x1404b8b50  shared/tesforms/gameplay/BGSMusicSilenceTrack.h:37
 struct Object
@@ -368,7 +335,6 @@ inline MemoryManager* GetMemoryManager()
     return &MemoryManager_Instance_cbuffer;
 }
 
-
 // src: RTTI
 template <class T>
 struct IBSTCreator {
@@ -416,7 +382,6 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-
 class BSIMusicTrack_BGSMusicTrack_ctor
 {
 public:
@@ -458,20 +423,6 @@ BSIMusicTrack* BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>::BSTDerive
     return (BSIMusicTrack*)new BGSMusicSilenceTrack();
 }
 }   // namespace ns_BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Create
-
-// @f4 0x1404b8d80  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSIMusicTrack_DESTRUCTOR_DECLARED
-#define BSIMusicTrack_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b8da0  shared/tesforms/gameplay/BGSMusicSilenceTrack.h:69
 struct BGSMusicSilenceTrack {

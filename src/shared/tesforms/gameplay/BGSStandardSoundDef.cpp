@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/BGSStandardSoundDef in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
@@ -17,6 +21,8 @@
 #include "MemoryManager.h"
 #include "fields/BGSStandardSoundDef.h"
 #include "enums/BSCRC32.h"
+#include "types/BGSSoundDescriptor.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x1404c19a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStandardSoundDef_lambda_3917b636_operator_call {
@@ -871,24 +877,9 @@ BGSStandardSoundDef* BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>:
 }   // namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Create
 
 // @f4 0x1404c2c00  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy {
-class BGSStandardSoundDef
-{
-public:
-    virtual ~BGSStandardSoundDef();
-};
-
-class BGSStandardSoundDefCreator
-{
-public:
-    void BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy(BGSStandardSoundDef* item);
-};
-
-void BGSStandardSoundDefCreator::BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy(BGSStandardSoundDef* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy
+class BGSStandardSoundDef;
+class BGSSoundDescriptor;
+template void BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>::Destroy(const BGSSoundDescriptor*) const;
 
 // @f4 0x1404c2c20  bsaudio/BSISoundOutputModel.h:66
 struct vc0 {

@@ -1,4 +1,8 @@
 // Functions of bsaudio/BSIAudioEffect in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
@@ -10,7 +14,6 @@
 #include <math.h>
 #include "hkPlanarPrelude.h"
 #include "shared/BSIAudioEffectParameters.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FixedString.h"
 #include "shared/IBSTCreator.h"
 #include "shared/StreamBuffer.h"
@@ -20,6 +23,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSStorageDefs.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x141aeb9b0  bsaudio/BSIAudioEffect.cpp:15
 // src: RTTI
@@ -1561,6 +1565,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSS
 
 // @f4 0x141aecf90  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSDelayEffectParams {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects
 {
     class BSDelayEffectParams;
@@ -1653,6 +1658,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_BSO
 
 // @f4 0x141aed030  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSStateVariableFilterParams {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects
 {
     class BSStateVariableFilterParams;
@@ -2652,45 +2658,21 @@ BSIAudioEffectParameters* BSTDerivedCreator<BSAudioEffects::BSStateVariableFilte
 
 // @f4 0x141aeda50  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BSDelayEffectParams(void*, BSIAudioEffectParameters* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
+namespace BSAudioEffects { class BSDelayEffectParams; }
+template void BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters>::Destroy(const BSIAudioEffectParameters*) const;
 
 // @f4 0x141aeda70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BSOverdriveParams(void*, BSIAudioEffectParameters* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
+namespace BSAudioEffects { class BSOverdriveParams; }
+template void BSTDerivedCreator<BSAudioEffects::BSOverdriveParams, BSIAudioEffectParameters>::Destroy(const BSIAudioEffectParameters*) const;
 
 // @f4 0x141aeda90  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_BSStateVariableFilterParams(void*, BSIAudioEffectParameters* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
+namespace BSAudioEffects { class BSStateVariableFilterParams; }
+template void BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>::Destroy(const BSIAudioEffectParameters*) const;
 
 // @f4 0x141aedab0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -3033,6 +3015,7 @@ void init_EffectIDA()
 
 // @f4 0x142aeb720  bsaudio/BSIAudioEffect.cpp:256
 namespace ns_init_BSAudioEffects_sBSDelayEffectParamsCreator {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects {
 class BSDelayEffectParams;
 }
@@ -3160,6 +3143,7 @@ void InitializeBSDelayEffectFixedString()
 
 // @f4 0x142aeb860  bsaudio/BSIAudioEffect.cpp:69
 namespace ns_init_BSAudioEffects_sBSOverdriveParamsCreator {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects {
 class BSOverdriveParams;
 }
@@ -3285,6 +3269,7 @@ void InitializeBSOverdriveFixedString()
 
 // @f4 0x142aeb9a0  bsaudio/BSIAudioEffect.cpp:154
 namespace ns_init_BSAudioEffects_sBSStateVariableFilterParamsCreator {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 namespace BSAudioEffects {
 class BSStateVariableFilterParams;
 }
