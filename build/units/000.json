@@ -160121,7 +160121,7 @@
 },
 {
 "address":"0x1416ab5b0",
-"symbol":"?AnimationStanceDataSingleton_GetStanceDataTypeName@BGSProcedureRangeExecState@ns_AnimationStanceDataSingleton_GetStanceDataTypeName@@QEBAPEBXXZ",
+"symbol":"?AnimationStanceDataSingleton_GetStanceDataTypeName@AnimationStanceDataSingleton@ns_AnimationStanceDataSingleton_GetStanceDataTypeName@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -160361,7 +160361,7 @@
 },
 {
 "address":"0x1416ad500",
-"symbol":"?BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer@BGSProcedureRangeExecState@ns_BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer@@QEBAPEBXXZ",
+"symbol":"?BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer@BSTSingletonSDMOpStaticBuffer@ns_BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer@@QEBAPEBXXZ",
 "size":8
 },
 {
