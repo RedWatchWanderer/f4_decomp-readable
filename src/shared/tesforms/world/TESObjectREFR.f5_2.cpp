@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "BSFixedString.h"
 #include <math.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
@@ -72,7 +72,6 @@ class EngineAllocated
 {
   public:
     // The caller tests for null before invoking each constructor.
-    static void* operator new(size_t n) throw() { return MemoryManager::Instance().Allocate(n, 0, false); }
 };
 class hknpPhysicsSystemData : public hkReferencedObject
 {

@@ -1,6 +1,6 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "TESObjectREFR.h"
 #include "BSReadWriteLock.h"
@@ -67,7 +67,6 @@ class ExtraTextDisplayData : public BSExtraData {
   public:
     char displayData[0x48 - 0x18];
     ExtraTextDisplayData();
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     const BSFixedStringCS &GetDisplayName(TESBoundObject *);
 };
 class ExtraDataList {

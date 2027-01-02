@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/BGSLocalizedString.h"
 #include "shared/BGSNavmeshableObject.h"
@@ -157,7 +158,7 @@ struct BSTHashMap {
         free = size;
         lastFree = size;
         sentinel = Sentinel;
-        entries = static_cast<Entry*>(MemoryManager::Instance().Allocate(size * sizeof(Entry), 0, false));
+        entries = static_cast<Entry*>(ourMalloc(size * sizeof(Entry)));
         if (entries) {
             Entry* entry = entries;
             for (uint32_t i = capacity; i; --i, ++entry)
@@ -581,8 +582,6 @@ public:
 // src: PC_PDB_2019 (class name)
 class BGSTerrainManager {
 public:
-    // The engine's heap operator delete, which the class declares.
-    void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     // src: PC_PDB_2019 0x1407c1640
     ~BGSTerrainManager();

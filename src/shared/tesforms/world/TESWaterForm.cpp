@@ -9,7 +9,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include <stdlib.h>
 #include "shared/DispatchSink.h"
@@ -1296,7 +1296,7 @@ struct TESObjectACTI
 // Allocates memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct TESWaterForm
@@ -2020,7 +2020,7 @@ WaterFormFactory* ConcreteFormFactory_TESWaterForm_87_scalar_deleting_dtor(Water
 
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -2050,7 +2050,7 @@ ConcreteFormFactory<TESWaterForm, 87>* ConcreteObjectFormFactory_TESWaterForm_87
 {
     object->ConcreteFormFactory<TESWaterForm, 87>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2067,7 +2067,7 @@ void* TESWaterForm_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterForm_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2095,7 +2095,7 @@ TESWaterForm* ConcreteFormFactory<TESWaterForm, static_cast<ENUM_FORM_ID>(87)>::
     const int initialized = 2;
 
     const size_t formSize = 0x228;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESWaterForm_ctor(storage);
     }
@@ -2411,7 +2411,7 @@ TESObjectACTI* TESWaterForm::GetPlaceableLODWater()
 {
     if (this->pPlaceableLODWater == nullptr)
     {
-        TESObjectACTI* placeable = (TESObjectACTI*)MemoryManager::Instance().Allocate(0x148, 0, false);
+        TESObjectACTI* placeable = (TESObjectACTI*)operator new(0x148);
         if (placeable != nullptr)
             placeable = TESObjectACTI_ctor(placeable);
 

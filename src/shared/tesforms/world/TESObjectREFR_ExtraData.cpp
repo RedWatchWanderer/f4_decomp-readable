@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -645,7 +646,7 @@ void TESObjectREFR::TESObjectREFR_SetRadioIgnoreDistance(bool abVal)
 {
 	ExtraRadioData* data = static_cast<ExtraRadioData*>(spExtraList->GetByType(0x64));
 	if (!data) {
-		ExtraRadioData* memory = (ExtraRadioData*)MemoryManager::Instance().Allocate(sizeof(ExtraRadioData), 0, false);
+		ExtraRadioData* memory = (ExtraRadioData*)operator new(sizeof(ExtraRadioData));
 		if (memory)
 			data = new (memory) ExtraRadioData();
 		else
@@ -838,7 +839,7 @@ void TESObjectREFR::TESObjectREFR_SetRadioMinWeakSignalDistance(float afVal)
 {
 	ExtraRadioData* data = static_cast<ExtraRadioData*>(spExtraList->GetByType(0x64));
 	if (!data) {
-		ExtraRadioData* memory = (ExtraRadioData*)MemoryManager::Instance().Allocate(sizeof(ExtraRadioData), 0, false);
+		ExtraRadioData* memory = (ExtraRadioData*)operator new(sizeof(ExtraRadioData));
 		if (memory)
 			data = new (memory) ExtraRadioData();
 		else
@@ -957,7 +958,7 @@ void TESObjectREFR::TESObjectREFR_SetRadioMaxWeakSignalDistance(float afVal)
 {
 	ExtraRadioData* data = static_cast<ExtraRadioData*>(spExtraList->GetByType(0x64));
 	if (!data) {
-		ExtraRadioData* memory = (ExtraRadioData*)MemoryManager::Instance().Allocate(sizeof(ExtraRadioData), 0, false);
+		ExtraRadioData* memory = (ExtraRadioData*)operator new(sizeof(ExtraRadioData));
 		if (memory)
 			data = new (memory) ExtraRadioData();
 		else
@@ -2969,7 +2970,7 @@ unsigned __int64 TESObjectREFR::AddTeleport()
 	unsigned __int64 result = u1002;
 	if (!u1002)
 	{
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x28, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x28);
 	unsigned __int64 v0;
 	if (r2)
 	{
@@ -6963,7 +6964,7 @@ BSXFlags* TESObjectREFR_ExtraData_lambda_24564d09_operator_call()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -6980,7 +6981,7 @@ BSXFlags* BSXFlags_ctor(void* storage);
 BSXFlags* TESObjectREFR_ExtraData_lambda_24564d09_helper_func_cdecl()
 {
     const size_t flagsSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(flagsSize, 0, false);
+    void* storage = operator new(flagsSize);
     return storage ? BSXFlags_ctor(storage) : 0;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_24564d09_helper_func_cdecl
@@ -7308,7 +7309,7 @@ struct NiObjectNET {
 void NiObjectNET::Dispatch(void* arKey, void* arFunc) {
     AutoTag tag(0x3c);
     if (!pExtra) {
-        void* mem = MemoryManager::Instance().Allocate(sizeof(SubMap), 0, false);
+        void* mem = operator new(sizeof(SubMap));
         SubMap* created = mem ? NiExtraDataContainer_ctor(mem, 1) : NULL;
         if (_InterlockedCompareExchange64(reinterpret_cast<long long*>(&pExtra), reinterpret_cast<long long>(created), 0) != 0 && created) {
             {
@@ -7719,7 +7720,7 @@ BSTScatterTableEntry_TESObjectREFR_ptr_bool* BSTScatterTableEntry_TESObjectREFR_
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8088,7 +8089,7 @@ void BSSimpleList_TESObjectREFR_RemoveHead(BSSimpleList_TESObjectREFR_ptr* head,
             return apDeallocateFn(pkNext, apArg);
 
         BSSimpleList_TESObjectREFR_RemoveAll(pkNext, 0, 0);
-        return MemoryManager::Instance().Deallocate(pkNext, false);
+        return operator delete(pkNext);
     }
     head->m_item = 0;
 }

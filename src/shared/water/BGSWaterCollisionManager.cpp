@@ -49,6 +49,7 @@
 #include "BSTArray.inl"
 #include "BSTSet.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407d66c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
@@ -2614,7 +2615,7 @@ BGSWaterUpdateI *BGSWaterCollisionManager_BGSWaterUpdateI_scalar_deleting_dtor(
 {
     BGSWaterCollisionManager_BGSWaterUpdateI_dtor(this_ptr);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this_ptr, false);
+        operator delete(this_ptr);
     }
     return this_ptr;
 }
@@ -2652,7 +2653,7 @@ RefInWater* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(RefInWater*
     BSTArrayBase_dtor(&object->array);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
+        operator delete((OwnedObject*)object);
     }
 
     return object;
@@ -2664,7 +2665,7 @@ namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class bhkPlaceableWater;
@@ -2698,7 +2699,7 @@ void* BGSWaterCollisionManager_bhkWaterfall_scalar_deleting_dtor(void* object, u
     BGSWaterCollisionManager_bhkWaterfall_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

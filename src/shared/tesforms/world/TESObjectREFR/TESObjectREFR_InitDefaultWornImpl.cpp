@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -19,12 +19,6 @@
 #include <intrin.h>
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140411c00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; untouched ranges are gaps named by their offset)

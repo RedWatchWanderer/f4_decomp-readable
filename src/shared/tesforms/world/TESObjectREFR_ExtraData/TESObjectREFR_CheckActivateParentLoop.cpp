@@ -4,6 +4,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <string.h>
@@ -16,16 +17,6 @@ extern "C" {
     extern unsigned char BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator;
     void BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator(const unsigned int& arKey, const bool& arValue);
     TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
-}
-
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-inline void operator delete(void* apMem)
-{
-    MemoryManager::Instance().Deallocate(apMem, false);
 }
 
 namespace BSCRC32

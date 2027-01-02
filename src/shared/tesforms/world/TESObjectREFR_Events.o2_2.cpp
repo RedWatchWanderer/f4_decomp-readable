@@ -26,7 +26,7 @@
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140446e00  bscore/bstevent.h:126
 struct TESExitFurnitureEvent;
@@ -1932,7 +1932,7 @@ REFREventCallbacks::IEventCallback* REFREventCallbacks::IEventCallback::REFREven
 {
     this->IEventCallback::~IEventCallback();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1948,7 +1948,7 @@ void* REFREventCallbacks_IEventCallbackFactory_scalar_deleting_dtor(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
