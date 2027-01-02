@@ -4685,7 +4685,7 @@ public:
 	virtual void V46();
 	virtual void V47();
 	virtual void V48();
-	virtual unsigned char IsWater5();
+	virtual unsigned char IsWater();
 	char pad08[0xd8];
 	Type1_e0* data_pObjectReference;
 public:
@@ -4700,7 +4700,7 @@ struct Type1_e0
 
 unsigned char TESObjectREFR::IsProceduralWater()
 {
-	unsigned char r0 = IsWater5();
+	unsigned char r0 = IsWater();
 	if (r0)
 	{
 	return (unsigned char)((data_pObjectReference->u140 >> 2) & 1);
@@ -4766,7 +4766,7 @@ public:
 	virtual void V46();
 	virtual void V47();
 	virtual void V48();
-	virtual unsigned char IsWater4();
+	virtual unsigned char IsWater();
 	char pad08[0xd8];
 	Type1_e0* data_pObjectReference;
 public:
@@ -4781,7 +4781,7 @@ struct Type1_e0
 
 unsigned char TESObjectREFR::IsLODWater()
 {
-	unsigned char r0 = IsWater4();
+	unsigned char r0 = IsWater();
 	if (r0)
 	{
 	return (unsigned char)((data_pObjectReference->u140 >> 3) & 1);
@@ -17836,7 +17836,7 @@ struct TESObjectREFR
     virtual void Slot2E();
     virtual void Slot2F();
     virtual void Slot30();
-    virtual bool IsWater8();
+    virtual bool IsWater();
     uint64_t SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
@@ -17882,7 +17882,7 @@ void TESObjectREFR_FreeLoadedData(TESObjectREFR* owner);
 
 void TESObjectREFR::Set3DVerySimple(NiAVObject* replacement)
 {
-    if (!(bool)((iFormFlags >> 14) & 1) && !IsWater8())
+    if (!(bool)((iFormFlags >> 14) & 1) && !IsWater())
         BSPreCulledObjects_UpdateIDto3DMap(iFormID, replacement);
     if (pLoadedData && pLoadedData->m_spData3D)
         TESObjectREFR_UnregisterFromPrecomputedVisibility(this);

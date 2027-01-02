@@ -159,7 +159,7 @@ namespace GameScript
             BSTSmartPointer<DelayFunctor>& arspNewFunctor, bool& arDataValid);
 
     private:
-        bool LoadImpl(const BSStorage& aStorage, unsigned int aScriptSaveVersion, bool& arDataValid);
+        bool Load(const BSStorage& aStorage, unsigned int aScriptSaveVersion, bool& arDataValid);
         unsigned int uiStackID;
     };
 
@@ -197,7 +197,7 @@ namespace GameScript
             if (retVal) {
                 factory->Create(arspNewFunctor);
                 if (arspNewFunctor) {
-                    retVal = arspNewFunctor->LoadImpl(aStorage, aScriptSaveVersion, arDataValid);
+                    retVal = arspNewFunctor->Load(aStorage, aScriptSaveVersion, arDataValid);
                 }
             }
         }

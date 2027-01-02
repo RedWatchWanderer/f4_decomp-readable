@@ -54097,7 +54097,7 @@
 },
 {
 "address":"0x142187130",
-"symbol":"?FindNamespaceByPrefix@XMLElement@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_FindNamespaceByURI@@UEBAPEAVNamespace@234567@AEBVASString@567@PEAVXML@234567@@Z",
+"symbol":"?FindNamespaceByURI@XMLElement@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_FindNamespaceByURI@@UEBAPEAVNamespace@234567@AEBVASString@567@PEAVXML@234567@@Z",
 "size":190
 },
 {

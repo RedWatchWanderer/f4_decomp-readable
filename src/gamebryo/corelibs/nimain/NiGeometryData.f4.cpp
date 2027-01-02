@@ -123,7 +123,7 @@ public:
     bool RegisterStreamables(NiStream& stream) override;
     void SaveBinary(NiStream& stream) override;
     bool IsEqual(NiObject* other) override;
-    virtual unsigned short GetVertexCount() const;  // original: SetActiveVertexCount(unsigned short)
+    virtual unsigned short GetVertexCount() const;
 
 protected:
     NiGeometryData(unsigned short count, TPtrAllocation<NiPoint3> vertices, TPtrAllocation<NiPoint3> normals,

@@ -48,8 +48,8 @@ class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementP
 public:
     MovementAgentPathFollowerVirtual() throw();
     virtual void Update();
-    virtual void GetAgentType();
-    virtual void GetAgentSaveType();
+    virtual void Plan();
+    virtual void UpdatePath();
     virtual void QueryFollowing();
     virtual void SetFollowing();
 

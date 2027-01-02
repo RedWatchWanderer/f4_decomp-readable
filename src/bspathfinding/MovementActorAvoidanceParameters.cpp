@@ -186,8 +186,8 @@ public:
     virtual ~IMovementAvoidanceManager();
     virtual void Update();
     virtual void GetNClosestActorsWithinRangeOfPoint();
-    virtual void GetActorPriority();
-    virtual bool CanAvoidActor(unsigned int aiActorID, unsigned int aiOtherActorID) const;
+    virtual void GetAvoidancePriority();
+    virtual bool CanActorDetectActorForAvoidance(unsigned int aiActorID, unsigned int aiOtherActorID) const;
 };
 
 // BSTSingletonExplicit<IMovementAvoidanceManager>::pInstanceS
@@ -246,7 +246,7 @@ public:
 // src: PC_PDB_2019 0x1425626d0
 bool MovementActorAvoidanceParameters::ShouldAvoidActor(unsigned int aiThisActorID, const MovementAvoidancePriority& arThisActorPriority, unsigned int aiOtherActorID, const MovementAvoidancePriority& arOtherActorPriority) const
 {
-    bool bret = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->CanAvoidActor(aiThisActorID, aiOtherActorID);
+    bool bret = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->CanActorDetectActorForAvoidance(aiThisActorID, aiOtherActorID);
     if (bret)
     {
         switch (GetActorAvoidanceType())

@@ -675,12 +675,12 @@ class MovementAgentPathFollowerStandard : public PathFollowerBase_MovementAgent_
 public:
     MovementAgentPathFollowerStandard();
     virtual void Update();
-    virtual void GetAgentType();
-    virtual void GetAgentSaveType();
+    virtual void Plan();
+    virtual void UpdatePath();
     virtual void QueryFollowing();
     virtual void SetFollowing();
-    virtual void GetDebugRenderingInterface();
-    virtual void Activate();
+    virtual void FinishIdle();
+    virtual void Handle();
     virtual void Tween();
 
 private:

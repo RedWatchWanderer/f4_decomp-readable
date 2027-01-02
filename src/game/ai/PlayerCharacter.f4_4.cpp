@@ -175,7 +175,7 @@ public:
     virtual void Unk176(); virtual void Unk177(); virtual void Unk178(); virtual void Unk179(); virtual void Unk180(); virtual void Unk181(); virtual void Unk182(); virtual void Unk183();
     virtual void Unk184(); virtual void Unk185(); virtual void Unk186(); virtual void Unk187(); virtual void Unk188(); virtual void Unk189(); virtual void Unk190(); virtual void Unk191();
     virtual void Unk192(); virtual void Unk193(); virtual void Unk194(); virtual void Unk195(); virtual void Unk196(); virtual void Unk197(); virtual void Unk198(); virtual void Unk199();
-    virtual void SetAvoidanceDisabled(bool controlled);
+    virtual void SetAIControlled(bool controlled);
 
     TESFileArray* SourceFiles;
     uint32_t iFormFlags;
@@ -658,7 +658,7 @@ public:
         if (bAiControlledToPos)
             fAiControlTimer = 0.0f;
         bAiControlledToPos = controlled;
-        SetAvoidanceDisabled(!bAiControlledFromPos && !bAiControlledToPos && !bAiControlledPackage);
+        SetAIControlled(!bAiControlledFromPos && !bAiControlledToPos && !bAiControlledPackage);
     }
 
     void SetAIControlledFromPos(bool controlled)
@@ -666,7 +666,7 @@ public:
         if (bAiControlledFromPos)
             fAiControlTimer = 0.0f;
         bAiControlledFromPos = controlled;
-        SetAvoidanceDisabled(!bAiControlledFromPos && !bAiControlledToPos && !bAiControlledPackage);
+        SetAIControlled(!bAiControlledFromPos && !bAiControlledToPos && !bAiControlledPackage);
     }
 
     InitializedSpinLock ActorToDisplayOnHUDLock;

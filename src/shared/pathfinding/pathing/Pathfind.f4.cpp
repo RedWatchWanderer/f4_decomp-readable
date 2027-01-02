@@ -254,7 +254,7 @@ class IMovementParameters;
 class __declspec(novtable) BSPathingRequest {
 public:
   virtual ~BSPathingRequest();
-  virtual void CopyTo(BSPathingRequest *) const;  // original: GetType() const
+  virtual void CopyTo(BSPathingRequest *) const;
   long refCount;
   BSPathingStart Start;
   BSPathingGoal Goal;

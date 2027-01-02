@@ -170325,7 +170325,7 @@
 "?GameScript_pDelayFunctorFactoriesA@ns_GameScript_InitializeFactories@@3PADA":"0x145adc910",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?Load@DelayFunctor@GameScript@ns_GameScript_DelayFunctor_LoadAndCreate@@AEAA_NAEBVBSStorage@3@IAEA_N@Z":"0x1412d4820",
-"?LoadImpl@DelayFunctor@GameScript@ns_GameScript_DelayFunctor_LoadAndCreate@@AEAA_NAEBVBSStorage@@IAEA_N@Z":"0x1412d4820",
+"?Load@DelayFunctor@GameScript@ns_GameScript_DelayFunctor_LoadAndCreate@@AEAA_NAEBVBSStorage@@IAEA_N@Z":"0x1412d4820",
 "?Lock@BSSpinLock@@QEAAXPEBD@Z":"0x1400244d0",
 "?MainStatusHandler_vftable_3@ns_atexit_StatusHandler_UIUtils@@3PAPEAXA":"0x142d8da48",
 "?MainStatus_UnregisterForStageEvents@ns_atexit_StatusHandler_UIUtils@@YAXPEAX@Z":"0x140d3e590",

@@ -604,7 +604,7 @@ class BGSImpactDataSet : public TESForm, public BGSPreloadable {
     BSTHashMap<const BGSMaterialType*, BGSImpactData*> ImpactMap;
 public:
     virtual ~BGSImpactDataSet();
-    virtual void GetFormComponentType();
+    virtual void QueueModels();
     BGSImpactDataSet() {
         cFormType = IPDS_ID;
         TESForm_InitializeData(this);

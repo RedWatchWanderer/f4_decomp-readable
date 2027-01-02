@@ -1637,7 +1637,7 @@ public:
     virtual void Serialize(JsonValue *);
     virtual void SerializeChanges(BinarySerializer *, bool);
     virtual unsigned char GetType();
-    virtual void OnValueChanged();
+    virtual void ValueChanged();
     unsigned id;
     bool dirtyGame, dirtyCompanion;
     PipboyValue *parent;
@@ -1651,7 +1651,7 @@ public:
     void set(T replacement) {
         if (value != replacement) {
             value = replacement;
-            OnValueChanged();
+            ValueChanged();
         }
     }
 };
@@ -1762,7 +1762,7 @@ void PipboyQuestData::UpdateObjective(const BGSInstancedQuestObjective &arQuestO
         BSFixedStringCS &string = *BSFixedStringCS_ctor_char(&temp, text);
         if (member->value.pData != string.pData) {
             member->value = string;
-            member->OnValueChanged();
+            member->ValueChanged();
         }
         BSFixedStringCS_dtor(&string);
     }

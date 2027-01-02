@@ -159,10 +159,10 @@ class MovementHandlerAgentPlayerControls : public HandlerBase_MovementHandlerAge
 public:
     MovementHandlerAgentPlayerControls();
     virtual void Update();
-    virtual void GetAgentType();
+    virtual void Handle();
     virtual void SetControls();
     virtual void QueryDeltas();
-    virtual void GetAgentSaveType();
+    virtual void Tween();
 
 private:
     Slots slots;

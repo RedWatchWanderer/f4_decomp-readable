@@ -97,7 +97,7 @@ class GameMenuBase : public IMenu
 protected:
     GameMenuBase();
 public:
-    virtual void MapCodeObjectFunctions();
+    virtual void Func_GameMenuBase();
 
     BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator> ShaderFXObjectsA;                                   // 70
     BSGFxShaderFXTarget* pFilterHolder;                                                        // 88

@@ -1875,7 +1875,7 @@ public:
   virtual void Serialize(void *);
   virtual void SerializeChanges(void *, bool);
   virtual unsigned char GetType();
-  virtual void OnValueChanged();
+  virtual void ValueChanged();
   unsigned id;
   bool dirtyGame, dirtyCompanion;
   PipboyValue *parent;
@@ -1886,7 +1886,7 @@ template <class T> struct PipboyPrimitiveValue : PipboyValue {
   void Set(T v) {
     if (value != v) {
       value = v;
-      OnValueChanged();
+      ValueChanged();
     }
   }
   T value;

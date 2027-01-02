@@ -69,7 +69,7 @@ public:
     virtual void Serialize(void *);
     virtual void SerializeChanges(void *, bool);
     virtual unsigned char GetType();
-    virtual void OnValueChanged();
+    virtual void ValueChanged();
     unsigned uiId;
     bool IsDirtyToGame, IsDirtyToCompanion;
     PipboyValue *pParentValue;

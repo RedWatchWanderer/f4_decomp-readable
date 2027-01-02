@@ -987,7 +987,7 @@ public:
     virtual void NotifyAnimationGraphImpl();                       // 0x08
     virtual void EventSuccessfullyProcessed();                       // 0x10
     virtual void ModifyInitialAnimationStateImpl();                       // 0x18
-    virtual bool GetAnimationGraphManagerImpl3(void** ppResult);    // 0x20
+    virtual bool GetAnimationGraphManagerImpl(void** ppResult);    // 0x20
 public:
     bool SetAnimationGraphTargets(void* pArg, bool bFlag);
 };
@@ -1010,7 +1010,7 @@ bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(void* arNodeToAnimat
     kSave.m_uiSaved = etMemContextS;
     etMemContextS = 0x73;
     void* spheldManager = NULL;
-    if (GetAnimationGraphManagerImpl3(&spheldManager))
+    if (GetAnimationGraphManagerImpl(&spheldManager))
         breturnVal = BSAnimationGraphManager_SetTargets(spheldManager, arNodeToAnimateA, abMapBonesC);
 
     ReleaseResult((BSAnimationGraphManager*)spheldManager);
@@ -2796,7 +2796,7 @@ struct IAnimationGraphManagerHolder
     virtual void Read();
     virtual void Write();
     virtual void Flush();
-    virtual bool GetAnimationGraphManagerImpl0(BSTSmartPointer_BSAnimationGraphManager& handle);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer_BSAnimationGraphManager& handle);
 
     bool IAnimationGraphManagerHolder_SetGraphVariableHelper_int(const char* name, const uint32_t& key);
 };
@@ -2805,7 +2805,7 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetGraphVariable
 {
     bool found = false;
     BSTSmartPointer_BSAnimationGraphManager spmanager;
-    if (GetAnimationGraphManagerImpl0(spmanager))
+    if (GetAnimationGraphManagerImpl(spmanager))
     {
         AnimationSystemUtils_SetGraphVariableFunctor_int setFunctor;
         BSFixedString_ctor_2(&setFunctor.VariableName, arVariable);

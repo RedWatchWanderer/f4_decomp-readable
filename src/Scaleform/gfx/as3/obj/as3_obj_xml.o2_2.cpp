@@ -5710,6 +5710,7 @@ public:
     virtual void vfunc45();
     virtual void vfunc46();
     virtual Namespace* FindNamespaceByPrefix(const ASString& uri, XML* lp) const;
+    virtual Namespace* FindNamespaceByURI(const ASString& uri, XML* lp) const;
 
     uint64_t unk08;
     uint64_t unk10;
@@ -5727,7 +5728,7 @@ public:
 class XMLElement : public XML
 {
 public:
-    virtual Namespace* FindNamespaceByPrefix(const ASString& uri, XML* lp) const;
+    virtual Namespace* FindNamespaceByURI(const ASString& uri, XML* lp) const;
 
     SPtr<Namespace> Ns;
     ArrayLH<SPtr<Namespace> > Namespaces;
@@ -5746,7 +5747,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x142187130
-Namespace* XMLElement::FindNamespaceByPrefix(const ASString& uri, XML* lp) const
+Namespace* XMLElement::FindNamespaceByURI(const ASString& uri, XML* lp) const
 {
     Namespace* result = 0;
     const SPtr<Namespace>* pNs = FindNamespace(uri);
