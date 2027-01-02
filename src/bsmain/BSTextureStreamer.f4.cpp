@@ -678,7 +678,7 @@ class NiTexture : public NiRefObject {
 };
 
 
-namespace BSGraphics { struct TextureHeader {}; }
+namespace BSGraphics {  }
 namespace BSTextureDB { struct DBTraits {}; }
 
 namespace BSResource {
@@ -2417,16 +2417,8 @@ namespace ns_BSTextureStreamer_Manager_RequestPrefetch_BSResource {
 
 namespace BSResource
 {
-    struct FileID
-    {
-        uint32_t uiFile;  // 0x0
-        uint32_t uiExt;   // 0x4
-    };
 
-    struct ID : FileID
-    {
-        uint32_t uiDir;   // 0x8
-    };
+    struct ID;
 }
 
 namespace BSGraphics

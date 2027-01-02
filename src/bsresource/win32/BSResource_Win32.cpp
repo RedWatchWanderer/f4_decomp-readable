@@ -146,10 +146,7 @@ struct LooseFileLocation
     uint8_t pad1d[3];
 };
 
-struct CacheDrive
-{
-    uint64_t data[6];
-};
+struct CacheDrive;
 
 namespace BSResource
 {

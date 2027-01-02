@@ -915,12 +915,7 @@ void BSLightingShaderProperty::LoadTextureSet(uint32_t apcfilename)
 namespace ns_BSLightingShaderProperty_FindPerPixelLighting {
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
 
-class NiRTTI
-{
-public:
-	const char* m_pcName;
-	const NiRTTI* m_pkBaseRTTI;
-};
+class NiRTTI;
 
 class NiAVObject;
 class NiNode;
@@ -1602,7 +1597,6 @@ unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProp
 
 // @f4 0x1427cfb40  bsshader/shaders/BSLightingShaderProperty.cpp:2996
 namespace ns_BSLightingShaderProperty_DoClearRenderPasses {
-struct RenderPassArray { char pad00[0x8]; };   // the members used here
 
 uint64_t BSShaderProperty_RenderPassArray_Clear(uint64_t);
 uint64_t BSRenderPass_dtor(uint64_t);

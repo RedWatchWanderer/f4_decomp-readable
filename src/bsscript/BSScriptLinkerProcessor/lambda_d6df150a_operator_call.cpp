@@ -549,51 +549,12 @@ namespace BSScript
 
     namespace ByteCode
     {
-        // src: PDB 1.10.155 (class Argument: the enumeration and its enumerators, members)
-        class Argument
-        {
-        public:
-            enum Type
-            {
-                None = 0,
-                Var = 1,
-                StringLit = 2,
-                IntLit = 3,
-                FloatLit = 4,
-                BoolLit = 5,
-                LocalVar = 6,
-                MemberVar = 7,
-                TypeName = 8,
-                TYPE_MAX = 9,
-                TYPE_BITS = 4
-            };
-
-            Argument();
-            ~Argument();
-            Argument& operator=(const Argument& arOther);
-
-            Type kType;              // 00
-            char cValBuffer[8];      // 04
-        };
     }
 
     namespace UnlinkedTypes
     {
-        // src: PDB 1.10.155 (struct ObjVariable: members)
-        struct ObjVariable
-        {
-            BSFixedString sType;     // 00
-            unsigned int uiUserFlags;  // 08
-            bool bIsConst;           // 0c
-        };
 
-        // src: PDB 1.10.155 (struct ObjStruct: members)
-        struct ObjStruct
-        {
-            BSTScrapHashMap<BSFixedString, ObjVariable> Variables;                  // 00
-            BSTScrapHashMap<BSFixedString, ByteCode::Argument> InitialValues;       // 30
-            BSTScrapHashMap<BSFixedString, BSFixedString> DocStrings;               // 60
-        };
+        struct ObjStruct;
 
         // src: PDB 1.10.155 (struct Object: the member at 0xc0, the gaps, the size, 0x240)
         struct Object

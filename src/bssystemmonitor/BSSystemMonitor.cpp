@@ -928,12 +928,6 @@ struct DBTraits {};
 
 namespace BSResource {
 
-struct ID {
-    uint32_t uiFile;
-    uint32_t uiExt;
-    uint32_t uiDir;
-};
-
 struct DAP {};
 
 template <class TTraits>

@@ -29,13 +29,7 @@ namespace BSPlatform {
 enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSSearchParams;
-class BSUserContent {
-public:
-    enum AbuseType { kAbuse_Default = 0 };
-    uint8_t data[0x158];
-    ~BSUserContent();
-    void Clear();
-};
+class BSUserContent;
 
 typedef std::function<void(BNetResult, uint64_t, const char*)> LocalFn;
 } // namespace BSPlatform

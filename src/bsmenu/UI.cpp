@@ -2714,10 +2714,7 @@ void Scaleform_RefCountImpl_Release(void* object) throw();
 struct Listener;
 int UI_lambda_5be6560c_operator_call(void* context, Listener* listener);
 
-struct Listener
-{
-    char unknown[1];
-};
+struct Listener;
 
 class UI
 {

@@ -1019,12 +1019,7 @@ public:
     uint32_t ElementsA_iSize;
 };
 
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
-};
+class ICachedErrorMessage;
 
 class ErrorLogger
 {
@@ -1326,13 +1321,6 @@ public:
     uint32_t ElementsA_iAllocSize;
     uint32_t unk24;
     uint32_t ElementsA_iSize;
-};
-
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
 };
 
 class ErrorLogger
@@ -8868,10 +8856,7 @@ namespace ns_BSScript_Internal_ScopedVariableLock_dtor {
 // src: PC_PDB_2019 0x1427824d0
 namespace BSScript
 {
-	struct Variable
-	{
-		void* data[2];
-	};
+	class Variable;
 
 	namespace Internal
 	{

@@ -984,13 +984,7 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
 
 // @f4 0x1427cbbf0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiColorA {
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
+class NiStream;
 
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)

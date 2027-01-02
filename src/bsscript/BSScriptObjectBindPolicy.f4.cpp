@@ -3200,10 +3200,7 @@ template <class T, class RefManager>
 class BSTSmartPointer;
 
 namespace BSScript {
-// src: PC_PDB_2019 (class name)
-struct IHandleReaderWriter {
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 
 // src: PC_PDB_2019 (class name)
 class BoundScript {
@@ -3648,9 +3645,7 @@ namespace BSScript {
         };
     };
 
-    struct IHandleReaderWriter {
-        virtual ~IHandleReaderWriter();
-    };
+    struct IHandleReaderWriter;
 
     class BoundScript {
     public:

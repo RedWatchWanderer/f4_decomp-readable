@@ -258,16 +258,6 @@ Archive* ArchiveManager::GetArchive(const char* apArchiveName)
 namespace ns_ArchiveManager_GetFile {
 enum ARCHIVE_TYPE { ARCHIVE_TYPE_ALL = 0xffff };
 class ArchiveFile;
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (!newRefCount)
-      DeleteThis();
-  }
-};
 class Archive {
 public:
   char streamState[0x1b0];
@@ -403,16 +393,6 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
 // @f4 0x141b5b130  bssystem/Archive.cpp:865
 namespace ns_ArchiveManager_GetArchiveForFile {
 enum ARCHIVE_TYPE { ARCHIVE_TYPE_ALL = 0xffff };
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (!newRefCount)
-      DeleteThis();
-  }
-};
 class Archive {
 public:
   char streamState[0x1b0];
@@ -548,16 +528,6 @@ public:
   unsigned iCRC;
   static void MakeDirAndFile(char const *apString, BSHash &arDirHash,
                              BSHash &arFileHash);
-};
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&m_uiRefCount);
-    if (count == 0)
-      DeleteThis();
-  }
 };
 class Archive {
 public:
@@ -885,12 +855,6 @@ public:
 
 // src: PC_PDB_2019 (the archive and file classes): only the members this function reads, at the offsets the
 // class layouts give.
-class BSFileEntry : public BSHash
-{
-public:
-    unsigned int iSize;
-    unsigned int iOffset;
-};
 
 class BSDirectoryEntry : public BSHash
 {
@@ -1032,17 +996,6 @@ public:
     if (value > other.value)
       return 1;
     return 0;
-  }
-};
-
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (!newRefCount)
-      DeleteThis();
   }
 };
 

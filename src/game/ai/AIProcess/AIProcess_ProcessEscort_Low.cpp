@@ -60,11 +60,7 @@ struct LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 struct MiddleLowProcessData;
-struct MiddleHighProcessData
-{
-    unsigned char unknown000[0x68];
-    TESPackage* pRunOncePackage;
-};
+struct MiddleHighProcessData;
 struct HighProcessData;
 struct ObjectstoAcquire;
 class BGSListForm;

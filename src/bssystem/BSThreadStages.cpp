@@ -387,9 +387,7 @@ void BSThreadStages_lambda_89f1a5d9_operator_call(void*, Arg1* rValue)
 
 // @f4 0x141b63400  bssystem/BSThreadStages.cpp:61
 namespace ns_BSThreadStages_lambda_89f1a5d9_helper_func_cdecl {
-struct BSThreadStages
-{
-};
+class BSThreadStages;
 
 void BSThreadStages_dtor(BSThreadStages* object);
 

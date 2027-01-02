@@ -447,12 +447,7 @@ DebugText::~DebugText()
 
 // @f4 0x14211b100  bsmenu/DebugText.cpp:572
 namespace ns_DebugText_Print {
-struct DrawText {
-  virtual void Destroy();
-  virtual void AddRef();
-  virtual void Release();
-  virtual void SetText(const char *, size_t);
-};
+struct DrawText;
 class NiNode;
 struct DebugTextData {
   float fX, fY;

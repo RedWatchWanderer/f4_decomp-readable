@@ -1125,19 +1125,7 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;   // the renderer
 
 namespace BSPrecomputedVisibility
 {
-// src: PC_PDB_2019 (BSPrecomputedVisibility::MultiCellVisibilityData)
-class MultiCellVisibilityData
-{
-public:
-    bool ExecuteDynamicObjectQuery(NiAVObject* apObject, const NiCamera* apCamera, const Umbra::ShadowCullerExt* apUmbraObject,
-                                   bool abFlag, bool abForce,
-                                   BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>* apObjectA,
-                                   BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>* const apBoundsA);
-    bool ExecuteDynamicObjectQuery(NiAVObject* apObject, const NiCamera* apCamera, const Umbra::OcclusionBuffer* apUmbraObject,
-                                   bool abFlag, bool abForce,
-                                   BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>* apObjectA,
-                                   BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>* const apBoundsA);
-};
+class MultiCellVisibilityData;
 }
 
 // The visibility data singleton (BSPrecomputedVisibility::MultiCellVisibilityData::pInstance).
@@ -1327,15 +1315,7 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;   // the renderer
 
 namespace BSPrecomputedVisibility
 {
-// src: PC_PDB_2019 (BSPrecomputedVisibility::MultiCellVisibilityData)
-class MultiCellVisibilityData
-{
-public:
-    bool ExecuteDynamicObjectQuery(NiAVObject* apObject, const NiCamera* apCamera, const Umbra::ShadowCullerExt* apUmbraObject,
-                                   bool abFlag, bool abForce,
-                                   BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>* apObjectA,
-                                   BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>* const apBoundsA);
-};
+class MultiCellVisibilityData;
 }
 
 // The visibility data singleton (BSPrecomputedVisibility::MultiCellVisibilityData::pInstance).

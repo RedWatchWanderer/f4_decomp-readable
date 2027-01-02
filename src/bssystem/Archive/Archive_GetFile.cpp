@@ -224,17 +224,6 @@ public:
     unsigned __int64 uiUncompressedBufferReadSize;
 };
 
-// src: PDB 1.10.155 (class, members, the static member and their parameters)
-class ArchiveManager
-{
-public:
-    static void InvalidateFileInArchives(BSHash& arDirectoryHash, BSHash& arFileHash, unsigned int aiArchiveTypes);
-    static class Archive* GetArchiveForFileEntry(class BSFileEntry* apFileEntry);
-
-    static BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>* pArchiveList;
-    static NiPointer<Archive> spLastArchive;
-};
-
 extern BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>* ArchiveManager_pArchiveList;   // ArchiveManager::pArchiveList
 extern NiPointer<Archive> ArchiveManager_spLastArchive;                                     // ArchiveManager::spLastArchive
 

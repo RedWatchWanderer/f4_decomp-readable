@@ -523,10 +523,7 @@ struct MovementCorrectionData
     float values[5];                // 0x60
 };
 
-struct MovementTweenerAgentTargetPosAndVel
-{
-    char pad00[0x20];
-};
+class MovementTweenerAgentTargetPosAndVel;
 
 void MovementTweenerAgentTargetPosAndVel_SetCorrection(MovementTweenerAgentTargetPosAndVel* self, MovementCorrectionData* params, NiPoint3* position,
                    NiPoint3* velocity, NiPoint3* target,

@@ -11655,13 +11655,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_GetErrorMsg(Messag
 
 // @f4 0x1427a96d0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_af63e1f7_GetErrorMsg {
-// The error object this cache reads its message parts from. Only the members this function
-// touches are named; the rest of its layout is unknown.
-struct ErrorInfo {
-    void* asCurProperty;
-    void* apCurInfo;
-    void* aUnlinkedClass;
-};
+struct ErrorInfo;
 
 // A lazily formatted script error message. src: RTTI
 // (?$CachedErrorMessageImpl@V<lambda_...>@@@Internal@BSScript, virtual function slot 1).

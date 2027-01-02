@@ -139,11 +139,6 @@ enum ErrorCode {
     RC_UNSUPPORTED = 8
 };
 
-class Stream {
-public:
-    virtual ~Stream();
-};
-
 class AsyncStream {
 public:
     virtual ~AsyncStream();

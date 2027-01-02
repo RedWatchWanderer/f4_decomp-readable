@@ -560,7 +560,7 @@ struct ID3D11Buffer : ID3D11Resource {};
 struct ID3D11View : ID3D11DeviceChild {
   virtual void GetResource(ID3D11Resource **) throw() = 0;
 };
-struct ID3D11ShaderResourceView : ID3D11View {};
+struct ID3D11ShaderResourceView;
 struct D3D11_MAPPED_SUBRESOURCE {
   void *pData;
   unsigned RowPitch, DepthPitch;
@@ -811,11 +811,6 @@ struct ImageSpaceShaderParam
 	char data[0x90];
 };
 
-
-struct ImageSpaceTexture
-{
-	char data[0x28];
-};
 
 struct Member320
 {

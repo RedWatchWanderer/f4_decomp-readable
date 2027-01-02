@@ -211,10 +211,7 @@ int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned cha
 
 // @f4 0x141b475d0  bssystem/win32/BSSystemFile_Win32.cpp:553
 namespace ns_BSSystemFile_SetTime {
-struct _FILETIME {
-    unsigned long dwLowDateTime;
-    unsigned long dwHighDateTime;
-};
+struct _FILETIME;
 
 
 extern "C" __declspec(dllimport) int __stdcall SetFileTime(void* file, const _FILETIME* created, const _FILETIME* accessed, const _FILETIME* written);
@@ -627,14 +624,6 @@ int32_t BSSystemFile::BSSystemFile_DoReadAsync(void* apvBuffer, size_t auiBytes,
 
 // @f4 0x141b47c40  bssystem/win32/BSSystemFile_Win32.cpp:477
 namespace ns_BSSystemFile_DoWriteAsync {
-// src: PDB 1.10.155
-struct _OVERLAPPED {
-    unsigned __int64 Internal;      // 0x00
-    unsigned __int64 InternalHigh;  // 0x08
-    unsigned long Offset;           // 0x10
-    unsigned long OffsetHigh;       // 0x14
-    void* hEvent;                   // 0x18
-};
 
 
 // src: PDB 1.10.155

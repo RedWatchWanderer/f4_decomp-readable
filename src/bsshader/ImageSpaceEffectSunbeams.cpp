@@ -97,11 +97,7 @@ public:
     void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
 };
 
-class ImageSpaceTexture {
-public:
-    void SetClampMode(int aeMode);
-    int GetStencilBuffer() const;
-};
+class ImageSpaceTexture;
 
 
 class ImageSpaceEffect {

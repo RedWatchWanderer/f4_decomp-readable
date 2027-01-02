@@ -3743,7 +3743,7 @@ extern "C" {
 
 namespace BSScript {
     class IVirtualMachine {};
-    class ErrorLogger {};
+    class ErrorLogger;
     class Stack;
 
     namespace Internal {
@@ -8578,7 +8578,7 @@ public:
 };
 
 namespace BSScript {
-    class ErrorLogger {};
+    class ErrorLogger;
 
     class Stack;
 
@@ -18128,7 +18128,7 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
 
 // @f4 0x142756f00  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_2 {
-struct Object { uint64_t unk00; };
+struct Object;
 extern "C" void BSScript_Object_IncRef(Object* obj);
 
 struct BSTSmartPointer_BSScript_Object {

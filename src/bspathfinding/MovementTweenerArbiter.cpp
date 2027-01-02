@@ -506,10 +506,6 @@ extern const __m128 DirectX_g_XMNegateX;
 
 struct NiPoint3Local { float x, y, z; };
 
-struct __declspec(align(16)) NiMatrix3 {
-    __m128 m_pEntry[3];
-};
-
 struct NiTransform {
     NiMatrix3 m_Rotate;
     float m_Translate_x, m_Translate_y, m_Translate_z;

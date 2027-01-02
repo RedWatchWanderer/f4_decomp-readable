@@ -1919,10 +1919,7 @@ void* std_vector_end_UgcReleaseNote(PointerStruct* src, void* dst)
 
 // @f4 0x1426b2fc0
 namespace ns_std_vector_erase_FixedString_10 {
-struct Entry {
-    void* m_dynamicBuffer__Myfirst;
-    void (*m_dynamicBuffer__Mylast)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -2007,10 +2004,7 @@ Iter Vec::std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_eras
 
 // @f4 0x1426b3120
 namespace ns_std_vector_erase_MediaImageFile {
-struct Entry {
-    void* object;
-    void (*release)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -9508,9 +9502,7 @@ void __cdecl atexit_BSFixedString_QEmptyString_empty();
 
 namespace BSScript {
 
-struct IHandleReaderWriter {
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 
 class BoundScript {
 public:
@@ -10676,13 +10668,9 @@ namespace BSContainer
 
 namespace BSScript
 {
-    class BSStorage
-    {
-    };
+    class BSStorage;
 
-    class IHandleReaderWriter
-    {
-    };
+    struct IHandleReaderWriter;
 
     class BoundScript
     {
@@ -10997,7 +10985,7 @@ struct EntryView
     uint8_t* occupied;
 };
 
-struct ClearAttachedScriptsFunctor {};
+struct ClearAttachedScriptsFunctor;
 
 static inline void FreeMemory(void* memory)
 {

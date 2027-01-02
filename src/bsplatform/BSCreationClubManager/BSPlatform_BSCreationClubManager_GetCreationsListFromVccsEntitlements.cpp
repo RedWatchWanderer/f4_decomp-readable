@@ -109,12 +109,7 @@ namespace BSPlatform
         BNetResult FlushRequest(uint64_t auiRequestID);
     };
 
-    class BSBNetAccountManager
-    {
-    public:
-        bool IsLoggedIn(bool abFlag) const;
-
-    };
+    class BSBNetAccountManager;
 }
 
 // GetCreationsListFromVccsEntitlements's lambda: captures the result and the out-parameter by reference

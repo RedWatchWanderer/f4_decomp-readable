@@ -14,7 +14,6 @@ inline void operator delete[](void* apMemory) {
 }
 
 namespace bnet_std {
-struct void_t {};
 }
 
 namespace bnet {

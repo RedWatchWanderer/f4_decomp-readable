@@ -279,12 +279,6 @@ struct RefObject
     long refCount;
 };
 
-struct IMovementState
-{
-    virtual void unk00();
-    virtual uint32_t DoGetNumericID();
-};
-
 struct Embedded
 {
     virtual void unk00();

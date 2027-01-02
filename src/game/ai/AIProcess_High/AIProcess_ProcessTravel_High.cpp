@@ -584,15 +584,7 @@ public:
     unsigned int uiFilter;
 };
 
-// src: PDB 1.10.155 (the loaded data of a reference: its flags at 0x20)
-struct LOADED_REF_DATA
-{
-    uint64_t HandleList_pHead;
-    uint64_t m_spData3D_m_pObject;
-    uint64_t pCurrentWaterType;
-    uint64_t unk18;
-    unsigned char ucFlags;
-};
+struct LOADED_REF_DATA;
 
 // src: PDB 1.10.155 (the instance data of a weapon, reference counted)
 class TBO_InstanceData : public BSIntrusiveRefCounted
@@ -610,9 +602,7 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-class NiNode : public NiAVObject
-{
-};
+class NiNode;
 
 // src: PDB 1.10.155 (the weapon form: the weapon type in its data)
 class TESObjectWEAP

@@ -862,7 +862,6 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
 
 // @f4 0x1425354c0
 namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor {
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 extern void* MovementMessageActivateDoor_vftable_MovementMessageDoor[];extern void* MovementMessageActivateDoor_vftable_IPathFollowerAction[];extern void* MovementMessageDoor_vftable[];
 struct BSPathingDoor{virtual ~BSPathingDoor();long uiRefCount;};
 struct Part{void* vtable;void IPathFollowerAction_dtor();};

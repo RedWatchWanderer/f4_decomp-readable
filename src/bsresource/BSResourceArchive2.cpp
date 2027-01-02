@@ -158,10 +158,7 @@ StreamOpenedEvent::StreamOpenedEvent(BSFixedString&& amStreamName, BSFixedString
 
 // @f4 0x141b6f490  bsresource/BSResourceArchive2.cpp:1920
 namespace ns_BSResource_Archive2_StreamOpenedEvent_dtor {
-struct StreamOpenedEvent {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct StreamOpenedEvent;
 
 void BSFixedString_dtor(StreamOpenedEvent* obj);
 
@@ -3666,11 +3663,7 @@ extern "C" Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(Entry*
 namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2 {
 extern "C" void BSFixedString_ctor(void* self);
 
-struct Entry {
-    void* unk00;
-    uint32_t NameID_uiDir;
-    uint32_t unk0c;
-};
+struct Entry;
 
 extern "C" Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2(Entry* self)
 {
@@ -3738,8 +3731,6 @@ public:
 
 namespace Archive2 {
 
-class RegisteredEvent {};
-struct ClearRegistryEvent {};
 
 struct IndexVtblBase {
     void* Vtbl[2];
@@ -6979,15 +6970,9 @@ bool BSBTreeFile::BPTree<
 
 // @f4 0x141b78430  bsresource/BSResourceArchive2.cpp:1235
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoClone {
-// The node the new object is built against.  src: reasoned name
-struct AsyncReaderStream {
-    char pad00[0x10];
-};
+struct AsyncReaderStream;
 
-// The object the new instance is attached to.  src: reasoned name
-struct Target {
-    char pad00[0x08];
-};
+struct Target;
 
 // A stored copy of the per-thread allocation context word.  src: reasoned name
 struct ContextWord {
@@ -7269,10 +7254,7 @@ enum ErrorCode {
     kUnsupported = 8
 };
 
-// A buffer for packet-aligned reads.  src: modding community (CommonLibF4 BSResource::AsyncStream::PacketAlignedBuffer)
-struct PacketAlignedBuffer {
-    uint64_t uiResultOffset;
-};
+struct PacketAlignedBuffer;
 
 // An asynchronous resource stream: flags at 0xc (bit 0: unusable), slot 7 starts a packet-aligned read.  src: modding community (CommonLibF4 BSResource::AsyncStream)
 class AsyncStream {
@@ -8215,22 +8197,6 @@ public:
 } // namespace BSResource
 
 namespace BGSCombinedCellGeometryDB {
-class CDXInfoKey {
-public:
-    uint64_t HighBits;
-    uint64_t LowBits;
-
-    __forceinline const CDXInfoKey& GetKey() const { return *this; }
-    __forceinline bool operator==(const CDXInfoKey& o) const {
-        return HighBits == o.HighBits && LowBits == o.LowBits;
-    }
-    __forceinline bool operator<(const CDXInfoKey& o) const {
-        return HighBits < o.HighBits || (HighBits == o.HighBits && LowBits < o.LowBits);
-    }
-    __forceinline bool operator>(const CDXInfoKey& o) const {
-        return HighBits > o.HighBits || (HighBits == o.HighBits && LowBits > o.LowBits);
-    }
-};
 namespace CDX { class Pager; }
 } // namespace BGSCombinedCellGeometryDB
 
@@ -8270,22 +8236,11 @@ struct Entry {
 };
 }
 
-class MasterTexture {
-public:
-    struct IDToVirtualEntry {
-        BSResource::ID ID;
-        uint32_t uiVirtualIndex;
-
-        __forceinline const BSResource::ID& GetKey() const { return ID; }
-    };
-};
+class MasterTexture;
 
 } // namespace BSTextureArray
 
 namespace BSGraphics {
-struct TextureHeader {
-    uint64_t ui64;
-};
 }
 
 namespace BSTextureStreamer {

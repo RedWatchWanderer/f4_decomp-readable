@@ -722,16 +722,6 @@ class BSStorage;
 namespace BSScript {
 namespace Internal {
 
-// Scrap-heap allocator the arena pages come from.
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;  // 00
-};
-
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
-{
-};
-
 // Page-based arena of interned strings, 32 per page.
 class BSTObjectArena
 {
@@ -7785,9 +7775,6 @@ void std_default_delete_operator_call_BSTObjectArena_32(void* unused, void* _Ptr
 
 // @f4 0x142715e10  VC/Memory:1149
 namespace ns_std_default_delete_operator_call_BSTScrapHashMap {
-struct Block {
-    void* owner;     // -8
-};
 void BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(void* member);
 void ScrapHeap_Deallocate(void* heap, void* block);
 

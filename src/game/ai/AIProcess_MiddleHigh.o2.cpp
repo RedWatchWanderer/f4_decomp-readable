@@ -299,11 +299,7 @@ namespace ns_hkArrayUtil_construct_hknpMotionCinfo {
 // Resets the record.  src: reasoned name
 extern "C" void hknpMotionCinfo_ctor(void* aRecord);
 
-// The record, 0x70 bytes.  src: reasoned name
-struct hknpMotionCinfo
-{
-    char m_auData[0x70];
-};
+struct hknpMotionCinfo;
 
 // Resets a run of records.
 // src: reasoned name
@@ -800,11 +796,6 @@ void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 void AnimationStanceFireLocationData_NiPoint3_dtor(void*);
-
-struct Element
-{
-    uint8_t pad0[0x30];
-};
 
 struct BSTArray
 {

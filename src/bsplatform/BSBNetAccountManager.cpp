@@ -2209,9 +2209,6 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bool_BSBNetAccoun
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 namespace bnet_std {
-struct void_t
-{
-};
 }
 
 namespace bnet {
@@ -3700,9 +3697,6 @@ namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bool_BSBNetAccountManage
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 namespace bnet_std {
-struct void_t
-{
-};
 }
 
 namespace bnet {
@@ -3753,20 +3747,7 @@ public:
     static __forceinline T* New(A1 arg1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(arg1); }
 };
 
-class UniquePtrFactory
-{
-public:
-    template <class T>
-    static UniquePtr<T> Create(T* p);
-};
 }
-
-class CallbackFactory
-{
-public:
-    template <class T, class A1>
-    static UniquePtr<T> Create(A1 a1);
-};
 
 }
 
@@ -9528,7 +9509,7 @@ void* BSPlatform_BSEntitlement_scalar_deleting_dtor(void* self, int flags)
 
 // @f4 0x1425bf3d0
 namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor {
-extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct ExternalAuthInfo{void* vtable;void* field8;Buffer m_payload_m_dynamicBuffer;~ExternalAuthInfo(){vtable=bnet_ExternalAuthInfo_vftable;}ExternalAuthInfo* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};ExternalAuthInfo* ExternalAuthInfo::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~ExternalAuthInfo();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct ExternalAuthInfo{void* vtable;void* field8;Buffer m_payload_m_dynamicBuffer;~ExternalAuthInfo(){vtable=bnet_ExternalAuthInfo_vftable;}ExternalAuthInfo* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};ExternalAuthInfo* ExternalAuthInfo::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~ExternalAuthInfo();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor
 
 // @f4 0x1425bf460

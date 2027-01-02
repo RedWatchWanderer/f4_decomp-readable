@@ -38,28 +38,6 @@ enum MEM_CONTEXT
     MC_VM_TYPES = 0x15
 };
 
-// src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
-class AutoMemContext
-{
-public:
-    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
-    {
-        Enter(memContext, overridable, apFile, aiLine);
-    }
-
-    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
-    {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS;
-        etMemContextS = (unsigned int)memContext;
-    }
-
-    void Leave() { etMemContextS = (unsigned int)iOldMemContext; }
-
-    ~AutoMemContext() { Leave(); }
-
-    MEM_CONTEXT iOldMemContext;
-};
-
 namespace BSStringPool
 {
     class Entry;

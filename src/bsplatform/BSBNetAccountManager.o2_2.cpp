@@ -976,7 +976,7 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -1803,7 +1803,7 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -1946,7 +1946,7 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -2703,7 +2703,7 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -2847,10 +2847,7 @@ public:
     UniquePtr<User> user;
 };
 
-class AccountAuthenticationStatus {
-public:
-    unsigned char m_systems[3000];
-};
+class AccountAuthenticationStatus;
 } // namespace bnet
 
 extern "C" const char* bnet_User_GetId(bnet::User*);

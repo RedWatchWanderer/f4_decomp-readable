@@ -5199,10 +5199,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_ByteCode()
 
 // @f4 0x14272a780
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_UnlinkedTypes {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 

@@ -776,12 +776,7 @@ public:
     virtual IMovementQueryPathFollowing* GetInterface(const MovementInterfaceID& arID);
 };
 
-struct MovementPathManagerUpdateData {
-    enum UPDATE_TYPE { UPDATE_NORMAL = 0 };
-
-    float fTimeDelta;
-    UPDATE_TYPE eUpdateType;
-};
+struct MovementPathManagerUpdateData;
 
 class BSPathingRequest;
 class BSPathingSolution;

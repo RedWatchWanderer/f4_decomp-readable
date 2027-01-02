@@ -145,7 +145,7 @@ namespace ns_BSSystemFileStreamer_RequestAt {
 
 namespace BSSystemFileStreamer
 {
-    struct ID { unsigned int uiID; };
+    struct ID;
 
     class Streamer
     {
@@ -209,10 +209,7 @@ public:
 
 namespace BSSystemFileStreamer
 {
-    struct ID
-    {
-        unsigned int uiID;
-    };
+    struct ID;
 
     struct Entry;
     struct ControlRequest;
@@ -405,11 +402,7 @@ public:
 
 namespace BSSystemFileStreamer
 {
-    // src: PC_PDB_2019 (layout)
-    struct ID
-    {
-        uint32_t uiID;
-    };
+    struct ID;
 
     class Streamer
     {
@@ -3919,9 +3912,7 @@ public:
 // src: PC_PDB_2019 (namespace, class and member names).  Reasoned layouts.
 namespace BSSystemFileStreamer {
 
-    struct ID {
-        unsigned int uiID;
-    };
+    struct ID;
 
     // How an asynchronous read reports back.
     struct AsyncParams {
@@ -3966,7 +3957,7 @@ namespace BSSystemFileStreamer {
 namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_uint {
 class BSEventFlag {public:HANDLE hEvent;void Set(){SetEvent(hEvent);}};
 namespace BSSystemFileStreamer {
-struct ID {unsigned uiID;};
+struct ID;
 class Streamer { unsigned __int64 field000; unsigned __int64 field008; unsigned __int64 field010; unsigned __int64 field018; unsigned __int64 RegisteredPaths_pTerminator; unsigned __int64 field028; unsigned __int64 RegisteredPaths_pTable; unsigned __int64 FileVersionA_pBuffer; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 FileVersionProtect; unsigned __int64 field058; unsigned __int64 Control_CriticalSection_CriticalSection_DebugInfo; unsigned __int64 field068; unsigned __int64 Control_CriticalSection_CriticalSection_OwningThread; unsigned __int64 Control_CriticalSection_CriticalSection_LockSemaphore; unsigned __int64 Control_CriticalSection_CriticalSection_SpinCount; unsigned __int64 Control_m_ThreadHandle; unsigned __int64 Control_m_ParentHandle; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 Control_pThis; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 PhysicalRead_CriticalSection_CriticalSection_DebugInfo; unsigned __int64 field0c8; unsigned __int64 PhysicalRead_CriticalSection_CriticalSection_OwningThread; unsigned __int64 PhysicalRead_CriticalSection_CriticalSection_LockSemaphore; unsigned __int64 PhysicalRead_CriticalSection_CriticalSection_SpinCount; unsigned __int64 PhysicalRead_m_ThreadHandle; unsigned __int64 PhysicalRead_m_ParentHandle; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 PhysicalRead_pThis; unsigned __int64 field110; public:BSEventFlag ControlHasWork;bool Request(BSSystemFile const* apFile, ID const& arID, void* apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, unsigned aPriority, volatile unsigned* apSignal, unsigned& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag);bool ReadAtAsync(BSSystemFile const* apFile, ID const& arID, void* apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, unsigned aPriority, volatile unsigned* apSignal, unsigned& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag);};
 // src: PC_PDB_2019 0x141b4c5f0
 bool Streamer::ReadAtAsync(BSSystemFile const* apFile, ID const& arID, void* apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, unsigned aPriority, volatile unsigned* apSignal, unsigned& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag){bool bresult=Request(apFile,arID,apBuffer,aSize,aOffset,aPriority,apSignal,arSignalsToWait,apRead,abCache,apEventFlag);if(bresult&&*apSignal!=arSignalsToWait)ControlHasWork.Set();return bresult;}

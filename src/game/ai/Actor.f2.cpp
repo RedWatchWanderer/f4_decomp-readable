@@ -8352,13 +8352,6 @@ public:
 	long			unk0C;
 };
 
-// The keyword interface a form exposes; HasKeyword is its second virtual slot.
-struct IKeywordFormBase
-{
-	virtual ~IKeywordFormBase();
-	virtual bool HasKeyword(const BGSKeyword *keyword, void *unk);
-};
-
 struct Actor
 {
 	char				unk00[0x20];		// 0x000

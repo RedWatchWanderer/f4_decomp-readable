@@ -1628,11 +1628,7 @@ private:
 // src: modding community, linked list with head, tail and count
 template <class T>
 class NiTPointerList {
-    struct Node {
-        Node* next;
-        Node* previous;
-        T item;
-    };
+    struct Node;
 
     Node* head;
     Node* tail;

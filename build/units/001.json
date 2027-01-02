@@ -119808,7 +119808,7 @@
 },
 {
 "address":"0x141cb6f50",
-"symbol":"?HandleLoadToArraySliceRequest@Manager@BSTextureStreamer@ns_BSTextureStreamer_Manager_HandleLoadToArraySliceRequest@@QEAAXAEAUTextureModifyBatch@23@AEAULocalHeap@23@PEAUTextureRequest@23@@Z",
+"symbol":"?HandleLoadToArraySliceRequest@Manager@BSTextureStreamer@ns_BSTextureStreamer_Manager_HandleLoadToArraySliceRequest@@QEAAXAEAUTextureModifyBatch@23@AEAVLocalHeap@23@PEAUTextureRequest@23@@Z",
 "size":424
 },
 {

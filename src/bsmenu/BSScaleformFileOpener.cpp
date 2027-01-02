@@ -743,7 +743,7 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 
 // @f4 0x142115410  bscore/bstintrusiverbtree.h:45
 namespace ns_BSTIntrusiveRBTree_Iterate_ScaleformFile {
-namespace ScaleformFile { struct FileData {}; struct DBTraits {}; }
+namespace ScaleformFile { struct FileData; struct DBTraits {}; }
 namespace BSResource {
 template<class T> class EntryDB {};
 template<class T, class D> struct EntryDBTraits { struct CArgs {}; };
@@ -3230,10 +3230,7 @@ namespace ScaleformFile
 
     struct DBTraits
     {
-        struct ArgsType
-        {
-            char* RealPath;
-        };
+        struct ArgsType;
 
         static void Create(
             BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspCurr,
@@ -3625,7 +3622,7 @@ namespace ScaleformFile
 
 namespace BSResource
 {
-    struct ID { char data[12]; };
+    struct ID;
     struct DAP {};
 
     template <class T>
@@ -3697,10 +3694,7 @@ namespace ScaleformFile
     class DBTraits
     {
     public:
-        struct ArgsType
-        {
-            void* RealPath;   // BSFixedString
-        };
+        struct ArgsType;
     };
 }
 
@@ -3726,11 +3720,7 @@ extern BSResource::ErrorCode BSResource_EntryDBBase_Demand_ScaleformFile(EntryDB
 
 namespace BSResource
 {
-    struct ID
-    {
-        unsigned char pad00[8];
-        unsigned int uiDir;
-    };
+    struct ID;
 
     template <class Traits>
     class EntryDB;
@@ -3788,12 +3778,12 @@ namespace ns_BSResource_EntryDBBase_Demand_ScaleformFile_char_ID_FileData {
 namespace ScaleformFile {
     struct FileData;
     struct DBTraits {
-        struct ArgsType { void* RealPath; };
+        struct ArgsType;
     };
 }
 
 namespace BSResource {
-    struct ID { unsigned char data[12]; };
+    struct ID;
     enum ErrorCode { EC_NONE = 0, EC_NOT_EXIST = 1 };
     template<class T> class EntryDB;
     template<class Traits, class DB> struct EntryDBTraits { struct CArgs {}; };
@@ -3868,7 +3858,7 @@ template struct BSResource::EntryDBBase<SFDBTraits>;
 namespace ns_BSResource_EntryDBBase_Demand_ScaleformFile_ID_FileData_ArgsType {
 namespace BSResource {
 enum ErrorCode { RC_OK };
-struct ID { uint32_t file, ext, dir; };
+struct ID;
 template <class T, class CA> class Entry {};
 template <class T, class DB> class RHandleType {};
 template <class Traits> class EntryDB {};
@@ -3876,7 +3866,7 @@ template <class Traits, class DB> struct EntryDBTraits { struct CArgs {}; };
 }
 namespace ScaleformFile {
 struct FileData;
-struct DBTraits { struct ArgsType {}; };
+struct DBTraits { struct ArgsType; };
 }
 namespace BSResource {
 template <class T>
@@ -4722,7 +4712,7 @@ namespace ns_BSResource_Streamer_PruneHeadProcessed_ScaleformFile {
 // src: PC_PDB_2019 0x142118d30
 
 namespace ScaleformFile {
-struct FileData {};
+struct FileData;
 struct DBTraits {};
 }
 
@@ -4828,11 +4818,6 @@ namespace ns_BSResource_EntryQueue_Push_ScaleformFile {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 namespace BSResource {
-
-struct BSSpinLock
-{
-    volatile long lLock;
-};
 
 struct LocalEntry
 {

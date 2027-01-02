@@ -307,17 +307,11 @@ struct MiddleLowProcessData {
     uint32_t iHourPackageEvaluated;
 };
 
-struct MiddleHighProcessData {
-    uint8_t unk00[0x4c0];
-};
+struct MiddleHighProcessData;
 
-struct HighProcessData {
-    uint8_t unk00[0x5a0];
-};
+struct HighProcessData;
 
-struct CachedValues {
-    uint8_t unk00[0x60];
-};
+class CachedValues;
 
 // Lazily created sub-objects.
 struct AIProcess {
@@ -499,10 +493,6 @@ void AIProcess_SetPickNewIdle(uint64_t self, uint64_t abNew)
 
 // @f4 0x140e35d80  game/ai/AIProcess_High.cpp:2112
 namespace ns_AIProcess_GetPickNewIdle {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -549,10 +539,6 @@ extern "C" void AIProcess_ToggleDonotInterruptAnimation(AIProcess_ToggleDonotInt
 
 // @f4 0x140e35dd0  game/ai/AIProcess_High.cpp:2132
 namespace ns_AIProcess_GetDonotInterruptAnimation {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -577,10 +563,6 @@ bool AIProcess::AIProcess_GetDonotInterruptAnimation() const
 
 // @f4 0x140e35df0  game/ai/AIProcess_High.cpp:2138
 namespace ns_AIProcess_IsQueueDialogueInterrupt {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -627,10 +609,6 @@ void AIProcess::SetSkipVoiceEndIdleStop(bool abValue) { if (pHigh) pHigh[0x572] 
 
 // @f4 0x140e35e50  game/ai/AIProcess_High.cpp:2239
 namespace ns_AIProcess_GetSkipVoiceEndIdleStop {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -1138,10 +1116,6 @@ void AIProcess::AIProcess_SetTryTalkTimer(float afDelay)
 
 // @f4 0x140e35f80  game/ai/AIProcess_High.cpp:2201
 namespace ns_AIProcess_GetTryTalkTimer {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -2943,10 +2917,6 @@ void AIProcess::SetDoingCommand(bool bDoingCommand) { if (pHigh) pHigh[0x595] = 
 
 // @f4 0x140e390b0  game/ai/AIProcess_High.cpp:3563
 namespace ns_AIProcess_IsPCapLineFired {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -2982,10 +2952,6 @@ void AIProcess::SetPCapLineFired(bool abLineFired) { if (pHigh) pHigh[0x596] = a
 
 // @f4 0x140e390f0  game/ai/AIProcess_High.cpp:3598
 namespace ns_AIProcess_IsPlayingPCap {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -3021,10 +2987,6 @@ void AIProcess::SetPlayingPCap(bool abPlaying) { if (pHigh) pHigh[0x59a] = abPla
 
 // @f4 0x140e39130  game/ai/AIProcess_High.cpp:3579
 namespace ns_AIProcess_IsPCapLineFailed {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -4794,10 +4756,6 @@ void AIProcess_RemoveAvoidPathingNode(int64_t self,int64_t apRef)
 
 // @f4 0x140e3a420  game/ai/AIProcess_High.cpp:4166
 namespace ns_AIProcess_GetHeadTrackChangeTimer {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -6232,10 +6190,6 @@ void AIProcess::AIProcess_SetBreathTimer(float afTimer)
 
 // @f4 0x140e3b2d0  game/ai/AIProcess_High.cpp:6513
 namespace ns_AIProcess_GetBreathTimer {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -7907,10 +7861,6 @@ bool AIProcess_GetPlantedExplosive(const uint8_t* const* fields) {
 
 // @f4 0x140e3c440  game/ai/AIProcess_High.cpp:11238
 namespace ns_AIProcess_QAggroRadiusStarted {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -8457,10 +8407,6 @@ bool AIProcess::CanForceGreet(Actor* apActor)
 
 // @f4 0x140e3c8f0  game/ai/AIProcess_High.cpp:17474
 namespace ns_AIProcess_GetTracerCounter {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -10621,7 +10567,7 @@ struct DetectionEvent {
     }
 };
 struct ReanimateData { uint32_t hCaster; void* pReanimateSpell; };
-struct AttackData { uintptr_t referenceState[2]; FixedString event; };
+struct AttackData;
 struct EquippedItem { void* Item_pObject; void* Item_spInstanceData; void* pEquipSlot; uint32_t EquipIndex; void* spData; };
 struct KnowledgeEntry { uint32_t formID; void* knowledge; };
 struct AvoidAreaStruct {
@@ -12387,10 +12333,6 @@ void AIProcess_FadeIn(layout::AIProcess* self, uint64_t arg2, uint64_t abTelepor
 
 // @f4 0x140e450f0  game/ai/AIProcess_High.cpp:8417
 namespace ns_AIProcess_GetFadeAlpha {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -12851,7 +12793,7 @@ struct HighProcessData { // src: PDB 1.10.155
     float fHeadTrackTargetTimer; // src: PDB 1.10.155
 };
 
-struct MiddleHighProcessData {}; // src: PDB 1.10.155
+struct MiddleHighProcessData;
 
 struct AIProcess { // src: PDB 1.10.155
     char pad[8];
@@ -13480,10 +13422,6 @@ uint32_t* AIProcess_GetHighRefHandle(layout::AIProcess* self, uint32_t* out)
 
 // @f4 0x140e45f10  game/ai/AIProcess_High.cpp:9083
 namespace ns_AIProcess_GetDeathForce {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -14027,10 +13965,6 @@ void AIProcess::AIProcess_SetActorLightLevel(float aflight)
 
 // @f4 0x140e461d0  game/ai/AIProcess_High.cpp:7528
 namespace ns_AIProcess_QFaceGenLoadPending {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -15786,10 +15720,6 @@ bool AIProcess_QFarGeometry(const uint8_t* const* fields) {
 
 // @f4 0x140e48350  game/ai/AIProcess_High.cpp:10518
 namespace ns_AIProcess_GetActorHeight {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -17296,10 +17226,6 @@ void AIProcess_QueuePlayerActivation(void* pThis, unsigned char flag, void* pSrc
 
 // @f4 0x140e486c0  game/ai/AIProcess_High.cpp:4011
 namespace ns_AIProcess_QPlayerActivationQueued {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -17384,10 +17310,6 @@ void AIProcess::SetMaxAlpha(float afAlpha)
 
 // @f4 0x140e488d0  game/ai/AIProcess_High.cpp:10653
 namespace ns_AIProcess_QMaxAlpha {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -17412,10 +17334,6 @@ float AIProcess::AIProcess_QMaxAlpha() const
 
 // @f4 0x140e48900  game/ai/AIProcess_High.cpp:2940
 namespace ns_AIProcess_GetPlayerActivated {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct HighProcessData {
@@ -18536,15 +18454,6 @@ class BGSSoundOutput;
 class BGSSoundDescriptorForm;
 class TESIdleForm;
 class LipSynchAnim;
-
-// An interned string compared case-sensitively.
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-    void* pData;
-};
-
 
 // One line of dialogue: its text, the face animation it uses and its voice file.
 class DialogueResponse

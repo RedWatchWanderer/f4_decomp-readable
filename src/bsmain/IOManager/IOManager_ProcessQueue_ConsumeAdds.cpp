@@ -159,17 +159,6 @@ enum BSTaskManagerWaitAction
 };
 
 
-// src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
-struct IOManagerScheduleAccess
-{
-    static IOTask* QParent(const IOTask* apNode);
-    static IOTask* QLeftChild(const IOTask* apNode);
-    static IOTask* QRightChild(const IOTask* apNode);
-
-    static const unsigned __int64 uiBlackBitMaskC;
-    static const unsigned __int64 uiMaxKeyValueC;
-};
-
 // src: PDB 1.10.155 (class template BSTIntrusiveRBTree<IOTask,unsigned __int64,IOManagerScheduleAccess>, the size, 0x1)
 template <class T0, class TA, class TB>
 class BSTIntrusiveRBTree : protected TB

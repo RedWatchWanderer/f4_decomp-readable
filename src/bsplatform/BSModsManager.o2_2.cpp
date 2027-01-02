@@ -1899,7 +1899,7 @@ namespace ns_BSPlatform_BSModsManager_OnUpdateUGC {
 #define _VARIADIC_MAX 10
 
 namespace bnet_std {
-struct void_t {};
+struct void_t;
 }
 
 namespace bnet {
@@ -2058,14 +2058,7 @@ namespace bnet
         void (*m_deleter)(T*);
     };
 
-    class HttpResponseInfo
-    {
-    public:
-        int m_status;
-        int m_code;
-        _impl::FixedString<512, false, false, _impl::StdAllocator<char> > m_serverMessage;
-        _impl::FixedString<512, false, false, _impl::StdAllocator<char> > m_additionalInformation;
-    };
+    class HttpResponseInfo;
 }
 
 namespace BSPlatform

@@ -9114,13 +9114,7 @@ struct HighProcessData {
   bool bForceRotate;
 };
 class MiddleLowProcessData;
-class AIProcess {
-public:
-  MiddleLowProcessData* pMiddleLow;
-  MiddleHighProcessData *pMiddleHigh;
-  HighProcessData *pHigh;
-  void ClearAllHeadTrackTargets(Actor *apForActor);
-};
+class AIProcess;
 extern float fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
 extern RefHandle BSUntypedPointerHandle_21_5_hNull;
 extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer;

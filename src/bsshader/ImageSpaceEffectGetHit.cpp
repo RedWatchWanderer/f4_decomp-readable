@@ -208,9 +208,7 @@ struct ImageSpaceManager {
     Manager* pEffectList_m_pBase;
 };
 
-struct ImageSpaceShaderParam {
-    uint8_t unk00[0x90];
-};
+class ImageSpaceShaderParam;
 
 static inline void SetInput(ImageSpaceEffectGetHit* effect, uint16_t index, void* value)
 {

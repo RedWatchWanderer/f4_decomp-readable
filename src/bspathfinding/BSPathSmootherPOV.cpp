@@ -447,11 +447,6 @@ void BSPathSmootherPOVSearch::AddStartPOV()
 
 // @f4 0x1424ce500  bspathfinding/BSPathSmootherPOV.cpp:212
 namespace ns_BSPathSmootherPOVSearch_AddGoalPOV {
-class ScrapHeap
-{
-public:
-	void* Allocate(size_t aSize, size_t aAlignment) throw();
-};
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
@@ -997,10 +992,7 @@ unsigned int AddUnique_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator(BSTArray<BS
 
 // @f4 0x1424d1880  bscore/BSTObjectArena.h:169
 namespace ns_BSTObjectArena_Allocate_BSPathSmootherPOVNode {
-struct BSPathSmootherPOV
-{
-    unsigned __int64 unk00;
-};
+struct BSPathSmootherPOV;
 
 enum ANGLE_DIRECTION
 {
@@ -1057,11 +1049,7 @@ template <class T, class Alloc, unsigned int Capacity>
 class BSTObjectArena : public Alloc
 {
 private:
-    struct Page
-    {
-        Page* pNext;
-        unsigned __int64 unk08;
-    };
+    struct Page;
 
     void* Reserve();
 
@@ -1205,12 +1193,6 @@ void ArrayReverse_BSPathSmootherPOVNode_BSScrapArrayAllocator(EntryArray* arArra
 // @f4 0x1424d1bb0  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator {
 // src: reasoned name unknown; kept as the placeholder.
-
-class ScrapHeap
-{
-public:
-    void Deallocate(void* p);
-};
 
 // A scrap-heap array of scrap-heap blocks.
 struct BlockArray : BSScrapArrayAllocator, BSTArrayBase
@@ -1566,13 +1548,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
 };
-
-// src: PC_PDB_2019 (class and member names)
-class ScrapHeap {
-public:
-    void Deallocate(void* pBlock);
-};
-
 
 namespace BSContainer {
     // Deletes each element it visits.  src: PC_PDB_2019 (class name)
@@ -3722,10 +3697,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode(Dest* object
 namespace ns_AStarNodeHeap_AllocateNode_BSPathSmootherPOVNode {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-struct BSPathSmootherPOV
-{
-    unsigned __int64 unk00;
-};
+struct BSPathSmootherPOV;
 
 enum ANGLE_DIRECTION
 {
@@ -3782,11 +3754,7 @@ template <class T, class Alloc, unsigned int Capacity>
 class BSTObjectArena : public Alloc
 {
 private:
-    struct Page
-    {
-        Page* pNext;
-        unsigned __int64 unk08;
-    };
+    struct Page;
 
     void* Reserve();
 

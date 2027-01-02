@@ -622,10 +622,7 @@ void __fastcall BSStreamParser_wchar_t_dtor(BSStreamParser<wchar_t> *pParser)
 
 // @f4 0x142112450
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringWCS_BSFixedStringWCS_dtor {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedStringWCS_dtor(Object* obj);
 

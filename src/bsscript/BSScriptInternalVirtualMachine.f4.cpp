@@ -2865,28 +2865,6 @@ enum MEM_CONTEXT
     MC_VM_TYPES = 0x15
 };
 
-// src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
-class AutoMemContext
-{
-public:
-    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
-    {
-        Enter(memContext, overridable, apFile, aiLine);
-    }
-
-    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
-    {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS;
-        etMemContextS = (unsigned int)memContext;
-    }
-
-    void Leave() { etMemContextS = (unsigned int)iOldMemContext; }
-
-    ~AutoMemContext() { Leave(); }
-
-    MEM_CONTEXT iOldMemContext;
-};
-
 namespace BSStringPool
 {
     class Entry;
@@ -3083,23 +3061,6 @@ namespace BSScript
         void* pLockStructure;
         unsigned __int64 hHandle;
         unsigned int uiRefCountAndHandleLock;
-    };
-
-    // src: PDB 1.10.155 (member, the size, 0x8)
-    class AutoMultiDispatchCallback
-    {
-    public:
-        AutoMultiDispatchCallback(const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& aspCallback) : spCallback(aspCallback)
-        {
-            if (spCallback) spCallback->StartMultiDispatch();
-        }
-
-        ~AutoMultiDispatchCallback()
-        {
-            if (spCallback) spCallback->EndMultiDispatch();
-        }
-
-        BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> spCallback;
     };
 
     // src: PDB 1.10.155 (base BSIntrusiveRefCounted, the destructor, virtual slots 0 to 61)
@@ -10262,36 +10223,7 @@ public:
     long uiRefCount;
 };
 
-class IFunction {
-public:
-    virtual ~IFunction();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual bool GetIsNative() const;
-    void IncRef() { _InterlockedIncrement(&uiRefCount); }
-    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
-    void ReleaseRef() { if (DecRef() == 0) delete this; }
-    long uiRefCount;
-};
-
-class ObjectTypeInfo {
-public:
-    virtual ~ObjectTypeInfo();
-    bool GetStateFunction(const BSFixedString& arState, const BSFixedString& arName, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>& arspFunction, bool abSearchParents) const;
-    void IncRef() { _InterlockedIncrement(&uiRefCount); }
-    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
-    void ReleaseRef() { if (DecRef() == 0) delete this; }
-    long uiRefCount;
-    BSFixedString sName;
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pParentTypeInfo;
-};
+class ObjectTypeInfo;
 
 class Object {
 public:
@@ -10387,19 +10319,6 @@ public:
     void ReleaseRef() { if (DecRef() == 0) delete this; }
     uint32_t uiPad0C;
     uint32_t eCallType;
-};
-
-class RawFuncCallQuery : public IFuncCallQuery {
-public:
-    RawFuncCallQuery(const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& arspObjType, const BSFixedString& arFunction, const Variable& arSelf, const BSScrapArray<Variable>& arArgs)
-        : pObjType(arspObjType), sName(arFunction), kSelf(arSelf), kArgs(arArgs) {}
-    virtual ~RawFuncCallQuery();
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pObjType;
-    BSFixedString sName;
-    Variable kSelf;
-    BSTArray<Variable, BSTArrayHeapAllocator> kArgs;
 };
 
 }
@@ -16051,9 +15970,7 @@ protected:
 
 namespace BSScript {
 
-struct IHandleReaderWriter {
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 
 class IVirtualMachine {
 public:

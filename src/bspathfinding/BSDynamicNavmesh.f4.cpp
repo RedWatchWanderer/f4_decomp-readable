@@ -366,16 +366,6 @@ struct MemoryContextScope {
 };
 
 // src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    void* unk00;
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
-
-
-// src: PC_PDB_2019 (class name)
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:

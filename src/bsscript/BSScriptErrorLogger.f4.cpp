@@ -460,10 +460,7 @@ public:
 };
 
 namespace BSScript {
-class ICachedErrorMessage {
-public:
-    virtual ~ICachedErrorMessage();
-};
+class ICachedErrorMessage;
 
 struct LogEvent;
 

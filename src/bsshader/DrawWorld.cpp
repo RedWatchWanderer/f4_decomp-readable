@@ -4790,11 +4790,7 @@ Object& Object::BSTArrayIterator_BSCullingGroup_operator_inc()
 namespace ns_NiPointer_BSShadowFrustumLight_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {

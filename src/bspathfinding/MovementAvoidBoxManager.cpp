@@ -271,11 +271,7 @@ public:
     float fZAngle;                                          // +0x38
 };
 
-class MovementAvoidBoxResultSignal
-{
-public:
-    unsigned char m_pad_0000[24];
-};
+class MovementAvoidBoxResultSignal;
 
 class MovementAvoidBoxOperation
 {
