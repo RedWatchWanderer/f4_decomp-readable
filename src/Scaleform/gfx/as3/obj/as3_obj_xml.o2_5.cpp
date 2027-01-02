@@ -18,8 +18,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -55,8 +53,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -515,12 +511,6 @@ typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
 class GASRefCountBase : public GASRefCountBaseType
 {
 };
-}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

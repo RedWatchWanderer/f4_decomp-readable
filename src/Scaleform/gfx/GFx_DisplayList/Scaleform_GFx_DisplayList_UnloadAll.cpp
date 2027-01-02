@@ -52,8 +52,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -348,8 +346,6 @@ namespace Scaleform { namespace Render {
 namespace Scaleform { namespace Render {
 typedef Matrix4x4<float>    Matrix4F;
 }}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;
@@ -358,8 +354,6 @@ using Render::Matrix2F;
 using Render::Matrix3F;
 using Render::Matrix4F;
 }}
-namespace Scaleform {
-}
 namespace Scaleform { namespace GFx {
 class ResourceId
 {

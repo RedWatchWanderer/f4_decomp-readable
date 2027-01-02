@@ -449,8 +449,6 @@ class Log : public RefCountBase<Log, Stat_Default_Mem>
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
          class Allocator = AllocatorGH<C>,
@@ -624,8 +622,6 @@ public:
     virtual ResourceKey  GetKey()                        ;
 };
 }}
-namespace Scaleform { namespace Render { namespace Text {
-}}}
 namespace Scaleform {
 template<class T, class Allocator> class ArrayUnsafeBase
 {

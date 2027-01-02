@@ -3127,9 +3127,7 @@ namespace ns_ModManager_StringStringBnetCallbackFn {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 
@@ -4536,9 +4534,7 @@ namespace ns_ModManager_AddAsyncRequest_NoCreate {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
@@ -4833,9 +4829,7 @@ namespace ns_ModManager_GetUGCCallbackFn {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 
@@ -4918,9 +4912,7 @@ namespace ns_ModManager_GetLegalDocsCallbackFn {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 

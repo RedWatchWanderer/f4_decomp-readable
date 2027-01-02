@@ -8194,8 +8194,6 @@ class TextureImage : public Image
 {
 };
 }}
-namespace Scaleform { namespace Render { namespace ContextImpl {
-}}}
 namespace Scaleform { namespace Render {
 class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache_Mem>
 {
@@ -8208,13 +8206,9 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 class GlyphCacheConfig
 {
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class GlyphTextureImage : public TextureImage

@@ -216,8 +216,6 @@ class Log : public RefCountBase<Log, Stat_Default_Mem>
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
          class Allocator = AllocatorGH<C>,
@@ -306,8 +304,6 @@ enum GStatRenderer
 namespace Scaleform { namespace GFx {
 class ResourceId;
 }}
-namespace Scaleform { namespace Render { namespace Text {
-}}}
 namespace Scaleform { namespace Render {
 class Image;
 }}
@@ -326,8 +322,6 @@ enum PathEdgeType
     Edge_EndPath = 0,
     Edge_MaxCoord = 6
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform {
 namespace GFx {
@@ -396,8 +390,6 @@ private:
     TextureConfig   PackTextureConfig;
     bool            SeparateTextures;
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform {
 template<class T>
@@ -491,8 +483,6 @@ private:
     ArrayPagedLH_POD<NodeType, 8, 64, SID>  PackTree;
     ArrayPagedLH_POD<unsigned, 6, 64, SID>  Failed;
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace GFx {
 using namespace Render;

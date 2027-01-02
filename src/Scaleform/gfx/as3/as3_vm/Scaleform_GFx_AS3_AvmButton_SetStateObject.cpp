@@ -67,10 +67,6 @@ class SysAllocBase_SingletonSupport : public B
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -327,8 +323,6 @@ enum StatMovieView
       StatMV_Tessellate_Cnt
 };
 }}
-namespace Scaleform { namespace GFx {
-}}
 namespace Scaleform
 {
 enum { Mem_Stat = GFx::StatMV_VM };
@@ -444,12 +438,6 @@ class Object : public GASRefCountBase
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace ClassTraits
-{
-}
-}}}
 namespace Scaleform {
 template <class Allocator>
 class FixedBitSetBase
@@ -458,9 +446,6 @@ class FixedBitSetBase
 }
 namespace Scaleform { namespace GFx { namespace AS3
 {
-namespace InstanceTraits
-{
-}
 class Instance : public AS3::Object
 {
 };
@@ -476,22 +461,10 @@ namespace Instances { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 template<class C, int SID = Stat_Default_Mem>
 class MultinameHash
 {
 };
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace TR
-{
-}
 }}}
 namespace Scaleform {
 struct MemPoolImmediateFree
@@ -512,9 +485,6 @@ class FileTypeConstants
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 };
-}}
-namespace Scaleform {
-namespace GFx {
 }}
 namespace Scaleform { namespace Render {
 class TreeCacheNode;

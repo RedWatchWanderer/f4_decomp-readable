@@ -58,9 +58,5 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 #include "hkPlanarPrelude.h"
 
 namespace HavokError { struct hkFileLine { const char* f; int l; }; }
-namespace hkaQuantizedAnimationBuilder {  }
-namespace hkRadixSort {  }
-namespace hkTaskScheduler {  }
-namespace hknpShapeScalingUtil {  }
 
 template void hkArrayBase<HavokError::hkFileLine>::removeAt(int);

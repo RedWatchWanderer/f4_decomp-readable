@@ -244,8 +244,6 @@ template<class T, class Accessor> class List2
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -387,8 +385,6 @@ class ContextData_ImplMixin : public B
 {
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform { namespace Render {
 template <typename T>
 class Matrix2x4Data

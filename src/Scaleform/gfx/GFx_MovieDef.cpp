@@ -14189,8 +14189,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 };
@@ -14620,8 +14618,6 @@ namespace Scaleform { namespace Render {
     {
     };
 }}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;
@@ -14798,8 +14794,6 @@ class Context
 {
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 class MovieDef : public Resource, public StateBag

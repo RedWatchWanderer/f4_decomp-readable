@@ -206,9 +206,7 @@ void HUDPlayerHealthMeter_UpdateDisplayObject(void* apArg1)
 // @f4 0x140a818f0  game/interface/hud/HUDPlayerHealthMeter.cpp:61
 namespace ns_HUDPlayerHealthMeter_SetColor {
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The HUD colors.  src: modding community (Buffout 4 PDB, name); values src: reasoned

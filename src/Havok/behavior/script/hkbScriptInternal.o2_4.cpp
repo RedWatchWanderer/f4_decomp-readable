@@ -5548,8 +5548,6 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
 	void settable_event_number(hkbInternal::lua_State * s, hkbInternal::HksObject table, float key, hkbInternal::HksObject const * value, hkbInternal::hksInstruction const * PC, unsigned int counter);
 }}
 namespace hkbInternal { namespace hks {

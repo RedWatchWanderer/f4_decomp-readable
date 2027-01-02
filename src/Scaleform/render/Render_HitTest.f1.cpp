@@ -29,10 +29,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 template<class T, int StaticSize, int SID=Stat_Default_Mem> class ArrayStaticBuffPOD
 {
 public:

@@ -15,8 +15,6 @@ typedef UInt8               UByte;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -318,8 +316,6 @@ enum GStatRenderer
 namespace Scaleform {
 typedef void* ThreadId;
 }
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 inline char* __cdecl SFstrcpy(char* dest, UPInt destsize, const char* src)
 ;

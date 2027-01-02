@@ -149,10 +149,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {

@@ -11107,10 +11107,6 @@ namespace Scaleform
                 class Traits;
             }
 
-            namespace Abc
-            {
-            }
-
             // stand-in: the interpreter's operand stack keeps a pointer to its top value
             class ValueStack
             {
@@ -11637,10 +11633,6 @@ namespace Scaleform
             namespace ClassTraits
             {
                 class Traits;
-            }
-
-            namespace Abc
-            {
             }
 
             // stand-in: the interpreter's operand stack keeps a pointer to its top value

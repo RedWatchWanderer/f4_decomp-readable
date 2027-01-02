@@ -1255,10 +1255,6 @@ namespace Scaleform
                 }
             }
 
-            namespace Abc
-            {
-            }
-
             struct ArrayDefaultPolicy
             {
                 UPInt Capacity;
@@ -3806,10 +3802,6 @@ namespace Scaleform
                     class XMLList;
                     class GlobalObject;
                 }
-            }
-
-            namespace Abc
-            {
             }
 
             struct ArrayDefaultPolicy

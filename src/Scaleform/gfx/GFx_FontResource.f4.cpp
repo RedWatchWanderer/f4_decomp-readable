@@ -1283,10 +1283,6 @@ class SysAllocBase_SingletonSupport : public B
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -1673,10 +1669,6 @@ namespace Scaleform { namespace Render {
     };
     typedef Matrix3x4<float> Matrix3F;
 }}
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform {
-}
 namespace Scaleform {
 namespace GFx {
     class ImageResource;
@@ -1789,8 +1781,6 @@ class Image : public ImageBase
 };
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 class TreeCacheNode;
 namespace ContextImpl {
     class Context;
@@ -1842,10 +1832,6 @@ class State : public StateData
 };
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 enum RenderBufferType
 {
     RBuffer_None,
@@ -1856,10 +1842,6 @@ enum RenderBufferType
     RBuffer_DepthStencil,
     RBuffer_UserDepthStencil
 };
-}}
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace GFx {
 class ResourceId
@@ -1990,8 +1972,6 @@ template <UPInt N = 512, UPInt A = sizeof(void*), class AFP = MemPoolImmediateFr
 class StackMemPool : AFP
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform { namespace GFx {
 TextureGlyphData::TextureGlyphData(const TextureGlyphData& orig)

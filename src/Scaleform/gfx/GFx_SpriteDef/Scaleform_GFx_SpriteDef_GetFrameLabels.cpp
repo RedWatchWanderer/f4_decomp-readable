@@ -59,8 +59,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -379,9 +377,6 @@ public:
     inline ConstIterator   End() const          { return mHash.End();   }
 };
 }
-namespace Scaleform {
-namespace GFx {
-}}
 namespace Scaleform { namespace GFx {
 class SpriteDef : public TimelineIODef
 {

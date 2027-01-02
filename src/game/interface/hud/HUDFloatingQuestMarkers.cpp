@@ -151,9 +151,7 @@ extern "C" void HUDFloatingQuestMarkers_UpdateDisplayObject(HUDFloatingQuestMark
 // @f4 0x140a36db0  game/interface/hud/HUDFloatingQuestMarkers.cpp:82
 namespace ns_HUDFloatingQuestMarkers_SetColor {
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The HUD colors.  src: modding community (Buffout 4 PDB, name); values src: reasoned

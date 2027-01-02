@@ -14,8 +14,6 @@ namespace Scaleform {
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -51,10 +49,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -436,12 +430,6 @@ typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
 class GASRefCountBase : public GASRefCountBaseType
 {
 };
-}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

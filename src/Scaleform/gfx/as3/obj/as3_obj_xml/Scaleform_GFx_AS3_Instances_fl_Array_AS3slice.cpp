@@ -677,9 +677,6 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class Object : public GASRefCountBase

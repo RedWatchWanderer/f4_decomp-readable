@@ -100,14 +100,10 @@ enum StatIME
 };
 }}
 namespace Scaleform {
-}
-namespace Scaleform {
 template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;

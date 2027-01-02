@@ -2679,14 +2679,6 @@ namespace Scaleform
 
             struct ThunkInfo;
 
-            namespace Instances
-            {
-                namespace fl_events
-                {
-                }
-
-            }
-
             // stand-in for the class object base
             class Class
             {
@@ -4585,13 +4577,7 @@ public:
 class Class { uint64_t qF; };
 
 namespace Instances {
-namespace fl {
-}
 namespace fl_display {
-}
-namespace fl_utils {
-}
-namespace fl_text {
 }
 namespace fl_external {
     class ExtensionContext { uint64_t qF; };

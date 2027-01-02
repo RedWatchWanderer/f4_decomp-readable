@@ -480,8 +480,6 @@ namespace Scaleform { namespace Alg {
 template <typename T> inline void Swap(T &a, T &b)
     {  T temp(a); a = b; b = temp; }
 }}
-namespace Scaleform {
-}
 namespace Scaleform { namespace Render {
 namespace Math2D
 {
@@ -788,10 +786,6 @@ struct ListNode
 {
 };
 }
-namespace Scaleform {
-}
-namespace Scaleform {
-}
 namespace Scaleform { namespace Render {
 typedef float CoordType;
 namespace Math2D
@@ -837,8 +831,6 @@ inline CoordType LinePointDistanceAbs(CoordType x1, CoordType y1,
     return (d < 0) ? -d : d;
 }
 }}}
-namespace Scaleform {
-}
 namespace Scaleform {
 template<int SID = Stat_Default_Mem>
 class AllocatorBaseLH

@@ -2105,8 +2105,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -2474,8 +2472,6 @@ class Matrix4x4 : public Matrix4x4Data<T>
 {
 };
 typedef Matrix4x4<float>    Matrix4F;
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform {
 namespace GFx {
@@ -2937,8 +2933,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -3034,8 +3028,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 {
 };
 }
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform { namespace Render {
 template <class T>
 class Point
@@ -3399,8 +3391,6 @@ class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
 {
 };
 }}
-namespace Scaleform { namespace GFx {
-}}
 namespace Scaleform {
 namespace GFx {
 class MovieImpl : public Movie
@@ -3608,8 +3598,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -3712,8 +3700,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 {
 };
 }
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform { namespace Render {
 template <class T>
 class Point
@@ -4007,8 +3993,6 @@ class TreeRoot : public TreeContainer
 {
 };
 }}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 class ASMovieRootBase;
@@ -4207,8 +4191,6 @@ template<class T, class B = T> class List
 private:
     ListNode<B> Root;
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap;
@@ -4598,8 +4580,6 @@ class TreeContainer : public TreeNode
 class TreeRoot : public TreeContainer
 {
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform {
 namespace GFx {

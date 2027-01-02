@@ -6403,10 +6403,6 @@ extern "C" {
     extern char BSShaderManager_St[];
 }
 
-namespace Script_ParseParameters {
-}
-
-
 bool Script::ToggleTestLight(SCRIPT_PARAMETER const* apParameters, char const* apCompiledParams,
     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)

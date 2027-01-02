@@ -326,8 +326,6 @@ class HashSetUncached : public HashSet<C, HashF, AltHashF, Allocator, HashsetEnt
 {
 };
 }
-namespace Scaleform {
-}
 namespace Scaleform { namespace GFx {
 class Resource;
 class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>

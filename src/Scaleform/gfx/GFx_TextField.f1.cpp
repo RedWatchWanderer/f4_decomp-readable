@@ -964,8 +964,6 @@ enum StatMovieView
 };
 }}
 namespace Scaleform {
-}
-namespace Scaleform {
 template<class T>
 struct ListNode
 {
@@ -983,8 +981,6 @@ template<class T, class B = T> class List
 private:
     ListNode<B> Root;
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -1155,8 +1151,6 @@ class Hash
 {
 };
 }
-namespace Scaleform { namespace GFx {
-}}
 namespace Scaleform { namespace Render {
 template <class T>
 class Point
@@ -1335,8 +1329,6 @@ class Matrix4x4 : public Matrix4x4Data<T>
 {
 };
 typedef Matrix4x4<float>    Matrix4F;
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform {
 namespace GFx {
@@ -2415,8 +2407,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -2744,10 +2734,6 @@ namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
 {
 };
-}}
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform {
 namespace GFx {

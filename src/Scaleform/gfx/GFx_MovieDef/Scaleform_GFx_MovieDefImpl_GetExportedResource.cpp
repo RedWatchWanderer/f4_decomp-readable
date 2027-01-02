@@ -875,11 +875,6 @@ class LogBase
 }}
 namespace Scaleform {
 namespace GFx {
-}}
-namespace Scaleform { namespace GFx {
-}}
-namespace Scaleform {
-namespace GFx {
 class ExporterInfoImpl
 {
     ExporterInfo SI;
@@ -920,8 +915,6 @@ class Context
 {
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 class MovieDef : public Resource, public StateBag

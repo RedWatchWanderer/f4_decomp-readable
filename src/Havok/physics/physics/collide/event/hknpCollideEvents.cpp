@@ -254,8 +254,6 @@ struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent
 	hknpManifoldCollisionCache* m_manifoldCache;
 	hkcdManifold4 m_manifold;
 };
-namespace hkcdGsk {
-}
 namespace hkBlockStreamBase {
 	struct Block;
 }

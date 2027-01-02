@@ -274,12 +274,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -1946,12 +1940,6 @@ class RefCountCollector : public RefCountBase<RefCountCollector<Stat>, Stat>
 {
 };
 typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
-}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -4483,12 +4471,6 @@ class RefCountCollector : public RefCountBase<RefCountCollector<Stat>, Stat>
 {
 };
 typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
-}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -7113,8 +7095,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap;
@@ -11810,8 +11790,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -12960,8 +12938,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -16961,12 +16937,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -17421,9 +17391,6 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 class Object : public GASRefCountBase
 {
 public:
@@ -17528,8 +17495,6 @@ template <UPInt N = 512, UPInt A = sizeof(void*), class AFP = MemPoolImmediateFr
 class StackMemPool : AFP
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform { namespace GFx { namespace AS3
 {

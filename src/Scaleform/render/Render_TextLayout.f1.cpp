@@ -103,8 +103,6 @@ typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -444,8 +442,6 @@ typedef unsigned char       UInt8;
 typedef UInt8               UByte;
 typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 enum StatBasicValues

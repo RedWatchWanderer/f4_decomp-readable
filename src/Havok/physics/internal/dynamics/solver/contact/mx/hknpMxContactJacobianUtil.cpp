@@ -354,8 +354,6 @@ namespace hkcdGsk {
 }
 struct hknpContactFrictionJacobian;
 struct hknpContactJacobianTypes;
-namespace hkcdGsk {
-}
 struct hknpContactFrictionJacobian
 {
 	float m_frictionEffMass[3];

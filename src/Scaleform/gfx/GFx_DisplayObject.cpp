@@ -2859,8 +2859,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -2896,8 +2894,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -5288,8 +5284,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -5338,8 +5332,6 @@ template<class T, class B = T> class List
 private:
     ListNode<B> Root;
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap;
@@ -5512,8 +5504,6 @@ enum GStatRenderer
         StatRender_Text_Mem,
         StatRender_Font_Mem
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class AmpStats : public RefCountBase<AmpStats, Stat_Default_Mem>
@@ -5787,8 +5777,6 @@ class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
 }}
 namespace Scaleform { namespace GFx {
 using namespace Render;
-}}
-namespace Scaleform { namespace GFx {
 }}
 namespace Scaleform { namespace Render {
 class ScreenToWorld
@@ -8096,8 +8084,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -8133,10 +8119,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -8398,9 +8380,6 @@ class ResourceId
 class FileTypeConstants
 {
 };
-}}
-namespace Scaleform {
-namespace GFx {
 }}
 namespace Scaleform { namespace GFx {
 template<class Derived>

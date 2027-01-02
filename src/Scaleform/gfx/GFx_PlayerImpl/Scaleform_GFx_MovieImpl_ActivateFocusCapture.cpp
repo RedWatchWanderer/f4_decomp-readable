@@ -53,10 +53,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -471,8 +467,6 @@ public:
     typedef ContextImpl::Entry          Entry;
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag

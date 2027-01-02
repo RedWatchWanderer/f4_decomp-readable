@@ -2264,8 +2264,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -2399,20 +2397,10 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 {
 };
 }
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform {
-namespace Render {
-namespace Text {
-}}}
 namespace Scaleform {
 namespace Render {
 namespace Text {
 template <typename T> T PixelsToFixp(T x) { return T((x) * T(20.)); }
-}}}
-namespace Scaleform {
-namespace Render {
-namespace Text {
 }}}
 namespace Scaleform { namespace Render {
     template <typename T>
@@ -2842,8 +2830,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;

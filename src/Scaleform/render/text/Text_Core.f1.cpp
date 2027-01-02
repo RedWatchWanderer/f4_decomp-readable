@@ -127,8 +127,6 @@ typedef UInt8               UByte;
 typedef long                SInt32;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -164,8 +162,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;

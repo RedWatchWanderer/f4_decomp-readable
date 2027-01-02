@@ -834,8 +834,6 @@ class SysAllocPaged : public SysAllocBase
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:

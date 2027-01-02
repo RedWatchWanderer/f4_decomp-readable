@@ -193,10 +193,6 @@ struct lua_State : hks::ChunkHeader
     unsigned char unknown068[0xe8 - 0x68];
 };
 
-namespace hks
-{
-}
-
 // src: PC_PDB_2019 0x141a11630
 hkbInternal::HksObject* hkbInternal::hks::DebugInstance::LineTest(lua_State* s, const HksClosure* c, const hksInstruction* PC, HksObject* const fp)
 {

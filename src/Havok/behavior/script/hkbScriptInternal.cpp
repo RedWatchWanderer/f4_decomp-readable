@@ -14526,8 +14526,6 @@ namespace hkbInternal { namespace hks {
 		hkbInternal::HksValue m_slotStorage[2];
 	};
 }}
-namespace hkbInternal { namespace hks {
-}}
 namespace hkbInternal {
 	void hks_obj_settable(hkbInternal::lua_State * s, hkbInternal::HksObject const * tbl, hkbInternal::HksObject const * key, hkbInternal::HksObject const * val);
 }
@@ -19713,18 +19711,6 @@ namespace hkbInternal {
 		};
 	};
 }
-namespace hkbInternal {
-}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
 namespace hkbInternal {
 	struct lua_State;
 }

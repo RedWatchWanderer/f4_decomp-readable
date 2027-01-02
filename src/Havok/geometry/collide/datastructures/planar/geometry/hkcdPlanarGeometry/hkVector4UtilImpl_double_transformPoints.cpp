@@ -57,10 +57,4 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 #define hkSse_D_signMask hkMath_hkSse_D_signMask
 #include "hkPlanarPrelude.h"
 
-namespace HavokError {  }
-namespace hkaQuantizedAnimationBuilder {  }
-namespace hkRadixSort {  }
-namespace hkTaskScheduler {  }
-namespace hknpShapeScalingUtil {  }
-
 void (__cdecl *g_ref)(const hkTransformd&, const hkVector4d*, int, hkVector4d*) = &hkVector4UtilImpl<double>::transformPoints;

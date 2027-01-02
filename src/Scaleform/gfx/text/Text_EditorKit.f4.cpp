@@ -495,8 +495,6 @@ typedef unsigned long       UInt32;
 typedef unsigned __int64    UInt64;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -532,10 +530,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -769,8 +763,6 @@ class StyledText : public RefCountBaseNTS<StyledText, StatRender_Text_Mem>
 {
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace Render {
 namespace Text {

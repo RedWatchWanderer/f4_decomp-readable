@@ -12743,10 +12743,6 @@ private:
 
 namespace GFx
 {
-namespace Text
-{
-
-}
 
 namespace AS3
 {

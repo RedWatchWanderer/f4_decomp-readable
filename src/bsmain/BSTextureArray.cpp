@@ -6206,9 +6206,6 @@ class MasterTexture;
 
 } // namespace BSTextureArray
 
-namespace BSGraphics {
-}
-
 namespace BSTextureStreamer {
 class Pager;
 struct TextureDescHeader {
@@ -6688,9 +6685,6 @@ struct Entry {
 class MasterTexture;
 
 } // namespace BSTextureArray
-
-namespace BSGraphics {
-}
 
 namespace BSTextureStreamer {
 class Pager;
@@ -7822,9 +7816,6 @@ public:
 
 } // namespace BSTextureArray
 
-namespace BSGraphics {
-}
-
 namespace BSTextureStreamer {
 class Pager;
 struct TextureDescHeader {
@@ -8512,9 +8503,6 @@ struct Entry {
 class MasterTexture;
 
 } // namespace BSTextureArray
-
-namespace BSGraphics {
-}
 
 namespace BSTextureStreamer {
 class Pager;

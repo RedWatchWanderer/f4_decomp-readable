@@ -669,8 +669,6 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 template <typename T>
 class Matrix2x4Data
 {

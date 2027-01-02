@@ -152,11 +152,6 @@ struct BSAutoMemContext {
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
-namespace BGSMod {
-namespace Attachment {
-}
-}
-
 namespace GameScript {
 class FormOrInventoryObj {
 public:

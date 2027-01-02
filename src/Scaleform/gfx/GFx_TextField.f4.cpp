@@ -322,8 +322,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -687,11 +685,6 @@ public:
 };
 }
 namespace Scaleform { namespace GFx {
-}}
-namespace Scaleform {
-namespace GFx {
-}}
-namespace Scaleform { namespace GFx {
 template<class Derived>
 class LogBase
 {
@@ -714,18 +707,6 @@ public:
     typedef ContextImpl::Entry          Entry;
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform {
-namespace GFx {
-}}
-namespace Scaleform {
-namespace GFx {
-}}
-namespace Scaleform { namespace GFx {
-}}
 namespace Scaleform {
 namespace Render {
 namespace Text {
@@ -738,9 +719,6 @@ namespace GFx {
 namespace Text {
 using namespace Render::Text;
 }}}
-namespace Scaleform {
-namespace GFx {
-}}
 namespace Scaleform {
 namespace GFx {
 typedef StringHashLH<Ptr<Text::ImageDesc> >::Container::BaseType ImageDescHashBase;

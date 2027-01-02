@@ -187,8 +187,6 @@ private:
 };
 }
 namespace Scaleform { namespace HeapPT {
-}}
-namespace Scaleform { namespace HeapPT {
 struct HeapOtherStats
 {
     UPInt Segments;

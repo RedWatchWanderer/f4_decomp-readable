@@ -125,8 +125,6 @@ inline CoordType CrossProduct(CoordType x1, CoordType y1,
     return (x - x2)*(y2 - y1) - (y - y2)*(x2 - x1);
 }
 }}}
-namespace Scaleform {
-}
 namespace Scaleform { namespace Render {
 namespace Math2D
 {

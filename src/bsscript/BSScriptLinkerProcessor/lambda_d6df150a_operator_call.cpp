@@ -547,10 +547,6 @@ namespace BSScript
         LinkValidState eLinkedValid;                                                                                    // 68
     };
 
-    namespace ByteCode
-    {
-    }
-
     namespace UnlinkedTypes
     {
 

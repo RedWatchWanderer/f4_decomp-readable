@@ -16,10 +16,6 @@ typedef unsigned char       UInt8;
 typedef UInt8               UByte;
 typedef short               SInt16;
 }
-namespace Scaleform {
-}
-namespace Scaleform {
-}
 namespace Scaleform { namespace Render {
 struct VertexElement;
 }}

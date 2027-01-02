@@ -425,8 +425,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -451,8 +449,6 @@ namespace ContextImpl {
     class Context;
 }
 }}
-namespace Scaleform { namespace Render { namespace ContextImpl {
-}}}
 namespace Scaleform { namespace Render {
 template <class T>
 class RectData
@@ -540,8 +536,6 @@ public:
         return height * (-y+1) / 2.f;
     }
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 template <typename T>
@@ -2270,8 +2264,6 @@ struct ListNode
         void* pVoidNext;
     };
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;

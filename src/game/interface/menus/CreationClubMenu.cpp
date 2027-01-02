@@ -4760,9 +4760,7 @@ namespace ns_CreationClub_GetAsyncRequestByID {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 
@@ -5013,9 +5011,7 @@ namespace ns_CreationClub_AddAsyncRequest_NoCreate {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The engine's reader-writer lock.  src: PC_PDB_2019 (class name)

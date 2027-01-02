@@ -2069,8 +2069,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -3591,8 +3589,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -4825,8 +4821,6 @@ public:
 private:
     ValueType Root;
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;

@@ -5992,14 +5992,6 @@ namespace fl {
 namespace fl_display {
     class DisplayObject;
 }
-namespace fl_utils {
-}
-namespace fl_text {
-}
-namespace fl_external {
-}
-namespace fl_vec {
-}
 namespace fl_geom {
     class Matrix { uint64_t qF; };
     class ColorTransform { uint64_t qF; };
@@ -6212,18 +6204,8 @@ public:
 };
 
 namespace Instances {
-namespace fl {
-}
-namespace fl_display {
-}
-namespace fl_utils {
-}
 namespace fl_text {
     class TextField;
-}
-namespace fl_external {
-}
-namespace fl_vec {
 }
 namespace fl_geom {
     class Matrix { uint64_t qF; };

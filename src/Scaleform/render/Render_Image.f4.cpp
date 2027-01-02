@@ -1230,8 +1230,6 @@ enum GStatRenderer
         StatRender_Font_Mem
 };
 }
-namespace Scaleform {
-}
 namespace Scaleform { namespace Render {
 enum ImageTarget
 {
@@ -1578,8 +1576,6 @@ typedef UInt8               UByte;
 typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
 }
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 struct AtomicOpsRawBase
 {

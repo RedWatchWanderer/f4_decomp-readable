@@ -244,8 +244,6 @@ class ArrayLH_POD : public ArrayBase<ArrayData<T, AllocatorLH_POD<T, SID>, SizeP
 {
 };
 }
-namespace Scaleform {
-}
 namespace Scaleform { namespace GFx {
 enum StatMovieView
 {

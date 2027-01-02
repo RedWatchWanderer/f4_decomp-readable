@@ -122,8 +122,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 };
@@ -666,8 +664,6 @@ namespace Scaleform { namespace Render {
     {
     };
 }}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;
@@ -785,8 +781,6 @@ public:
     }
 };
 }
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 class State :  public RefCountBase<State, Stat_Default_Mem>
@@ -854,8 +848,6 @@ template<class Derived>
 class LogBase
 {
 };
-}}
-namespace Scaleform { namespace GFx {
 }}
 namespace Scaleform {
 namespace GFx {

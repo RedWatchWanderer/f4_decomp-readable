@@ -382,8 +382,6 @@ namespace Scaleform { namespace Render {
     };
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 class HAL;
 }}
 namespace Scaleform { namespace Render {

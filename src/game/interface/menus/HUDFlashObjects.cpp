@@ -283,8 +283,7 @@ void FlashExplosiveIndicators::FlashExplosiveIndicators_ProcessActiveExplosives(
 // @f4 0x140b35210  game/interface/menus/HUDFlashObjects.cpp:262
 namespace ns_FlashExplosiveIndicators_SingleExplosiveIndicator_OnExplosiveIndicatorActive {
 namespace Scaleform {
-namespace GFx {
-} // namespace GFx
+ // namespace GFx
 } // namespace Scaleform
 
 class BSGFxDisplayObjectScopedUpdate {

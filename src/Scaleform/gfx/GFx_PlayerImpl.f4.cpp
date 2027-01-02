@@ -5009,8 +5009,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -5189,8 +5187,6 @@ public:
     typedef ContextImpl::Entry          Entry;
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 class AccelerometerInterface : public State

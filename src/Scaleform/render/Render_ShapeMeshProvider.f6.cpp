@@ -327,8 +327,6 @@ class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 };
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 struct ShapePosInfo
 {
     unsigned Pos;
@@ -4031,8 +4029,6 @@ enum StatGroup
         Stat_DebugTracker_Mem,
         Stat_StatBag_Mem,
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;

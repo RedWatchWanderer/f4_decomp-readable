@@ -24,8 +24,6 @@ public:
 };
 }}
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,

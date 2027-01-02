@@ -829,9 +829,6 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 enum BuiltinTraitsType
 {
     Traits_Unknown,

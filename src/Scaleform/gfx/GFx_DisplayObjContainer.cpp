@@ -593,8 +593,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -701,8 +699,6 @@ class ResourceId
 {
 };
 }}
-namespace Scaleform { namespace Render { namespace Text {
-}}}
 namespace Scaleform {
 namespace GFx {
 class MovieDefImpl;
@@ -2382,8 +2378,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -2607,9 +2601,6 @@ public:
         EmptySprite
     };
 };
-}}
-namespace Scaleform {
-namespace GFx {
 }}
 namespace Scaleform { namespace GFx {
 template<class Derived>

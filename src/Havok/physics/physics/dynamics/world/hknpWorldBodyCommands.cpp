@@ -4593,10 +4593,6 @@ namespace ns_hknpDeactivationManager_markIslandForActivation {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
 
 class hkCriticalSection
@@ -4929,10 +4925,6 @@ template hkResult hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::reserve(int
 namespace ns_hknpDeactivationManager_setBodyDeactivation {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-
-namespace hknpModifier
-{
-}
 
 struct _RTL_CRITICAL_SECTION_DEBUG;
 

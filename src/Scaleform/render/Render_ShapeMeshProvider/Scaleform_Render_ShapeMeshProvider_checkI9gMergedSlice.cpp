@@ -58,8 +58,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -273,8 +271,6 @@ class MeshProvider_KeySupport : public MeshProvider_RCImpl
 };
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 struct MorphShapeData : public RefCountBase<MorphShapeData, StatRender_TreeCache_Mem>
 {
 };
@@ -293,8 +289,6 @@ private:
     Ptr<ShapeDataInterface>     pShapeData;
     Ptr<MorphShapeData>         pMorphData;
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 bool ShapeMeshProvider::checkI9gMergedSlice() const

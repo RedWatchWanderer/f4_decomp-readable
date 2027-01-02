@@ -2015,8 +2015,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -2174,11 +2172,6 @@ namespace Scaleform { namespace Render {
     class Matrix3x4 : public Matrix3x4Data<T>
     {
     };
-}}
-namespace Scaleform { namespace GFx {
-}}
-namespace Scaleform {
-namespace GFx {
 }}
 namespace Scaleform { namespace Render {
 class Image;
@@ -4967,8 +4960,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -5136,8 +5127,6 @@ public:
     typedef ContextImpl::Entry          Entry;
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform { namespace Render {
 class FilterSet : public RefCountBase<FilterSet, Stat_Default_Mem>
 {

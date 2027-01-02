@@ -12,8 +12,6 @@ typedef long                SInt32;
 }
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   ;
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -49,8 +47,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -384,8 +380,6 @@ class Hash
 {
 };
 }
-namespace Scaleform { namespace GFx {
-}}
 namespace Scaleform { namespace Render {
 template <typename T>
 class Matrix2x4Data
@@ -467,8 +461,6 @@ public:
     typedef ContextImpl::Entry          Entry;
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
 {

@@ -12,8 +12,6 @@ typedef long                SInt32;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,

@@ -661,8 +661,6 @@ namespace hkcdGsk {
 	struct Cache;
 }
 struct hknpManifoldCollisionCache;
-namespace hkcdGsk {
-}
 struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 {
 	void setNumContactPoints(int numContacts, bool keepImpulses);

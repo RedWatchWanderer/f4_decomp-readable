@@ -144,17 +144,11 @@ namespace hkBlockStreamBase {
         hkInplaceArrayAligned16<hkBlockStreamBase::Block *,24,hkContainerHeapAllocator> m_blocks;   // 0x20
     };
 }
-namespace hkBlockStreamBase {
-}
 template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
     class Writer;
 };
-namespace hkBlockStreamBase {
-}
-namespace hkBlockStreamBase {
-}
 class hkCommand
 {
 public:
@@ -545,8 +539,6 @@ public:
     hkArray<T0,hkContainerHeapAllocator> m_entries;   // 0x0
 };
 class hknpSpaceSplitter;
-namespace hkcdGsk {
-}
 
 struct hkTimerEntry
 {

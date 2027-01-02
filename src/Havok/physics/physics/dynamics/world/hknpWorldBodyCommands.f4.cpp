@@ -1328,10 +1328,6 @@ struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
@@ -4697,10 +4693,6 @@ namespace ns_hknpWorld_setBodyDeactivationEnabled {
 struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-
-namespace hknpModifier
-{
-}
 
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION

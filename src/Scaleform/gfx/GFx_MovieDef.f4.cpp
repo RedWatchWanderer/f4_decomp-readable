@@ -5837,8 +5837,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -6026,8 +6024,6 @@ enum StatMovieView
       StatMV_Tessellate_Cnt
 };
 }}
-namespace Scaleform {
-}
 namespace Scaleform {
 template<class C>
 class FixedSizeHash
@@ -9469,8 +9465,6 @@ struct TagInfo;
 namespace Scaleform { namespace GFx {
 typedef void (__stdcall *TagLoaderFunctionType)(LoadProcess*, const TagInfo&);
 }}
-namespace Scaleform { namespace GFx {
-}}
 namespace Scaleform {
 namespace GFx {
 class ExporterInfoImpl
@@ -10268,8 +10262,6 @@ namespace Scaleform { namespace Render {
     {
     };
 }}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;
@@ -10346,8 +10338,6 @@ namespace GFx {
     class LoadProcess;
 }
 }
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 class   TaskManager;

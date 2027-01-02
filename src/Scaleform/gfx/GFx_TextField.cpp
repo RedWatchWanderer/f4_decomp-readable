@@ -12081,8 +12081,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -12406,9 +12404,6 @@ namespace Scaleform { namespace Render {
 class MeshProvider
 {
 };
-}}
-namespace Scaleform {
-namespace GFx {
 }}
 namespace Scaleform {
 namespace GFx {

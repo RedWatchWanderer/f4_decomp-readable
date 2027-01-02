@@ -380,8 +380,6 @@ namespace Scaleform {
 typedef long                SInt32;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,

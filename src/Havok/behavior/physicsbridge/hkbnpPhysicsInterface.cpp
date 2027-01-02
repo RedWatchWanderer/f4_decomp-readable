@@ -2827,10 +2827,6 @@ namespace ns_hkbnpPhysicsInterface_getRigidBodyTypeImpl {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {

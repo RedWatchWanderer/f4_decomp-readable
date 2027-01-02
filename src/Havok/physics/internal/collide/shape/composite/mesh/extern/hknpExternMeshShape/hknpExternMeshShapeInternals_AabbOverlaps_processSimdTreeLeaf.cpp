@@ -266,8 +266,6 @@ namespace hkcdStaticTree {
     };
 }
 namespace hkcdStaticTree {
-}
-namespace hkcdStaticTree {
     template<class T0> struct DynamicStorage
     {
         hkArray<T0,hkContainerHeapAllocator> m_nodes;   // 0x0

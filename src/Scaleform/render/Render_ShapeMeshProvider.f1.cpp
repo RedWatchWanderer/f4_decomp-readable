@@ -1188,10 +1188,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -1439,8 +1435,6 @@ enum SegmentType
 namespace Scaleform { namespace Render {
 class Renderer2DImpl;
 struct StrokeGenerator;
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class TessBase
@@ -2496,8 +2490,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -2698,8 +2690,6 @@ namespace Scaleform { namespace Render {
 class Image;
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 struct ShapePosInfo
 {
     unsigned Pos;
@@ -2786,8 +2776,6 @@ class MeshProvider_KeySupport : public MeshProvider_RCImpl
 {
     MeshKeySetHandle hKeySet;
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class ShapeMeshProvider : public MeshProvider_KeySupport
@@ -2913,8 +2901,6 @@ void ExpandBoundsToPath(const ShapeDataInterface& shape, const Transformer& tran
         }
     }
 }
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 RectF ShapeMeshProvider::getLayerBounds(unsigned drawLayer) const

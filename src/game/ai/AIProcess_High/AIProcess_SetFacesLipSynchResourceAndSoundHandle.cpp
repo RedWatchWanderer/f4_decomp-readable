@@ -20,9 +20,6 @@ class TESBoundObject;
 
 
 // The resource database traits of the lip-synch animations (private stand-ins for the BSResource templates).
-namespace LipSynchAnimDB
-{
-}
 
 
 namespace NonMorphFaceManagement

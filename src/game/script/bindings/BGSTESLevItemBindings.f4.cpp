@@ -155,11 +155,6 @@ struct BSAutoMemContext {
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 
-namespace BGSMod {
-namespace Attachment {
-}
-}
-
 namespace GameScript {
 class FormOrInventoryObj {
 public:

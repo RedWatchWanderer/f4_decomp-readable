@@ -313,8 +313,6 @@ class ResourceWeakLib : public ResourceLibBase
 {
 };
 }}
-namespace Scaleform { namespace Render { namespace Text {
-}}}
 namespace Scaleform {
 namespace GFx {
 class StateBag : public FileTypeConstants

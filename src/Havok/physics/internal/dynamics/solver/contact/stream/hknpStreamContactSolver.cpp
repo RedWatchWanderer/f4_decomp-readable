@@ -502,8 +502,6 @@ namespace hkcdGsk {
 	struct Cache;
 }
 struct hknpStreamContactJacobian;
-namespace hkcdGsk {
-}
 struct hknpStreamContactJacobian
 {
 	unsigned char m_type;

@@ -6,8 +6,7 @@
 extern "C" float __cdecl fmodf(float, float);
 
 namespace Scaleform {
-namespace GFx {
-} // namespace GFx
+ // namespace GFx
 } // namespace Scaleform
 
 class BSGFxDisplayObjectScopedUpdate {

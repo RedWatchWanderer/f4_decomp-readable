@@ -33,8 +33,7 @@ class Ptr {
 public:
     T* pObject;
 };
-namespace GFx {
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 

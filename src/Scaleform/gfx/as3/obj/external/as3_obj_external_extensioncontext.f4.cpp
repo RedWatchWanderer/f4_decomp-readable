@@ -256,9 +256,6 @@ namespace Scaleform
 
             namespace Instances
             {
-                namespace fl_events
-                {
-                }
 
                 namespace fl_external
                 {

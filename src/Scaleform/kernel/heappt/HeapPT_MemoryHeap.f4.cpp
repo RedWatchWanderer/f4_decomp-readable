@@ -54,8 +54,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct AllocInfo;
 }
 namespace Scaleform {
@@ -180,8 +178,6 @@ template<class T, class B = T> class List
 private:
     ListNode<B> Root;
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct AllocInfo;
@@ -972,8 +968,6 @@ private:
 extern PageTable* Scaleform_HeapPT_GlobalPageTable;
 }}
 namespace Scaleform { namespace HeapPT {
-}}
-namespace Scaleform { namespace HeapPT {
 class AllocEngine
 {
 public:
@@ -1277,8 +1271,6 @@ public:
         { pLock->Unlock();  }
     };
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class T>
@@ -1739,8 +1731,6 @@ private:
     HeapHeaderRoot RootTable[Heap_Root_TableSize];
 };
 extern PageTable* Scaleform_HeapPT_GlobalPageTable;
-}}
-namespace Scaleform { namespace HeapPT {
 }}
 namespace Scaleform { namespace HeapPT {
 class AllocEngine

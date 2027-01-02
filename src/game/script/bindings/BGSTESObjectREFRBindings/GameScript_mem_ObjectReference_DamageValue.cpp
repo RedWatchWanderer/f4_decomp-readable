@@ -709,10 +709,6 @@ public:
 // The default object ActionLegsCritical (src: PDB 1.10.155), read through its placeholder.
 extern BGSDefaultObject ActionLegsCritical;
 
-namespace BGSBodyPartDefs
-{
-}
-
 // src: PDB 1.10.155 (struct, the members used at their offsets, the size, 0xa8; the other members are gaps
 // named by their offset)
 struct PART_DATA

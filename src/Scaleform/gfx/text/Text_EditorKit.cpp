@@ -3226,8 +3226,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -3263,10 +3261,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -3405,8 +3399,6 @@ enum GStatRenderer
         StatRender_Font_Mem
 };
 }
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
@@ -3526,8 +3518,6 @@ namespace Scaleform {
 namespace GFx {
 using Render::RectF;
 }}
-namespace Scaleform { namespace Render { namespace Text {
-}}}
 namespace Scaleform {
 namespace GFx {
 class State :  public RefCountBase<State, Stat_Default_Mem>

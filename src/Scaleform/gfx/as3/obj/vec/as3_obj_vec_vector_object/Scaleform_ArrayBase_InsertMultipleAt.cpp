@@ -400,8 +400,6 @@ public:
     VU value;
 };
 
-namespace Instances { namespace fl_events {
-} }
 } }
 
 // src: PC_PDB_2019 0x1422ca7c0

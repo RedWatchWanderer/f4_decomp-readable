@@ -1889,11 +1889,6 @@ public:
     bool bUnknown08;  // meaning unknown
 };
 
-namespace Scaleform
-{
-}
-
-
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
 protected:

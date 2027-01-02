@@ -158,8 +158,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -195,8 +193,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -257,8 +253,6 @@ template<class T, int SID=Stat_Default_Mem, class SizePolicy=ArrayDefaultPolicy>
 class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy> >
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -2799,8 +2793,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -3286,12 +3278,6 @@ typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
 class GASRefCountBase : public GASRefCountBaseType
 {
 };
-}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -10892,9 +10878,6 @@ class RefCountCollector : public RefCountBase<RefCountCollector<Stat>, Stat>
 };
 typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class Object;
@@ -12378,12 +12361,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -14082,8 +14059,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -14119,10 +14094,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -17872,8 +17843,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -17909,8 +17878,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -18145,12 +18112,6 @@ typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
 class GASRefCountBase : public GASRefCountBaseType
 {
 };
-}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -21134,10 +21095,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -21370,12 +21327,6 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class Object : public GASRefCountBase
@@ -21384,12 +21335,6 @@ class Object : public GASRefCountBase
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace InstanceTraits
-{
-}
 class Instance : public AS3::Object
 {
 };

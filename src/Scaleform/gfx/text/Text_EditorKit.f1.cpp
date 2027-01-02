@@ -23,8 +23,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -60,8 +58,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap;
@@ -899,8 +895,6 @@ typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -936,10 +930,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -1187,12 +1177,6 @@ struct TextFilter : public RefCountBaseNTS<TextFilter, StatRender_Text_Mem>
     unsigned         ShadowFlags;
     float            ShadowAngle, ShadowDistance;
 };
-}}}
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform {
-namespace Render {
-namespace Text {
 }}}
 namespace Scaleform {
 namespace Render {

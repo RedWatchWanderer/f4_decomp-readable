@@ -11845,7 +11845,6 @@ bnet::UniquePtr<LegalCallback> LegalCallbackBind::MakePtr() {
 // @f4 0x1425d63e0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager {
 namespace BSPlatform { class BSCreationClubManager; }
-namespace bnet_std {  }
 namespace bnet {
 class HttpResponseInfo;
 namespace _impl {

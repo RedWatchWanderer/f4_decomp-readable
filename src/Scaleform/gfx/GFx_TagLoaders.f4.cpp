@@ -136,8 +136,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -1156,8 +1154,6 @@ enum TagType
     Tag_GFX_TagTableBegin        = 1000,
 };
 }}
-namespace Scaleform {
-}
 namespace Scaleform {
 enum StatBasicValues
 {

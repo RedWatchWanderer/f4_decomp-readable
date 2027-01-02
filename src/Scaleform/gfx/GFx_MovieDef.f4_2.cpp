@@ -436,8 +436,6 @@ enum StatMovieData
 };
 }}
 namespace Scaleform {
-}
-namespace Scaleform {
 template<class C, class HashF>
 class HashsetEntry
 {
@@ -704,11 +702,6 @@ template<class Derived>
 class LogBase
 {
 };
-}}
-namespace Scaleform {
-namespace GFx {
-}}
-namespace Scaleform { namespace GFx {
 }}
 namespace Scaleform {
 namespace GFx {

@@ -781,10 +781,6 @@ private:
 };
 }}}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 class DrawableImageContext : public RefCountBase<DrawableImageContext, Stat_Default_Mem>,
                              public ContextCaptureNotify
 {
@@ -3678,10 +3674,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -4143,8 +4135,6 @@ private:
 };
 }}}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
 {
 };
@@ -4285,10 +4275,6 @@ struct DICommand_Histogram : public DICommandImpl<DICommand_Histogram>
     virtual DICommandType GetType() const ;
     virtual unsigned GetCPUCaps() const ;
 };
-}}
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 template<class ContainerType>
@@ -5219,10 +5205,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -5824,8 +5806,6 @@ struct DICommand_SetPixels : public DICommandImpl<DICommand_SetPixels>
     virtual DICommandType GetType() const ;
     virtual unsigned GetCPUCaps() const ;
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 template<class C>

@@ -773,8 +773,6 @@ class ImageSource : public ImageBase
 {
 };
 }}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform { namespace Render { namespace TGA {
 enum TGAColorMapType
 {

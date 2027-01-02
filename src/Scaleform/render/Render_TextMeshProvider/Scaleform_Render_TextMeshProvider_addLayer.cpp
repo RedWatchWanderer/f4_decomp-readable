@@ -62,8 +62,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -327,8 +325,6 @@ class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache
 }}
 namespace Scaleform { namespace Render {
 class GlyphCache;
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class MeshKey : public ListNode<MeshKey>

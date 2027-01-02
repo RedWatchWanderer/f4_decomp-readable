@@ -2208,9 +2208,6 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bool_BSBNetAccoun
 // bnet's allocation function.
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
-namespace bnet_std {
-}
-
 namespace bnet {
 
 class HttpResponseInfo;
@@ -3695,9 +3692,6 @@ namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bool_BSBNetAccountManage
 
 // bnet's allocation function.
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-
-namespace bnet_std {
-}
 
 namespace bnet {
 

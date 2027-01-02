@@ -767,9 +767,7 @@ namespace ns_CreationClub_SteamAuthLoginCallback {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The system's platform services (Steam on PC).  src: PC_PDB_2019 (class name)
@@ -2318,9 +2316,7 @@ namespace ns_CreationClub_GetCreationDetails {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // src: PC_PDB_2019 (bound name)
@@ -6131,9 +6127,7 @@ namespace ns_CreationClub_WaitingOnAsyncTask {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 

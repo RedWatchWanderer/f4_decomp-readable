@@ -67,8 +67,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -710,12 +708,6 @@ typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
 class GASRefCountBase : public GASRefCountBaseType
 {
 };
-}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

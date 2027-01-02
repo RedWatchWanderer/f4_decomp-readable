@@ -2130,9 +2130,6 @@ public:
     int m_initialCapacity;
 };
 
-namespace hkcdAabbTreeQueries {
-}
-
 namespace hkcdStaticTree {
     class DynamicStorage6 {};
     template <class STORAGE>

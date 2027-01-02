@@ -1944,8 +1944,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -2362,12 +2360,6 @@ enum StatGroup
         Stat_DebugTracker_Mem,
         Stat_StatBag_Mem,
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;

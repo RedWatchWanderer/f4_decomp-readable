@@ -11987,9 +11987,6 @@ public:
 
 namespace Instances
 {
-namespace fl
-{
-}
 
 namespace fl_geom
 {
@@ -12106,9 +12103,6 @@ public:
 
 namespace Instances
 {
-namespace fl
-{
-}
 
 namespace fl_geom
 {
@@ -17002,16 +16996,6 @@ inline void UnboxValue<double>(const Value& arValue, double& arOut)
 {
     CheckResult check;
     Scaleform_GFx_AS3_Value_Convert2Number(&arValue, &check, &arOut);
-}
-
-namespace Instances
-{
-namespace fl_display
-{
-}
-namespace fl_geom
-{
-}
 }
 
 template <class Leading, class T1, class T2, class T3, class T4>

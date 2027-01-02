@@ -222,10 +222,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -1022,10 +1018,6 @@ enum StatGroup
         Stat_DebugTracker_Mem,
         Stat_StatBag_Mem,
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -2336,8 +2328,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -2545,8 +2535,6 @@ class MeshProvider_KeySupport : public MeshProvider_RCImpl
 {
     MeshKeySetHandle hKeySet;
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 struct MorphShapeData : public RefCountBase<MorphShapeData, StatRender_TreeCache_Mem>
@@ -3148,8 +3136,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -3309,8 +3295,6 @@ namespace Scaleform { namespace Render {
 class Image;
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 struct ComplexFill : public RefCountBase<ComplexFill, StatRender_TreeCache_Mem>
 {
 };
@@ -3365,8 +3349,6 @@ class MeshProvider_KeySupport : public MeshProvider_RCImpl
 {
     MeshKeySetHandle hKeySet;
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class ShapeMeshProvider : public MeshProvider_KeySupport

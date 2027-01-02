@@ -685,10 +685,6 @@ template<class T, class Accessor> class List2
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -938,8 +934,6 @@ namespace Scaleform { namespace Render {
         static Matrix3x4    Identity;
     };
     typedef Matrix3x4<float> Matrix3F;
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 template <typename T>

@@ -354,8 +354,6 @@ class Log : public RefCountBase<Log, Stat_Default_Mem>
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
          class Allocator = AllocatorGH<C>,

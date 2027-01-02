@@ -1207,12 +1207,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 template<int Stat>
 class NewOverrideBase
 {

@@ -1205,8 +1205,6 @@ public:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
          class Allocator = AllocatorGH<C>,

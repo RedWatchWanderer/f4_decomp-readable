@@ -1421,8 +1421,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -1776,8 +1774,6 @@ inline CoordType LinePointDistance(CoordType x1, CoordType y1,
     return ((x - x2) * dy - (y - y2) * dx) / d;
 }
 }}}
-namespace Scaleform { namespace Render { namespace ContextImpl {
-}}}
 namespace Scaleform { namespace Render {
 class Viewport
 {
@@ -1793,15 +1789,11 @@ class MeshProvider
 };
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 class TextMeshProvider : public ListNode<TextMeshProvider>, public MeshProvider
 {
 private:
     static float calcHeightRatio(const HMatrix& m, const Matrix4F& m4, const Viewport& vp);
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 float TextMeshProvider::calcHeightRatio(const HMatrix& m, const Matrix4F& m4, const Viewport& vp)
@@ -2306,8 +2298,6 @@ enum TextLayerType
     TextLayer_Underline_Masked
 };
 }}
-namespace Scaleform { namespace Render { namespace MatrixPoolImpl {
-}}}
 namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
@@ -2954,8 +2944,6 @@ namespace ContextImpl {
     template<class C> struct NonlocalCloneArg;
 }
 }}
-namespace Scaleform { namespace Render { namespace ContextImpl {
-}}}
 namespace Scaleform { namespace Render {
 class MeshProvider
 {
@@ -2993,8 +2981,6 @@ class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache
 }}
 namespace Scaleform { namespace Render {
 class GlyphCache;
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 struct TextNotifier;
@@ -3896,8 +3882,6 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 class MeshProvider_KeySupport : public MeshProvider_RCImpl
 {
 };
@@ -4237,8 +4221,6 @@ enum StatGroup
         Stat_DebugTracker_Mem,
         Stat_StatBag_Mem,
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>

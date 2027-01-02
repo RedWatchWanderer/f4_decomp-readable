@@ -3911,10 +3911,6 @@ namespace ns_hknpDeactivationManager_removeInvalidBodiesScheduledForDeactivation
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
 
 class hkCriticalSection
@@ -6185,10 +6181,6 @@ void hknpDeactivationManager::garbageCollectAllInactiveCaches(const hknpSimulati
 namespace ns_hknpDeactivationManager_connectDeactivatedIslands {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-
-namespace hknpModifier
-{
-}
 
 struct _RTL_CRITICAL_SECTION_DEBUG;
 

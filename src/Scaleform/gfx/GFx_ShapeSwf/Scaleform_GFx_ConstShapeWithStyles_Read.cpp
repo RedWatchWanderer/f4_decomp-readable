@@ -494,8 +494,6 @@ namespace Scaleform { namespace Render {
     {
     };
 }}
-namespace Scaleform { namespace GFx {
-}}
 namespace Scaleform {
 class   AcquireInterface
 {

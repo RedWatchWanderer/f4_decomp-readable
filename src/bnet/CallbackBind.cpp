@@ -210,8 +210,6 @@ public:
     T* m_ptr;
     Deleter m_deleter;
 };
-namespace _impl {
-}
 class BaseCallback {
 public:
     virtual ~BaseCallback();

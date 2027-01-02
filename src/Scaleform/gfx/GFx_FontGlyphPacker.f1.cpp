@@ -50,8 +50,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -184,8 +182,6 @@ class Context
 {
 };
 }}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 template<class T>
 class ConstructorPagedPOD : public ConstructorPOD<T>

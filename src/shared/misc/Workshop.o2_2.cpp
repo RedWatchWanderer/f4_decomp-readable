@@ -5715,9 +5715,6 @@ struct GridConnection {
 class PowerGrid;
 }
 
-namespace std {
-}
-
 struct GridAdjacencyMapNode {
     uint32_t uiFormID;
     uint8_t pad04[4];

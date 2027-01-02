@@ -1520,8 +1520,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -1557,8 +1555,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -1619,8 +1615,6 @@ template<class T, int SID=Stat_Default_Mem, class SizePolicy=ArrayDefaultPolicy>
 class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy> >
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -5504,8 +5498,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -11093,13 +11085,7 @@ public:
 class Class { uint64_t qF; };
 
 namespace Instances {
-namespace fl {
-}
-namespace fl_display {
-}
 namespace fl_utils {
-}
-namespace fl_text {
 }
 namespace fl_external {
     class ExtensionContext { uint64_t qF; };
@@ -11462,16 +11448,6 @@ public:
 };
 
 namespace Instances {
-namespace fl {
-}
-namespace fl_display {
-}
-namespace fl_utils {
-}
-namespace fl_text {
-}
-namespace fl_external {
-}
 namespace fl_vec {
     class Vector_object { uint64_t qF; };
 }
@@ -11666,12 +11642,6 @@ public:
 };
 
 namespace Instances {
-namespace fl {
-}
-namespace fl_display {
-}
-namespace fl_utils {
-}
 namespace fl_text {
     class TextField { uint64_t qF; };
 }
@@ -14330,8 +14300,6 @@ public:
     V value;          // 10
 };
 double Scaleform_GFx_NumberUtil_NaN();   // NumberUtil::POSITIVE_INFINITY (folded)
-namespace Instances { namespace fl {
-}}
 namespace Instances { namespace fl_events {
 class ObjectBase { public: virtual ~ObjectBase(); };
 class ArrayBase { public: virtual ~ArrayBase(); };
@@ -15569,8 +15537,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -17866,10 +17832,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
@@ -17972,8 +17934,6 @@ class ArrayPagedCC :
     public ArrayPagedBase<T, PageSh, PtrPoolInc, AllocatorPagedCC<T, SID> >
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -23002,10 +22962,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
@@ -23112,8 +23068,6 @@ class ArrayPagedCC :
     public ArrayPagedBase<T, PageSh, PtrPoolInc, AllocatorPagedCC<T, SID> >
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -26344,8 +26298,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -27257,8 +27209,6 @@ typedef unsigned long       UInt32;
 }
 namespace Scaleform {
     typedef double  Double;
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 enum StatBasicValues
@@ -29028,8 +28978,6 @@ struct Pair
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -29164,8 +29112,6 @@ namespace UTF8Util
         return ch;
     }
 }
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -29948,8 +29894,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -30083,8 +30027,6 @@ namespace UTF8Util
         return ch;
     }
 }
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -33521,8 +33463,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -33624,8 +33564,6 @@ inline int __cdecl SFstrcmp(const char* dest, const char* src)
 {
     return strcmp(dest, src);
 }
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -35589,8 +35527,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -36343,9 +36279,6 @@ namespace Scaleform { namespace GFx { namespace AS3
 {
     class VMAbcFile;
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class SlotInfo
@@ -43547,8 +43480,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -49886,10 +49817,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
@@ -49989,8 +49916,6 @@ template<class T, int PageSh, int PtrPoolInc, class Allocator>
 class ArrayPagedBase : public Allocator
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -51455,9 +51380,7 @@ public:
     uint64_t TraitsPost;
 };
 
-namespace ClassTraits {
-
-}  // namespace ClassTraits
+  // namespace ClassTraits
 
 class VM {
 public:
@@ -51994,9 +51917,7 @@ public:
     uint64_t TraitsPost;
 };
 
-namespace ClassTraits {
-
-}  // namespace ClassTraits
+  // namespace ClassTraits
 
 class VM {
 public:
@@ -52270,12 +52191,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -52830,9 +52745,6 @@ enum MultinameKind
     MN_Invalid      = 0x20
 };
 }}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class Multiname
@@ -53407,10 +53319,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -54765,8 +54673,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -54802,8 +54708,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -59544,10 +59448,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -61703,10 +61603,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -65198,8 +65094,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -67463,8 +67357,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
@@ -68162,9 +68054,6 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class SlotInfo
@@ -69254,9 +69143,6 @@ namespace Instances { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 namespace Instances {
     namespace fl
     {
@@ -69381,8 +69267,6 @@ namespace Scaleform {
 }
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
-namespace Scaleform {
-}
 namespace Scaleform {
 enum StatBasicValues
 {
@@ -69578,8 +69462,6 @@ inline int __cdecl SFstrcmp(const char* dest, const char* src)
 {
     return strcmp(dest, src);
 }
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -76381,8 +76263,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap;

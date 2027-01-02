@@ -66967,8 +66967,6 @@ class SysAllocBase_SingletonSupport : public B
 namespace Scaleform {
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -67429,27 +67427,13 @@ enum FindPropAttr
     FindCall,
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace ClassTraits
-{
-}
-}}}
+namespace Scaleform { namespace GFx { }}
 namespace Scaleform {
 template <class Allocator>
 class FixedBitSetBase
 {
 };
 }
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace InstanceTraits
-{
-}
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 template<class C, int SID = Stat_Default_Mem>
@@ -67471,12 +67455,6 @@ private:
     AbcMultinameHash<SPtr<Instances::fl::Namespace>, StatMV_VM_VMAbcFile_Mem> IntNamespaces;
     ArrayLH<SPtr<NamespaceSet>, StatMV_VM_VMAbcFile_Mem> IntNamespaceSets;
 };
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace TR
-{
-}
 }}}
 namespace Scaleform {
 struct MemPoolImmediateFree
@@ -71830,9 +71808,6 @@ namespace Scaleform
 
             namespace Instances
             {
-                namespace fl
-                {
-                }
             }
 
             class VMFile
@@ -72571,8 +72546,6 @@ inline UPInt __cdecl SFstrlen(const char* str)
 {
     return strlen(str);
 }
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -81573,13 +81546,6 @@ namespace Scaleform
                 SPtr<Traits> pTraits;
                 unsigned char unknown030[0x10];
             };
-
-            namespace Instances
-            {
-                namespace fl
-                {
-                }
-            }
 
             bool IsQNameObject(const Value& v);
 
@@ -129963,13 +129929,6 @@ namespace Scaleform
                 unsigned char unknown030[0x10];
             };
 
-            namespace Instances
-            {
-                namespace fl
-                {
-                }
-            }
-
             // The object a value holds, with a reference taken
             inline void Value::AddRefObject() const
             {
@@ -131730,14 +131689,6 @@ namespace Scaleform
         ArrayDH(const MemoryHeap* heap) : ArrayBase<ArrayDataDH<ElemT, AllocatorDH<ElemT, Id>, PolicyT> >(heap) {}
     };
 
-
-    namespace SIMD
-    {
-        namespace SSE
-        {
-        }
-
-    }
 
     // src: PDB 1.10.155 (class template, the picked reference)
     template <class PickedType>
@@ -144965,13 +144916,6 @@ namespace Scaleform
                     protected:
                         Object(InstanceTraits::Traits& traits);
                     };
-                }
-            }
-
-            namespace Instances
-            {
-                namespace fl
-                {
                 }
             }
 

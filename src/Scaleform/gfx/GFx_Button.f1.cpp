@@ -868,10 +868,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -1207,9 +1203,6 @@ namespace Scaleform {
 namespace GFx {
 class MovieDefImpl;
 }}
-namespace Scaleform {
-namespace GFx {
-}}
 namespace Scaleform { namespace GFx {
 template<class Derived>
 class LogBase
@@ -1242,9 +1235,6 @@ class TreeNode : public Context::Entry
 class TreeContainer : public TreeNode
 {
 };
-}}
-namespace Scaleform {
-namespace GFx {
 }}
 namespace Scaleform {
 namespace GFx {
@@ -1388,9 +1378,6 @@ protected:
     ScrollRectInfo*                 pScrollRect;
     UInt16                          Flags;
 };
-}}
-namespace Scaleform {
-namespace GFx {
 }}
 namespace Scaleform { namespace GFx {
 class InteractiveObject : public DisplayObject

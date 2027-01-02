@@ -3658,11 +3658,6 @@ enum ForEachResult
 };
 }
 
-namespace SplineUtils
-{
-}
-
-
 // Holds a read lock for its scope.
 class BSAutoReadLock
 {

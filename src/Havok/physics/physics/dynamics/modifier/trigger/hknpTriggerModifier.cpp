@@ -787,12 +787,6 @@ struct hknpTriggerEvent : public hkCommand
 
 
 
-namespace hkcdGsk {
-}
-
-
-
-
 struct hkBlockStreamCommandPlaceholder
 {
     __m128 m_blk00; __m128 m_blk01; __m128 m_blk02; __m128 m_blk03;

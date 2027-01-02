@@ -13217,14 +13217,8 @@ public:
 };
 
 namespace Instances {
-namespace fl {
-}
 namespace fl_display {
     class DisplayObject { uint64_t qF; };
-}
-namespace fl_utils {
-}
-namespace fl_text {
 }
 namespace fl_external {
     class ExtensionContext { uint64_t qF; };
@@ -14645,14 +14639,6 @@ public:
 namespace Instances {
 namespace fl {
     class Object;
-}
-namespace fl_display {
-}
-namespace fl_utils {
-}
-namespace fl_text {
-}
-namespace fl_external {
 }
 namespace fl_vec {
     class Vector_object { uint64_t qF; };
@@ -23150,8 +23136,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -23586,9 +23570,6 @@ class GASRefCountBase : public GASRefCountBaseType
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
 }}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 enum BuiltinTraitsType

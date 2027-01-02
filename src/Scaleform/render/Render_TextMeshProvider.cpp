@@ -4384,8 +4384,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -4786,8 +4784,6 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -4946,8 +4942,6 @@ namespace ContextImpl {
     class Context;
     template <class C, class B> class ContextData_ImplMixin;
 }
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class VertexOutput;

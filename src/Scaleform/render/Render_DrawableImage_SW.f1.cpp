@@ -1683,8 +1683,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -2515,8 +2513,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -3287,8 +3283,6 @@ struct ListNode
         void* pVoidNext;
     };
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;
@@ -4108,8 +4102,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -4885,8 +4877,6 @@ struct ListNode
         void* pVoidNext;
     };
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;

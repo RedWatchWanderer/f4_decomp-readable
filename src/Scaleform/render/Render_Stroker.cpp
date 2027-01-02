@@ -80,8 +80,6 @@ struct ListNode
 {
 };
 }
-namespace Scaleform {
-}
 namespace Scaleform { namespace Render {
 typedef float CoordType;
 namespace Math2D
@@ -743,8 +741,6 @@ struct ListNode
 {
 };
 }
-namespace Scaleform {
-}
 namespace Scaleform { namespace Render {
 class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
@@ -864,8 +860,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform { namespace Render {
 class LinearHeap;
@@ -3600,8 +3594,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform { namespace Render {
 class LinearHeap;

@@ -6504,10 +6504,6 @@ namespace Scaleform
                 }
             }
 
-            namespace Abc
-            {
-            }
-
             struct ArrayDefaultPolicy
             {
                 UPInt Capacity;

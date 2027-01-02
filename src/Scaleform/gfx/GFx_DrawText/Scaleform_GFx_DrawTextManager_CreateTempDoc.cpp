@@ -245,8 +245,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class String
 {
 protected:

@@ -1676,8 +1676,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -1890,8 +1888,6 @@ class Hash
 {
 };
 }
-namespace Scaleform { namespace GFx {
-}}
 namespace Scaleform {
 enum GStatRenderer
 {
@@ -1916,9 +1912,6 @@ class FileTypeConstants
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 };
-}}
-namespace Scaleform {
-namespace GFx {
 }}
 namespace Scaleform { namespace Render {
 namespace ContextImpl {

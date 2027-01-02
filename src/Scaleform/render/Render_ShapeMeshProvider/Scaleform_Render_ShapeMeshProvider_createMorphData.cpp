@@ -405,8 +405,6 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 struct ShapePosInfo
 {
     unsigned Pos;

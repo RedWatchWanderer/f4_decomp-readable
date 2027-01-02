@@ -19,8 +19,6 @@ namespace Scaleform { namespace Alg {
 inline UByte UpperBit(UPInt val);
 }}
 namespace Scaleform {
-}
-namespace Scaleform {
 template<class T>
 struct ListNode
 {

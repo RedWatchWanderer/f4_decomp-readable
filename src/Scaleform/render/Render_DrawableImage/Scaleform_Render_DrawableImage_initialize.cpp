@@ -15,8 +15,6 @@ typedef unsigned __int64    UInt64;
 }
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 struct AtomicOpsRawBase
 {
@@ -133,10 +131,6 @@ public:
 private:
     ValueType Root;
 };
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryManager;

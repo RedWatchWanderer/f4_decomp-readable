@@ -645,13 +645,6 @@ namespace Scaleform
                 unsigned char unknown030[0x10];
             };
 
-            namespace Instances
-            {
-                namespace fl
-                {
-                }
-            }
-
             // The object a value holds, with a reference taken
             inline void Value::AddRefObject() const
             {

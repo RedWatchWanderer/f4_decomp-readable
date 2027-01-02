@@ -1380,8 +1380,6 @@ class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy>
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
          class Allocator = AllocatorGH<C>,
@@ -1489,8 +1487,6 @@ namespace Scaleform { namespace Render {
 class GradientData : public RefCountBase<GradientData, StatGroup_GFxMovieData+1>
 {
 };
-}}
-namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 struct ComplexFill : public RefCountBase<ComplexFill, StatRender_TreeCache_Mem>
@@ -2143,8 +2139,6 @@ public:
     typedef ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy> >     BaseType;
     ArrayDH(MemoryHeap* heap) : BaseType(heap) {}
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,

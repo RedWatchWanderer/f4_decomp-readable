@@ -1607,8 +1607,6 @@ typedef Matrix4x4<float>    Matrix4F;
 namespace Scaleform { namespace Render {
 template <typename T> T PixelsToTwips(T x) { return T((x) * T(20.)); }
 }}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;
@@ -1697,9 +1695,6 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-}}}}
 namespace Scaleform {
 template<class T> class AutoPtr
 {

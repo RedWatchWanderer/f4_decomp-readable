@@ -802,8 +802,6 @@ enum TagType
 };
 }}
 namespace Scaleform {
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,

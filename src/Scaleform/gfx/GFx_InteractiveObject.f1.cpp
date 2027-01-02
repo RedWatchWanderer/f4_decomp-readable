@@ -231,8 +231,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 {
 };
 }
-namespace Scaleform {
-}
 namespace Scaleform { namespace GFx {
 class InteractiveObject;
 }}
@@ -473,8 +471,6 @@ namespace Scaleform {
 class Log : public RefCountBase<Log, Stat_Default_Mem>
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform { namespace Render {
 enum BlendMode
@@ -789,10 +785,6 @@ public:
     void                    DoMouseDrag(unsigned mouseIndex);
 };
 }}
-namespace Scaleform {
-namespace Render {
-namespace Text {
-}}}
 namespace Scaleform { namespace GFx {
 class FontManagerStates : public RefCountBaseNTS<FontManagerStates, StatMV_Other_Mem>, public StateBag
 {

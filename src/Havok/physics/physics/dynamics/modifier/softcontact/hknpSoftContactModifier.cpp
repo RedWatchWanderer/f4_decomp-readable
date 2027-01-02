@@ -136,17 +136,11 @@ namespace hkBlockStreamBase {
         hkInplaceArrayAligned16<hkBlockStreamBase::Block *,24,hkContainerHeapAllocator> m_blocks;   // 0x20
     };
 }
-namespace hkBlockStreamBase {
-}
 template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
     class Writer;
 };
-namespace hkBlockStreamBase {
-}
-namespace hkBlockStreamBase {
-}
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {
 public:
@@ -524,8 +518,6 @@ public:
     hkArray<T0,hkContainerHeapAllocator> m_entries;   // 0x0
 };
 class hknpSpaceSplitter;
-namespace hkcdGsk {
-}
 
 // src: reconstructed from the PDB line map of hknpSoftContactModifier.cpp (no SDK body for hknp in the 2014 tree)
 void hknpSoftContactModifier::manifoldProcessCallback(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, const hknpCdBody& cdBodyA, const hknpCdBody& cdBodyB, hknpManifold* __restrict manifold)

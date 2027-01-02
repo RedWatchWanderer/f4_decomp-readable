@@ -5791,18 +5791,6 @@ namespace hkbInternal {
 	};
 }
 namespace hkbInternal {
-}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal {
 	struct lua_State;
 }
 int hkbLuaBase::hkQuaternion_mul(hkbInternal::lua_State * L)
@@ -7094,18 +7082,6 @@ namespace hkbInternal {
 		};
 	};
 }
-namespace hkbInternal {
-}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
-namespace hkbInternal { namespace hks {
-}}
 namespace hkbInternal {
 	struct lua_State;
 }

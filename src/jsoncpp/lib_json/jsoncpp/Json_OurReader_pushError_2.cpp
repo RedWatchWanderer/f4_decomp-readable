@@ -42,8 +42,6 @@ class ValueConstIterator;
 #define CPPTL_JSON_FEATURES_H_INCLUDED
 #if !defined(JSON_IS_AMALGAMATION)
 #endif
-namespace Json {
-}
 #endif
 #ifndef CPPTL_JSON_H_INCLUDED
 #define CPPTL_JSON_H_INCLUDED

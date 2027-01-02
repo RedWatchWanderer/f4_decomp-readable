@@ -3921,8 +3921,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
@@ -4189,8 +4187,6 @@ class Matrix4x4 : public Matrix4x4Data<T>
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
 {
 public:
@@ -4374,8 +4370,6 @@ struct ListNode
         void* pVoidNext;
     };
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 struct MemAddressStub;

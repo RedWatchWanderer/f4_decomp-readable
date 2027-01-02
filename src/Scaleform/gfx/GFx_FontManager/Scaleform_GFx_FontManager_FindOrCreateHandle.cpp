@@ -641,8 +641,6 @@ class HashLH
 {
 };
 }
-namespace Scaleform { namespace GFx {
-}}
 namespace Scaleform { namespace Render {
 template <class T>
 class Point

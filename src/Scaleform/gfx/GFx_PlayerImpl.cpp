@@ -11384,8 +11384,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -13293,10 +13291,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
@@ -13572,9 +13566,6 @@ namespace GFx {
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
 {
 };
-}}
-namespace Scaleform {
-namespace GFx {
 }}
 namespace Scaleform { namespace GFx {
 using namespace Render;
@@ -14325,8 +14316,6 @@ template<class T>
 struct ListNode
 {
 };
-}
-namespace Scaleform {
 }
 namespace Scaleform {
 class MemoryHeap;
@@ -17562,8 +17551,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -17959,9 +17946,6 @@ class MovieDefRootNode;
 }}
 namespace Scaleform {
 namespace GFx {
-}}
-namespace Scaleform {
-namespace GFx {
 class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
     public StateBag,
     public LogBase<StateBagImpl>
@@ -17970,8 +17954,6 @@ class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
 }}
 namespace Scaleform { namespace GFx {
 class InteractiveObject;
-}}
-namespace Scaleform { namespace GFx {
 }}
 namespace Scaleform {
 namespace GFx {

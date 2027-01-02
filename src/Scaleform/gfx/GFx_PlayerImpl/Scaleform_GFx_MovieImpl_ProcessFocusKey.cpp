@@ -772,8 +772,6 @@ namespace Scaleform { namespace Render {
 template <typename T> T TwipsToPixels(T x) ;
 template <> inline float  TwipsToPixels(float x)  { return x * 0.05f; }
 }}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;

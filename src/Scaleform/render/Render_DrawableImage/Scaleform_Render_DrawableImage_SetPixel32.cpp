@@ -119,10 +119,6 @@ private:
 };
 }
 namespace Scaleform {
-}
-namespace Scaleform {
-}
-namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -711,10 +707,6 @@ class HashSet : public HashSetBase<C, HashF, AltHashF, Allocator, Entry>
 {
 };
 }
-namespace Scaleform { namespace Render {
-}}
-namespace Scaleform { namespace Render {
-}}
 namespace Scaleform { namespace Render {
 template<class ContainerType>
 class ShapeDataFloatTempl : public ShapeDataInterface
