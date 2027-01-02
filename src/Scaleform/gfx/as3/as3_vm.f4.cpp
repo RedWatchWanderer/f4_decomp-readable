@@ -135809,7 +135809,7 @@ namespace Instances
 {
     class Function;
     class ThunkFunction;
-    namespace fl { class Namespace; }
+    namespace fl { class Namespace; class XMLList; }
 }
 namespace InstanceTraits { class Traits; }
 namespace ClassTraits { class Traits; class Function; }
@@ -136215,6 +136215,7 @@ private:
 };
 
 class SlotInfo;
+class GlobalSlotIndex;
 
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.h:269 (PropRef)
 class PropRef
@@ -136331,6 +136332,17 @@ public:
     virtual CheckResult GetProperty(const Multiname& prop_name, Value& value);
     virtual void GetDynamicProperty(unsigned ind, Value& value);
     virtual bool HasProperty(const Multiname& prop_name, bool check_prototype);
+    virtual void GetDescendants(Instances::fl::XMLList& list, const Multiname& prop_name);
+    virtual CheckResult DeleteProperty(const Multiname& prop_name);
+    virtual void Call(const Value& _this, Value& result, unsigned argc, const Value* const argv);
+    virtual CheckResult ExecutePropertyUnsafe(const Multiname& prop_name, Value& result, unsigned argc, const Value* argv);
+    virtual void AS3Constructor(unsigned argc, const Value* argv);
+    virtual void Construct(Value& result, unsigned argc, const Value* argv, bool extCall) = 0;
+    virtual void InitInstance(bool extCall);
+    virtual void AddDynamicSlotValuePair(const Value& name, const Value& value, int attr);   // attr: SlotInfo::Attribute
+    virtual void GetNextPropertyName(Value& name, GlobalSlotIndex ind) const;
+    virtual GlobalSlotIndex GetNextDynPropIndex(GlobalSlotIndex ind) const;
+    virtual void GetNextPropertyValue(Value& value, GlobalSlotIndex ind);
     virtual PropRef FindDynamicSlot(const Multiname& mn);
 
     Traits& GetTraits() const { return *pTraits; }

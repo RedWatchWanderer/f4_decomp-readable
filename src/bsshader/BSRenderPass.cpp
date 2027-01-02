@@ -304,7 +304,7 @@ class __declspec(novtable) BSSmallBlockAllocatorUtil_UserPoolBase_ctor_
 {
 public:
     BSSmallBlockAllocatorUtil_UserPoolBase_ctor_(void* manager, uint32_t size, uint32_t count) throw();
-    virtual void Dummy() = 0;
+    virtual ~BSSmallBlockAllocatorUtil_UserPoolBase_ctor_() throw();
     char pad[0x30];
     uint32_t extra;
 };
@@ -317,10 +317,8 @@ namespace BSSmallBlockAllocatorUtil
     public:
         TLockingUserPool(void* manager, uint32_t count) throw()
             : BSSmallBlockAllocatorUtil_UserPoolBase_ctor_(manager, N, count) { extra = 0; }
-        virtual void Dummy();
+        virtual ~TLockingUserPool() {}
     };
-    template <int N, class A, class L>
-    void TLockingUserPool<N, A, L>::Dummy() {}
 }
 
 typedef BSSmallBlockAllocatorUtil::TLockingUserPool<0x58, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock> Pool58;

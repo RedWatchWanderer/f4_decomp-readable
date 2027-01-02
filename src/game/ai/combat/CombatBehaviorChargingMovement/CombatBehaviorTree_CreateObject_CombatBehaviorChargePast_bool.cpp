@@ -9,24 +9,33 @@ extern uint32_t MemoryManager_Instance_uiinitFence;   // MemoryManager::FlagsMem
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* flags);   // MemoryManager::UpdateInitState
-void CombatBehaviorTreeNode_ctor(void* object);
 
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
 
-template <class Behavior, class Flag>
-class CombatBehaviorTreeNodeObject1
+// The base of every node of the combat behavior trees; its members are not used here.
+class CombatBehaviorTreeNode
 {
 public:
-    CombatBehaviorTreeNodeObject1() {}
-    virtual void Unknown();
+    CombatBehaviorTreeNode();
+    virtual ~CombatBehaviorTreeNode();
+
+    static void operator delete(void* apPtr)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);
+    }
 
     uint8_t unknown[0x20];
-    uint8_t flag;
 };
 
 template <class Behavior, class Flag>
-void CombatBehaviorTreeNodeObject1<Behavior, Flag>::Unknown() {}
+class CombatBehaviorTreeNodeObject1 : public CombatBehaviorTreeNode
+{
+public:
+    uint8_t flag;
+};
 
 CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>* CombatBehaviorTree_CreateObject_CombatBehaviorChargePast_bool(uint8_t* arData1)
 {
@@ -38,7 +47,6 @@ CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>* CombatBehaviorTre
             MemoryManager_Instance_cbuffer.Allocate(sizeof(CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>), 0, false);
     if (node)
     {
-        CombatBehaviorTreeNode_ctor(node);
         new (node) CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>();
         node->flag = *arData1;
         return node;

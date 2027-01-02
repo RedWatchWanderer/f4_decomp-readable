@@ -575,7 +575,7 @@ BGSObjectInstanceT<TESObjectWEAP> TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYP
                 break;
         }
     }
-    else if (void* pContainer = TESForm_GetFormComponent_2(data.pObjectReference, 'CCNT'))
+    else if (void* pContainer = TESForm_GetFormComponent_2(data.pObjectReference, 'TNCC'))
     {
         ScratchItemScoring kScoring = { &BGSInventoryItem::GetScratchItem(), &kFunctor };
         TESContainer_ForEachContainerObject_lambda_9b7a32b3(pContainer, kScoring);
