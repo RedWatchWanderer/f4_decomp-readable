@@ -44238,7 +44238,7 @@
 },
 {
 "address":"0x14215fa70",
-"symbol":"?Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@@YAXPEAVValue@1234@UPickableXMLList@1234@@Z",
+"symbol":"?Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@@YAXPEAUValue@1234@UPickableXMLList@1234@@Z",
 "size":14
 },
 {
@@ -45083,7 +45083,7 @@
 },
 {
 "address":"0x142168280",
-"symbol":"??0XMLElement@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_ctor@@QEAA@AEAVTraits@InstanceTraits@3456@AEAUNamespace@123456@AEBUASString@456@PEAUXML@123456@@Z",
+"symbol":"??0XMLElement@fl@Instances@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_ctor@@QEAA@AEAUTraits@InstanceTraits@3456@AEAUNamespace@123456@AEBUASString@456@PEAUXML@123456@@Z",
 "size":252
 },
 {
@@ -46185,7 +46185,7 @@
 "?Scaleform_GFx_AS3_Value_HashFunctor_operator_call@LocalHashFunctor@ns_Scaleform_HashSetBase_Get_AS3@@QEBA_KAEBVLocalValue@2@@Z":"0x142074ea0",
 "?Scaleform_GFx_AS3_Value_HashFunctor_operator_call@LocalHashFunctor@ns_Scaleform_HashSetBase_Get_AS3@@QEBA_KAEBVValue@2@@Z":"0x142074ea0",
 "?Scaleform_GFx_AS3_Value_HashFunctor_operator_call@LocalHashFunctor@ns_Scaleform_HashSetBase_findIndex_AS3@@QEBA_KAEBVValue@AS3@GFx@Scaleform@2@@Z":"0x142074ea0",
-"?Scaleform_GFx_AS3_Value_PickUnsafe_Object@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@@YAXPEAVValue@1234@UPickableXMLList@1234@@Z":"0x1420be410",
+"?Scaleform_GFx_AS3_Value_PickUnsafe_Object@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_fl_XML@@YAXPEAUValue@1234@UPickableXMLList@1234@@Z":"0x1420be410",
 "?Scaleform_GFx_AS3_Value_PickUnsafe_Object@ns_Scaleform_GFx_AS3_Value_ctor_XMLList_Pickable@@YAXPEAUObject@1@@Z":"0x1420be410",
 "?Scaleform_GFx_AS3_Value_PickUnsafe_Object@ns_Scaleform_GFx_AS3_Value_ctor_XMLList_Pickable@@YAXPEAUValue@1@@Z":"0x1420be410",
 "?Scaleform_GFx_AS3_Value_PickUnsafe_Object@ns_Scaleform_GFx_AS3_Value_ctor_XML_Pickable@@YAXPEAUObject@1@@Z":"0x1420be410",
