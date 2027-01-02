@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
@@ -528,8 +529,6 @@ extern unsigned int CellGrassDir_uiDir;
 
 struct GrassType
 {
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-
     GrassType() {}
 
     BSInstanceTriShape* pTriShape;   // 0x0

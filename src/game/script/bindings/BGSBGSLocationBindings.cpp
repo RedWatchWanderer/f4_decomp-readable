@@ -17,7 +17,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/BGSLocation.h"
 #include "types/BGSLocation.h"
 #include "types/BGSKeyword.h"
@@ -377,7 +377,7 @@ extern __declspec(thread) int32_t etMemContextS; // allocation context of the cu
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -767,7 +767,7 @@ struct BSScript_Variable {
 
 struct ObjectTypeInfo {
     uint8_t field_00[0x10];
-    uint8_t field_10[8];
+    uint8_t sName[8];
 };
 
 struct IObjectHandlePolicy {
@@ -852,7 +852,7 @@ inline void ReleaseObject(Object* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }
@@ -877,9 +877,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings
         ObjectTypeInfo* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         Object* pnewObj = 0;
         void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x6b, name);
-        void* key = BSFixedString_QString(&info->field_10);
+        void* key = BSFixedString_QString(&info->sName);
         if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
-            if (arVM->CreateObject(&info->field_10, &pnewObj)) {
+            if (arVM->CreateObject(&info->sName, &pnewObj)) {
                 if (pnewObj != 0)
                     BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings(&pnewObj, name, arVM->GetObjectHandlePolicy(), arVM);
             }
@@ -1292,7 +1292,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_bool {
 struct BSTScatterTableEntry_BGSLocation_ptr_bool { char pad00[0x10]; BSTScatterTableEntry_BGSLocation_ptr_bool* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_bool(BSTScatterTableEntry_BGSLocation_ptr_bool* self, uint32_t flags) {
@@ -1309,7 +1309,7 @@ namespace ns_BSScript_NativeFunction0_BGSLocation_void_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class LocationNativeFunction;
@@ -1342,7 +1342,7 @@ void* BSScript_NativeFunction0_BGSLocation_bool_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1356,7 +1356,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1372,7 +1372,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_BGSKeyword(void*
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -1388,7 +1388,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_ArrayWrapper(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1403,7 +1403,7 @@ void* BSScript_NativeFunction1_BGSLocation_void_bool_scalar_deleting_dtor(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1417,7 +1417,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1431,7 +1431,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool_BGSLocation
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1446,7 +1446,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1461,7 +1461,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_BGSKeyword_float
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1475,7 +1475,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_bool_BGSKeyword(
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

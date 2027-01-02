@@ -2793,7 +2793,7 @@ struct XMLList
     Scaleform_GFx_AS3_Instances_fl_Object* TargetObject; // +0x40
     Scaleform_GFx_ASStringNode* TargetProperty; // +0x48
     Scaleform_GFx_AS3_Instances_fl_Namespace* TargetNamespace; // +0x50
-    unsigned char m58; // +0x58
+    unsigned char List; // +0x58
 };
 
 struct Scaleform_GFx_ASStringNode
@@ -2831,7 +2831,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_dtor(XMLList* apArg1)
             Scaleform_GFx_ASStringNode_ReleaseNode(value);
         }
     }
-    Scaleform_ArrayDataBase_dtor_XML(&apArg1->m58);
+    Scaleform_ArrayDataBase_dtor_XML(&apArg1->List);
     if (apArg1->TargetNamespace != 0)
     {
         if ((((unsigned __int64)apArg1->TargetNamespace) & 1) != 0)
@@ -12719,7 +12719,7 @@ struct XMLList {
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
+    void* pTraits;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -12744,7 +12744,7 @@ Value* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_AS3_Obj_All(XMLLis
     result->pObject = 0;
 
     if (owner->List_Data_Size != 1) {
-        void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
+        void* arg = *(void**)((uint8_t*)owner->pTraits + 0x80);
         uint8_t buffer[0x10];
         void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(arg, ret);
@@ -12964,10 +12964,10 @@ struct XML;
 struct XMLList
 {
     uint8_t pad0[0x28];
-    Object2* m28;
+    Object2* pTraits;
     uint8_t pad30[0x28];
-    Object4* m58;
-    void* m60;
+    Object4* List_Data_Data;
+    void* List_Data_Size;
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3appendChild() throw();
 };
 
@@ -13029,9 +13029,9 @@ void XMLList::Scaleform_GFx_AS3_Instances_fl_XMLList_AS3appendChild()
 {
     __int64 tmp2;
     Scaleform_GFx_AS3_VM_Error tmp;
-    if ((unsigned __int64)this->m60 != 1)
+    if ((unsigned __int64)this->List_Data_Size != 1)
     {
-        void* value = this->m28->m80;
+        void* value = this->pTraits->m80;
         Scaleform_GFx_AS3_VM_ThrowTypeError(value, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, value));
         Scaleform_GFx_ASStringNode* node = tmp.Message;
         if (--node->RefCount != 0)
@@ -13041,7 +13041,7 @@ void XMLList::Scaleform_GFx_AS3_Instances_fl_XMLList_AS3appendChild()
         Scaleform_GFx_ASStringNode_ReleaseNode(node);
         return;
     }
-    (&this->m58->m0)[0]->AppendChild(&tmp2);
+    (&this->List_Data_Data->m0)[0]->AppendChild(&tmp2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3appendChild_SPtr
 
@@ -13105,7 +13105,7 @@ struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList
 struct Inner
 {
     uint8_t unk00[0x38];
-    void* unk38;
+    void* XMLSupport_;
 };
 
 struct Outer
@@ -13175,7 +13175,7 @@ void XML::AS3attributes(Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XM
     Owner* owner = (Owner*)this;
     Outer* outer = owner->unk28;
     Inner* inner = outer->unk80;
-    void* unk38 = inner->unk38;
+    void* unk38 = inner->XMLSupport_;
     void* result = (void *)((Scaleform::GFx::AS3::XMLSupport *)unk38)->GetClassTraitsXMLList();
     void* arg = *(void**)((uint8_t*)result + 0xc8);
 
@@ -18781,7 +18781,7 @@ struct Scaleform_GFx_AS3_Instances_fl_XMLList {
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
+    void* pTraits;
     uint64_t unk30;
     uint64_t pUserDataHolder;
     uint64_t unk40;
@@ -18806,7 +18806,7 @@ Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3replace_AS3_Obj_All(Scaleform_
     result->pObject = 0;
 
     if (owner->List_Data_Size != 1) {
-        void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
+        void* arg = *(void**)((uint8_t*)owner->pTraits + 0x80);
         uint8_t buffer[0x10];
         void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(arg, ret);
@@ -20358,7 +20358,7 @@ struct XMLSupport
 struct Object5
 {
     uint8_t pad0[0xc8];
-    void* mc8;
+    void* ITraits;
 };
 
 struct Object6
@@ -20392,12 +20392,12 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void XML::AS3text(Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList* apArg2)
 {
     Object5* result = pTraits->pVM->XMLSupport_->GetClassTraitsXMLList(apArg2, pTraits->pVM);
-    void* value2 = result->mc8;
+    void* iTraits = result->ITraits;
     Object6* result2;
-    Object6* created = (Object6*)Scaleform_GFx_AS3_Traits_Alloc(value2);
+    Object6* created = (Object6*)Scaleform_GFx_AS3_Traits_Alloc(iTraits);
     if (created != 0)
     {
-        Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(created, value2);
+        Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(created, iTraits);
         created->m0 = Scaleform_GFx_AS3_Instances_fl_XMLList_vftable;
         created->m40 = 0;
         created->m48 = 0;

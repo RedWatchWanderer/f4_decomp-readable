@@ -183,7 +183,7 @@ struct Arg {
 
 struct Target {
     uint8_t unk00[0x30];
-    uint32_t unk30;
+    uint32_t m_Translate;
     uint8_t unk34[8];
     float m_fScale;
 };
@@ -191,7 +191,7 @@ struct Target {
 extern "C" void NiTransform_SaveBinary(Target* self, Arg* arg)
 {
     NiMatrix3_SaveBinary(self);
-    NiPoint3_SaveBinary(&self->unk30, arg);
+    NiPoint3_SaveBinary(&self->m_Translate, arg);
     Stream* stream = arg->m_pkOstr;
     uint64_t written = stream->vtable->DoWrite(stream, &self->m_fScale, 4);
     stream->offset += written;

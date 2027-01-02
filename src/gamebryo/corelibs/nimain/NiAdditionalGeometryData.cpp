@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiAdditionalGeometryData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <string.h>
 #include "NiRefObject.h"
@@ -197,7 +197,7 @@ NiAdditionalGeometryData::~NiAdditionalGeometryData() throw()
     NiAGDDataStream* entries = m_pkDataStreamEntries;
     if (entries)
     {
-        MemoryManager::Instance().Deallocate(entries, false);
+        operator delete[](entries);
     }
 }
 }   // namespace ns_NiAdditionalGeometryData_dtor
@@ -905,7 +905,7 @@ NiAdditionalGeometryData* NiAdditionalGeometryData::NiAdditionalGeometryData_sca
     NiAdditionalGeometryData_dtor(this);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

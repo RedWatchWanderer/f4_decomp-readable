@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <utility>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14144f010  bsscript/bsscripttypetraitsobject.inl:44
 // src: PDB 1.10.155 name BSScript::Internal::CreateVarFromValue.
@@ -82,7 +82,7 @@ struct _14144f010_ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

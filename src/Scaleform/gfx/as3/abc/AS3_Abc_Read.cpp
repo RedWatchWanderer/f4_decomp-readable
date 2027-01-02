@@ -2778,19 +2778,19 @@ struct File
     unsigned short MinorVersion;
     unsigned short MajorVersion;
     uint8_t pad24[0x4];
-    unsigned char m28;
+    unsigned char Const_Pool;
     uint8_t pad29[0xb7];
-    unsigned char me0;
+    unsigned char Methods;
     uint8_t pade1[0x17];
-    unsigned char mf8;
+    unsigned char Metadata;
     uint8_t padf9[0x17];
-    unsigned char m110;
+    unsigned char Traits;
     uint8_t pad111[0x17];
-    unsigned char m128;
+    unsigned char AS3_Classes;
     uint8_t pad129[0x17];
-    unsigned char m140;
+    unsigned char Scripts;
     uint8_t pad141[0x17];
-    unsigned char m158;
+    unsigned char MethodBodies;
 };
 
 extern "C" unsigned short Scaleform_GFx_AS3_Abc_Read16_unsigned_char(void*);
@@ -2810,17 +2810,17 @@ bool Reader::Read(File* obj)
     (&obj->MajorVersion)[0] = minor;
     if (minor == 0x2e && obj->MinorVersion == 0x10)
     {
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(this, &obj->m28))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(this, &obj->Const_Pool))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(this, &obj->me0))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodTable(this, &obj->Methods))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(this, &obj->m28, &obj->mf8))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(this, &obj->Const_Pool, &obj->Metadata))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(this, &obj->m110, &obj->m128))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ClassTable(this, &obj->Traits, &obj->AS3_Classes))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(this, &obj->m110, &obj->m140))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(this, &obj->Traits, &obj->Scripts))
             goto fail;
-        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(this, &obj->m110, &obj->me0, &obj->m158))
+        if (!Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(this, &obj->Traits, &obj->Methods, &obj->MethodBodies))
             goto fail;
         return true;
     }
@@ -3198,7 +3198,7 @@ struct MethodBodyInfo
     int max_scope_depth; // +0x28
     uint8_t pad2c[0xc];
     void* code_code; // +0x38
-    unsigned char m40; // +0x40
+    unsigned char exception; // +0x40
 };
 
 int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*);
@@ -3215,7 +3215,7 @@ unsigned char Reader::Read(void* t, MethodBodyInfo* obj)
     obj->code_code = CP;
     (*(__int64*)&CP) += (__int64)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
     unsigned char result;
-    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(this, &obj->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(this, t, obj)) != 0) && obj->method_info_ind >= 0)
+    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(this, &obj->exception)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(this, t, obj)) != 0) && obj->method_info_ind >= 0)
     {
         result = 1;
     }

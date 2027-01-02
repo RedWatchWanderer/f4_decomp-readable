@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <Windows.h>
 #include <emmintrin.h>
 #include "BSFixedString.h"
@@ -985,8 +986,8 @@ BSTreeNode* BSTIntrusiveRBTree_Iterate_PrioAccess(BSTreeNode* node) {
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_uint {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -1007,16 +1008,16 @@ void BSTScatterTableBase_KillTable_BSFixedString_uint(BSTScatterTableBase* conta
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2403,7 +2404,7 @@ void BSTScatterTableBase_dtor_BSFixedString_uint(HashTable* table)
             ++entry;
         }
         entry = table->buckets;
-        MemoryManager::Instance().Deallocate(entry, false);
+        ourFree(entry);
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
@@ -2454,7 +2455,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSSystemFileStreamer(void* apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2481,7 +2482,7 @@ namespace BSSystemFileStreamer
 		{
 			this->StreamerThread::~StreamerThread();
 			if (flags & 1) {
-				MemoryManager::Instance().Deallocate(this, false);
+				operator delete(this);
 			}
 			return this;
 		}
@@ -2494,7 +2495,7 @@ namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_scalar_deleting_dt
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 namespace BSSystemFileStreamer
@@ -2554,7 +2555,7 @@ void* ScalarDeletingDestructor(BSSystemFileStreamer::Streamer* object, unsigned 
 {
     BSSystemFileStreamer_Streamer_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2582,7 +2583,7 @@ namespace BSSystemFileStreamer
 		{
 			this->StreamerThread::~StreamerThread();
 			if (flags & 1) {
-				MemoryManager::Instance().Deallocate(this, false);
+				operator delete(this);
 			}
 			return this;
 		}
@@ -2592,6 +2593,18 @@ namespace BSSystemFileStreamer
 
 // @f4 0x141b4a9e0  bssystem/BSSystemFileStreamer.cpp:969
 namespace ns_AcquireMatchingCacheEntry {
+namespace BSSystemFileStreamer
+{
+struct Entry
+{
+    char pad0[0x10];
+    unsigned __int64 uiPageNo; // +0x10
+    void* uiTotalBytes; // +0x18
+    char pad20[0x18];
+    void* uiFileVersion; // +0x38
+};
+}
+
 struct ID { unsigned int uiID; };   // the members used here
 
 struct CacheEntryConcurrentState { volatile unsigned int state; };
@@ -2605,14 +2618,15 @@ void* AcquireMatchingCacheEntry(layout::BSSystemFileStreamer_Streamer* cache, co
     layout::BSSystemFileStreamer_Streamer* state = cache;
     if (pentry && pentry != state->pTombstone) {
         char* node = static_cast<char*>(pentry);
+        BSSystemFileStreamer::Entry* pEntry = reinterpret_cast<BSSystemFileStreamer::Entry*>(node);
         long* lock = reinterpret_cast<long*>(node + 0x50);
         unsigned int uioldCtrl = *lock & 0x7fffffff;
         if (_InterlockedCompareExchange(lock, uioldCtrl + 1, uioldCtrl) == uioldCtrl) {
             if (*reinterpret_cast<unsigned int*>(node + 0x48) == key->uiID &&
-                *reinterpret_cast<unsigned __int64*>(node + 0x10) == uipageNo &&
+                pEntry->uiPageNo == uipageNo &&
                 reinterpret_cast<CacheEntryConcurrentState*>(node + 0x4c)->state == 0 &&
-                *reinterpret_cast<void**>(node + 0x18) &&
-                *reinterpret_cast<void**>(node + 0x38) == context) {
+                pEntry->uiTotalBytes &&
+                pEntry->uiFileVersion == context) {
                 _InterlockedIncrement(reinterpret_cast<long*>(node + 0x54));
                 presult = pentry;
                 _InterlockedIncrement64(reinterpret_cast<__int64*>(&state->PinHits.Value));
@@ -3799,9 +3813,18 @@ bool BSSystemFileStreamer_AsyncParams_QCompleted(const BSSystemFileStreamer_Asyn
 // @f4 0x141b4c160  bssystem/BSSystemFileStreamer.cpp:689
 // movzx eax, byte ptr [rcx + 0x275]. // src: reasoned name
 
+namespace BSSystemFileStreamer
+{
+struct Streamer
+{
+    char pad0[0x275];
+    unsigned char bEnabled; // +0x275
+};
+}
+
 unsigned char BSSystemFileStreamer_Streamer_QEnabled(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x275);
+    return reinterpret_cast<BSSystemFileStreamer::Streamer*>(self)->bEnabled;
 }
 
 // @f4 0x141b4c170  bscore/bstsingleton.h:412

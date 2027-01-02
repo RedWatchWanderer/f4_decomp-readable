@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
@@ -568,7 +568,7 @@ struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
 // Binds a method of the meter into a new callback and appends it to the array (a null entry when allocation fails).
 void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* arOwner, MeterFunction::Method pMemberFunc, void* arFuncName, void* arFlashTarget)
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MeterFunction), 0, false);
+    void* memory = operator new(sizeof(MeterFunction));
     MeterFunction* function = memory ? ConstructMeterFunction(memory, arOwner, pMemberFunc, arFuncName, arFlashTarget) : 0;
     PushBack(function);
 }
@@ -605,7 +605,7 @@ void* DeleteBSTFunctionOfHUDActorValueMeterBase(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_HUDActorValueMeterBase_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -637,7 +637,7 @@ void* HUDActorValueMeterBase_scalar_deleting_dtor(HUDActorValueMeterBase* object
     BSGFxShaderFXTarget_dtor(object->part330);
     HUDMeterBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

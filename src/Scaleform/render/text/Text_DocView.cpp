@@ -1101,17 +1101,17 @@ struct ParagraphFormatter
     void* pTempLine; // +0x18
     unsigned char m20; // +0x20
     uint8_t pad21[0x15f];
-    unsigned char m180; // +0x180
+    unsigned char FontCache; // +0x180
     uint8_t pad181[0xf];
     void* FindFontInfo_pFontCache; // +0x190
     void* FindFontInfo_pCurrentFormat; // +0x198
     void* FindFontInfo_pPrevFormat; // +0x1a0
     void* FindFontInfo_pCurrentFont; // +0x1a8
-    unsigned char m1b0; // +0x1b0
+    unsigned char StartPoint; // +0x1b0
     uint8_t pad1b1[0x15f];
-    unsigned char m310; // +0x310
+    unsigned char HalfPoint; // +0x310
     uint8_t pad311[0x15f];
-    unsigned char m470; // +0x470
+    unsigned char WordWrapPoint; // +0x470
     uint8_t pad471[0x38f];
     void* m800; // +0x800
     void* NewParaText; // +0x808
@@ -1191,7 +1191,7 @@ void* Scaleform_Render_Text_ParagraphFormatter_ctor(ParagraphFormatter* apArg1, 
     {
         value4 = pdoc->pDocument->pTextAllocator->pHeap;
     }
-    Scaleform_HashIdentityDH* sub = (Scaleform_HashIdentityDH*)&apArg1->m180;
+    Scaleform_HashIdentityDH* sub = (Scaleform_HashIdentityDH*)&apArg1->FontCache;
     sub->mHash_pTable = 0;
     sub->mHash_pHeap = value4;
     apArg1->FindFontInfo_pFontCache = sub;
@@ -1204,9 +1204,9 @@ void* Scaleform_Render_Text_ParagraphFormatter_ctor(ParagraphFormatter* apArg1, 
         Scaleform_RefCountImpl_Release(t1);
     }
     apArg1->FindFontInfo_pCurrentFont = 0;
-    Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->m1b0);
-    Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->m310);
-    Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->m470);
+    Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->StartPoint);
+    Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->HalfPoint);
+    Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->WordWrapPoint);
     apArg1->pFontHandle = 0;
     apArg1->pDynLine = 0;
     apArg1->mc68 = 0;
@@ -1683,16 +1683,16 @@ struct ParagraphFormatter
 {
     DocView* pDocView; // +0x0
     uint8_t pad8[0x18];
-    unsigned char m20; // +0x20
+    unsigned char LineCursor; // +0x20
     uint8_t pad21[0x15f];
-    unsigned char m180; // +0x180
+    unsigned char FontCache; // +0x180
     uint8_t pad181[0x27];
     void* FindFontInfo_pCurrentFont; // +0x1a8
-    unsigned char m1b0; // +0x1b0
+    unsigned char StartPoint; // +0x1b0
     uint8_t pad1b1[0x15f];
-    unsigned char m310; // +0x310
+    unsigned char HalfPoint; // +0x310
     uint8_t pad311[0x15f];
-    unsigned char m470; // +0x470
+    unsigned char WordWrapPoint; // +0x470
     uint8_t pad471[0x397];
     void* NewParaText; // +0x808
     void* IndexMap; // +0x810
@@ -1745,15 +1745,15 @@ void Scaleform_Render_Text_ParagraphFormatter_dtor(ParagraphFormatter* apArg1)
     {
         Scaleform_RefCountImpl_Release(apArg1->pFontHandle);
     }
-    Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->m470);
-    Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->m310);
-    Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->m1b0);
+    Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->WordWrapPoint);
+    Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->HalfPoint);
+    Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->StartPoint);
     if (apArg1->FindFontInfo_pCurrentFont != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->FindFontInfo_pCurrentFont);
     }
-    Scaleform_HashSetBase_dtor_FontHandle(&apArg1->m180);
-    Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->m20);
+    Scaleform_HashSetBase_dtor_FontHandle(&apArg1->FontCache);
+    Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->LineCursor);
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormatter_dtor
 
@@ -9236,7 +9236,7 @@ struct CompositionStringBase
 struct Paragraph
 {
     uint8_t pad0[0x38];
-    void* m38;
+    void* StartIndex;
 };
 
 struct Scaleform_Render_Text_Paragraph_CharacterInfo
@@ -9254,7 +9254,7 @@ bool GFxLineCursor::IsInsideComposStr()
         if (pComposStr->GetLength() != 0)
         {
             Scaleform_Render_Text_Paragraph_CharacterInfo* value = Scaleform_Render_Text_Paragraph_CharactersIterator_operator_mul(CharIter);
-            void* rbx = (uint8_t*)pParagraph->m38 + value->Index;
+            void* rbx = (uint8_t*)pParagraph->StartIndex + value->Index;
             if (rbx >= pComposStr->GetPosition())
             {
                 if (ComposStrCurPos < pComposStr->GetLength())
@@ -10473,7 +10473,7 @@ void ArrayDataBase<Scaleform::Render::Text::DocView::ImageSubstitutor::Element, 
 namespace ns_Scaleform_ArrayData_Resize_DocView {
 struct Element {
     uint8_t unk00[0x28];
-    uint64_t unk28;
+    uint64_t pImageDesc;
     uint64_t unk30;
 };
 
@@ -10492,7 +10492,7 @@ void Scaleform_ArrayData_Resize_DocView(Scaleform_ArrayData* collection, uint64_
         Element* element = collection->Data + oldCount;
         for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining) {
             if (element)
-                element->unk28 = 0;
+                element->pImageDesc = 0;
             ++element;
         }
     }

@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -195,7 +196,7 @@ struct MenuItem {
     uint64_t ItemText;
     uint64_t ResponseText;
     uint64_t unSelectionResult;
-    uint8_t unk18[8];
+    uint8_t Conditions[8];
     uint16_t usID;
     uint8_t ucFlags;
 };
@@ -204,7 +205,7 @@ extern "C" MenuItem* BGSTerminal_MenuItem_ctor(MenuItem* self)
 {
     BGSLocalizedString_ctor(self);
     BGSLocalizedString_ctor(&self->ResponseText);
-    TESCondition_ctor(&self->unk18);
+    TESCondition_ctor(&self->Conditions);
     self->ucFlags = 4;
     self->usID = 0xFFFF;
     self->unSelectionResult = 0;
@@ -301,7 +302,7 @@ void MenuItem::BGSTerminal_MenuItem_ClearExistingResult()
         if (text)
         {
             BSFixedStringCS_dtor(text);
-            MemoryManager::Instance().Deallocate(text, false);
+            operator delete(text);
         }
         unSelectionResult.text = 0;
         return;
@@ -1156,11 +1157,11 @@ void TESCondition_InitItem(uint64_t, uint64_t);
 uint64_t BGSTerminal_lambda_9ea1470d_operator_call(lambda_9ea1470d* self,MenuItem* arItem)
 
 {
-  char bGSTerminal;
+  char initialized;
 
   if ((arItem->ucFlags & 4) != 0) {
-    bGSTerminal = (char)(TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal((uint64_t)(reinterpret_cast<int64_t>(arItem) + 0x10),(uint64_t)(self->itempint),(uint64_t)(self->__this)));
-    if (bGSTerminal == '\0') goto finish;
+    initialized = (char)(TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal((uint64_t)(reinterpret_cast<int64_t>(arItem) + 0x10),(uint64_t)(self->itempint),(uint64_t)(self->__this)));
+    if (initialized == '\0') goto finish;
   }
   if ((arItem->ucFlags & 0x20) != 0) {
     TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote((uint64_t)(reinterpret_cast<int64_t>(arItem) + 0x10),(uint64_t)(self->itempint),(uint64_t)(self->__this));
@@ -1780,7 +1781,7 @@ ConcreteFormFactory<BGSTerminal, 55>* ConcreteFormFactory_BGSTerminal_55_scalar_
 {
     object->ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1811,7 +1812,7 @@ ConcreteFormFactory<BGSTerminal, 55>* ConcreteObjectFormFactory_BGSTerminal_55_1
 {
     object->ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1828,7 +1829,7 @@ void* BGSLocalizedString_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFixedStringCS_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1850,7 +1851,7 @@ BGSTerminal* BGSTerminal::BGSTerminal_scalar_deleting_dtor(uint32_t flags)
     BGSTerminal_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1867,7 +1868,7 @@ void* BGSTerminal_BodyTextItem_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1899,7 +1900,7 @@ MenuItem* BGSTerminal_MenuItem_scalar_deleting_dtor(MenuItem* apThis, unsigned i
 	BSFixedStringCS_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -2207,7 +2208,7 @@ BGSTerminal* ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)>::Do
     const int initialized = 2;
 
     const size_t objectSize = 0x1e0;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSTerminal_ctor(storage);
     }

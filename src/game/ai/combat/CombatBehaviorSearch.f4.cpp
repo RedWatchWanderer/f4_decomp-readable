@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <float.h>
 #include "BSSpinLock.h"
@@ -3728,7 +3729,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyInvestigateLocation(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -3788,7 +3789,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPoin
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
 bool RegisterTrackingNode(Ref** self, void* apPath) {
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
@@ -3848,7 +3849,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPoin
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
 bool RegisterTrackingNode(Ref** self, void* apPath) {
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;

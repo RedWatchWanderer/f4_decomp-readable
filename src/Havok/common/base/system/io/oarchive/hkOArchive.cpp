@@ -50,7 +50,7 @@ struct hkOArchive
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -90,7 +90,7 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
     (&apArg1->m_writer)[0] = 0;
     apArg1->m_byteSwap = bs;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, arr, bs);
-    void* memory = result->m58->blockAlloc(0 + 0x28);
+    void* memory = result->m_heap->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (memory != 0)
     {

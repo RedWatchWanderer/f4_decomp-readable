@@ -8,7 +8,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "BSTArray_inst.h"
 #include "NiPoint4.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiStream.h"
 #include "NiPoint3.h"
 #include "types/Sphere.h"
@@ -34,10 +34,6 @@ public:
 // src: PC_PDB_2019
 class NiBoundingVolume {
 public:
-    static void* operator new(unsigned __int64 uiSize)
-    {
-        return MemoryManager::Instance().Allocate(uiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     virtual void LoadBinary(NiStream& kStream);
@@ -168,7 +164,7 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     v1 = *(int64_t **)(a1 + 0x398);
     v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fRadius, 4));
     v1[1] += v2;
-    SphereBV *memory = (SphereBV *)((uint8_t *)(MemoryManager::Instance().Allocate(0x18, 0, false)));
+    SphereBV *memory = (SphereBV *)((uint8_t *)(operator new(0x18)));
     if (memory) {
         float r = fRadius;
         memory->vt = &NiSphereBV_vftable;
@@ -291,11 +287,6 @@ struct NiSphere {
 // src: RTTI (.?AVNiSphereBV@@); its sphere at +8 (modding community: Gamebryo NiSphereBV)
 class NiSphereBV {
 public:
-    // src: modding community (NiMemObject::operator new: the engine heap, null when it fails)
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     NiSphereBV() {}
     virtual ~NiSphereBV();
@@ -411,7 +402,7 @@ void* NiBoundingVolume::NiSphereBV_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -438,7 +429,7 @@ public:
 NiBoundingVolume* NiSphereBV::Create() const
 {
     NiSphereBV* sphereBV = static_cast<NiSphereBV*>(
-        MemoryManager::Instance().Allocate(0x18, 0, false));
+        operator new(0x18));
     if (sphereBV) {
         *reinterpret_cast<const void* const**>(sphereBV) = NiSphereBV_vftable;
         sphereBV->m_kSphere.m_kCenter[0] = NiPoint3_ZERO[0];

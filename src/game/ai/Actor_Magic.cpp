@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include <new>
 #include <cstdint>
@@ -778,7 +779,7 @@ struct Localm18
 
 struct Result0
 {
-	unsigned __int64 u0;
+	unsigned __int64 pObject;
 };
 
 class TBO_InstanceData
@@ -797,7 +798,7 @@ void Actor::SetCurrentWeaponEnchantment(unsigned __int64 apEnchantment)
 	if (pInventoryList)
 	{
 	Result0* currentWeapon = Actor_GetCurrentWeapon(this, &kLocalm18);
-	unsigned __int64 enchantObject = BGSInventoryList_EnchantObject(pInventoryList, currentWeapon->u0, apEnchantment);
+	unsigned __int64 enchantObject = BGSInventoryList_EnchantObject(pInventoryList, currentWeapon->pObject, apEnchantment);
 	TBO_InstanceData* v0 = kLocalm18.p8;
 	unsigned __int64 v2 = enchantObject;
 	if (v0)
@@ -3802,7 +3803,7 @@ extern "C" void Actor_DoSetSelectedSpell(void* self, int a, void* b);
 
 struct Actor {
     uint8_t unk00[0x3e8];
-    void* unk3e8[1];
+    void* pSelectedSpell_0[1];
 };
 
 extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* apSelectedSpell)
@@ -3816,7 +3817,7 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* 
     if (apSelectedSpell != nullptr) {
         obj = apSelectedSpell;
     } else {
-        obj = self->unk3e8[idx];
+        obj = self->pSelectedSpell_0[idx];
     }
     void* pequipType = BGSEquipType_GetFormAsEquipType(obj);
     if (pequipType != nullptr) {
@@ -3950,6 +3951,12 @@ extern "C" int Actor_IsImmune(Actor* self, Obj* arDamageType)
 
 // @f4 0x140e14010  game/ai/Actor_Magic.cpp:3316
 namespace ns_Actor_HandleMustStopTrigger {
+struct BGSDefaultObjectManager
+{
+    char pad0[0x1C0];
+    void* pObjectArray_52; // +0x1C0
+};
+
 struct Actor;
 
 struct TESActionData {
@@ -3978,7 +3985,7 @@ void BSFixedString_dtor(void*);
 void Actor_HandleMustStopTrigger(Actor* this_)
 {
     void* mgr = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    void* paction = *(void**)((uint8_t*)mgr + 0x1c0);
+    void* paction = reinterpret_cast<BGSDefaultObjectManager*>(mgr)->pObjectArray_52;
     if (paction == 0) return;
     TESActionData actionData;
     float zero = 0.0f;
@@ -6027,7 +6034,7 @@ void Actor::UpdateCastPowers(float afElapsedTime)
             else
                 pCastPowerItems = pcurr;
 
-            MemoryManager::Instance().Deallocate(pelapsed, false);
+            operator delete(pelapsed);
         }
         else
         {
@@ -11477,6 +11484,14 @@ int LocalCastAliasSpellVisitor::CastAliasSpellVisitor_operator_call(void* arRefA
 }   // namespace ns_CastAliasSpellVisitor_operator_call
 
 // @f4 0x140e19990  game/ai/Actor_Magic.cpp:352
+struct CheckCastMagicCasterVisitor
+{
+    char pad0[0x8];
+    uint8_t bCastOK; // +0x8
+    char pad9[0x7];
+    uint64_t pReason; // +0x10
+};
+
 class DispatchInterface_30 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -11496,11 +11511,11 @@ public:
 bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
 {
     if (apCaster != 0) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+        const uint64_t value171 = reinterpret_cast<CheckCastMagicCasterVisitor*>(arg1)->pReason;
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(arg1 + 0x9);
         const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1);
         const uint64_t callResult481 = reinterpret_cast<DispatchInterface_30*>(apCaster)->CheckCast(value291, static_cast<uint32_t>(value241), 0, value171, 0);
-        *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(callResult481);
+        reinterpret_cast<CheckCastMagicCasterVisitor*>(arg1)->bCastOK = static_cast<uint8_t>(callResult481);
     }
     const uint8_t value571 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
     return value571 == static_cast<uint8_t>(0);
@@ -12385,7 +12400,7 @@ void* CastAliasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->CastAliasSpellVisitor::~CastAliasSpellVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12415,7 +12430,7 @@ void* DispelAliasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->DispelAliasSpellVisitor::~DispelAliasSpellVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12437,7 +12452,7 @@ void* DispelFirstOnlyFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->DispelFirstOnlyFunctor::~DispelFirstOnlyFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12462,7 +12477,7 @@ void* Actor::ForEachSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->Actor::ForEachSpellVisitor::~ForEachSpellVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12493,7 +12508,7 @@ void* HasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->HasSpellVisitor::~HasSpellVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12514,7 +12529,7 @@ void* MagicItemTraversalFunctor::StopStartEquipabilityFunctor_scalar_deleting_dt
 {
 	this->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

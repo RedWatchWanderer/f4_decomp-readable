@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include <float.h>
 #include "TESForm.h"
@@ -1036,7 +1037,7 @@ Tint::Entry* CloneCharacterTintEntry(Tint::Entry* arEntryToClone)
     switch (arEntryToClone->GetType()) {
     case Tint::EntryType::TextureSet: {
         Tint::TextureSetEntry* entry = static_cast<Tint::TextureSetEntry*>(
-            MemoryManager::Instance().Allocate(sizeof(Tint::TextureSetEntry), 0u, false));
+            operator new(sizeof(Tint::TextureSetEntry)));
         if (entry != nullptr) {
             entry->usIDLink = arEntryToClone->usIDLink;
             reinterpret_cast<VTableHeader*>(entry)->vftable = BGSCharacterTint_TextureSetEntry_vftable;
@@ -1048,7 +1049,7 @@ Tint::Entry* CloneCharacterTintEntry(Tint::Entry* arEntryToClone)
     }
     case Tint::EntryType::Palette: {
         Tint::PaletteEntry* entry = static_cast<Tint::PaletteEntry*>(
-            MemoryManager::Instance().Allocate(sizeof(Tint::PaletteEntry), 0u, false));
+            operator new(sizeof(Tint::PaletteEntry)));
         if (entry != nullptr) {
             unsigned short idLink = arEntryToClone->usIDLink;
             entry->pTemplate = nullptr;
@@ -1063,7 +1064,7 @@ Tint::Entry* CloneCharacterTintEntry(Tint::Entry* arEntryToClone)
     }
     case Tint::EntryType::Mask: {
         Tint::MaskEntry* entry = static_cast<Tint::MaskEntry*>(
-            MemoryManager::Instance().Allocate(sizeof(Tint::MaskEntry), 0u, false));
+            operator new(sizeof(Tint::MaskEntry)));
         if (entry != nullptr) {
             entry->usIDLink = arEntryToClone->usIDLink;
             reinterpret_cast<VTableHeader*>(entry)->vftable = BGSCharacterTint_MaskEntry_vftable;
@@ -3869,11 +3870,6 @@ class Entry : public Base_BSFixedStringCS_dtor
 public:
     ~Entry() throw() {}
 
-    static void operator delete(void* p) throw()
-    {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
-
     RawArray items;   // 0x10
 };
 
@@ -5435,7 +5431,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry {
 struct BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCharacterTint_Entry(BSTScatterTableEntry_BGSCharacterTint_Entry_ptr_unsigned_int* self, uint32_t flags) {
@@ -5458,7 +5454,7 @@ void* BGSCharacterTint_Entry_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5484,7 +5480,7 @@ extern "C" Entry* BGSCharacterTint_Template_Entry_scalar_deleting_dtor(Entry* se
     TESCondition_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     BSFixedStringCS_dtor(reinterpret_cast<uint8_t*>(self) + 0x8);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5501,7 +5497,7 @@ struct Cls {
     uint64_t unk00;
     uint64_t unk08;
     BSTArrayHeapAllocator allocator;
-    uint32_t unk20;
+    uint32_t EntriesA_iSize;
     uint32_t unk24;
     uint32_t unk28;
     uint32_t unk2c;
@@ -5511,13 +5507,13 @@ extern "C" Cls* BGSCharacterTint_Template_Group_scalar_deleting_dtor(Cls* self, 
 {
     if (self->allocator.data != nullptr) {
         BSTArrayHeapAllocator_Deallocate(&self->allocator);
-        self->unk20 = 0;
+        self->EntriesA_iSize = 0;
     }
-    BSTArrayBase_dtor(&self->unk20);
+    BSTArrayBase_dtor(&self->EntriesA_iSize);
     BSTArrayHeapAllocator_dtor(&self->allocator);
     BSFixedStringCS_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5545,7 +5541,7 @@ extern "C" Mask* BGSCharacterTint_Template_Mask_scalar_deleting_dtor(Mask* self,
     TESCondition_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     BSFixedStringCS_dtor(reinterpret_cast<uint8_t*>(self) + 0x8);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5568,7 +5564,7 @@ BGSCharacterTint::Entry* BGSCharacterTint::Entry::BGSCharacterTint_MaskEntry_sca
     this->Entry::~Entry();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5578,7 +5574,7 @@ BGSCharacterTint::Entry* BGSCharacterTint::Entry::BGSCharacterTint_MaskEntry_sca
 namespace ns_BGSCharacterTint_Template_Palette_scalar_deleting_dtor {
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct TintTemplateEntry;
@@ -5604,7 +5600,7 @@ void* BGSCharacterTint_PaletteEntry_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5644,7 +5640,7 @@ void* BGSCharacterTint_Template_TextureSet_scalar_deleting_dtor(TextureSet* apAr
     BSFixedStringCS_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5661,7 +5657,7 @@ void* BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

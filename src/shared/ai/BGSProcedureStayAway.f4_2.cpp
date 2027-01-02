@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
@@ -478,9 +478,6 @@ struct AvoidNodeStorage : BSTArrayHeapAllocator, BSTArrayBase {};
 
 class BSPathingAvoidNodeArray : public AvoidNodeStorage, public BSIntrusiveRefCounted {
 public:
-  static void *operator new(size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
   BSPathingAvoidNodeArray() { uiRefCount = 0; }
   void Reserve(unsigned count) {
     unsigned allocated = capacity;

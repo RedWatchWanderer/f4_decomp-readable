@@ -11,7 +11,7 @@
 #include "types/NiPlane.h"
 #include "types/BSShaderMaterial.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142889dc0  bsshader/shaders/BSWaterShaderMaterial.cpp:65
 namespace ns_BSWaterShaderMaterial_ctor {
@@ -306,11 +306,6 @@ class BSWaterShaderMaterial {
 public:
     BSWaterShaderMaterial() throw();
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     BSWaterShaderMaterial* BSWaterShaderMaterial_Create();
 };
 
@@ -479,7 +474,7 @@ BSWaterShaderMaterial* BSWaterShaderMaterial::BSWaterShaderMaterial_scalar_delet
     BSWaterShaderMaterial_dtor(this);
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

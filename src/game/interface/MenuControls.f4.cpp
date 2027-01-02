@@ -23,7 +23,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "BSFixedString.h"
 #include "types/MenuControls.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412a7b90  game/interface/MenuControls.cpp:87
 namespace ns_MenuControls_dtor {
@@ -365,7 +365,6 @@ class BSInputEventUser {
 public:
     BSInputEventUser() : inputEventHandlingEnabled(true) {}
     virtual ~BSInputEventUser();
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     void operator delete(void*) {}
 
     bool inputEventHandlingEnabled;

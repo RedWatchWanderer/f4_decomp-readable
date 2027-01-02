@@ -166,6 +166,12 @@ BSAssignVariablesModifier::BSAssignVariablesModifier(hkFinishLoadedObjectFlag aF
 
 // @f4 0x141f5cf40  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.cpp:142
 namespace ns_BSAssignVariablesModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
@@ -184,7 +190,7 @@ void* BSAssignVariablesModifier_ctor_2(void* memory, const BSAssignVariablesModi
 void* BSAssignVariablesModifier_cloneNode(const BSAssignVariablesModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0x118);
+    void* memory = (reinterpret_cast<hkMemoryRouter*>(router)->m_heap)->blockAlloc(0x118);
     if (memory) {
         return BSAssignVariablesModifier_ctor_2(memory, object);
     }

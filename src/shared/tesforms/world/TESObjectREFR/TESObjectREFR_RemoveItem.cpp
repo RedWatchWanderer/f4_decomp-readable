@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
@@ -173,7 +174,6 @@ public:
     unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
     ExtraDataList();
     ~ExtraDataList();
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
     ObjectRefHandle GetOriginalReferenceHandle() const;
     bool HasExtraData() const { return ExtraData.pHead != 0; }

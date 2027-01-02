@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include <new>
@@ -246,7 +246,7 @@ public:
 NiObject* NiKeyframeManager::CreateObject()
 {
     MemoryContextScope context(116);
-    void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);  // sizeof(NiKeyframeManager)
+    void* memory = operator new(0x70);  // sizeof(NiKeyframeManager)
     if (memory) {
         return static_cast<NiKeyframeManager*>(memory)->NiKeyframeManager_ctor();
     }

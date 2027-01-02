@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
@@ -415,6 +415,16 @@ void MovementHandlerAgentDirectControl::SetMovementDirection(const NiPoint3& arD
 
 // @f4 0x140f381e0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:230
 namespace ns_MovementHandlerAgentDirectControl_SetMovementSpeed {
+struct MovementHandlerAgentDirectControl
+{
+    char pad0[0x2C];
+    float State_fMovementSpeedMult; // +0x2C
+    char pad30[0x10];
+    uint32_t State_fMovementSpeedMultTimeLeft; // +0x40
+    char pad44[0x20];
+    float fTargetMovementSpeedMult; // +0x64
+};
+
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *lock);
 
 class ScopedWriteLock {
@@ -434,10 +444,11 @@ private:
 // src: reasoned update of two scalar values protected by a write lock.
 void SetLockedScalarPair(void *object, float afSpeedMult) {
   uint8_t *data = static_cast<uint8_t *>(object);
+  MovementHandlerAgentDirectControl* pMovementHandlerAgentDirectControl = reinterpret_cast<MovementHandlerAgentDirectControl*>(data);
   ScopedWriteLock writeLock(reinterpret_cast<BSReadWriteLock *>(data + 0x50));
-  *reinterpret_cast<uint32_t *>(data + 0x40) = 0;
-  *reinterpret_cast<float *>(data + 0x2C) = afSpeedMult;
-  *reinterpret_cast<float *>(data + 0x64) = afSpeedMult;
+  pMovementHandlerAgentDirectControl->State_fMovementSpeedMultTimeLeft = 0;
+  pMovementHandlerAgentDirectControl->State_fMovementSpeedMult = afSpeedMult;
+  pMovementHandlerAgentDirectControl->fTargetMovementSpeedMult = afSpeedMult;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_SetMovementSpeed
 
@@ -784,7 +795,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementHandlerAgentDirectCon
 {
     object->AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -833,7 +844,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -900,7 +911,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 {
     object->AutoRegisterMovementAgentCreator<MovementHandlerAgentDirectControl>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -936,7 +947,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentDirectContr
 {
     object->BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -971,7 +982,7 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_scalar_dele
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -999,7 +1010,7 @@ MovementHandlerAgentDirectControl* BSTDerivedCreator<MovementHandlerAgentDirectC
     const int initialized = 2;
 
     const size_t objectSize = 0x78;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return MovementHandlerAgentDirectControl_ctor(storage);
     }

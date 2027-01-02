@@ -1,12 +1,10 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <string>
 
 // src: PC_PDB_2019 0x14066dc80
 // Shared/FaceGen/BSFaceGenDB.cpp: BSFaceGenDB::`anonymous namespace'::CreateData<BSFaceGenDB::FG::CoordData>
-
-inline void __cdecl operator delete(void* apMemory) throw() { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -77,8 +75,6 @@ namespace BSFaceGenDB
 		{
 			__forceinline CoordData(FutBinaryFileC& arFile) : uiRefCount(0), Name(arFile.m_fname.c_str()) { fanReadFgFile(arFile, Data); }
 
-			static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-			static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 			unsigned int uiRefCount;   // 00
 			FixedName Name;          // 08

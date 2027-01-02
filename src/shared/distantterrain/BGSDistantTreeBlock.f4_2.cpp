@@ -1,7 +1,7 @@
 // Functions of shared/distantterrain/BGSDistantTreeBlock in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
@@ -93,9 +93,6 @@ public:
         NiPointer<NiAVObject> spGeometry;
         BSTArray<void*> Instances;
 
-        static void operator delete(void* block) {
-            MemoryManager::Instance().Deallocate(block, false);
-        }
     };
 
     BSTArray<TreeGroup*> TreeGroups;

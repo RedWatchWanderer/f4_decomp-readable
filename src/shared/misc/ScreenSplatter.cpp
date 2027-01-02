@@ -18,7 +18,7 @@
 #include "types/NiRTTI.h"
 #include "types/ScreenSplatter.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1401e4ab0  shared/misc/ScreenSplatter.cpp:47
 namespace ns_BSSplatterExtraData_InitSDM {
@@ -293,7 +293,7 @@ NiExtraData* BSSplatterExtraData_scalar_deleting_dtor(NiExtraData* data, uint32_
     NiExtraData_dtor(data);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
     return data;
 }

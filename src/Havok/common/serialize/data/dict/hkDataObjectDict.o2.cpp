@@ -1098,7 +1098,7 @@ struct _hkDataObject_MemberHandle
 
 struct hkDataObjectDictMemberData
 {
-    void* field00;
+    void* m_memberName;
     uint64_t field08;
 };
 
@@ -1107,8 +1107,8 @@ struct LocalHkDataObjectDict
     uint64_t field00;
     uint64_t field08;
     uint64_t field10;
-    hkDataObjectDictMemberData* field18;
-    int field20;
+    hkDataObjectDictMemberData* m_memberData_m_data;
+    int m_memberData_m_size;
     uint32_t field24;
     uint32_t field28;
 };
@@ -1128,14 +1128,14 @@ unsigned int hkDataObjectDict::isSet(_hkDataObject_MemberHandle const* handle)
         return 1;
 
     uint64_t index = 0;
-    int64_t count = (obj->field20);
+    int64_t count = (obj->m_memberData_m_size);
     if (count > 0)
     {
         void* key = memberHandle->field00;
-        hkDataObjectDictMemberData* members = obj->field18;
+        hkDataObjectDictMemberData* members = obj->m_memberData_m_data;
         do
         {
-            if (members->field00 == key)
+            if (members->m_memberName == key)
                 return 1;
             ++index;
             members = reinterpret_cast<hkDataObjectDictMemberData*>(reinterpret_cast<int8_t*>(members) + 0x10);
@@ -3103,9 +3103,9 @@ struct hkMemoryAllocator
 struct Object4
 {
     uint8_t pad0[0x8];
-    void* m8;
-    int m10;
-    int m14;
+    void* m_items_m_data;
+    int m_items_m_size;
+    int m_items_m_capacityAndFlags;
 };
 
 struct Object5
@@ -3144,14 +3144,14 @@ void hkDataClassDict::selfDestruct()
         do
         {
             sub = (Object4*)(*(void**)((uint8_t*)m_enums_m_data + cur));
-            int value9 = sub->m14;
-            sub->m10 = 0;
-            if (value9 >= 0)
+            int capacityAndFlags = sub->m_items_m_capacityAndFlags;
+            sub->m_items_m_size = 0;
+            if (capacityAndFlags >= 0)
             {
-                allocator->bufFree(sub->m8, (value9 & 0x3fffffff) * 0x10);
+                allocator->bufFree(sub->m_items_m_data, (capacityAndFlags & 0x3fffffff) * 0x10);
             }
-            sub->m8 = 0;
-            sub->m14 = 0x80000000;
+            sub->m_items_m_data = 0;
+            sub->m_items_m_capacityAndFlags = 0x80000000;
             Object5* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
             memoryRouter->m58->blockFree(sub, 0x18);
             cur += 8;
@@ -4894,7 +4894,7 @@ struct hkDataClassDict
 
 struct Object2
 {
-    void* m0;
+    void* m_name;
 };
 
 void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
@@ -4912,7 +4912,7 @@ void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
         cur3 = (Object2*)((uint8_t*)m_memberInfo_m_data + (value2 << 5));
         do
         {
-            if (cur3->m0 == name)
+            if (cur3->m_name == name)
             {
                 value7 = cur;
                 goto L_35;

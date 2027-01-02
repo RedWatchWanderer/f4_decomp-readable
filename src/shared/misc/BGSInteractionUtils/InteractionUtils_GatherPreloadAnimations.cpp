@@ -18,12 +18,6 @@
 #include "BSReadWriteLock.h"
 #include "shared/BGSObjectInstanceT.h"
 
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0x10, true);
-}
-
 class ActorCause;
 class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
@@ -548,6 +542,9 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
 {
 public:
     struct RemoveItemData;
+
+    // References are allocated on 16 bytes.
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0x10, true); }
 
     TESObjectREFR();
 

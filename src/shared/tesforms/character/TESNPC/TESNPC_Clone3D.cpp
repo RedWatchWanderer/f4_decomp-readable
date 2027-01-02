@@ -1,4 +1,5 @@
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 
@@ -27,7 +28,6 @@ public:
     char animationData[0x1e54];
     BipedAnim(TESObjectREFR*, bool) throw();
     ~BipedAnim() throw();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* mem) { MemoryManager::Instance().Deallocate(mem, false); }
     void InitRoot(const TESObjectREFR&, NiAVObject&) throw();
 };

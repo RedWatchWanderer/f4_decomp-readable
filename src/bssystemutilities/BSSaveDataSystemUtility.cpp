@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
@@ -373,7 +373,7 @@ void* ScalarDeletingDestructor(BSSaveDataSystemUtility* object, unsigned int fla
 {
     object->BSSaveDataSystemUtility::~BSSaveDataSystemUtility();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

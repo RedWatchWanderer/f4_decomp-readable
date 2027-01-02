@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -15,12 +15,6 @@
 #include "shared/NiTMallocInterface.h"
 #include "shared/EffectSetting.h"
 #include "types/TESRegion.h"
-
-// Q14: nodes of the engine's lists come from the shared memory manager.
-void* operator new(unsigned __int64 uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
 
 typedef BSTArray<TESForm*, BSTArrayHeapAllocator> FormArray;
 

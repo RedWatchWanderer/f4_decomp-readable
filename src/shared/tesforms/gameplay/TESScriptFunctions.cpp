@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <limits.h>
 #include "BSFixedString.h"
@@ -307,7 +308,7 @@ struct BSStringT_char_1 {
     char *oldData = pString;
     if (required > sMaxLen) {
       size_t bytes = smaller<size_t>(required, size_t(-1) / sizeof(*pString));
-      pString = static_cast<char *>(MemoryManager::Instance().Allocate(bytes, 0, false));
+      pString = static_cast<char *>(operator new[](bytes));
       size_t allocated = pString ? bytes : 0;
       sMaxLen = static_cast<unsigned short>(
           allocated <= USHRT_MAX ? allocated : USHRT_MAX);
@@ -329,7 +330,7 @@ struct BSStringT_char_1 {
         sLen = 0;
       }
       if (oldData != pString && oldData)
-        MemoryManager::Instance().Deallocate(oldData, false);
+        operator delete[](oldData);
     }
   }
   void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *text, size_t length);
@@ -13673,7 +13674,7 @@ public:
 // stand-in: the singleton at pPlayer
 struct FactionManager {
     uint8_t pad00[0xb8];
-    TESObjectCELL* m_b8;           // b8
+    TESObjectCELL* pParentCell;           // b8
 };
 
 extern FactionManager* pPlayer;
@@ -13692,7 +13693,7 @@ bool Cmd_SetPCExpelled_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (pfaction) {
         if (ivalue) {
             pfaction->SetFlag(4, true);
-            TESObjectCELL* pcell = pPlayer->m_b8;
+            TESObjectCELL* pcell = pPlayer->pParentCell;
             if (pcell) {
                 pcell->TESObjectCELL_GetOwner();
                 return true;
@@ -16386,7 +16387,7 @@ bool Cmd_DoTrap_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
         if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, refObject, apContainer, apScript, apScriptLocals, &ptrap,
                           &value1, &fleveledDamage, &fpushback, &fdeathPushback, &fminVelocity, &icontinuous, &fstagger)) {
             uint32_t handle;
-            if (ptrap && (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(ptrap) + 0x28) & 0x3FF) == 0) {
+            if (ptrap && (reinterpret_cast<TESObjectREFR*>(ptrap)->m_uiRefCount & 0x3FF) == 0) {
                 handle = BSUntypedPointerHandle_21_5_hNull;
             } else {
                 uint32_t made;

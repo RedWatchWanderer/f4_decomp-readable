@@ -6874,6 +6874,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_dtor(Vector3D* object) {
 
 // @f4 0x1423c7f00
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_geom
+{
+struct Vector3D
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 extern "C" void Scaleform_GFx_AS3_Class_dtor(void* self);
 
@@ -6891,9 +6912,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
         if ((reinterpret_cast<uintptr_t>(p60) & 1) != 0) {
             self->Z_AXIS = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p60) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p60) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p60)->RefCount;
             if ((v & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p60) + 0x20) = v - 1;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p60)->RefCount = v - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p60);
             }
         }
@@ -6903,9 +6924,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
         if ((reinterpret_cast<uintptr_t>(p58) & 1) != 0) {
             self->Y_AXIS = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p58) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p58) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p58)->RefCount;
             if ((v & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p58) + 0x20) = v - 1;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p58)->RefCount = v - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p58);
             }
         }
@@ -6917,9 +6938,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
             Scaleform_GFx_AS3_Class_dtor(self);
             return;
         }
-        uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p50) + 0x20);
+        uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p50)->RefCount;
         if ((v & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p50) + 0x20) = v - 1;
+            reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p50)->RefCount = v - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p50);
         }
     }

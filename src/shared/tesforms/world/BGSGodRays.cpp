@@ -8,7 +8,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/NiColor.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140373960  shared/tesforms/world/BGSGodRays.cpp:32
 namespace ns_BGSGodRays_ctor {
@@ -439,7 +439,7 @@ ConcreteFormFactory<BGSGodRays, 157>* ConcreteFormFactory_BGSGodRays_157_scalar_
 {
     object->ConcreteFormFactory<BGSGodRays, 157>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -470,7 +470,7 @@ ConcreteFormFactory<BGSGodRays, 157>* ConcreteObjectFormFactory_BGSGodRays_157_1
 {
     object->ConcreteFormFactory<BGSGodRays, 157>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -485,7 +485,7 @@ void TESForm_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BGSGodRays_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -559,7 +559,7 @@ struct GodRaysFactory
 BGSGodRays* GodRaysFactory::ConcreteFormFactory_BGSGodRays_157_Create() const
 {
     const size_t godRaysSize = 0x60;
-    void* storage = MemoryManager::Instance().Allocate(godRaysSize, 0, false);
+    void* storage = operator new(godRaysSize);
     return storage ? BGSGodRays_ctor(storage) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_BGSGodRays_157_Create

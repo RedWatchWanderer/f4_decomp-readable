@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
@@ -423,7 +423,7 @@ template BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::~
 // @f4 0x141ba5f90
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_NiRefObject_scalar_deleting_dtor(void** self, uint32_t flags) {

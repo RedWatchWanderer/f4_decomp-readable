@@ -67936,7 +67936,7 @@
 },
 {
 "address":"0x1418f4f70",
-"symbol":"?addImmediateConstraint@hknpSolverData@ns_hknpSolverData_addImmediateConstraint@@UEAAXUhknpBodyId@@0PEAVhkpConstraintData@2@U?$hkHandle@G$0PPPP@UhknpImmediateConstraintIdDiscriminant@ns_hknpSolverData_addImmediateConstraint@@@@E@Z",
+"symbol":"?addImmediateConstraint@hknpSolverData@ns_hknpSolverData_addImmediateConstraint@@UEAAXUhknpBodyId@@0PEAVhkpConstraintData@2@U?$hkHandle@G$0PPPP@UhknpImmediateConstraintIdDiscriminant@@@@E@Z",
 "size":432
 },
 {
@@ -67973,7 +67973,7 @@
 "?initImmediate@hknpConstraint@ns_hknpSolverData_addImmediateConstraint@@QEAAXUhknpBodyId@2@0PEAVhkpConstraintData@2@@Z":"0x141760fd0",
 "?initImmediate@hknpConstraint@ns_hknpSolverData_addImmediateConstraint@@QEAAXUhknpBodyId@@0PEAVhkpConstraintData@2@@Z":"0x141760fd0",
 "?initImmediateExportable@hknpConstraint@ns_hknpSolverData_addImmediateConstraint@@QEAAXUhknpBodyId@2@0PEAVhkpConstraintData@2@U?$hkHandle@G$0PPPP@UhknpImmediateConstraintIdDiscriminant@ns_hknpSolverData_addImmediateConstraint@@@@@Z":"0x141761120",
-"?initImmediateExportable@hknpConstraint@ns_hknpSolverData_addImmediateConstraint@@QEAAXUhknpBodyId@@0PEAVhkpConstraintData@2@U?$hkHandle@G$0PPPP@UhknpImmediateConstraintIdDiscriminant@ns_hknpSolverData_addImmediateConstraint@@@@@Z":"0x141761120",
+"?initImmediateExportable@hknpConstraint@ns_hknpSolverData_addImmediateConstraint@@QEAAXUhknpBodyId@@0PEAVhkpConstraintData@2@U?$hkHandle@G$0PPPP@UhknpImmediateConstraintIdDiscriminant@@@@@Z":"0x141761120",
 "?releaseReadAccess@hknpThreadSafetyCheck@ns_hknpSolverData_addImmediateConstraint@@QEAAXXZ":"0x1414b2640",
 "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A":"0x14382a4d0",
 "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A":"0x145b02960",

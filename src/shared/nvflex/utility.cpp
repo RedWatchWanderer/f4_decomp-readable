@@ -8,7 +8,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdexcept>
 #include <stdlib.h>
 #include <xmmintrin.h>
@@ -139,6 +139,12 @@ void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPo
 }   // namespace ns_NVFlex_expandPredictedAabb
 
 // @f4 0x140274b10  shared/nvflex/utility.cpp:202
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" layout::bhkWorld* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void* pPlayer;
 
@@ -148,7 +154,7 @@ extern "C" void* NVFlex_getHavokWorld()
     if (global == nullptr) {
         return nullptr;
     }
-    void* parentCell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0xB8);
+    void* parentCell = reinterpret_cast<PlayerCharacter*>(global)->pParentCell;
     if (parentCell == nullptr) {
         return nullptr;
     }
@@ -685,7 +691,7 @@ void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*de
         }
         if (releaseStorage) {
             unsigned char* storage = entries;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -919,7 +925,7 @@ struct Element
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t Value;
     void* ptr10;
 };
 
@@ -945,14 +951,14 @@ void BSTScatterTableBase_dtor_NiPoint3_uint(BSTScatterTableBase* owner)
         {
             if (element->ptr10)
             {
-                BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->unk0c);
+                BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->Value);
                 element->ptr10 = nullptr;
             }
             element = reinterpret_cast<Element*>(reinterpret_cast<char*>(element) + 0x18);
         }
 
         Element* base = owner->pTable;
-        MemoryManager::Instance().Deallocate(base, false);
+        ourFree(base);
 
         owner->uiSize = 0;
         owner->uiFree = 0;
@@ -1178,7 +1184,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiPoint3_BSTScatterTableDefaultK
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1393,7 +1399,7 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPoint3_BSTScatterTableDefau
 // src: memory manager allocation with a 24-byte element stride.
 void* Allocate24ByteEntries(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<size_t>(auiCount) * 24, 0, false);
+    return ourMalloc(static_cast<size_t>(auiCount) * 24);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPoint3_BSTScatterTableDefaultKVStorage
 
@@ -1440,7 +1446,7 @@ void BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems(BSTArr
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint {
 void BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint
 
@@ -1594,7 +1600,7 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
     BSTScatterTableEntry_NiPoint3_unsigned_int* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry_NiPoint3_unsigned_int* entries = (BSTScatterTableEntry_NiPoint3_unsigned_int*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_NiPoint3_unsigned_int), 0, false);
+    BSTScatterTableEntry_NiPoint3_unsigned_int* entries = (BSTScatterTableEntry_NiPoint3_unsigned_int*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry_NiPoint3_unsigned_int));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1623,7 +1629,7 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiPoint3_uint

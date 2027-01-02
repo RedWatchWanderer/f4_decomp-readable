@@ -1,18 +1,11 @@
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <new>
 
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x140042ee0
-inline void* operator new[](size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x14039b6f0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts of the stand-in types)

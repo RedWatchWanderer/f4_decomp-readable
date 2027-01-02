@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -251,14 +252,14 @@ extern "C" uint8_t BGSInventoryItem_IsQuestObject(void* self, uint32_t value);
 
 struct BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct {
     uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
+    uint32_t uiStackID;
+    uint8_t bResult;
 };
 
 extern "C" uint32_t BGSInventoryList_IsQuestObjectFunctor_operator_call(BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct* self, BGSInventoryList_IsQuestObjectFunctor_operator_call_Struct* arItem)
 {
     if (*(uint64_t*)arItem == self->unk00) {
-        self->unk0c = BGSInventoryItem_IsQuestObject(arItem, self->unk08);
+        self->bResult = BGSInventoryItem_IsQuestObject(arItem, self->uiStackID);
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -4404,7 +4405,7 @@ void* BGSInventoryItem_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSInventoryItem_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4760,6 +4761,12 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_RemoveFast(ItemArray* self,
 
 // @f4 0x1401b10e0  shared/misc/BGSInventoryList.cpp:631
 namespace ns_ModTimeLeftFunctor_WriteDataImpl {
+struct ModTimeLeftFunctor
+{
+    char pad0[0x18];
+    float fDelta; // +0x18
+};
+
 class ModTimeLeftFunctor;
 extern "C" float ExtraDataList_GetTimeLeft(void* self);
 extern "C" void ExtraDataList_SetTimeLeft(void* self, float timeLeft);
@@ -4769,7 +4776,7 @@ extern "C" void ModTimeLeftFunctor_WriteDataImpl(ModTimeLeftFunctor* self, void*
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     uint8_t* o = reinterpret_cast<uint8_t*>(arStack);
     float value = ExtraDataList_GetTimeLeft(*reinterpret_cast<void**>(o + 0x18));
-    float sum = value + *reinterpret_cast<float*>(p + 0x18);
+    float sum = value + reinterpret_cast<ModTimeLeftFunctor*>(p)->fDelta;
     float result = 0.0f;
     if (sum >= 0.0f) {
         result = sum;

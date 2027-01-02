@@ -513,7 +513,7 @@ public:
 
 int hkMemoryResourceContainer::getNumContainers()
 {
-    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x38);
+    return reinterpret_cast<fields::hkMemoryResourceContainer*>(this)->m_children_m_size;
 }
 }   // namespace ns_hkMemoryResourceContainer_getNumContainers
 

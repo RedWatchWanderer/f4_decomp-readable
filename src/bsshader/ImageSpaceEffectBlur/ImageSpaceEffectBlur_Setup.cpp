@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSShader.h"
 #include "types/ImageSpaceTexture.h"
 #include "shared/NiTMallocInterface.h"
@@ -13,12 +13,6 @@
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-
-// src: PDB 1.10.155 (the game's global new over the memory manager, and its parameter)
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 
 // src: PDB 1.10.155 (members, the virtual destructor, SetSize, GetAt, SetAt and their parameters); SetAt keeps the count of

@@ -24,7 +24,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include <type_traits>
@@ -2877,7 +2877,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable[]
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent(void** self, uint32_t flags) {
@@ -2953,7 +2953,7 @@ BSTValueEventSource<ViewCasterUpdateEvent>* BSTValueEventSource_ViewCasterUpdate
     source->BSTValueEventSource<ViewCasterUpdateEvent>::~BSTValueEventSource();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(source, false);
+        operator delete(source);
     }
     return source;
 }
@@ -2971,7 +2971,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventViewCasterUpdateEvent(v
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2989,7 +2989,7 @@ void* DeleteEventSourceOfViewCasterUpdateEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3011,7 +3011,7 @@ ViewCasterUpdateData* ViewCasterUpdateData_scalar_deleting_dtor(ViewCasterUpdate
         holder->eActorLifeState_hasValue = false;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }

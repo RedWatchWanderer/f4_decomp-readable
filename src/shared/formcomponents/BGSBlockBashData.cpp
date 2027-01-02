@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -465,7 +465,7 @@ BaseFormComponent* BGSBlockBashData_scalar_deleting_dtor(BaseFormComponent* obje
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

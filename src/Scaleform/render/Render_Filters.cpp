@@ -1762,12 +1762,12 @@ struct GlowFilter
 	char pad00[0x1c];
 	unsigned int Params_Passes;
 	char pad20[0x17];
-	unsigned char u37;
+	unsigned char Params_Colors_0_Channels_Alpha;
 };
 
 unsigned char Scaleform_Render_GlowFilter_IsContributing(GlowFilter* apThis)
 {
-	if (apThis->u37 > 0)
+	if (apThis->Params_Colors_0_Channels_Alpha > 0)
 	{
 	if (apThis->Params_Passes > 0)
 	{

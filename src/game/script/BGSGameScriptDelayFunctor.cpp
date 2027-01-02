@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "shared/RefObject.h"
 #include "shared/BSStorage.h"
@@ -344,7 +344,7 @@ void* ScalarDeletingDestructor(GameScript::DelayFunctor* object, unsigned int fl
 {
     object->GameScript::DelayFunctor::~DelayFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -366,7 +366,7 @@ void* ScalarDeletingDestructor(GameScript::DelayFunctorFactory* object, unsigned
 {
     object->GameScript::DelayFunctorFactory::~DelayFunctorFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

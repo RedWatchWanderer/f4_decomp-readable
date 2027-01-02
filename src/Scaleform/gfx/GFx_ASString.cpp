@@ -619,7 +619,7 @@ __int64 strncmp_2(__int64, __int64, __int64, __int64);
 __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* obj, ASStringKey* obj2, __int64 value)
 {
     __int64 ptr3;
-    __int64 ptr4;
+    __int64 tableTy;
     __int64 length;
     __int64 result;
     TableType* ptr = obj->pTable;
@@ -629,13 +629,13 @@ __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* o
         ptr3 = *(__int64*)(ptr2 + 8);
         if (((unsigned int)*(int*)(ptr3 + 0x1c) & static_cast<__int64>(ptr->SizeMask)) == value2) {
             for (;;) {
-                ptr4 = *(__int64*)(ptr2 + 8);
-                ptr3 = (unsigned int)*(int*)(ptr4 + 0x1c) & ptr->SizeMask;
+                tableTy = *(__int64*)(ptr2 + 8);
+                ptr3 = (unsigned int)*(int*)(tableTy + 0x1c) & ptr->SizeMask;
                 if (ptr3 == value) {
                     length = obj2->Length;
-                    ptr3 = (unsigned int)*(int*)(ptr4 + 0x20);
+                    ptr3 = (unsigned int)*(int*)(tableTy + 0x20);
                     if (ptr3 == length) {
-                        ptr3 = strncmp_2(*(__int64*)ptr4, reinterpret_cast<__int64>(obj2->pStr), length, reinterpret_cast<__int64>(ptr));
+                        ptr3 = strncmp_2(*(__int64*)tableTy, reinterpret_cast<__int64>(obj2->pStr), length, reinterpret_cast<__int64>(ptr));
                         if ((unsigned int)ptr3 == 0) {
                             result = value2;
                             return result;

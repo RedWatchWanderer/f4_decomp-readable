@@ -30,7 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406cbb70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEat_lambda_3917b636_operator_call {
@@ -287,10 +287,10 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Cls {
     uint8_t unk00[8];
-    void* unk08;
-    uint32_t unk10;
-    uint8_t unk14;
-    uint8_t unk15;
+    void* pTargetFoodObject;
+    uint32_t uiTargetFoodType;
+    uint8_t bAteRealFood;
+    uint8_t bCreateFakeFood;
 };
 
 struct Buf {
@@ -302,17 +302,17 @@ struct Buf {
 
 extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->unk08, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->pTargetFoodObject, 0);
 
     uint32_t edi = apSaveGameBuffer->iBufferPosition + 4;
-    uint32_t ebp = self->unk10;
+    uint32_t ebp = self->uiTargetFoodType;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = ebp;
     apSaveGameBuffer->iBufferPosition = edi;
 
-    uint8_t b1 = self->unk14;
+    uint8_t b1 = self->bAteRealFood;
     ++edi;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
@@ -320,7 +320,7 @@ extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* apSaveGameBuff
     apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = b1;
     apSaveGameBuffer->iBufferPosition = edi;
 
-    uint8_t b2 = self->unk15;
+    uint8_t b2 = self->bCreateFakeFood;
     ++edi;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
@@ -451,6 +451,12 @@ int BGSProcedureEat_lambda_ab951320_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x1406cc5b0  shared/ai/BGSProcedureEat.cpp:312
 namespace ns_BGSProcedureEat_lambda_1f523da6_operator_call {
+struct BGSProcedureEatExecState
+{
+    char pad0[0x10];
+    unsigned int uiTargetFoodType; // +0x10
+};
+
 struct Inner {
     void* unk00;
     uint64_t key;
@@ -466,7 +472,7 @@ uint8_t TESPackage_FormMatchesPackageObjectType(uint64_t value, int kind);
 bool BGSProcedureEat_lambda_1f523da6_operator_call(Outer* obj, BGSInventoryItem* arItem)
 {
     Inner* inner = obj->__this;
-    if (inner->key && reinterpret_cast<uint64_t>(arItem->pObject) == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(reinterpret_cast<uint64_t>(arItem->pObject), *(int*)((uint8_t*)inner + 0x10)))
+    if (inner->key && reinterpret_cast<uint64_t>(arItem->pObject) == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(reinterpret_cast<uint64_t>(arItem->pObject), reinterpret_cast<BGSProcedureEatExecState*>(inner)->uiTargetFoodType))
         *obj->bfoundItem = 1;
     return *obj->bfoundItem == 0;
 }
@@ -1221,7 +1227,7 @@ ProcedureCreator* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEat(Proce
     creator->dispatchTable = IBSTCreator_IProcedure_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1238,7 +1244,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEat(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1254,7 +1260,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes(void* apArg
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1277,7 +1283,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureEat_ScalarDeletingDestruc
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1300,7 +1306,7 @@ void* BGSProcedureEat::BGSProcedureEat_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BGSProcedureEat::~BGSProcedureEat();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -2069,7 +2069,7 @@ struct Type;
 struct Type
 {
 	char pad00[0x290];
-	unsigned __int64 u290;
+	unsigned __int64 iLayerFlagA_30;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2077,7 +2077,7 @@ extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 unsigned __int64 CombatUtilities_GetMovementCollisionLayers()
 {
 
-	return BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->u290 & 0xfffffffffe2faecf;
+	return BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA_30 & 0xfffffffffe2faecf;
 }
 }   // namespace ns_CombatUtilities_GetMovementCollisionLayers
 
@@ -2088,7 +2088,7 @@ struct Type;
 struct Type
 {
 	char pad00[0x290];
-	unsigned __int64 u290;
+	unsigned __int64 iLayerFlagA_30;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2096,7 +2096,7 @@ void CalculateLOSInternal(unsigned __int64, unsigned __int64, unsigned __int64, 
 
 void CombatUtilities_CalculateMovementLOS(unsigned __int64 arActor, unsigned __int64 arStartLocation, unsigned __int64 arEndLocation, unsigned __int64 apHitLocation, unsigned __int64 apRefHit, unsigned __int64 apDistanceFraction)
 {
-	CalculateLOSInternal(arActor, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->u290 & 0xfffffffffe2faecf, apHitLocation, apRefHit, apDistanceFraction);
+	CalculateLOSInternal(arActor, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA_30 & 0xfffffffffe2faecf, apHitLocation, apRefHit, apDistanceFraction);
 }
 }   // namespace ns_CombatUtilities_CalculateMovementLOS
 
@@ -2216,7 +2216,7 @@ struct Type;
 struct Type
 {
 	char pad00[0x290];
-	unsigned __int64 u290;
+	unsigned __int64 iLayerFlagA_30;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2224,7 +2224,7 @@ void CalculateLOSInternal(unsigned int, unsigned __int64, unsigned __int64, unsi
 
 void CombatUtilities_CalculateObstacleLOS(unsigned __int64 arStartLocation, unsigned __int64 arEndLocation, unsigned __int64 apHitLocation, unsigned __int64 apRefHit, unsigned __int64 apDistanceFraction)
 {
-	CalculateLOSInternal(0, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->u290 & 0xffffffffbe2faecf, apHitLocation, apRefHit, apDistanceFraction);
+	CalculateLOSInternal(0, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA_30 & 0xffffffffbe2faecf, apHitLocation, apRefHit, apDistanceFraction);
 }
 }   // namespace ns_CombatUtilities_CalculateObstacleLOS
 
@@ -5162,10 +5162,10 @@ float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocat
     const uint64_t callResult1 = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
     if (static_cast<uint8_t>(callResult1) == 0) {
         const float value2 = arStartLocation->Location.x;
-        const float value3 = arStartLocation->Location.y;
+        const float locationY = arStartLocation->Location.y;
         const float value4 = arIntersection->Location.y;
         const float value5 = arIntersection->Location.x;
-        return (((value3 - value4) * (value3 - value4)) + ((value2 - value5) * (value2 - value5)));
+        return (((locationY - value4) * (locationY - value4)) + ((value2 - value5) * (value2 - value5)));
     }
     return FLT_MAX;
 }
@@ -8973,7 +8973,7 @@ struct CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
-    uint8_t unk14;
+    uint8_t bCanFloat;
     uint32_t unk_field_1;
     uint8_t unk_field_2;
 };
@@ -8983,7 +8983,7 @@ extern "C" CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0x10000;
-    self->unk14 = 0;
+    self->bCanFloat = 0;
     void* pass = (arg->cFormType == 0x41) ? reinterpret_cast<uint8_t*>(arg) : nullptr;
     CombatPathingSearchPolicyStandard_Setup_Actor(self, pass);
     return self;

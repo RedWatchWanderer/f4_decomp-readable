@@ -27,6 +27,7 @@
 #include "shared/ValueChainNode.h"
 #include "NiAVObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/NiRTTI.h"
@@ -58,7 +59,7 @@ void* TESNPC_HeadRelatedData_scalar_deleting_dtor(void* apArg1, unsigned char ap
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -74,7 +75,7 @@ void* TESNPC_InstanceData_scalar_deleting_dtor(void* object, uint32_t flags)
     TESNPC_InstanceData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -90,7 +91,7 @@ void* TESActorBase_scalar_deleting_dtor(void* object, uint32_t flags)
     TESActorBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -106,7 +107,7 @@ void* TESNPC_scalar_deleting_dtor(void* object, uint32_t flags)
     TESNPC_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -153,7 +154,7 @@ void BSSimpleList_TESNPC_AddHead(ValueChainNode* head, void** item, ValueChainNo
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -170,15 +171,6 @@ struct BGSTypedKeywordValue_2 {
 
     BGSTypedKeywordValue_2() : KeywordIndex(0xFFFF) {}
 
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete[](void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 };
 
 // A list of form pnewarray.
@@ -260,7 +252,7 @@ template BSTScatterTableEntry<unsigned int, float, BSTScatterTableDefaultKVStora
 namespace ns_BSTScatterTableHeapAllocator_Allocate_Transform {
 void* BSTScatterTableHeapAllocator_Allocate_Transform( void*, uint32_t auiCount ) // src: reasoned
 {
-    return MemoryManager::Instance().Allocate(static_cast<size_t>( auiCount ) * 48, 0, false );
+    return ourMalloc(static_cast<size_t>( auiCount ) * 48);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Transform
 
@@ -281,7 +273,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_BODY_MORPH_REGION(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BODY_MORPH_REGION
 
@@ -653,7 +645,7 @@ TESNPC* ConcreteFormFactory<TESNPC, static_cast<ENUM_FORM_ID>(45)>::DoCreate()
     const int initialized = 2;
 
     const size_t objectSize = 0x308;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return TESNPC_ctor(storage);
     }
@@ -668,7 +660,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, fl
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_Transform {
 void BSTScatterTableHeapAllocator_Deallocate_Transform(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Transform
 
@@ -2020,7 +2012,7 @@ void BSTScatterTableBase_Rehash_Transform(Table_BSTScatterTableBase_Rehash_Trans
     BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries = (BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform), 0, false);
+    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries = (BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2049,7 +2041,7 @@ void BSTScatterTableBase_Rehash_Transform(Table_BSTScatterTableBase_Rehash_Trans
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_Transform
@@ -2201,7 +2193,7 @@ namespace ns_BSSimpleList_TESNPC_RemoveAll {
 struct BSSimpleList_TESNPC_ptr { TESNPC* m_item; BSSimpleList_TESNPC_ptr* m_pkNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_TESNPC_RemoveAll(BSSimpleList_TESNPC_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -2355,15 +2347,6 @@ struct BGSTypedKeywordValue_2 {
 
     BGSTypedKeywordValue_2() : KeywordIndex(0xFFFF) {}
 
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete[](void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 };
 
 // A list of form pnewarray.

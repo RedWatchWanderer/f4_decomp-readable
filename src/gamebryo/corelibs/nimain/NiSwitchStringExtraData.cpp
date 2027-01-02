@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd5480  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:88
 namespace ns_NiSwitchStringExtraData_CopyMembers {
@@ -433,7 +434,7 @@ namespace ns_NiSwitchStringExtraData_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class NiExtraData;

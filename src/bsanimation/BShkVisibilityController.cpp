@@ -1,6 +1,7 @@
 // Functions of bsanimation/BShkVisibilityController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
@@ -190,7 +191,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BShkVisibilityController, BST
 {
     object->AutoRegisterCreator<BShkVisibilityController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -239,7 +240,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BShkVisibil
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -275,7 +276,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BShkVisibilityController, BShkN
 {
     object->BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -309,7 +310,7 @@ BShkVisibilityController* BShkVisibilityController_scalar_deleting_dtor(BShkVisi
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

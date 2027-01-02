@@ -1,6 +1,6 @@
 // Functions of bspathfinding/BSNavmesh in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <windows.h>
@@ -103,9 +103,6 @@ struct ObstacleEntry { unsigned short key; ObstacleEntry *next;
 struct ObstacleMap {
     void *pad00;
     ScatterBase<ObstacleEntry> table;
-    static void operator delete(void *mem) {
-        MemoryManager::Instance().Deallocate(mem, false);
-    }
 };
 
 struct ArrayData : BSTArrayHeapAllocator, BSTArrayBase {

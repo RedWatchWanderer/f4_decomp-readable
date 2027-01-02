@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -143,9 +144,6 @@ public:
     float fScale;
     Parent() throw() : refCount(0), Rot(NiQuaternion_IDENTITY), Pos(NiPoint3_ZERO), fScale(1.0f) {}
     void LoadBinary(NiStream& arStream) throw();
-    static void* operator new(size_t n) throw() {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
     static void operator delete(void* p) throw() {
         MemoryManager::Instance().Deallocate(p, false);
     }

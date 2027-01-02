@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stdint.h>
 #include "shared/AllocatorStub.h"
@@ -141,7 +142,7 @@ struct PauseMenu
     uint8_t pad8[0x8];
     void* m10;
     uint8_t pad18[0x1e8];
-    unsigned char m200;
+    unsigned char SaveLoadPanelObj;
     uint8_t pad201[0x27];
     Object12* pHelpTopicList__Myptr;
     Object11* pHelpPanelBrackets__Myptr;
@@ -160,7 +161,7 @@ struct PauseMenu
 struct Object2
 {
     uint8_t pad0[0x18];
-    Object3* m18;
+    Object3* pEffectList_m_pBase;
     uint8_t pad20[0x190];
     int m1b0;
 };
@@ -253,7 +254,7 @@ void PauseMenu_dtor(PauseMenu* apThis)
     }
     if (apThis->ModMenuShaderWasEnabled != 0)
     {
-        ImageSpaceManager_pInstance->m18->m220->m8 = 1;
+        ImageSpaceManager_pInstance->pEffectList_m_pBase->m220->m8 = 1;
     }
     --ImageSpaceManager_pInstance->m1b0;
     --BSGraphics_gState_TaaDisableCounter;
@@ -263,7 +264,7 @@ void PauseMenu_dtor(PauseMenu* apThis)
         UISaveLoadManager_Shutdown(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
     }
     SendHUDMessage_PopHudMode(HUDMode_QPauseMode());
-    Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->m200;
+    Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->SaveLoadPanelObj;
     uint8_t flags = (uint8_t)(sub->Type >> 6);
     if ((flags & 1) != 0)
     {
@@ -1444,7 +1445,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_25(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_25
@@ -1479,7 +1480,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_33(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_33
@@ -1514,7 +1515,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_43(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_43
@@ -1549,7 +1550,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_45(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_45
@@ -1584,7 +1585,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_48(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_48
@@ -1619,7 +1620,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_55(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_55
@@ -2248,8 +2249,8 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 	instance->UserEngaged = 0;
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, pauseMenu);
-	if (!bSFixedString)
+	unsigned char menuOpen = UI_GetMenuOpen_BSFixedString(v1, pauseMenu);
+	if (!menuOpen)
 	{
 	PauseMenu_TogglePauseMenu();
 	}
@@ -2271,7 +2272,7 @@ void* ScalarDeletingDestructor(BSUIMessageData* object, unsigned int flags)
 {
     BSUIMessageData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2297,7 +2298,7 @@ void* ScalarDeletingDestructor(ExitSurvivalModeCallback* object, unsigned int fl
 {
     object->ExitSurvivalModeCallback::~ExitSurvivalModeCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2323,7 +2324,7 @@ void* ScalarDeletingDestructor(NoExitSaveQuitConfirmCallBack* object, unsigned i
 {
     object->NoExitSaveQuitConfirmCallBack::~NoExitSaveQuitConfirmCallBack();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2349,7 +2350,7 @@ void* ScalarDeletingDestructor(NoExitSaveQuitToDesktopConfirmCallBack* object, u
 {
     object->NoExitSaveQuitToDesktopConfirmCallBack::~NoExitSaveQuitToDesktopConfirmCallBack();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2400,7 +2401,7 @@ void* ScalarDeletingDestructor(nsPauseMenu::UserDisengagedCallback* object, unsi
 {
     object->nsPauseMenu::UserDisengagedCallback::~UserDisengagedCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

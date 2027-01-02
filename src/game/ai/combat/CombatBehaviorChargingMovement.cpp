@@ -20,6 +20,7 @@
 #include <type_traits>
 #include "NiPoint3A.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <DirectXMath.h>
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -359,6 +360,12 @@ extern "C" void CombatProblematicTargets_Target_LoadGame(void* self, BGSLoadForm
 
 // @f4 0x140846750  game/ai/combat/CombatBehaviorChargingMovement.cpp:407
 namespace ns_CombatBehaviorContextChargingMovement_Enter {
+struct CombatBehaviorContextChargingMovement
+{
+    char pad0[0x30];
+    float AllowFlipDynamicObject; // +0x30
+};
+
 class CombatBehaviorContextChargingMovement;
 extern "C" void CombatBehaviorContextCloseMovement_Enter(void* self);
 extern "C" float BSRandom_Float(float a, float b);
@@ -371,7 +378,7 @@ extern "C" void CombatBehaviorContextChargingMovement_Enter(CombatBehaviorContex
     CombatBehaviorContextCloseMovement_Enter(self);
     float t = BSRandom_Float(fCombatChargingFlipThrowRechargeMinTime_uValue_str, fCombatChargingFlipThrowRechargeMaxTime_uValue_str);
     float r = BSRandom_Float(0.0f, t);
-    *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x30) = AITimer_fTimer + r;
+    self->AllowFlipDynamicObject = AITimer_fTimer + r;
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_Enter
 
@@ -2814,7 +2821,7 @@ bool CombatBehaviorChargePast::BuildPath()
         SavedTargetPos.NiPoint3::operator=(sptarget.pObject->GetLocationOnActor());
         if (!spAimController)
         {
-            void* storage = MemoryManager::Instance().Allocate(sizeof(CombatDisableAimController), 0, false);
+            void* storage = operator new(sizeof(CombatDisableAimController));
             CombatDisableAimController* aim = 0;
             if (storage)
             {
@@ -4267,9 +4274,6 @@ class CombatDisableActionController : public CombatObject {
 public:
   ActorHandle hActor;
   CombatDisableActionController(Actor *) throw();
-  static void *operator new(size_t n) throw() {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
 };
 template <class T> class CombatFlagsT {
 public:
@@ -4833,7 +4837,7 @@ extern "C" void CombatPathingGoalPolicyCharge_Setup(void* self)
     sub[0x83] &= 0xF3;
     uint8_t* target = *reinterpret_cast<uint8_t**>(*reinterpret_cast<uint8_t**>(self) + 0x170);
     float result = CombatPath_GetNormalizedSpeed(CombatPath::SPEED_RUN);
-    *reinterpret_cast<float*>(target + 0x90) = result;
+    reinterpret_cast<CombatPathingRequest*>(target)->Goal.fNormalizedSpeedAtGoal = result;
 }
 
 // @f4 0x140851d70  game/ai/combat/CombatBehaviorChargingMovement.cpp:1202
@@ -5417,18 +5421,28 @@ void CombatPathingSearchPolicyCharge::LoadGame(BGSLoadGameBuffer* apLoadGameBuff
 // @f4 0x140853410  game/ai/combat/CombatBehaviorChargingMovement.cpp:1600
 namespace ns_CombatPathingSearchPolicyCharge_operator_assign {
 // src: PC_PDB_2019 0x140853410 (declaration types; members are read and written at byte offsets)
+struct CombatPathingSearchPolicyCharge
+{
+    uint64_t pSearch; // +0x0
+    char pad8[0x10];
+    uint64_t spTargetLocationSearch; // +0x18
+    uint64_t spSearchData; // +0x20
+};
+
 
 void BSTHashMapBase_CopyTo_BSTTuple(uint8_t*, uint8_t*);
 
 void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arPolicy)
 {
+    CombatPathingSearchPolicyCharge* pCombatPathingSearchPolicyCharge = reinterpret_cast<CombatPathingSearchPolicyCharge*>(self);
+    CombatPathingSearchPolicyCharge* pCombatPathingSearchPolicyCharge2 = reinterpret_cast<CombatPathingSearchPolicyCharge*>(arPolicy);
     uint64_t v0;
     uint64_t v1;
-    *(uint64_t*)(self) = *(uint64_t*)(arPolicy);
+    pCombatPathingSearchPolicyCharge->pSearch = pCombatPathingSearchPolicyCharge2->pSearch;
     *(uint64_t*)(self + 0x8) = *(uint64_t*)(arPolicy + 0x8);
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(arPolicy + 0x10);
-    uint64_t t0 = *(uint64_t*)(self + 0x18);
-    uint64_t t1 = *(uint64_t*)(arPolicy + 0x18);
+    uint64_t t0 = pCombatPathingSearchPolicyCharge->spTargetLocationSearch;
+    uint64_t t1 = pCombatPathingSearchPolicyCharge2->spTargetLocationSearch;
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
@@ -5436,13 +5450,13 @@ void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arP
         } else {
             v0 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x18) = v0;
+        pCombatPathingSearchPolicyCharge->spTargetLocationSearch = v0;
         if (t0 != (uint64_t)0) {
             ((NiRefObject *)t0)->DecRefCount();
         }
     }
-    uint64_t t3 = *(uint64_t*)(self + 0x20);
-    uint64_t t4 = *(uint64_t*)(arPolicy + 0x20);
+    uint64_t t3 = pCombatPathingSearchPolicyCharge->spSearchData;
+    uint64_t t4 = pCombatPathingSearchPolicyCharge2->spSearchData;
     if (t3 != t4) {
         if (t4 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t4 + 0x8));
@@ -5450,7 +5464,7 @@ void CombatPathingSearchPolicyCharge_operator_assign(uint8_t* self, uint8_t* arP
         } else {
             v1 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x20) = v1;
+        pCombatPathingSearchPolicyCharge->spSearchData = v1;
         if (t3 != (uint64_t)0) {
             ((NiRefObject *)t3)->DecRefCount();
         }
@@ -6762,7 +6776,7 @@ void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 // Builds a node, registers the name on the owner and hands the node to the result.
 void* CombatBehaviorTree_AddValueNodeT_uint_CombatBehaviorMemberFunc(void* result, const char* apName, void** arValue, CombatBehaviorTreeNode* apNode)
 {
-    Node* memory = static_cast<Node*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+    Node* memory = static_cast<Node*>(operator new(0x38));
     Node* node;
     if (memory) {
         CombatBehaviorTreeNode_ctor(memory);
@@ -6815,10 +6829,6 @@ public:
     CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor() throw();
     virtual ~CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x28 - 0x8];
@@ -8706,7 +8716,7 @@ namespace ns_BSTHashMapBase_CopyTo_BSTTuple {
 // The 16-byte element walked by the clear loop.
 struct Entry {
     uint32_t field00;
-    uint32_t field04;
+    uint32_t Value;
     void*    pNext;
 };
 
@@ -8740,7 +8750,7 @@ void BSTHashMapBase_CopyTo_BSTTuple(Container* self, Container* arRhs)
         while (count != 0) {
             --count;
             if (entry->pNext != 0) {
-                BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar(entry, &entry->field04);
+                BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar(entry, &entry->Value);
                 entry->pNext = 0;
             }
             ++entry;
@@ -8802,7 +8812,7 @@ CombatPath* CombatPathT_ctor_CombatBehaviorChargingMovement_13(void* memory, Act
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge aParameters)
@@ -8884,7 +8894,7 @@ CombatPath* CombatPathT_ctor_CombatBehaviorChargingMovement_15(void* memory, Act
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyWithdraw(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyWithdraw aParameters)
@@ -9478,7 +9488,7 @@ extern "C" CombatBehaviorTreeNodeObject1* CombatBehaviorTree_CreateObject_Combat
 {
     CombatBehaviorTreeNodeObject1* obj =
         static_cast<CombatBehaviorTreeNodeObject1*>(
-            MemoryManager::Instance().Allocate(0x30, 0, false));
+            operator new(0x30));
     if (obj != nullptr) {
         CombatBehaviorTreeNode_ctor(obj);
         obj->vtable = &CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorDynamicSelector;
@@ -9514,10 +9524,6 @@ public:
     CombatBehaviorTreeNodeObject() throw() {}
     virtual ~CombatBehaviorTreeNodeObject();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 typedef CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<NextChildSelector> > FallbackNode;
@@ -9543,7 +9549,7 @@ void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node);
 // Allocates a 0x28-byte node, runs the base initialiser on it and installs the node's vtable.
 CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorAOEAttack()
 {
-    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(MemoryManager::Instance().Allocate(0x28, 0, false));
+    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(operator new(0x28));
     if (node != 0)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -9573,7 +9579,7 @@ struct CombatBehaviorTreeNode
 CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorAdvance()
 {
     CombatBehaviorTreeNode* node =
-        (CombatBehaviorTreeNode*)MemoryManager::Instance().Allocate(0x28u, 0u, false);
+        (CombatBehaviorTreeNode*)operator new(0x28u);
     if (node != nullptr)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -9620,7 +9626,7 @@ void CombatBehaviorTreeNode_ctor(Result1*);
 
 Result1* CombatBehaviorTree_CreateObject_CombatBehaviorAnimate(Object* arData1, Arg1* arData2, Arg2* arData3)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x38));
 	if (r1)
 	{
 	CombatBehaviorTreeNode_ctor(r1);
@@ -9938,7 +9944,7 @@ void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node);
 // Allocates a 0x30-byte node, runs the base initialiser on it, installs the node's vtable and copies a value.
 CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorIdle_float(const uint32_t* arData1)
 {
-    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(operator new(0x30));
     if (node != 0)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -9969,7 +9975,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node
 CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorRepeat()
 {
     CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(
-        MemoryManager::Instance().Allocate(sizeof(CombatBehaviorTreeNode), 0, false));
+        operator new(sizeof(CombatBehaviorTreeNode)));
     if (node)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -10083,7 +10089,7 @@ void CombatBehaviorTreeNode_ctor(void*);
 
 void* CombatBehaviorTree_CreateObject_CombatBehaviorSetBlackboardFlag(void** arData1, uint8_t* arData2)
 {
-    void* node = MemoryManager::Instance().Allocate(0x38, 0, false);
+    void* node = operator new(0x38);
     if (node)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -10207,7 +10213,7 @@ void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node);
 // Allocates a 0x28-byte node, runs the base initialiser on it and installs the node's vtable.
 CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorSurround()
 {
-    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(MemoryManager::Instance().Allocate(0x28, 0, false));
+    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(operator new(0x28));
     if (node != 0)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -10234,7 +10240,7 @@ void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node);
 // Allocates a 0x28-byte node, runs the base initialiser on it and installs the node's vtable.
 CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorWithdraw()
 {
-    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(MemoryManager::Instance().Allocate(0x28, 0, false));
+    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(operator new(0x28));
     if (node != 0)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -10263,7 +10269,7 @@ struct Obj
 // src: reasoned name — creates the node object.
 Obj* CombatBehaviorTree_CreateObject_CombatBehaviorWithdraw_CombatPath(int32_t* arData1, int32_t* arData2)
 {
-    Obj* object = (Obj*)MemoryManager::Instance().Allocate(0x30, 0, false);
+    Obj* object = (Obj*)operator new(0x30);
     if (object)
     {
         CombatBehaviorTreeNode_ctor(object);
@@ -10297,7 +10303,7 @@ WithdrawNode* CombatBehaviorTree_CreateObject_CombatBehaviorWithdraw_CombatPath_
                             const bool& arData3)
 {
     WithdrawNode* node = static_cast<WithdrawNode*>(
-        MemoryManager::Instance().Allocate(sizeof(WithdrawNode), 0, false));
+        operator new(sizeof(WithdrawNode)));
     if (node)
     {
         node->CombatBehaviorTreeNode_ctor();
@@ -10339,7 +10345,7 @@ void CombatBehaviorStack::Deallocate()
     {
         void* value2 = sub->m8;
         CombatBehaviorThread_dtor(sub->m8, sub);
-        MemoryManager::Instance().Deallocate(value2, false);
+        operator delete(value2);
     }
     uiSize += -0x20;
 }
@@ -10780,7 +10786,7 @@ void CombatBehaviorTreeNode_ctor(Object* node);
 
 Object* CombatBehaviorTree_ExecuteFunction_CombatBehaviorContextChargingMovement(MemberFuncData* arFunction)
 {
-    Object* node = (Object*)MemoryManager::Instance().Allocate(0x40, 0, false);
+    Object* node = (Object*)operator new(0x40);
     if (node)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -10825,7 +10831,7 @@ struct Src {
 // Allocates a 0x38-byte object, runs base ctor, sets vtable, and copies pair fields.
 void* Src::ExecuteFunction()
 {
-    NewObj* obj = (NewObj*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    NewObj* obj = (NewObj*)operator new(0x38);
     if (obj) {
         CombatBehaviorTreeNode_ctor(obj);
         obj->vtbl = CombatBehaviorTreeNodeExecuteFunction_vftable_CombatBehaviorMemberFunc;
@@ -11819,8 +11825,8 @@ struct Object3
 {
     float m0;
     uint8_t pad4[0x54];
-    Object4* m58;
-    Object5* m60;
+    Object4* ppPrevNode;
+    Object5* pNextNode;
 };
 
 struct Object4
@@ -11862,16 +11868,16 @@ int AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_CopyConstructNodeHe
         else
         {
             Object3* value3 = apArg5->m0;
-            if (value3->m58 != 0)
+            if (value3->ppPrevNode != 0)
             {
-                value3->m58->m0 = value3->m60;
+                value3->ppPrevNode->m0 = value3->pNextNode;
             }
-            if (value3->m60 != 0)
+            if (value3->pNextNode != 0)
             {
-                value3->m60->m58 = value3->m58;
+                value3->pNextNode->m58 = value3->ppPrevNode;
             }
-            value3->m58 = 0;
-            value3->m60 = 0;
+            value3->ppPrevNode = 0;
+            value3->pNextNode = 0;
             apArg5->m0->m0 = arHelper;
             value7 = 1;
         }

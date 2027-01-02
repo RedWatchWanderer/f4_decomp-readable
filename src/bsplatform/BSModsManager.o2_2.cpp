@@ -5,6 +5,7 @@
 #include <functional>
 #include <utility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "BSTArray_inst.h"
@@ -1457,9 +1458,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSStringT; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -1669,9 +1667,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSStringT; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -3320,7 +3315,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3341,7 +3336,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3362,7 +3357,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3383,7 +3378,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3404,7 +3399,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3425,7 +3420,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3446,7 +3441,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3459,7 +3454,7 @@ extern uint8_t bnet_BaseCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* bnet_CallbackBind_scalar_deleting_dtor_bnet_std_BSModsManager(void** self, uint32_t flags) {
@@ -3486,7 +3481,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3507,7 +3502,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3528,7 +3523,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3549,7 +3544,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3570,7 +3565,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3804,7 +3799,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3825,7 +3820,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3852,7 +3847,7 @@ extern "C" bnet__impl_FixedString_10_1_1_bnet__impl_StdAllocator_char* bnet_impl
         self->m_dynamicBuffer__Myend = nullptr;
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3879,7 +3874,7 @@ extern "C" bnet__impl_FixedString_32_1_1_bnet__impl_StdAllocator_char* bnet_impl
         self->m_dynamicBuffer__Myend = nullptr;
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3944,7 +3939,7 @@ FixedString64* FixedString64::bnet_impl_FixedString_scalar_deleting_dtor_64(int 
     }
     if ((a2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3971,7 +3966,7 @@ extern "C" bnet__impl_FixedString_128_1_1_bnet__impl_StdAllocator_char* bnet_imp
         self->m_dynamicBuffer__Myend = nullptr;
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3984,7 +3979,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_15[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSModsManager(void** self, uint32_t flags) {
@@ -4014,7 +4009,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_u
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_14;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4027,7 +4022,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_13[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSModsManager(void** self, uint32_t flags) {
@@ -4046,7 +4041,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_12[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_char_BSModsManager(void** self, uint32_t flags) {
@@ -4065,7 +4060,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSModsManager(void** self, uint32_t flags) {
@@ -4084,7 +4079,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_15[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager(void** self, uint32_t flags) {
@@ -4103,7 +4098,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_14[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_2(void** self, uint32_t flags) {
@@ -4129,7 +4124,7 @@ UserContentCallback* std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSMo
     callback->vtable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_13;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(callback, false);
+        operator delete(callback);
     }
     return callback;
 }
@@ -4143,7 +4138,7 @@ namespace ns_std_Func_impl_scalar_deleting_dtor_Pmf_wrap_BSModsManager {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 namespace BSPlatform
@@ -4179,7 +4174,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_12[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_BSModsManager_3(void** self, uint32_t flags) {
@@ -4197,7 +4192,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_12[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_4(void** self, uint32_t flags) {

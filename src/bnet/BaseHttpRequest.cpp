@@ -403,6 +403,15 @@ bnet::BaseHttpRequest::BaseHttpRequest(Context* pContext, unsigned uiService, co
 
 // @f4 0x14267e710
 namespace ns_bnet_BaseHttpRequest_AddApplicationId {
+namespace bnet
+{
+struct Product
+{
+    char pad0[0x1F0];
+    void* m_oauthClientId_m_length; // +0x1F0
+};
+}
+
 extern "C" void* bnet_GlobalInfo_GetProduct(void* self);
 extern "C" void bnet_BaseHttpRequest_AddHeader_wchar_t_char_2(void* self, void* a, void* b);
 extern "C" float bnet_APPLICATION_ID_HEADER;
@@ -415,7 +424,7 @@ struct Cls {
 extern "C" void bnet_BaseHttpRequest_AddApplicationId(Cls* self)
 {
     void* p = bnet_GlobalInfo_GetProduct(self->ptr215c0);
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x1f0) != nullptr) {
+    if (reinterpret_cast<bnet::Product*>(p)->m_oauthClientId_m_length != nullptr) {
         void* q = bnet_GlobalInfo_GetProduct(self->ptr215c0);
         void* arg = reinterpret_cast<uint8_t*>(q) + 0x1f8;
         bnet_BaseHttpRequest_AddHeader_wchar_t_char_2(self, &bnet_APPLICATION_ID_HEADER, &arg);

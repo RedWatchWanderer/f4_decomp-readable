@@ -1,6 +1,7 @@
 #include <new>
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include "ActorValue.h"
@@ -96,9 +97,6 @@ public:
 static inline void *AllocateValue(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
-static inline void FreeBlock(void *mem) {
-    MemoryManager::Instance().Deallocate(mem, false);
-}
 
 template <class T, int Limit, class Policy> class BSStringT {
 public:
@@ -116,7 +114,7 @@ public:
     }
     void Free() {
         if (pString) {
-            FreeBlock(pString);
+            operator delete[](pString);
             pString = 0;
         }
     }

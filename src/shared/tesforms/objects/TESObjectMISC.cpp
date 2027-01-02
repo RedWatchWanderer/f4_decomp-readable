@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include <stdint.h>
@@ -139,7 +140,7 @@ void TESObjectMISC_ClearData(TESKey* self)
     TESForm_ClearData(self);
     BGSTypedFormValuePair_Clear(&self->pComponentDataA);
     void* payload = self->pDisplayIndexA;
-    MemoryManager::Instance().Deallocate(payload, false);
+    operator delete[](payload);
     self->pDisplayIndexA = 0;
 }
 }   // namespace ns_TESObjectMISC_ClearData
@@ -462,7 +463,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
             {
                 uint32_t size = BGSTypedFormValuePair_CountPairs(pComponentDataA);
                 if (size) {
-                    pDisplayIndexA = MemoryManager::Instance().Allocate(size, 0, false);
+                    pDisplayIndexA = operator new[](size);
                     TESFile_GetChunkData_uint(apFile, pDisplayIndexA, size);
                 }
             }
@@ -1567,7 +1568,7 @@ BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* BSTScatterTableEntr
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1597,7 +1598,7 @@ ConcreteFormFactory<TESObjectMISC, 35>* ConcreteFormFactory_TESObjectMISC_35_sca
 {
     object->ConcreteFormFactory<TESObjectMISC, 35>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1628,7 +1629,7 @@ ConcreteFormFactory<TESObjectMISC, 35>* ConcreteObjectFormFactory_TESObjectMISC_
 {
     object->ConcreteFormFactory<TESObjectMISC, 35>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1646,7 +1647,7 @@ TESObjectMISC* TESObjectMISC_scalar_deleting_dtor(TESObjectMISC* self, int flag)
 {
     TESObjectMISC_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1679,7 +1680,7 @@ TESObjectMISC* ConcreteFormFactory<TESObjectMISC, static_cast<ENUM_FORM_ID>(35)>
     const int initialized = 2;
 
     const size_t formSize = 0x168;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectMISC_ctor(storage);
     }

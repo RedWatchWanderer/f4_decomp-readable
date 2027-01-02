@@ -24,6 +24,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402c8390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -578,8 +579,6 @@ public:
 struct STARTSCENEACTIONDATA {
     ~STARTSCENEACTIONDATA() { conditions.TESCondition_dtor(); }
 
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
-
     uint8_t pad00[0x18];
     TESCondition conditions;  // src: reasoned (+0x18)
 };
@@ -677,7 +676,7 @@ extern "C" int BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_cal
 {
     if (apThing != nullptr) {
         TESCondition_dtor(reinterpret_cast<uint8_t*>(apThing) + 0x18);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -733,7 +732,7 @@ void* BGSSceneActionStartScene_scalar_deleting_dtor(BGSSceneActionStartScene* ap
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -748,7 +747,7 @@ extern "C" void* STARTSCENEACTIONDATA_scalar_deleting_dtor(void* self, uint32_t 
     void* obj = self;
     TESCondition_dtor(static_cast<uint8_t*>(self) + 0x18);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }

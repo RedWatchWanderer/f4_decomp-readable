@@ -1,11 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
-
-// The game's global operator delete frees through the MemoryManager.
-inline void __cdecl operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
+#include "NewOverloads.h"
 
 // src: VS2012 <vector>, reduced to what this function uses (the game's build calls _Orphan_all through msvcp).
 namespace std

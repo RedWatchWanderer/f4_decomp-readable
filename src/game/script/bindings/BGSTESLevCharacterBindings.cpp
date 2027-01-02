@@ -14,7 +14,7 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f2200  shared/formcomponents/TESLeveledList.h:263
 void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) { *self = value; return self; }
@@ -235,7 +235,7 @@ void* BSScript_NativeFunction0_TESLevCharacter_void_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -249,7 +249,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESLevCharacter(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

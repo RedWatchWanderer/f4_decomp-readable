@@ -1,6 +1,6 @@
 // Functions of shared/misc/BGSConstructFormsInAllFilesMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 
 // @f4 0x140179590  shared/misc/BGSConstructFormsInAllFilesMap.cpp:1381
@@ -213,9 +213,6 @@ public:
   AIProcess() throw();
   ~AIProcess() throw();
   static void *operator new(size_t size) throw() { return operator_new(size); }
-  static void operator delete(void *apMem) throw() {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
 };
 
 class Actor : public TESObjectREFR {

@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiTCBFloatKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <new>
 #include "NiPoint3.h"
@@ -25,10 +25,6 @@ struct TCBFloatKey {
     TCBFloatKey() throw() : time(-1.0f) {}
     ~TCBFloatKey() {}
 
-    static void* operator new[](size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete[](void* memory, size_t size);
 
     float time;
@@ -61,11 +57,6 @@ TCBFloatKey* NiTCBFloatKey_CreateFromStream(NiStream& stream, uint32_t uiNumKeys
 // src: PDB 1.10.155 name NiTCBFloatKey::CreateArray.
 
 struct Elem {
-    void* operator new[](size_t bytes)
-    {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
-
     void operator delete[](void*) {}
 
     uint32_t value;

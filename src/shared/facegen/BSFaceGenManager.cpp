@@ -9,6 +9,7 @@
 #include <atomic>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -105,11 +106,11 @@ struct BSFaceGenManager
     uint8_t pad88[0x3078];
     void* PendingCustomizationQueue_pLLQueue; // +0x3100
     uint8_t pad3108[0x78];
-    unsigned char m3180; // +0x3180
+    unsigned char PendingCustomizationOverflowA; // +0x3180
     uint8_t pad3181[0x37];
-    unsigned char m31b8; // +0x31b8
+    unsigned char CurrentPendingCustomization; // +0x31b8
     uint8_t pad31b9[0x37];
-    unsigned char m31f0; // +0x31f0
+    unsigned char NextPendingCustomization; // +0x31f0
     uint8_t pad31f1[0x3f];
     void* pCustomizationBuffer; // +0x3230
     int OwnCustomizationData_uiRefCount; // +0x3238
@@ -119,7 +120,7 @@ struct BSFaceGenManager
     uint8_t pad3488[0x8];
     int CachedNPCsA_iSize; // +0x3490
     uint8_t pad3494[0x1c];
-    unsigned char m34b0; // +0x34b0
+    unsigned char ModelMap; // +0x34b0
 };
 
 struct FaceGenData
@@ -158,7 +159,7 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
         value5 = value3;
     }
     _InterlockedDecrement((long*)&apThis->OwnCustomizationData_uiRefCount);
-    BSFaceGenModelMap_dtor(&apThis->m34b0);
+    BSFaceGenModelMap_dtor(&apThis->ModelMap);
     if (apThis->CachedNPCsA_pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(&apThis->CachedNPCsA_pBuffer);
@@ -178,9 +179,9 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
         value14 = oldCachedFaceGenData;
     }
     BSFaceGenUtils_FaceGenData_dtor(&apThis->OwnCustomizationData_uiRefCount);
-    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->m31f0);
-    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->m31b8);
-    BSTObjectArena_dtor_BSFaceGenManager(&apThis->m3180);
+    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->NextPendingCustomization);
+    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->CurrentPendingCustomization);
+    BSTObjectArena_dtor_BSFaceGenManager(&apThis->PendingCustomizationOverflowA);
     apThis->PendingCustomizationQueue_pLLQueue = 0;
     apThis->m80 = BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable;
     BSTSingletonSDMBase_pinstanceS_BSFaceGenManager = 0;
@@ -796,8 +797,8 @@ uint64_t BSFaceGenManager_PendingCustomizationData_ctor(uint64_t self, uint64_t 
     *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(arRhs + 0x20);
     const uint8_t updateBodyTint = *reinterpret_cast<const uint8_t*>(arRhs + 0x28);
     *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(updateBodyTint));
-    const uint8_t value791 = *reinterpret_cast<const uint8_t*>(arRhs + 0x29);
-    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value791));
+    const uint8_t initialize = *reinterpret_cast<const uint8_t*>(arRhs + 0x29);
+    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(initialize));
     const uint8_t blocking = *reinterpret_cast<const uint8_t*>(arRhs + 0x2a);
     *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(blocking));
     *reinterpret_cast<uint64_t*>(self + 0x30) = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
@@ -3173,7 +3174,7 @@ struct LazyObjectOwner67d4d0
 NiPointer<IOTask>& LazyObjectOwner67d4d0::BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB()
 {
 	if (!m_object.m_object) {
-		void* memory = MemoryManager::Instance().Allocate(0xd0, 0, false);
+		void* memory = operator new(0xd0);
 		IOTask* object = memory ? BSFaceGenDB_TRI_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -3330,7 +3331,7 @@ void* BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles::DeletingDtor
         delete block;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3416,7 +3417,7 @@ extern uint8_t BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_BSFaceGenManager(void** self, uint32_t flags) {
@@ -3440,7 +3441,7 @@ void* BSTMessageQueue_scalar_deleting_dtor_BSFaceGenManager(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3457,7 +3458,7 @@ void* BSFaceGenPendingHeadData_scalar_deleting_dtor(void* object, uint32_t flags
     BSFaceGenPendingHeadData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3473,7 +3474,7 @@ void* BSFaceGenUtils_FaceGenData_scalar_deleting_dtor(void* object, uint32_t fla
     BSFaceGenUtils_FaceGenData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3617,7 +3618,7 @@ void* BSFaceGenManager_PendingCustomizationData_scalar_deleting_dtor(void* objec
     BSFaceGenManager_PendingCustomizationData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3687,7 +3688,7 @@ QueuedHandles* BSFaceGenDB_TRI_QueuedHandles_scalar_deleting_dtor(QueuedHandles*
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -2,7 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <new>
@@ -11,11 +11,6 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSColorForm.h"
 
-// The engine routes every heap allocation through its memory manager.
-inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-inline void* operator new[](size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-inline void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
-inline void operator delete[](void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
 extern uint32_t BSTScatterTableKernel_deadbeef_Transform;
 extern uint32_t BSTScatterTableKernel_deadbeef_uint_float;

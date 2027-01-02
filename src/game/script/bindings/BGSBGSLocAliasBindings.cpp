@@ -13,6 +13,7 @@
 #include "shared/Sink.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413a9630  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -330,7 +331,7 @@ struct BSScript_Variable {
 
 struct ObjectTypeInfo {
     uint8_t field_00[0x10];
-    uint8_t field_10[8];
+    uint8_t sName[8];
 };
 
 struct IObjectHandlePolicy {
@@ -415,7 +416,7 @@ inline void ReleaseObject(Object* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }
@@ -440,9 +441,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocAliasBindings
         ObjectTypeInfo* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         Object* pnewObj = 0;
         void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x6b, name);
-        void* key = BSFixedString_QString(&info->field_10);
+        void* key = BSFixedString_QString(&info->sName);
         if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
-            if (arVM->CreateObject(&info->field_10, &pnewObj)) {
+            if (arVM->CreateObject(&info->sName, &pnewObj)) {
                 if (pnewObj != 0)
                     BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocAliasBindings(&pnewObj, name, arVM->GetObjectHandlePolicy(), arVM);
             }
@@ -638,7 +639,7 @@ void* BSScript_NativeFunction0_BGSLocAlias_BGSLocation_scalar_deleting_dtor(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -653,7 +654,7 @@ void* BSScript_NativeFunction0_BGSLocAlias_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -668,7 +669,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocAlias(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

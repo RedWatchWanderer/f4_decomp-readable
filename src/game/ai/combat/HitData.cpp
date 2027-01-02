@@ -1352,6 +1352,20 @@ void HitData_SetVATSCommand(layout::HitData* object, Counted* const* aspVATSComm
 // @f4 0x140fbfde0  game/ai/combat/HitData.cpp:134
 namespace ns_HitData_Copy {
 // src: PC_PDB_2019 0x140fbfde0 (declaration types; members are read and written at byte offsets)
+struct HitData
+{
+    char pad0[0x40];
+    uint32_t hAggressor; // +0x40
+    uint32_t hTarget; // +0x44
+    uint32_t hSourceRef; // +0x48
+    char pad4C[0x4];
+    uint64_t spAttackData; // +0x50
+    char pad58[0x20];
+    uint64_t spVATSCommand; // +0x78
+    char pad80[0x48];
+    uint32_t EquipIndex; // +0xC8
+};
+
 
 uint8_t* BGSObjectInstance_operator_assign(uint8_t*, uint8_t*);
 uint8_t* DamageImpactData_operator_assign(uint8_t*, uint8_t*);
@@ -1360,15 +1374,16 @@ void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(uint8_t*);
 
 void HitData_Copy(uint8_t* self, uint8_t* arSource)
 {
+    HitData* pHitData2 = reinterpret_cast<HitData*>(arSource);
     fields::HitData* pHitData = reinterpret_cast<fields::HitData*>(arSource);
     uint64_t v0;
     uint64_t v1;
     DamageImpactData_operator_assign(self, arSource);
-    ((fields::HitData *)self)->hAggressor_iBits = *(uint32_t*)(arSource + 0x40);
-    ((fields::HitData *)self)->hTarget_iBits = *(uint32_t*)(arSource + 0x44);
-    ((fields::HitData *)self)->hSourceRef_iBits = *(uint32_t*)(arSource + 0x48);
+    ((fields::HitData *)self)->hAggressor_iBits = pHitData2->hAggressor;
+    ((fields::HitData *)self)->hTarget_iBits = pHitData2->hTarget;
+    ((fields::HitData *)self)->hSourceRef_iBits = pHitData2->hSourceRef;
     uint64_t t0 = ((uint64_t*)(self + 0x50))[0];
-    uint64_t t1 = *(uint64_t*)(arSource + 0x50);
+    uint64_t t1 = pHitData2->spAttackData;
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
@@ -1384,7 +1399,7 @@ void HitData_Copy(uint8_t* self, uint8_t* arSource)
     BGSObjectInstance_operator_assign((self + 0x58), (arSource + 0x58));
     *(uint64_t *)&((fields::HitData *)self)->pCriticalEffect = reinterpret_cast<uint64_t&>(pHitData->pCriticalEffect);
     *(uint64_t *)&((fields::HitData *)self)->pHitEffect = reinterpret_cast<uint64_t&>(pHitData->pHitEffect);
-    uint64_t t3 = *(uint64_t*)(arSource + 0x78);
+    uint64_t t3 = pHitData2->spVATSCommand;
     uint64_t t4 = ((uint64_t*)(self + 0x78))[0];
     if (t3 != t4) {
         if (t3 != (uint64_t)0) {
@@ -1412,7 +1427,7 @@ void HitData_Copy(uint8_t* self, uint8_t* arSource)
     *(uint32_t *)&((fields::HitData *)self)->fReflectedDamage = reinterpret_cast<uint32_t&>(pHitData->fReflectedDamage);
     *(uint32_t *)&((fields::HitData *)self)->fCriticalDamageMult = reinterpret_cast<uint32_t&>(pHitData->fCriticalDamageMult);
     ((fields::HitData *)self)->uiFlags = pHitData->uiFlags;
-    ((fields::HitData *)self)->EquipIndex_uiIndex = *(uint32_t*)(arSource + 0xc8);
+    ((fields::HitData *)self)->EquipIndex_uiIndex = pHitData2->EquipIndex;
     ((fields::HitData *)self)->uiMaterial = pHitData->uiMaterial;
     *(uint32_t *)&((fields::HitData *)self)->eDamageLimb = *(uint32_t*)(arSource + 0xd0);
 }

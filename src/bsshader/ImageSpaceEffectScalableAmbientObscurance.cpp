@@ -6,7 +6,7 @@
 #include "shared/BSShader.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTPrimitiveArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 
@@ -103,9 +103,6 @@ class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
     ImageSpaceShaderParam();
     void ResizeConstantGroup(int aiVSize, int aiPSize);
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 template<class T> struct NiTPrimitiveArray {

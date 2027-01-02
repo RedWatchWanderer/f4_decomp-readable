@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSMusicTrackFormWrapper in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FormFactoryBase.h"
 #include "ENUM_FORM_ID.h"
 
@@ -89,8 +89,6 @@ class TESForm
 public:
     TESForm();
     virtual ~TESForm();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     TESFileArray* SourceFiles;
     unsigned int iFormFlags;

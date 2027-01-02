@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include <new>
 #include <type_traits>
@@ -827,7 +828,7 @@ struct CombatBehaviorTreeNodeObject3
 {
     uint8_t pad0[0x28];
     int m28;
-    volatile int m2c;
+    volatile int Data2;
     void CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorAnimate(CombatBehaviorThread* apArg2);
     uint8_t m30;
 
@@ -858,7 +859,7 @@ void CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3_Enter_CombatBe
     if (sub)
     {
         unsigned char value4 = this->m30;
-        int value3 = this->m2c;
+        int data2 = this->Data2;
         int value5 = (&this->m28)[0];
         auto t4 = (uint64_t*)sub;
         sub->m10 = 0xff7fffff;
@@ -866,7 +867,7 @@ void CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3_Enter_CombatBe
 
         (t4)[0] = 0;
         ((uint64_t*)sub)[1] = 0;
-        sub->m1c = value3;
+        sub->m1c = data2;
         sub->m18 = value5;
         sub->m20 = value4;
     }
@@ -7730,7 +7731,7 @@ void CombatBehaviorDynamicSelector_ConditionalChildSelector_LoadGame(CombatBehav
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fInterval, 4, 4);
 	AITimer_LoadGame(&apThis->UpdateTimer, apLoadGameBuffer);
 	Type* pcurrentThread = CombatBehaviorController_pCurrentThread;
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x198, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(0x198);
 	unsigned __int64 v1 = r4;
 	if (r4)
 	{

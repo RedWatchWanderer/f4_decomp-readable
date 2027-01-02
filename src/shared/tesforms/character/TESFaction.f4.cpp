@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BGSLocalizedString.h"
 #include "shared/BGSNavmeshableObject.h"
@@ -118,7 +118,7 @@ TESFaction::TESFaction()
 
 inline void* AllocateFromHeap(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct EntryName {

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <string.h>
 #include <new>
@@ -554,7 +555,7 @@ struct NiRefObject
 struct Object2
 {
     uint8_t pad0[0x8];
-    NiRefObject* m8;
+    NiRefObject* Value;
     void* pNext;
 };
 
@@ -586,7 +587,7 @@ void BSTScatterTableBase_dtor_BSFaceGenModelMap(BSTScatterTableBase* apArg1)
                 if (pTable->pNext != zero)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFaceGenModelMap(pTable, (uint8_t*)pTable + 8);
-                    NiRefObject* value = pTable->m8;
+                    NiRefObject* value = pTable->Value;
                     pTable->pNext = zero;
                     if (value != nullptr)
                     {
@@ -863,7 +864,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap(BSTScatterTabl
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -906,7 +907,7 @@ void* BSFaceGenModelMap_Entry_scalar_deleting_dtor(Entry* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -919,7 +920,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_BSFaceGenModelMap(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFaceGenModelMap
 
@@ -962,7 +963,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(BSTScatterTableEntry
 
 void BSTScatterTableHeapAllocator_Deallocate_BSFaceGenModelMap(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 
 // @f4 0x140681890  bscore/BSTScatterTable.h:211
@@ -1202,9 +1203,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSFaceGenModelMap() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -1230,7 +1229,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSFaceGenModelMap() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFaceGenModelMap

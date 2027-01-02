@@ -379,6 +379,17 @@ Scaleform::GFx::DrawTextManager::TextParams::TextParams()
 
 // @f4 0x1422ea930  Scaleform/gfx/GFx_DrawText.cpp:368
 namespace ns_Scaleform_GFx_DrawTextImpl_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+struct DrawTextManagerImpl
+{
+    void* pRootNode; // +0x0
+};
+}
+}
+
 extern uint8_t Scaleform_GFx_DrawTextImpl_vftable[];
 extern uint8_t Scaleform_GFx_DrawText_vftable[];
 
@@ -410,7 +421,7 @@ DrawTextImpl::~DrawTextImpl()
     if (depth != 0xFFFFFFFFu) {
         void* context = pDrawTextCtxt;
         void* container = *reinterpret_cast<void**>(static_cast<uint8_t*>(context) + 0x18);
-        Scaleform_Render_TreeContainer_Remove(*reinterpret_cast<void**>(container), depth, 1u);
+        Scaleform_Render_TreeContainer_Remove(reinterpret_cast<Scaleform::GFx::DrawTextManagerImpl*>(container)->pRootNode, depth, 1u);
     }
     void* node = pTextNode;
     if (node) {
@@ -2577,7 +2588,7 @@ struct DrawTextManagerImpl
     uint32_t DefaultTextParams_FontStyle;
     uint32_t DefaultTextParams_FontSize;
     uint8_t unk4c[0x50 - 0x4c];
-    uint8_t unk50[0x58 - 0x50];
+    uint8_t DefaultTextParams_FontName[0x58 - 0x50];
     uint8_t DefaultTextParams_Underline;
     uint8_t DefaultTextParams_Multiline;
     uint8_t DefaultTextParams_WordWrap;
@@ -2600,7 +2611,7 @@ void DrawTextManager::SetDefaultTextParams(const TextParams* params)
     target->DefaultTextParams_VAlignment = params->VAlignment;
     target->DefaultTextParams_FontStyle = params->FontStyle;
     target->DefaultTextParams_FontSize = params->FontSize;
-    Scaleform_String_operator_assign_SF_String(target->unk50, &params->unk18);
+    Scaleform_String_operator_assign_SF_String(target->DefaultTextParams_FontName, &params->unk18);
     target->DefaultTextParams_Underline = params->Underline;
     target->DefaultTextParams_Multiline = params->Multiline;
     target->DefaultTextParams_WordWrap = params->WordWrap;

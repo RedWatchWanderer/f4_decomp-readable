@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -1485,7 +1486,6 @@ class CombatController
 {
 public:
     ~CombatController();
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class CombatManager

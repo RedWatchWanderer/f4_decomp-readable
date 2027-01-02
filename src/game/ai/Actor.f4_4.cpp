@@ -39,7 +39,7 @@
 #include "types/EquippedItemData.h"
 #include "types/MovementMessageUpdateRequestImmediate.h"
 #include "types/ActorMover.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d77690  game/ai/Actor.cpp:27814
 namespace ns_Actor_SetPosition {
@@ -1254,8 +1254,6 @@ public:
 
 class AIProcess {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     AIProcess();
     ~AIProcess();

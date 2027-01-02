@@ -8092,25 +8092,25 @@ void Scaleform_GFx_DisplayObjectBase_SetMatrix3D(DisplayObjectBase* self,uint32_
 {
   uint64_t renderNode;
 
-  IndirectTransformDataType* value1 = self->pIndXFormData;
-  if (value1 == 0) {
+  IndirectTransformDataType* indXFormData = self->pIndXFormData;
+  if (indXFormData == 0) {
     renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode((uint64_t)(self));
     Scaleform_Render_TreeNode_SetMatrix3D(renderNode, (uint64_t)(m));
     Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective((uint64_t)(self));
     return;
   }
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][0]) = *m;
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][1]) = m[1];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][2]) = m[2];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][3]) = m[3];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][0]) = m[4];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][1]) = m[5];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][2]) = m[6];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][3]) = m[7];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][0]) = m[8];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][1]) = m[9];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][2]) = m[10];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][3]) = m[0xb];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[0][0]) = *m;
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[0][1]) = m[1];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[0][2]) = m[2];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[0][3]) = m[3];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[1][0]) = m[4];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[1][1]) = m[5];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[1][2]) = m[6];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[1][3]) = m[7];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[2][0]) = m[8];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[2][1]) = m[9];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[2][2]) = m[10];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[2][3]) = m[0xb];
   self->pIndXFormData->IsOrig3D = true;
   renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode((uint64_t)(self));
   Scaleform_Render_ContextImpl_Entry_getWritableData(renderNode, (uint64_t)(1));
@@ -9664,7 +9664,7 @@ struct Object {
     float m00;
     float m01;
     float m02;
-    float m03;
+    float M_0_3;
     float m10;
     float m11;
     float m12;
@@ -9678,7 +9678,7 @@ struct Object {
 Object* Scaleform_Render_Matrix3x4_float_Translation(Object* matrix, float tX, float tY, float tZ)
 {
     memset(matrix, 0, 0x30);
-    matrix->m03 = tX;
+    matrix->M_0_3 = tX;
     matrix->m13 = tY;
     matrix->m23 = tZ;
     matrix->m00 = 1.0f;

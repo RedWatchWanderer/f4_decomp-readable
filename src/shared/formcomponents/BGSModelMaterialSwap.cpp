@@ -2,7 +2,7 @@
 #include <float.h>
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "TESForm.h"
@@ -44,6 +44,12 @@ BGSModelMaterialSwap* BGSModelMaterialSwap_ctor(BGSModelMaterialSwap* self)
 
 // @f4 0x140052c90  shared/formcomponents/BGSModelMaterialSwap.cpp:103
 namespace ns_BGSModelMaterialSwap_dtor {
+struct BGSModelMaterialSwap
+{
+    char pad0[0x30];
+    uint64_t pSwapForm; // +0x30
+};
+
 uint64_t TESModel_ClearDataComponent();
 uint64_t TESModel_dtor(uint64_t);
 class BGSMaterialSwap {
@@ -60,7 +66,7 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSModelMaterialSwap_vftable);
     TESModel_ClearDataComponent();
     if (TESDataHandler_bSaveLoad == 0) {
-        const uint64_t oldSwapForm = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t oldSwapForm = reinterpret_cast<BGSModelMaterialSwap*>(self)->pSwapForm;
         if (oldSwapForm != 0) {
             const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(oldSwapForm + 0x10);
             if ((static_cast<uint8_t>((formFlags >> 14)) & 1) != 0) {
@@ -832,7 +838,7 @@ void* BGSModelMaterialSwap::BGSModelMaterialSwap_scalar_deleting_dtor(unsigned i
 {
     BGSModelMaterialSwap_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

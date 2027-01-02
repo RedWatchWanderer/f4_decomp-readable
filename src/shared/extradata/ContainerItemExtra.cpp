@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "CHUNK_ID.h"
 #include "ENUM_FORM_ID.h"
 #include "types/ContainerItemExtra.h"
@@ -433,7 +434,7 @@ void* ExtraDataList_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     ExtraDataList_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -451,7 +452,7 @@ void ReleaseReferencedResourceStorage(ExtraDataList* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         ExtraDataList_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release_ContainerItemExtra

@@ -1,7 +1,7 @@
 // src: PC_PDB_2019 0x140e78610 (function name)
 // src: PDB 1.10.155 (class, base, member, method, parameter and enumeration names, layouts)
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "types/NiNode.h"
@@ -10,12 +10,6 @@
 #include "types/MiddleHighProcessData.h"
 
 // Private stand-ins until include/ has the types.
-
-// src: PDB 1.10.155 (the game's global new over the memory manager, and its parameter)
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 
 

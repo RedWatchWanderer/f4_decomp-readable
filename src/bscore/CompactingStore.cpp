@@ -7,6 +7,7 @@
 #include <Windows.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include "BSNonReentrantSpinLock.h"
 #include <stddef.h>
@@ -177,26 +178,26 @@ struct CompactingStore_StoreBlock {
 };
 
 struct CompactingStore_Accessor_operator_assign_HandleType_Struct {
-    CompactingStore_StoreBlock* unk00;
-    void* unk08;
+    CompactingStore_StoreBlock* pStoreBlock;
+    void* pAddress;
 };
 
 extern "C" CompactingStore_Accessor_operator_assign_HandleType_Struct* CompactingStore_Accessor_operator_assign_HandleType(CompactingStore_Accessor_operator_assign_HandleType_Struct* self, CompactingStore_Accessor_operator_assign_HandleType_Struct* aRhs)
 {
-    CompactingStore_StoreBlock* old = self->unk00;
-    if (old != aRhs->unk00) {
+    CompactingStore_StoreBlock* old = self->pStoreBlock;
+    if (old != aRhs->pStoreBlock) {
         if (old != nullptr) {
             _InterlockedDecrement(&old->uiAccessFlags);
         }
-        CompactingStore_StoreBlock* next = aRhs->unk00;
-        self->unk00 = next;
+        CompactingStore_StoreBlock* next = aRhs->pStoreBlock;
+        self->pStoreBlock = next;
         void* result;
         if (next != nullptr) {
             result = CompactingStore_Accessor_BeginStoreBlockAccess(next);
         } else {
             result = nullptr;
         }
-        self->unk08 = result;
+        self->pAddress = result;
     }
     return self;
 }
@@ -2677,11 +2678,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -2692,9 +2693,9 @@ void* BSTObjectArena_ctor_CompactingStore(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -2789,7 +2790,7 @@ extern "C" HandleType* CompactingStore_HandleType_scalar_deleting_dtor(HandleTyp
 {
     self->pStoreBlock = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2802,7 +2803,7 @@ extern uint8_t CompactingStore_MoveCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CompactingStore_MoveCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2821,7 +2822,7 @@ extern uint8_t CompactingStore_MoveCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CompactingStore_NoopMoveCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3082,24 +3083,24 @@ extern "C" void BSTObjectArena_RemoveHeadPage_CompactingStore(void* self);
 
 struct Cls {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pHead;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t* unk30;
-    uint32_t unk38;
+    uint64_t* pCurrHeadPos;
+    uint32_t Size;
 };
 
 extern "C" void BSTObjectArena_ClearFront_CompactingStore(Cls* self)
 {
-    *self->unk30 = 0;
-    uint64_t limit = self->unk08 + 0x100;
-    ++self->unk30;
-    if (self->unk30 >= reinterpret_cast<uint64_t*>(limit)) {
+    *self->pCurrHeadPos = 0;
+    uint64_t limit = self->pHead + 0x100;
+    ++self->pCurrHeadPos;
+    if (self->pCurrHeadPos >= reinterpret_cast<uint64_t*>(limit)) {
         BSTObjectArena_RemoveHeadPage_CompactingStore(self);
     }
-    --self->unk38;
+    --self->Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_CompactingStore
 

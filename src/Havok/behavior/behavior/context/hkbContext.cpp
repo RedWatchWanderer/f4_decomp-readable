@@ -879,7 +879,7 @@ struct Entry {
     void* unk08;
     void* unk10;
     void* unk18;
-    uint32_t unk20;
+    uint32_t m_characterId;
 };
 
 extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uint64_t* event, hkbCharacter* character)
@@ -900,7 +900,7 @@ extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uin
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 8) = r14;
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 0x10) = r15;
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 0x18) = character;
-        entry->unk20 = 0xffffffffU;
+        entry->m_characterId = 0xffffffffU;
     }
     ++self->m_queue_m_size;
     LeaveCriticalSection(self->m_criticalSection);

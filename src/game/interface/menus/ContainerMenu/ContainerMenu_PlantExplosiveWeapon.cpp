@@ -1,6 +1,6 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
@@ -35,9 +35,6 @@ class ExtraDataList {
 
 public:
   ExtraDataList() throw();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void SetOverrideName(const char *) throw();
   TBO_InstanceData *GetInstanceData() const throw();
 };

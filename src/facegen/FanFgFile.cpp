@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <xmemory>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stdint.h>
 #include <xutility>
@@ -130,7 +131,7 @@ unsigned char* AllocateCharArray(unsigned __int64 _Count)
         void* pObject = 0;
         if (_Count <= static_cast<unsigned __int64>(-1))
         {
-            pObject = MemoryManager::Instance().Allocate(_Count, 0, false);
+            pObject = operator new(_Count);
         }
 
         if (pObject)
@@ -153,7 +154,7 @@ void* std_Allocate_short(uint64_t _Count)
     void* result = 0;
     if (_Count != 0 && _Count <= 0x7fffffffffffffffULL)
     {
-        result = MemoryManager::Instance().Allocate(_Count * 2, 0, false);
+        result = operator new(_Count * 2);
     }
     if (result == 0 && _Count != 0)
         std::_Xbad_alloc();
@@ -170,7 +171,7 @@ namespace ns_std_Allocate_FanFgResidualS {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 FanFgResidualS* std_Allocate_FanFgResidualS(size_t _Count)
@@ -206,9 +207,6 @@ uint16_t* std_Move_short_short_Scalar_ptr_iterator_tag(uint16_t* sourceBegin, ui
 namespace ns_std_Move_FanFgResidualS_FanFgResidualS {
 #define _HAS_EXCEPTIONS 0
 
-// The engine routes global new/delete to its MemoryManager in this unit.
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-inline void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
 // A dense matrix over a vector of values.  src: PC_PDB_2019 (class name).  Reasoned members.
 template <class T>
@@ -641,7 +639,7 @@ void std_vector_short_std_allocator_short_dtor(std_vector_short* buffer)
 {
     void* block = buffer->_Myfirst;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
         buffer->_Myfirst = 0;
         buffer->_Mylast = 0;
         buffer->_Myend = 0;
@@ -939,7 +937,7 @@ void std_vector_short_std_allocator_short_Tidy(Object* apThis)
 	unsigned __int64 oldMyfirst = apThis->_Myfirst;
 	if (oldMyfirst)
 	{
-	MemoryManager::Instance().Deallocate((void*)oldMyfirst, false);
+	operator delete((void*)oldMyfirst);
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;
@@ -993,7 +991,7 @@ unsigned char* MemoryManager::std_Wrap_alloc_std_allocator_unsigned_char_allocat
 {
     unsigned char* block = nullptr;
     if (_Count != 0 && _Count <= (unsigned __int64)-1) {
-        block = static_cast<unsigned char*>(::MemoryManager::Instance().Allocate(_Count, 0, false));
+        block = static_cast<unsigned char*>(operator new(_Count));
     }
     if (_Count != 0 && block == nullptr)
         std::_Xbad_alloc();
@@ -1015,7 +1013,7 @@ void* AllocateWordRun(void* /*manager, unused*/, size_t _Count)
     void* block = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x7fffffffffffffffull) {
-            block = MemoryManager::Instance().Allocate(_Count * 2, 0, false);
+            block = operator new(_Count * 2);
         }
         if (block == nullptr)
             std::_Xbad_alloc();
@@ -1033,7 +1031,7 @@ namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_allocate {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -1081,7 +1079,7 @@ unsigned char* allocator<unsigned char>::allocate(unsigned __int64 _Count)
         if (_Count > (unsigned __int64)-1) {
             goto bad_alloc;
         }
-        block = static_cast<unsigned char*>(MemoryManager::Instance().Allocate(_Count, 0, false));
+        block = static_cast<unsigned char*>(operator new(_Count));
         if (block == 0) {
             goto bad_alloc;
         }
@@ -1151,7 +1149,7 @@ void* std_allocator_FanFgResidualS_allocate(void* unused, size_t _Count)
         if (_Count > (size_t)-1 / sizeof(Element))
             goto fail;
 
-        block = MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
+        block = operator new(_Count * sizeof(Element));
         if (block == NULL)
             goto fail;
     }
@@ -1248,7 +1246,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 
 void std_Wrap_alloc_std_allocator_short_deallocate(void*, void* block, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x142933e00  VC/xmemory0:585
@@ -1261,7 +1259,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 
 void std_allocator_short_deallocate(void*, void* block, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x142933fa0  VC/vector:1381

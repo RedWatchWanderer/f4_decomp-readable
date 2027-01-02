@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "NiRefObject.h"
@@ -656,7 +657,7 @@ void* NiParticleMeshesData_scalar_deleting_dtor(NiParticleMeshesData* object, ui
     NiParticlesData_dtor(object);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

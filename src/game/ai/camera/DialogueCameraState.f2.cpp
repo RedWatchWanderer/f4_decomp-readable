@@ -87,7 +87,7 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
                     v1056 = false;
                     *bPlayerInputThisFrame = (unsigned char)1;
                     PlayerCharacter_StopDialogueCamera((void*)(player), v1055, v1056);
-                    *(unsigned char*)((char*)(self) + 302) = (unsigned char)0;
+                    reinterpret_cast<fields::DialogueCameraState*>(self)->bTogglePOVPressRegistered = (unsigned char)0;
                     return;
                 }
             }

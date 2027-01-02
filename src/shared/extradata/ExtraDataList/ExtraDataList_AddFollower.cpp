@@ -7,7 +7,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "types/BaseExtraList.h"
@@ -24,12 +24,6 @@ inline void* BSTArrayHeapAllocator::QBuffer()
 inline uint32_t BSTArrayHeapAllocator::QAllocSize() const
 {
     return capacity;
-}
-
-// src: PDB 1.10.155 (the game's global new over the memory manager, and its parameter)
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 // src: PDB 1.10.155 (the memory context this function uses, with its literal value)

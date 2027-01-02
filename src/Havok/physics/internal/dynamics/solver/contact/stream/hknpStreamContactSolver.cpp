@@ -11141,7 +11141,7 @@ struct hknpStreamContactJacobian
 struct NormalJacobian
 {
     hkVector4f m_a;
-    hkVector4f m_b;
+    hkVector4f m_angVelB;
 };
 
 struct VelocityAccumulator
@@ -11192,12 +11192,12 @@ void StreamContactSolver_solveNormals_0_1_1_0_1(hknpCsUint8Reader& reader, const
         hkVector4f dotAngA;
         dotAngA.setMul(accum.m_angVelA, aj->m_a);
         hkVector4f dotAngB;
-        dotAngB.setMul(accum.m_angVelB, aj->m_b);
+        dotAngB.setMul(accum.m_angVelB, aj->m_angVelB);
         hkVector4f sum;
         sum.setAdd(dotAngA, dotAngB);
         sum.add(dotLin);
         hkSimdFloat32 dv;
-        dv.setSub(aj->m_b.getComponent<3>(), sum.horizontalAdd<3>());
+        dv.setSub(aj->m_angVelB.getComponent<3>(), sum.horizontalAdd<3>());
         converge.maxDv.setMax(converge.maxDv, dv);
 
         float* pi = &state->firstNormalImpulse;
@@ -11237,7 +11237,7 @@ void StreamContactSolver_solveNormals_0_1_1_0_1(hknpCsUint8Reader& reader, const
             accum.m_angVelA.add(angImpA);
 
             hkVector4f angImpB;
-            angImpB.setMul(aj->m_b, impB);
+            angImpB.setMul(aj->m_angVelB, impB);
             accum.m_angVelB.add(angImpB);
 
             accum.m_iterSumImpulses.add(deltaImpulse);

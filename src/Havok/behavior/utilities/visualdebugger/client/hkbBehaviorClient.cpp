@@ -1411,7 +1411,7 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
   uint64_t *value3;
   int64_t *listeners_m_data;
   uint64_t value6;
-  int64_t value7;
+  int64_t i;
   int64_t value8;
   uint64_t *value9;
   int index;
@@ -1435,7 +1435,7 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
       *(int *)(value5 + 0x1c) = reqBytes / 8;
     }
     value2 = pHkbCharacterSkinInfo->m_deformableSkins_m_size;
-    value7 = (int64_t)value2;
+    i = (int64_t)value2;
     value3 = *(uint64_t **)(value5 + 0x10);
     *(int *)(value5 + 0x18) = value2;
     value8 = pHkbCharacterSkinInfo->m_deformableSkins_m_data;
@@ -1443,9 +1443,9 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
       value9 = value3;
       do {
         *value9 = *(uint64_t *)((value8 - (int64_t)value3) + (int64_t)value9);
-        --value7;
+        --i;
         ++value9;
-      } while (value7 != 0);
+      } while (i != 0);
     }
     value1 = *(uint32_t *)(value5 + 0x2c);
     if ((int)(value1 & 0x3fffffff) < pHkbCharacterSkinInfo->m_rigidSkins_m_size) {

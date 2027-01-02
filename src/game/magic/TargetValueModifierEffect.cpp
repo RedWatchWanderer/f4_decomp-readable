@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stddef.h>
 #include "Setting.h"
@@ -425,6 +425,14 @@ bool CheckedThing_Check(ActiveEffectFactory_CheckTargetArgs* arArgs)
 
 // @f4 0x140c88290  game/magic/TargetValueModifierEffect.cpp:247
 namespace ns_BanishEffect_Start {
+struct BanishEffect
+{
+    char pad0[0x58];
+    void* pTarget; // +0x58
+    char pad60[0x20];
+    uint32_t fMagnitude; // +0x80
+};
+
 class BanishEffect;
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void* Actor_CheckSummonedActor(void* self, uint8_t flag);
@@ -433,7 +441,7 @@ extern "C" void TargetValueModifierEffect_Start(void* self);
 extern "C" void BanishEffect_Start(BanishEffect* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* obj = *reinterpret_cast<void**>(p + 0x58);
+    void* obj = reinterpret_cast<BanishEffect*>(p)->pTarget;
     void* ptargetActor;
     if (obj != nullptr) {
         ptargetActor = MagicTarget_GetTargetAsActor(obj);
@@ -442,7 +450,7 @@ extern "C" void BanishEffect_Start(BanishEffect* self)
     }
     void* found = Actor_CheckSummonedActor(ptargetActor, 1);
     if (found != nullptr) {
-        *reinterpret_cast<uint32_t*>(p + 0x80) = 0;
+        reinterpret_cast<BanishEffect*>(p)->fMagnitude = 0;
         return;
     }
     TargetValueModifierEffect_Start(self);
@@ -1306,7 +1314,7 @@ void* ScalarDeletingDestructor(BanishEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1324,7 +1332,7 @@ void* ScalarDeletingDestructor(CalmEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1342,7 +1350,7 @@ void* ScalarDeletingDestructor(DemoralizeEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1360,7 +1368,7 @@ void* ScalarDeletingDestructor(FrenzyEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1378,7 +1386,7 @@ void* ScalarDeletingDestructor(RallyEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1396,7 +1404,7 @@ void* ScalarDeletingDestructor(TargetValueModifierEffect* object, unsigned int f
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1414,7 +1422,7 @@ void* ScalarDeletingDestructor(TurnUndeadEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

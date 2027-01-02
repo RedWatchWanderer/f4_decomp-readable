@@ -23,6 +23,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -114,12 +115,12 @@ extern "C" int BSShaderUtil_KillSDM()
     void* rbx = BSShaderUtil_pConvertedTextureName;
     if (rbx != nullptr) {
         BSFixedString_dtor(rbx);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete(rbx);
     }
     rbx = BSShaderUtil_pBGConvertedTextureName;
     if (rbx != nullptr) {
         BSFixedString_dtor(rbx);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete(rbx);
     }
     BSShaderUtil_pBGConvertedTextureName = nullptr;
     BSShaderUtil_pConvertedTextureName = nullptr;
@@ -1154,9 +1155,9 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     const int vertexCount = 3 * faceCount;
     const float latitudeStep = 0.174532935f;
     const float longitudeStep = 0.34906587f;
-    unsigned short* ptrilist = static_cast<unsigned short*>(MemoryManager::Instance().Allocate(1782 * sizeof(unsigned short), 0, false));
-    NiPoint3* pVertex = new (MemoryManager::Instance().Allocate(vertexCapacity * sizeof(NiPoint3), 0, false)) NiPoint3[vertexCapacity];
-    NiColorA* pColor = new (MemoryManager::Instance().Allocate(vertexCapacity * sizeof(NiColorA), 0, false)) NiColorA[vertexCapacity];
+    unsigned short* ptrilist = static_cast<unsigned short*>(operator new[](1782 * sizeof(unsigned short)));
+    NiPoint3* pVertex = new (operator new[](vertexCapacity * sizeof(NiPoint3))) NiPoint3[vertexCapacity];
+    NiColorA* pColor = new (operator new[](vertexCapacity * sizeof(NiColorA))) NiColorA[vertexCapacity];
 
     float ringX = cosf_2(latitudeStep);
     float r1 = sinf_2(latitudeStep);
@@ -1246,10 +1247,10 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     }
     for (int i = 0; i < vertexCount; ++i) ptrilist[i] = static_cast<unsigned short>(i);
     BSTriShape* ptrishape = BSGraphics_Utility_CreateTriShape(faceCount, ptrilist, vertexCount, pVertex, 0, 0, 0, 0, 0, pColor, 0, 0, 0, 0, 0, false);
-    MemoryManager::Instance().Deallocate(pVertex, false);
-    MemoryManager::Instance().Deallocate(pColor, false);
-    MemoryManager::Instance().Deallocate(ptrilist, false);
-    NiAlphaProperty* alpha = static_cast<NiAlphaProperty*>(MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false));
+    operator delete[](pVertex);
+    operator delete[](pColor);
+    operator delete[](ptrilist);
+    NiAlphaProperty* alpha = static_cast<NiAlphaProperty*>(operator new(sizeof(NiAlphaProperty)));
     if (alpha) {
         NiObjectNET_ctor(alpha);
         alpha->methods = &NiAlphaProperty_vftable;
@@ -1262,7 +1263,7 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     alpha->flags.flags = (alpha->flags.flags & ~0x1e) | 12;
     alpha->flags.flags = (alpha->flags.flags & ~0x1e0) | 0xe0;
     ptrishape->methods->AttachProperty(ptrishape, alpha);
-    void* storage = MemoryManager::Instance().Allocate(0x88, 0, false);
+    void* storage = operator new(0x88);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
     BSShaderProperty_SetFlag(property, 31, true);
@@ -1353,7 +1354,7 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     };
     NiColorA pcolors[] = {akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor, akBoxColor};
     BSTriShape* ptrishape = BSGraphics_Utility_CreateTriShape(12, ptrilist, 8, pverts, 0, 0, 0, 0, 0, pcolors, 0, 0, 0, 0, 0, false);
-    NiAlphaProperty* palph = static_cast<NiAlphaProperty*>(MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false));
+    NiAlphaProperty* palph = static_cast<NiAlphaProperty*>(operator new(sizeof(NiAlphaProperty)));
     if (palph) {
         NiObjectNET_ctor(palph);
         palph->methods = &NiAlphaProperty_vftable;
@@ -1366,7 +1367,7 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
     palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
     ptrishape->methods->AttachProperty(ptrishape, palph);
-    void* storage = MemoryManager::Instance().Allocate(0x88, 0, false);
+    void* storage = operator new(0x88);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     BSShaderProperty_SetFlag(property, 3, true);
     BSShaderProperty_SetFlag(property, 31, true);
@@ -1454,7 +1455,7 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
   BSTriShape *ptrishape = BSGraphics_Utility_CreateTriShape(12, ktriconn, 8, kpoints, 0, 0, 0, 0, 0, 0,
                                    0, 0, 0, 0, 0, false);
   NiAlphaProperty *palph = static_cast<NiAlphaProperty *>(
-      MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false));
+      operator new(sizeof(NiAlphaProperty)));
   if (palph) {
     NiObjectNET_ctor(palph);
     palph->methods = &NiAlphaProperty_vftable;
@@ -1467,7 +1468,7 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
   palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
   palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
   ptrishape->methods->AttachProperty(ptrishape, palph);
-  void *storage = MemoryManager::Instance().Allocate(0x88, 0, false);
+  void *storage = operator new(0x88);
   BSEffectShaderProperty *property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
   BSShaderProperty_SetFlag(property, 3, true);
   BSShaderProperty_SetFlag(property, 31, true);
@@ -2341,6 +2342,12 @@ void BSShaderUtil_UndoTintGeometry(BSGeometry* apGeom, void* unused)
 
 // @f4 0x142822640  bsshader/BSShaderUtil.cpp:4099
 namespace ns_BSShaderUtil_PrepareObjectWithNoLightingRecurse {
+struct BSGeometry
+{
+    char pad0[0x138];
+    __int64 spProperties_1; // +0x138
+};
+
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 void BSGeometry_AttachProperty_NiShadeProperty(__int64, __int64);
@@ -2360,7 +2367,7 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 apObject)
     __int64 ptr = (__int64)((NiAVObject *)apObject)->IsGeometry();
     __int64 value = ptr;
     if (ptr != 0) {
-        if (*(__int64*)(ptr + 0x138) == 0) {
+        if (reinterpret_cast<BSGeometry*>(ptr)->spProperties_1 == 0) {
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
             }
@@ -2379,13 +2386,13 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 apObject)
     if (ptr2 != 0) {
         if (*(int*)(ptr2 + 0xbc) != 0) {
             index = 0;
-            if ((unsigned short)index < *(unsigned short*)(ptr2 + 0x132)) {
+            if ((unsigned short)index < reinterpret_cast<NiNode*>(ptr2)->m_kChildren.m_usSize) {
                 do {
                     value4 = *(__int64*)((char*)*(__int64*)(ptr2 + 0x128) + (__int64)index * 8);
                     if (value4 != 0) {
                         BSShaderUtil_PrepareObjectWithNoLightingRecurse(value4);
                     }
-                    value5 = *(unsigned short*)(ptr2 + 0x132);
+                    value5 = reinterpret_cast<NiNode*>(ptr2)->m_kChildren.m_usSize;
                     ++index;
                 } while (index < value5);
             }
@@ -4606,11 +4613,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -4621,9 +4628,9 @@ void* BSTObjectArena_ctor_BSShaderUtil(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -4641,7 +4648,7 @@ void BSStaticArray_unsigned_int_dtor(layout::BSStaticArray_unsigned_int* apArg1)
     void* obj = apArg1->pElements;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pElements = nullptr;
     }
 }
@@ -4744,7 +4751,7 @@ void BSCombinedTriShape_TextureArrayDescription_dtor(TextureArrayDescription* ap
     void* obj = apArg1->TexIndicesA.pElements;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->TexIndicesA.pElements = nullptr;
     }
 }
@@ -5196,7 +5203,7 @@ void* BSShaderUtil_SetTexturesCanDegrade_functor_scalar_deleting_dtor(functor* s
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }

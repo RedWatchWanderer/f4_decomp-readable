@@ -10,7 +10,7 @@
 #include "NiRefObject.h"
 #include <stddef.h>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -517,7 +517,7 @@ void CombatFlagsT_int_SaveGame(void* value, BGSSaveFormBuffer* buffer);  // save
 struct CombatInventoryItem {
     void* vtable;
     void* unk08;
-    uint8_t unk10[0x10];  // 10
+    uint8_t Item[0x10];  // 10
     float fScore;          // 20
     uint32_t Flags;       // 24
     uint8_t unk28[8];     // 28
@@ -530,7 +530,7 @@ void CombatObjectT_SaveGame_CombatFormObject(CombatInventoryItem* item, BGSSaveF
 void CombatInventoryItem_SaveGame(CombatInventoryItem* item, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatFormObject(item, apSaveGameBuffer);
-    BGSObjectInstance_SaveGame_BGSSaveFormBuffer(item->unk10, apSaveGameBuffer);
+    BGSObjectInstance_SaveGame_BGSSaveFormBuffer(item->Item, apSaveGameBuffer);
     InventoryItemWrite(apSaveGameBuffer, item->fScore);
     CombatInventoryItemSlot_SaveGame(item->unk28, apSaveGameBuffer);
     CombatFlagsT_int_SaveGame(&item->Flags, apSaveGameBuffer);
@@ -720,10 +720,10 @@ class TESForm;
 struct CombatInventoryItemComposite {
     void* vtable;
     void* unk08;
-    uint8_t unk10[0x10];  // 10
+    uint8_t Item[0x10];  // 10
     float fScore;          // 20
     uint32_t Flags;       // 24
-    uint8_t unk28[0x10];  // 28
+    uint8_t Slot[0x10];  // 28
     void* pSecondaryItem;          // 38 (a form)
 };
 
@@ -734,9 +734,9 @@ void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemComposite* item,
 void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(item, apLoadGameBuffer);
-    BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, apLoadGameBuffer);
+    BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->Item, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &item->fScore, 4, 4);
-    CombatInventoryItemSlot_LoadGame(item->unk28, apLoadGameBuffer);
+    CombatInventoryItemSlot_LoadGame(item->Slot, apLoadGameBuffer);
     CombatFlagsT_int_LoadGame(&item->Flags, apLoadGameBuffer);
     uint32_t formID = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
@@ -1742,7 +1742,7 @@ void CombatInventoryItem_ctor(Result1*, CombatInventoryItemRanged*);
 
 Result1* CombatInventoryItemRanged_Clone(CombatInventoryItemRanged* apThis)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x50, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x50));
 	if (r1)
 	{
 	CombatInventoryItem_ctor(r1, apThis);
@@ -1907,7 +1907,7 @@ class TESForm;
 struct CombatInventoryItemRanged {
     char pad000[0x38];
     TESForm* pSecondaryItem;      // +0x38
-    char field40[8];    // +0x40
+    char Range[8];    // +0x40
     float fOptimalRange;      // +0x48
 };
 
@@ -1916,7 +1916,7 @@ void CombatInventoryItemRanged_SaveGame(CombatInventoryItemRanged* self, BGSSave
 {
     CombatInventoryItem_SaveGame(self);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->pSecondaryItem, 0);
-    CombatRange_SaveGame(&self->field40, apSaveGameBuffer);
+    CombatRange_SaveGame(&self->Range, apSaveGameBuffer);
 
     float value = self->fOptimalRange;
     uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
@@ -2091,7 +2091,7 @@ void CombatInventoryItem_ctor(Result1*, CombatInventoryItemThrown*);
 
 Result1* CombatInventoryItemThrown_Clone(CombatInventoryItemThrown* apThis)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x50, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x50));
 	if (r1)
 	{
 	CombatInventoryItem_ctor(r1, apThis);
@@ -2190,7 +2190,7 @@ void CombatInventoryItem_ctor(Result1*, CombatInventoryItemGrenade*);
 
 Result1* CombatInventoryItemGrenade_Clone(CombatInventoryItemGrenade* apThis)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x50, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x50));
 	if (r1)
 	{
 	CombatInventoryItem_ctor(r1, apThis);
@@ -2789,7 +2789,7 @@ struct CombatInventoryItemOneHandedBlock
     void* m0;
     int m_uiRefCount;
     uint8_t padc[0x4];
-    unsigned char m10;
+    unsigned char Item;
     uint8_t pad11[0xf];
     float fScore;
     int Flags;
@@ -2827,7 +2827,7 @@ void* CombatInventoryItemOneHandedBlock_ctor_TESForm(CombatInventoryItemOneHande
     apArg1->m_uiRefCount = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor(&apArg1->m10, &tmp);
+    BGSObjectInstance_ctor(&apArg1->Item, &tmp);
     TBO_InstanceData* refCount = tmp.spInstanceData;
     apArg1->fScore = afScore;
     apArg1->Flags = 0;
@@ -2878,7 +2878,7 @@ void CombatInventoryItem_ctor(CombatInventoryItemOneHandedBlock* item, const voi
 
 CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const CombatInventoryItemOneHandedBlock* source)
 {
-    CombatInventoryItemOneHandedBlock* item = (CombatInventoryItemOneHandedBlock*)MemoryManager::Instance().Allocate(0x40, 0, false);
+    CombatInventoryItemOneHandedBlock* item = (CombatInventoryItemOneHandedBlock*)operator new(0x40);
     if (item)
     {
         CombatInventoryItem_ctor(item, source);
@@ -3093,7 +3093,7 @@ struct CombatInventoryItemTorch // src: PDB 1.10.155
 CombatInventoryItemTorch *CombatInventoryItemTorch::Clone()
 {
     CombatInventoryItemTorch *result =
-        (CombatInventoryItemTorch *)MemoryManager::Instance().Allocate(0x40, 0, false);
+        (CombatInventoryItemTorch *)operator new(0x40);
     if (result != nullptr)
     {
         CombatInventoryItem_ctor(result, this);
@@ -3325,10 +3325,10 @@ void CombatFlagsT_int_LoadGame(void* value, BGSLoadFormBuffer* buffer);         
 struct CombatInventoryItemTorch {
     void* vtable;
     void* unk08;
-    uint8_t unk10[0x10];  // 10
+    uint8_t Item[0x10];  // 10
     float fScore;          // 20
     uint32_t Flags;       // 24
-    uint8_t unk28[0x10];  // 28
+    uint8_t Slot[0x10];  // 28
     float fMaxRange;          // 38
 };
 
@@ -3339,9 +3339,9 @@ void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemTorch* item, BGS
 void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(item, apLoadGameBuffer);
-    BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, apLoadGameBuffer);
+    BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->Item, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &item->fScore, 4, 4);
-    CombatInventoryItemSlot_LoadGame(item->unk28, apLoadGameBuffer);
+    CombatInventoryItemSlot_LoadGame(item->Slot, apLoadGameBuffer);
     CombatFlagsT_int_LoadGame(&item->Flags, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &item->fMaxRange, 4, 4);
 }
@@ -6973,7 +6973,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemGrena
 {
     object->AutoRegisterCombatObject<CombatInventoryItemGrenade>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7038,7 +7038,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMelee
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMelee>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7103,7 +7103,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemOneHa
 {
     object->AutoRegisterCombatObject<CombatInventoryItemOneHandedBlock>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7168,7 +7168,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemRange
 {
     object->AutoRegisterCombatObject<CombatInventoryItemRanged>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7233,7 +7233,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemShiel
 {
     object->AutoRegisterCombatObject<CombatInventoryItemShield>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7298,7 +7298,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemThrow
 {
     object->AutoRegisterCombatObject<CombatInventoryItemThrown>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7363,7 +7363,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemTorch
 {
     object->AutoRegisterCombatObject<CombatInventoryItemTorch>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7419,7 +7419,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemGrenade, B
 {
     object->AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7475,7 +7475,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMelee, BST
 {
     object->AutoRegisterCreator<CombatInventoryItemMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7531,7 +7531,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemOneHandedB
 {
     object->AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7587,7 +7587,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemRanged, BS
 {
     object->AutoRegisterCreator<CombatInventoryItemRanged, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7643,7 +7643,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemShield, BS
 {
     object->AutoRegisterCreator<CombatInventoryItemShield, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7699,7 +7699,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemThrown, BS
 {
     object->AutoRegisterCreator<CombatInventoryItemThrown, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7755,7 +7755,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemTorch, BST
 {
     object->AutoRegisterCreator<CombatInventoryItemTorch, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7802,7 +7802,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7849,7 +7849,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7896,7 +7896,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7943,7 +7943,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7990,7 +7990,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8037,7 +8037,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8084,7 +8084,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8120,7 +8120,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemGrenade, Com
 {
     object->BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8156,7 +8156,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMelee, Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8192,7 +8192,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemOneHandedBlo
 {
     object->BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8228,7 +8228,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemRanged, Comb
 {
     object->BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8264,7 +8264,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemShield, Comb
 {
     object->BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8300,7 +8300,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemThrown, Comb
 {
     object->BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8336,7 +8336,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemTorch, Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8362,7 +8362,7 @@ void* ScalarDeletingDestructor(CombatObjectT<CombatFormObject, CombatObjectSaveL
 {
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8380,7 +8380,7 @@ void* ScalarDeletingDestructor(CombatFormObject* object, unsigned int flags)
 {
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8417,7 +8417,7 @@ CombatInventoryItem* CombatInventoryItem_scalar_deleting_dtor(CombatInventoryIte
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8442,7 +8442,7 @@ void* CombatInventoryItemComposite_scalar_deleting_dtor(FunctorObject* object, u
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8467,7 +8467,7 @@ void* CombatInventoryItemGrenade_scalar_deleting_dtor(FunctorObject* object, uns
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8499,7 +8499,7 @@ CombatInventoryItemMagic* CombatInventoryItemMagic_scalar_deleting_dtor(CombatIn
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(item, false);
+        operator delete(item);
     }
     return item;
 }
@@ -8523,7 +8523,7 @@ void* CombatInventoryItemMelee_scalar_deleting_dtor(FunctorObject* object, unsig
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8548,7 +8548,7 @@ void* CombatInventoryItemOneHandedBlock_scalar_deleting_dtor(FunctorObject* obje
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8573,7 +8573,7 @@ void* CombatInventoryItemRanged_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8598,7 +8598,7 @@ void* CombatInventoryItemShield_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8623,7 +8623,7 @@ void* CombatInventoryItemThrown_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8652,7 +8652,7 @@ void* CombatInventoryItemTorch_scalar_deleting_dtor(FunctorObject* object, unsig
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8672,7 +8672,7 @@ CombatObjectBase* CombatInventoryItemGrenade_ctor_2(void* memory);  // CombatInv
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* memory = operator new(0x50);
     if (memory) {
         return CombatInventoryItemGrenade_ctor_2(memory);
     }
@@ -8694,7 +8694,7 @@ CombatObjectBase* CombatInventoryItemMelee_ctor_2(void* memory);  // CombatInven
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* memory = operator new(0x40);
     if (memory) {
         return CombatInventoryItemMelee_ctor_2(memory);
     }
@@ -8716,7 +8716,7 @@ CombatObjectBase* CombatInventoryItemOneHandedBlock_ctor_2(void* memory);  // Co
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* memory = operator new(0x40);
     if (memory) {
         return CombatInventoryItemOneHandedBlock_ctor_2(memory);
     }
@@ -8738,7 +8738,7 @@ CombatObjectBase* CombatInventoryItemRanged_ctor_2(void* memory);  // CombatInve
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* memory = operator new(0x50);
     if (memory) {
         return CombatInventoryItemRanged_ctor_2(memory);
     }
@@ -8760,7 +8760,7 @@ CombatObjectBase* CombatInventoryItemShield_ctor_2(void* memory);  // CombatInve
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* memory = operator new(0x40);
     if (memory) {
         return CombatInventoryItemShield_ctor_2(memory);
     }
@@ -8782,7 +8782,7 @@ CombatObjectBase* CombatInventoryItemThrown_ctor_2(void* memory);  // CombatInve
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* memory = operator new(0x50);
     if (memory) {
         return CombatInventoryItemThrown_ctor_2(memory);
     }
@@ -8804,7 +8804,7 @@ CombatObjectBase* CombatInventoryItemTorch_ctor_2(void* memory);  // CombatInven
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* memory = operator new(0x40);
     if (memory) {
         return CombatInventoryItemTorch_ctor_2(memory);
     }

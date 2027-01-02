@@ -43,6 +43,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "types/BGSProcessParams.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406c1a50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureAcquire_lambda_3917b636_operator_call {
@@ -1051,7 +1052,7 @@ struct BGSProcedureAcquireExecState {
     uint32_t hAcquireRef;
     uint8_t unk10[0x10];
     BGSProcedureActivateExecState* pActivateExecState;
-    uint8_t unk28[0x18];
+    uint8_t TargetWrapper[0x18];
     PackageTarget* TargetWrapper_Pointer;
 };
 
@@ -1063,7 +1064,7 @@ extern "C" void BGSProcedureAcquireExecState_InitLoadGame(BGSProcedureAcquireExe
     PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, &value);
     void* p = self->pActivateExecState;
     if (p != nullptr) {
-        BGSProcedureActivateExecState_SetExternalTarget(p, &self->unk28);
+        BGSProcedureActivateExecState_SetExternalTarget(p, &self->TargetWrapper);
     }
 }
 }   // namespace ns_BGSProcedureAcquireExecState_InitLoadGame
@@ -1607,7 +1608,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureAcquire_ScalarDeletingD
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1624,7 +1625,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureAcquire(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1640,7 +1641,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureAcquireParamTypes(void* a
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1657,7 +1658,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureAcquireExecState(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1681,7 +1682,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureAcquire_ScalarDeletingDes
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1704,7 +1705,7 @@ void* BGSProcedureAcquire::BGSProcedureAcquire_scalar_deleting_dtor(unsigned int
 {
 	this->BGSProcedureAcquire::~BGSProcedureAcquire();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1720,7 +1721,7 @@ void BGSPackageDataPointerTemplate_dtor_IAITarget(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BGSProcedureAcquireExecState_scalar_deleting_dtor(void** self, uint32_t flags) {

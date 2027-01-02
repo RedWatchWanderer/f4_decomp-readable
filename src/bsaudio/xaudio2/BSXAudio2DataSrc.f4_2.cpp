@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <string.h>
@@ -135,10 +135,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 
-static __forceinline void MemFree(void* apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
-}
-
 namespace BSResource {
 class Stream {
 public:
@@ -254,7 +250,7 @@ BSXAudio2DataSrc::~BSXAudio2DataSrc()
     if (pSharedCount)
         _InterlockedDecrement(pSharedCount);
     else
-        MemFree(AsyncBuffer.pPacketBuffer ? AsyncBuffer.pPacketBuffer : LeadBuff.pbBuffer);
-    MemFree(pDPDSArray);
+        operator delete[](AsyncBuffer.pPacketBuffer ? AsyncBuffer.pPacketBuffer : LeadBuff.pbBuffer);
+    operator delete[](pDPDSArray);
 }
 }   // namespace ns_BSXAudio2DataSrc_dtor

@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include "shared/DispatchObject.h"
 #include "types/BSAwardsSystemUtility.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292d1e0  bssystemutilities/BSAwardsSystemUtility.cpp:22
 namespace ns_BSAwardsSystemUtility_dtor {
@@ -97,7 +97,7 @@ void* BSAwardsSystemUtility::BSAwardsSystemUtility_scalar_deleting_dtor(unsigned
 {
 	this->BSAwardsSystemUtility::~BSAwardsSystemUtility();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -4,7 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1425622d0  bspathfinding/BSPathingRestrictions.cpp:38
 
@@ -114,7 +114,7 @@ void BSPathingRestrictions::Read(BSPathingStreamRead& arStream)
     uint32_t icount = 0;
     arStream.DoRead(icount);
     if (icount) {
-        avoidNodes = new (MemoryManager::Instance().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false)) BSPathingAvoidNodeArray();
+        avoidNodes = new (operator new(sizeof(BSPathingAvoidNodeArray))) BSPathingAvoidNodeArray();
         avoidNodes->SetSize(icount);
         for (uint32_t i = 0; i < icount; ++i) {
             static_cast<BSPathingAvoidNode*>(avoidNodes->data)[i].Read(arStream);

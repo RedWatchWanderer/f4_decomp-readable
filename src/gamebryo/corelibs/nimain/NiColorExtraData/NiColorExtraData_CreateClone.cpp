@@ -9,7 +9,7 @@
 #include "types/NiNode.h"
 #include "types/NiRTTI.h"
 #include "types/NiSwitchNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -29,11 +29,6 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 class NiColorA
 {

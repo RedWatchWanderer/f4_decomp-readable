@@ -1,6 +1,7 @@
 #include <new>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 class SpellItem;
 class TESLevSpell;
 class TESShout;
@@ -15,9 +16,6 @@ struct SpellData {
     TESShout** pShoutsA;
     unsigned uiNumSpells, uiNumLevSpells, uiNumShouts;
     SpellData() : pSpellsA(0), pLevSpellsA(0), pShoutsA(0), uiNumSpells(0), uiNumLevSpells(0), uiNumShouts(0) {}
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 enum SpellAllocation { spellArray };
 inline void* operator new[](size_t size, SpellAllocation) {
@@ -61,7 +59,7 @@ bool TESSpellList::AddSpell(SpellItem* apSpellIn) {
             }
             ppnewspells[pSpellData->uiNumSpells] = apSpellIn;
             SpellItem** old = pSpellData->pSpellsA;
-            MemoryManager::Instance().Deallocate(old, false);
+            operator delete[](old);
             pSpellData->pSpellsA = ppnewspells;
             ++pSpellData->uiNumSpells;
         }

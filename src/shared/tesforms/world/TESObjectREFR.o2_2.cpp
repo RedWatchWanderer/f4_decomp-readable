@@ -17,6 +17,7 @@
 #include "BSTArray.h"
 #include <cstdint>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -1870,7 +1871,7 @@ extern "C" void BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(void* self, 
 
 struct FindFormIDFunctor_operator_call_BGSInventoryItem_Other {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 struct FindFormIDFunctor {
@@ -1882,7 +1883,7 @@ struct FindFormIDFunctor {
 extern "C" bool FindFormIDFunctor_operator_call_BGSInventoryItem(FindFormIDFunctor* self, FindFormIDFunctor_operator_call_BGSInventoryItem_Other** arItem)
 {
     FindFormIDFunctor_operator_call_BGSInventoryItem_Other* o = *arItem;
-    if (o->unk14 == self->uiSearchForID) {
+    if (o->iFormID == self->uiSearchForID) {
         self->bFound = 1;
     } else if (self->bSkipRefHandleCheck == 0) {
         BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(arItem, self);
@@ -2779,7 +2780,7 @@ BSContainer::ForEachResult RemoveOutfitItemsFunctor::operator()(BSTTuple<TESBoun
 // @f4 0x140428ae0  shared/tesforms/world/TESObjectREFR.cpp:16700
 namespace ns_RemoveOutfitItemsFunctor_operator_call_BGSInventoryItem {
 struct Entry {
-    uint64_t unk00;
+    uint64_t pObject;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -2792,7 +2793,7 @@ void BGSInventoryItem_ForEachExtraList_TESObjectREFR_HandleOutfitItemsFunctor(En
 
 int RemoveOutfitItemsFunctor_operator_call(Entry* entry, Entry* arItem)
 {
-    void* data = *reinterpret_cast<void**>(&arItem->unk00);
+    void* data = *reinterpret_cast<void**>(&arItem->pObject);
 
     entry->count = 0;
     entry->data = data;
@@ -2814,7 +2815,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_5
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2832,7 +2833,7 @@ void* BSTEventSink_BSActiveGraphIfInactiveEvent_scalar_deleting_dtor(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2850,7 +2851,7 @@ void* BSTEventSink_BSAnimationGraphEvent_scalar_deleting_dtor(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2868,7 +2869,7 @@ void* BSTEventSink_BGSInventoryListEvent_Event_scalar_deleting_dtor(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2892,7 +2893,7 @@ BSTScatterTableEntry_unsigned_short_bool* BSTScatterTableEntry_unsigned_short_bo
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2982,7 +2983,7 @@ void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_9011be17
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3025,7 +3026,7 @@ void* DeleteNiTMapBSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSPointer
     NiTMapBase_RemoveAll_TESObjectREFR(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3043,7 +3044,7 @@ void* DeleteNiTMapBase(void* object, uint32_t flags) {
     NiTMapBase_RemoveAll_TESObjectREFR(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3063,7 +3064,7 @@ ActorValueOwner* ActorValueOwner::ActorValueOwner_scalar_deleting_dtor(uint32_t 
     this->ActorValueOwner::~ActorValueOwner();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3079,7 +3080,7 @@ void* BGSInventoryList_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSInventoryList_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3114,7 +3115,7 @@ BSHandleRefObject* BSHandleRefObject_scalar_deleting_dtor(BSHandleRefObject* obj
     object->BSHandleRefObject::~BSHandleRefObject();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3193,7 +3194,7 @@ void BSModelDB_HandleListHead_Clear(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* LOADED_REF_DATA_scalar_deleting_dtor(LOADED_REF_DATA* self, uint32_t flags) {
@@ -3216,7 +3217,7 @@ void ReferenceEffectController_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* OwnedCameraEffectController_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3238,7 +3239,7 @@ void* RefrAudioUtils_RefrLoopingSoundEntry_scalar_deleting_dtor(void* apArg1, un
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3279,7 +3280,7 @@ TESObjectREFRFactory* TESObjectREFRFactory_scalar_deleting_dtor(TESObjectREFRFac
 
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -3777,7 +3778,6 @@ public:
             delete this;
     }
 
-    static void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* block) throw() { MemoryManager::Instance().Deallocate(block, false); }
 
 private:
@@ -4085,7 +4085,7 @@ struct EmptyPairStorage
 EmptyPairStorage* AllocateNullPairRecord()
 {
     EmptyPairStorage* object = static_cast<EmptyPairStorage*>(
-        MemoryManager::Instance().Allocate(16, 0, false));
+        operator new(16));
     if (object) {
         object->value = 0;
         return object;
@@ -4346,10 +4346,6 @@ struct BipedAnim
 
     ~BipedAnim() { BipedAnim_dtor(this); }
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 
@@ -4643,7 +4639,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<
 namespace ns_DFALL_Deallocate_TESObjectREFR {
 void DFALL_Deallocate_TESObjectREFR(void*, void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_Deallocate_TESObjectREFR
 
@@ -4654,7 +4650,7 @@ struct NiTMapItem { char pad00[0xc]; layout::BSPointerHandle_TESObjectREFR m_val
 extern "C" void NiTMap_DeleteItem_TESObjectREFR(void* self, NiTMapItem* pkItem)
 {
     pkItem->m_val.iBits = 0;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_DeleteItem_TESObjectREFR
 
@@ -4744,9 +4740,6 @@ public:
     long refCount;
     void BipedAnim_dtor() throw();
     ~BipedAnim() { BipedAnim_dtor(); }
-    static void operator delete(void* storage) {
-        MemoryManager::Instance().Deallocate(storage, false);
-    }
 };
 
 class ScrapHeap;
@@ -6910,7 +6903,7 @@ namespace ns_GetBestLightFunctor_ItemQualifies {
 struct TargetStruct
 {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
 extern "C" bool GetBestLightFunctor_ItemQualifies(const GetBestLightFunctor* unused, layout::BGSObjectInstance* arObject)
@@ -6919,7 +6912,7 @@ extern "C" bool GetBestLightFunctor_ItemQualifies(const GetBestLightFunctor* unu
     if (target != nullptr)
     {
         TargetStruct* struct_ptr = (TargetStruct*)target;
-        if (struct_ptr->unk1a == 0x22)
+        if (struct_ptr->cFormType == 0x22)
         {
             return true;
         }
@@ -7020,7 +7013,7 @@ struct EmptyPairStorage
 EmptyPairStorage* AllocateEmptyPairStorage()
 {
     EmptyPairStorage* object = static_cast<EmptyPairStorage*>(
-        MemoryManager::Instance().Allocate(16, 0, false));
+        operator new(16));
     if (object) {
         object->value = 0;
         return object;
@@ -8154,7 +8147,7 @@ void BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release(ExtraDataList* apPtr
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         ExtraDataList_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release_TESObjectREFR
@@ -8171,7 +8164,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_Release_RefrAudioUtils(RefrLoop
         return;
     }
     if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_RefrAudioUtils

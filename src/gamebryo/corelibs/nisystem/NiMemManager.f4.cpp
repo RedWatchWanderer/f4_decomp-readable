@@ -3,17 +3,13 @@
 #include <new>
 #include "types/NiAllocator.h"
 #include "types/NiInitOptions.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b3f360  gamebryo/corelibs/nisystem/NiMemManager.cpp:30
 
 class NiMemManager {
 public:
     NiMemManager() : m_pkAllocator(0) {}
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void _SDMInit();
 
     NiAllocator* m_pkAllocator;

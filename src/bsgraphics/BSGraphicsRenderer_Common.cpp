@@ -1,6 +1,6 @@
 // Functions of bsgraphics/BSGraphicsRenderer_Common in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -194,10 +194,7 @@ BSGraphics::TextureStreamData* BSGraphics::Renderer::CreateTextureStreamData(
 {
     ScopedMemoryContext tempMemContext19(0x18);
     TextureStreamData* pdata = static_cast<TextureStreamData*>(
-        MemoryManager::Instance().Allocate(
-            sizeof(TextureStreamData) + static_cast<uint64_t>(auiChunkCount) * (sizeof(BSTextureStreamer::ChunkDesc) + sizeof(unsigned int)),
-            0,
-            false));
+        ourMalloc(sizeof(TextureStreamData) + static_cast<uint64_t>(auiChunkCount) * (sizeof(BSTextureStreamer::ChunkDesc) + sizeof(unsigned int))));
     pdata->uiRefCount = 1;
     pdata->ucDataFileIndex = static_cast<unsigned char>(auiDataFileIndex);
     pdata->ucChunkCount = static_cast<unsigned char>(auiChunkCount);
@@ -220,7 +217,7 @@ BSGraphics::TextureStreamData* BSGraphics::Renderer::CreateTextureStreamData(
 extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatile long* apData)
 {
     if (_InterlockedDecrement(apData) == 0) {
-        MemoryManager::Instance().Deallocate(const_cast<long*>(apData), false);
+        ourFree(const_cast<long*>(apData));
     }
 }
 

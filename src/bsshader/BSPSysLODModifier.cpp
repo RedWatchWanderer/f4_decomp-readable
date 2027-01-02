@@ -8,7 +8,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/BSPSysLODModifier.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428c7c10  bsshader/BSPSysLODModifier.cpp:100
 namespace ns_BSPSysLODModifier_CopyMembers {
@@ -222,7 +222,7 @@ NiPSysModifier* BSPSysLODModifier_scalar_deleting_dtor(NiPSysModifier* modifier,
     NiPSysModifier_dtor(modifier);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(modifier, false);
+        operator delete(modifier);
     }
     return modifier;
 }

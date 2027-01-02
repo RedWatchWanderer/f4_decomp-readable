@@ -4,11 +4,9 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <math.h>
-
-inline void *operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
 inline NiPoint2 operator+(NiPoint2 left, const NiPoint2 &right) {
   left.x += right.x;

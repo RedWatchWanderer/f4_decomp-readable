@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -453,8 +453,6 @@ namespace
     {
         ~NMFM_InternalInstanceData();
 
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
         NMFM_InternalInstanceData* pNext;
         BSTSmartPointer<BSAnimationGraphManager> spGraphManager;
         uint32_t* pChannelValues;
@@ -698,7 +696,7 @@ BSTSmartPointer_BSAnimationGraphManager* BSTSmartPointer_scalar_deleting_dtor_BS
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -712,7 +710,7 @@ void* NMFM_InternalInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NMFM_InternalInstanceData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

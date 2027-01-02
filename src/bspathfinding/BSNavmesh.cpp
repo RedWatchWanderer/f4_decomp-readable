@@ -18,6 +18,7 @@
 #include <float.h>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include <stddef.h>
 #include <cstdint>
@@ -112,7 +113,7 @@ struct BSNavmeshWaypoint {
     uint32_t Position_x;
     uint32_t Position_y;
     uint32_t Position_z;
-    uint32_t unk0c;
+    uint32_t usTriangleIndex;
     uint32_t uiFlags;
 };
 
@@ -133,7 +134,7 @@ extern "C" void BSNavmeshWaypoint_Read(BSNavmeshWaypoint* self, void* arStream)
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->Position_z);
     vtbl = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn30>(vtbl[6])(arStream, &self->unk0c);
+    reinterpret_cast<Fn30>(vtbl[6])(arStream, &self->usTriangleIndex);
     vtbl = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<Fn20>(vtbl[4])(arStream, &self->uiFlags);
 }
@@ -212,7 +213,7 @@ BSNavmesh::BSNavmesh()
       Precuts(&BSTScatterTableKernel_deadbeef_BSTArray_ushort), ActivePrecutsA(&BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy),
       PortalSwapsA(&BSTScatterTableKernel_deadbeef), pNavmeshInfo(0) {
   MemoryScope context(72);
-  void *storage = MemoryManager::Instance().Allocate(sizeof(NavTable), 0, false);
+  void *storage = operator new(sizeof(NavTable));
   pTriangleToObstacleMap = storage ? new (storage) NavTable(&BSTScatterTableKernel_deadbeef_ushort_BSNavmeshObstacleData) : 0;
   context.restore();
 }
@@ -1587,8 +1588,8 @@ struct BSFastNavmeshEdgeHandle {
 // Target record whose first field is passed through as the address of the record itself.
 struct KeyedTarget {
     void* field00;
-    uint64_t field08;
-    uint64_t field10;
+    uint64_t usTriangle;
+    uint64_t iEdgeIndex;
 };
 
 int32_t BSNavmesh_GetMatchingEdge_ushort_int(void* data, uint16_t kind, uint32_t count, KeyedTarget* target, uint64_t* field08,
@@ -1597,8 +1598,8 @@ int32_t BSNavmesh_GetMatchingEdge_ushort_int(void* data, uint16_t kind, uint32_t
 // Forwards the source's data, kind and count to BSNavmesh_GetMatchingEdge_ushort_int together with the target and the addresses of its
 // two trailing fields. Returns the callee's result.
 int32_t BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& arThisEdge, KeyedTarget* arRetOtherEdge) {
-    int32_t result = BSNavmesh_GetMatchingEdge_ushort_int(arThisEdge.pNavMesh, arThisEdge.usTriangle, arThisEdge.iEdgeIndex, arRetOtherEdge, &arRetOtherEdge->field08,
-                                   &arRetOtherEdge->field10);
+    int32_t result = BSNavmesh_GetMatchingEdge_ushort_int(arThisEdge.pNavMesh, arThisEdge.usTriangle, arThisEdge.iEdgeIndex, arRetOtherEdge, &arRetOtherEdge->usTriangle,
+                                   &arRetOtherEdge->iEdgeIndex);
     return result;
 }
 }   // namespace ns_BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle
@@ -4028,9 +4029,6 @@ public:
         BSTArrayHeapAllocator_ctor(this);
         BSTArrayBase_ctor(this);
     }
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 template <class T, class Allocator>
@@ -4365,10 +4363,6 @@ public:
         }
         BSTArrayBase_dtor(this);
         BSTArrayHeapAllocator_dtor(this);
-    }
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -5387,10 +5381,6 @@ public:
         }
     }
 
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 int BSNavmesh_lambda_7b14c660_operator_call(void* a, void* b, PointerArray* apTrisA)
@@ -5421,8 +5411,6 @@ struct HeapArray
         BSTArrayBase_dtor(&base);
         BSTArrayHeapAllocator_dtor(&allocator);
     }
-
-    static void operator delete(void* pointer) { MemoryManager::Instance().Deallocate(pointer, false); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -6405,7 +6393,7 @@ struct OwnedArray
         }
         BSTArrayBase_dtor(&base);
         BSTArrayHeapAllocator_dtor(&allocator);
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 };
 
@@ -8993,7 +8981,7 @@ void* BSTHashMap_scalar_deleting_dtor_ushort(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_ushort_BSNavmeshObstacleData((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9001,7 +8989,7 @@ void* BSTHashMap_scalar_deleting_dtor_ushort(void* apArg1, int apArg2)
 // @f4 0x1424bed20
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSTSetKeyValuePolicy {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -9016,7 +9004,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSTSetKeyValuePolicy(void
 // @f4 0x1424bed70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSNavmesh {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSNavmesh(void** self, uint32_t flags) {
@@ -9031,7 +9019,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSNavmesh(void** self, ui
 // @f4 0x1424bedc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSNavmeshObstacleData {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSNavmeshObstacleData(void** self, uint32_t flags) {
@@ -9056,7 +9044,7 @@ void* BSNavmesh_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNavmesh_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9072,7 +9060,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_ushort(void* apArg1, unsigned char 
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10325,7 +10313,7 @@ int BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(BSTBTreePolicy* apArg1, void* ar
 {
     char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
-    BSTBTreePolicy_EntryAccum tmp3;
+    BSTBTreePolicy_EntryAccum accum;
     if (apArg1->pRoot == 0)
     {
         Object3* value4;
@@ -10347,10 +10335,10 @@ int BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(BSTBTreePolicy* apArg1, void* ar
     }
     void* root = apArg1->pRoot;
     tmp2.rHandler = &tmp;
-    tmp3.pNode = 0;
+    accum.pNode = 0;
     int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(apArg1, root, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(apArg1, root, &tmp4, &accum, arKey, arValue, &tmp2, 0);
     if (tmp4 != 0)
     {
         BSTBTreePolicy_Node* value9;
@@ -10368,8 +10356,8 @@ int BSTBTreePolicy_SetAtImpl_ushort_BSTScrapSet(BSTBTreePolicy* apArg1, void* ar
         }
         value9->uiUsedEntries = 1;
         value9->m18 = root;
-        value9->m0 = tmp3.Entry;
-        value9->m20 = tmp3.pNode;
+        value9->m0 = accum.Entry;
+        value9->m20 = accum.pNode;
         apArg1->pRoot = value9;
     }
     apArg1->uiActiveEntry += tmp2.uiUniqueKey;

@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
 #include "Setting.h"
@@ -887,7 +888,6 @@ public:
 class CombatObject : public RefCounted
 {
 public:
-	__forceinline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 };
 
 class CombatCoverLocation : public RefCounted
@@ -1206,10 +1206,6 @@ extern SettingT<GameSettingCollection> fCombatFleeCoverSearchDistance;
 extern SettingT<GameSettingCollection> fCombatHidePlayerTeammateDistanceMax;
 
 struct EngineHeap {
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 };
 
@@ -3557,7 +3553,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomSequenceNode_CombatBehaviorFunc1(cons
 	condition.m_argument = *arChance;
 
 	SettingFunctionRandomConditionalNode* node =
-		static_cast<SettingFunctionRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(SettingFunctionRandomConditionalNode), 0, false));
+		static_cast<SettingFunctionRandomConditionalNode*>(operator new(sizeof(SettingFunctionRandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3896,10 +3892,6 @@ extern const void* CombatPathBuilderT_vftable_CombatPathingGoalPolicyStandard[];
 class CombatPathBuilder
 {
 public:
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     CombatPathBuilder(const NiPointer<BSPathingRequest>& request,
@@ -4274,7 +4266,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyFlee(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;

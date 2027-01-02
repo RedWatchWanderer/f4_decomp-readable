@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiMainSDM in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -291,7 +291,7 @@ void NiTAbstractPoolAllocator<uint64_t>::_SDMShutdown()
     while (pkCurr)
     {
         AllocNode* pkNext = pkCurr->m_pkNext;
-        MemoryManager::Instance().Deallocate(pkCurr, false);
+        operator delete[](pkCurr);
         pkCurr = pkNext;
     }
     NiTAbstractPoolAllocator_unsigned_int64_ms_pkBlockHeader = 0;
@@ -316,7 +316,7 @@ void NiTAbstractPoolAllocatorSingleThread_unsigned_int64_SDMShutdown()
     while (pkCurr)
     {
         NiTAbstractPoolAllocatorSingleThread_unsigned___int64_AllocNode* pkNext = pkCurr->m_pkNext;
-        MemoryManager::Instance().Deallocate(pkCurr, false);
+        operator delete[](pkCurr);
         pkCurr = pkNext;
     }
     NiTAbstractPoolAllocatorSingleThread_unsigned_int64_ms_pkBlockHeader = NULL;

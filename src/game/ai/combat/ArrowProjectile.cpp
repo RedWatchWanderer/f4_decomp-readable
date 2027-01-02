@@ -524,6 +524,12 @@ bool ArrowProjectile_GetStopMainSoundAfterImpact(const ArrowProjectile*)
 
 // @f4 0x140fa24e0  game/ai/combat/ArrowProjectile.cpp:274
 namespace ns_ArrowProjectile_SaveGame {
+struct ArrowProjectile
+{
+    char pad0[0x2C0];
+    void* pPoison; // +0x2C0
+};
+
 class ArrowProjectile;
 class BGSSaveFormBuffer;
 extern "C" void MissileProjectile_SaveGame(void* self);
@@ -533,7 +539,7 @@ extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* a, uint32
 extern "C" void ArrowProjectile_SaveGame(ArrowProjectile* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     MissileProjectile_SaveGame(self);
-    void* ppoisonToSave = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2C0);
+    void* ppoisonToSave = self->pPoison;
     if (ppoisonToSave != nullptr) {
         if (TESForm_IsCreated(ppoisonToSave)) {
             ppoisonToSave = nullptr;

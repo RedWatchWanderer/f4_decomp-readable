@@ -7,6 +7,7 @@
 #include <Windows.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b16950  bscore/BSTSmallIndexScatterTable.cpp:79
 // Rounds value up to the next power of two (a power of two is returned unchanged).  src: reasoned name
@@ -45,7 +46,7 @@ public:
 
     static void Free(void* apMemory)
     {
-        ::MemoryManager::Instance().Deallocate(apMemory, false);
+        ourFree(apMemory);
     }
 
 protected:
@@ -119,5 +120,5 @@ extern "C" void BSTSmallIndexScatterTableUtil_DeleteTable(void* apTable)
     if (apTable == &BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         return;
     }
-    MemoryManager::Instance().Deallocate(apTable, false);
+    ourFree(apTable);
 }

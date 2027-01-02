@@ -11,7 +11,7 @@
 #include "BSSoundHandle.h"
 #include "types/NiNode.h"
 #include "types/BGSReverbParameters.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407d3210  shared/water/BGSWaterAudio.cpp:129
 namespace ns_BGSWaterAudio_dtor {
@@ -147,9 +147,6 @@ struct SoundArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 struct SoundTable {

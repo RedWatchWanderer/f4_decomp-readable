@@ -4,17 +4,11 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <math.h>
 #include <new>
 
-inline void *operator new[](size_t size) {
-  return MemoryManager::Instance().Allocate(size, 0, false);
-}
-inline void operator delete[](void *mem) {
-  MemoryManager::Instance().Deallocate(mem, false);
-}
 
 extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -197,7 +191,7 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
   delete[] ptrilist;
 
   NiAlphaProperty *alpha = static_cast<NiAlphaProperty *>(
-      MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false));
+      operator new(sizeof(NiAlphaProperty)));
   if (alpha) {
     NiObjectNET_ctor(alpha);
     alpha->methods = &NiAlphaProperty_vftable;
@@ -211,7 +205,7 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
   alpha->SetDestBlendMode(7);
   ptrishape->methods->AttachProperty(ptrishape, alpha);
 
-  void *storage = MemoryManager::Instance().Allocate(0x88, 0, false);
+  void *storage = operator new(0x88);
   BSEffectShaderProperty *pshaderProp = storage ? BSEffectShaderProperty_ctor(storage) : 0;
   pshaderProp->SetFlag(3, true);
   pshaderProp->SetFlag(31, true);

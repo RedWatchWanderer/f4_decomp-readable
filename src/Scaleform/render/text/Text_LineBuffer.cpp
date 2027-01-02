@@ -451,7 +451,7 @@ struct Scaleform_Render_Text_LineBuffer_GlyphIterator {
     uint8_t* pGlyphs;
     uint8_t* pEndGlyphs;
     uint8_t unk10[8];
-    uint8_t unk18[0x7c];
+    uint8_t HighlighterIter[0x7c];
     uint32_t Delta;
 };
 
@@ -465,8 +465,8 @@ extern "C" void Scaleform_Render_Text_LineBuffer_GlyphIterator_operator_inc(Scal
         uint8_t* rax = rcx + 8;
         self->pGlyphs = rax;
         if ((*reinterpret_cast<uint16_t*>(rax + 4) & 0xf000U) > 0 && self->Delta > 0) {
-            if (!Scaleform_Render_Text_HighlighterPosIterator_IsFinished(&self->unk18)) {
-                Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(&self->unk18, self->Delta);
+            if (!Scaleform_Render_Text_HighlighterPosIterator_IsFinished(&self->HighlighterIter)) {
+                Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(&self->HighlighterIter, self->Delta);
                 self->Delta = 0;
             }
         }

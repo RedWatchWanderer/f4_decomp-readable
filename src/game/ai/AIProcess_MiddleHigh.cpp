@@ -20,6 +20,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include <type_traits>
 #include "BSFaceGenAnimationData.h"
@@ -67,6 +68,7 @@
 #include "layout/NiPointer_EquippedItemData.h"
 #include "fields/Actor.h"
 #include "types/EquippedWeapon.h"
+#include "types/EquippedWeaponData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ActorInventoryEvent;
@@ -367,7 +369,7 @@ struct EquippedWeaponData
     AimModel* pAimModel; // +0x20
     MuzzleFlash* pMuzzleFlash; // +0x28
     uint8_t pad30[0x10];
-    unsigned char m40; // +0x40
+    unsigned char FireLocationArray; // +0x40
     uint8_t pad41[0x17];
     IOTask* spWeaponPreload; // +0x58
     QueuedFile* spProjectilePreload; // +0x60
@@ -413,14 +415,14 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
     if (value != 0)
     {
         AimModel_dtor(value);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
     }
     void* value9 = apArg1->pMuzzleFlash;
     if (apArg1->pMuzzleFlash != 0)
     {
         void* oldMuzzleFlash = apArg1->pMuzzleFlash;
         MuzzleFlash_dtor(apArg1->pMuzzleFlash);
-        MemoryManager::Instance().Deallocate(oldMuzzleFlash, false);
+        operator delete(oldMuzzleFlash);
         value9 = oldMuzzleFlash;
     }
     if (apArg1->spWeaponPreload != 0)
@@ -461,7 +463,7 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
             weaponPreload->vf0(1);
         }
     }
-    BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(&apArg1->m40);
+    BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(&apArg1->FireLocationArray);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     return NiRefObject_vftable;
@@ -555,7 +557,7 @@ struct EquippedWeaponData
 struct Object2
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
@@ -575,11 +577,11 @@ void EquippedWeaponData::ClearFireLocationData()
     {
         Object2* sub = (Object2*)&FireLocationArray_pBuffer;
         void* value6 = FireLocationArray_pBuffer;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             void* value2 = FireLocationArray_pBuffer->Second;
             void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
                 AnimationStanceFireLocationData_NiPoint3_dtor(cur);
@@ -589,7 +591,7 @@ void EquippedWeaponData::ClearFireLocationData()
             value6 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value7 = value6;
         value8 = sub;
     }
@@ -2046,7 +2048,7 @@ void AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t
     const uint64_t callResult231 = AIProcess_GetEquippedWeaponData(self, aEquipIndex, reinterpret_cast<uintptr_t>(&spequippedWeaponData));
     const uint64_t value281 = spequippedWeaponData;
     if (static_cast<uint8_t>(callResult231) != 0) {
-        *reinterpret_cast<uint32_t*>(value281 + 0x18) = auiCount;
+        reinterpret_cast<EquippedWeaponData*>(value281)->uiAmmoCount = auiCount;
     }
     if (value281 == 0) {
         return;
@@ -2156,7 +2158,7 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
                         queuedFiles->vf0(1);
                     }
                 }
-                MemoryManager::Instance().Deallocate(pitem, false);
+                operator delete(pitem);
             }
             pitem = (Object3*)value->pListItemstoEquipUnequip;
         }
@@ -2234,8 +2236,7 @@ void AIProcess::AIProcess_AddQueuedItem(Actor* apActor, bool abEquip, TESForm* a
             pitem = *link;
         }
         if (!bfound) {
-            void* memory = MemoryManager::Instance().Allocate(sizeof(QueuedItem), 0, false);
-            QueuedItem* created = memory ? new (memory) QueuedItem() : 0;
+            QueuedItem* created = new QueuedItem();
             created->pObject = apObject;
             created->bEquip = abEquip;
             created->EquipParams = arParams;
@@ -2325,7 +2326,7 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
                         task2->vf0(1);
                     }
                 }
-                MemoryManager::Instance().Deallocate(pitem, false);
+                operator delete(pitem);
             }
             else
             {
@@ -2395,7 +2396,7 @@ void AIProcess::AIProcess_RemoveAllQueuedItems()
 		IOTask* ref = (IOTask*)pitem->spQueuedFiles;
 		if (ref && AtomicDecrement(&ref->refCount) == 0)
 			delete ref;
-		MemoryManager::Instance().Deallocate(pitem, false);
+		operator delete(pitem);
 		pitem = o->pListItemstoEquipUnequip;
 	}
 }
@@ -2830,6 +2831,12 @@ bool AIProcess::AIProcess_SetAnimationEventResponse(Object* const* arspAnimRespo
 
 // @f4 0x140e710a0  game/ai/AIProcess_MiddleHigh.cpp:1860
 namespace ns_AIProcess_GetAnimationGraphManager {
+struct MiddleHighProcessData
+{
+    char pad0[0x258];
+    void* spAnimationGraphManager; // +0x258
+};
+
 struct BSTSmartPointer_BSAnimationGraphManager { BSAnimationGraphManager* pPtr; };   // the members used here
 
 class MiddleHighProcessData;
@@ -2843,7 +2850,7 @@ extern "C" bool AIProcess_GetAnimationGraphManager(const AIProcess* self, BSTSma
     void* rax = self->pMiddleHigh;
     void* rcx = arspAnimGraphMgr->pPtr;
     if (rax != nullptr) {
-        rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x258);
+        rax = reinterpret_cast<MiddleHighProcessData*>(rax)->spAnimationGraphManager;
         if (rax != rcx) {
             if (rax != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
@@ -4739,13 +4746,19 @@ void AIProcess::AIProcess_SetRunOnceProcedureIndex(int aiNewIndex)
 
 // @f4 0x140e72cd0  game/ai/AIProcess_MiddleHigh.cpp:2483
 namespace ns_AIProcess_GetRunOnceProcedureIndex {
+struct MiddleHighProcessData
+{
+    char pad0[0x7C];
+    int RunOncePackage_iCurrentProcedureIndex; // +0x7C
+};
+
 struct AIProcess {
     char m_pad_0x0[0x8];
     char* pMiddleHigh;
     int GetRunOnceProcedureIndex();
 };
 
-int AIProcess::GetRunOnceProcedureIndex() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x7c) : 0; }
+int AIProcess::GetRunOnceProcedureIndex() { return pMiddleHigh ? reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->RunOncePackage_iCurrentProcedureIndex : 0; }
 }   // namespace ns_AIProcess_GetRunOnceProcedureIndex
 
 // @f4 0x140e72cf0  game/ai/AIProcess_MiddleHigh.cpp:2489
@@ -4808,7 +4821,7 @@ struct AIProcess
 struct SubObject
 {
     uint8_t unk00[0x68];
-    uint64_t unk68;
+    uint64_t RunOncePackage_pPackage;
 };
 
 extern "C" void* AIProcess_GetActorPackageThatIsRunning(AIProcess* self)
@@ -4818,7 +4831,7 @@ extern "C" void* AIProcess_GetActorPackageThatIsRunning(AIProcess* self)
     if (ptr != nullptr)
     {
         SubObject* sub = (SubObject*)ptr;
-        if (sub->unk68 != 0)
+        if (sub->RunOncePackage_pPackage != 0)
         {
             return (void*)((uintptr_t)ptr + 0x60);
         }
@@ -5001,6 +5014,14 @@ void AIProcess::AIProcess_ProcessGetUpOneHour(AIProcess_ProcessGetUpOneHour_Targ
 
 // @f4 0x140e73370  game/ai/AIProcess_MiddleHigh.cpp:3083
 namespace ns_AIProcess_AlignToFurnitureAndAddPostAnimSitSleep {
+struct MiddleHighProcessData
+{
+    char pad0[0x478];
+    unsigned int iCurrentFurnitureMarkerId; // +0x478
+    char pad47C[0x18];
+    short iAnimActionSuccess; // +0x494
+};
+
 class PlayerCharacter;
 extern "C" PlayerCharacter* pPlayer;
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
@@ -5017,14 +5038,14 @@ extern "C" void AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(AIProcess* self
     if (!PlayerCharacter_IsSleepingorResting(pPlayer)) {
         uint8_t* p = self->pMiddleHigh;
         if (p != nullptr) {
-            if (*reinterpret_cast<int*>(p + 0x478) == -1) {
+            if (reinterpret_cast<MiddleHighProcessData*>(p)->iCurrentFurnitureMarkerId == -1) {
                 Actor_StopInteractingQuick(arActor, 1, 1, 1);
                 return;
             }
             if (!AIProcess_SitOrSleep(self, arActor)) {
                 uint8_t* q = self->pMiddleHigh;
                 if (q != nullptr) {
-                    *reinterpret_cast<uint16_t*>(q + 0x494) = 0;
+                    reinterpret_cast<MiddleHighProcessData*>(q)->iAnimActionSuccess = 0;
                 }
             }
         }
@@ -6499,7 +6520,7 @@ struct AIProcess
 struct DataStruct
 {
     uint8_t unk00[0x496];
-    uint16_t unk496;
+    uint16_t usUpdate3DModel;
 };
 
 extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(const AIProcess* self)
@@ -6509,7 +6530,7 @@ extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(const AIProcess* self)
     if (data_ptr != nullptr)
     {
         DataStruct* data = (DataStruct*)data_ptr;
-        return data->unk496;
+        return data->usUpdate3DModel;
     }
 
     return 0;
@@ -6567,24 +6588,36 @@ void AIProcess::AIProcess_SetFurnitureIdle(void* apFurnitureIdle)
 
 // @f4 0x140e75310  game/ai/AIProcess_MiddleHigh.cpp:4694
 namespace ns_AIProcess_GetFurnitureMarkerID {
+struct MiddleHighProcessData
+{
+    char pad0[0x478];
+    unsigned int iCurrentFurnitureMarkerId; // +0x478
+};
+
 struct AIProcess {
     char m_pad_0x0[0x8];
     char* pMiddleHigh;
     int GetFurnitureMarkerID();
 };
 
-int AIProcess::GetFurnitureMarkerID() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x478) : -1; }
+int AIProcess::GetFurnitureMarkerID() { return pMiddleHigh ? reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->iCurrentFurnitureMarkerId : -1; }
 }   // namespace ns_AIProcess_GetFurnitureMarkerID
 
 // @f4 0x140e75330  game/ai/AIProcess_MiddleHigh.cpp:4703
 namespace ns_AIProcess_GetOccupiedFurnitureMarkerID {
+struct MiddleHighProcessData
+{
+    char pad0[0x47C];
+    unsigned int iOccupiedFurnitureMarkerId; // +0x47C
+};
+
 struct AIProcess {
     char m_pad_0x0[0x8];
     char* pMiddleHigh;
     int GetOccupiedFurnitureMarkerID();
 };
 
-int AIProcess::GetOccupiedFurnitureMarkerID() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x47c) : -1; }
+int AIProcess::GetOccupiedFurnitureMarkerID() { return pMiddleHigh ? reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->iOccupiedFurnitureMarkerId : -1; }
 }   // namespace ns_AIProcess_GetOccupiedFurnitureMarkerID
 
 // @f4 0x140e75350  game/ai/AIProcess_MiddleHigh.cpp:4710
@@ -7230,6 +7263,12 @@ void AIProcess::AIProcess_SetFurnitureEntryFootstepDeltaTarget(float afNewTimeTa
 
 // @f4 0x140e75700  game/ai/AIProcess_MiddleHigh.cpp:4807
 namespace ns_AIProcess_GetFurnitureSubgraphID {
+struct MiddleHighProcessData
+{
+    char pad0[0x470];
+    void* CurrentFurnitureSubgraphID; // +0x470
+};
+
 struct AIProcess {
     uint64_t pMiddleLow;
     char* pMiddleHigh;
@@ -7240,7 +7279,7 @@ struct AIProcess {
 bool AIProcess::GetFurnitureSubgraphID(void** arFurnitureSubgraphID)
 {
     if (pMiddleHigh)
-        *arFurnitureSubgraphID = *(void**)(pMiddleHigh + 0x470);
+        *arFurnitureSubgraphID = reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->CurrentFurnitureSubgraphID;
     return pMiddleHigh && *arFurnitureSubgraphID;
 }
 }   // namespace ns_AIProcess_GetFurnitureSubgraphID
@@ -7266,13 +7305,19 @@ extern "C" void AIProcess_SetFurnitureSubgraphID(AIProcess_SetFurnitureSubgraphI
 
 // @f4 0x140e75750  game/ai/AIProcess_MiddleHigh.cpp:4823
 namespace ns_AIProcess_GetFurnitureIndex {
+struct MiddleHighProcessData
+{
+    char pad0[0x478];
+    unsigned int iCurrentFurnitureMarkerId; // +0x478
+};
+
 struct AIProcess {
     char m_pad_0x0[0x8];
     char* pMiddleHigh;
     int GetFurnitureIndex();
 };
 
-int AIProcess::GetFurnitureIndex() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x478) : 0; }
+int AIProcess::GetFurnitureIndex() { return pMiddleHigh ? reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->iCurrentFurnitureMarkerId : 0; }
 }   // namespace ns_AIProcess_GetFurnitureIndex
 
 // @f4 0x140e75770  game/ai/AIProcess_MiddleHigh.cpp:4829
@@ -7500,11 +7545,11 @@ void AIProcess::AIProcess_SetFurnitureEntryLeftFootFirst(bool bLeftFootFirst)
 // @f4 0x140e757d0  game/ai/AIProcess_MiddleHigh.cpp:4850
 void AIProcess_SetCurrentFurnitureToOccupied(AIProcess* self)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    if (value1 != 0) {
-        *reinterpret_cast<uint32_t*>(value1 + 0x3a8) = *reinterpret_cast<const uint32_t*>(value1 + 0x3a4);
-        const uint64_t value4 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-        *reinterpret_cast<uint32_t*>(value4 + 0x47c) = *reinterpret_cast<const uint32_t*>(value4 + 0x478);
+    const uint64_t middleHigh = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    if (middleHigh != 0) {
+        *reinterpret_cast<uint32_t*>(middleHigh + 0x3a8) = *reinterpret_cast<const uint32_t*>(middleHigh + 0x3a4);
+        const uint64_t middleHigh2 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+        *reinterpret_cast<uint32_t*>(middleHigh2 + 0x47c) = *reinterpret_cast<const uint32_t*>(middleHigh2 + 0x478);
     }
 }
 
@@ -8468,7 +8513,7 @@ extern int BSUntypedPointerHandle_21_5_hNull;
 
 static inline void HeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct Owner;
@@ -9791,21 +9836,21 @@ struct Object2
     virtual void vf0();
     virtual void DeleteThis();
     uint8_t pad8[0x20];
-    void* m28; // +0x28
+    void* pMuzzleFlash; // +0x28
 };
 
 struct Object3
 {
     uint8_t pad0[0x28];
-    void* m28; // +0x28
+    void* pMuzzleFlash; // +0x28
 };
 
 struct Object4
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x1c];
-    void* m28; // +0x28
+    void* pMuzzleFlash; // +0x28
 };
 
 
@@ -9827,7 +9872,7 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
     {
         void* value9 = 0;
         Object4* value10 = (Object4*)spequippedWeaponData;
-        if (spequippedWeaponData->m28 == 0)
+        if (spequippedWeaponData->pMuzzleFlash == 0)
         {
             Object3* value5 = (Object3*)spequippedWeaponData;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -9842,17 +9887,17 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
             {
                 value8 = MuzzleFlash_ctor(memory, apArg2, apParentRef);
             }
-            value5->m28 = value8;
+            value5->pMuzzleFlash = value8;
             value9 = value8;
             value10 = (Object4*)value5;
         }
-        void* value11 = value10->m28;
-        long count0 = _InterlockedDecrement((long*)&value10->m8);
+        void* muzzleFlash = value10->pMuzzleFlash;
+        long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
         if (count0 == 0)
         {
             spequippedWeaponData->DeleteThis();
         }
-        value13 = value11;
+        value13 = muzzleFlash;
         value14 = value10;
     }
     return value13;
@@ -9886,7 +9931,7 @@ void AIProcess_ClearMuzzleFlash(void* source, void* aEquipIndex, void* extra)
         if (allocation)
         {
             MuzzleFlash_dtor(allocation);
-            MemoryManager::Instance().Deallocate(allocation, false);
+            operator delete(allocation);
         }
         result->allocation = 0;
     }
@@ -10838,6 +10883,12 @@ void AIProcess_GetClothExtraDataCache(void)
 
 // @f4 0x140e79190  game/ai/AIProcess_MiddleHigh.cpp:10024
 namespace ns_AIProcess_SetWeaponIdleSound {
+struct EquippedWeaponData
+{
+    char pad0[0x70];
+    uint64_t hIdleSound; // +0x70
+};
+
 uint64_t AIProcess_GetEquippedWeaponData(uint64_t, uint64_t, uint64_t, uint64_t);
 class NiRefObject {
 public:
@@ -10851,7 +10902,7 @@ void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t 
     const uint64_t callResult231 = AIProcess_GetEquippedWeaponData(self, aEquipIndex, reinterpret_cast<uintptr_t>(&spequippedWeaponData), arg4);
     const uint64_t value281 = spequippedWeaponData;
     if (static_cast<uint8_t>(callResult231) != 0) {
-        *reinterpret_cast<uint64_t*>(value281 + 0x70) = *reinterpret_cast<const uint64_t*>(ahSound);
+        reinterpret_cast<EquippedWeaponData*>(value281)->hIdleSound = *reinterpret_cast<const uint64_t*>(ahSound);
     }
     if (value281 != 0) {
         const uint32_t atomicValue491 = reinterpret_cast<std::atomic<uint32_t>*>(value281 + 0x8)->fetch_sub(1) - 1;
@@ -12857,13 +12908,13 @@ public:
     void SetBumperEnabled(bool b);
 
     char pad008[0x160 - 8];
-    char unk160[0x10];      // +0x160
+    char OutVelocity[0x10];      // +0x160
     char pad170[0x10];
-    char unk180[0x10];      // +0x180
+    char VelocityMod[0x10];      // +0x180
     char pad190[0x1e0 - 0x190];
     hkVector4f hkSupportNorm;      // +0x1e0
     char pad1f0[0x250 - 0x1f0];
-    char unk250[0xc];       // +0x250
+    char CachedLinearVelocity[0xc];       // +0x250
     char pad25c[0x300 - 0x25c];
     uint32_t iFlags;         // +0x300
     uint32_t eWantState;     // +0x304
@@ -12987,9 +13038,9 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
             if (pactor && pactor->state.DoGetSitSleepState() == 0)
                 pactor->SetChaseBip(false);
 
-            apLoadGameBuffer->LoadDataEndian(pController->unk160, 16, 4);
-            apLoadGameBuffer->LoadDataEndian(pController->unk180, 16, 4);
-            apLoadGameBuffer->LoadDataEndian(pController->unk250, 12, 4);
+            apLoadGameBuffer->LoadDataEndian(pController->OutVelocity, 16, 4);
+            apLoadGameBuffer->LoadDataEndian(pController->VelocityMod, 16, 4);
+            apLoadGameBuffer->LoadDataEndian(pController->CachedLinearVelocity, 12, 4);
 
             NiPoint3 linearVelocity;
             apLoadGameBuffer->LoadDataEndian(&linearVelocity, 12, 4);
@@ -13186,7 +13237,7 @@ struct AIProcess
 struct DataStruct
 {
     uint8_t unk00[0x498];
-    uint8_t unk498;
+    uint8_t ucWeaponCullCounter;
 };
 
 extern "C" uint8_t AIProcess_QCodeWeaponCulled(const AIProcess* self)
@@ -13196,7 +13247,7 @@ extern "C" uint8_t AIProcess_QCodeWeaponCulled(const AIProcess* self)
     if (data_ptr != nullptr)
     {
         DataStruct* data = (DataStruct*)data_ptr;
-        return data->unk498;
+        return data->ucWeaponCullCounter;
     }
 
     return 1;
@@ -13940,7 +13991,7 @@ void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLo
         FurnitureList* node = process->RefListChairBed.m_pkNext;
         if (node) {
             BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         process->RefListChairBed.m_pkNext = next;
     }
@@ -13954,7 +14005,7 @@ void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLo
             continue;
 
         if (list->m_item) {
-            void* storage = MemoryManager::Instance().Allocate(sizeof(FurnitureList), 0, false);
+            void* storage = operator new(sizeof(FurnitureList));
             FurnitureList* node = storage ? new (storage) FurnitureListEntry(list->m_item) : 0;
             node->m_pkNext = list->m_pkNext;
             list->m_pkNext = node;
@@ -14141,42 +14192,42 @@ void target(AIProcess* self, Actor* arActor, float afDelta) {
 // @f4 0x140e7cfb0  game/ai/AIProcess_MiddleHigh.cpp:6552
 void AIProcess_UpdateKillMoveTimer(AIProcess* self, uint64_t arActor, float afDelta)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    if (value1 == 0) {
+    const uint64_t middleHigh = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    if (middleHigh == 0) {
         return;
     }
-    const float killMoveTimer = *reinterpret_cast<const float*>(value1 + 0x458);
+    const float killMoveTimer = *reinterpret_cast<const float*>(middleHigh + 0x458);
     if (!(killMoveTimer > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return;
     }
-    *reinterpret_cast<float*>(value1 + 0x458) = (killMoveTimer - afDelta);
-    const uint64_t value4 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    const float oldKillMoveTimer = *reinterpret_cast<const float*>(value4 + 0x458);
+    *reinterpret_cast<float*>(middleHigh + 0x458) = (killMoveTimer - afDelta);
+    const uint64_t middleHigh2 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    const float oldKillMoveTimer = *reinterpret_cast<const float*>(middleHigh2 + 0x458);
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) >= oldKillMoveTimer)) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(value4 + 0x458) = 0;
+    *reinterpret_cast<uint32_t*>(middleHigh2 + 0x458) = 0;
     reinterpret_cast<fields::Actor*>(arActor)->uiFlags = (reinterpret_cast<fields::Actor*>(arActor)->uiFlags & 0xffffbfffu);
 }
 
 // @f4 0x140e7d000  game/ai/AIProcess_MiddleHigh.cpp:6578
 void AIProcess_UpdateStaggerTimer(AIProcess* self, uint64_t arActor, float afDelta)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    if (value1 == 0) {
+    const uint64_t middleHigh = reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    if (middleHigh == 0) {
         return;
     }
-    const float staggerTimer =reinterpret_cast<MiddleHighProcessData*>(value1)->fStaggerTimer;
+    const float staggerTimer =reinterpret_cast<MiddleHighProcessData*>(middleHigh)->fStaggerTimer;
     if (!(staggerTimer > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return;
     }
-reinterpret_cast<MiddleHighProcessData*>(value1)->fStaggerTimer = (staggerTimer - afDelta);
-    const uint64_t value4 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
-    const float oldStaggerTimer = *reinterpret_cast<const float*>(value4 + 0x45c);
+reinterpret_cast<MiddleHighProcessData*>(middleHigh)->fStaggerTimer = (staggerTimer - afDelta);
+    const uint64_t middleHigh2 =reinterpret_cast<const uint64_t&>(self->pMiddleHigh);
+    const float oldStaggerTimer = *reinterpret_cast<const float*>(middleHigh2 + 0x45c);
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) >= oldStaggerTimer)) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(value4 + 0x45c) = 0;
+    *reinterpret_cast<uint32_t*>(middleHigh2 + 0x45c) = 0;
     *reinterpret_cast<uint32_t*>(arActor + 0x134) = (*reinterpret_cast<const uint32_t*>(arActor + 0x134) & 0xfffffdffu);
 }
 
@@ -14788,7 +14839,7 @@ struct MiddleLowProcessData {
 template <class T> void ReleaseNode(BSSimpleList<T> *node) {
   node->m_pkNext = 0;
   BSSimpleList_ObjectstoAcquire_dtor(node);
-  MemoryManager::Instance().Deallocate(node, false);
+  operator delete(node);
 }
 template <class T> void RemoveHead(BSSimpleList<T> *head) {
   BSSimpleList<T> *next = head->m_pkNext;
@@ -15155,7 +15206,7 @@ inline void DeleteFurnitureNode(FurnitureList* node)
     if (node)
     {
         BSSimpleList_TESObjectREFR_RemoveAll(node, nullptr, nullptr);
-        MemoryManager::Instance().Deallocate(node, false);
+        operator delete(node);
     }
 }
 
@@ -16373,7 +16424,7 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
                     ptr2->DeleteThis();
                 }
             }
-            MemoryManager::Instance().Deallocate(ptemp, false);
+            operator delete(ptemp);
         } while (pcurr != 0);
         apArg1.pHeadDeferredHideLimb = pcurr;
         return;
@@ -16424,7 +16475,7 @@ void MiddleHighUtil_ClearPerks(MiddleHighProcessData& arData)
             BSTArrayHeapAllocator_dtor(elem);
         }
 
-        MemoryManager::Instance().Deallocate(base, false);
+        operator delete(base);
     }
     arData.pPerkData = 0;
 }
@@ -16568,7 +16619,7 @@ void MiddleHighUtil::LoadQueuedItems(QueuedItem*& arpItem, unsigned int auiCount
         {
             --remaining;
 
-            QueuedItem* p = static_cast<QueuedItem*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+            QueuedItem* p = static_cast<QueuedItem*>(operator new(0x40));
             if (p)
             {
                 p->pNext = 0;
@@ -16644,7 +16695,7 @@ void MiddleHighUtil_InitLoadGame_QueuedItems(QueuedItem** arpHead, BGSLoadFormBu
             QueuedFile* payload = pitem->spQueuedFiles;
             if (payload && AtomicDecrement(&payload->iRefCount) == 0)
                 payload->Destroy(1);
-            MemoryManager::Instance().Deallocate(pitem, false);
+            operator delete(pitem);
         }
         else
         {
@@ -17113,13 +17164,13 @@ bool NiObject::CompareSubGraphIdleRootDataByID(const NiObject* arSubGraphID)
 struct TargetStruct
 {
     uint8_t unk00[0x10];
-    uint8_t unk10;
-    uint8_t unk11;
+    uint8_t cCount;
+    uint8_t cActiveCount;
 };
 
 extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_operator_call(void* rcx, TargetStruct* rdx)
 {
-    if (rdx->unk10 != 0 && rdx->unk11 != 0)
+    if (rdx->cCount != 0 && rdx->cActiveCount != 0)
     {
         return true;
     }
@@ -17205,12 +17256,12 @@ uint32_t AIProcess_MiddleHigh_lambda_78bb82ff_operator_call(lambda_78bb82ff* sel
 // @f4 0x140e86250  game/ai/AIProcess_MiddleHigh.cpp:2204
 namespace ns_AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call {
 struct A { void* arActor; };
-struct B { uint8_t unknown0[0x18]; uint32_t f18; void* f20; };
+struct B { uint8_t unknown0[0x18]; uint32_t EquipIndex; void* spData; };
 void EquippedWeaponData_GenerateFireLocationData(void* a, void* b, B* c, uint32_t d);
 // Dispatches the pair through the resolver.
 int AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call(A* a, B* arEquippedWeapon)
 {
-    EquippedWeaponData_GenerateFireLocationData(arEquippedWeapon->f20, a->arActor, arEquippedWeapon, arEquippedWeapon->f18);
+    EquippedWeaponData_GenerateFireLocationData(arEquippedWeapon->spData, a->arActor, arEquippedWeapon, arEquippedWeapon->EquipIndex);
     return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call
@@ -17367,7 +17418,7 @@ extern void* BGSActionData_vftable[];
 
 struct GameState {
     uint8_t unk00[0x358];
-    void* field358;
+    void* pObjectArray_103;
 };
 
 union FloatBits {
@@ -17408,7 +17459,7 @@ void DoKnockAction(void* arg)
     FloatBits zeroBits;
     zeroBits.f = 0.0f;
 
-    ActionInput_ctor(&knockdownAction, 2, arg, state->field358, 0, zeroBits.u);
+    ActionInput_ctor(&knockdownAction, 2, arg, state->pObjectArray_103, 0, zeroBits.u);
 
     BSFixedString_ctor(&knockdownAction.string28);
     BSFixedString_ctor(&knockdownAction.TargetAnimEvent);
@@ -17441,7 +17492,7 @@ extern "C" float fHk2BSScaleSC_AIProcess_MiddleHigh;
 
 struct Cls {
     uint8_t unk00[0x2a0];
-    uint8_t unk2a0[0x18];
+    uint8_t Context[0x18];
     void* Context_m_stateManager;
     uint8_t unk2c0[0x40];
     uint32_t iFlags;
@@ -17527,7 +17578,7 @@ extern "C" void SetupKnockOutCharController()
     __m128 o2 = _mm_or_ps(s2, o1);
     float scale = _mm_cvtss_f32(o2) * fHk2BSScaleSC_AIProcess_MiddleHigh;
     self->fFallStartHeight = scale;
-    uint32_t idx = hknpCharacterContext_getState(&self->unk2a0);
+    uint32_t idx = hknpCharacterContext_getState(&self->Context);
     void* res = hknpCharacterStateManager_getState(rbx, idx);
     void** vtbl2 = *reinterpret_cast<void***>(res);
     reinterpret_cast<void(*)(void*, void*)>(vtbl2[9])(res, self);

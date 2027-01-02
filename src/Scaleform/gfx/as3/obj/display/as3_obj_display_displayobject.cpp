@@ -19395,6 +19395,27 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_ctor(Graphics
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_ctor
 
 // @f4 0x1422472c0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspathcommand.cpp:42
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl_display
+{
+struct GraphicsPathCommand
+{
+    char pad0[0x54];
+    long CURVE_TO; // +0x54
+};
+}
+}
+}
+}
+}
+
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_GraphicsPathCommand_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -19403,7 +19424,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_display_GraphicsPathCommand_ctor(uint64_
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_GraphicsPathCommand_vftable);
   *(uint32_t *)(self + 10) = 6;
-  *(uint32_t *)((int64_t)self + 0x54) = 3;
+  reinterpret_cast<Scaleform::GFx::AS3::Classes::fl_display::GraphicsPathCommand*>(self)->CURVE_TO = 3;
   *(uint32_t *)(self + 0xb) = 2;
   *(uint64_t *)((int64_t)self + 0x5c) = 1;
   *(uint32_t *)((int64_t)self + 100) = 5;
@@ -20470,8 +20491,8 @@ struct SimpleButton
     void* __restrict m0; // +0x0
     char pad8[0x68];
     void* pContextMenu; // +0x70
-    void* __restrict m78; // +0x78
-    void* __restrict m80; // +0x80
+    void* __restrict OverStateObject; // +0x78
+    void* __restrict UpStateObject; // +0x80
     void* DownStateObject; // +0x88
     void* HitTestStateObject; // +0x90
 };
@@ -20484,8 +20505,8 @@ void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_ctor(SimpleButton* apA
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1, t);
     apArg1->pContextMenu = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_vftable;
-    apArg1->m78 = 0;
-    (&apArg1->m80)[0] = 0;
+    apArg1->OverStateObject = 0;
+    (&apArg1->UpStateObject)[0] = 0;
     apArg1->DownStateObject = 0;
     (&apArg1->HitTestStateObject)[0] = 0;
     return apArg1;

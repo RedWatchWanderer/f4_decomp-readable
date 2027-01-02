@@ -8,6 +8,7 @@
 #include <type_traits>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "shared/AStarNode.h"
@@ -5600,7 +5601,7 @@ void BSTScatterTableBase_Rehash_Actor_AITimeStamp(Table_BSTScatterTableBase_Reha
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -5629,7 +5630,7 @@ void BSTScatterTableBase_Rehash_Actor_AITimeStamp(Table_BSTScatterTableBase_Reha
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_Actor_AITimeStamp
@@ -5951,8 +5952,8 @@ int CombatPathingSearchPolicyStandard_SaveGame(void* member, void* key);
 
 struct CombatPathRequestGeneric {
     BSTSmartPointer_CombatPathingRequest spRequest;      // +0x00
-    uint8_t unk_08[0x18];        // +0x08
-    uint8_t unk_20[0x10];        // +0x20
+    uint8_t GoalData[0x18];        // +0x08
+    uint8_t SearchData[0x10];        // +0x20
 };
 
 struct PathingStreamSaveGame {
@@ -5995,8 +5996,8 @@ void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindValidLocation(
 
         PathingStreamSaveGame_dtor(&scope);
     }
-    CombatPathingGoalPolicyFindValidLocation_SaveGame(&owner->unk_08, apSaveGameBuffer);
-    CombatPathingSearchPolicyStandard_SaveGame(&owner->unk_20, apSaveGameBuffer);
+    CombatPathingGoalPolicyFindValidLocation_SaveGame(&owner->GoalData, apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(&owner->SearchData, apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindValidLocation
 

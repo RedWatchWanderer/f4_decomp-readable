@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include <new>
 #include "NiRefObject.h"
@@ -76,7 +77,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 
 typedef BSSimpleList<Actor *> ActorNode;
 struct ActorLink : ActorNode {
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     explicit ActorLink(Actor *p) : ActorNode(p) {}
 };
 // The node destructor detaches each successor before releasing it.
@@ -104,7 +104,7 @@ class ActorList : public ActorNode {
             ActorNode *next = node->m_pkNext;
             node->m_pkNext = 0;
             BSSimpleList_Actor_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
             m_pkNext = next;
         }
         m_item = 0;

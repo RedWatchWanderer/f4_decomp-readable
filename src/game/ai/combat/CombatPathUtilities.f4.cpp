@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
@@ -80,8 +81,6 @@ class CombatAnimatedPath : public CombatPath {
 public:
     CombatAnimatedPath(Actor* apActor, const NiPoint3& arPoint, CombatFlagsT<__int64> aFlags);
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 };
 
@@ -1049,8 +1048,6 @@ public:
     CombatMatchTargetAimController(CombatController* apController, BSPointerHandle<Actor> ahTarget,
         PRIORITY aePriority);
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 
 template <class T>
@@ -3376,7 +3373,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyFollow(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -3436,7 +3433,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPoin
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
 bool RegisterTrackingNode(Ref** self, void* apPath) {
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
@@ -3496,7 +3493,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPoin
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
 bool RegisterTrackingNode(Ref** self, void* apPath) {
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;
@@ -3569,7 +3566,7 @@ bool RegisterOwnerTrackingNode(CombatPathRequestAdapter_PathingRequestFly* owner
     PathingRequestFly* r = owner->spRequest->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->spRequest, r);
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
@@ -3714,7 +3711,7 @@ bool CombatPathRequestAdapter_PathingRequestFlyAction::CombatPathRequestAdapter_
 {
     BSTSmartPointer_BSPathingRequest object(spRequest->unk168);
     BSPathingRequest_CopyTo(spRequest, object.pPtr);
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution sppath(memory ? BSPathingSolution_ctor(memory) : nullptr);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, BSTSmartPointer_BSPathingRequest(object), &sppath);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, object.pPtr, &sppath) : false;
@@ -3787,7 +3784,7 @@ bool RegisterOwnerTrackingNode(CombatPathRequestAdapter_PathingRequestFlyHover* 
     PathingRequestFlyHover* r = owner->spRequest->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->spRequest, r);
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
@@ -3860,7 +3857,7 @@ bool RegisterOwnerTrackingNode(CombatPathRequestAdapter_PathingRequestFlyLand* o
     PathingRequestFlyLand* r = owner->spRequest->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->spRequest, r);
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
@@ -3933,7 +3930,7 @@ bool RegisterOwnerTrackingNode(CombatPathRequestAdapter_PathingRequestFlyOrbit* 
     PathingRequestFlyOrbit* r = owner->spRequest->sub;
     RefPtr sub(r);
     BSPathingRequest_CopyTo(owner->spRequest, r);
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, r, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, r, &node) : false;
@@ -4152,7 +4149,7 @@ class CombatPathDestinationLocations {
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDestinationLocations>, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x98, 0, false);  // sizeof(CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDestinationLocations>)
+    void* memory = operator new(0x98);  // sizeof(CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDestinationLocations>)
     return memory ? new (memory) CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDestinationLocations> : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
@@ -4163,7 +4160,7 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
-struct Allocated{static void* operator new(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}};
+struct Allocated{};
 struct Inner_PathingRequestFlyLand_ctor:Allocated{char fields[0x180];Inner_PathingRequestFlyLand_ctor();};
 struct CombatPathingRequestAdapter:Allocated{virtual ~CombatPathingRequestAdapter();long uiRefCount;char fields[0x164];CombatPathingRequestAdapter(Inner_PathingRequestFlyLand_ctor*);};
 struct CombatPathRequestAdapter_PathingRequestFlyLand{CombatPathingRequestAdapter* spRequest;CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest();};

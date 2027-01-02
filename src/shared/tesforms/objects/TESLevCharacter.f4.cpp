@@ -3,7 +3,7 @@
 #include <string.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14031c270  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_ctor {
@@ -90,7 +90,6 @@ struct TESLeveledList_AllocateNewLeveledListArray_Slot
     TESLeveledList_AllocateNewLeveledListArray_Slot() : pForm(NULL), pItemExtra(NULL), unk10(0x10001), cChanceNone(0) {}
     ~TESLeveledList_AllocateNewLeveledListArray_Slot() {}
 
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void  operator delete[](void*) {}
 
     void*    pForm;

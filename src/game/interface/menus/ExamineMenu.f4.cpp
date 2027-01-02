@@ -14,6 +14,7 @@
 #include <new>
 #include <memory>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "Setting.h"
@@ -142,7 +143,6 @@ class ExtraDataList
 {
 public:
     ExtraDataList();
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*);
     volatile long iRefCount;
     char pad04[0x24];
@@ -620,18 +620,6 @@ namespace ns_ExamineMenu_Call {
 // src: PC_PDB_2019 0x140b181b0 (function name, parameter and the locals cleanedNameBuf, nameBuf, info, currentText,
 // itemArray, requiredItems, lambda, uicount, tagResult, args, selectedIndex, resetRotation, reshow, isCookingMenu, cmenuName)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 namespace Scaleform
 {
@@ -2194,7 +2182,7 @@ void ExamineMenu_ShowInspectMenu(BSPointerHandle_TESObjectREFR* ahOwner, void* a
         InventoryInterface_Handle_dtor(item);
         PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_LOWER_REASON::LR_INSPECT);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);
+        void* memory = operator new(0x28);
         Object* pparams = memory ? WorkbenchMenuBase_InitParams_ctor(memory) : 0;
         pparams->formId = ahOwner->iBits;
         InventoryInterface_Handle_operator_assign(&pparams->handle, ahItem);
@@ -2861,7 +2849,7 @@ public:
   ~BSStringT_char_1() {
     char *buffer = pString;
     if (buffer)
-      MemoryManager::Instance().Deallocate(buffer, false);
+      operator delete[](buffer);
   }
   unsigned Length() const {
     return sLen == 0xffff ? static_cast<unsigned>(strlen(pString)) : sLen;
@@ -3818,7 +3806,7 @@ public:
   ~BSStringT() {
     char *buffer = pString;
     if (buffer) {
-      MemoryManager::Instance().Deallocate(buffer, false);
+      operator delete[](buffer);
       pString = 0;
     }
   }
@@ -5099,7 +5087,6 @@ public:
     VatsEffectTarget(NiAVObject* apObject);
     ~VatsEffectTarget();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     long refCount;
@@ -5286,14 +5273,6 @@ public:
     explicit VatsEffectTarget(NiAVObject* apObject);
     ~VatsEffectTarget();
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
-    static void operator delete(void* apBlock)
-    {
-        MemoryManager::Instance().Deallocate(apBlock, false);
-    }
 
     uint32_t uiRefCount;
     uint32_t unk004;
@@ -5548,8 +5527,7 @@ void ExamineMenu::CreateModdedInventoryItem()
     const InventoryUserUIInterfaceEntry& entry = InvInterface.GetEntry(GetSelectedIndex());
     const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
     if (pitem) {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ExtraDataList), 0, false);
-        ExtraDataList* plist = memory ? new (memory) ExtraDataList : 0;
+        ExtraDataList* plist = new ExtraDataList;
         if (pitem->GetExtraDataAt(entry.GetFirstStack())) {
             plist->CopyList(pitem->GetExtraDataAt(entry.GetFirstStack()));
         }
@@ -5779,12 +5757,6 @@ void ExamineMenu::UpdateItemSelectList()
 namespace ns_ExamineMenu_ItemSelect {
 // src: PC_PDB_2019 0x140b1de10 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 namespace Scaleform
 {
@@ -6305,8 +6277,8 @@ bool ExamineMenu::TryCreate()
             char buildQuestion[0x104];
             memset(buildQuestion, 0, sizeof(buildQuestion));
             GetBuildConfirmQuestion(buildQuestion, sizeof(buildQuestion));
-            ExamineConfirmMenu_ICallback* pCallback = new (MemoryManager::Instance().Allocate(sizeof(ExamineConfirmMenu_ICallback), 0, false)) ExamineConfirmMenu_ICallback(this);
-            ExamineConfirmMenu::InitDataBuild* pInitData = new (MemoryManager::Instance().Allocate(sizeof(ExamineConfirmMenu::InitDataBuild), 0, false)) ExamineConfirmMenu::InitDataBuild(buildQuestion, GetBuildItemName(), *GetCurrentModChoiceData()->pRequiredItems, consumedItems);
+            ExamineConfirmMenu_ICallback* pCallback = new (operator new(sizeof(ExamineConfirmMenu_ICallback))) ExamineConfirmMenu_ICallback(this);
+            ExamineConfirmMenu::InitDataBuild* pInitData = new ExamineConfirmMenu::InitDataBuild(buildQuestion, GetBuildItemName(), *GetCurrentModChoiceData()->pRequiredItems, consumedItems);
             ShowConfirmMenu(pInitData, pCallback);
         }
         else
@@ -9164,16 +9136,11 @@ public:
     void Get(BSStringT_char_1* out, TESForm* owner);
 };
 
-inline void HeapFree(void* block)
-{
-    MemoryManager::Instance().Deallocate(block, false);
-}
-
 inline BSStringT_char_1::~BSStringT_char_1()
 {
     if (pString)
     {
-        HeapFree(pString);
+        operator delete[](pString);
         pString = 0;
     }
 }
@@ -9566,7 +9533,7 @@ public:
         char* block = pString;
         if (block)
         {
-            MemoryManager::Instance().Deallocate(reinterpret_cast<OwnedObject*>(block), false);
+            operator delete[](reinterpret_cast<OwnedObject*>(block));
             pString = 0;
         }
     }
@@ -10395,12 +10362,6 @@ namespace ns_nsWorkbenchUtils_GiveSpareChangeToPlayer {
 
 // src: PC_PDB_2019 0x140b25af0 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
@@ -14417,9 +14378,6 @@ class BGSObjectInstanceExtra : public BSExtraData {
 public:
     virtual ~BGSObjectInstanceExtra();
     BGSObjectInstanceExtra() : BSExtraData(0x35), pValues(0) {}
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     unsigned RemoveMod(const BGSMod::Attachment::Mod*, unsigned char);
     void AddMod(const BGSMod::Attachment::Mod&, unsigned char, unsigned char, bool);
     unsigned RemoveInvalidMods(const BGSAttachParentArray*);

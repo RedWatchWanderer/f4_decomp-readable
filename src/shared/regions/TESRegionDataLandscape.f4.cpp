@@ -6,6 +6,7 @@
 #include "fields/TESRegionDataLandscape.h"
 #include "types/TESRegionDataLandscape.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14028cd30  shared/regions/TESRegionDataLandscape.cpp:36
 namespace ns_TESRegionDataLandscape_ctor_2 {
@@ -28,7 +29,7 @@ uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *aData)
 {
     TESRegionData_ctor_2(self,aData);
     *(uint8_t ***)self = (uint8_t **)(&TESRegionDataLandscape_vftable);
-    uint8_t *this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false)));
+    uint8_t *this_00 = ((uint8_t *)(operator new(0x10)));
     uint64_t v3 = 0;
     *(uint64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture = (this_00 != nullptr ? TESTexture_ctor(this_00) : v3);
     char *v4 = ((char *)(((BSFixedString *)((uint8_t *)(reinterpret_cast<int64_t&>(reinterpret_cast<TESRegionDataLandscape*>(aData)->pCanopyShadowTexture) + 8)))->QString()));
@@ -56,8 +57,6 @@ class TESTexture : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     TESTexture();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     BSFixedString TextureName;
 };
 

@@ -16,6 +16,7 @@
 #include "types/ID3D11DeviceContext.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/D3D_FEATURE_LEVEL.h"
 #include "enums/DXGI_FORMAT.h"
 #include "enums/DXGI_SWAP_EFFECT.h"
@@ -428,7 +429,6 @@ extern void NVGodrays_Initialize();
 
 struct RendererResourceList {
   RendererResourceList() : pHead(0), pTail(this), p10(0), p18(0), p20(0), p28(0), uiCount(0) {}
-  static void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
   void *pHead;
   void *pTail;
   void *p10;

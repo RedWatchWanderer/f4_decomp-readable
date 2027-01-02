@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -340,7 +341,7 @@ unsigned int AnimationFileVisitor::operator()(const BSResource::FileID& arFileID
                 FilePathUtilities::SplitExt(filenameNoExt.c_str(), filenameNoExt, unused);
                 streamName = filenameNoExt.c_str();
             }
-            FileList* created = new (MemoryManager::Instance().Allocate(sizeof(FileList), 0, false)) FileList;
+            FileList* created = new (operator new(sizeof(FileList))) FileList;
             const unsigned int newSize = created->size;
             const unsigned int oldSize = filenameA.size;
             const FileList* parray = created;

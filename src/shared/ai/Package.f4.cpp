@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -164,8 +165,6 @@ public:
 
 	void Copy(PackageTarget* apOther);
 
-	static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	uint8_t eTargType;
 	TESForm* pObject;

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -267,7 +268,7 @@ TESCustomPackageData::TESCustomPackageData(TESFile* apFile, PACK_CUSTOM_DATA aCu
     pTemplateParent = (TESPackage*)(uintptr_t)aCustomData.iTemplateParentFormID;
     if (!aCustomData.iTemplateParentFormID) {
         pProcedureTree = LoadProcedureTreeItem(apFile);
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSPackageDataNameMap), 0, false);
+        void* pMemory = operator new(sizeof(BGSPackageDataNameMap));
         spNameMap = pMemory ? ((BGSPackageDataNameMap*)pMemory)->Construct() : 0;
         spNameMap.pPtr->Load(apFile);
     }
@@ -1637,7 +1638,7 @@ void TESCustomPackageData::InitWaitForDialoguePackageData()
     PackageDataFlags* pFlags = static_cast<PackageDataFlags*>(CreatePackageData(kPackageDataBoolTypeName));
     pFlags->uiFlags |= 2;
     BGSPackageDataLocation* phere = static_cast<BGSPackageDataLocation*>(CreatePackageData(kPackageDataLocationTypeName));
-    void* pMemory = MemoryManager::Instance().Allocate(sizeof(PackageLocation), 0, false);
+    void* pMemory = operator new(sizeof(PackageLocation));
     PackageLocation* phereLoc = pMemory ? static_cast<PackageLocation*>(pMemory)->PackageLocation_ctor() : 0;
     phereLoc->SetLocType((PACK_LOC_TYPE)PLT_CURRLOC);
     phere->pLocation = phereLoc;
@@ -2787,7 +2788,7 @@ void* BGSPackageDataNameMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSPackageDataNameMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2802,7 +2803,7 @@ void* TESCustomPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
     TESCustomPackageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

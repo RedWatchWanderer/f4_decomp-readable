@@ -20,7 +20,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -352,7 +352,7 @@ NativePackageFunction* NativePackageFunction::BSScript_NativeFunction0_TESPackag
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -367,7 +367,7 @@ void* BSScript_NativeFunction0_TESPackage_TESPackage_scalar_deleting_dtor(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/character/BGSScenePhase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <memory>
 #include <string.h>
@@ -1113,7 +1113,7 @@ extern "C" void ScenePhaseResultsCallBack_operator_call(Obj* self)
 // @f4 0x1405a0320
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScenePhase(void** self, uint32_t flags) {
@@ -1136,7 +1136,7 @@ void* DeleteConcreteEventCallbackFactoryOfScenePhaseResultsCallBack(void* object
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1152,7 +1152,7 @@ void* ScenePhaseResultsCallBack_scalar_deleting_dtor(void* object, uint32_t flag
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1214,8 +1214,6 @@ class IEventCallback : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IEventCallback();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class IEventCallbackFactory

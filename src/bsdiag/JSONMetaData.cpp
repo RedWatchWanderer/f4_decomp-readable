@@ -18,6 +18,7 @@
 #include "enums/BGSJSONUtil_DataType.h"
 #include "layout/BSTBTreePolicy_Value_Value.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14296ecf0  bsdiag/JSONMetaData.cpp:128
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData {
@@ -1928,7 +1929,7 @@ struct TrivialPooled
 TrivialPooled* TrivialPooled::BSTScrapSet_Entry_scalar_deleting_dtor_Json(unsigned int a_flags)
 {
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

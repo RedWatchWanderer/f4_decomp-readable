@@ -1,6 +1,7 @@
 // Functions of bsmain/BSMultiBoundCapsule in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -43,11 +44,6 @@ public:
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
     virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint();
     virtual BSMultiBoundCapsule* Clone(void* arg);      // slot 26
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     NiPoint3 PointA;   // 0x18
     NiPoint3 PointB;   // 0x24
@@ -98,8 +94,8 @@ extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
 struct Cls {
     uint8_t unk00[0x18];
-    uint8_t unk18[0xc];
-    uint8_t unk24[0xc];
+    uint8_t PointA[0xc];
+    uint8_t PointB[0xc];
     uint8_t unk30[0x8];
 };
 
@@ -111,8 +107,8 @@ struct Cls_arg {
 extern "C" void BSMultiBoundCapsule_LoadBinary(Cls* self, Cls_arg* arg)
 {
     BSMultiBoundShape_LoadBinary(self);
-    NiPoint3_LoadBinary(self->unk18, arg);
-    NiPoint3_LoadBinary(self->unk24, arg);
+    NiPoint3_LoadBinary(self->PointA, arg);
+    NiPoint3_LoadBinary(self->PointB, arg);
     void* p = arg->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(p);
     uint64_t r = reinterpret_cast<uint64_t (__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, self->unk30, 4);
@@ -162,7 +158,7 @@ void BSMultiBoundShape_ctor(NiObject*);
 
 NiObject* BSMultiBoundCapsule_CreateObject()
 {
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	NiObject* r1 = static_cast<NiObject*>(operator new(0x38));
 	if (r1)
 	{
 	BSMultiBoundShape_ctor(r1);
@@ -325,7 +321,7 @@ void* DeleteBSMultiBoundCapsule(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

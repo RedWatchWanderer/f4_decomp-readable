@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <windows.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -319,7 +320,6 @@ class WaitingOnQuestStageItemScripts : public BSIntrusiveRefCounted {
 namespace QuestMgrInternal {
 class WaitingOnQuestStartScripts : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     bool Load(const BSStorage& aStorage);
@@ -329,8 +329,6 @@ public:
 
 class WaitingOnQuestStageScripts : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     WaitingOnQuestStageScripts(unsigned int auiQuestFormID) : uiQuestFormID(auiQuestFormID) {}
     bool Load(const BSStorage& aStorage);
@@ -341,8 +339,6 @@ public:
 
 class WaitingOnProcessEventScripts : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     bool Load(const BSStorage& aStorage);
 

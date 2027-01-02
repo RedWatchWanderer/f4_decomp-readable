@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <new>
 #include <intrin.h>
@@ -434,8 +435,6 @@ public:
 class BSAnimNoteListener {
 public:
     BSAnimNoteListener();
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
 
     void* unk00;
     void* ReceiverA_m_pBase;
@@ -498,10 +497,6 @@ class BSAnimNoteListener
 public:
     ~BSAnimNoteListener();
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 };
 
 void BSTScatterTableBase_dtor_NiControllerSequence(void* table);

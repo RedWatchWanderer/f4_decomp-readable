@@ -13,6 +13,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
@@ -637,7 +638,7 @@ void BSTScatterTableBase_KillTable_UniqueBehaviorServerHelper(PoolOwner* owner, 
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -1157,7 +1158,7 @@ void BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -1684,7 +1685,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_hkbBehaviorGraph_BSTScatterTable
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1693,7 +1694,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_hkbBehaviorGraph_BSTScatterTable
 // @f4 0x141719580
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_UniqueBehaviorServerHelper {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_UniqueBehaviorServerHelper(void** self, uint32_t flags) {
@@ -1738,7 +1739,7 @@ RefCountedObject** BSTSmartPointer_scalar_deleting_dtor_hkbBehaviorGraph(RefCoun
         }
     }
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(slot, false);
+        operator delete(slot);
     }
     return slot;
 }
@@ -1752,7 +1753,7 @@ void* CleanupQueue_scalar_deleting_dtor_BehaviorGraphQueuePolicy(void* apArg1, i
     CleanupQueue_dtor_BehaviorGraphQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1770,7 +1771,7 @@ extern "C" void* UniqueBehaviorServerHelper_scalar_deleting_dtor(void* self, int
     BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(p + 0x18);
     BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2236,7 +2237,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_UniqueBehaviorServerHelper(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_UniqueBehaviorServerHelper
 
@@ -2681,7 +2682,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbBehaviorGraph
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper {
 void BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper
 
@@ -3492,7 +3493,7 @@ void BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper(BSTScatterTableBase* 
 	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(BSTScatterTableEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -3521,7 +3522,7 @@ void BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper(BSTScatterTableBase* 
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper
 

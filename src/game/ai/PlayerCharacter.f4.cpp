@@ -19,6 +19,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include <float.h>
 #include <string.h>
@@ -1535,7 +1536,7 @@ bool PlayerCharacter::AddQuestStageItem(TESQuestStageItem* stageItem)
     }
 
     if (head->m_item) {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(QuestStageList), 0, false);
+        void* storage = operator new(sizeof(QuestStageList));
         QuestStageList* node;
         if (storage) {
             const auto previousItem = head->m_item;
@@ -4076,8 +4077,6 @@ class BSSimpleList
 public:
     ~BSSimpleList() { RemoveAll(0, 0); }
 
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
     bool IsEmpty() const { return !m_pkNext && !m_item; }
 
     void RemoveAll(void (*apDeallocateFn)(BSSimpleList<T>*, void*), void* apArg);
@@ -4567,7 +4566,6 @@ class BSSimpleList<Crime*>
 {
 public:
     ~BSSimpleList();
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     // Q14: the list's empty test, head removal and item removal as inline members of the stand-in
     __forceinline bool IsEmpty() const { return !m_pkNext && !m_item; }
@@ -4623,7 +4621,6 @@ class Crime
 {
 public:
     ~Crime();
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     uint64_t uiUnk00;      // 00
     ActorHandle hCriminal; // 08
@@ -9856,9 +9853,6 @@ class BSAnimationGraphChannel : public BSTSmartPointerIntrusiveRefCount {
 public:
     BSAnimationGraphChannel(const BSFixedString &n) : ChannelName(n), iValue(0) {}
     virtual ~BSAnimationGraphChannel();
-    static void *operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     BSFixedString ChannelName;
     uint32_t iValue;
 };
@@ -10616,8 +10610,6 @@ public:
     explicit VatsEffectTarget(NiAVObject* apTarget);   // 0x1401e7d70
     ~VatsEffectTarget();                              // 0x1401e7e60
 
-    // src: reasoned (allocated through the engine's memory manager)
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     long uiRefCount;            // 0x0

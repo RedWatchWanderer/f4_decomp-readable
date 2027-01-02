@@ -44,6 +44,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1420419c0  bsmenu/UI.cpp:88
 namespace ns_UI_ctor {
@@ -174,9 +175,9 @@ struct UI
     uint8_t padc9[0x57];
     unsigned char m120; // +0x120
     uint8_t pad121[0x57];
-    unsigned char m178; // +0x178
+    unsigned char ReleasedMoviesA; // +0x178
     uint8_t pad179[0x17];
-    unsigned char m190; // +0x190
+    unsigned char MenuStack; // +0x190
     uint8_t pad191[0x1f];
     unsigned char m1b0; // +0x1b0
 };
@@ -207,8 +208,8 @@ UI::~UI()
 {
     this->m0 = UI_vftable;
     BSTScatterTableBase_KillTable_UIMenuEntry(&this->m1b0, BSTScatterTableKernel_NoOpFunctor_UIMenuEntry, 1);
-    BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_dtor(&this->m190);
-    Object2* sub = (Object2*)&this->m178;
+    BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_dtor(&this->MenuStack);
+    Object2* sub = (Object2*)&this->ReleasedMoviesA;
     void* value11 = sub->m0;
     if (sub->m0 != 0)
     {
@@ -2236,7 +2237,7 @@ struct IMenu
 struct Object2
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pRenderer; // +0x18
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
@@ -2261,9 +2262,9 @@ int UI_lambda_5be6560c_operator_call(void* apArg1, IMenu* arMenu)
     unsigned char result3 = arMenu->PassesRenderConditionText(2, BSFixedString_QEmptyString_empty);
     if (result3 != 0)
     {
-        BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
+        BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->pRenderer);
         IMenu_DisplayMenu(arMenu, IMenu_IsMenuDisplayEnabled(arMenu));
-        BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
+        BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->pRenderer);
     }
     return BSContainer::Continue;
 }
@@ -2481,7 +2482,7 @@ struct IMenu
 struct Object2
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pRenderer; // +0x18
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
@@ -2505,9 +2506,9 @@ int UI_lambda_ea11dcdf_operator_call(void* apArg1, IMenu* arMenu)
     unsigned char result3 = arMenu->PassesRenderConditionText(5, BSFixedString_QEmptyString_empty);
     if (result3 != 0)
     {
-        BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
+        BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->pRenderer);
         IMenu_DisplayMenu(arMenu, 0);
-        BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m18);
+        BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->pRenderer);
     }
     return BSContainer::Continue;
 }
@@ -3768,9 +3769,9 @@ struct BSTScatterTableBase
 struct Object2
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* Value_spMenu;
     uint8_t pad10[0x10];
-    void* m20;
+    void* pNext;
 };
 
 void BSFixedString_dtor(void*);
@@ -3784,13 +3785,13 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(BSTScatterTableBase* apArg1, void
     {
         for (uint32_t uisize = (uint32_t)apArg1->uiSize; uisize-- != 0;)
         {
-            if (pentry->m20 != zero)
+            if (pentry->pNext != zero)
             {
                 ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
-                (&pentry->m20)[0] = zero;
-                if (pentry->m8 != nullptr)
+                (&pentry->pNext)[0] = zero;
+                if (pentry->Value_spMenu != nullptr)
                 {
-                    Scaleform_RefCountImpl_Release(pentry->m8);
+                    Scaleform_RefCountImpl_Release(pentry->Value_spMenu);
                 }
                 BSFixedString_dtor(pentry);
             }
@@ -3799,7 +3800,7 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(BSTScatterTableBase* apArg1, void
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -5160,7 +5161,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_UIMenuEntry(BSTScatterTableEntry
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5181,7 +5182,7 @@ extern "C" Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_scalar_deleting_dtor(Scalefo
         Scaleform_RefCountImpl_Release(p);
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5202,7 +5203,7 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_UIMessage(std_unique_ptr_sc
         fn(obj, 1);
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5217,7 +5218,7 @@ void* UI_scalar_deleting_dtor(void* apArg1, int apArg2)
     UI_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5299,14 +5300,14 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apTh
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
 	if (aValue->pObject)
 	{
 	Scaleform_RefCountImpl_AddRef(aValue->pObject);
 	}
-	v2->u0 = aValue->pObject;
+	ploc->u0 = aValue->pObject;
 	}
 	}
 	return iindex;

@@ -17,7 +17,7 @@
 #include "types/TESObjectCELL.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "layout/BGSSaveGameBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140007d40  shared/ai/BGSAIWorldLocationPointRadius.cpp:51
 namespace ns_BGSAIWorldLocationPointRadius_ctor {
@@ -749,7 +749,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationPointRadius(void* obje
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -765,7 +765,7 @@ void* BGSAIWorldLocationPointRadius_scalar_deleting_dtor(void* object, uint32_t 
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -1,6 +1,6 @@
 // Functions of bsmain/BSDistantObjectInstanceDataBlock in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 
@@ -27,9 +27,9 @@ public:
 
 BSDistantObjectInstanceDataBlock::~BSDistantObjectInstanceDataBlock() {
     void* oldInstances = pData;
-    MemoryManager::Instance().Deallocate(oldInstances, false);
+    operator delete[](oldInstances);
     void* oldTransforms = pIDs;
-    MemoryManager::Instance().Deallocate(oldTransforms, false);
+    operator delete[](oldTransforms);
 }
 
 // @f4 0x141d02c40  bsmain/BSDistantObjectInstanceDataBlock.cpp:85
@@ -71,10 +71,6 @@ public:
 NiObject* BSDistantObjectInstanceDataBlock::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSDistantObjectInstanceDataBlock), 0, false);
-    if (memory) {
-        return new (memory) BSDistantObjectInstanceDataBlock;
-    }
-    return 0;
+    return new BSDistantObjectInstanceDataBlock;
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_CreateObject

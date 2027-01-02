@@ -1,7 +1,7 @@
 // Functions of bsshader/BSPSysSimpleColorModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiColorA.h"
 #include "types/NiCloningProcess.h"
 
@@ -37,10 +37,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* memory);
 };

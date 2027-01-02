@@ -142,16 +142,16 @@ int hkImage_Descriptor_getNumBitsPerPixel(int64_t self)
   if (isInterleaved == '\0') {
     return -1;
   }
-  int64_t value4 = (int64_t)*(int *)(self + 0x10);
+  int64_t i = (int64_t)*(int *)(self + 0x10);
   int index = 0;
-  if (0 < value4) {
+  if (0 < i) {
     value3 = (uint8_t *)(*(int64_t *)(self + 8) + 10);
     do {
       sizeOf = (int)hkImage_getSizeOf((uint64_t)(*value3));
       value3 += 0xc;
       index += sizeOf;
-      --value4;
-    } while (value4 != 0);
+      --i;
+    } while (i != 0);
   }
   return index * 8;
 }
@@ -176,6 +176,12 @@ void* hkImage_dtor(hkImage* apArg1)
 
 // @f4 0x1420387e0  Havok/common/imageutilities/image/hkImage.cpp:128
 namespace ns_hkImage_createImage {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkDefaultImage_ctor(uint64_t, uint64_t);
@@ -183,7 +189,7 @@ extern void hkDefaultImage_ctor(uint64_t, uint64_t);
 void hkImage_createImage(uint64_t imageInfo)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x38);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x38);
   if (value1 == 0) {
     return;
   }

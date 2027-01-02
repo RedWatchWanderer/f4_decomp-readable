@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiTextKeyExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -201,7 +202,7 @@ NiTextKeyExtraData::~NiTextKeyExtraData()
             NiTextKey_dtor(key);
         }
 
-        MemoryManager::Instance().Deallocate((char *)keys - 8, false);
+        operator delete[]((char *)keys - 8);
     }
 
     NiExtraData_dtor(this);
@@ -249,7 +250,7 @@ void* NiTextKeyExtraData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiTextKeyExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

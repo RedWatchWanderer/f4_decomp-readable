@@ -687,7 +687,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x90];
-    void* m90; // +0x90
+    void* pRtlCaptureStackBackTrace; // +0x90
 };
 
 extern Object* s_impl;
@@ -696,9 +696,9 @@ void hkStackTracerImpl_ensureInitialized(void*, void*, int, int);
 int hkStackTracer_getStackTrace(hkStackTracer* apArg1, void* trace, int maxtrace, int framesToSkip)
 {
     hkStackTracerImpl_ensureInitialized(s_impl, trace, maxtrace, framesToSkip);
-    if (s_impl->m90 != 0)
+    if (s_impl->pRtlCaptureStackBackTrace != 0)
     {
-        return ((unsigned short (*)(int, int, void*, int))s_impl->m90)(framesToSkip, maxtrace, trace, 0);
+        return ((unsigned short (*)(int, int, void*, int))s_impl->pRtlCaptureStackBackTrace)(framesToSkip, maxtrace, trace, 0);
     }
     return 0;
 }

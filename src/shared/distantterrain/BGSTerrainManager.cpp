@@ -38,9 +38,10 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/TES.h"
 #include "layout/TESObjectCELL.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.inl"
 #include "types/TESObjectCELL.h"
+#include "types/BSDistantObjectInstanceRenderer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -498,7 +499,7 @@ void BGSTerrainManager_Show()
 {
     BGSTerrainChunk_AttachWater(1);
     const uint64_t callResult2 = BSDistantObjectInstanceRenderer_QInstance();
-    *reinterpret_cast<uint8_t*>(callResult2 + 0x70) = 1;
+    reinterpret_cast<BSDistantObjectInstanceRenderer*>(callResult2)->bEnabled = 1;
     const uint64_t activeManager = BGSTerrainManager_pActiveManager;
     if (activeManager == 0) {
         BGSTerrainManager_bUpgradeLODTextures = 1;
@@ -661,6 +662,12 @@ bool BGSTerrainManager_QPendingLoads()
 
 // @f4 0x1407c2770  shared/distantterrain/BGSTerrainManager.cpp:659
 namespace ns_BGSTerrainManager_GetCurrentWorldHasLOD {
+struct BGSTerrainManager
+{
+    char pad0[0x3D];
+    char bHasLOD; // +0x3D
+};
+
 class TES;
 extern TES* tes;
 uint64_t TES_GetWorldSpace(uint64_t);
@@ -676,7 +683,7 @@ uint8_t BGSTerrainManager_GetCurrentWorldHasLOD(void)
     terrainManager = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
     if (terrainManager != 0) {
       value2 = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
-      if (*(char *)(value2 + 0x3d) != '\0') {
+      if (reinterpret_cast<BGSTerrainManager*>(value2)->bHasLOD != '\0') {
         return 1;
       }
     }
@@ -1274,7 +1281,7 @@ uint8_t* BGSTerrainManager::InitChildNodeBuffer()
     }
     uiTotalChildNodes = uitotal;
     uint32_t bytes = uitotal * 5 * 16;
-    uint8_t* pbuffer = (uint8_t*)MemoryManager::Instance().Allocate(bytes, 0, false);
+    uint8_t* pbuffer = (uint8_t*)ourMalloc(bytes);
     pChildNodeBufferStart = pbuffer;
     pChildNodeBufferCurr = pbuffer + 0x50;
     pChildNodeBufferEnd = pbuffer + bytes;
@@ -1315,7 +1322,7 @@ void BGSTerrainManager::FreeEntries()
             ++p;
         } while (p < pend);
         void* block = pChildNodeBufferStart;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         pChildNodeBufferCurr = 0;
         pChildNodeBufferEnd = 0;
         pChildNodeBufferStart = 0;
@@ -2030,7 +2037,7 @@ void* BGSTerrainNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSTerrainNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2057,7 +2064,7 @@ void* BGSTerrainUpdateManager_scalar_deleting_dtor(BGSTerrainUpdateManager* obje
     BSTArrayBase_dtor(&object->PendingUpdates_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2072,7 +2079,7 @@ void* BSDistantObjectInstanceRenderer_scalar_deleting_dtor(void* apArg1, int apA
     BSDistantObjectInstanceRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2109,7 +2116,7 @@ void BSDistantObjectInstanceRenderer_KillSDM(void)
     void* p = BSDistantObjectInstanceRenderer_pInstance;
     if (!p) return;
     BSDistantObjectInstanceRenderer_dtor(p);
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_KillSDM
 

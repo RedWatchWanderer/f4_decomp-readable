@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdarg.h>
 #include "shared/ScrapBuffer.h"
@@ -924,10 +924,6 @@ class TESQuest;
 class BGSDialogueBranch : public Base_TESForm_dtor
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~BGSDialogueBranch() throw()
     {
@@ -975,7 +971,7 @@ void TESForm_ctor(Result1*);
 
 Result1* ConcreteFormFactory_BGSDialogueBranch_119_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x40));
 	if (r1)
 	{
 	TESForm_ctor(r1);

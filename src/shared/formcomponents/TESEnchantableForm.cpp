@@ -8,7 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
 #include "BaseFormComponent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140150420  shared/formcomponents/TESEnchantableForm.cpp:28
 namespace ns_TESEnchantableForm_ctor {
@@ -319,7 +319,7 @@ void* TESEnchantableForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

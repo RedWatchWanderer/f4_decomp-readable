@@ -80,7 +80,7 @@ struct hkDisplayCylinder;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -107,9 +107,9 @@ struct hkDisplayCylinder
     uint8_t pad0[0x10];
     void* m_geometry; // +0x10
     uint8_t pad18[0x58];
-    unsigned char m70; // +0x70
+    unsigned char m_top; // +0x70
     uint8_t pad71[0xf];
-    unsigned char m80; // +0x80
+    unsigned char m_bottom; // +0x80
     uint8_t pad81[0xf];
     float m_radius; // +0x90
     int m_numSides; // +0x94
@@ -124,7 +124,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hkDisplayCylinder_buildGeometry(hkDisplayCylinder* apArg1)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkGeometry* result2 = result->m58->blockAlloc(0x30);
+    hkGeometry* result2 = result->m_heap->blockAlloc(0x30);
     hkGeometry* value3;
     if (result2 != 0)
     {
@@ -145,7 +145,7 @@ void hkDisplayCylinder_buildGeometry(hkDisplayCylinder* apArg1)
     int numSides = apArg1->m_numSides;
     float radius = apArg1->m_radius;
     apArg1->m_geometry = value3;
-    hkGeometryUtils_createCylinderGeometry(&apArg1->m70, &apArg1->m80, radius, numSides, apArg1->m_numHeightSegments, value3);
+    hkGeometryUtils_createCylinderGeometry(&apArg1->m_top, &apArg1->m_bottom, radius, numSides, apArg1->m_numHeightSegments, value3);
 }
 }   // namespace ns_hkDisplayCylinder_buildGeometry
 

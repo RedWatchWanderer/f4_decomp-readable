@@ -1,7 +1,7 @@
 // Functions of game/ai/custompackages/CustomPackage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -600,7 +600,7 @@ CustomActorPackageData* CustomActorPackageData_scalar_deleting_dtor(CustomActorP
 	ActorPackageData_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

@@ -13,7 +13,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/Collector.h"
@@ -1196,7 +1196,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     __int64 v1143;
     __int64 v1144;
     __int64 v1145;
-    __int64 v1146;
+    __int64 terminator;
     unsigned int v1147;
     __int64 v1148;
     unsigned int v1149;
@@ -1280,10 +1280,10 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
         goto LCopy;
     }
     v1145 = *(__int64*)((char*)(v1143) + 16);
-    v1146 = *(__int64*)((char*)(v1007) + 16);
-    if (v1145 == v1146) {
+    terminator = *(__int64*)((char*)(v1007) + 16);
+    if (v1145 == terminator) {
         if (v1144 != (__int64)0) {
-            *(__int64*)((char*)(v1144) + 16) = v1146;
+            *(__int64*)((char*)(v1144) + 16) = terminator;
         }
         *(__int64*)((char*)(v1143) + 16) = (__int64)0;
         *(int*)((char*)(v1007) + 8) += 1;
@@ -4284,7 +4284,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call(cha
 // @f4 0x141274a00
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -4303,7 +4303,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_FavoritesMenu(OwnedObject* objec
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4318,7 +4318,7 @@ void* FavoritesManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     FavoritesManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5384,7 +5384,7 @@ void atexit_spInputLayer_FavoritesMenu()
     void* value = spInputLayer;
     if (value != 0) {
         if (BSInputEnableLayer_DecRef(value) == 0) {
-            MemoryManager::Instance().Deallocate(value, false);
+            operator delete(value);
         }
     }
 }

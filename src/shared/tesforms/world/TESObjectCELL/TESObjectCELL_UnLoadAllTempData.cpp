@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "f4_common.h"
 #include <new>
 #include <utility>
@@ -163,7 +164,7 @@ struct ReferenceSet {
         }
       }
       Entry *block = entries;
-      MemoryManager::Instance().Deallocate(block, false);
+      ourFree(block);
       entries = 0;
       capacity = 0;
     } else {

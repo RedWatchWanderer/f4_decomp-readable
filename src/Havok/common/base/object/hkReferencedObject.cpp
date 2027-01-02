@@ -98,6 +98,12 @@ int hkReferencedObject_getLockMode()
 
 // @f4 0x1414ba100  Havok/common/base/object/HkReferencedObject.cpp:137
 namespace ns_hkReferencedObject_lockAll {
+struct hkReferencedObjectLock
+{
+    char pad0[0x14];
+    int m_lockCount; // +0x14
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint64_t hkSingleton_hkReferencedObjectLock_s_instance;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
@@ -108,11 +114,11 @@ void hkReferencedObject_lockAll(void)
   int64_t value1 = hkSingleton_hkReferencedObjectLock_s_instance;
   int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   if (*(int *)(memoryRouter + 0x78) == 0x23df4554) {
-    ++*(int *)(value1 + 0x14);
+    ++reinterpret_cast<hkReferencedObjectLock*>(value1)->m_lockCount;
     return;
   }
   EnterCriticalSection((void *)(value1 + 0x28));
-  *(uint32_t *)(value1 + 0x14) = 1;
+  reinterpret_cast<hkReferencedObjectLock*>(value1)->m_lockCount = 1;
   *(uint32_t *)(memoryRouter + 0x78) = 0x23df4554;
 }
 }   // namespace ns_hkReferencedObject_lockAll

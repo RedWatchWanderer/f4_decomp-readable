@@ -312,15 +312,15 @@ struct MovementCorrection
     void Read(BSPathingStreamRead& arStream);
     int eCorrectionType; // +0x0
     uint8_t pad4[0x8];
-    unsigned char mc; // +0xc
+    unsigned char Parameters_0_z; // +0xc
     uint8_t padd[0x6f];
-    unsigned char m7c; // +0x7c
+    unsigned char fCorrectionStartTime; // +0x7c
     uint8_t pad7d[0x3];
-    unsigned char m80; // +0x80
+    unsigned char fCorrectionEndTime; // +0x80
     uint8_t pad81[0x3];
-    unsigned char m84; // +0x84
+    unsigned char fCorrectionStartRotateTime; // +0x84
     uint8_t pad85[0x3];
-    unsigned char m88; // +0x88
+    unsigned char fCorrectionEndRotateTime; // +0x88
     uint8_t pad89[0x3];
     float fTotalTime; // +0x8c
 };
@@ -334,7 +334,7 @@ void MovementCorrection::Read(BSPathingStreamRead& arStream)
         arStream.DoRead(&tmp);
         this->eCorrectionType = tmp;
     }
-    void* cur = &this->mc;
+    void* cur = &this->Parameters_0_z;
     __int64 cur2 = 0xa;
     do
     {
@@ -344,11 +344,11 @@ void MovementCorrection::Read(BSPathingStreamRead& arStream)
         cur = (uint8_t*)cur + 0xc;
         --cur2;
     } while ((cur2) != 0);
-    arStream.vf1(&this->m7c);
-    arStream.vf1(&this->m80);
+    arStream.vf1(&this->fCorrectionStartTime);
+    arStream.vf1(&this->fCorrectionEndTime);
     arStream.vf1(&this->fTotalTime);
-    arStream.vf1(&this->m84);
-    arStream.vf1(&this->m88);
+    arStream.vf1(&this->fCorrectionStartRotateTime);
+    arStream.vf1(&this->fCorrectionEndRotateTime);
 }
 }   // namespace ns_MovementCorrection_Read
 

@@ -8,7 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "BSTSingletonSDM.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiPoint2.h"
@@ -456,9 +456,6 @@ class TESWaterObject : public NiRefObject
 public:
     TESWaterObject(NiAVObject* apWaterObj);
 
-    // the class allocator: water objects live on the memory manager's heap
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     NiPlane kWaterPlane;
     NiPointer<NiAVObject> spWaterObject;

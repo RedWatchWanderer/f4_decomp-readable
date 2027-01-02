@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <stdlib.h>
@@ -512,7 +513,7 @@ void BSSimpleList_char_dtor_FileFinder(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_char_dtor_FileFinder(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -552,7 +553,7 @@ void* BSSimpleList_char_scalar_deleting_dtor_FileFinder(void* apArg1, int apArg2
     BSSimpleList_char_dtor_FileFinder(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -626,7 +627,7 @@ extern "C" void BSSimpleList_char_RemoveHead_FileFinder(BSSimpleList_char_ptr* s
             return;
         }
         BSSimpleList_char_dtor_FileFinder(pkNext);
-        MemoryManager::Instance().Deallocate(pkNext, false);
+        operator delete(pkNext);
         return;
     }
     self->m_item = nullptr;
@@ -649,7 +650,7 @@ struct FileFinder
 void FileFinder::FileFinder_RemovePath(uint32_t aiIndex)
 {
     void* memory = PathA_pBuffer[aiIndex];
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
     uint32_t size = base.size;
     uint32_t count = 1;
     uint32_t remaining = size - aiIndex - 1;

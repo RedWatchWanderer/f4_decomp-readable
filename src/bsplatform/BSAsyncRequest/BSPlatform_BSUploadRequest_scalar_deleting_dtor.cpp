@@ -1,11 +1,9 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include <functional>
 #include "shared/BSStorage.h"
 
-inline void __cdecl operator delete(void* apMemory) throw() { MemoryManager::Instance().Deallocate(apMemory, false); }
-inline void __cdecl operator delete[](void* apMemory) throw() { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 
 namespace BSPlatform

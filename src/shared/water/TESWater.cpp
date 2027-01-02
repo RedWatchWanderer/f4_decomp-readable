@@ -378,18 +378,35 @@ void TESWaterObject::TESWaterObject_dtor()
 
 // @f4 0x1407db760  shared/water/TESWater.cpp:303
 namespace ns_TESWaterObject_SetPosition {
+struct TESWaterObject
+{
+    char pad0[0x1C];
+    uint32_t kWaterPlane_m_fConstant; // +0x1C
+    char pad20[0x18];
+    uint64_t spWaterReflections; // +0x38
+    char pad40[0x8];
+    uint64_t spWaterDisplacement; // +0x48
+};
+
+struct NiPoint3
+{
+    char pad0[0x8];
+    uint32_t z; // +0x8
+};
+
 uint64_t TESWaterDisplacement_SetPosition(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void TESWaterObject_SetPosition(uint64_t self, uint64_t arPos, uint64_t arg3, uint64_t arg4)
 {
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
-    const uint64_t waterDisplacement = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    TESWaterObject* pTESWaterObject = reinterpret_cast<TESWaterObject*>(self);
+    pTESWaterObject->kWaterPlane_m_fConstant = reinterpret_cast<NiPoint3*>(arPos)->z;
+    const uint64_t waterDisplacement = pTESWaterObject->spWaterDisplacement;
     if (waterDisplacement != 0) {
         TESWaterDisplacement_SetPosition(waterDisplacement, arPos, arg3, arg4);
     }
-    const uint64_t waterReflections = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint64_t waterReflections = pTESWaterObject->spWaterReflections;
     if (waterReflections != 0) {
-        *reinterpret_cast<uint32_t*>(waterReflections + 0x20) = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
+        *reinterpret_cast<uint32_t*>(waterReflections + 0x20) = reinterpret_cast<NiPoint3*>(arPos)->z;
     }
 }
 }   // namespace ns_TESWaterObject_SetPosition
@@ -451,7 +468,7 @@ struct TESWaterDisplacement
 struct Object2
 {
     uint8_t pad0[0x88];
-    NiNode* m88; // +0x88
+    NiNode* spWaterRoot; // +0x88
 };
 
 struct NiNode
@@ -544,7 +561,7 @@ void* TESWaterDisplacement_dtor(TESWaterDisplacement* apArg1)
     apArg1->m0 = TESWaterDisplacement_vftable;
     if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem != 0)
     {
-        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->m88->DetachChild(apArg1->spDisplacementGeometry);
+        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->spWaterRoot->DetachChild(apArg1->spDisplacementGeometry);
     }
     if (apArg1->spDisplacementGeometry != 0)
     {

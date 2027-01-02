@@ -3,24 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 
 // src: PC_PDB_2019 0x140b69f40 (function name, parameters and the locals strmanifestName, manifestFile, pluginFiles,
 // strPath, wasDisabledVal and undefVal)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types)
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 namespace BSStringPool
 {

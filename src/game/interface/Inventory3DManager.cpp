@@ -25,6 +25,7 @@
 #include <stdint.h>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/Counts.h"
 #include "shared/DatabaseHandles.h"
@@ -1873,10 +1874,6 @@ public:
     VatsEffectTarget(NiAVObject* apObject) throw();
     ~VatsEffectTarget() throw();
 
-    static void* operator new(size_t aSize) throw() {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
     static void operator delete(void* apPtr) throw() {
         MemoryManager::Instance().Deallocate(apPtr, false);
     }
@@ -1982,11 +1979,6 @@ public:
 
     void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     long DecRefCount() { return _InterlockedDecrement(&m_uiRefCount); }
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* pMemory)
     {
@@ -3241,14 +3233,14 @@ extern "C" uint8_t Inventory3DManager_AllRenderingDisabled;
 
 struct Inventory3DManager {
     uint8_t unk00[0xc0];
-    uint8_t unkC0[0x3c];
+    uint8_t str3DRendererName[0x3c];
     uint32_t DisableRendererUsers_uiSize;
     uint32_t DisableRendererUsers_uiFree;
 };
 
 extern "C" int Inventory3DManager_lambda_130e467d_operator_call(void* self, Inventory3DManager* apManager)
 {
-    void* result = Interface3D_Renderer_GetByName(&apManager->unkC0);
+    void* result = Interface3D_Renderer_GetByName(&apManager->str3DRendererName);
     if (result != nullptr) {
         uint8_t cl;
         if (Inventory3DManager_AllRenderingDisabled != 0 || apManager->DisableRendererUsers_uiSize - apManager->DisableRendererUsers_uiFree != 0) {
@@ -3297,7 +3289,7 @@ namespace ns_Inventory3DManager_lambda_69226b11_operator_call {
 // checksum, then requests "<model>_1.nif" (falling back to the third-person model) and adds the handle to the queue.
 
 inline void MemoryManagerFree(void* memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // std::string as laid out by VC++ 2012, released through the game's memory manager.
@@ -6329,11 +6321,11 @@ struct NewInventoryMenuItemMaterialSwapTextureLoadTask
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
     uint8_t pad61[0x27];
-    unsigned char m88; // +0x88
+    unsigned char HandlesA; // +0x88
     uint8_t pad89[0x1f];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0xf];
-    unsigned char mb8; // +0xb8
+    unsigned char TexturesToLoadA; // +0xb8
     uint8_t padb9[0x17];
     IOTask* spMaterialTask; // +0xd0
 };
@@ -6372,7 +6364,7 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
             value->vf0(1);
         }
     }
-    Object3* sub = (Object3*)&apArg1->mb8;
+    Object3* sub = (Object3*)&apArg1->TexturesToLoadA;
     void* value8 = sub->pBuffer;
     if (sub->pBuffer != 0)
     {
@@ -6395,7 +6387,7 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
     }
     BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
-    BSTArray_Clear_BSTextureDB_1(&apArg1->m88, 1);
+    BSTArray_Clear_BSTextureDB_1(&apArg1->HandlesA, 1);
     BSTArrayBase_dtor(&apArg1->ma8);
     BSResource_IEntryDB_PostFlushNotify_dtor(&apArg1->m60);
     QueuedFile_dtor(apArg1);
@@ -6457,18 +6449,18 @@ extern "C" uint8_t Inventory3DManager_AllRenderingDisabled;
 
 struct Cls {
     uint8_t unk00[0xc0];
-    uint8_t unkC0[0x3c];
-    uint32_t f0fc;
-    uint32_t f100;
+    uint8_t str3DRendererName[0x3c];
+    uint32_t DisableRendererUsers_uiSize;
+    uint32_t DisableRendererUsers_uiFree;
 };
 
 extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_130e467d_operator_call(void* self, void** akKey)
 {
     Cls* obj = static_cast<Cls*>(*akKey);
-    uint8_t* result = static_cast<uint8_t*>(Interface3D_Renderer_GetByName(&obj->unkC0));
+    uint8_t* result = static_cast<uint8_t*>(Interface3D_Renderer_GetByName(&obj->str3DRendererName));
     if (result != nullptr) {
         uint8_t cl;
-        if (Inventory3DManager_AllRenderingDisabled != 0 || obj->f0fc - obj->f100 != 0) {
+        if (Inventory3DManager_AllRenderingDisabled != 0 || obj->DisableRendererUsers_uiSize - obj->DisableRendererUsers_uiFree != 0) {
             cl = 0;
         } else {
             cl = 1;
@@ -6639,7 +6631,7 @@ QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_1(
 // @f4 0x141293f80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_Inventory3DManager(void** self, uint32_t flags) {
@@ -6679,7 +6671,7 @@ BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* BSTScatterTableEntry_scala
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -6694,7 +6686,7 @@ void* BSTTuple_BSFixedString_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6760,7 +6752,7 @@ HandleEntry* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMater
     }
     if (deleteFlag & 1)
     {
-        MemoryManager::Instance().Deallocate(this_, false);
+        operator delete(this_);
     }
     return this_;
 }
@@ -6811,7 +6803,7 @@ void* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleE
     }
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -6827,7 +6819,7 @@ void* Inventory3DManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     Inventory3DManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6842,7 +6834,7 @@ void* LoadedInventoryModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     BaseLoadedInventoryModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6857,7 +6849,7 @@ void* nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_scal
     nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6874,7 +6866,7 @@ void* nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_scala
     nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

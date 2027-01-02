@@ -88,12 +88,12 @@ void NiParticles_CopyMembers(NiParticles* self, NiParticles* pDest)
     }
     const uint64_t value11 = IRendererResourceManager_pInstance;
     const uint64_t callResult2 = reinterpret_cast<IRendererResourceManager*>(value11)->DecRefParticleShape(destRendererData);
-    const uint64_t value14 = reinterpret_cast<uint64_t>(self->pRendererData);
-    if (value14 == 0) {
+    const uint64_t rendererData = reinterpret_cast<uint64_t>(self->pRendererData);
+    if (rendererData == 0) {
         return;
     }
     const uint64_t value15 = IRendererResourceManager_pInstance;
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->IncRefParticleShape(value14);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->IncRefParticleShape(rendererData);
     BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), reinterpret_cast<uint64_t>(self->pRendererData));
 }
 }   // namespace ns_NiParticles_CopyMembers

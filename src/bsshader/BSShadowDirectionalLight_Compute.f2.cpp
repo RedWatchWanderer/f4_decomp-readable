@@ -1,7 +1,7 @@
 // Functions of bsshader/BSShadowDirectionalLight_Compute in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14286d950  bsshader/BSShadowDirectionalLight_Compute.cpp:47
 class BSIStream;
@@ -10,9 +10,6 @@ class BSComputeShader {
 public:
   BSComputeShader(const char *) throw();
   unsigned int LoadTechniquesFromStream(BSIStream *) throw();
-  static void *operator new(unsigned __int64 size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   static void operator delete(void *) {}
   char data[0x50];
 };

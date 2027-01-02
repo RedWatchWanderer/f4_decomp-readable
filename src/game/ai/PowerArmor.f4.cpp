@@ -18,6 +18,7 @@
 #include "ENUM_FORM_ID.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
@@ -5806,9 +5807,6 @@ public:
 
 class BGSObjectInstanceExtra : public BSExtraData {
 public:
-    static void* operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     BGSObjectInstanceExtra() : BSExtraData(0x35), pValues(0) {}
     virtual ~BGSObjectInstanceExtra();
@@ -5831,9 +5829,6 @@ public:
 
 class ExtraDataList {
 public:
-    static void* operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     ExtraDataList();
 

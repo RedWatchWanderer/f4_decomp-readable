@@ -3985,6 +3985,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_dtor(Displac
 
 // @f4 0x1423dc550
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_display
+{
+struct BitmapData
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_GFx_AS3_Instance_dtor(void* self);
@@ -4002,10 +4023,10 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_dto
         if (reinterpret_cast<uintptr_t>(p) & 1) {
             self->MapBitmap = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>(p)->RefCount;
             if ((v & 0x3FFFFF) != 0) {
                 v -= 1;
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20) = v;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>(p)->RefCount = v;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
@@ -7913,7 +7934,7 @@ struct BevelFilter
 struct Object
 {
     char pad000[0x20];
-    float m_f20;  // 0x20
+    float Params_BlurX;  // 0x20
 };
 
 // Stores the scaled value as a double.
@@ -7921,7 +7942,7 @@ struct Object
 void BevelFilter::blurXGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
-    *result = (double)(obj->m_f20 * 0.05f);
+    *result = (double)(obj->Params_BlurX * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet
 
@@ -8177,7 +8198,7 @@ struct BevelFilter
 struct Object
 {
     char pad000[0x24];
-    float m_f24;  // 0x24
+    float Params_BlurY;  // 0x24
 };
 
 // Stores the scaled value as a double.
@@ -8185,7 +8206,7 @@ struct Object
 void BevelFilter::blurYGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
-    *result = (double)(obj->m_f24 * 0.05f);
+    *result = (double)(obj->Params_BlurY * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYGet
 
@@ -9686,7 +9707,7 @@ struct BevelFilter
 struct Object
 {
     char pad000[0x3c];
-    float m_f3c;  // 0x3c
+    float Distance;  // 0x3c
 };
 
 // Stores the scaled value as a double.
@@ -9694,7 +9715,7 @@ struct Object
 void BevelFilter::distanceGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
-    *result = (double)(obj->m_f3c * 0.05f);
+    *result = (double)(obj->Distance * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceGet
 
@@ -11035,6 +11056,18 @@ void DisplacementMapFilter::modeSet(const Value&, const ASString& value)
 
 // @f4 0x1423e08f0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:188
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet {
+namespace Scaleform
+{
+namespace Render
+{
+struct BevelFilter
+{
+    char pad0[0x1C];
+    unsigned int Params_Passes; // +0x1C
+};
+}
+}
+
 class BevelFilter {
 public:
     virtual void ReservedSlot0() = 0;
@@ -11063,7 +11096,7 @@ public:
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t self, uint64_t result)
 {
     const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
-    *reinterpret_cast<uint32_t*>(result) = *reinterpret_cast<const uint32_t*>(callResult1 + 0x1c);
+    *reinterpret_cast<uint32_t*>(result) = reinterpret_cast<Scaleform::Render::BevelFilter*>(callResult1)->Params_Passes;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet
 

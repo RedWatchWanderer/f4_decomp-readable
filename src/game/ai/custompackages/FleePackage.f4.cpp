@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 #include "NiRefObject.h"
@@ -35,7 +35,6 @@ public:
     unsigned iRad, uiRefCollectionIndex;
     TESForm* pObject;
     void SetLocReference(TESObjectREFR*);
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 extern void PackageLocation_SetLocCell(PackageLocation*, TESForm*);
 
@@ -43,14 +42,12 @@ enum PACK_TARG_TYPE { kReference };
 class PackageTarget {
 public:
     PackageTarget();
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     unsigned char eTargType;
     TESForm* pObject;
     int iValue;
     ~PackageTarget();
     void SetTargType(PACK_TARG_TYPE);
     void SetTargReference(TESObjectREFR*);
-    void operator delete(void* mem) { MemoryManager::Instance().Deallocate(mem, false); }
 };
 enum PTYPE { kFlee = 22 };
 class TESPackage : public TESForm {

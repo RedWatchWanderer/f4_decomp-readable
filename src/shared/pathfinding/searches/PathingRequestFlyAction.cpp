@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/searches/PathingRequestFlyAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -690,7 +690,7 @@ IBSTCreator<BSPathingRequest>* IBSTCreator<BSPathingRequest>::AutoRegisterCreato
     this->IBSTCreator::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -707,7 +707,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyAction(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -725,7 +725,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -749,7 +749,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyAction_ScalarD
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -764,7 +764,7 @@ void* PathingRequestFlyAction_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -792,7 +792,7 @@ PathingRequestFlyAction* BSTDerivedCreator<PathingRequestFlyAction, BSPathingReq
     const int initialized = 2;
 
     const size_t objectSize = 0x198;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return PathingRequestFlyAction_ctor(storage);
     }

@@ -666,7 +666,7 @@ struct hkDataWorldDict
     uint8_t pad0[0x10];
     void* m_tracker; // +0x10
     uint8_t pad18[0x8];
-    unsigned char m20; // +0x20
+    unsigned char m_typeManager; // +0x20
 };
 
 void hkDataWorldDict_ObjectTracker_untrackClass(void*, void*);
@@ -676,10 +676,10 @@ void* hkTypeManager_getClass(void*, void*);
 void hkDataWorldDict_removeClass(hkDataWorldDict* apArg1, hkDataClass& klass)
 {
     void* result = klass.m_impl->getName(&klass);
-    void* result2 = hkTypeManager_getClass(&apArg1->m20, result);
+    void* result2 = hkTypeManager_getClass(&apArg1->m_typeManager, result);
     if (result2 != 0)
     {
-        hkTypeManager_removeClass(&apArg1->m20, result2);
+        hkTypeManager_removeClass(&apArg1->m_typeManager, result2);
     }
     hkDataClassImpl* value4 = klass.m_impl;
     klass.m_impl = 0;
@@ -804,7 +804,7 @@ struct ObjectTracker
     uint64_t m_objectsFromClass_m_indexMap_m_map_m_elem;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_interns;
 };
 
 struct hkDataWorldDict
@@ -845,10 +845,10 @@ void hkDataWorldDict_addClassMember(hkDataWorldDict* outer, hkDataClassDict** kl
     Result* result;
 
     if (name != 0) {
-        result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&container->unk78, name, 0);
+        result = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&container->m_interns, name, 0);
         if (result == nullptr) {
             result = hkString_strDup(name);
-            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&container->unk78, result, result);
+            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&container->m_interns, result, result);
         }
     } else {
         result = nullptr;
@@ -1962,7 +1962,7 @@ struct hkDataClassDict
     unsigned int m_memSizeAndExternalCount; // +0x8
     int m_count; // +0xc
     hkDataWorldDict* m_world; // +0x10
-    unsigned char m18; // +0x18
+    unsigned char m_name; // +0x18
     uint8_t pad19[0x7];
     int m_version; // +0x20
     uint8_t pad24[0x4];
@@ -1993,7 +1993,7 @@ void* hkDataClassDict_ctor(hkDataClassDict* apArg1, hkDataWorldDict* root, void*
     apArg1->m0 = hkDataClassDict_vftable;
     apArg1->m_world = root;
     auto t1 = root->m_tracker;
-    hkDataWorldDict_ObjectTracker_internClassNameHandle((t1), &apArg1->m18, name, version);
+    hkDataWorldDict_ObjectTracker_internClassNameHandle((t1), &apArg1->m_name, name, version);
     apArg1->m_version = version;
     apArg1->m_parent = 0;
     apArg1->m_enums_m_data = 0;
@@ -6621,15 +6621,15 @@ extern "C" int StructArrayImplementation_findOrAdd(void* self);
 struct Object {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* m_impl;
     uint32_t unk18;
     uint32_t unk1c;
 };
 
 extern "C" void StructArrayImplementation_Object_asArray(Object* self)
 {
-    int index = StructArrayImplementation_findOrAdd(self->unk10);
-    uint8_t* base = reinterpret_cast<uint8_t*>(self->unk10);
+    int index = StructArrayImplementation_findOrAdd(self->m_impl);
+    uint8_t* base = reinterpret_cast<uint8_t*>(self->m_impl);
     uint8_t* table = *reinterpret_cast<uint8_t**>(base + 0x10);
     void* entry = *reinterpret_cast<void**>(table + (static_cast<int64_t>(index) * 2) * 8 + 8);
     uint32_t arg = self->unk18;
@@ -7749,7 +7749,7 @@ struct Result {
     uint32_t unk00;
     uint32_t m_tupleSize;
     uint64_t value;
-    uint32_t unk10;
+    uint32_t m_size;
     uint32_t m_stride;
 };
 
@@ -7757,12 +7757,12 @@ Result* VariableIntArrayImplementation_asStridedBasicArray(VariableIntArrayImple
 {
     if (source->m_arrayType == 0) {
         arrOut->unk00 = 7;
-        arrOut->unk10 = source->m_int32Array_m_size;
+        arrOut->m_size = source->m_int32Array_m_size;
         arrOut->value = source->m_int32Array_m_data;
         arrOut->m_stride = 4;
     } else {
         arrOut->unk00 = 9;
-        arrOut->unk10 = source->m_int64Array_m_size;
+        arrOut->m_size = source->m_int64Array_m_size;
         arrOut->value = source->m_int64Array_m_data;
         arrOut->m_stride = 8;
     }

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSReadWriteLock.h"
 #include "BSNonReentrantSpinLock.h"
 #include <stdint.h>
@@ -191,7 +192,7 @@ struct Cls {
     uint32_t msgType;
     uint32_t pad04;
     RefCounted* spRequest;
-    uint8_t unk10[0x10];
+    uint8_t spSolution[0x10];
 };
 
 extern "C" Cls* BSActorPathingMessage_operator_assign(Cls* self, Cls* other)
@@ -210,7 +211,7 @@ extern "C" Cls* BSActorPathingMessage_operator_assign(Cls* self, Cls* other)
             }
         }
     }
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&self->unk10, &other->unk10);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&self->spSolution, &other->spSolution);
     return self;
 }
 
@@ -345,11 +346,6 @@ class PathManagerImpl
 {
 public:
     ~PathManagerImpl() throw();
-
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     char pad00[0x60];
     void* Server_HaveWork;    // 0x60
@@ -1092,7 +1088,6 @@ class PathingTaskData
 {
 public:
     ~PathingTaskData();
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
     void Process();
     unsigned int uiRefCount;
@@ -1463,21 +1458,21 @@ extern unsigned char PathingTaskData_ProcessPhysicsPathingTask_address[];
 
 uint32_t BSPathManager_lambda_86052b62_operator_call(lambda_86052b62* self, uint64_t arg2, BSTSmartPointer_PathingTaskData* aspTaskData)
 {
-    PathingTaskData* value1 = aspTaskData->pPtr;
-    if (value1->bWaitingForRayCasts != 0) {
+    PathingTaskData* pathingTaskData = aspTaskData->pPtr;
+    if (pathingTaskData->bWaitingForRayCasts != 0) {
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self->jobsSubmitted);
-        value1->bFirstOfJobBatch = static_cast<uint8_t>(value4 == 0);
+        pathingTaskData->bFirstOfJobBatch = static_cast<uint8_t>(value4 == 0);
         const uint64_t value7 = reinterpret_cast<uint64_t>(aspTaskData->pPtr);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self->apPhysicsPathingJobList);
         const uint64_t callResult1 = BSJobs_JobList_AddJob(value8, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value7, 0);
         *reinterpret_cast<uint32_t*>(self->jobsSubmitted) = (*reinterpret_cast<const uint32_t*>(self->jobsSubmitted) + 1);
         return BSContainer::Continue;
     }
-    if (value1->bWaitingForHavokPath == 0) {
+    if (pathingTaskData->bWaitingForHavokPath == 0) {
         return BSContainer::Continue;
     }
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self->jobsSubmitted);
-    value1->bFirstOfJobBatch = static_cast<uint8_t>(value5 == 0);
+    pathingTaskData->bFirstOfJobBatch = static_cast<uint8_t>(value5 == 0);
     const uint64_t value8 = reinterpret_cast<uint64_t>(aspTaskData->pPtr);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self->apPhysicsPathingJobList);
     const uint64_t callResult1 = BSJobs_JobList_AddJob(value9, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value8, 0);
@@ -2318,7 +2313,7 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* released = map->buckets;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             map->count = 0;
             map->buckets = 0;
         }
@@ -2370,7 +2365,7 @@ void BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunc
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* released = map->buckets;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             map->count = 0;
             map->buckets = 0;
         }
@@ -2585,11 +2580,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -2600,9 +2595,9 @@ void* BSTObjectArena_ctor_PathingTaskData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -2722,7 +2717,7 @@ struct PathManagerServer
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char pHead; // +0x50
     uint8_t pad51[0x7];
     void* ppTail; // +0x58
     void* HaveWork; // +0x60
@@ -2745,7 +2740,7 @@ void* PathManagerServer_ctor(PathManagerServer* apArg1)
 {
     BSThread_ctor(apArg1);
     apArg1->m0 = PathManagerServer_vftable;
-    Object2* __restrict sub = (Object2*)&apArg1->m50;
+    Object2* __restrict sub = (Object2*)&apArg1->pHead;
     sub->m0 = 0;
     apArg1->ppTail = sub;
     apArg1->HaveWork = (CreateEventA(0, 0, 0, 0));

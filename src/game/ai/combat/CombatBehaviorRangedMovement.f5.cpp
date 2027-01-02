@@ -18,6 +18,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
@@ -860,9 +861,6 @@ public:
 
     NiPointer<CombatPath> pPath;
 
-    // Q14: the engine's heap operators for its path controllers (allocation through the memory manager)
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMemory) { MemoryManager::Instance().Deallocate(pvMemory, false); }
 };
 
 class CombatApproachTargetPathController : public CombatPathController

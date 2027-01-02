@@ -18,6 +18,7 @@
 #include "BSSpinLock.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
@@ -3727,7 +3728,6 @@ public:
     ExtraDataList();
     ~ExtraDataList();
 
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void SetModRank(unsigned int auiRank);
@@ -4767,6 +4767,12 @@ uint32_t ExamineMenu_lambda_e1ec67da_helper_func_cdecl(layout::BSTTuple_TESBound
 
 // @f4 0x140b27590  game/interface/menus/ExamineMenu.cpp:4270
 namespace ns_ExamineMenu_lambda_f5a114ca_operator_call {
+struct BGSConstructibleObject
+{
+    char pad0[0x50];
+    void* pRequiredItemA; // +0x50
+};
+
 struct Self
 {
     uint64_t m_uField0;
@@ -4784,7 +4790,7 @@ int ExamineMenu_lambda_f5a114ca_operator_call(Self* self, void* arMod)
     {
         Pair tmp;
         tmp.a = self->m_uField0;
-        BGSTypedFormValuePair_ForEachPair_lambda_e475e2b7(&tmp, *(void**)((char*)precipe + 0x50));
+        BGSTypedFormValuePair_ForEachPair_lambda_e475e2b7(&tmp, reinterpret_cast<BGSConstructibleObject*>(precipe)->pRequiredItemA);
     }
     return BSContainer::Continue;
 }
@@ -6112,9 +6118,9 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
     unsigned int formFlags;
 
     __int64 v1025;
-    __int64 v1026;
+    __int64 acRank;
 
-    __int64 v1029;
+    __int64 bfound;
     unsigned int v1032;
     {
     unsigned char t5;
@@ -6122,7 +6128,7 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
     pmod = BGSObjectInstanceExtra_GetModFromID((int)(arData->uiObjectID));
 
         if (pmod != (__int64)0) {
-          __int64 v1028;
+          __int64 bfound2;
             v1021 = self->arFunctor;
             if (arData->bDisabled == (unsigned char)0) {
                 if (*(unsigned char*)((char*)(v1021->abIgnoreCollections)) != (unsigned char)0) {
@@ -6140,14 +6146,14 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
                 v1025 = t1;
               }
                 if (reinterpret_cast<__int64>(pmod) == *(__int64*)((char*)(v1025))) {
-                    v1026 = *(__int64*)((char*)(v1025) + 8);
-                    if (*(unsigned char*)((char*)(v1026)) == (unsigned char)(arData->ucRank)) {
-                        v1028 = (*(__int64*)((char*)(v1025) + 16));
-                        *(unsigned char*)((char*)(v1028)) = (unsigned char)(v1007);
+                    acRank = *(__int64*)((char*)(v1025) + 8);
+                    if (*(unsigned char*)((char*)(acRank)) == (unsigned char)(arData->ucRank)) {
+                        bfound2 = (*(__int64*)((char*)(v1025) + 16));
+                        *(unsigned char*)((char*)(bfound2)) = (unsigned char)(v1007);
                     }
                 }
-                v1029 = *(__int64*)((char*)(v1025) + 16);
-                v1007 = (unsigned char)(*(unsigned char*)((char*)(v1029)) == (unsigned char)(0));
+                bfound = *(__int64*)((char*)(v1025) + 16);
+                v1007 = (unsigned char)(*(unsigned char*)((char*)(bfound)) == (unsigned char)(0));
             }
         }
     } while (0);
@@ -13210,8 +13216,8 @@ struct TESForm {
 // The handler's owning object.  src: reasoned name
 struct Handler {
     unsigned char pad00[0x18];  // 0x00
-    void* field18;              // 0x18
-    uint32_t field20;           // 0x20
+    void* pObject;              // 0x18
+    uint32_t uiIndex;           // 0x20
 };
 
 extern "C" bool TESObjectMISC_GetDisplayIndex(void* object);
@@ -13221,9 +13227,9 @@ extern "C" void BSTArray_Add_BGSComponent(Handler* self, TESForm* event, bool re
 int ExamineMenu_ComponentBuilderFunctor_operator_call(Handler* self, TESForm* apForm)
 {
     if (apForm->cFormType == 8) {
-        BSTArray_Add_BGSComponent(self, apForm, TESObjectMISC_GetDisplayIndex(self->field18));
-        if (!self->field20)
-            self->field20 = 1;
+        BSTArray_Add_BGSComponent(self, apForm, TESObjectMISC_GetDisplayIndex(self->pObject));
+        if (!self->uiIndex)
+            self->uiIndex = 1;
     }
     return BSContainer::Continue;
 }
@@ -13250,7 +13256,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingFeatured
 {
     object->BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13270,7 +13276,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<ShowingFeaturedItemVaultBoyEv
 {
     BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13294,7 +13300,7 @@ void* Scaleform_GFx_Value_ObjectInterface_ArrVisitor_scalar_deleting_dtor(ArrVis
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate((OwnedObject*)sink, false);
+        operator delete((OwnedObject*)sink);
     }
     return sink;
 }
@@ -13310,7 +13316,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CheckItemSelectListFunc_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -13333,7 +13339,7 @@ void* ScalarDeletingDestructor(ComponentCountVerifyFunc* object, unsigned int fl
 {
     ComponentCountVerifyFunc_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13383,7 +13389,7 @@ void* ScalarDeletingDestructor(ExitCallback* object, unsigned int flags)
 {
     object->ExitCallback::~ExitCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13398,7 +13404,7 @@ void* ExamineMenu_FXExamineMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
     ExamineMenu_FXExamineMenu_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -13408,7 +13414,7 @@ void* ExamineMenu_FXExamineMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor {
 
 struct BSGFxShaderFXTarget{void* field0;void* pObjectInterface;void* field10;void* mValue;void* DataAux;void* pFunctionsA_pBuffer;void* field30;void* field38;void* pParentDisplayObject;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* ShaderFXObjectsA_pBuffer;void* field98;void* fielda0;void* fielda8;void BSGFxShaderFXTarget_dtor();};struct FXExamineSubMenu:BSGFxShaderFXTarget{BSGFxShaderFXTarget Bracket_mc;FXExamineSubMenu* ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned);};
-FXExamineSubMenu* FXExamineSubMenu::ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned flags){Bracket_mc.BSGFxShaderFXTarget_dtor();BSGFxShaderFXTarget::BSGFxShaderFXTarget_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+FXExamineSubMenu* FXExamineSubMenu::ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned flags){Bracket_mc.BSGFxShaderFXTarget_dtor();BSGFxShaderFXTarget::BSGFxShaderFXTarget_dtor();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor
 
 // @f4 0x140b30210
@@ -13462,7 +13468,7 @@ void* FindFormFunc::Destroy(unsigned int flags)
     visitorVtable = Scaleform_GFx_Value_ObjectInterface_ArrVisitor_vftable;
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }
@@ -13488,7 +13494,7 @@ void* ScalarDeletingDestructor(InspectModeRepeatHandler* object, unsigned int fl
 {
     object->InspectModeRepeatHandler::~InspectModeRepeatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13517,7 +13523,7 @@ void* ScalarDeletingDestructor(ModConfirmCallback* object, unsigned int flags)
 {
     object->ModConfirmCallback::~ModConfirmCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13535,7 +13541,7 @@ void* ScalarDeletingDestructor(RemoveUsedCountFunc* object, unsigned int flags)
 {
     RemoveUsedCountFunc_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13564,7 +13570,7 @@ void* ScalarDeletingDestructor(ScrapItemCallback* object, unsigned int flags)
 {
     object->ScrapItemCallback::~ScrapItemCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14179,7 +14185,7 @@ struct InputEvent
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QLTrigger_local_static_guard;
@@ -14200,10 +14206,10 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apEven
             BSFixedString_ctor_char(&UserEvents_QLTrigger_LTriggerStr, "LTrigger");
             atexit_atonexit(atexit_UserEvents_QLTrigger_LTriggerStr);
         }
-        if (revent->m0 != UserEvents_QLTrigger_LTriggerStr)
+        if (revent->pData != UserEvents_QLTrigger_LTriggerStr)
         {
             BSFixedString* rTriggerString = UserEvents_QRTrigger();
-            if (revent->m0 != (void*)rTriggerString->pData)
+            if (revent->pData != (void*)rTriggerString->pData)
             {
                 return false;
             }

@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
@@ -439,7 +440,7 @@ struct VisitedCells {
       Node *old = node;
       node = node->next;
       old->cell = 0;
-      MemoryManager::Instance().Deallocate(old, false);
+      operator delete(old);
     }
     count = 0;
     head = 0;
@@ -448,7 +449,7 @@ struct VisitedCells {
   ~VisitedCells() { clear(); }
   __forceinline void append(TESObjectCELL *cell) {
     Node *node = static_cast<Node *>(
-        MemoryManager::Instance().Allocate(sizeof(Node), 0, false));
+        operator new(sizeof(Node)));
     node->cell = cell;
     node->next = 0;
     node->prev = tail;

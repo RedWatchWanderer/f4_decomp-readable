@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -174,9 +174,6 @@ class CombatDisableAimController : public CombatObject {
   char controllerData[0x30];
 public:
   CombatDisableAimController(void *, unsigned int, CommandOptions);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 template <class T> class CombatFlagsT {
 public:

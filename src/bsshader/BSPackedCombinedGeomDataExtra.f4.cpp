@@ -13,6 +13,7 @@
 #include "NiTransform.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include <xmmintrin.h>
@@ -1338,9 +1339,6 @@ public:
     }
   };
   struct GeomDataArray : GeomAllocator, BSTArrayBase {
-    static void *operator new(size_t n) {
-      return MemoryManager::Instance().Allocate(n, 0, false);
-    }
     __forceinline void Add(const GeomData &value) {
       GeomAllocatorFunctor functor = {BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable, this};
       unsigned index = AddUninitialized(
@@ -1476,10 +1474,6 @@ public:
 NiObject* BSPackedCombinedSharedGeomDataExtra::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSPackedCombinedSharedGeomDataExtra), 0, false);
-    if (memory) {
-        return new (memory) BSPackedCombinedSharedGeomDataExtra;
-    }
-    return 0;
+    return new BSPackedCombinedSharedGeomDataExtra;
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_CreateObject

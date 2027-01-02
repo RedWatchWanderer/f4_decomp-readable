@@ -2974,8 +2974,8 @@ typedef uint64_t code_t(...);
 struct LambdaClosure
 {
     uint64_t field0; // +0x0
-    uint64_t field8; // +0x8
-    uint64_t field10; // +0x10
+    uint64_t arRangeFunctor; // +0x8
+    uint64_t frange; // +0x10
 
     uint64_t CombatUtilities_lambda_dc037346_operator_call(uint64_t apArg2);
 };
@@ -2988,15 +2988,15 @@ uint64_t LambdaClosure::CombatUtilities_lambda_dc037346_operator_call(uint64_t a
     LambdaClosure& self = *this;
     char enabled = (char)CombatUtilities_IsOffensiveItem(arEquippedItem);
     if (enabled != 0) {
-        uint64_t* __restrict actorPtr = ((uint64_t**)self.field8)[0];
+        uint64_t* __restrict actorPtr = ((uint64_t**)self.arRangeFunctor)[0];
         __declspec(align(8)) uint64_t rangeBits = 0;
         CombatUtilities_CalculateItemRanges(*(0 + actorPtr), arEquippedItem, (CombatRange*)&rangeBits, 0);
-        float value = *(float*)self.field10;
+        float value = *(float*)self.frange;
         float limit = *(float*)((uint8_t*)&rangeBits + 4);
         if (value <= limit) {
             value = limit;
         }
-        *(float*)self.field10 = value;
+        *(float*)self.frange = value;
     }
     return BSContainer::Continue;
 }

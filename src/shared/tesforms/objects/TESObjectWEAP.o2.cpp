@@ -42,7 +42,7 @@
 #include "enums/MELEE_ATTACK_SPEED.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -115,7 +115,7 @@ TESObjectWEAP* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>
     const int initialized = 2;
 
     const size_t objectSize = 0x300;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return TESObjectWEAP_ctor(storage);
     }

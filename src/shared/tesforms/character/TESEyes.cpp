@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "TESObjectREFR.h"
 #include <stddef.h>
@@ -364,7 +364,7 @@ void* DeleteConcreteFormFactoryOfTESEyes(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(16);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -382,7 +382,7 @@ void* DeleteConcreteObjectFormFactoryOfTESEyes(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(16);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -422,7 +422,7 @@ TESEyes* TESEyes_ScalarDeletingDestructor(TESEyes* object, uint32_t flags)
     object->vtableTESFullName = BaseFormComponent_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -434,7 +434,7 @@ void TESEyes_ctor(void*);
 
 void ConcreteFormFactory_TESEyes_16_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(72, 0, false);
+    void* result = operator new(72);
     if (result != 0) {
         TESEyes_ctor(result);
     }

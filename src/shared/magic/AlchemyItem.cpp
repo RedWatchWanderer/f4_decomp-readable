@@ -30,7 +30,7 @@
 #include "enums/MagicSystem.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140069b10  shared/magic/AlchemyItem.cpp:72
 namespace ns_AlchemyItem_dtor {
@@ -1155,7 +1155,7 @@ ConcreteFormFactory<AlchemyItem, 48>* ConcreteFormFactory_AlchemyItem_48_scalar_
 {
     object->ConcreteFormFactory<AlchemyItem, 48>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1186,7 +1186,7 @@ ConcreteFormFactory<AlchemyItem, 48>* ConcreteObjectFormFactory_AlchemyItem_48_1
 {
     object->ConcreteFormFactory<AlchemyItem, 48>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1206,7 +1206,7 @@ void* AlchemyItem::AlchemyItem_scalar_deleting_dtor(unsigned int flags)
 {
     AlchemyItem_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1225,7 +1225,7 @@ void* IFormFactory::IFormFactory_scalar_deleting_dtor(unsigned int flags)
 {
     IFormFactory_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1253,7 +1253,7 @@ AlchemyItem* ConcreteFormFactory<AlchemyItem, static_cast<ENUM_FORM_ID>(48)>::Cr
     const int initialized = 2;
 
     const size_t formSize = 0x1e0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return AlchemyItem_ctor(storage);
     }
@@ -2257,13 +2257,19 @@ void TESBoundObject_OnRemove3D()
 
 // @f4 0x14006b160  shared/ai/ActorValue.h:196
 namespace ns_ActorValue_QALCHEMY {
+struct ActorValue
+{
+    char pad0[0x28];
+    void* pALCHEMY; // +0x28
+};
+
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
 void* ActorValue_QALCHEMY()
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x28);
+    return reinterpret_cast<ActorValue*>(resources)->pALCHEMY;
 }
 }   // namespace ns_ActorValue_QALCHEMY
 

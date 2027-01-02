@@ -1,10 +1,6 @@
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string>
 #include <vector>
-
-inline void operator delete(void* memory) throw() {
-    MemoryManager::Instance().Deallocate(memory, false);
-}
 
 template<class T> class FR2MatrixVTC {
 public:

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/FixedString.h"
 #include "fields/BSSkyShaderProperty.h"
@@ -23,7 +23,7 @@ void BSSkyShaderProperty_CopyMembers(BSSkyShaderProperty* object, BSSkyShaderPro
 // src: RTTI (slot 26 of BSSkyShaderProperty's vtable) and Gamebryo (CreateClone): a new BSSkyShaderProperty on the engine heap (0xb0 bytes) with the base members copied.
 BSSkyShaderProperty* CreateClone(BSSkyShaderProperty* object, NiCloningProcess& arCloneData)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSSkyShaderProperty* pprop = memory ? BSSkyShaderProperty_ctor(memory) : 0;
     BSSkyShaderProperty_CopyMembers(object, pprop, arCloneData);
     return pprop;
@@ -41,7 +41,7 @@ void BSShaderProperty_CopyMembers();
 
 void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
 {
-    __int64 ptr2;
+    __int64 texture;
     __int64 ptr3;
     int value;
     BSShaderProperty_CopyMembers();
@@ -49,17 +49,17 @@ void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
     __int64 count = 3;
     __int64 ptr = pDest - obj;
     do {
-        ptr2 = *(__int64*)cursor;
+        texture = *(__int64*)cursor;
         ptr3 = *(__int64*)(ptr + cursor);
-        if (ptr2 != ptr3) {
+        if (texture != ptr3) {
             if (ptr3 != 0) {
                 _InterlockedIncrement((long*)(ptr3 + 8));
             }
             *(__int64*)cursor = ptr3;
-            if (ptr2 != 0) {
-                value = _InterlockedDecrement((long*)(ptr2 + 8));
+            if (texture != 0) {
+                value = _InterlockedDecrement((long*)(texture + 8));
                 if (value == 0) {
-                    ((NiRefObject*)ptr2)->DeleteThis();
+                    ((NiRefObject*)texture)->DeleteThis();
                 }
             }
         }
@@ -328,7 +328,7 @@ struct BSSkyShaderProperty
 
 struct Object2
 {
-    NiRefObject* m0;
+    NiRefObject* m_pObject;
 };
 
 struct NiRefObject
@@ -365,10 +365,10 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
     uintptr_t count = (uintptr_t)zero + 3;
     do
     {
-        if (cur->m0 != 0)
+        if (cur->m_pObject != 0)
         {
-            NiRefObject* value = cur->m0;
-            cur->m0 = 0;
+            NiRefObject* value = cur->m_pObject;
+            cur->m_pObject = 0;
             long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
             if (refCount == 0)
             {
@@ -454,7 +454,7 @@ void* BSSkyShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSkyShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

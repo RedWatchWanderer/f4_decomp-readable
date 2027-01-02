@@ -1754,10 +1754,10 @@ void Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_dtor(layout::StyledTex
   int *value1;
   layout::Text_ParagraphFormat* oldFormat;
 
-  layout::Text_Paragraph* value2 = self->pPara;
-  if (value2 != 0) {
-    Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(&value2->FormatInfo.Ranges.Data));
-    oldFormat = value2->pFormat.pObject;
+  layout::Text_Paragraph* para = self->pPara;
+  if (para != 0) {
+    Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(&para->FormatInfo.Ranges.Data));
+    oldFormat = para->pFormat.pObject;
     if (oldFormat != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(oldFormat) + 8);
       --*value1;
@@ -1766,7 +1766,7 @@ void Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_dtor(layout::StyledTex
         ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)oldFormat);
       }
     }
-    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)para);
   }
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_dtor
@@ -4204,6 +4204,21 @@ template void ArrayData<RangeT, AllocatorLH<RangeT, 2>, ArrayDefaultPolicy>::App
 namespace ns_Scaleform_Render_Text_StyledText_AppendNewParagraph {
 // src: PC_PDB_2019 0x142278400
 // Scaleform::Render::Text::StyledText::AppendNewParagraph(ParagraphFormat const*)
+namespace Scaleform
+{
+namespace Render
+{
+namespace Text
+{
+struct Allocator
+{
+    char pad0[0x28];
+    unsigned long NewParagraphId; // +0x28
+};
+}
+}
+}
+
 
 namespace Scaleform {
 namespace Render {
@@ -4330,8 +4345,8 @@ Scaleform::Render::Text::LocalParagraph* STyledText_AppendNewParagraph(
         *(uint64_t*)((uint8_t*)newParagraph + 0x30) = 0;
         *(uint64_t*)((uint8_t*)newParagraph + 0x38) = 0;
         *(uint16_t*)((uint8_t*)newParagraph + 0x44) = 0;
-        uint32_t id = *(uint32_t*)((uint8_t*)allocator + 0x28);
-        *(uint32_t*)((uint8_t*)allocator + 0x28) = id + 1;
+        uint32_t id = reinterpret_cast<Scaleform::Render::Text::Allocator*>(allocator)->NewParagraphId;
+        reinterpret_cast<Scaleform::Render::Text::Allocator*>(allocator)->NewParagraphId = id + 1;
         *(uint32_t*)((uint8_t*)newParagraph + 0x40) = id;
     }
     else
@@ -6278,6 +6293,22 @@ void Scaleform_Render_Text_Paragraph_Clear(layout::Text_Paragraph* self)
 
 // @f4 0x1422790a0  Scaleform/render/text/Text_StyledText.cpp:2364
 namespace ns_Scaleform_Render_Text_StyledText_Clear {
+namespace Scaleform
+{
+namespace Render
+{
+namespace Text
+{
+struct Paragraph
+{
+    char pad0[0x8];
+    unsigned __int64 Text_Size; // +0x8
+    unsigned __int64 Text_Allocated; // +0x10
+};
+}
+}
+}
+
 struct MemoryHeap {
     virtual void s0();
     virtual void s1();
@@ -6388,8 +6419,8 @@ void Scaleform_Render_Text_StyledText_Clear(layout::Text_StyledText* self)
             ((vc1*)(v1079))->Free(v1082);
             v1012 = v1012 + (__int64)1;
             *(__int64*)((char*)(v1080)) = v1010;
-            *(__int64*)((char*)(v1080) + 16) = v1010;
-            *(__int64*)((char*)(v1080) + 8) = v1010;
+            reinterpret_cast<Scaleform::Render::Text::Paragraph*>(v1080)->Text_Allocated = v1010;
+            reinterpret_cast<Scaleform::Render::Text::Paragraph*>(v1080)->Text_Size = v1010;
         } while ((unsigned __int64)(v1012) < (unsigned __int64)(size));
     }
     v1099 = reinterpret_cast<__int64>(self) + (__int64)24;
@@ -7131,10 +7162,10 @@ void Scaleform_ConstructorMov_Destruct_ParagraphPtrWrapper(layout::StyledText_Pa
   int *value1;
   layout::Text_ParagraphFormat* oldFormat;
 
-  layout::Text_Paragraph* value2 = p->pPara;
-  if (value2 != 0) {
-    Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(&value2->FormatInfo.Ranges.Data));
-    oldFormat = value2->pFormat.pObject;
+  layout::Text_Paragraph* para = p->pPara;
+  if (para != 0) {
+    Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(&para->FormatInfo.Ranges.Data));
+    oldFormat = para->pFormat.pObject;
     if (oldFormat != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(oldFormat) + 8);
       --*value1;
@@ -7143,7 +7174,7 @@ void Scaleform_ConstructorMov_Destruct_ParagraphPtrWrapper(layout::StyledText_Pa
         ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)oldFormat);
       }
     }
-    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
+    ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)para);
   }
 }
 }   // namespace ns_Scaleform_ConstructorMov_Destruct_ParagraphPtrWrapper
@@ -7237,6 +7268,21 @@ void ConstructorMov<RangeData<Ptr<Render::Text::TextFormat> >>::DestructArray(Ra
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_TextFormat
 
 // @f4 0x14227a590  Scaleform/render/text/Text_StyledText.cpp:1261
+namespace Scaleform
+{
+namespace Render
+{
+namespace Text
+{
+struct Paragraph
+{
+    __int64 Text_pText; // +0x0
+    unsigned __int64 Text_Size; // +0x8
+};
+}
+}
+}
+
 __int64 Scaleform_Render_Text_StyledText_AppendNewParagraph(__int64, int, __int64);
 __int64 Scaleform_Render_Text_Paragraph_AppendTermNull(__int64, layout::Text_Allocator*, layout::Text_TextFormat*);
 
@@ -7262,9 +7308,9 @@ void Scaleform_Render_Text_StyledText_EnsureTermNull(layout::Text_StyledText* ob
     result = Scaleform_Render_Text_StyledText_AppendNewParagraph(reinterpret_cast<__int64>(obj), 0, ptr);
     if (result == 0) goto done3;
     done:
-    value3 = *(__int64*)(result + 8);
+    value3 = reinterpret_cast<Scaleform::Render::Text::Paragraph*>(result)->Text_Size;
     if (value3 != 0) {
-        value4 = *(__int64*)result;
+        value4 = reinterpret_cast<Scaleform::Render::Text::Paragraph*>(result)->Text_pText;
         value5 = value3 - 1;
         if (value4 != 0 && (unsigned __int64)value5 < (unsigned __int64)value3) {
             ptr2 = value4 + (value5 << 1);

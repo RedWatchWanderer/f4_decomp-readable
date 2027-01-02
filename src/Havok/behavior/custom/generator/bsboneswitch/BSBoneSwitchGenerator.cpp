@@ -301,6 +301,12 @@ void BSBoneSwitchGenerator::getChildren(int aFlags, ChildrenInfo &arChildrenInfo
 
 // @f4 0x141f5ed10  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:191
 namespace ns_BSBoneSwitchGenerator_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
@@ -319,7 +325,7 @@ void* BSBoneSwitchGenerator_ctor(void* memory, const BSBoneSwitchGenerator* sour
 void* BSBoneSwitchGenerator_cloneNode(const BSBoneSwitchGenerator* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0xB0);
+    void* memory = (reinterpret_cast<hkMemoryRouter*>(router)->m_heap)->blockAlloc(0xB0);
     if (memory) {
         return BSBoneSwitchGenerator_ctor(memory, object);
     }
@@ -354,6 +360,14 @@ bool BSBoneSwitchGenerator_canRecycleOutput(const BSBoneSwitchGenerator*)
 
 // @f4 0x141f5edc0  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:219
 namespace ns_BSBoneSwitchGenerator_updateSync {
+struct BSBoneSwitchGenerator
+{
+    char pad0[0x78];
+    void* m_syncInfo; // +0x78
+    char pad80[0x10];
+    void* m_pDefaultGenerator; // +0x90
+};
+
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern void* hkbBehaviorGraph_getNodeClone(void* graph, void* generator);
@@ -373,18 +387,19 @@ void UpdateBoneSwitchGeneratorSync(void* generator, const hkbContext* arContext)
         if (!root)
             root = *reinterpret_cast<void**>(static_cast<char*>(arContext->m_character) + 0x80);
         char* state = static_cast<char*>(generator);
-        void* clone = hkbBehaviorGraph_getNodeClone(root, *reinterpret_cast<void**>(state + 0x90));
+        BSBoneSwitchGenerator* pBSBoneSwitchGenerator = reinterpret_cast<BSBoneSwitchGenerator*>(state);
+        void* clone = hkbBehaviorGraph_getNodeClone(root, pBSBoneSwitchGenerator->m_pDefaultGenerator);
         const void* source = *reinterpret_cast<void**>(static_cast<char*>(clone) + 0x78);
-        if (!*reinterpret_cast<void**>(state + 0x78)) {
+        if (!pBSBoneSwitchGenerator->m_syncInfo) {
             void* router = TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* allocator = *reinterpret_cast<void**>(static_cast<char*>(router) + 0x58);
             typedef void* (*Allocate)(void*, size_t);
             void* info = reinterpret_cast<hkMemoryAllocator*>(allocator)->blockAlloc(0xa8);
             if (info)
                 info = hkbGeneratorSyncInfo_ctor(info);
-            *reinterpret_cast<void**>(state + 0x78) = info;
+            pBSBoneSwitchGenerator->m_syncInfo = info;
         }
-        void* info = *reinterpret_cast<void**>(state + 0x78);
+        void* info = pBSBoneSwitchGenerator->m_syncInfo;
         hkString_memCpy(info, source, 0xa8);
         *(static_cast<char*>(info) + 0x8e) = 0;
     }

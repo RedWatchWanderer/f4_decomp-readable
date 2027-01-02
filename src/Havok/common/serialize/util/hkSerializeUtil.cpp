@@ -1143,7 +1143,7 @@ extern void hkStringPtr_ctor(void* self) throw();
 struct XmlPackfileHeader {
     void* pad0;
     char m1[8];
-    char m2[0x10];
+    char m_topLevelObject[0x10];
     void* m_truePredicates_m_data;
     int m_truePredicates_m_size;
     int m_truePredicates_m_capacityAndFlags;
@@ -1152,7 +1152,7 @@ struct XmlPackfileHeader {
 XmlPackfileHeader* hkSerializeDeprecated_XmlPackfileHeader_ctor(XmlPackfileHeader* self)
 {
     hkStringPtr_ctor(&self->m1);
-    hkStringPtr_ctor(&self->m2);
+    hkStringPtr_ctor(&self->m_topLevelObject);
     self->m_truePredicates_m_data = 0;
     self->m_truePredicates_m_size = 0;
     self->m_truePredicates_m_capacityAndFlags = 0x80000000;

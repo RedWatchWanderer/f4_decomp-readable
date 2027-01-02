@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "types/ExtraDataList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 uint8_t * ExtraDataList_SetBipedPtr(uint8_t *self,uint8_t *a1);
 
@@ -27,7 +27,7 @@ uint8_t * ExtraDataList_SetBipedPtr(uint8_t *self,uint8_t *aspBiped)
         BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList((uint8_t *)(v2 + 0x18), aspBiped);
     }
     else {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0x20)));
         if (this_00 != (uint8_t *)0x0) {
             v2 = (uint8_t *)ExtraBiped_ctor(this_00,aspBiped);
         }

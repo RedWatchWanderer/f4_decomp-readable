@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -287,8 +287,6 @@ struct ContextData;
 class RequestRepairCallback : public IMessageBoxCallback {
 public:
     RequestRepairCallback(TESObjectREFR& arRef, BGSConstructibleObject* apRecipe);
-
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     unsigned char pad08[0x8];
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRepairRef;

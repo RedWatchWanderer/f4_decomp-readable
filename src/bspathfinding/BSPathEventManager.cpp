@@ -1,7 +1,7 @@
 // Functions of bspathfinding/BSPathEventManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -125,9 +125,6 @@ public:
     }
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
-  }
-  static void operator delete(void* p) throw() {
-    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 
@@ -323,7 +320,7 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(BSTScat
                         }
                         BSTArrayBase_dtor(&holder->base);
                         BSTArrayHeapAllocator_dtor(&holder->allocator);
-                        MemoryManager::Instance().Deallocate(holder, false);
+                        operator delete(holder);
                     }
                     entry->pNext = 0;
                 }
@@ -332,7 +329,7 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_BSTArray_BSContainer(BSTScat
         }
         if (abFreeMemory) {
             void* memory = table->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -509,7 +506,7 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_BSPathingRequest(Alloc* 
         }
         BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apItem) + 0x10);
         BSTArrayHeapAllocator_dtor(apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -531,7 +528,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -546,7 +543,7 @@ void* BSPathEventManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathEventManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

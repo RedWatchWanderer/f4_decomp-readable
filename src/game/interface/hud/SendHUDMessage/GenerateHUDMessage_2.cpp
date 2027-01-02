@@ -3,7 +3,7 @@
 #include <memory>
 #include "types/BSFixedStringCS.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x140ae2ed0
 // Queues one HUD message. The message is built out of the HUD heap (the
@@ -20,11 +20,6 @@ enum UI_MESSAGE_TYPE
 
 // The memory manager and its allocation entry point; the manager initialises
 // itself on the first allocation.
-
-inline void* operator new(size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
 
 // Selects the thread's heap for the duration of a scope; the previous heap id
 // is put back when the scope ends.

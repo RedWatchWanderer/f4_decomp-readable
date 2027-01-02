@@ -21,6 +21,7 @@
 #include <string.h>
 #include <functional>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "ActorValueOwner.h"
 #include <type_traits>
 #include "NiPoint3.h"
@@ -1698,7 +1699,7 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
 
         unsigned int v1048;
 
-        unsigned int v1023 = *(unsigned int*)((char*)(v1008) + 20);
+        unsigned int v1023 = reinterpret_cast<TESBoundObject*>(v1008)->iFormID;
         BSCRC32_GenerateCRC_2((void*)&v_lh2, (int)v1023, 0);
         __int64 table = *(__int64*)Workshop_ScrappableItemsMap_pTable;
         if (table != 0) {
@@ -1717,12 +1718,12 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
         Lfound:;
         v1053 = false;
         if ((unsigned char)v1022 == 0) goto Ldone;
-        v1048 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 26));
+        v1048 = (unsigned int)(reinterpret_cast<TESBoundObject*>(v1008)->cFormType);
         if ((unsigned char)v1048 != 43 && (unsigned char)v1048 != 29) goto Ldone;
         LsetTrue:;
         v1053 = true;
         Ldone:;
-        miscItem = *(unsigned char*)((char*)(v1008) + 26) == 35;
+        miscItem = reinterpret_cast<TESBoundObject*>(v1008)->cFormType == 35;
     } else {
         v1053 = false;
         miscItem = false;
@@ -3336,7 +3337,7 @@ public:
 
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -3693,7 +3694,7 @@ void Workshop::ExtraData::Load(TESFile* apFile)
     case CHUNK_ID_XWPG:
         {
             PowerUtils::PowerGrid* pGrid = static_cast<PowerUtils::PowerGrid*>(
-                MemoryManager::Instance().Allocate(sizeof(PowerUtils::PowerGrid), 0, false));
+                operator new(sizeof(PowerUtils::PowerGrid)));
             if (pGrid)
                 pGrid = PowerUtils_PowerGrid_ctor(pGrid);
             pCurrentPowerGrid = pGrid;
@@ -4694,7 +4695,7 @@ void SetHightlightedItem(NiAVObject* apObject)
     VatsEffectControl_Enable(false, true);
 
     VatsEffectTarget* sptarget = static_cast<VatsEffectTarget*>(
-        MemoryManager::Instance().Allocate(0xA8u, 0, false));
+        operator new(0xA8u));
 
     if (sptarget)
         sptarget = VatsEffectTarget_ctor(sptarget, apObject);
@@ -6894,7 +6895,7 @@ struct GridAdjacencyVisitor {
 BSContainer::ForEachResult GridAdjacencyVisitor::Workshop_lambda_a3113fde_operator_call(PowerUtils::GridAdjacencyMapNode& arNode) const
 {
     GridConnectionCapture capture(arNode, arOutArray);
-    void* memory = MemoryManager::Instance().Allocate(32, 0, false);
+    void* memory = operator new(32);
     if (!memory)
         std::_Xbad_alloc();
 
@@ -7016,7 +7017,7 @@ ForEachResult CheckConsistencyLambda::Workshop_lambda_191f9eff_operator_call(Gri
     capture.state = (uint8_t*)this + 8;
     capture.arNode = &arNode;
 
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x28, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x28);
     if ((&impl)[0] == nullptr)
         std::_Xbad_alloc();
 
@@ -9917,7 +9918,7 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
         hasWorkshopExtra = BaseExtraList_HasExtra(&list->ExtraData, kExtraType_Workshop);
     }
     if (!hasWorkshopExtra) {
-        void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* memory = operator new(0x58);
         BSExtraData* extra = memory ? Workshop_ExtraData_ctor(memory) : 0;
         ExtraDataList* list = spworkshop->extraList;
         BSAutoWriteLock locker(&list->ExtraRWLock);
@@ -11997,6 +11998,12 @@ void Workshop_RunBedChecks(TESObjectREFR* apThis)
 
 // @f4 0x140211bf0  shared/misc/Workshop.cpp:7098
 namespace ns_Workshop_lambda_5fc654ea_operator_call {
+struct BGSDefaultObjectManager
+{
+    char pad0[0xC10];
+    uint64_t pObjectArray_382; // +0xC10
+};
+
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(uint64_t);
 uint64_t Workshop_WorkshopCanShowRecipe(uint64_t, uint64_t);
 uint64_t Workshop_lambda_4835b2d0_operator_call(uint64_t, uint64_t, uint32_t, uint32_t, uint64_t);
@@ -12019,7 +12026,7 @@ uint32_t Workshop_lambda_5fc654ea_operator_call(uint64_t self, uint64_t apCObjFo
     if (!((value121 == 0) || ((static_cast<uint8_t>(((*reinterpret_cast<const uint32_t*>(value121 + 0x10)) >> 5)) & 1) != 0))) {
         localState3 = apCObjForm;
         const uint64_t callResult431 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(value121);
-        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(callResult431 + 0xc10);
+        const uint64_t value481 = reinterpret_cast<BGSDefaultObjectManager*>(callResult431)->pObjectArray_382;
         const uint64_t value581 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
         const uint64_t value661 = localState3;
         const uint64_t callResult751 = Workshop_WorkshopCanShowRecipe(value661, (value481 == value581) ? static_cast<uint64_t>(0) : value581);
@@ -12804,7 +12811,7 @@ struct Cls {
 
 struct Extra {
     uint8_t unk00[0x100];
-    void* unk100;
+    void* spExtraList;
 };
 
 extern "C" int Workshop_lambda_f87b9cb6_operator_call(lambda_f87b9cb6* self, Cls* obj)
@@ -12815,7 +12822,7 @@ extern "C" int Workshop_lambda_f87b9cb6_operator_call(lambda_f87b9cb6* self, Cls
     if (ptr != nullptr) {
         if (*reinterpret_cast<void**>(obj) == Workshop_WorkshopItemKeyword_pForm) {
             Extra* extra = reinterpret_cast<Extra*>(ptr);
-            void* resolved = ExtraDataList_GetOwnerAsRef(extra->unk100);
+            void* resolved = ExtraDataList_GetOwnerAsRef(extra->spExtraList);
             if (self->arOwnerActor == resolved) {
                 void* r = reinterpret_cast<TESObjectREFR*>(ptr)->Get3D();
                 if (r != nullptr) {
@@ -12873,6 +12880,12 @@ extern "C" bool Workshop_GetNavcutCollisionLayer(int* arLayer)
 // @f4 0x140216b10  shared/misc/Workshop.cpp:10502
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
+struct hknpBody
+{
+    char pad0[0x44];
+    unsigned int m_collisionFilterInfo; // +0x44
+};
+
 extern uint64_t bhkNPCollisionObject_GetBody(uint64_t);
 
 uint64_t Workshop_lambda_e42b014b_operator_call(uint64_t *self,int64_t apColObj)
@@ -12880,7 +12893,7 @@ uint64_t Workshop_lambda_e42b014b_operator_call(uint64_t *self,int64_t apColObj)
   int64_t value1;
 
   if (((apColObj == 0) || (value1 = bhkNPCollisionObject_GetBody((uint64_t)(apColObj)), !value1)) ||
-     (value1 = bhkNPCollisionObject_GetBody((uint64_t)(apColObj)), ((*(uint32_t *)(value1 + 0x44) & 0x7f) - 2) != 0)) {
+     (value1 = bhkNPCollisionObject_GetBody((uint64_t)(apColObj)), ((reinterpret_cast<hknpBody*>(value1)->m_collisionFilterInfo & 0x7f) - 2) != 0)) {
     ++*(int *)*self;
     return 0;
   }
@@ -13863,6 +13876,12 @@ bool Workshop_IsPlacementItem(TESObjectREFR& arItem)
 
 // @f4 0x14021b0a0  shared/misc/Workshop.cpp:15176
 namespace ns_Workshop_lambda_9b3c5070_operator_call {
+struct TESObjectREFR
+{
+    char pad0[0xE0];
+    uint8_t* data_pObjectReference; // +0xE0
+};
+
 struct lambda_9b3c5070 { layout::NiPointer_TESObjectREFR* spcont; };   // the members used here
 
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
@@ -13880,7 +13899,7 @@ extern "C" int Workshop_lambda_9b3c5070_operator_call(lambda_9b3c5070* self, voi
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spitem);
     void* ptr = spitem;
     if (ptr != nullptr) {
-        uint8_t* inner = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(ptr) + 0xe0);
+        uint8_t* inner = reinterpret_cast<TESObjectREFR*>(ptr)->data_pObjectReference;
         if (inner[0x1a] == 0x2a) {
             if (TESFurniture_IsWorkbench(inner, 0)) {
                 layout::NiPointer_TESObjectREFR* v = self->spcont;
@@ -14150,7 +14169,6 @@ namespace PowerUtils
     {
     public:
         ~PowerGrid();
-        static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
         unsigned int QSize() const { return AdjacencyMap_uiSize - uiFree; }
 
         unsigned __int64 unk00;
@@ -14176,6 +14194,16 @@ BSContainer::ForEachResult Workshop_lambda_7a779191_operator_call_Lambda::Worksh
 
 // @f4 0x14021b6a0  shared/misc/Workshop.cpp:17144
 namespace ns_Workshop_lambda_7a779191_helper_func_cdecl {
+namespace PowerUtils
+{
+struct PowerGrid
+{
+    char pad0[0xC];
+    unsigned int AdjacencyMap_uiSize; // +0xC
+    unsigned int AdjacencyMap_uiFree; // +0x10
+};
+}
+
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 void PowerUtils_PowerGrid_dtor(__int64, __int64, unsigned char);
@@ -14208,8 +14236,8 @@ int Workshop_lambda_7a779191_helper_func_cdecl(__int64 arGrid, __int64 abRemove)
           unsigned int& v1003_in1 = v1003;
           __int64 v1002_in1 = v1002;
           unsigned char& v1004_in1 = v1004;
-          v1003_in1 = (unsigned int)(*(int*)((char*)(v1002_in1) + 12));
-          v1004_in1 = v1003_in1 == (unsigned int)*(int*)((char*)(v1002_in1) + 16);
+          v1003_in1 = (unsigned int)(reinterpret_cast<PowerUtils::PowerGrid*>(v1002_in1)->AdjacencyMap_uiSize);
+          v1004_in1 = v1003_in1 == (unsigned int)reinterpret_cast<PowerUtils::PowerGrid*>(v1002_in1)->AdjacencyMap_uiFree;
       }
     *(unsigned char*)((char*)(abRemove)) = v1004;
     if (v1004 != (unsigned char)0) {
@@ -14481,7 +14509,7 @@ struct GridNode
 
 inline void* AllocateImpl(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // src: PC_PDB_2019 0x14021ba50

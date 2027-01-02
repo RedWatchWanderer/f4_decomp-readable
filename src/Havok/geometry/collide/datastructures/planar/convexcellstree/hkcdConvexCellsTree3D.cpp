@@ -790,7 +790,7 @@ struct hkcdConvexCellsTree
 struct Object3
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -865,7 +865,7 @@ void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant
     HkAddReference(geom);
     apArg1->m_mesh = geom;
     Object3* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkcdPlanarGeometryPrimitives_Collection_28* memory = result->m58->blockAlloc(0xd90);
+    hkcdPlanarGeometryPrimitives_Collection_28* memory = result->m_heap->blockAlloc(0xd90);
     hkcdPlanarGeometryPrimitives_Collection_28* value6;
     if (memory != 0)
     {

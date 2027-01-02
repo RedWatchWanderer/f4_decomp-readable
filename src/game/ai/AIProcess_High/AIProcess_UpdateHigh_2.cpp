@@ -1,7 +1,7 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "AIProcess.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include "BSFaceGenAnimationData.h"
 #include "shared/TESPackageData.h"
@@ -239,7 +239,7 @@ static __forceinline void RemoveAll(BSSimpleList<TESObjectREFR*>& arList) {
         BSSimpleList<TESObjectREFR*>* pNode = arList.m_pkNext;
         if (pNode) {
             BSSimpleList_TESObjectREFR_RemoveAll(pNode, 0, 0);
-            MemoryManager::Instance().Deallocate(pNode, false);
+            operator delete(pNode);
         }
         arList.m_pkNext = pNext;
     }

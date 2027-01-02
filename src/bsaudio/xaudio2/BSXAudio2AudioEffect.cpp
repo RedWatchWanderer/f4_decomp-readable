@@ -18,7 +18,7 @@
 #include "shared/ScatterEntry.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 struct XAPO_REGISTRATION_PROPERTIES;
 
@@ -585,7 +585,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSCXAPOWrapper(OwnedObject* obje
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -609,7 +609,7 @@ void* BSCXAPOWrapper::BSCXAPOWrapper_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -627,7 +627,7 @@ void CXAPOBase_dtor(BSDelayEffect_XAPO* wrapper);
 
 inline void FreeWrapper(BSDelayEffect_XAPO* wrapper)
 {
-    MemoryManager::Instance().Deallocate(wrapper, false);
+    operator delete(wrapper);
 }
 
 BSDelayEffect_XAPO* BSDelayEffect_XAPO_scalar_deleting_dtor(BSDelayEffect_XAPO* wrapper, uint32_t flags)
@@ -659,7 +659,7 @@ void* BSCXAPOWrapper::BSOverdrive_XAPO_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -683,7 +683,7 @@ void* BSCXAPOWrapper::BSStateVariableFilter_XAPO_scalar_deleting_dtor(unsigned i
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1180,7 +1180,7 @@ BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
     }
     if (!pfreebie)
     {
-        pfreebie = (BSOverdrive_XAPO*)MemoryManager::Instance().Allocate(0x50, 0, false);
+        pfreebie = (BSOverdrive_XAPO*)operator new(0x50);
         if (!pfreebie)
             return pfreebie;
 
@@ -1264,7 +1264,7 @@ BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCa
 
     if (p == 0)
     {
-        void* mem = MemoryManager::Instance().Allocate(0x88, 0, false);
+        void* mem = operator new(0x88);
         p = mem != 0 ? (BSCXAPOWrapper*)BSStateVariableFilter_XAPO_ctor(mem) : (BSCXAPOWrapper*)0;
     }
     return p;

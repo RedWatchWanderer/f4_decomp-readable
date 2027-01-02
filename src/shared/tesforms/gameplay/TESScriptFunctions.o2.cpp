@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <string.h>
@@ -1146,7 +1147,7 @@ inline void ShowQuestObjectivesFree(BSStringT_char_1& text)
 {
     char* block = text.pString;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
         text.pString = NULL;
     }
 }
@@ -6915,7 +6916,7 @@ struct BSStringT
         char* pText = pString;
         if (pText != nullptr)
         {
-            MemoryManager::Instance().Deallocate(pText, false);
+            operator delete[](pText);
         }
     }
 };
@@ -10409,6 +10410,13 @@ bool Cmd_SetHorseActor_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 
 // @f4 0x14050d790  shared/tesforms/gameplay/TESScriptFunctions.cpp:12891
 namespace ns_Script_StopReferenceEffect {
+struct BGSReferenceEffect
+{
+    char pad0[0x20];
+    void* tData_pArtObject; // +0x20
+    void* tData_pEffectShader; // +0x28
+};
+
 class Script;
 
 // The in-game console's message log.
@@ -10516,8 +10524,8 @@ bool Cmd_StopReferenceEffect_Execute(const SCRIPT_PARAMETER* apParameters, const
         apRefObject = reinterpret_cast<TESObjectREFR*>(pPlayer);
     }
     if (peffect) {
-        void* part = *reinterpret_cast<void**>(reinterpret_cast<char*>(peffect) + 0x20);
-        void* pshader = *reinterpret_cast<void**>(reinterpret_cast<char*>(peffect) + 0x28);
+        void* part = reinterpret_cast<BGSReferenceEffect*>(peffect)->tData_pArtObject;
+        void* pshader = reinterpret_cast<BGSReferenceEffect*>(peffect)->tData_pEffectShader;
         if (part) {
             ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apRefObject, part);
         }

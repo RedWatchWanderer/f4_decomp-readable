@@ -423,6 +423,12 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(const hkbPoweredRagdollC
 
 // @f4 0x141ef1f90  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:159
 namespace ns_hkbPoweredRagdollControlsModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbPoweredRagdollControlsModifier_ctor(uint64_t, uint64_t);
@@ -430,7 +436,7 @@ extern void hkbPoweredRagdollControlsModifier_ctor(uint64_t, uint64_t);
 void hkbPoweredRagdollControlsModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xa0);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xa0);
   if (value1 == 0) {
     return;
   }

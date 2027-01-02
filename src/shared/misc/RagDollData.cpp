@@ -23,7 +23,7 @@
 #include "NiTransform.h"
 #include "enums/BSVisit.h"
 #include "ENUM_FORM_ID.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1401e3110  shared/misc/RagDollData.cpp:50
 namespace ns_RagDollData_ctor {
@@ -58,7 +58,7 @@ RagDollData* RagDollData_ctor(RagDollData* apThis)
 
 inline void FreeBuffer(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 
 struct ByteSizedBuffer

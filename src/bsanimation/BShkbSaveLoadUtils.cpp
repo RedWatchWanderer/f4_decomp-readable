@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -319,6 +320,12 @@ int32_t hkbStateMachine::FindStateIDByName(const NameKey* arStateName)
 
 // @f4 0x14172f700  bsanimation/BShkbSaveLoadUtils.cpp:1031
 namespace ns_GetIDFromIdentifier {
+struct hkbGenerator
+{
+    char pad0[0x43];
+    char m_type; // +0x43
+};
+
 class StateInfo;
 struct hkArray_hkbStateMachine_StateInfo_ptr { StateInfo** m_data; int m_size; char pad0c[0x4]; };   // the members used here
 struct hkbStateMachine { char pad00[0xd0]; hkArray_hkbStateMachine_StateInfo_ptr m_states; };   // the members used here
@@ -361,7 +368,7 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,hkbStateMachine* arStateMachine,
             graph = ((uint8_t *)(BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(*(hkbBehaviorGraph const *)(arRootBehavior))));
             v1 = *(int64_t *)(index2 + reinterpret_cast<int64_t>(arStateMachine->m_states.m_data));
             v4 = *(int64_t *)(v1 + 0x58);
-            if ((v4 == 0) || (*(char *)(v4 + 0x43) != '\x01')) {
+            if ((v4 == 0) || (reinterpret_cast<hkbGenerator*>(v4)->m_type != '\x01')) {
                 v4 = 0;
             }
             SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifierToTest);
@@ -2153,8 +2160,8 @@ struct BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData {
     uint32_t Second_fRefPoseGain;
     uint8_t Second_bSnapToTarget;
     uint8_t unk_field_1[7];
-    uint8_t unk18[0x20];
-    uint8_t unk38[0x20];
+    uint8_t Second_bonesA[0x20];
+    uint8_t Second_eyeBonesA[0x20];
 };
 
 struct SavedLookAtModifierData {
@@ -2165,8 +2172,8 @@ struct SavedLookAtModifierData {
     uint32_t fRefPoseGain;
     uint8_t bSnapToTarget;
     uint8_t unk_field_2[7];
-    uint8_t unk10[0x20];
-    uint8_t unk30[0x20];
+    uint8_t bonesA[0x20];
+    uint8_t eyeBonesA[0x20];
 };
 
 extern "C" BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData* BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils_2(BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData* self, void* arFirst, SavedLookAtModifierData* arSecond)
@@ -2177,8 +2184,8 @@ extern "C" BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData* BSTTuple_B
     self->Second_bUseCustomRefPose = arSecond->bUseCustomRefPose;
     self->Second_fRefPoseGain = arSecond->fRefPoseGain;
     self->Second_bSnapToTarget = arSecond->bSnapToTarget;
-    BSTArray_ctor_BShkbAnimationGraph(self->unk18, arSecond->unk10);
-    BSTArray_ctor_BShkbAnimationGraph(self->unk38, arSecond->unk30);
+    BSTArray_ctor_BShkbAnimationGraph(self->Second_bonesA, arSecond->bonesA);
+    BSTArray_ctor_BShkbAnimationGraph(self->Second_eyeBonesA, arSecond->eyeBonesA);
     return self;
 }
 }   // namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils_2
@@ -2523,6 +2530,15 @@ ClipGeneratorSaveData* BShkbUtils_ClipGeneratorSaveData_ctor_BSFixedString(ClipG
 
 // @f4 0x141731a30
 namespace ns_BShkbUtils_SavedActiveTransitionInfo_ctor_BShkbSaveLoadUtils {
+namespace BShkbUtils
+{
+struct SavedActiveTransitionInfo
+{
+    char pad0[0x44];
+    short sFromStateIndex; // +0x44
+};
+}
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t self, uint64_t arg2)
@@ -2540,8 +2556,8 @@ uint64_t BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t self, uint64_t arg2)
     *reinterpret_cast<uint16_t*>(self + 0x40) = static_cast<uint16_t>(static_cast<uint32_t>(stateMachineTransitionHeldID));
     const uint16_t transitionIndex = *reinterpret_cast<const uint16_t*>(arg2 + 0x42);
     *reinterpret_cast<uint16_t*>(self + 0x42) = static_cast<uint16_t>(static_cast<uint32_t>(transitionIndex));
-    const uint16_t value19 = *reinterpret_cast<const uint16_t*>(arg2 + 0x44);
-    *reinterpret_cast<uint16_t*>(self + 0x44) = static_cast<uint16_t>(static_cast<uint32_t>(value19));
+    const uint16_t value19 = reinterpret_cast<BShkbUtils::SavedActiveTransitionInfo*>(arg2)->sFromStateIndex;
+    reinterpret_cast<BShkbUtils::SavedActiveTransitionInfo*>(self)->sFromStateIndex = static_cast<uint16_t>(static_cast<uint32_t>(value19));
     const uint8_t globalTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x46);
     *reinterpret_cast<uint8_t*>(self + 0x46) = static_cast<uint8_t>(static_cast<uint32_t>(globalTransition));
     const uint8_t applySelfTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x47);
@@ -2942,7 +2958,7 @@ void* ScalarDeletingDestructor(SaveDataRestoreFunctor* object, unsigned int flag
 {
     object->SaveDataRestoreFunctor::~SaveDataRestoreFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3094,7 +3110,7 @@ struct Manager
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual QueryResult unk20(void* arg2, void* arg3);
+    virtual QueryResult CheckLoadingClipImpl(void* arg2, void* arg3);
 };
 
 extern Manager* IAnimationClipLoaderSingleton_pInstance;
@@ -3103,7 +3119,7 @@ QueryResult IAnimationClipLoaderSingleton_CheckLoadingClip(void* arContext, void
 {
     QueryResult result;
     Manager* manager = IAnimationClipLoaderSingleton_pInstance;
-    if (manager != 0 && manager->unk20(arContext, arClipGen).flag == 0)
+    if (manager != 0 && manager->CheckLoadingClipImpl(arContext, arClipGen).flag == 0)
         result.flag = 0;
     else
         result.flag = 1;

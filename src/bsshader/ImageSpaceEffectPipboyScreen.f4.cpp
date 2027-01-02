@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "Setting.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSGraphics.h"
 
 // @f4 0x142895fe0  bsshader/ImageSpaceEffectPipboyScreen.cpp:57
@@ -13,9 +13,6 @@ class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   char constantGroupState[0x90];
   ImageSpaceShaderParam();
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
 };
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam *, int, int);
 template <class T> struct EffectArray {
@@ -115,9 +112,6 @@ struct ImageSpaceTexture {
       : bForceAniso(false), iRenderTarget(-1), iDepthBuffer(-1),
         iStencilBuffer(-1), iFilterMode(0), iClampMode(0),
         AcquiredTarget(false) {}
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 class ImageSpaceEffectPipboyScreen : public ImageSpaceEffect {
 public:

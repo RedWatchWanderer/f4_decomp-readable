@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/character/BGSCharacterMorph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -307,8 +307,6 @@ namespace BGSCharacterMorph
     {
         TransformMinMax();
 
-        void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-        void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
         char cPad00[0x48];
     };

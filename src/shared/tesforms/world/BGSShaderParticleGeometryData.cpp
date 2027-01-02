@@ -6,7 +6,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <atomic>
 #include "BSTArray.h"
@@ -523,7 +523,7 @@ void BGSShaderParticleGeometryData::InitializeData()
             char* pString = strtmp.pString;
             if (pString != nullptr)
             {
-                MemoryManager::Instance().Deallocate(pString, false);
+                operator delete[](pString);
                 strtmp.pString = nullptr;
             }
         }
@@ -809,9 +809,9 @@ struct BSShaderTextureSet;
 struct BSShaderData
 {
     uint8_t pad0[0x58];
-    unsigned char m58; // +0x58
+    unsigned char rootMaterialPath; // +0x58
     uint8_t pad59[0x17];
-    unsigned char m70; // +0x70
+    unsigned char materialPath; // +0x70
     uint8_t pad71[0x57];
     void* pLightingFloatControllerA_pBuffer; // +0xc8
     uint8_t padd0[0x8];
@@ -895,8 +895,8 @@ void BSShaderData_dtor(BSShaderData* apThis)
     }
     BSTArrayBase_dtor(&apThis->pLightingFloatControllerA_iSize);
     BSTArrayHeapAllocator_dtor(&apThis->pLightingFloatControllerA_pBuffer);
-    BSFixedString_dtor(&apThis->m70);
-    BSFixedString_dtor(&apThis->m58);
+    BSFixedString_dtor(&apThis->materialPath);
+    BSFixedString_dtor(&apThis->rootMaterialPath);
 }
 }   // namespace ns_BSShaderData_dtor
 
@@ -959,7 +959,7 @@ ConcreteFormFactory<BGSShaderParticleGeometryData, 59>* ConcreteFormFactory_scal
 {
     object->ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -990,7 +990,7 @@ ConcreteFormFactory<BGSShaderParticleGeometryData, 59>* ConcreteObjectFormFactor
 {
     object->ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1007,7 +1007,7 @@ void* BGSShaderParticleGeometryData_scalar_deleting_dtor(void* object, uint32_t 
     BGSShaderParticleGeometryData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1029,7 +1029,7 @@ BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::BSParticleShaderCubeEm
     BSParticleShaderEmitter_dtor(this);
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1045,7 +1045,7 @@ void* BSParticleShaderEmitter_scalar_deleting_dtor(void* object, uint32_t flags)
     BSParticleShaderEmitter_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1061,7 +1061,7 @@ BSParticleShaderRainEmitter* BSParticleShaderRainEmitter_scalar_deleting_dtor(BS
     BSParticleShaderEmitter_dtor(emitter);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(emitter, false);
+        operator delete(emitter);
     }
     return emitter;
 }
@@ -1077,7 +1077,7 @@ void* BSParticleShaderSnowEmitter_scalar_deleting_dtor(void* object, uint32_t fl
     BSParticleShaderEmitter_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1141,10 +1141,6 @@ public:
     TESForm() throw();
     virtual ~TESForm();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x1A - 0x8];

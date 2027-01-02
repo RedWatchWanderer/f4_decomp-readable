@@ -7,7 +7,7 @@
 #include <new>
 #include <string.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "shared/NiBoundingVolume.h"
 #include "types/NiCapsule.h"
@@ -37,7 +37,7 @@ extern NiPoint3 NiPoint3_ZERO;
 // src: reasoned name (allocates and constructs the object with unit scales, then initialises it with the owner)
 NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* stream)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* memory = operator new(0x40);
     NiBoundingVolume* pBV;
     if (memory) {
         NiPoint3 direction = NiPoint3_UNIT_X;
@@ -268,7 +268,7 @@ void NiCapsuleBV_ctor(void*, void*);
 
 void NiCapsuleBV_Clone(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(64, 0, false);
+    void* result = operator new(64);
     if (result != 0) {
         NiCapsuleBV_ctor(result, object);
     }
@@ -396,7 +396,7 @@ void* NiBoundingVolume::NiCapsuleBV_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -451,7 +451,7 @@ NiCapsuleBV* NiCapsuleBV_ctor_float(void* memory, float radius, float extent, Ni
 // and extent 1, centered at the origin on the default axis).
 NiCapsuleBV* Create(NiCapsuleBV* volume)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* memory = operator new(0x40);
     if (memory) {
         return NiCapsuleBV_ctor_float(memory, 1.0f, 1.0f, NiPoint3_ZERO, NiPoint3_UNIT_X);
     }

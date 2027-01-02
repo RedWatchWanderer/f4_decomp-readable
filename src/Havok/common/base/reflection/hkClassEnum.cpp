@@ -222,7 +222,7 @@ void hkClassEnum_writeSignature(uint64_t *self,uint64_t w)
   uint32_t strLen = (uint32_t)hkString_strLen(value2);
   hkOArchive_writeRaw((uint64_t)(buffer38), value2, strLen);
   int numItems = reinterpret_cast<hkClassEnum *>(self)->m_numItems;
-  int64_t value6 = (int64_t)numItems;
+  int64_t i = (int64_t)numItems;
   if (0 < numItems) {
     index = 0;
     do {
@@ -232,8 +232,8 @@ void hkClassEnum_writeSignature(uint64_t *self,uint64_t w)
       hkOArchive_writeRaw((uint64_t)(buffer38), value2, strLen);
       hkOArchive_write32((uint64_t)(buffer38), *(uint32_t *)(items + index));
       index += 0x10;
-      --value6;
-    } while (value6 != 0);
+      --i;
+    } while (i != 0);
   }
   hkOArchive_write32((uint64_t)(buffer38), (uint32_t)(numItems));
   hkOArchive_dtor((uint64_t)(buffer38));

@@ -1648,11 +1648,11 @@ struct _Ref_count_base
 {
     int unk00;
     int unk04;
-    int unk08;
+    int _Uses;
 };
 int std_Ref_count_base_Get_uses(const _Ref_count_base* record)
 {
-    return record->unk08;
+    return record->_Uses;
 }
 
 // @f4 0x1425f6470

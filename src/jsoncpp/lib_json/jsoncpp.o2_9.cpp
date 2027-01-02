@@ -22,8 +22,8 @@ struct std_deque_pop_front_OurReader_Entry
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t message___Mysize;
+    uint64_t message___Myres;
 };
 
 extern "C" void std_deque_pop_front_OurReader(std_deque_Json_OurReader_ErrorInfo* self)
@@ -35,11 +35,11 @@ extern "C" void std_deque_pop_front_OurReader(std_deque_Json_OurReader_ErrorInfo
     std_deque_pop_front_OurReader_Entry* entry = reinterpret_cast<std_deque_pop_front_OurReader_Entry*>(
         reinterpret_cast<uint64_t*>(self->_Map)[index]);
 
-    if (entry->unk30 >= 0x10)
+    if (entry->message___Myres >= 0x10)
         operator_delete_BGSAIWorldLocation(reinterpret_cast<void*>(entry->unk18));
 
-    entry->unk30 = 0xF;
-    entry->unk28 = 0;
+    entry->message___Myres = 0xF;
+    entry->message___Mysize = 0;
     *reinterpret_cast<uint8_t*>(&entry->unk18) = 0;
 
     if (--self->_Mysize == 0)
@@ -71,8 +71,8 @@ struct std_deque_pop_front_OurReader_Entry
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t message___Mysize;
+    uint64_t message___Myres;
 };
 
 extern "C" void std_deque_pop_front_Reader(std_deque_Json_Reader_ErrorInfo* self)
@@ -84,11 +84,11 @@ extern "C" void std_deque_pop_front_Reader(std_deque_Json_Reader_ErrorInfo* self
     std_deque_pop_front_OurReader_Entry* entry = reinterpret_cast<std_deque_pop_front_OurReader_Entry*>(
         reinterpret_cast<uint64_t*>(self->_Map)[index]);
 
-    if (entry->unk30 >= 0x10)
+    if (entry->message___Myres >= 0x10)
         operator_delete_BGSAIWorldLocation(reinterpret_cast<void*>(entry->unk18));
 
-    entry->unk30 = 0xF;
-    entry->unk28 = 0;
+    entry->message___Myres = 0xF;
+    entry->message___Mysize = 0;
     *reinterpret_cast<uint8_t*>(&entry->unk18) = 0;
 
     if (--self->_Mysize == 0)

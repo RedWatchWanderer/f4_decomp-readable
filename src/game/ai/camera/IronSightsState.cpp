@@ -138,13 +138,13 @@ extern float NiPoint3_ZERO_z;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void IronSightsState_GetTranslation(IronSightsState* self, NiPoint3* arTranslation)
 {
-    NiAVObject* value1 = self->pCameraObject;
-    if (value1 != 0) {
-        uint32_t value5 = *reinterpret_cast<uint32_t*>(&value1->m_kWorld.m_Translate.x);
+    NiAVObject* cameraObject = self->pCameraObject;
+    if (cameraObject != 0) {
+        uint32_t value5 = *reinterpret_cast<uint32_t*>(&cameraObject->m_kWorld.m_Translate.x);
         *reinterpret_cast<uint32_t*>(&arTranslation->x) = value5;
-        uint32_t value6 = *reinterpret_cast<uint32_t*>(&value1->m_kWorld.m_Translate.y);
+        uint32_t value6 = *reinterpret_cast<uint32_t*>(&cameraObject->m_kWorld.m_Translate.y);
         *reinterpret_cast<uint32_t*>(&arTranslation->y) = value6;
-        uint32_t value7 = *reinterpret_cast<uint32_t*>(&value1->m_kWorld.m_Translate.z);
+        uint32_t value7 = *reinterpret_cast<uint32_t*>(&cameraObject->m_kWorld.m_Translate.z);
         *reinterpret_cast<uint32_t*>(&arTranslation->z) = value7;
         return;
     }

@@ -11,7 +11,7 @@
 #include "shared/MovementAgent.h"
 #include "shared/RefCounted.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 
@@ -711,7 +711,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementAgentActorState_ScalarDe
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -734,7 +734,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -757,7 +757,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -781,7 +781,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentActorState_ScalarDele
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -805,7 +805,7 @@ void* IMovementSetState::IMovementSetState_scalar_deleting_dtor(unsigned int fla
 {
 	this->IMovementSetState::~IMovementSetState();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -820,7 +820,7 @@ void* MovementAgentActorState_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementAgentActorState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -837,7 +837,7 @@ MovementAgent* MovementAgentActorState_ctor(void* memory);  // MovementAgentActo
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementAgentActorState, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x78, 0, false);
+    void* memory = operator new(0x78);
     if (memory) {
         return MovementAgentActorState_ctor(memory);
     }

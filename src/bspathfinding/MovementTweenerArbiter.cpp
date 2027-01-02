@@ -28,7 +28,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "IMovementState.h"
 #include "NiTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 #include "Setting.h"
 #include "types/IMovementQueryTweener.h"
@@ -1633,7 +1633,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1656,7 +1656,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1679,7 +1679,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1702,7 +1702,7 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementTweenerArbiter_ScalarDel
 {
     creator->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1725,7 +1725,7 @@ Tracker* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementTweenerAgent(Tr
     Tracker tmp;
     *(void**)self = *(void**)&tmp;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1738,7 +1738,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_IMovementTweenerAgent[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementAgentNullTracker_scalar_deleting_dtor_IMovementTweenerAgent(void** self, uint32_t flags) {
@@ -1768,7 +1768,7 @@ void* IMovementQueryTweener::IMovementQueryTweener_scalar_deleting_dtor(unsigned
 {
 	this->IMovementQueryTweener::~IMovementQueryTweener();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1792,7 +1792,7 @@ void* IMovementSetTweener::IMovementSetTweener_scalar_deleting_dtor(unsigned int
 {
 	this->IMovementSetTweener::~IMovementSetTweener();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1822,7 +1822,7 @@ MovementTweenerAgent* MovementTweenerAgent_ScalarDeletingDestructor(MovementTwee
     IPipelineStageInterface_dtor(&object->vtableIMovementTweenerAgent);
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1837,7 +1837,7 @@ void* MovementTweenerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementTweenerArbiter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1864,7 +1864,7 @@ MovementArbiter* MovementTweenerArbiter_ctor(void* memory);  // MovementTweenerA
 // engine heap for this creator.
 MovementArbiter* Create(BSTDerivedCreator<MovementTweenerArbiter, MovementArbiter>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x110, 0, false);
+    void* memory = operator new(0x110);
     if (memory) {
         return MovementTweenerArbiter_ctor(memory);
     }

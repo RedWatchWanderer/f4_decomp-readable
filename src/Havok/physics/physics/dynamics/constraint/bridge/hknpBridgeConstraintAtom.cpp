@@ -212,7 +212,7 @@ struct hknpMalleableConstraintData
 {
     uint8_t pad0[0x18];
     hkpConstraintData* m_constraintData; // +0x18
-    unsigned char m20; // +0x20
+    unsigned char m_atom; // +0x20
 };
 
 struct hkpConstraintData
@@ -236,7 +236,7 @@ struct ConstraintInfo
 void hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* info)
 {
     apArg1->m_constraintData->getConstraintInfo(info);
-    info->m_atoms = &apArg1->m20;
+    info->m_atoms = &apArg1->m_atom;
     info->m_sizeOfAllAtoms = 0x18;
 }
 }   // namespace ns_hknpMalleableConstraintData_getConstraintInfo

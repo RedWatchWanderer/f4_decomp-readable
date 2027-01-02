@@ -21,19 +21,19 @@ extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_he
 
 struct Object
 {
-    void* field1;
-    void* field2;
-    void* field3;
+    void* m_content_m_dynamicBuffer__Myfirst;
+    void* m_content_m_dynamicBuffer__Mylast;
+    void* m_content_m_dynamicBuffer__Myend;
 };
 
 void bnet_AccessToken_dtor(Object* apArg1)
 {
-    void* ptr = apArg1->field1;
+    void* ptr = apArg1->m_content_m_dynamicBuffer__Myfirst;
     if (ptr) {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        apArg1->field1 = nullptr;
-        apArg1->field2 = nullptr;
-        apArg1->field3 = nullptr;
+        apArg1->m_content_m_dynamicBuffer__Myfirst = nullptr;
+        apArg1->m_content_m_dynamicBuffer__Mylast = nullptr;
+        apArg1->m_content_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_bnet_AccessToken_dtor
@@ -262,11 +262,11 @@ struct Object2;
 
 struct Object
 {
-    void* m0;
-    void* m8;
+    void* m_content_m_dynamicBuffer__Myfirst;
+    void* m_content_m_dynamicBuffer__Mylast;
     uint8_t pad10[0x8];
-    void* m18;
-    unsigned char m20;
+    void* m_content_m_length;
+    unsigned char m_content_m_buffer_0;
     uint8_t pad21[0x44f];
     int m470;
 };
@@ -287,14 +287,14 @@ void bnet_impl_detail_FixedString_Append_1100_uint64(Object*, void*, void*);
 
 Object* bnet_AccessToken_operator_assign(Object* apArg1, Object2* apArg2)
 {
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m8 = (&apArg1->m0)[0];
+    apArg1->m_content_m_length = 0;
+    apArg1->m_content_m_buffer_0 = 0;
+    apArg1->m_content_m_dynamicBuffer__Mylast = (&apArg1->m_content_m_dynamicBuffer__Myfirst)[0];
     void* __restrict rax = apArg2->m10;
     if (rax != apArg2->m0)
     {
         std_vector_char_bnet_impl_StdAllocator_char_operator_assign(apArg1, apArg2);
-        apArg1->m18 = apArg2->m18;
+        apArg1->m_content_m_length = apArg2->m18;
     }
     else
     {

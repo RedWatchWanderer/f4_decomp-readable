@@ -6662,7 +6662,7 @@ struct Scaleform_GFx_AS3_VectorBase_unsigned_long {
     uint8_t Fixed;
     uint8_t unk09[7];
     void* VMRef;
-    uint8_t unk18[8];
+    uint8_t ValueA[8];
 };
 
 struct Scaleform_GFx_AS3_VM_Error {
@@ -6689,7 +6689,7 @@ void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All(Scalefo
     }
 
     if (!object->Fixed)
-        Scaleform_ArrayDataDH_PushBack_ulong_2(&object->unk18, v);
+        Scaleform_ArrayDataDH_PushBack_ulong_2(&object->ValueA, v);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All
 
@@ -7611,7 +7611,7 @@ struct Scaleform_GFx_ASStringNode
 struct Scaleform_GFx_AS3_VectorBase
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char ValueA; // +0x18
     uint8_t pad19[0x7];
     unsigned __int64 ValueA_Data_Size; // +0x20
     uint8_t pad28[0x8];
@@ -7620,13 +7620,13 @@ struct Scaleform_GFx_AS3_VectorBase
 
 struct Object4
 {
-    void* m0; // +0x0
+    void* Data_Data; // +0x0
     unsigned __int64 Data_Size; // +0x8
 };
 
 struct Object5
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
@@ -7641,18 +7641,18 @@ void Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe(Scaleform_GFx_AS3_VectorBa
         ++v->m10->RefCount;
         value2 = (Scaleform_GFx_ASStringNode*)value;
     }
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(&apArg1->m18, apArg1->ValueA_Data_pHeap, apArg1->ValueA_Data_Size + 1);
-    Object4* sub = (Object4*)&apArg1->m18;
-    if (((uint8_t*)sub->m0 + (sub->Data_Size - 1) * 8) != 0)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(&apArg1->ValueA, apArg1->ValueA_Data_pHeap, apArg1->ValueA_Data_Size + 1);
+    Object4* sub = (Object4*)&apArg1->ValueA;
+    if (((uint8_t*)sub->Data_Data + (sub->Data_Size - 1) * 8) != 0)
     {
-        Object5* value6 = (Object5*)((uint8_t*)sub->m0 + (sub->Data_Size - 1) * 8);
+        Object5* value6 = (Object5*)((uint8_t*)sub->Data_Data + (sub->Data_Size - 1) * 8);
         if (value2 != 0)
         {
-            void* value5 = (uint8_t*)sub->m0 + (sub->Data_Size - 1) * 8;
+            void* value5 = (uint8_t*)sub->Data_Data + (sub->Data_Size - 1) * 8;
             ++value2->RefCount;
             value6 = (Object5*)value5;
         }
-        value6->m0 = value2;
+        value6->pObject = value2;
     }
     if (value2 != 0)
     {

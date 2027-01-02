@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include <float.h>
@@ -750,8 +751,6 @@ BSGeometrySegmentData::~BSGeometrySegmentData() throw()
 // @f4 0x141b9c710  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:114
 namespace ns_BSGeometrySegmentData_CopyFrom {
 struct SegmentAllocation {
-  static void *operator new[](size_t size) { return MemoryManager::Instance().Allocate(size,0,false); }
-  static void operator delete[](void *ptr) { MemoryManager::Instance().Deallocate(ptr,false); }
 };
 struct BSGeometrySegmentSharedData;
 extern void *BSTSmartPointer_operator_assign_BSGeometrySegmentData(void *self, const void *aRhs);
@@ -2877,12 +2876,6 @@ void BSGeometrySegmentData::StoreSegmentState(void* arFlagData)
 namespace ns_BSGeometrySegmentData_Init {
 struct HeapManager;
 struct SegmentStorage {
-  static void *operator new[](size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete[](void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 struct Segment : SegmentStorage {
   unsigned uiStartIndex, uiNumPrimitives, uiParentArrayIndex, uiChildCount;
@@ -4457,25 +4450,25 @@ extern "C" void BSTScatterTableBase_dtor_uint_BSFixedString(void* self);
 
 struct BSGeometrySegmentSharedData {
     uint8_t unk00[8];
-    uint8_t unk08[0x10];
+    uint8_t SSFFileName[0x10];
     void* pSegmentStarts;
     void* pPerSegmentSharedData;
     uint8_t unk28[8];
     uint8_t unk30[0x28];
-    uint8_t unk58[0x10];
+    uint8_t SegmentsEnabledData_BaseBoneName[0x10];
 };
 
 extern "C" void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* self)
 {
     void* p18 = self->pSegmentStarts;
-    MemoryManager::Instance().Deallocate(p18, false);
+    operator delete[](p18);
 
     void* p20 = self->pPerSegmentSharedData;
-    MemoryManager::Instance().Deallocate(p20, false);
+    operator delete[](p20);
 
-    BSFixedString_dtor(&self->unk58);
+    BSFixedString_dtor(&self->SegmentsEnabledData_BaseBoneName);
     BSTScatterTableBase_dtor_uint_BSFixedString(&self->unk30);
-    BSFixedString_dtor(&self->unk08);
+    BSFixedString_dtor(&self->SSFFileName);
 }
 }   // namespace ns_BSGeometrySegmentSharedData_dtor
 
@@ -4565,7 +4558,7 @@ void* ScalarDeletingDestructor(BSGeometrySegmentData* object, unsigned int flags
 {
     BSGeometrySegmentData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4580,7 +4573,7 @@ void* BSGeometrySegmentSharedData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGeometrySegmentSharedData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4654,7 +4647,7 @@ void ReleaseReferencedResourceStorage(BSGeometrySegmentSharedData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSGeometrySegmentSharedData_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSGeometrySegmentSharedData_Release

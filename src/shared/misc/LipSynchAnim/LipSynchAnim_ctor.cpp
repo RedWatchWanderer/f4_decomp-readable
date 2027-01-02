@@ -1,13 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
-#include "MemoryManager.h"
-
-// The game's array allocation goes to its heap.  src: reasoned
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
+#include "NewOverloads.h"
 
 // Loading of sound data from outside the engine's archives.  src: PC_PDB_2019 (namespace name)
 namespace BSExternalAudioIO {

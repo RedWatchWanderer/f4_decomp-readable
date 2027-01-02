@@ -10,7 +10,7 @@
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140f5f710  game/ai/detection/DetectionListener.cpp:28
 struct Object
@@ -205,7 +205,7 @@ extern "C" DetectionCollector* DetectionCollector_scalar_deleting_dtor(Detection
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

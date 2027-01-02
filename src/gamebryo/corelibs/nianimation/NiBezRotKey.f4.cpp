@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4c730  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:154
@@ -93,11 +93,6 @@ public:
     NiBezRotKey() throw() {}
     ~NiBezRotKey() throw() {}
 
-    static void* operator new[](size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     static NiAnimationKey* CreateArray(unsigned int uiNumKeys) throw();
 };
 
@@ -120,12 +115,6 @@ public:
   float m_fTime;
   NiAnimationKey() : m_fTime(-1.0f) {}
   ~NiAnimationKey() {}
-  static void *operator new[](size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete[](void *block) {
-    MemoryManager::Instance().Deallocate(block, false);
-  }
 };
 class NiQuaternion {
 public:

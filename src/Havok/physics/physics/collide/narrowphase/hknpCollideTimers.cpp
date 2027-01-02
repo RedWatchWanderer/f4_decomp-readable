@@ -471,25 +471,25 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
     if (m_CompositeVsComposite_m_callCount != 0)
     {
         Object3* value = stream->m_end_m_storage;
-        Object3* value3 = stream->m_capacityMinus16_m_storage;
-        if (value < value3)
+        Object3* capacityMinus16 = stream->m_capacityMinus16_m_storage;
+        if (value < capacityMinus16)
         {
             stream->m_end_m_storage->m0 = "YtCompositeVsComposite";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value + 8);
         }
-        if (stream->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < capacityMinus16)
         {
             Object3* value4 = stream->m_end_m_storage;
             stream->m_end_m_storage->m0 = "YtCheckAndQueryAabb";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value4 + 8);
         }
-        if (stream->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < capacityMinus16)
         {
             Object3* value5 = stream->m_end_m_storage;
             stream->m_end_m_storage->m0 = "YtQueryAabb";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value5 + 8);
         }
-        if (m_queryAabbTimers_m_numHits != 0 && stream->m_end_m_storage < value3)
+        if (m_queryAabbTimers_m_numHits != 0 && stream->m_end_m_storage < capacityMinus16)
         {
             Object3* value6 = stream->m_end_m_storage;
             stream->m_end_m_storage->m0 = "MinumHits";
@@ -499,13 +499,13 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
         }
         if (*(int*)&m_queryAabbTimers_m_sort.m10 != 0)
         {
-            if (stream->m_end_m_storage < value3)
+            if (stream->m_end_m_storage < capacityMinus16)
             {
                 Object3* value8 = stream->m_end_m_storage;
                 stream->m_end_m_storage->m0 = "Ytsort";
                 stream->m_end_m_storage = (Object3*)((uint8_t*)value8 + 8);
             }
-            if (stream->m_end_m_storage < value3)
+            if (stream->m_end_m_storage < capacityMinus16)
             {
                 Object3* value9 = stream->m_end_m_storage;
                 *value9 = m_queryAabbTimers_m_sort;
@@ -513,14 +513,14 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
                 stream->m_end_m_storage = value9 + 1;
             }
         }
-        if (stream->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < capacityMinus16)
         {
             Object3* value10 = stream->m_end_m_storage;
             *value10 = m_queryAabbTimers_m_queryAabb;
             value10->m0 = "Wt";
             stream->m_end_m_storage = value10 + 1;
         }
-        if (stream->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < capacityMinus16)
         {
             Object3* value11 = stream->m_end_m_storage;
             (*(void**)&value11->m8) = m20;
@@ -530,13 +530,13 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
         }
         if (*(int*)&m_reuseContactCacheTimers_m_reuseContactCache.m10 != 0)
         {
-            if (stream->m_end_m_storage < value3)
+            if (stream->m_end_m_storage < capacityMinus16)
             {
                 Object3* value12 = stream->m_end_m_storage;
                 stream->m_end_m_storage->m0 = "YtreuseContactCache";
                 stream->m_end_m_storage = (Object3*)((uint8_t*)value12 + 8);
             }
-            if (m_reuseContactCacheTimers_m_compositeNumCachesReused != 0 && stream->m_end_m_storage < value3)
+            if (m_reuseContactCacheTimers_m_compositeNumCachesReused != 0 && stream->m_end_m_storage < capacityMinus16)
             {
                 Object3* value13 = stream->m_end_m_storage;
                 stream->m_end_m_storage->m0 = "MicompositeNumCachesReused";
@@ -544,7 +544,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
                 stream->m_end_m_storage = (Object3*)&value13->m10;
                 *(float*)&value13->m8 = value14;
             }
-            if (stream->m_end_m_storage < value3)
+            if (stream->m_end_m_storage < capacityMinus16)
             {
                 Object3* value15 = stream->m_end_m_storage;
                 *value15 = m_reuseContactCacheTimers_m_reuseContactCache;
@@ -552,13 +552,13 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
                 stream->m_end_m_storage = value15 + 1;
             }
         }
-        if (stream->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < capacityMinus16)
         {
             Object3* value16 = stream->m_end_m_storage;
             stream->m_end_m_storage->m0 = "YtcheckContactCache";
             stream->m_end_m_storage = (Object3*)((uint8_t*)value16 + 8);
         }
-        if (m_checkCacheTimers_m_maxRotationExceeded != 0 && stream->m_end_m_storage < value3)
+        if (m_checkCacheTimers_m_maxRotationExceeded != 0 && stream->m_end_m_storage < capacityMinus16)
         {
             Object3* value17 = stream->m_end_m_storage;
             stream->m_end_m_storage->m0 = "MimaxRotationExceeded";
@@ -566,7 +566,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             stream->m_end_m_storage = (Object3*)&value17->m10;
             *(float*)&value17->m8 = value18;
         }
-        if (m_checkCacheTimers_m_maxPositionExceeded != 0 && stream->m_end_m_storage < value3)
+        if (m_checkCacheTimers_m_maxPositionExceeded != 0 && stream->m_end_m_storage < capacityMinus16)
         {
             Object3* value19 = stream->m_end_m_storage;
             stream->m_end_m_storage->m0 = "MimaxPositionExceeded";
@@ -574,7 +574,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
             stream->m_end_m_storage = (Object3*)&value19->m10;
             *(float*)&value19->m8 = value20;
         }
-        if (stream->m_end_m_storage < value3)
+        if (stream->m_end_m_storage < capacityMinus16)
         {
             Object3* value21 = stream->m_end_m_storage;
             *value21 = m_checkCacheTimers_m_checkContactCache;

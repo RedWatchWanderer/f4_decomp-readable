@@ -69,6 +69,12 @@ void TransformFollower::TransitionState_SetTarget(const TransformSourcePtr& aspT
 }
 
 // @f4 0x14082ef50  shared/camera/TESCameraState.cpp:33
+struct NiNode
+{
+    char pad0[0xA4];
+    uint32_t m_kWorld_m_Translate_y; // +0xA4
+};
+
 class TransitionState;
 class TransitionState {
 public:
@@ -100,7 +106,7 @@ void TransitionState::Begin()
         ((NiQuaternion *)(self + 0x28))->FromRotation(*(NiMatrix3 const *)((uint8_t *)(spcameraRoot + 6)));
         TransitionState::CorrectQuaternion(*(NiQuaternion *)(self + 0x28), *(NiQuaternion const *)(self + 0x38));
         *(int *)(self + 0x48) = (int)spcameraRoot[0x14];
-        *(uint32_t *)(self + 0x4c) = *(uint32_t *)((int64_t)spcameraRoot + 0xa4);
+        *(uint32_t *)(self + 0x4c) = reinterpret_cast<NiNode*>(spcameraRoot)->m_kWorld_m_Translate_y;
         *(int *)(self + 0x50) = (int)spcameraRoot[0x15];
         *(uint64_t *)(self + 0x60) = appTimer_uiLastTime;
     }

@@ -816,7 +816,7 @@ struct TargetStruct
 struct CompareStruct
 {
     uint8_t unk00[0x10];
-    uint64_t unk10;
+    uint64_t pParent;
 };
 
 extern "C" bool CombatBehaviorThread_GetInitialUpdate(TargetStruct* self)
@@ -824,7 +824,7 @@ extern "C" bool CombatBehaviorThread_GetInitialUpdate(TargetStruct* self)
     CompareStruct* comp = (CompareStruct*)self->pCurrentNode;
     if (comp != nullptr)
     {
-        if (comp->unk10 == self->pPreviousNode)
+        if (comp->pParent == self->pPreviousNode)
         {
             return true;
         }

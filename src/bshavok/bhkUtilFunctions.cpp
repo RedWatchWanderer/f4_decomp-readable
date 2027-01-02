@@ -47,6 +47,7 @@
 #include "layout/NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
@@ -5526,8 +5527,8 @@ void AllocatorArray::BSTArray_AVLevel_BSScrapArrayAllocator_dtor()
 namespace ns_BSTScatterTableBase_dtor_MaterialData {
 struct Entry {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct Table {
@@ -5549,9 +5550,9 @@ void BSTScatterTableBase_dtor_MaterialData(Table* table)
     Entry* entry = table->pTable;
     if (entry) {
         for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_MaterialData(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_MaterialData(entry, &entry->Value);
+                entry->pNext = 0;
             }
             ++entry;
         }
@@ -5869,7 +5870,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MaterialData {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MaterialData(BSTScatterTableEntry* self, uint32_t flags) {

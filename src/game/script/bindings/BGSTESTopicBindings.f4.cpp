@@ -1,7 +1,7 @@
 // Functions of game/script/bindings/BGSTESTopicBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 
 // @f4 0x14144e9e0  game/script/bindings/BGSTESTopicBindings.cpp:42
@@ -103,7 +103,7 @@ void GameScript_mem_Topic_Add(void* self);
 void BindTESTopicToScript(IVirtualMachine** apVM)
 {
     ScopedMemoryContext scope(0x17);
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     BSScript::NativeFunction0<TESTopic, void>* fn;
     if (memory)
         fn = new (memory) BSScript::NativeFunction0<TESTopic, void>("Add", "Topic", GameScript_mem_Topic_Add);

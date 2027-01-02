@@ -4,7 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
@@ -90,7 +90,7 @@ void GridCellArray_dtor(GridCellArray* grid)
         TESObjectCELL_KillStatics();
 
     GridCell** cells = grid->pGridCellA;
-    MemoryManager::Instance().Deallocate(cells, false);
+    operator delete[](cells);
 
     DestroyEntries(grid->QueuedDetachA);
     DestroyEntries(grid->QueuedAttachA);
@@ -1470,7 +1470,7 @@ void* GridCellArray_scalar_deleting_dtor(void* object, uint32_t flags)
     GridCellArray_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

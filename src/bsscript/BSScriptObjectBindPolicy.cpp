@@ -2619,18 +2619,18 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_key_m_dynamicBuffer__Myfirst;
+    void* m_key_m_dynamicBuffer__Mylast;
+    void* m_key_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
+    void* m_value_m_dynamicBuffer__Myfirst;
+    void* m_value_m_dynamicBuffer__Mylast;
+    void* m_value_m_dynamicBuffer__Myend;
 };
 
 extern "C" void std_Wrap_alloc_destroy_Catalog(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
@@ -2638,22 +2638,22 @@ extern "C" void std_Wrap_alloc_destroy_Catalog(std_Wrap_alloc_destroy_ExternalId
     if (obj == nullptr)
         return;
 
-    void* p48 = obj->unk48;
+    void* p48 = obj->m_value_m_dynamicBuffer__Myfirst;
     if (p48 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p48);
-        obj->unk48 = nullptr;
-        obj->unk50 = nullptr;
-        obj->unk58 = nullptr;
+        obj->m_value_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_value_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_value_m_dynamicBuffer__Myend = nullptr;
     }
 
-    void* p00 = obj->unk00;
+    void* p00 = obj->m_key_m_dynamicBuffer__Myfirst;
     if (p00 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p00);
-        obj->unk00 = nullptr;
-        obj->unk08 = nullptr;
-        obj->unk10 = nullptr;
+        obj->m_key_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_key_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_key_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_std_Wrap_alloc_destroy_Catalog
@@ -2664,18 +2664,18 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_key_m_dynamicBuffer__Myfirst;
+    void* m_key_m_dynamicBuffer__Mylast;
+    void* m_key_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
+    void* m_value_m_dynamicBuffer__Myfirst;
+    void* m_value_m_dynamicBuffer__Mylast;
+    void* m_value_m_dynamicBuffer__Myend;
 };
 
 extern "C" void std_allocator_traits_destroy_Catalog(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
@@ -2683,22 +2683,22 @@ extern "C" void std_allocator_traits_destroy_Catalog(std_Wrap_alloc_destroy_Exte
     if (obj == nullptr)
         return;
 
-    void* p48 = obj->unk48;
+    void* p48 = obj->m_value_m_dynamicBuffer__Myfirst;
     if (p48 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p48);
-        obj->unk48 = nullptr;
-        obj->unk50 = nullptr;
-        obj->unk58 = nullptr;
+        obj->m_value_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_value_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_value_m_dynamicBuffer__Myend = nullptr;
     }
 
-    void* p00 = obj->unk00;
+    void* p00 = obj->m_key_m_dynamicBuffer__Myfirst;
     if (p00 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p00);
-        obj->unk00 = nullptr;
-        obj->unk08 = nullptr;
-        obj->unk10 = nullptr;
+        obj->m_key_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_key_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_key_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_std_allocator_traits_destroy_Catalog
@@ -8060,8 +8060,8 @@ struct Storage
 
 struct Element
 {
-	void* unk00;
-	void* unk08;
+	void* m_url_m_dynamicBuffer__Myfirst;
+	void* m_url_m_dynamicBuffer__Mylast;
 	Storage storage;
 };
 
@@ -8072,10 +8072,10 @@ Element* std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(Element* first, E
 	for (; first != last; ++first, ++destination) {
 		destination->storage.unk08 = 0;
 		destination->storage.unk10 = 0;
-		destination->unk08 = (&destination->unk00)[0];
+		destination->m_url_m_dynamicBuffer__Mylast = (&destination->m_url_m_dynamicBuffer__Myfirst)[0];
 
 		unsigned long long size = first->storage.unk08;
-		void* buffer = first->storage.unk00 == first->unk00 ? &first->storage.unk10 : first->unk00;
+		void* buffer = first->storage.unk00 == first->m_url_m_dynamicBuffer__Myfirst ? &first->storage.unk10 : first->m_url_m_dynamicBuffer__Myfirst;
 		bnet_impl_detail_FixedString_Append_300_uint64(destination, buffer, size);
 		destination->storage.unk140 = first->storage.unk140;
 		destination->storage.unk148 = first->storage.unk148;

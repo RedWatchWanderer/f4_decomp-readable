@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "NiObject.h"
@@ -192,7 +192,6 @@ extern BSCompoundFrustum BSCompoundFrustum_CompoundFrustumCache[];
 class BSCompoundFrustum {
 public:
     BSCompoundFrustum();
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static BSCompoundFrustum* Allocate() throw();
     unsigned char data[0xd0];
 };
@@ -263,7 +262,7 @@ extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* apFrustum)
     else if (apFrustum != 0)
     {
         BSCompoundFrustum_dtor(apFrustum);
-        MemoryManager::Instance().Deallocate(apFrustum, false);
+        operator delete(apFrustum);
     }
 
     _mm_mfence();
@@ -1715,7 +1714,7 @@ void* BSCompoundFrustum_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSCompoundFrustum_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1868,13 +1867,13 @@ template void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::DestructItems(un
 struct BSOcclusionPlane_GetChildSide_Struct
 {
     uint8_t unk00[0x118];
-    uint64_t unk118;
+    uint64_t pLinkedPlanes_1;
 };
 
 extern "C" uint32_t BSOcclusionPlane_GetChildSide(BSOcclusionPlane_GetChildSide_Struct* self)
 {
     uint32_t result = 3;
-    if (self->unk118 != 0)
+    if (self->pLinkedPlanes_1 != 0)
     {
         result = 1;
     }

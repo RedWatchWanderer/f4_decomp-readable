@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Member10_Object.h"
 #include "types/TESWeatherList.h"
 #include "types/WeatherEntry.h"
@@ -161,7 +161,7 @@ void TESWeatherList_CopyComponent(void*, void*, unsigned int);
 
 Result1* TESRegionDataWeather_Copy(TESRegionDataWeather* apThis)
 {
-	Result1* pdata = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* pdata = static_cast<Result1*>(operator new(0x20));
 	if (pdata)
 	{
 	TESRegionData_ctor_2(pdata, apThis);
@@ -257,7 +257,7 @@ TESRegionDataWeather* TESRegionDataWeather_scalar_deleting_dtor(TESRegionDataWea
     regionData->TESRegionDataWeather::~TESRegionDataWeather();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(regionData, false);
+        operator delete(regionData);
     }
     return regionData;
 }

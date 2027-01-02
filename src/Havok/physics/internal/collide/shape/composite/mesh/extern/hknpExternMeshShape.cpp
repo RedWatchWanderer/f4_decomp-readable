@@ -6820,7 +6820,7 @@ struct hknpCollisionFilter
     virtual void v02();
     virtual void v03();
     virtual void v04();
-    virtual bool v05(int count, bool earlyOut, const LeafInfo& info, const AabbInfo& aabbInfo);
+    virtual bool isCollisionEnabled(int count, bool earlyOut, const LeafInfo& info, const AabbInfo& aabbInfo);
 };
 
 struct hknpAabbQuery
@@ -6904,7 +6904,7 @@ unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned
         aabbInfo.int28 = leafKey;
         aabbInfo.ptr30 = zero;
 
-        if (cb->v05((int)(unsigned long long)zero + 5, true, info, aabbInfo))
+        if (cb->isCollisionEnabled((int)(unsigned long long)zero + 5, true, info, aabbInfo))
         {
         mainAppend:
             hkArray_unsigned_int* results = s->m_collector;
@@ -7466,7 +7466,7 @@ struct hknpCollisionFilter
     virtual void v02();
     virtual void v03();
     virtual void v04();
-    virtual bool v05(int count, bool earlyOut, const LeafInfo& info, const AabbInfo& aabbInfo);
+    virtual bool isCollisionEnabled(int count, bool earlyOut, const LeafInfo& info, const AabbInfo& aabbInfo);
 };
 
 struct hknpAabbQuery
@@ -7549,7 +7549,7 @@ unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned
         aabbInfo.int28 = leafKey;
         aabbInfo.ptr30 = zero;
 
-        if (cb->v05((int)(unsigned long long)zero + 5, true, info, aabbInfo))
+        if (cb->isCollisionEnabled((int)(unsigned long long)zero + 5, true, info, aabbInfo))
         {
         mainAppend:
             hkArray_unsigned_int* results = s->m_collector;

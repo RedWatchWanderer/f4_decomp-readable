@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x140051140
 // Shared/FormComponents/BGSMod_Template.cpp
@@ -99,11 +99,6 @@ extern "C"
     void BGSMod_Container_GetData(void* container, void* data);
     void* BGSMod_Template_Items_Add(BGSMod::Template::Items* items, BGSMod::Template::Item::Data* data);
     void TESFullName_CopyComponent(void* self, void* copyFC);
-}
-
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void BGSMod::Template::Items::CopyComponent(BaseFormComponent* apCopyFC, TESForm* apOwner)

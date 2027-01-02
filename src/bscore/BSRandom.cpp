@@ -417,13 +417,13 @@ void std_mersenne_twister_seed(std_mersenne_twister* block, uint32_t _X0, uint32
 // @f4 0x141b13750  VC/Random:1558
 struct std_mersenne_twister_engine_seed_Struct {
     uint32_t _Idx;
-    uint32_t unk04;
+    uint32_t _Ax_0;
     uint32_t state[0x270];
 };
 
 extern "C" void std_mersenne_twister_engine_seed(std_mersenne_twister_engine_seed_Struct* self, uint32_t seed)
 {
-    self->unk04 = seed;
+    self->_Ax_0 = seed;
     uint32_t value = seed;
     uint32_t i = 1;
     uint32_t* p = self->state;

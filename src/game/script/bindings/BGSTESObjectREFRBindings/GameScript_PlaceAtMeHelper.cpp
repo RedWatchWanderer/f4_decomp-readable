@@ -7,6 +7,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/TESLeveledList.h"
 #include "BSExtraData.h"
@@ -200,8 +201,7 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
                 while (item.count > 0 && auiCount > 0) {
                     if (item.object->cFormType == kAmmo) {
                         unsigned uiammocount = unsigned(item.count) < auiCount ? item.count : auiCount;
-                        ExtraOwner extra(new (MemoryManager::Instance().Allocate(
-                            sizeof(ExtraDataList), 0, false)) ExtraDataList);
+                        ExtraOwner extra(new ExtraDataList);
                         extra.pPtr->SetCount(short(uiammocount < 32767 ? uiammocount : 32767));
                         NEW_REFR_DATA refData(aPos, aRot, item.object, apCell, apWorld,
                                               extra.pPtr, 0, abForcePersist, abInitiallyDisable);

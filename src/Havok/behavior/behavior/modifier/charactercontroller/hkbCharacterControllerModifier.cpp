@@ -152,7 +152,7 @@ struct Object3;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Object2* m_character; // +0x0
 };
 
 struct Object2
@@ -171,14 +171,20 @@ unsigned char hkbCharacterControllerDriver_isSupported(void*, Object*);
 
 void hkbCharacterControllerModifier_update(Object3* apArg1, Object* apArg2)
 {
-    if (apArg2->m0->m50 != 0)
+    if (apArg2->m_character->m50 != 0)
     {
-        apArg1->m_isTouchingGround = hkbCharacterControllerDriver_isSupported(apArg2->m0->m50, apArg2);
+        apArg1->m_isTouchingGround = hkbCharacterControllerDriver_isSupported(apArg2->m_character->m50, apArg2);
     }
 }
 
 // @f4 0x141ecdc00  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:52
 namespace ns_hkbCharacterControllerModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbCharacterControllerModifier_ctor(uint64_t, uint64_t);
@@ -186,7 +192,7 @@ extern void hkbCharacterControllerModifier_ctor(uint64_t, uint64_t);
 void hkbCharacterControllerModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xb0);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xb0);
   if (value1 == 0) {
     return;
   }

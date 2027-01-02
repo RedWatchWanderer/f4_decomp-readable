@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "types/NiRTTI.h"
 
@@ -351,7 +351,7 @@ NiLightDimmerController* NiLightDimmerController_scalar_deleting_dtor(NiLightDim
 	NiTimeController_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

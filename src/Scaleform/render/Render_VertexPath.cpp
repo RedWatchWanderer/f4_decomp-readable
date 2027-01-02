@@ -10,29 +10,29 @@ extern "C" void Scaleform_Render_ArrayPaged_VertexBasic_allocPage(void* self, ui
 
 struct VertexPath {
     uint8_t unk00[8];
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Size;
+    uint64_t Vertices_Size;
     uint64_t unk18;
     void** unk20;
 };
 
 extern "C" void Scaleform_Render_VertexPath_AddVertex(VertexPath* self, float x, float y)
 {
-    uint64_t rdi = self->unk10 >> 4;
+    uint64_t rdi = self->Vertices_Size >> 4;
     VertexPath* rbx = reinterpret_cast<VertexPath*>(reinterpret_cast<uint8_t*>(self) + 8);
     float pair[2];
     pair[0] = x;
     pair[1] = y;
-    if (rdi >= rbx->unk10) {
+    if (rdi >= rbx->Vertices_Size) {
         Scaleform_Render_ArrayPaged_VertexBasic_allocPage(rbx, rdi);
     }
-    uint32_t edx = static_cast<uint32_t>(rbx->unk08);
+    uint32_t edx = static_cast<uint32_t>(rbx->Size);
     void** rcx = rbx->unk20;
     uint64_t rax = *reinterpret_cast<uint64_t*>(pair);
     rcx = reinterpret_cast<void**>(rcx[rdi]);
     edx &= 0xf;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rcx) + static_cast<uint64_t>(edx) * 8) = rax;
-    ++rbx->unk08;
+    ++rbx->Size;
 }
 }   // namespace ns_Scaleform_Render_VertexPath_AddVertex
 

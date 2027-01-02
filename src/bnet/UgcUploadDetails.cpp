@@ -21,14 +21,14 @@ struct Obj {
     char pad04[4];
     Pool pool0;           // 0x08
     char pad30[0x50 - 0x30];
-    uint64_t f50;                   // 0x50
-    uint64_t f58;                   // 0x58
+    uint64_t m_size;                   // 0x50
+    uint64_t m_bytesUploaded;                   // 0x58
     Pool pool1;           // 0x60
     char pad88[0xc8 - 0x88];
     Pool pool2;           // 0xc8
     char padF0[0x1e8 - 0xf0];
-    uint64_t f1e8;
-    uint64_t f1f0;
+    uint64_t m_uploadId;
+    uint64_t m_partCount;
     uint64_t f1f8;
     Pool pool3;           // 0x200
 };
@@ -37,12 +37,12 @@ extern "C" Obj* bnet_UgcUploadDetails_ctor(Obj* self)
 {
     self->kind = 0x17;
     self->pool0.Init();
-    self->f50 = 0;
-    self->f58 = 0;
+    self->m_size = 0;
+    self->m_bytesUploaded = 0;
     self->pool1.Init();
     self->pool2.Init();
-    self->f1e8 = 0;
-    self->f1f0 = 0;
+    self->m_uploadId = 0;
+    self->m_partCount = 0;
     self->f1f8 = 0x1000000000000ULL;
     self->pool3.Init();
     return self;
@@ -56,46 +56,46 @@ extern deleter_t bnet_impl_detail_ToValue_ctor_helper;
 struct UgcUploadDetails // src: PDB 1.10.155
 {
     char pad_0[8];
-    void* field_8;
+    void* m_startDateTime_m_dynamicBuffer__Myfirst;
     char pad_10[0x50];
-    void* field_60;
+    void* m_checksum_m_dynamicBuffer__Myfirst;
     char pad_68[0x60];
-    void* field_c8;
+    void* m_filename_m_dynamicBuffer__Myfirst;
     char pad_d0[0x130];
-    void* field_200;
+    void* m_contentId_m_dynamicBuffer__Myfirst;
 };
 
 void bnet_UgcUploadDetails_dtor(UgcUploadDetails* thisPtr) // src: PDB 1.10.155 bnet::UgcUploadDetails::~UgcUploadDetails
 {
-    void* ptr = thisPtr->field_200;
+    void* ptr = thisPtr->m_contentId_m_dynamicBuffer__Myfirst;
     if (ptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        thisPtr->field_200 = 0;
+        thisPtr->m_contentId_m_dynamicBuffer__Myfirst = 0;
         *(void**)((char*)thisPtr + 0x208) = 0;
         *(void**)((char*)thisPtr + 0x210) = 0;
     }
-    ptr = thisPtr->field_c8;
+    ptr = thisPtr->m_filename_m_dynamicBuffer__Myfirst;
     if (ptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        thisPtr->field_c8 = 0;
+        thisPtr->m_filename_m_dynamicBuffer__Myfirst = 0;
         *(void**)((char*)thisPtr + 0xd0) = 0;
         *(void**)((char*)thisPtr + 0xd8) = 0;
     }
-    ptr = thisPtr->field_60;
+    ptr = thisPtr->m_checksum_m_dynamicBuffer__Myfirst;
     if (ptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        thisPtr->field_60 = 0;
+        thisPtr->m_checksum_m_dynamicBuffer__Myfirst = 0;
         *(void**)((char*)thisPtr + 0x68) = 0;
         *(void**)((char*)thisPtr + 0x70) = 0;
     }
-    ptr = thisPtr->field_8;
+    ptr = thisPtr->m_startDateTime_m_dynamicBuffer__Myfirst;
     if (ptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        thisPtr->field_8 = 0;
+        thisPtr->m_startDateTime_m_dynamicBuffer__Myfirst = 0;
         *(void**)((char*)thisPtr + 0x10) = 0;
         *(void**)((char*)thisPtr + 0x18) = 0;
     }

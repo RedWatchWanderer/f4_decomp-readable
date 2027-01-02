@@ -6,7 +6,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "types/TESAttackDamageForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14014d290  shared/formcomponents/TESAttackDamageForm.cpp:35
 struct Self14014d290 {
@@ -58,7 +58,7 @@ BaseFormComponent* TESAttackDamageForm_scalar_deleting_dtor(BaseFormComponent* o
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

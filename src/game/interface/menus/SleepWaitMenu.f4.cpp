@@ -20,7 +20,7 @@
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/NiColor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "types/UIMessage.h"
 #include "types/HUDModeType.h"
@@ -373,9 +373,6 @@ extern void SendHUDMessage_PopHudMode(HUDModeType const &arHUDMode);
 extern unsigned BSInputEnableLayer_DecRef(BSInputEnableLayer *self);
 class BSInputEnableLayer {
 public:
-  static void operator delete(void *ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
-  }
 };
 struct InputLayerPtr {
   BSInputEnableLayer *ptr;
@@ -878,7 +875,6 @@ struct SleepWaitRequest {
     bool Sleeping;
 
     SleepWaitRequest(const BSPointerHandle<TESObjectREFR>& ref, bool sleep) : hFurnitureRef(ref), Sleeping(sleep) {}
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 static_assert(sizeof(SleepWaitRequest) == 8, "Sleep/wait message payload layout");
 

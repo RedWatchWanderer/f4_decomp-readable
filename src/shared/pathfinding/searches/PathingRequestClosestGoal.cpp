@@ -18,6 +18,7 @@
 #include "enums/BSCRC32.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078ef20  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:41
 namespace ns_PathingRequestClosestGoal_ctor {
@@ -896,7 +897,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosestGoal(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -914,7 +915,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosestGoal(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -936,7 +937,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosestG
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -954,7 +955,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -978,7 +979,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestClosestGoal_BSPat
 {
     object->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -992,7 +993,7 @@ void* PathingRequestClosestGoal_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequestClosestGoal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

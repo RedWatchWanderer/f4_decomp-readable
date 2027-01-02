@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ExtraDataList;
 class ExtraDismemberedLimbs;
@@ -30,7 +30,7 @@ public:
     MemoryContextScope ctx0(0x5e);
     v2 = (uint8_t *)((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData('\\')));
     if (v2 == (uint8_t *)0x0) {
-        v2 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x48, 0, false)));
+        v2 = ((uint8_t *)(operator new(0x48)));
         if (v2 != (uint8_t *)0x0) {
             v2 = (uint8_t *)ExtraDismemberedLimbs_ctor(v2);
         }

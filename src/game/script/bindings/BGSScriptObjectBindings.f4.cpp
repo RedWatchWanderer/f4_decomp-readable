@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -172,7 +173,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -280,7 +281,7 @@ public:
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -546,7 +547,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -750,7 +751,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -938,7 +939,7 @@ struct ScriptObjectRef {
         if (held) {
             if (BSScript_Object_DecRef(held) == 0) {
                 BSScript_Object_dtor(held);
-                MemoryManager::Instance().Deallocate(held, false);
+                ourFree(held);
             }
         }
     }
@@ -1098,7 +1099,7 @@ struct ScriptObjectRef {
         if (held) {
             if (BSScript_Object_DecRef(held) == 0) {
                 BSScript_Object_dtor(held);
-                MemoryManager::Instance().Deallocate(held, false);
+                ourFree(held);
             }
         }
     }
@@ -1276,7 +1277,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -1476,7 +1477,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -1660,7 +1661,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -1851,7 +1852,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -2292,7 +2293,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -2478,7 +2479,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -2661,7 +2662,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -2833,7 +2834,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3004,7 +3005,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3388,7 +3389,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3457,7 +3458,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3546,7 +3547,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3876,7 +3877,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3937,7 +3938,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3979,7 +3980,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4017,7 +4018,7 @@ public:
         CountedObject* held = pPtr;
         if (held && BSScript_Object_DecRef(held) == 0) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4058,7 +4059,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4199,7 +4200,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4365,7 +4366,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4526,7 +4527,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4718,7 +4719,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4893,7 +4894,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4946,7 +4947,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4988,7 +4989,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -5030,7 +5031,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -5182,7 +5183,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -5342,7 +5343,7 @@ public:
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -8907,7 +8908,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 

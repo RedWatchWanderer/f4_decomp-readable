@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 void* operator new[](size_t);
 enum CHUNK_ID { RDGS = 0x53474452 };
 class TESFile { public: char fileState[696]; unsigned m_actualChunkSize; CHUNK_ID GetTESChunk(); bool GetChunkData(void*,unsigned); };
@@ -9,7 +9,6 @@ public:
     struct REGION_GRASS_OBJECT_FILE_DATA { unsigned formID, flags; };
     TESRegionGrassObject(REGION_GRASS_OBJECT_FILE_DATA*);
     virtual ~TESRegionGrassObject(); virtual void CopyData(); virtual void* GetObjectA();
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
 };
 class TESRegionGrassObjectList { public: void AddTailSimple(TESRegionGrassObject*); };
 class TESRegionDataGrass {
@@ -34,7 +33,7 @@ bool TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile) {
                 else delete object;
             }
         }
-        MemoryManager::Instance().Deallocate(records,false);
+        operator delete[](records);
     }
     return true;
 }

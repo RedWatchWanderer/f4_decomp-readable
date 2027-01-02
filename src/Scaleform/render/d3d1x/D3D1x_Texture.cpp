@@ -673,7 +673,7 @@ struct TextureManagerLocks
     uint8_t pad0[0x10];
     void* pManager;
     uint8_t pad18[0x28];
-    unsigned char m40;
+    unsigned char TextureMutex;
 };
 
 struct MemoryHeap
@@ -713,10 +713,10 @@ void TextureManager::Scaleform_Render_D3D1x_TextureManager_dtor()
     m0 = Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase;
     m10 = Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync;
     TextureManagerLocks* value = pLocks;
-    Scaleform_Mutex_DoLock(&value->m40);
+    Scaleform_Mutex_DoLock(&value->TextureMutex);
     Scaleform_Render_D3D1x_TextureManager_Reset(this);
     pLocks->pManager = 0;
-    Scaleform_Mutex_Unlock(&value->m40);
+    Scaleform_Mutex_Unlock(&value->TextureMutex);
     Scaleform_Memory_pGlobalHeap->Free(D3DTexViewKillList_Data_Data);
     Scaleform_Memory_pGlobalHeap->Free(D3DTextureKillList_Data_Data);
     mc0 = Scaleform_Render_MappedTextureBase_vftable;

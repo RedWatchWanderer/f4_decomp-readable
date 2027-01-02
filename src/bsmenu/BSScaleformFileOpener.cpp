@@ -11,6 +11,7 @@
 #include <cstring>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdarg.h>
 #include "BSTArray.h"
 #include "shared/Ctrl.h"
@@ -404,7 +405,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            Entry* e = (Entry*)operator new(sizeof(Entry));
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -545,7 +546,7 @@ public:
 
     __forceinline static Entry* AllocEntry(const ID& arID)
     {
-        Entry* p = static_cast<Entry*>(MemoryManager::Instance().Allocate(sizeof(Entry), 0, false));
+        Entry* p = static_cast<Entry*>(operator new(sizeof(Entry)));
         if (p) {
             BSResource_EntryBase_ctor_BSResourceEntryDB(p, arID);
             p->pNext = 0;
@@ -2199,7 +2200,7 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
     __int64 v1004;
     __int64 v1008;
     unsigned char releaseEntryAction;
-    unsigned int v1022;
+    unsigned int step;
     unsigned int v1024;
     __int64 v1025;
     __int64 v1026;
@@ -2216,8 +2217,8 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
         v1008 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ScaleformFile;
         releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1004);
         if (releaseEntryAction != (unsigned char)0) {
-            v1022 = (unsigned int)(*(int*)((char*)(v1008) + 2480));
-            v1024 = v1022 + (unsigned int)1;
+            step = (unsigned int)(*(int*)((char*)(v1008) + 2480));
+            v1024 = step + (unsigned int)1;
             v1025 = v1024 & (unsigned int)1;
             t4 = v1025 << 1;
             v1026 = v1025 + t4;
@@ -2415,7 +2416,7 @@ void* BSResource_Entry_scalar_deleting_dtor_ScaleformFile(void* apArg1, int apAr
     BSResource_EntryBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2429,7 +2430,7 @@ void* BSResource_EntryDB_ScaleformFile_DBTraits_scalar_deleting_dtor(void* apArg
     BSResource_EntryDB_ScaleformFile_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2526,10 +2527,6 @@ public:
 class CArgs
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_ScaleformFile(uint32_t flags);
 
@@ -2599,7 +2596,7 @@ void* ScaleformFile_FileData_scalar_deleting_dtor(FileData* owner, int flags)
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(owner, false);
+        operator delete(owner);
     }
     return owner;
 }
@@ -3646,11 +3643,6 @@ namespace BSResource
     public:
         Entry(const ID& id) throw() : BSResource_EntryBase_ctor_BSResourceEntryDB_(id), pNext(0), Data(0), UserFlags(0) {}
 
-        static void* operator new(size_t size) throw()
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-
         void* pNext;
         void* Data;
         uint32_t UserFlags;
@@ -3984,7 +3976,7 @@ void BSResource_REntryCache_Destroy_ScaleformFile(void* unused, void* apEntry)
 
     BSResource_EntryBase_dtor(apEntry);
 
-    MemoryManager::Instance().Deallocate(apEntry, false);
+    operator delete(apEntry);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_ScaleformFile
 
@@ -5107,7 +5099,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
             if (pData) {
                 BSFixedString_dtor(static_cast<uint8_t*>(pData) + 8);
             }
-            MemoryManager::Instance().Deallocate(pData, false);
+            operator delete(pData);
         }
         BSResource_EntryBase_dtor(apEntry);
         MemoryManager::Instance().Deallocate(apEntry, false);

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "shared/IBSTCreator.h"
 #include "shared/NoOpPreviousValueFunctor.h"
@@ -58,8 +58,7 @@ template<>
 // src: PC_PDB_2019 0x140282210
 MovementAgent* BSTDerivedCreator<MovementHandlerAgentAnimationDriven, MovementAgent>::Create() const
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentAnimationDriven), 0, false);
-    return new (storage) MovementHandlerAgentAnimationDriven;
+    return new MovementHandlerAgentAnimationDriven;
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnimationDriven
 

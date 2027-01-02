@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // Papyrus ObjectReference native (name is context only). Builds a deferred functor holding the
 // object's handle, the stack id and a counted VM reference, and queues it with the VM singleton.
@@ -65,7 +65,7 @@ bool GameVM_QueuePostRenderCall(void *gameVM, GameScript::DelayFunctor **pending
 // Papyrus native body: returns the result of queueing the functor.
 bool GameScript_latentMem_ObjectReference_ForceRemoveRagdollFromWorld(RefCounted *apVM, uint32_t auiStackID, void *apSelf)
 {
-    void *raw = MemoryManager::Instance().Allocate(0x28, 0, false);
+    void *raw = operator new(0x28);
     GameScript::DelayFunctor *functor;
     if (raw != 0) {
         uint32_t handleStorage;

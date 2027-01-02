@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "shared/BSTListHeapAllocator.h"
 #include "shared/BSIAudioEffectChain.h"
@@ -448,7 +449,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
                     pNode->pNext->pPrev = pNode->pPrev;
                     pNode->pPrev = 0;
                     pNode->pNext = 0;
-                    MemoryManager::Instance().Deallocate(pNode, false);
+                    ourFree(pNode);
                     if (poldCachedSound->uiSoundTypeFlags & 0x200)
                     {
                         CachedSoundList.AddFront(poldCachedSound);

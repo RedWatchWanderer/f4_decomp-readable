@@ -1,15 +1,9 @@
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1425b47a0 (BSPlatform/BSBNetAccountManager.cpp)
-
-// The game's global operator new (src: PC_PDB_2019, MemoryManager.h)
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 namespace BSPlatform
 {

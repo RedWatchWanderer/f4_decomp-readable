@@ -6,7 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -29,13 +29,13 @@ struct BSGameDataSystemUtility
     ~BSGameDataSystemUtility();
     void* m0; // +0x0
     uint8_t pad8[0x650];
-    unsigned char m658; // +0x658
+    unsigned char PatchFiles; // +0x658
     uint8_t pad659[0x1f];
     unsigned char m678; // +0x678
     uint8_t pad679[0x37];
-    unsigned char m6b0; // +0x6b0
+    unsigned char DLCArchives; // +0x6b0
     uint8_t pad6b1[0x17];
-    unsigned char m6c8; // +0x6c8
+    unsigned char DLCMasterFilesAndPlugins; // +0x6c8
 };
 
 struct Object2
@@ -96,7 +96,7 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
         } while (((void*)(cur)) != (void*)&sub->m38);
         value4 = cur;
     }
-    Object4* sub2 = (Object4*)&this->m6c8;
+    Object4* sub2 = (Object4*)&this->DLCMasterFilesAndPlugins;
     void* value13 = sub2->m0;
     if (sub2->m0 != 0)
     {
@@ -119,7 +119,7 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
     }
     BSTArrayBase_dtor(&sub2->m10);
     BSTArrayHeapAllocator_dtor(sub2);
-    Object5* sub3 = (Object5*)&this->m6b0;
+    Object5* sub3 = (Object5*)&this->DLCArchives;
     void* value24 = sub3->m0;
     if (sub3->m0 != 0)
     {
@@ -142,7 +142,7 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
     }
     BSTArrayBase_dtor(&sub3->m10);
     BSTArrayHeapAllocator_dtor(sub3);
-    Object6* sub4 = (Object6*)&this->m658;
+    Object6* sub4 = (Object6*)&this->PatchFiles;
     void* value35 = sub4->m0;
     if (sub4->m0 != 0)
     {
@@ -678,7 +678,7 @@ Object* BSGameDataSystemUtility_scalar_deleting_dtor(Object* object, uint32_t fl
     BSGameDataSystemUtility_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

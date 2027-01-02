@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <string.h>
@@ -304,7 +305,7 @@ void BSXAudio2DataSrc::ReleaseStreamPacket(StreamPacket* apPacket)
     if (PacketPool.size >= 8)
     {
         if (apPacket)
-            MemoryManager::Instance().Deallocate(apPacket, false);
+            operator delete(apPacket);
     }
     else
     {
@@ -1381,7 +1382,7 @@ void* BSAudioDataSrc_BSXAudio2DataSrc_scalar_deleting_dtor(XAudio2DataSrc* pSour
 {
     pSource->XAudio2DataSrc::~XAudio2DataSrc();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(pSource, false);
+        operator delete(pSource);
     return pSource;
 }
 }   // namespace ns_BSAudioDataSrc_BSXAudio2DataSrc_scalar_deleting_dtor

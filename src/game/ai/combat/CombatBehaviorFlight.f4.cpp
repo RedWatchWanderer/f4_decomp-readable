@@ -14,7 +14,7 @@
 #include "Setting.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "AITimer.h"
 #include "BSTArray_inst.h"
 #include <new>
@@ -2450,7 +2450,6 @@ class CombatController;
 class CombatObject : public NiRefObject
 {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     virtual int GetObjectType() const;
     virtual void SaveGame(void* apBuffer) const;
     virtual void LoadGame(void* apBuffer);
@@ -3263,7 +3262,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_FLY_STATE_OpEquals(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(operator new(0x40));
     NodeBase* node;
     if (memory)
     {
@@ -3318,7 +3317,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_Actor_bool(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(operator new(0x40));
     NodeBase* node;
     if (memory)
     {

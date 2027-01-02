@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <intrin.h>
 #include "shared/ChainNode.h"
@@ -395,7 +395,7 @@ void BSTScatterTableBase_Rehash_BSFixedStringWCS(BSTScatterTableBase* table)
 	BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* entries = static_cast<BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS), 0, false));
+		ourMalloc(uinewsize * sizeof(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -424,7 +424,7 @@ void BSTScatterTableBase_Rehash_BSFixedStringWCS(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedStringWCS
 

@@ -8,7 +8,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiPoint4.h"
@@ -430,8 +430,6 @@ class BSNavmeshObstacleUndoData : public NiRefObject
 public:
     BSNavmeshObstacleUndoData();
     virtual ~BSNavmeshObstacleUndoData();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     int eState;                                                      // 0x10
     NiPointer<BSNavmeshObstacleData> spObstacle;                     // 0x18

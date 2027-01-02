@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <d3d11.h>
@@ -568,7 +569,7 @@ BSGraphics::StructuredBuffer* BSD3DResourceCreator::AddStructuredBufferToCreate(
     if (apSrcData)
     {
         unsigned int uiSize = arRequest.ElementCount * arRequest.ElementSize;
-        void* pData = MemoryManager::Instance().Allocate(uiSize, 0, false);
+        void* pData = operator new[](uiSize);
         pRequest->StructuredBufferRequest.pSrcData = pData;
         memcpy_s(pData, uiSize, apSrcData, uiSize);
     }
@@ -1082,6 +1083,15 @@ void BSD3DResourceCreator::AddUAVToCreate(Texture* apTexture)
 
 // @f4 0x141d499a0  bsgraphics/win32/BSD3DResourceCreator.cpp:1056
 namespace ns_BSD3DResourceCreator_AddBufferToRelease {
+struct BSD3DResourceCreator
+{
+    char pad0[0x40];
+    unsigned int m_ThreadID; // +0x40
+    char pad44[0x99104];
+    void* RequestAvailable; // +0x99148
+    void* RequestAdded; // +0x99150
+};
+
 struct Request { unsigned int RequestId; char pad04[0x4]; BSEventFlag* pEventToSignal; };   // the members used here
 
 class BSD3DResourceCreator;
@@ -1095,14 +1105,15 @@ extern "C" void BSD3DResourceCreator_ReleaseBufferRequested(void* self, void* pa
 extern "C" void BSD3DResourceCreator_AddBufferToRelease(BSD3DResourceCreator* self, void* apBuffer)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    if (GetCurrentThreadId() != *reinterpret_cast<uint32_t*>(base + 0x40)) {
-        WaitForSingleObject(*reinterpret_cast<void**>(base + 0x99148), 0xFFFFFFFF);
+    BSD3DResourceCreator* pBSD3DResourceCreator = reinterpret_cast<BSD3DResourceCreator*>(base);
+    if (GetCurrentThreadId() != pBSD3DResourceCreator->m_ThreadID) {
+        WaitForSingleObject(pBSD3DResourceCreator->RequestAvailable, 0xFFFFFFFF);
         Request* event = BSTLocklessQueue_PtrMultiProdCons_Next_Request(base + 0x48300);
         event->RequestId = 9;
         event->pEventToSignal = nullptr;
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(event) + 0x18) = apBuffer;
         BSTLocklessQueue_PtrMultiProdCons_Add_Request(base + 0x38100, event);
-        SetEvent(*reinterpret_cast<void**>(base + 0x99150));
+        SetEvent(pBSD3DResourceCreator->RequestAdded);
         return;
     }
     BSD3DResourceCreator_ReleaseBufferRequested(self, apBuffer);
@@ -8309,18 +8320,18 @@ extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAcces
 struct Obj {
     uint8_t unk00[0x110];
     void* unk110;
-    void* unk118;
+    void* pLastBlock;
 };
 
 extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertActiveStoreBlock(Obj* self, Obj* apBlock)
 {
     uint64_t local;
     BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(reinterpret_cast<uint8_t*>(self) + 0x110, apBlock, &local);
-    void* current = self->unk118;
+    void* current = self->pLastBlock;
     uint32_t currentVal = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(current) + 0x50);
     uint32_t otherVal = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apBlock) + 0x50);
     if (otherVal > currentVal) {
-        self->unk118 = apBlock;
+        self->pLastBlock = apBlock;
     }
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertActiveStoreBlock

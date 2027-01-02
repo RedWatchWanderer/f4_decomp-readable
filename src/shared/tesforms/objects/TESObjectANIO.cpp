@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "shared/IFormFactory.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14032d4d0  shared/tesforms/objects/TESObjectANIO.cpp:29
 namespace ns_TESObjectANIO_ctor {
@@ -186,7 +186,7 @@ ConcreteFormFactory<TESObjectANIO, 86>* ConcreteFormFactory_TESObjectANIO_86_sca
 {
     object->ConcreteFormFactory<TESObjectANIO, 86>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -217,7 +217,7 @@ ConcreteFormFactory<TESObjectANIO, 86>* ConcreteObjectFormFactory_TESObjectANIO_
 {
     object->ConcreteFormFactory<TESObjectANIO, 86>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -278,7 +278,7 @@ TESObjectANIO* TESObjectANIO_scalar_deleting_dtor(TESObjectANIO* object, uint32_
     object->TESObjectANIO::~TESObjectANIO();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -306,7 +306,7 @@ TESObjectANIO* ConcreteFormFactory<TESObjectANIO, static_cast<ENUM_FORM_ID>(86)>
     const int initialized = 2;
 
     const size_t objectSize = 0x70;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return TESObjectANIO_ctor(storage);
     }

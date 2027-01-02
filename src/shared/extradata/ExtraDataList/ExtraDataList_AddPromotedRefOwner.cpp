@@ -3,7 +3,7 @@
 #include "TESForm.h"
 #include "types/ExtraPromotedRef.h"
 #include "enums/EXTRA_DATA_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ExtraDataList;
 class ExtraDataList {
@@ -34,7 +34,7 @@ void ExtraDataList::AddPromotedRefOwner(::TESForm * apOwner)
     MemoryContextScope ctx0(0x5e);
     this_00 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData(EXTRA_PROMOTED_REF)));
     if (this_00 == (uint8_t *)0x0) {
-        this_01 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x30, 0, false)));
+        this_01 = ((uint8_t *)(operator new(0x30)));
         if (this_01 != (uint8_t *)0x0) {
             this_00 = (uint8_t *)ExtraPromotedRef_ctor(this_01);
         }

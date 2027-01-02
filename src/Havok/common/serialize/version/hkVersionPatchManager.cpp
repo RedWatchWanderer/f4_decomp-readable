@@ -1239,14 +1239,14 @@ struct hkSerializeMultiMap {
     void* m_valueChain_m_data;
     uint32_t m_valueChain_m_size;
     int32_t m_valueChain_m_capacityAndFlags;
-    uint64_t unk10;
+    uint64_t m_indexMap;
     uint64_t unk18;
 };
 
 void hkSerializeMultiMap_dtor_hkVersionPatchManager(hkSerializeMultiMap* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (&hkContainerHeapAllocator_s_alloc));
-    hkMapBase_dtor_uint64(&buffer->unk10);
+    hkMapBase_clearAndDeallocate_uint64(&buffer->m_indexMap, (&hkContainerHeapAllocator_s_alloc));
+    hkMapBase_dtor_uint64(&buffer->m_indexMap);
 
     int32_t count = buffer->m_valueChain_m_capacityAndFlags;
     buffer->m_valueChain_m_size = 0;
@@ -1323,14 +1323,14 @@ struct hkSerializeMultiMap {
     void* m_valueChain_m_data;
     uint32_t m_valueChain_m_size;
     int32_t m_valueChain_m_capacityAndFlags;
-    uint64_t unk10;
+    uint64_t m_indexMap;
     uint64_t unk18;
 };
 
 void hkSerializeMultiMap_dtor_uint64(hkSerializeMultiMap* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (&hkContainerHeapAllocator_s_alloc));
-    hkMapBase_dtor_uint64(&buffer->unk10);
+    hkMapBase_clearAndDeallocate_uint64(&buffer->m_indexMap, (&hkContainerHeapAllocator_s_alloc));
+    hkMapBase_dtor_uint64(&buffer->m_indexMap);
 
     int32_t count = buffer->m_valueChain_m_capacityAndFlags;
     buffer->m_valueChain_m_size = 0;

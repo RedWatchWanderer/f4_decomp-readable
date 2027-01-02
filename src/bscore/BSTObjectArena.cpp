@@ -3,6 +3,7 @@
 #include <random>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ScrapHeap.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
@@ -11,7 +12,7 @@
 
 void*BSTObjectArenaHeapAlloc::Allocate(uint32_t auiSize) const
 {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return ourMalloc(auiSize);
 }
 
 
@@ -19,7 +20,7 @@ void*BSTObjectArenaHeapAlloc::Allocate(uint32_t auiSize) const
 
 void BSTObjectArenaHeapAlloc::Deallocate(void* apBlock) const
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 
 // @f4 0x141b13830  bscore/BSTObjectArena.cpp:17

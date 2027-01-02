@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cfda20  bsmain/BSPSysSubTexModifier.cpp:99
 extern char MemoryManager_Instance_cbuffer[];
@@ -36,10 +36,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* memory);
 };

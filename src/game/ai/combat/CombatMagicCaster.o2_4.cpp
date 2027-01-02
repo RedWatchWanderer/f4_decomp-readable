@@ -2,7 +2,7 @@
 #include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/CombatObjectBase.h"
@@ -28,7 +28,7 @@ extern char CombatMagicCasterArmor_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -53,7 +53,7 @@ extern char CombatMagicCasterBoundItem_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -78,7 +78,7 @@ extern char CombatMagicCasterChameleon_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -103,7 +103,7 @@ extern char CombatMagicCasterCloak_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterCloak(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -128,7 +128,7 @@ extern char CombatMagicCasterDisarm_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -153,7 +153,7 @@ extern char CombatMagicCasterInvisibility_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterInvisibility(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -178,7 +178,7 @@ extern char CombatMagicCasterLight_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -199,7 +199,7 @@ void CombatMagicCasterOffensive_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterOffensive(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterOffensive_ctor(result, object);
     }
@@ -215,7 +215,7 @@ extern char CombatMagicCasterParalyze_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -236,7 +236,7 @@ void CombatMagicCasterReanimate_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterReanimate(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterReanimate_ctor(result, object);
     }
@@ -249,7 +249,7 @@ void CombatMagicCasterRestore_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterRestore(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -266,7 +266,7 @@ extern char CombatMagicCasterScript_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterScript(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -291,7 +291,7 @@ extern char CombatMagicCasterStagger_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterStagger(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -316,7 +316,7 @@ extern char CombatMagicCasterSummon_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterSummon(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -341,7 +341,7 @@ extern char CombatMagicCasterTargetEffect_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -362,7 +362,7 @@ void CombatMagicCasterWard_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterWard(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(40, 0, false);
+    void* result = operator new(40);
     if (result != 0) {
         CombatMagicCasterWard_ctor(result, object);
     }
@@ -378,7 +378,7 @@ extern char CombatMagicCasterArmor_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterArmor(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -403,7 +403,7 @@ extern char CombatMagicCasterBoundItem_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -428,7 +428,7 @@ extern char CombatMagicCasterChameleon_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -453,7 +453,7 @@ extern char CombatMagicCasterCloak_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterCloak(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -478,7 +478,7 @@ extern char CombatMagicCasterDisarm_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -503,7 +503,7 @@ extern char CombatMagicCasterInvisibility_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterInvisibility(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -528,7 +528,7 @@ extern char CombatMagicCasterLight_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterLight(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -549,7 +549,7 @@ void CombatMagicCasterOffensive_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterOffensive(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterOffensive_ctor(result, object);
     }
@@ -565,7 +565,7 @@ extern char CombatMagicCasterParalyze_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -587,7 +587,7 @@ void CombatMagicCasterReanimate_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterReanimate(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterReanimate_ctor(result, object);
     }
@@ -601,7 +601,7 @@ void CombatMagicCasterRestore_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterRestore(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -618,7 +618,7 @@ extern char CombatMagicCasterScript_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterScript(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -643,7 +643,7 @@ extern char CombatMagicCasterStagger_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterStagger(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -668,7 +668,7 @@ extern char CombatMagicCasterSummon_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterSummon(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -693,7 +693,7 @@ extern char CombatMagicCasterTargetEffect_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -714,7 +714,7 @@ void CombatMagicCasterWard_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterWard(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(40, 0, false);
+    void* result = operator new(40);
     if (result != 0) {
         CombatMagicCasterWard_ctor(result, object);
     }
@@ -730,7 +730,7 @@ extern char CombatMagicCasterArmor_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterArmor(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -755,7 +755,7 @@ extern char CombatMagicCasterBoundItem_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -780,7 +780,7 @@ extern char CombatMagicCasterChameleon_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -805,7 +805,7 @@ extern char CombatMagicCasterCloak_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterCloak(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -830,7 +830,7 @@ extern char CombatMagicCasterDisarm_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -904,7 +904,7 @@ struct CombatMagicCasterInvisibility : NiRefObject {
 };
 
 CombatMagicCasterInvisibility* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterInvisibility(CombatInventoryItemStaff* item) {
-    void* mem = MemoryManager::Instance().Allocate(sizeof(CombatMagicCasterInvisibility), 0, false);
+    void* mem = operator new(sizeof(CombatMagicCasterInvisibility));
     if (mem) {
         CombatMagicCasterInvisibility* obj = (CombatMagicCasterInvisibility*)mem;
         obj->NiRefObject::NiRefObject();
@@ -930,7 +930,7 @@ extern char CombatMagicCasterLight_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterLight(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -952,7 +952,7 @@ void CombatMagicCasterOffensive_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterOffensive(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterOffensive_ctor(result, object);
     }
@@ -1038,7 +1038,7 @@ public:
 CombatMagicCasterParalyze* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterParalyze(CombatInventoryItemStaff* item)
 {
     CombatMagicCasterParalyze* mem =
-        (CombatMagicCasterParalyze*)MemoryManager::Instance().Allocate(0x20, 0, false);
+        (CombatMagicCasterParalyze*)operator new(0x20);
     if (mem)
     {
         mem->CombatMagicCasterParalyze::CombatMagicCasterParalyze(item);
@@ -1054,7 +1054,7 @@ void CombatMagicCasterReanimate_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterReanimate(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterReanimate_ctor(result, object);
     }
@@ -1067,7 +1067,7 @@ void CombatMagicCasterRestore_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterRestore(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -1084,7 +1084,7 @@ extern char CombatMagicCasterScript_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterScript(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1109,7 +1109,7 @@ extern char CombatMagicCasterStagger_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterStagger(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1134,7 +1134,7 @@ extern char CombatMagicCasterSummon_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterSummon(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1159,7 +1159,7 @@ extern char CombatMagicCasterTargetEffect_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1181,7 +1181,7 @@ void CombatMagicCasterWard_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterWard(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(40, 0, false);
+    void* result = operator new(40);
     if (result != 0) {
         CombatMagicCasterWard_ctor(result, object);
     }

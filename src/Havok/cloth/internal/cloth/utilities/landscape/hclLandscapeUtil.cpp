@@ -369,7 +369,7 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
     __int64 v1012;
     __m128 v1013;
     __m128 v1014;
-    __m128 v1015;
+    __m128 quad;
     __m128 v1016;
     __m128 v1018;
     __m128 v1019;
@@ -412,9 +412,9 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
         v1013 = hkMath_hkSse_floatHalf;
         v1014 = hkMath_hkSse_floatThree;
         do {
-            v1015 = (__m128)(*(__m128*)((char*)(contactPlanes)));
+            quad = (__m128)(*(__m128*)((char*)(contactPlanes)));
             v1016 = (__m128)(v1011);
-            v1018 = _mm_mul_ps(v1015, (__m128)(v1015));
+            v1018 = _mm_mul_ps(quad, (__m128)(quad));
             v1019 = (__m128)(v1018);
             v1021 = _mm_shuffle_ps((__m128)(v1018), v1018, (int)0);
             v1022 = _mm_shuffle_ps(v1019, v1018, (int)85);
@@ -430,8 +430,8 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
             v1006 = _mm_movemask_ps(v1031);
             v1037 = (__m128)(v1031);
             v1038 = _mm_mul_ps(_mm_sub_ps(v1026, v1034), v1035);
-            v1039 = _mm_andnot_ps(v1037, v1015);
-            v1043 = _mm_or_ps(_mm_and_ps(_mm_mul_ps(_mm_andnot_ps(v1030, v1038), v1015), v1031), v1039);
+            v1039 = _mm_andnot_ps(v1037, quad);
+            v1043 = _mm_or_ps(_mm_and_ps(_mm_mul_ps(_mm_andnot_ps(v1030, v1038), quad), v1031), v1039);
             if ((unsigned int)(v1006) != (unsigned int)0) {
                 v1044 = (__m128)(*(__m128*)((char*)(v1012) + contactPlanes));
                 v1045 = _mm_mul_ps(v1044, v1043);
@@ -679,7 +679,7 @@ namespace ns_collideParticlesAndTriangles {
 class hclCollisionTriangles {
 public:
     struct Triangle {
-        hkVector4f m_a, m_b, m_c;
+        hkVector4f m_a, m_vertices_1, m_c;
     };
 };
 
@@ -789,9 +789,9 @@ struct TriangleCache {
     __forceinline void update(const hclCollisionTriangles::Triangle &triangle, unsigned triangleIndex,
                   const hkSimdFloat32 &areaLimit, const hkSimdFloat32 &invAreaLimit) {
         if (lastTriangle != triangleIndex) {
-            ab.setSub(triangle.m_b, triangle.m_a);
+            ab.setSub(triangle.m_vertices_1, triangle.m_a);
             ac.setSub(triangle.m_c, triangle.m_a);
-            bc.setSub(triangle.m_c, triangle.m_b);
+            bc.setSub(triangle.m_c, triangle.m_vertices_1);
             normal.setCross(ab, bc);
             hkVector4f squared, inverse;
             hkVector4Util::dot3_4vs4(ab, ab, ac, ac, bc, bc, normal, normal, squared);
@@ -832,7 +832,7 @@ void collideParticlesAndTriangles(const hkVector4f *__restrict particlePositions
         const hkVector4f &position = particlePositions[particleIndex];
         hkVector4f fromA, fromB, projection, sides;
         fromA.setSub(position, triangle.m_a);
-        fromB.setSub(position, triangle.m_b);
+        fromB.setSub(position, triangle.m_vertices_1);
         hkVector4Util::dot3_4vs4(cache.ab, fromA, cache.ac, fromA, cache.bc, fromB, cache.normal, fromA, projection);
         hkVector4Util::dot3_3vs3(cache.sideAB, fromA, cache.sideAC, fromA, cache.sideBC, fromB, sides);
         sides.setXYZ_0(sides);
@@ -843,7 +843,7 @@ void collideParticlesAndTriangles(const hkVector4f *__restrict particlePositions
         hkVector4f onAB, onAC, onBC, onFace;
         onAB.setAddMul(triangle.m_a, cache.ab, clamped.getComponent<0>());
         onAC.setAddMul(triangle.m_a, cache.ac, clamped.getComponent<1>());
-        onBC.setAddMul(triangle.m_b, cache.bc, clamped.getComponent<2>());
+        onBC.setAddMul(triangle.m_vertices_1, cache.bc, clamped.getComponent<2>());
         onFace.setSubMul(position, cache.normal, clamped.getComponent<3>());
 
         hkVector4f dAB, dAC, dBC, dFace, distances;
@@ -1375,7 +1375,7 @@ void IteratorAB_next(__int64 self)
     __int64 v1005;
     v1005 = reinterpret_cast<__int64&>(pThis->m_potentialPtr);
     do {
-        v1007 = (unsigned int)(*(unsigned short*)((char*)(v1003) + 8));
+        v1007 = (unsigned int)(reinterpret_cast<hkAabb16*>(v1003)->m_max[0]);
         v1008 = (unsigned int)(*(unsigned short*)((char*)(v1005)));
         if ((int)(v1008) < (int)(v1007)) {
             v1009 = (unsigned int)(*(int*)((char*)(v1003) + 2));

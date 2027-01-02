@@ -3,23 +3,11 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global new over its memory manager.
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (the memory context this function uses, with its literal value)
 enum MEM_CONTEXT
@@ -536,7 +524,7 @@ void ObjectTypeInfo::Clear(bool abForReload)
         }
 
         void* pAllocatedData = pData; // Q14: a copy of pData for the Deallocate call, kept for the bytes (the PDB lists no such local; Deallocate(pData, false) written straight makes the target DIFFER)
-        MemoryManager::Instance().Deallocate(pAllocatedData, false);
+        ourFree(pAllocatedData);
         pData = punlinkedNativeList;
     }
     else if (!abForReload)

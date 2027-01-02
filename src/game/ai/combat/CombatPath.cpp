@@ -8,6 +8,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "Actor.h"
 #include "BSTArray.h"
@@ -1304,7 +1305,7 @@ struct CombatPath
 struct Object2
 {
     uint8_t pad0[0x144];
-    uint32_t m144;
+    uint32_t Flags;
 };
 
 struct Object3
@@ -1327,7 +1328,7 @@ void CombatPath::Restart()
     uint32_t* flags = &Flags;
     *flags &= 0xfffffffe;
     Object2* value2 = ((Object2* (*)(CombatPath*))((void**)m0)[0x88 / 8])(this);
-    value2->m144 &= 0xfffffffe;
+    value2->Flags &= 0xfffffffe;
     int value3 = eState;
     if (((uint32_t)(value3 - 5) & 0xfffffffc) != 0 || value3 == 7)
     {
@@ -2321,13 +2322,13 @@ public:
 struct Result0
 {
 	char pad00[0x14c];
-	float f14c;
+	float fSearchRadius;
 };
 
 void CombatPath::SetSearchRadius(float afRadius)
 {
 	Result0* r0 = V17();
-	r0->f14c = afRadius;
+	r0->fSearchRadius = afRadius;
 }
 }   // namespace ns_CombatPath_SetSearchRadius
 
@@ -3425,13 +3426,13 @@ Pointer* CombatPathRequestOrbit_ctor(Pointer* ptr)
 extern "C" void* CombatPathRequestOrbit_ctor_float(void* dest, float val)
 {
     struct Target {
-        uint64_t unk00;
+        uint64_t spRequest;
         float val;
     };
 
     Target* target = reinterpret_cast<Target*>(dest);
     target->val = val;
-    target->unk00 = 0;
+    target->spRequest = 0;
 
     return dest;
 }
@@ -7222,7 +7223,7 @@ void BSTScatterTableBase_KillTable_CombatPath(BSTScatterTableBase* map, void (*a
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            MemoryManager::Instance().Deallocate((OwnedObject*)entry, false);
+            ourFree((OwnedObject*)entry);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -7656,7 +7657,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_CombatPath() {
             }
         }
         void* memory = pTable;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         uiSize = 0;
         uiFree = 0;
         pTable = 0;
@@ -7880,7 +7881,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_CombatAnimatedPath
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -7904,7 +7905,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatAnimatedPath_ScalarDele
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7927,7 +7928,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -7951,7 +7952,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatAnimatedPath_ScalarDeleti
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7978,7 +7979,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_CombatPath(BSTSc
 	CombatPathManager_QueuedPathData_dtor(&apThis->Value);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -8008,7 +8009,7 @@ CombatAnimatedPath* CombatAnimatedPath_scalar_deleting_dtor(CombatAnimatedPath* 
     }
     CombatPath_dtor(path);
     if (deletionFlags & 1) {
-        MemoryManager::Instance().Deallocate(path, false);
+        operator delete(path);
     }
     return path;
 }
@@ -8061,7 +8062,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CombatPath(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 40;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatPath
 
@@ -8277,7 +8278,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1411e1860
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -8298,7 +8299,7 @@ int CombatAnimatedPath_CreateRequest(const CombatAnimatedPath*)
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatPath {
 void BSTScatterTableHeapAllocator_Deallocate_CombatPath(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatPath
 
@@ -8879,7 +8880,7 @@ void BSTScatterTableBase_Rehash_CombatPath(Table_BSTScatterTableBase_Rehash_Comb
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -8908,7 +8909,7 @@ void BSTScatterTableBase_Rehash_CombatPath(Table_BSTScatterTableBase_Rehash_Comb
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatPath

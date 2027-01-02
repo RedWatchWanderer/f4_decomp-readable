@@ -16,6 +16,7 @@
 #include "layout/TESEffectShader.h"
 #include "fields/BSEffectShaderData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14030fe40  bsmain/BSModelDB.h:365
 namespace ns_TESEffectShader_lambda_3763db3e_ctor {
@@ -681,6 +682,12 @@ bool TESEffectShader::Load(TESFile* apFile)
 
 // @f4 0x140311510  shared/tesforms/objects/TESEffectShader.cpp:148
 namespace ns_TESEffectShader_InitItemImpl {
+struct TESEffectShader
+{
+    char pad0[0xC0];
+    uint64_t Data_pAmbientSound; // +0xC0
+};
+
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -698,7 +705,7 @@ void TESEffectShader_InitItemImpl(uint64_t self, uint64_t arg2)
             const uint64_t callResult401 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult401);
             const uint64_t callResult621 = BGSAudio_GetSoundDescriptor_uint(outputValue1);
-            *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult621;
+            reinterpret_cast<TESEffectShader*>(self)->Data_pAmbientSound = callResult621;
         }
         TESForm_SetInitialized(self, 1);
     }
@@ -785,7 +792,7 @@ struct BSEffectShaderData {
 
 struct ChildObject {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* m_kName;
     uint8_t unk18[0x110];
     NiAVObject** items;
     uint16_t unk130;
@@ -893,7 +900,7 @@ checkFlag:
         {
             if (apEffectShaderData->pNodeFilterFunction != 0)
             {
-                if (apEffectShaderData->pNodeFilterFunction(&pnode->unk10))
+                if (apEffectShaderData->pNodeFilterFunction(&pnode->m_kName))
                     goto done;
             }
         }
@@ -1456,7 +1463,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteFormFactory_TESEffectShader_88
 {
     object->ConcreteFormFactory<TESEffectShader, 88>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1487,7 +1494,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteObjectFormFactory_TESEffectSha
 {
     object->ConcreteFormFactory<TESEffectShader, 88>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1504,7 +1511,7 @@ void* TESEffectShader_scalar_deleting_dtor(void* object, uint32_t flags)
     TESEffectShader_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1532,7 +1539,7 @@ TESEffectShader* ConcreteFormFactory<TESEffectShader, static_cast<ENUM_FORM_ID>(
     const int initialized = 2;
 
     const size_t formSize = 0x130;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESEffectShader_ctor(storage);
     }
@@ -1926,7 +1933,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* spBlockOutTexture;
 };
 
 
@@ -1935,7 +1942,7 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
     RefObject* self = rcx;
     RefObject* other = apTex;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->spBlockOutTexture;
 
     if (current_ptr == other)
     {
@@ -1947,7 +1954,7 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->spBlockOutTexture = other;
 
     if (current_ptr != nullptr)
     {

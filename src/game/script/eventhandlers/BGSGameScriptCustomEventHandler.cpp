@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include <atomic>
@@ -3728,8 +3729,8 @@ bool RegistryTable::BSTScatterTableKernel_GetAt_BGSGameScriptCustomEventHandler(
 namespace ns_BSTScatterTableBase_KillTable_CustomEventRelay {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -3750,16 +3751,16 @@ void BSTScatterTableBase_KillTable_CustomEventRelay(BSTScatterTableBase* contain
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -4579,7 +4580,7 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_Object(BSTScatterTableBase* self, 
 
     void* storage;
     if (auiSize != 0) {
-        storage = MemoryManager::Instance().Allocate(static_cast<size_t>(cap) * 16, 0, false);
+        storage = ourMalloc(static_cast<size_t>(cap) * 16);
     } else {
         storage = nullptr;
     }
@@ -4635,7 +4636,7 @@ Table* BSTScatterTableBase_ctor_CustomEventTargets(Table* table, uint32_t auiSiz
     table->pTerminator = &BSTScatterTableKernel_deadbeef_CustomEventTargets;
     Entry* entries;
     if (auiSize != 0) {
-        entries = static_cast<Entry*>(MemoryManager::Instance().Allocate(capacity * sizeof(Entry), 0, false));
+        entries = static_cast<Entry*>(ourMalloc(capacity * sizeof(Entry)));
     } else {
         entries = 0;
     }
@@ -4967,7 +4968,7 @@ void BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -5426,7 +5427,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CustomEventRelay(BSTScatterTable
     BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5442,7 +5443,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CustomEventTargets(void* apArg1,
     BSTScatterTableDefaultKVStorage_dtor_CustomEventTargets(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5468,7 +5469,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5496,7 +5497,7 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5522,7 +5523,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5548,7 +5549,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5574,7 +5575,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5600,7 +5601,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5614,7 +5615,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_b71d28fc(void** self, uint32_t flags) {
@@ -5641,7 +5642,7 @@ Array* Array::BSScript_Array_scalar_deleting_dtor(uint32_t deleteFlags)
     BSScript_Array_dtor(this);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -5688,7 +5689,7 @@ void* GameScript_CustomEventHandler_scalar_deleting_dtor(CustomEventHandler* apA
     BSTSingletonSDMBase_pinstanceS_CustomEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5708,7 +5709,7 @@ void* GameScript_Internal_CustomEventRelay_scalar_deleting_dtor(CustomEventRelay
 {
     BSTScatterTableBase_KillTable_CustomEventTargets(object->members, BSTScatterTableKernel_NoOpFunctor_CustomEventTargets, true);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5728,7 +5729,7 @@ void* CustomEventTargets_scalar_deleting_dtor(CustomEventTargets* object, uint32
 {
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(object->members, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5741,7 +5742,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CustomEventRelay(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CustomEventRelay
 
@@ -5752,7 +5753,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CustomEventTargets(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CustomEventTargets
 
@@ -5835,7 +5836,7 @@ uint64_t BSScript_TypeTraits_CreateVarFromValue_Variable(uint64_t akValue, uint6
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CustomEventRelay {
 void BSTScatterTableHeapAllocator_Deallocate_CustomEventRelay(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CustomEventRelay
 
@@ -5843,7 +5844,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CustomEventRelay(void*, void* apBlo
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CustomEventTargets {
 void BSTScatterTableHeapAllocator_Deallocate_CustomEventTargets(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CustomEventTargets
 
@@ -6629,7 +6630,7 @@ void BSTScatterTableBase_Rehash_CustomEventRelay(BSTScatterTableBase* table)
 	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(BSTScatterTableEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -6658,7 +6659,7 @@ void BSTScatterTableBase_Rehash_CustomEventRelay(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CustomEventRelay
 
@@ -6693,7 +6694,7 @@ void BSTScatterTableBase_Rehash_CustomEventTargets(ScatterTable* table)
 	ScatterEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(ScatterEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(ScatterEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -6722,7 +6723,7 @@ void BSTScatterTableBase_Rehash_CustomEventTargets(ScatterTable* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CustomEventTargets
 
@@ -6739,7 +6740,7 @@ void ReleaseReferencedResourceStorage(Array* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_Array_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Array_Release

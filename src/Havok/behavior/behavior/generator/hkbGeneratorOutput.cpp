@@ -93,6 +93,12 @@ hkbGeneratorOutput::hkbGeneratorOutput(const OutputSetup& setup) : m_deleteTrack
 
 // @f4 0x14187d9b0  Havok/behavior/behavior/generator/hkbGeneratorOutput.cpp:64
 namespace ns_hkbGeneratorOutput_ctor_int {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    void* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 struct Tracks {
@@ -110,7 +116,7 @@ hkbGeneratorOutput* hkbGeneratorOutput_ctor_int(hkbGeneratorOutput* handle, int 
 {
     handle->m_deleteTracks = 1;
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Tracks* allocation = hkMemoryRouter_easyAlloc(*(void**)((uint8_t*)tls + 0x58), trackBufferSizeBytes & 0xfffffff0);
+    Tracks* allocation = hkMemoryRouter_easyAlloc(reinterpret_cast<hkMemoryRouter*>(tls)->m_heap, trackBufferSizeBytes & 0xfffffff0);
     handle->m_tracks = allocation;
     allocation->m_masterHeader_m_numBytes = trackBufferSizeBytes;
     return handle;

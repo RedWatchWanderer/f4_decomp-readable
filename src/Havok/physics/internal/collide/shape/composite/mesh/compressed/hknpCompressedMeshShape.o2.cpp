@@ -2545,10 +2545,10 @@ int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,i
   int i [4];
 
   reinterpret_cast<hknpCompressedMeshShapeCinfo*>((int64_t *)**(uint64_t **)(self + 8))->getIndices(ti, (uint64_t)(i));
-  int64_t value1 = *(int64_t *)(self + 0x10);
-  i[0] = *(int *)(value1 + (int64_t)i[0] * 4);
-  i[1] = *(uint32_t *)(value1 + (int64_t)i[1] * 4);
-  i[2] = *(uint32_t *)(value1 + (int64_t)i[2] * 4);
+  int64_t vMap = *(int64_t *)(self + 0x10);
+  i[0] = *(int *)(vMap + (int64_t)i[0] * 4);
+  i[1] = *(uint32_t *)(vMap + (int64_t)i[1] * 4);
+  i[2] = *(uint32_t *)(vMap + (int64_t)i[2] * 4);
   return i[vi];
 }
 
@@ -3084,17 +3084,17 @@ void hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_
     LocalHelperState1 localState1;
     const uint64_t info = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     reinterpret_cast<DispatchInterface_1f*>(info)->getIndices(ti, reinterpret_cast<uintptr_t>(&localState1), arg4);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t vMap = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint32_t value12 = localState1.value1;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value12))) * 4));
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(vMap + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value12))) * 4));
     const uint32_t value22 = localState1.value2;
     localState1.value1 = value7;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value22))) * 4));
+    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(vMap + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value22))) * 4));
     const uint32_t value32 = localState1.value3;
     localState1.value2 = value10;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value32))) * 4));
+    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(vMap + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value32))) * 4));
     localState1.value3 = value13;
-    reinterpret_cast<DispatchInterface_56*>(self)->getVertex(value7, verticesOut, value5);
+    reinterpret_cast<DispatchInterface_56*>(self)->getVertex(value7, verticesOut, vMap);
     reinterpret_cast<DispatchInterface_67*>(self)->getVertex(localState1.value2, verticesOut + 0x10);
     reinterpret_cast<DispatchInterface_78*>(self)->getVertex(localState1.value3, verticesOut + 0x20);
 }

@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <new>
 #include <float.h>
@@ -2364,7 +2364,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
   if (l10 == 0) {
     return;
   }
-  if (*(short *)(l10 + 0x134) == 0) {
+  if (reinterpret_cast<NiNode*>(l10)->m_kChildren.m_usESize == 0) {
     return;
   }
   if ((*(uint8_t *)(*(int64_t *)&((fields::WeaponEnchantmentController *)self)->pShader + 0xeb) & 1) != 0) {
@@ -2748,7 +2748,7 @@ void* ScalarDeletingDestructor(WeaponEnchantmentController* object, unsigned int
 {
     object->WeaponEnchantmentController::~WeaponEnchantmentController();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

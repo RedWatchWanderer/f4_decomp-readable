@@ -4,7 +4,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "shared/TESModel.h"
 #include "NiAVObject.h"
@@ -147,7 +147,6 @@ struct BIPOBJECT {
 class BipedAnim : public BSIntrusiveRefCounted {
 public:
     ~BipedAnim();
-    static void operator delete(void* address) { MemoryManager::Instance().Deallocate(address, false); }
 
     void RemovePart(BIPOBJECT* part, bool immediate);
     void RemovePart(TESModel* model, bool immediate);

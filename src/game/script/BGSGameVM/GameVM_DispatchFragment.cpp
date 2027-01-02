@@ -1,8 +1,10 @@
 #include "f4_common.h"
 
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSIntrusiveRefCounted.h"
 
 class BSFixedString
 {
@@ -35,19 +37,13 @@ template <class T> class BSScrapArray;
 template <class T> class BSTThreadScrapFunction;
 
 template <class T0, template <class> class T1> class BSTSmartPointer;
-// A reference count kept inside the object.
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount
 {
-    static void Acquire(T* apPtr) { _InterlockedIncrement(&apPtr->uiRefCount); }
+    static void Acquire(T* apPtr) { _InterlockedIncrement((long*)&apPtr->uiRefCount); }
     static void Release(T* apPtr)
     {
-        if (_InterlockedDecrement(&apPtr->uiRefCount) == 0)
+        if (_InterlockedDecrement((long*)&apPtr->uiRefCount) == 0)
             delete apPtr;
     }
 };
@@ -161,7 +157,6 @@ namespace
 struct EventCallbackAdapter : public BSScript::IStackCallbackFunctor
 {
     EventCallbackAdapter(const BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>& callback);
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
     unsigned char pad[0x28];
 };

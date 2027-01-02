@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/CombatBehaviorStackFrame.h"
 #include "shared/HandleManager.h"
@@ -964,7 +964,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextThrow(const
 	condition.m_function = RandomBoolChance;
 	condition.m_argument = *arChance;
 
-	RandomConditionalNode* node = static_cast<RandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(RandomConditionalNode), 0, false));
+	RandomConditionalNode* node = static_cast<RandomConditionalNode*>(operator new(sizeof(RandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);

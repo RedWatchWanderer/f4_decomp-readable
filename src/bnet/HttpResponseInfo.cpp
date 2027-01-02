@@ -85,11 +85,11 @@ struct Object3;
 
 struct Object
 {
-    int m0;
-    int m4;
+    int m_status;
+    int m_code;
     unsigned char m8;
     uint8_t pad9[0x7];
-    void* m10;
+    void* m_serverMessage_m_length;
     uint8_t pad18[0x208];
     void* m220;
     unsigned char m228;
@@ -112,9 +112,9 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void*, voi
 
 Object* bnet_HttpResponseInfo_ctor_FixedString(Object* apArg1, int apArg2, int apArg3, Object2* apArg4)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m4 = apArg3;
-    apArg1->m10 = 0;
+    apArg1->m_status = apArg2;
+    apArg1->m_code = apArg3;
+    apArg1->m_serverMessage_m_length = 0;
     Object3* sub = (Object3*)&apArg1->m8;
     sub->m10 = 0;
     bnet_impl_detail_FixedString_Append_char_512_0_uint64(sub, &apArg4->m10, apArg4->m8);
@@ -154,8 +154,8 @@ struct Sub {
 };
 
 struct Cls {
-    uint32_t field0;
-    uint32_t field4;
+    uint32_t m_status;
+    uint32_t m_code;
     uint8_t unk08[0x10];
     void* field18;
     uint8_t field20;
@@ -167,8 +167,8 @@ struct Cls {
 
 extern "C" Cls* bnet_HttpResponseInfo_ctor(Cls* self, uint32_t a, uint32_t b, void* c, void* d)
 {
-    self->field0 = a;
-    self->field4 = b;
+    self->m_status = a;
+    self->m_code = b;
     Sub* p = reinterpret_cast<Sub*>(&self->unk08);
     p->field08 = nullptr;
     p->field10 = 0;

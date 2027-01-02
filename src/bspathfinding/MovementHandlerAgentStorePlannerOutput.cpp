@@ -6,7 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <locale>
 #include <new>
 #include <intrin.h>
@@ -647,7 +647,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentStorePlanner
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -670,7 +670,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -693,7 +693,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -716,7 +716,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentStorePlannerOu
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -729,7 +729,7 @@ void MovementHandlerAgent_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementHandlerAgentStorePlannerOutput_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -756,7 +756,7 @@ MovementAgent* MovementHandlerAgentStorePlannerOutput_ctor(void* memory);  // Mo
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementHandlerAgentStorePlannerOutput, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);
+    void* memory = operator new(0x70);
     if (memory) {
         return MovementHandlerAgentStorePlannerOutput_ctor(memory);
     }

@@ -684,15 +684,15 @@ struct Object17;
 struct RenderBufferManager
 {
     uint8_t pad0[0x58];
-    unsigned char m58;
+    unsigned char BufferCache_1;
     uint8_t pad59[0xf];
-    unsigned char m68;
+    unsigned char BufferCache_2;
     uint8_t pad69[0xf];
-    unsigned char m78;
+    unsigned char BufferCache_3;
     uint8_t pad79[0xf];
-    unsigned char m88;
+    unsigned char BufferCache_4;
     uint8_t pad89[0xf];
-    unsigned char m98;
+    unsigned char BufferCache_5;
     uint8_t pad99[0xf];
     unsigned char ma8;
 };
@@ -789,8 +789,8 @@ struct Object17
 
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferManager* apArg1)
 {
-    Object2* sub = (Object2*)&apArg1->m58;
-    Object3* value11 = (Object3*)&apArg1->m68;
+    Object2* sub = (Object2*)&apArg1->BufferCache_1;
+    Object3* value11 = (Object3*)&apArg1->BufferCache_2;
     if (sub->m8 != (void*)sub)
     {
         Object5* value2 = sub->m8;
@@ -802,8 +802,8 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferMan
         value11->m8->m0 = value3;
         value11->m8 = (Object6*)value2;
     }
-    Object7* sub3 = (Object7*)&apArg1->m78;
-    Object8* sub4 = (Object8*)&apArg1->m88;
+    Object7* sub3 = (Object7*)&apArg1->BufferCache_3;
+    Object8* sub4 = (Object8*)&apArg1->BufferCache_4;
     if (sub3->m8 != (void*)sub3)
     {
         Object10* value8 = sub3->m8;
@@ -826,7 +826,7 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferMan
         sub3->m8->m0 = value13;
         sub3->m8 = (Object10*)value12;
     }
-    Object13* sub5 = (Object13*)&apArg1->m98;
+    Object13* sub5 = (Object13*)&apArg1->BufferCache_5;
     Object14* sub6 = (Object14*)((uint8_t*)apArg1 + 0xa8);
     if (sub5->m8 != (void*)sub5)
     {

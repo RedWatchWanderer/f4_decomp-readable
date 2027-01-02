@@ -623,7 +623,7 @@ struct TreeCacheNode {
     void* unk10;
     uint8_t unk18[0x18];
     void* pParent;
-    uint8_t unk38[8];
+    uint8_t Effects[8];
     void* pMask;
 };
 
@@ -650,7 +650,7 @@ extern "C" void Scaleform_Render_TreeCacheNode_dtor(TreeCacheNode* self)
     if (r != nullptr) {
         Scaleform_Render_TreeCacheNode_RemoveFromParent(r);
     }
-    Scaleform_Render_CacheEffectChain_dtor(&self->unk38);
+    Scaleform_Render_CacheEffectChain_dtor(&self->Effects);
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_dtor
 
@@ -1007,6 +1007,18 @@ void TreeCacheRoot::Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth() {
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth
 
 // @f4 0x142360c50  Scaleform/render/Render_TreeCacheNode.cpp:2000
+namespace Scaleform
+{
+namespace Render
+{
+struct TreeCacheRoot
+{
+    char pad0[0x4A];
+    unsigned short Flags; // +0x4A
+};
+}
+}
+
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -1055,7 +1067,7 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     unsigned int value3;
     __int64 value4;
     int value5;
-    unsigned int value = *(unsigned short*)(obj + 0x4a);
+    unsigned int value = reinterpret_cast<Scaleform::Render::TreeCacheRoot*>(obj)->Flags;
     if (((unsigned char)(unsigned int)(unsigned char)value & 3) != 1) {
         if (((unsigned char)value & 64) == 0) return;
     }
@@ -1470,7 +1482,7 @@ struct Stream
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint8_t unk70;
+    uint8_t SorterShapeNode;
     uint8_t unk71;
     uint8_t unk72;
     uint8_t unk73;
@@ -1502,7 +1514,7 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, Scalefor
         return false;
     }
 
-    uint8_t* buffer = &stream->unk70;
+    uint8_t* buffer = &stream->SorterShapeNode;
     result->Length = 1;
     result->end = buffer;
     result->begin = buffer;

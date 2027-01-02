@@ -161,11 +161,11 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
     __int64 reader;
     __int64 v1012;
     __int64 v1016;
-    __int64 v1018;
+    __int64 loadData;
     __int64 memory;
     __int64 v1022;
     __int64 v1024;
-    __int64 v1025;
+    __int64 loadData2;
     __int64 v1026;
     __int64 newJpegTables;
     __int64 v1027;
@@ -185,13 +185,13 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
         }
         if (*(int*)((char*)(tagInfo) + 8) > 0) {
             v1016 = *(__int64*)((char*)(p) + 56);
-            v1018 = *(__int64*)((char*)(v1016) + 56);
-            memory = ((MemoryHeap*)(v1018))->Alloc((int)((unsigned int)0 + (unsigned int)32), (int)(0));
+            loadData = *(__int64*)((char*)(v1016) + 56);
+            memory = ((MemoryHeap*)(loadData))->Alloc((int)((unsigned int)0 + (unsigned int)32), (int)(0));
             if (memory != (__int64)0) {
                 v1022 = *(__int64*)((char*)(p) + 56);
                 v1024 = (__int64)(*(int*)((char*)(tagInfo) + 8));
-                v1025 = *(__int64*)((char*)(v1022) + 56);
-                v1026 = Scaleform_Render_JPEG_TablesHeader_ctor(memory, v1025, v1024);
+                loadData2 = *(__int64*)((char*)(v1022) + 56);
+                v1026 = Scaleform_Render_JPEG_TablesHeader_ctor(memory, loadData2, v1024);
                 newJpegTables = v1026;
             } else {
                 newJpegTables = (unsigned int)0;
@@ -1700,7 +1700,7 @@ struct Inner
     uint64_t unk30;
     uint64_t unk38;
     void* unk40;
-    void* unk48;
+    void* pAS2Support;
 };
 
 struct ASSupport
@@ -1728,7 +1728,7 @@ void Scaleform_GFx_GFx_DoActionLoader(LoadProcess* p, void* tagInfo)
     if (!(flags->flags & 8))
     {
         Inner* inner = (Inner*)p->pLoadStates;
-        ASSupport* handler = (ASSupport*)inner->unk48;
+        ASSupport* handler = (ASSupport*)inner->pAS2Support;
         if (handler == 0)
         {
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError((uint8_t*)p + 0x20, "GFx_DoActionLoader - AS2 support is not installed. Tag is skipped.");
@@ -1963,7 +1963,7 @@ struct LoadProcess
     OutParam unk20;
     LoadTaskData* pLoadData;
     uint8_t unk40[0x10];
-    uint8_t unk50[0x368];
+    uint8_t ProcessInfo[0x368];
     uint32_t unk3b8;
     uint8_t unk3bc[4];
     TimelineIODef* pTimelineDef;
@@ -1984,7 +1984,7 @@ void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p, const Scaleform::GFx::Ta
 
     void* target = p->pAltStream;
     if (!target)
-        target = &p->unk50;
+        target = &p->ProcessInfo;
     Scaleform_GFx_Stream_ReadString(target, &name);
 
     LoadStates* holder = p->pLoadStates;
@@ -3219,9 +3219,9 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_dtor_TextureGlyph(ArrayBase* self)
 {
-  int64_t value2 = self->Data.Size;
-  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = self->Data.Size;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3236,9 +3236,9 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayData_dtor_TextureGlyph(layout::ArrayData_TextureGlyph* self)
 {
-  int64_t value2 = self->Size;
-  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = self->Size;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3384,9 +3384,9 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_TextureGlyph(Scaleform_ArrayDataBase* self)
 {
-  int64_t value2 = self->Size;
-  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = self->Size;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3401,9 +3401,9 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayLH_dtor_TextureGlyph(layout::ArrayLH_TextureGlyph* self)
 {
-  int64_t value2 = self->Data.Size;
-  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = self->Data.Size;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3711,9 +3711,9 @@ extern void Scaleform_HashSetBase_dtor_ResourcePtr(uint64_t);
 void Scaleform_GFx_TextureGlyphData_dtor(int64_t self)
 {
   Scaleform_HashSetBase_dtor_ResourcePtr((uint64_t)(self + 0x38));
-  int64_t value2 = *(int64_t *)(self + 0x28);
-  uint64_t *value1 = (uint64_t *)(*(int64_t *)(self + 0x20) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = *(int64_t *)(self + 0x28);
+  uint64_t *value1 = (uint64_t *)(*(int64_t *)(self + 0x20) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }

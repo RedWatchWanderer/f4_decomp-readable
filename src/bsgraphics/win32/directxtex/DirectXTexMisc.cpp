@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <memory>
 #include <dxgiformat.h>
@@ -67,7 +67,7 @@ inline bool IsCompressed( DXGI_FORMAT fmt )
 
 // the game's aligned free goes to its memory manager
 struct aligned_deleter {
-  void operator()(void* p) { MemoryManager::Instance().Deallocate(p, true); }
+  void operator()(void* p) { ourMemalignFree(p); }
 };
 
 typedef std::unique_ptr<__m128, aligned_deleter> ScopedAlignedArrayXMVECTOR;
@@ -329,8 +329,7 @@ public:
     explicit ScopedAlignedArrayXMVECTOR(XMVECTOR* p) : _Myptr(p) {}
     ~ScopedAlignedArrayXMVECTOR()
     {
-        if (_Myptr)
-            MemoryManager::Instance().Deallocate(_Myptr, true);
+        ourMemalignFree(_Myptr);
     }
 
     bool operator!() const { return (_Myptr == 0); }
@@ -347,7 +346,7 @@ long _ComputeMSE(const Image& image1, const Image& image2, float& mse, float* ms
 
     const size_t width = image1.width;
 
-    ScopedAlignedArrayXMVECTOR scanline(reinterpret_cast<XMVECTOR*>(MemoryManager::Instance().Allocate((sizeof(XMVECTOR) * width) * 2, 16, true)));
+    ScopedAlignedArrayXMVECTOR scanline(reinterpret_cast<XMVECTOR*>(ourMemalign(16, (sizeof(XMVECTOR) * width) * 2)));
     if (!scanline)
         return 0x8007000e;
 

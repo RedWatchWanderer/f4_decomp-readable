@@ -1,6 +1,6 @@
 // Functions of bscompanion/BSCompanionIListener in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstring>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -26,7 +26,7 @@ void BSCompanionDirectListener_ctor(void*);
 
 void BSCompanionIListener_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         BSCompanionDirectListener_ctor(result);
     }
@@ -46,7 +46,7 @@ void* ScalarDeletingDestructor(BSCompanionIListener* object, unsigned int flags)
 {
     object->BSCompanionIListener::~BSCompanionIListener();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

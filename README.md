@@ -12,8 +12,8 @@ history under their own names.
 **What is added here**
 
 - Original names for many local variables and parameters.
-- Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)` (more than 1,700 further ones since the last update), and original arrays in
-  place of numbered members.
+- Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)` (more than 3,000 of them on 1 January, and about 3,500 members that
+  had no name), and original arrays in place of numbered members.
 - Named enumerators in place of bare numbers.
 - Virtual functions called by name, in place of calls through a table or with only a number (reading and writing files is now `stream->Read(...)`),
   and about 15,000 declarations of virtual functions with their original names.
@@ -32,8 +32,10 @@ history under their own names.
   One function is left that still differs.
 - Original small functions called again, in place of their written-out code: `MemoryManager::Instance()` in more than 15,000 places (over 250,000 lines less), and about 850
   other calls such as `NiPoint3::Dot`.
+- `operator new`, `operator delete` and the game's own two allocation functions called as in the original, in place of calls to the memory manager: about 16,700 places.
+  In 184 more it is simply `new T` or `delete p` again.
 - Plainer lines: more than 35,000 places without needless casts, `x = x + 1`, `== false` or a `return;` at the end.
-- About 12,300 fewer numbered variables (`value6`): those that nothing needed are gone, and others have a plain name. The plain names are ours, not the original ones.
+- About 12,800 fewer numbered variables (`value6`): those that nothing needed are gone, and others have a plain name. The plain names are ours, not the original ones.
 - The game's global variables under their original names (`pPlayer`, not `pPlayer_2`), and over 1,100 pointers to them with the original class.
 
 **Where the names come from.** The debug symbols of the game's 1.10.155 build, and for most of the local variables those of a beta build. The symbol files are not
@@ -44,7 +46,8 @@ About 2,300 of them are corrected now; about 1,750 are left.
 **How it was checked.** All 269,826 functions matched in a full comparison of this exact source. For 440 names of constants, members and virtual functions, 60 of them
 made wrong on purpose, AI reviewers judged without knowing which: they found 55 of the 60 and called none of the other 380 wrong. For 300 names of local variables
 (45 of them exchanged on purpose) they found 43 of the 45 and called 2 of the other 255 wrong. For 94 of the newest member names (26 exchanged on purpose, 14 of them for a neighboring member)
-they found all 26 and called none of ours wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
+they found all 26 and called none of ours wrong. For 120 member names placed with the help of IDA (30 exchanged on purpose) they found 27 of the 30 and called none of the
+other 90 wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
 
 **What is still rough.** Most files still have their own copies of many types they use, and many functions still use raw offsets.
 Some files also have their own copy of a small helper function that is not in the list in `build/units/`, and the comparison does not look at such copies. In 250 random files,

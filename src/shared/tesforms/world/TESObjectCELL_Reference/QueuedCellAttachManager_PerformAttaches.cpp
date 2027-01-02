@@ -8,7 +8,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <memory>
 #include <windows.h>
@@ -219,10 +219,6 @@ public:
 
 // Inline operator delete over the engine's memory manager, as the game's own copy (0x140003110) has it; the
 // unique_ptr release in the queue drain reaches it.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 
 namespace

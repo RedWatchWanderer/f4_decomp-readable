@@ -16,7 +16,7 @@
 #include "types/BSGameSound.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "BSTSingletonImplicit.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141af1160  bsaudio/xaudio2/BSXAudio2Audio.cpp:894
 namespace ns_BSXAudio2Audio_GetGameSound {
@@ -69,11 +69,7 @@ struct AutoMemContext {
 // src: PC_PDB_2019 0x141af1160
 BSGameSound* BSXAudio2Audio::GetGameSound(const BSResource::ID& arFile) {
     AutoMemContext context(0x2F);
-    void* mem = MemoryManager::Instance().Allocate(sizeof(BSXAudio2GameSound), 0, false);
-    if (mem) {
-        return new (mem) BSXAudio2GameSound(arFile);
-    }
-    return 0;
+    return new BSXAudio2GameSound(arFile);
 }
 }   // namespace ns_BSXAudio2Audio_GetGameSound
 
@@ -166,11 +162,6 @@ private:
 class BSXAudio2AudioListener {
 public:
     BSXAudio2AudioListener();
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
 private:
     char baseState[0x48];
@@ -558,7 +549,6 @@ public:
     explicit AutoRegisterFactory(typename Factory::KeyType& key) { Factory::QInstance().Register(key, this); }
     virtual ~AutoRegisterFactory();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 };
 

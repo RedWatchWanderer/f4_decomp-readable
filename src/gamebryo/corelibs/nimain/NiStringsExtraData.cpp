@@ -9,6 +9,7 @@
 #include <cstring>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiExtraData.h"
 #include "types/NiStringsExtraData.h"
 #include "types/NiRTTI.h"
@@ -455,7 +456,7 @@ namespace ns_NiStringsExtraData_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class NiExtraData;

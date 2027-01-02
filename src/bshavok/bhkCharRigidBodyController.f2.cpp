@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141dca960  bshavok/bhkCharRigidBodyController.cpp:557
 namespace ns_bhkCharRigidBodyController_InitPhysicsSystemImpl {
@@ -96,9 +96,6 @@ public:
   long m_uiRefCount;
   void *spSystemData, *spSystemInstance;
   bool ActivateOnAdd;
-  void* operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   bhkPhysicsSystem(hknpPhysicsSystemData&) throw();
   bool CreateInstance(bhkWorld&, const hkTransformf&) throw();
 };

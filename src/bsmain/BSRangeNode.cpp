@@ -114,9 +114,9 @@ void BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
 {
     uint8_t cval;
     NiNode_LoadBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t istr = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
     self->cMin = static_cast<uint8_t>(static_cast<uint32_t>(cval));
     const uint64_t value8 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);

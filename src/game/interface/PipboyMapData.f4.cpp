@@ -21,6 +21,7 @@
 #include <xmmintrin.h>
 #include <smmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include <Windows.h>
@@ -1105,8 +1106,6 @@ public:
     virtual ~PipboyValue();
     unsigned int GetId() const;
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     unsigned int uiId;                  // 0x08
     PipboyValue* pParentValue;               // 0x10
@@ -2901,7 +2900,7 @@ public:
     {
         T* pText = pString;
         if (pText)
-            MemoryManager::Instance().Deallocate(pText, false);
+            operator delete[](pText);
     }
 
     bool Set(const T* apText, unsigned __int64 auiLength) throw();
@@ -4517,7 +4516,7 @@ namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager {
 struct PipboyObject;
 struct Object_PipboyPrimitiveThrottledValue_float_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Object_PipboyPrimitiveThrottledValue_float_ctor(void*,float,PipboyObject*,void*);};
 struct PipboyObject{void PipboyObject_AddMember(void*,Object_PipboyPrimitiveThrottledValue_float_ctor*);Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject_CreateMember_float_PipboyThrottleManager(void*,const float&,void*,void*);};
-Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* arName,const float& aValue,void* arThrottleManager,void* arThrottleSettings){void* memory=MemoryManager::Instance().Allocate(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor),0,false);Object_PipboyPrimitiveThrottledValue_float_ctor* pmember=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(arThrottleManager,aValue,this,arThrottleSettings):0;PipboyObject_AddMember(arName,pmember);return pmember;}
+Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* arName,const float& aValue,void* arThrottleManager,void* arThrottleSettings){void* memory=operator new(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor));Object_PipboyPrimitiveThrottledValue_float_ctor* pmember=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(arThrottleManager,aValue,this,arThrottleSettings):0;PipboyObject_AddMember(arName,pmember);return pmember;}
 }   // namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager
 
 // @f4 0x140c2bf30  bscore/BSTGlobalEvent.h:112
@@ -4605,7 +4604,7 @@ public:
     {
         Char* text = pString;
         if (text) {
-            MemoryManager::Instance().Deallocate(text, false);
+            operator delete[](text);
             pString = nullptr;
         }
     }

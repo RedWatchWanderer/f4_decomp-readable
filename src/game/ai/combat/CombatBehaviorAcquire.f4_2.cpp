@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
@@ -392,7 +393,6 @@ public:
 template<>
 // src: PC_PDB_2019 0x1410d76a0
 CombatObjectBase* BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(CombatAcquireSearchDebugData), 0, false);
-    return new (storage) CombatAcquireSearchDebugData;
+    return new CombatAcquireSearchDebugData;
 }
 }   // namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Create

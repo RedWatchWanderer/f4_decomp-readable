@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
@@ -191,7 +192,7 @@ void Perks::AddPerk(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
     typedef BSTArray<BGSPerk*> PerkArray;
     PerkArray* perks = pPermanentPerksA;
     if (!perks) {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(PerkArray), 0, false);
+        void* storage = operator new(sizeof(PerkArray));
         if (storage) {
             perks = static_cast<PerkArray*>(storage);
             BSTArrayHeapAllocator_ctor(perks);
@@ -320,7 +321,7 @@ void Perks::AddTemporaryPerk(Actor& arOwner, BGSPerk* apPerk) {
         return;
     PerkArray* pArray = pTemporaryPerksA;
     if (!pArray) {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(PerkArray), 0, false);
+        void* pMemory = operator new(sizeof(PerkArray));
         pArray = pMemory ? Construct(pMemory) : 0;
     }
     pTemporaryPerksA = pArray;
@@ -376,8 +377,6 @@ template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     __forceinline BSTArray(uint32_t auiReserve)
     {
@@ -683,7 +682,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 static inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 
@@ -804,7 +803,7 @@ namespace ns_Perks_AddPerkImpl {
 
 static inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 template <class T, class Allocator>
@@ -1198,7 +1197,7 @@ unsigned __int64 CheckAllocArray_PerkRankData(unsigned __int64 auiArg0, unsigned
 {
 	if (!auiArg0)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x18, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x18);
 	if (r1)
 	{
 	return BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(r1, auiArg1);
@@ -1215,7 +1214,7 @@ extern void* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(void* object, int 
 // src: reasoned name — return the given object, or look one up in the global registry.
 void* GetOrCreateTypeHandler(void* apArray, int auiInitialSize) {
     if (!apArray) {
-        void* found = MemoryManager::Instance().Allocate(0x18, 0, false);
+        void* found = operator new(0x18);
         if (found)
             return BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(found, auiInitialSize);
         return nullptr;
@@ -1234,7 +1233,7 @@ unsigned __int64 CheckAllocArray_ReferenceCountedPerk(unsigned __int64 auiArg0, 
 {
 	if (!auiArg0)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x18, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x18);
 	if (r1)
 	{
 	return BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(r1, auiArg1);
@@ -1664,7 +1663,7 @@ void* BSTArray_PerkRankData_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1696,7 +1695,7 @@ BSTArray_BGSPerk* BSTArray_BGSPerk_BSTArrayHeapAllocator_scalar_deleting_dtor(BS
     BSTArrayHeapAllocator_dtor(&this_->allocator);
     if ((aDestroy & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(this_, false);
+        operator delete(this_);
     }
     return this_;
 }
@@ -1724,7 +1723,7 @@ void* BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_scalar_deleting_dtor(B
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

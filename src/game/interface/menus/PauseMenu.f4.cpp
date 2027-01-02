@@ -6,7 +6,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/IMenu.h"
@@ -1301,7 +1301,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage
 namespace ns_UIMessageDataFactory_CreateT_BSUIMessageData {
 static inline void* HeapAllocate(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 class UIMessageBase_UIMessage_ctor {

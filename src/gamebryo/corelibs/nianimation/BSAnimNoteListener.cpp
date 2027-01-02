@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
@@ -296,7 +297,7 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
             pReceiverType = ptr;
         }
 
-        MemoryManager::Instance().Deallocate(pReceiverType, false);
+        operator delete(pReceiverType);
         NiTArray_Compact(this);
         return true;
     }
@@ -339,7 +340,7 @@ bool BSAnimNoteListener::BSAnimNoteListener_UnregisterAll()
         size_t n = uiRecASize;
         do {
             void* item = Pop();
-            MemoryManager::Instance().Deallocate(item, false);
+            operator delete(item);
         } while (--n);
         return true;
     }
@@ -469,7 +470,7 @@ void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(NiTArray* self, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -495,7 +496,7 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(NiTPrimitiveArra
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;

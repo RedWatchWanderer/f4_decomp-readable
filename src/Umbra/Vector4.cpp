@@ -45,25 +45,25 @@ struct Object;
 
 struct Object
 {
-	float f0;
-	float f4;
-	float f8;
-	float fc;
+	float v_0;
+	float v_1;
+	float v_2;
+	float v_3;
 };
 
 extern "C" float __cdecl sqrtf(float);
 
 Object* Umbra_Vector4_normalize(Object* apThis, double afArg1)
 {
-	float r0 = sqrtf((((apThis->f0 * apThis->f0) + (apThis->f4 * apThis->f4)) + (apThis->f8 * apThis->f8)) + (apThis->fc * apThis->fc));
+	float r0 = sqrtf((((apThis->v_0 * apThis->v_0) + (apThis->v_1 * apThis->v_1)) + (apThis->v_2 * apThis->v_2)) + (apThis->v_3 * apThis->v_3));
 	if (r0 != 0.0f)
 	{
-	float v0 = (float)(afArg1 / (double)(r0)) * apThis->f4;
-	apThis->f0 = (float)(afArg1 / (double)(r0)) * apThis->f0;
-	apThis->f4 = v0;
-	float v1 = (float)(afArg1 / (double)(r0)) * apThis->fc;
-	apThis->f8 = (float)(afArg1 / (double)(r0)) * apThis->f8;
-	apThis->fc = v1;
+	float v0 = (float)(afArg1 / (double)(r0)) * apThis->v_1;
+	apThis->v_0 = (float)(afArg1 / (double)(r0)) * apThis->v_0;
+	apThis->v_1 = v0;
+	float v1 = (float)(afArg1 / (double)(r0)) * apThis->v_3;
+	apThis->v_2 = (float)(afArg1 / (double)(r0)) * apThis->v_2;
+	apThis->v_3 = v1;
 	}
 	return apThis;
 }

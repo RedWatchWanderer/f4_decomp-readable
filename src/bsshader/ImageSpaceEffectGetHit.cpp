@@ -8,7 +8,7 @@
 #include "types/ImageSpaceModData.h"
 #include "types/ImageSpaceTexture.h"
 #include "layout/ImageSpaceManager.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428996a0  bsshader/ImageSpaceEffectGetHit.cpp:42
 namespace ns_ImageSpaceEffectGetHit_dtor {
@@ -252,7 +252,7 @@ void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceMana
     ImageSpaceEffect_SetEffectInputs_2(effect, 2, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect, 2, apManager->pEffectList_m_pBase->effectC0, 0, 2);
 
-    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* memory = operator new(0x90);
     ImageSpaceShaderParam* pparam;
     if (memory)
         pparam = ImageSpaceShaderParam_ctor(static_cast<ImageSpaceShaderParam*>(memory));
@@ -290,7 +290,7 @@ struct ImageSpaceEffectGetHit
     uint8_t pad56[0x62];
     unsigned char mb8;
     uint8_t padb9[0x27];
-    unsigned char me0;
+    unsigned char pBufferA_1;
 };
 
 struct Object2
@@ -329,16 +329,16 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
         apArg1->pTextures_m_usESize += 0xffff;
     }
     (&apArg1->pTextures_m_pBase->m10)[0] = &apArg1->mb8;
-    ImageSpaceTexture_SetTextureRenderTarget(&apArg1->me0, 0x44);
+    ImageSpaceTexture_SetTextureRenderTarget(&apArg1->pBufferA_1, 0x44);
     if (((unsigned short)(2 + 1)) >= apArg1->pTextures_m_usSize)
     {
         apArg1->pTextures_m_usSize = 4;
-        if (&apArg1->me0 != 0)
+        if (&apArg1->pBufferA_1 != 0)
         {
             ++apArg1->pTextures_m_usESize;
         }
     }
-    else if (&apArg1->me0 != 0)
+    else if (&apArg1->pBufferA_1 != 0)
     {
         if (apArg1->pTextures_m_pBase->m18 == 0)
         {
@@ -349,7 +349,7 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
     {
         apArg1->pTextures_m_usESize += 0xffff;
     }
-    (&apArg1->pTextures_m_pBase->m18)[0] = &apArg1->me0;
+    (&apArg1->pTextures_m_pBase->m18)[0] = &apArg1->pBufferA_1;
 }
 }   // namespace ns_ImageSpaceEffectGetHit_BorrowTextures
 
@@ -473,7 +473,7 @@ void* ImageSpaceEffectGetHit_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectGetHit_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

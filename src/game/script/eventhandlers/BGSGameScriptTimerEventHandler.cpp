@@ -14,6 +14,7 @@
 #include <wchar.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/MessageObject.h"
@@ -1069,6 +1070,20 @@ bool GameScript::TimerEventHandler::LoadTimer(BSStorage const & aStorage,
 
 // @f4 0x14146ef50  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:171
 namespace ns_GameScript_ScriptTimerRelayFunctor_operator_call {
+namespace GameScript
+{
+namespace Internal
+{
+struct ScriptTimer
+{
+    char pad0[0x4];
+    unsigned int uiTargetTime; // +0x4
+    char pad8[0x8];
+    int64_t pObject; // +0x10
+};
+}
+}
+
 class GameVM;
 uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a2);
 class GameVM {
@@ -1087,15 +1102,16 @@ uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a
     uint32_t home_18;
 
     int64_t v1 = *a2;
+    GameScript::Internal::ScriptTimer* pScriptTimer = reinterpret_cast<GameScript::Internal::ScriptTimer*>(v1);
     uint32_t retVal = 1;
-    if ((v1 != 0) && (*(int64_t *)(v1 + 0x10) == *a1)) {
+    if ((v1 != 0) && (pScriptTimer->pObject == *a1)) {
         if ((char)a1[2] != '\0') {
             v3 = ((GameVM *)(BSTSingletonSDMBase_pinstanceS_GameVM))->GetCurrentVMGameTime();
-            home_10 = (float)(*(int *)(v1 + 4) - v3) * 0.001f * 24.0f;
+            home_10 = (float)(pScriptTimer->uiTargetTime - v3) * 0.001f * 24.0f;
         }
         else {
             v3 = ((GameVM *)(BSTSingletonSDMBase_pinstanceS_GameVM))->GetCurrentVMTime();
-            home_10 = (float)(*(int *)(v1 + 4) - v3) * 0.001f;
+            home_10 = (float)(pScriptTimer->uiTargetTime - v3) * 0.001f;
         }
         home_18 = *(uint32_t *)(*a2 + 8);
         v2 = *(int64_t **)(a1[1] + 0x18);
@@ -1348,7 +1364,7 @@ struct IVirtualMachine {
     virtual void unk1d0();
     virtual void unk1d8();
     virtual void unk1e0();
-    virtual void unk1e8(CachedErrorMessage* message, uint32_t code);
+    virtual void PostCachedErrorToLogger(CachedErrorMessage* message, uint32_t code);
 };
 
 struct GameScript_TimerEventHandler {
@@ -1416,7 +1432,7 @@ int32_t State::operator()(GameScript_TimerEventHandler_WaitingTimer* source, uin
                 message.vtbl = BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_vftable;
                 message.capture = &capture;
                 BSFixedString_ctor(reinterpret_cast<BSFixedString*>(message.textStorage));
-                stream->unk1e8(&message, success);
+                stream->PostCachedErrorToLogger(&message, success);
                 reinterpret_cast<BSFixedString*>(message.textStorage)->~BSFixedString();
                 BSScript_ICachedErrorMessage_dtor(&message);
 
@@ -2209,6 +2225,18 @@ void BGSGameScriptTimerEventHandler_lambda_be00e65b_operator_call(const lambda_b
 
 // @f4 0x14146fe40  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:788
 namespace ns_BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call {
+namespace GameScript
+{
+namespace Internal
+{
+struct ScriptTimer
+{
+    char pad0[0x10];
+    __int64 pObject; // +0x10
+};
+}
+}
+
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_a066242f_vftable[];
 void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
@@ -2235,7 +2263,7 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
     __int64 value2;
     int value3;
     __int64 value4;
-    __int64 value5;
+    __int64 scriptName;
     __int64 value6;
     __int64 value7;
     __int64 value8;
@@ -2249,14 +2277,14 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
         value2 = *(__int64*)obj;
         value3 = value;
         value4 = *(__int64*)((char*)*(__int64*)(obj + 0x18) + 0x40);
-        value5 = *(__int64*)(obj + 8);
+        scriptName = *(__int64*)(obj + 8);
         value6 = *(__int64*)(obj + 0x10);
         value7 = *(__int64*)(ptr + 0x10);
         value8 = value4 != 0 ? value4 : (__int64)"";
         if (value7 != 0) {
             if (BSScript_Object_GetHandle(value7, value4) == value2) {
-                if ((unsigned int)BSFixedString_QLength(value5) != 0) {
-                    if (BSScript_IsTypeOrParentType(value5, *(__int64*)(ptr + 0x10)) == 0) {
+                if ((unsigned int)BSFixedString_QLength(scriptName) != 0) {
+                    if (BSScript_IsTypeOrParentType(scriptName, reinterpret_cast<GameScript::Internal::ScriptTimer*>(ptr)->pObject) == 0) {
                         result = 1;
                         return result;
                     }
@@ -2287,6 +2315,18 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
 
 // @f4 0x14146ffb0  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:803
 namespace ns_BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call {
+namespace GameScript
+{
+namespace Internal
+{
+struct ScriptTimer
+{
+    char pad0[0x10];
+    __int64 pObject; // +0x10
+};
+}
+}
+
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_5ae28fa0_vftable[];
 void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
@@ -2313,7 +2353,7 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
     __int64 value2;
     int value3;
     __int64 value4;
-    __int64 value5;
+    __int64 scriptName;
     __int64 value6;
     __int64 value7;
     __int64 value8;
@@ -2327,14 +2367,14 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
         value2 = *(__int64*)obj;
         value3 = value;
         value4 = *(__int64*)((char*)*(__int64*)(obj + 0x18) + 0x40);
-        value5 = *(__int64*)(obj + 8);
+        scriptName = *(__int64*)(obj + 8);
         value6 = *(__int64*)(obj + 0x10);
         value7 = *(__int64*)(ptr + 0x10);
         value8 = value4 != 0 ? value4 : (__int64)"";
         if (value7 != 0) {
             if (BSScript_Object_GetHandle(value7, value4) == value2) {
-                if ((unsigned int)BSFixedString_QLength(value5) != 0) {
-                    if (BSScript_IsTypeOrParentType(value5, *(__int64*)(ptr + 0x10)) == 0) {
+                if ((unsigned int)BSFixedString_QLength(scriptName) != 0) {
+                    if (BSScript_IsTypeOrParentType(scriptName, reinterpret_cast<GameScript::Internal::ScriptTimer*>(ptr)->pObject) == 0) {
                         result = 1;
                         return result;
                     }
@@ -5644,7 +5684,7 @@ extern "C" void GameScript_Internal_ScriptTimer_dtor(ScriptTimer* self)
         return;
     }
     BSScript_Object_dtor(p);
-    MemoryManager::Instance().Deallocate(p, false);
+    ourFree(p);
 }
 }   // namespace ns_GameScript_Internal_ScriptTimer_dtor
 
@@ -5788,7 +5828,7 @@ extern "C" BSTSmartPointer_GameScript_Internal_ScriptTimer* BSTSmartPointer_scal
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5814,7 +5854,7 @@ CachedErrorMessageImpl_2a1f1212* CachedErrorMessageImpl_2a1f1212::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5840,7 +5880,7 @@ CachedErrorMessageImpl_2f99d02b* CachedErrorMessageImpl_2f99d02b::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5866,7 +5906,7 @@ CachedErrorMessageImpl_5ae28fa0* CachedErrorMessageImpl_5ae28fa0::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5892,7 +5932,7 @@ CachedErrorMessageImpl_7b9ecf76* CachedErrorMessageImpl_7b9ecf76::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5918,7 +5958,7 @@ CachedErrorMessageImpl_7e5af306* CachedErrorMessageImpl_7e5af306::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5944,7 +5984,7 @@ CachedErrorMessageImpl_914ba33a* CachedErrorMessageImpl_914ba33a::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5970,7 +6010,7 @@ CachedErrorMessageImpl_92d8ddaf* CachedErrorMessageImpl_92d8ddaf::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6042,7 +6082,7 @@ CachedErrorMessageImpl_a066242f* CachedErrorMessageImpl_a066242f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6068,7 +6108,7 @@ CachedErrorMessageImpl_ad594db7* CachedErrorMessageImpl_ad594db7::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6094,7 +6134,7 @@ CachedErrorMessageImpl_be00e65b* CachedErrorMessageImpl_be00e65b::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6170,7 +6210,7 @@ void* GameScript_TimerEventHandler_scalar_deleting_dtor(void* apArg1, int apArg2
     GameScript_TimerEventHandler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6198,7 +6238,7 @@ WaitingTimer* GameScript_TimerEventHandler_WaitingTimer_scalar_deleting_dtor(Wai
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_this, false);
+        operator delete(a_this);
     }
     return a_this;
 }
@@ -6244,12 +6284,12 @@ unsigned int BSTArray_Add_TimerEventHandler(Object* apThis, WaitingTimer* aValue
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = aValue->uiTargetTime;
-	v2->u4 = aValue->uiStackID;
-	v2->p8 = aValue->pVM;
+	ploc->u0 = aValue->uiTargetTime;
+	ploc->u4 = aValue->uiStackID;
+	ploc->p8 = aValue->pVM;
 	IVirtualMachine* v3 = aValue->pVM;
 	if (v3)
 	{

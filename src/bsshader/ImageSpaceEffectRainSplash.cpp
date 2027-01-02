@@ -2,7 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <new>
@@ -19,7 +19,7 @@ ImageSpaceShaderParam* ImageSpaceShaderParam_ctor(void*);
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam*, int, int);
 
 inline ImageSpaceShaderParam* CreateShaderParam() {
-    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* memory = operator new(0x90);
     return memory ? ImageSpaceShaderParam_ctor(memory) : 0;
 }
 
@@ -326,7 +326,7 @@ void* BSTArray_scalar_deleting_dtor_ImageSpaceEffectRainSplash(BSTArray_ImageSpa
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -343,7 +343,7 @@ ImageSpaceEffectRainSplash_scalar_deleting_dtor_Object* ImageSpaceEffectRainSpla
 {
     ImageSpaceEffectRainSplash_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

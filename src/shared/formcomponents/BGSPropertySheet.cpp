@@ -7,7 +7,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "types/BGSPropertySheet.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140054d30  shared/formcomponents/BGSPropertySheet.cpp:31
 namespace ns_BGSPropertySheet_dtor {
@@ -193,7 +193,7 @@ BGSPropertySheet* BGSPropertySheet_scalar_deleting_dtor(BGSPropertySheet* self, 
     BGSTypedFormValuePair_Clear((char*)self + 8);
     self->BaseFormComponent::BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

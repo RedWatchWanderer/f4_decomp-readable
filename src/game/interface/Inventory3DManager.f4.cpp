@@ -21,6 +21,7 @@
 #include <stddef.h>
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <new>
 #include "NiRefObject.h"
@@ -1507,8 +1508,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
         TESBoundObject* pOrigBound = pBound; // Q14: the replaced bound object
         if (pOrigBound->cFormType == WEAP_ID)
         {
-            void* pMemory = MemoryManager::Instance().Allocate(sizeof(TESObjectSTAT), 0, false);
-            TESObjectSTAT* pnewStat = pMemory ? new (pMemory) TESObjectSTAT : 0;
+            TESObjectSTAT* pnewStat = new TESObjectSTAT;
             pnewStat->SetTemporary();
             pnewStat->SetFormID(0x5c, true);
             pnewStat->PreviewTransform_pTransform = pOrigBound->GetPreviewTransform()->pTransformData;

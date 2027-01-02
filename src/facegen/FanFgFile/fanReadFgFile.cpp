@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include <string>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > Str;
 
@@ -14,11 +14,6 @@ public:
 private:
     char m_data[72];
 };
-
-inline void operator delete(void* p) throw()
-{
-    MemoryManager::Instance().Deallocate(p, false);
-}
 
 extern "C" bool readCoordData(void*, unsigned int&, unsigned int&, unsigned int&, unsigned int&,
     FR2MatrixVTC<float>&, FR2MatrixVTC<float>&, FR2MatrixVTC<float>&, FR2MatrixVTC<float>&);

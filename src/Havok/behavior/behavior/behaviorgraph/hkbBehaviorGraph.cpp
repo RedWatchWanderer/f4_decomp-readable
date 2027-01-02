@@ -785,7 +785,7 @@ struct hkbNodeInternalStateInfo
     void* m0; // +0x0
     uint8_t pad8[0x8];
     hkbReferencedGeneratorSyncInfo* m_syncInfo; // +0x10
-    unsigned char m18; // +0x18
+    unsigned char m_name; // +0x18
     uint8_t pad19[0x7];
     hkReferencedObject* m_internalState; // +0x20
 };
@@ -819,7 +819,7 @@ void* hkbNodeInternalStateInfo_dtor(hkbNodeInternalStateInfo* apArg1)
         HkRemoveReference(apArg1->m_internalState);
     }
     apArg1->m_internalState = 0;
-    hkStringPtr_dtor(&apArg1->m18);
+    hkStringPtr_dtor(&apArg1->m_name);
     if (apArg1->m_syncInfo != 0)
     {
         HkRemoveReference(apArg1->m_syncInfo);
@@ -4095,7 +4095,7 @@ struct IBehaviorGraphSymbolSwapSingleton;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -4124,7 +4124,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, rootBehavior);
-    void* memory = result->m58->blockAlloc(0x1b0);
+    void* memory = result->m_heap->blockAlloc(0x1b0);
     void* value5;
     if (memory != 0)
     {

@@ -5816,6 +5816,12 @@ void hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase(void* owner, void* reserved,
 }
 
 // @f4 0x1414c5390  Havok/physics/physics/dynamics/world/hknpWorld.cpp:3293
+struct hknpMaterialLibrary
+{
+    char pad0[0x30];
+    int m_entries_m_elements_m_size; // +0x30
+};
+
 uint64_t hknpThreadSafetyCheck_acquireReadAccess(uint64_t);
 uint64_t hknpThreadSafetyCheck_releaseReadAccess(uint64_t);
 uint64_t hkBitFieldBase_setSizeAndFill(uint64_t, uint32_t, uint32_t, uint32_t);
@@ -5825,7 +5831,7 @@ void hknpWorldEx_onMaterialAddedSignal(uint64_t self)
     hknpThreadSafetyCheck_acquireReadAccess((self + 0x690));
     hknpThreadSafetyCheck_releaseReadAccess(self + 0x690);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x5c8);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x30);
+    const uint32_t value4 = reinterpret_cast<hknpMaterialLibrary*>(value3)->m_entries_m_elements_m_size;
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x5f0);
     if (value5 == value4) {
         return;

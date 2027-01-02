@@ -1,7 +1,7 @@
 // Functions of game/interface/companionapp/commands/DropItemCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/EntryManager.h"
@@ -211,7 +211,7 @@ static __forceinline bool IsSatisfied(DropItemCommand* request)
 void* DropItemCommand_DoValidate(DropItemCommand* request)
 {
     bool satisfied = IsSatisfied(request);
-    void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
+    void* memory = operator new(0x10);
     if (memory)
         return PipboyCommandResult_ctor(memory, request->uiId, satisfied, 0);
     return 0;
@@ -240,7 +240,7 @@ void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, uns
 void DropItemCommand_DoExecute(DropItemCommand* apThis)
 {
 	PipboyInventoryMenu_DropItem(apThis->uiItemHandleId, &apThis->k38, apThis->uiCount);
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x10);
 	if (r2)
 	{
 	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
@@ -429,7 +429,7 @@ DropItemCommand* DropItemCommand_scalar_deleting_dtor(DropItemCommand* apArg1, i
     PipboyCommand_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

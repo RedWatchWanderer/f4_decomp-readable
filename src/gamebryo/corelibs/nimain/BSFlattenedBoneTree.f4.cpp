@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSScrapArray.h"
 #include "BSReadWriteLock.h"
@@ -279,7 +280,7 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* apDest, NiCloningProc
     apDest->iBoneCount = iBoneCount;
     const unsigned __int64 uiSize = apDest->iBoneCount * sizeof(FlattenedBone);
     struct { FlattenedBone* p; } w;
-    w.p = static_cast<FlattenedBone*>(MemoryManager::Instance().Allocate(uiSize, 0x10, true));
+    w.p = static_cast<FlattenedBone*>(ourMemalign(0x10, uiSize));
     struct { FlattenedBone* p; } c;
     c.p = w.p;
     struct { int n; } nn;
@@ -756,7 +757,7 @@ NiAVObject* BSFlattenedBoneTree::ConvertNodeTree(NiAVObject* apSrcRoot)
     BSFlattenedBoneTree* pTree = new BSFlattenedBoneTree(pSrcRoot->m_usGrowBy);
     unsigned int uiNumBones = srcInfoA.QSize();
     pTree->iNumBones = static_cast<int>(uiNumBones);
-    FlattenedBone* pBoneMem = static_cast<FlattenedBone*>(MemoryManager::Instance().Allocate(sizeof(FlattenedBone) * uiNumBones, 16, true));
+    FlattenedBone* pBoneMem = static_cast<FlattenedBone*>(ourMemalign(16, sizeof(FlattenedBone) * uiNumBones));
     FlattenedBone* pCur = pBoneMem;
     unsigned int uiRem = uiNumBones;
     do {

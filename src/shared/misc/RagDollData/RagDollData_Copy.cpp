@@ -2,10 +2,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
-inline void* operator new[](size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-inline void operator delete[](void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 struct RagDollBone {
     uint32_t unk00;

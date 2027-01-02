@@ -1,12 +1,8 @@
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string>
 #include "types/PipboyCommand.h"
 #include "types/PipboyDataManager.h"
-
-inline void operator delete(void* memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
-}
 
 namespace Json {
 enum ValueType { nullValue };

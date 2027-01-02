@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -34,9 +34,6 @@ template <class T> struct BSSimpleList {
   T m_item;
   BSSimpleList *m_pkNext;
   BSSimpleList(T entry = 0) : m_item(entry), m_pkNext(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void addHead(const T &value) {
     if (!value)
       return;
@@ -116,8 +113,6 @@ public:
         m_pkNext = 0;
     }
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     bool IsEmpty() const { return !m_item; }
     EffectSettingList* GetNext() const { return static_cast<EffectSettingList*>(m_pkNext); }
@@ -343,7 +338,7 @@ void EffectSettingCollection::ClearData()
         if (node)
         {
             BSSimpleList_EffectSetting_RemoveAll(node, 0, 0);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         m_pkNext = next;
     }
@@ -365,7 +360,7 @@ void EffectSettingCollection::AddEffect(EffectSetting* apSetting) {
     if (!apSetting)
         return;
     if (EffectSettingCollection_Instance) {
-        BSSimpleList<EffectSetting*>* pNode = static_cast<BSSimpleList<EffectSetting*>*>(MemoryManager::Instance().Allocate(sizeof(BSSimpleList<EffectSetting*>), 0, false));
+        BSSimpleList<EffectSetting*>* pNode = static_cast<BSSimpleList<EffectSetting*>*>(operator new(sizeof(BSSimpleList<EffectSetting*>)));
         if (pNode) {
             pNode->m_item = EffectSettingCollection_Instance;
             pNode->m_pkNext = 0;
@@ -516,7 +511,7 @@ void EffectSettingCollection_CreateDefaultEffects(void)
         pUsageMonitorEffectSetting = 0;
         return;
     }
-    void *storage = MemoryManager::Instance().Allocate(0x1b0, 0, false);
+    void *storage = operator new(0x1b0);
     EffectSetting *effect;
     if (storage != 0)
         effect = (EffectSetting *)EffectSetting_ctor(storage);
@@ -674,9 +669,6 @@ struct ListNode : BSSimpleList<void*> {
     __forceinline ListNode(void* item) {
         m_item = item;
         m_pkNext = 0;
-    }
-    __forceinline static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 

@@ -1,13 +1,7 @@
 #include "f4_common.h"
 #include <stdio.h>
 #include <xstring>
-#include "MemoryManager.h"
-
-// The game's global delete: it hands the block back to the memory manager.
-void __CRTDECL operator delete(void *_Ptr) throw()
-{
-	MemoryManager::Instance().Deallocate(_Ptr, false);
-}
+#include "NewOverloads.h"
 
 // The stream buffer base, the codecvt facet and the file buffer, declared the way the
 // Standard library declares them: the char instantiations live in the C++ library DLL,

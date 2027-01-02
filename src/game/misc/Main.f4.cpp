@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <stdlib.h>
@@ -584,7 +585,7 @@ void Main::Shutdown() {
     void* pFileFinder = FileFinder_pFinder;
     if (pFileFinder) {
         FileFinder_dtor(pFileFinder);
-        MemoryManager::Instance().Deallocate(pFileFinder, false);
+        operator delete(pFileFinder);
     }
     if (BSTSingletonSDMBase_pinstanceS_FOCollisionListener) {
         BSTSingletonSDMBase_pinstanceS_FOCollisionListener->~VBase();
@@ -1765,16 +1766,6 @@ class TESPageCache
 public:
 	explicit TESPageCache(unsigned int auiSize);
 	~TESPageCache();
-
-	static void* operator new(size_t auiSize)
-	{
-		return MemoryManager::Instance().Allocate(auiSize, 0, false);
-	}
-
-	static void operator delete(void* apMemory)
-	{
-		MemoryManager::Instance().Deallocate(apMemory, false);
-	}
 
 	BSFile::PageCache* spCache;   // 0x0 (held through a reference-counting smart pointer: its constructor 0x14012d650
 	                                  // stores it and increments the count)

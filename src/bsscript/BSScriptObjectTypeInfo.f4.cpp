@@ -7,6 +7,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSScrapArray.h"
@@ -537,11 +538,6 @@ class PropertyGroupInfo {
 
 public:
     ~PropertyGroupInfo();
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* memory)
     {

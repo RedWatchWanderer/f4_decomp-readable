@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "shared/HandleOwner.h"
@@ -326,7 +327,7 @@ void BSDistantObjectInstanceRenderer::RemoveBlock(uint32_t auiHandle)
             BSGraphics_gRenderer.DecRef(geom.blocks[index].instanceBuffer);
             BSGraphics_gRenderer.DecRef(geom.blocks[index].visibilityBuffer);
             void* visibilityData = geom.blocks[index].visibilityData;
-            MemoryManager::Instance().Deallocate(visibilityData, false);
+            operator delete[](visibilityData);
             geom.blocks.Remove(index, 1);
             --uiGeomCount;
             return;
@@ -1306,7 +1307,7 @@ InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dto
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

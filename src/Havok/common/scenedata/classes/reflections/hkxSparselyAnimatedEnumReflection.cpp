@@ -435,7 +435,7 @@ struct hkxSparselyAnimatedEnum
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -486,7 +486,7 @@ hkxSparselyAnimatedEnum* hkxSparselyAnimatedEnum_scalar_deleting_dtor(hkxSparsel
             value = apArg1->ma;
         }
         Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result->m58->blockFree(apArg1, value);
+        result->m_heap->blockFree(apArg1, value);
     }
     return apArg1;
 }

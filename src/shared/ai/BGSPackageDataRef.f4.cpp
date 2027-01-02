@@ -15,7 +15,7 @@
 #include "types/IAITarget.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406b13b0  shared/ai/BGSPackageDataRef.cpp:168
 namespace ns_BGSPackageDataRef_GetObjectA {
@@ -509,10 +509,6 @@ public:
     void* data;
     uint32_t iValue;
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 };
 

@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <string.h>
 #include <memory>
@@ -952,7 +953,7 @@ BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& WritableStringTable
 {
     if (!spStringTable.ptr)
     {
-        Arena* arena = static_cast<Arena*>(MemoryManager::Instance().Allocate(0x40u, 0u, false));
+        Arena* arena = static_cast<Arena*>(operator new(0x40u));
         if (arena)
         {
             BSTObjectArenaScrapAllocBase_ctor(arena);
@@ -5093,8 +5094,8 @@ struct BSTScatterTableBase {
 
 struct Elem {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 extern "C" void BSTScatterTableBase_KillTable_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator(BSTScatterTableBase* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
@@ -5102,10 +5103,10 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_StructTypeInfo_BSTScatter
     Elem* pentry = static_cast<Elem*>(self->pTable);
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
-            if (pentry->unk10 != nullptr) {
-                aFunctor(pentry, &pentry->unk08);
-                void* rc = pentry->unk08;
-                pentry->unk10 = nullptr;
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                void* rc = pentry->Value;
+                pentry->pNext = nullptr;
                 if (rc != nullptr) {
                     if (_InterlockedDecrement(&static_cast<RefCounted*>(rc)->refCount) == 0) {
                         void** vtbl = *reinterpret_cast<void***>(rc);
@@ -6486,11 +6487,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -6501,9 +6502,9 @@ void* BSTObjectArena_ctor_ReadableStringTable(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -7508,7 +7509,7 @@ void std_unique_ptr_dtor_BSTObjectArena_32(void* apArg1)
     if (arg1 != 0)
     {
         BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(arg1);
-        MemoryManager::Instance().Deallocate(arg1, false);
+        operator delete(arg1);
     }
 }
 }   // namespace ns_std_unique_ptr_dtor_BSTObjectArena_32
@@ -7759,7 +7760,7 @@ void std_default_delete_operator_call_BSTObjectArena_32(void* unused, void* _Ptr
 
     BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(_Ptr);
 
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_default_delete_operator_call_BSTObjectArena_32
 
@@ -7808,7 +7809,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Objec
     }
     BSFixedString_dtor(self);
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -7824,7 +7825,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ReadableTypeTable(void* apArg1, 
     BSTScatterTableDefaultKVStorage_dtor_ReadableTypeTable(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7856,7 +7857,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Struc
     }
     BSFixedString_dtor(self);
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -7946,7 +7947,7 @@ CachedErrorMessageImpl_03f6be17* CachedErrorMessageImpl_03f6be17::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7972,7 +7973,7 @@ CachedErrorMessageImpl_15e19293* CachedErrorMessageImpl_15e19293::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7998,7 +7999,7 @@ CachedErrorMessageImpl_1af8c5e2* CachedErrorMessageImpl_1af8c5e2::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8024,7 +8025,7 @@ CachedErrorMessageImpl_35d81f77* CachedErrorMessageImpl_35d81f77::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8050,7 +8051,7 @@ CachedErrorMessageImpl_6c92b5e9* CachedErrorMessageImpl_6c92b5e9::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8076,7 +8077,7 @@ CachedErrorMessageImpl_9dc072ec* CachedErrorMessageImpl_9dc072ec::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8102,7 +8103,7 @@ CachedErrorMessageImpl_b9d7b298* CachedErrorMessageImpl_b9d7b298::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8128,7 +8129,7 @@ CachedErrorMessageImpl_c03fb01d* CachedErrorMessageImpl_c03fb01d::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9350,11 +9351,6 @@ class Payload_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor
 public:
     ~Payload_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor() throw();
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     char pad[8];
 };
 
@@ -9432,7 +9428,7 @@ extern "C" void std_unique_ptr_reset_BSTObjectArena_32(std_unique_ptr* self, voi
     }
     if (rbx != nullptr) {
         BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(rbx);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete(rbx);
     }
     self->_Myptr = _Ptr;
 }
@@ -9455,7 +9451,7 @@ extern "C" void std_unique_ptr_reset_StringTableScrapPage(std_unique_ptr* self, 
     }
     if (rbx != nullptr) {
         BSTObjectArena_dtor_ReadableStringTable(rbx);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete(rbx);
     }
     self->_Myptr = _Ptr;
 }

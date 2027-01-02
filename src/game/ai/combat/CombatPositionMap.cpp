@@ -37,7 +37,7 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "BSTArray_inst.h"
 #include "shared/CombatObjectBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "types/CombatPosition.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -1603,7 +1603,7 @@ bool BSTScatterTableKernel_GetAt_CombatPositionMap(Table* table, BSTScatterTable
 // @f4 0x1408c2ac0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_CombatPositionMap {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void BSTScatterTableBase_KillTable_CombatPositionMap(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
@@ -1867,7 +1867,7 @@ void BSTScatterTableBase_dtor_CombatPositionMap(BSTScatterTableBase* self)
             entries += 32;
         }
         void* buf = self->pTable;
-        MemoryManager::Instance().Deallocate(buf, false);
+        ourFree(buf);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -1891,7 +1891,7 @@ void* AutoRegisterCombatObject_CombatPositionTracker_scalar_deleting_dtor(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1916,7 +1916,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPositionTracker_ScalarD
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1936,7 +1936,7 @@ public:
         this->IBSTCreator::~IBSTCreator();
         if (flags & 1)
         {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
         return this;
     }
@@ -1963,7 +1963,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPositionTracker_ScalarDel
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1982,7 +1982,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatPositionMap(BSTScatterTabl
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apObject, false);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -1997,7 +1997,7 @@ void* CombatPositionTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatPositionTracker_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2010,7 +2010,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CombatPositionMap(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 32;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatPositionMap
 
@@ -2085,8 +2085,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatPositionTracker, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);  // sizeof(CombatPositionTracker)
-    return memory ? new (memory) CombatPositionTracker : 0;
+    return new CombatPositionTracker;
 }
 }   // namespace ns_BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Create
 
@@ -2094,7 +2093,7 @@ CombatObjectBase* BSTDerivedCreator<CombatPositionTracker, CombatObjectBase>::Cr
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatPositionMap {
 void BSTScatterTableHeapAllocator_Deallocate_CombatPositionMap(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatPositionMap
 
@@ -2577,7 +2576,7 @@ void BSTScatterTableBase_Rehash_CombatPositionMap(Table_BSTScatterTableBase_Reha
     BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entries = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition), 0, false);
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entries = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2606,7 +2605,7 @@ void BSTScatterTableBase_Rehash_CombatPositionMap(Table_BSTScatterTableBase_Reha
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatPositionMap

@@ -2,11 +2,7 @@
 #include "f4_common.h"
 #define _VARIADIC_MAX 10
 #include <functional>
-#include "MemoryManager.h"
-
-inline void* operator new(size_t auiSize) {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
+#include "NewOverloads.h"
 
 namespace BSPlatform {
 

@@ -17,7 +17,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "BSNonReentrantSpinLock.h"
 #include "shared/NiTNewInterface.h"
@@ -51,12 +51,6 @@ struct MemoryContext {
 };
 
 struct HeapObject {
-  static void *operator new(size_t auiSize) {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-  }
-  static void operator delete(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
 };
 
 struct BSTSmartPointerIntrusiveRefCount;

@@ -13,7 +13,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "shared/ArenaPage.h"
 #include "shared/BSFixedString_dtor_.h"
@@ -488,11 +488,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -503,9 +503,9 @@ void* BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_ctor(void* apA
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -519,11 +519,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -534,9 +534,9 @@ void* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -550,11 +550,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -565,9 +565,9 @@ void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_ctor(void* a
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1573,8 +1573,7 @@ template <> AnimationSystemUtils::TESModelAndAnimationHandles& BSAutoQueuedResou
 {
     if (!spResource)
     {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(AnimationSystemUtils::TESModelAndAnimationHandles), 0, false);
-        spResource = new (pMemory) AnimationSystemUtils::TESModelAndAnimationHandles(ePriority, pParent);
+        spResource = new AnimationSystemUtils::TESModelAndAnimationHandles(ePriority, pParent);
     }
     return *spResource;
 }
@@ -1653,7 +1652,7 @@ OwnedMember140e8* BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_
 {
     AnimationStanceFireLocationData_NiPoint3_dtor(obj->member);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }
@@ -1690,7 +1689,7 @@ void* AIPerkData_scalar_deleting_dtor(AIPerkData* object, uint32_t flags)
     }
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1706,7 +1705,7 @@ void* AimModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     AimModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1761,7 +1760,7 @@ void* DeferredHideLimb_scalar_deleting_dtor(DeferredHideLimb* apArg1, int apArg2
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1796,7 +1795,7 @@ EditorDeadClothCacheExtraData* EditorDeadClothCacheExtraData_scalar_deleting_dto
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1820,7 +1819,7 @@ EquippedItemData* EquippedItemData::EquippedItemData_scalar_deleting_dtor(int fl
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1838,7 +1837,7 @@ void* ScalarDeletingDestructor(EquippedWeaponData* object, unsigned int flags)
 {
     EquippedWeaponData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1875,7 +1874,7 @@ void* QueuedItem_scalar_deleting_dtor(QueuedItem* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1890,7 +1889,7 @@ void* SubGraphIdleRootData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1936,12 +1935,12 @@ unsigned int BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add(Object* apThi
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
-	if (v1)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
+	if (ploc)
 	{
-	v1->u0 = 0;
-	v1->u0 = aValue->hCommandedActor;
-	v1->u8 = aValue->pActiveEffect;
+	ploc->u0 = 0;
+	ploc->u0 = aValue->hCommandedActor;
+	ploc->u8 = aValue->pActiveEffect;
 	}
 	}
 	return r0;
@@ -3566,7 +3565,6 @@ void BSSimpleList_TESObjectREFR_dtor(BSSimpleList_TESObjectREFR_ptr* node);
 // A node of a singly linked list, freed through the engine's heap.
 struct BSSimpleList_TESObjectREFR_ptr {
     ~BSSimpleList_TESObjectREFR_ptr() { BSSimpleList_TESObjectREFR_dtor(this); }
-    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     void* m_item;
     BSSimpleList_TESObjectREFR_ptr* m_pkNext;

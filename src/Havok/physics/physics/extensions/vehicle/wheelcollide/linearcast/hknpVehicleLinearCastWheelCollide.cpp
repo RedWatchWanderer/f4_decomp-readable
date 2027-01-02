@@ -1235,9 +1235,9 @@ struct LargeEntry
     __m128 unk10;
     __m128 unk20;
     __m128 unk30;
-    __m128 unk40;
+    __m128 m_rayEndPointWs;
     __m128 unk50;
-    __m128 unk60;
+    __m128 m_suspensionDirectionWs;
     __m128 unk70;
     __m128 unk80;
     __m128 unk90;
@@ -1304,8 +1304,8 @@ void hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit(void* unused
     __m128 broadcast = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_castps_si128(mask), 0));
     out->m_currentSuspensionLength = scale;
     out->m_suspensionClosingSpeed = zero;
-    out->m_contactPoint_m_position = element->unk40;
-    __m128 shifted = _mm_xor_ps(broadcast, element->unk60);
+    out->m_contactPoint_m_position = element->m_rayEndPointWs;
+    __m128 shifted = _mm_xor_ps(broadcast, element->m_suspensionDirectionWs);
     __m128 unpacked = _mm_unpackhi_ps(shifted, (&out->m_contactPoint_m_separatingNormal.m_quad)[0]);
     __m128 result = _mm_shuffle_ps(shifted, unpacked, 0xc4);
     out->m_contactPoint_m_separatingNormal.m_quad = result;

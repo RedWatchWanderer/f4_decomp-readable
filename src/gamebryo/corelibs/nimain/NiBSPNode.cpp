@@ -285,20 +285,20 @@ extern "C" void NiTArray_SetSize_NiAVObject_NiTNewInterface(void* self, uint32_t
 struct NiBSPNode {
     void* vtable;
     uint8_t unk08[0x118];
-    uint8_t unk120[0x16];
+    uint8_t m_kChildren[0x16];
     uint16_t m_kChildren_m_usGrowBy;
     uint8_t unk138[0x08];
-    uint8_t unk140[0x10];
-    uint8_t unk150[0x08];
+    uint8_t m_kModelPlane[0x10];
+    uint8_t m_kWorldPlane[0x08];
 };
 
 extern "C" NiBSPNode* NiBSPNode_ctor(NiBSPNode* self)
 {
     NiNode_ctor(self, 0);
     self->vtable = &NiBSPNode_vftable;
-    NiPlane_ctor(&self->unk140);
-    NiPlane_ctor(&self->unk150);
-    NiTArray_SetSize_NiAVObject_NiTNewInterface(&self->unk120, 2);
+    NiPlane_ctor(&self->m_kModelPlane);
+    NiPlane_ctor(&self->m_kWorldPlane);
+    NiTArray_SetSize_NiAVObject_NiTNewInterface(&self->m_kChildren, 2);
     self->m_kChildren_m_usGrowBy = 0;
     return self;
 }

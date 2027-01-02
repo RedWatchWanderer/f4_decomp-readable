@@ -336,10 +336,10 @@ struct hkcdPlanarCsgOperand
 
 struct Object2
 {
-    Object3* m0;
-    int m8;
+    Object3* m_geometry;
+    int m_materialOffset;
     uint8_t padc[0x4];
-    int m10;
+    int m_flipPolygons;
 };
 
 struct Object3
@@ -384,18 +384,18 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hk
     void* value = this->m_geomSources_m_data;
     srcPolyIds.m_capacityAndFlags = 2147483648;
     Object2* sub = (Object2*)((uint8_t*)value + (__int64)geomSourceId * 24);
-    hkcdPlanarGeometry_getAllPolygons(sub->m0, &srcPolyIds, geomRes);
-    void* value4 = sub->m0;
-    void* value5 = sub->m0->m18;
+    hkcdPlanarGeometry_getAllPolygons(sub->m_geometry, &srcPolyIds, geomRes);
+    void* geometry = sub->m_geometry;
+    void* value5 = sub->m_geometry->m18;
     if (value5 != hkcdPlanarCsgOperand_getPlanesCollection(this))
     {
         void* planesCollection = hkcdPlanarCsgOperand_getPlanesCollection(this);
         hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(value5, planesCollection, remapTable);
-        hkcdPlanarGeometry_appendGeometryPolygons(geomRes, sub->m0, remapTable->m_data, maxPlaneIdValue, &srcPolyIds, polyIds, (sub->m10 != 0), sub->m8);
+        hkcdPlanarGeometry_appendGeometryPolygons(geomRes, sub->m_geometry, remapTable->m_data, maxPlaneIdValue, &srcPolyIds, polyIds, (sub->m_flipPolygons != 0), sub->m_materialOffset);
     }
     else
     {
-        hkcdPlanarGeometry_appendGeometryPolygons_2(geomRes, value4, &srcPolyIds, (sub->m10 != 0), polyIds, (sub->m8));
+        hkcdPlanarGeometry_appendGeometryPolygons_2(geomRes, geometry, &srcPolyIds, (sub->m_flipPolygons != 0), polyIds, (sub->m_materialOffset));
     }
     srcPolyIds.m_size = 0;
     if ((int)srcPolyIds.m_capacityAndFlags >= 0)

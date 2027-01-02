@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
@@ -395,7 +395,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestOptimalLocation(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -413,7 +413,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestOptimalLocation(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -431,7 +431,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -460,7 +460,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestOptimalLocation_S
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -474,7 +474,7 @@ void* PathingRequestOptimalLocation_scalar_deleting_dtor(void* apArg1, int apArg
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

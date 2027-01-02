@@ -19,7 +19,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f2d30  game/script/bindings/BGSTESLevItemBindings.cpp:51
 extern "C" {
@@ -74,14 +74,14 @@ struct VMHolder {
 // src: PC_PDB_2019 0x1413f2d30
 void BindTESLevItemToScript(VMHolder* holder) {
     AutoTag guard(0x17);
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
         obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction3_ctor_TESLevItem(obj0, "AddForm", "LeveledItem", &GameScript_mem_LeveledItem_AddForm, holder));
     } else {
         obj0 = 0;
     }
     holder->pPtr->BindNativeMethod(obj0);
-    NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj1 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj1) {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj1, "Revert", "LeveledItem", false, 0);
         obj1->vtbl = BSScript_NativeFunction0_TESLevItem_void_vftable;

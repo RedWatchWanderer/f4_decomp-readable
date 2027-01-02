@@ -1,6 +1,6 @@
 // Functions of game/script/bindings/BGSBGSTerminalBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 
 // @f4 0x1413b8570  game/script/bindings/BGSBGSTerminalBindings.cpp:45
@@ -101,7 +101,7 @@ void GameScript_mem_Terminal_ShowOnPipboy(void* self);
 void GameScript_BindBGSTerminalToScript(IVirtualMachine** apVM)
 {
     ScopedMemoryContext scope(0x17);
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     BSScript::NativeFunction0<BGSTerminal, void>* fn;
     if (memory)
         fn = new (memory) BSScript::NativeFunction0<BGSTerminal, void>("ShowOnPipboy", "Terminal", GameScript_mem_Terminal_ShowOnPipboy);

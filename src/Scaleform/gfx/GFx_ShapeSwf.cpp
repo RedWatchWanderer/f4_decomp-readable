@@ -26,13 +26,13 @@ void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
 {
   int64_t value1;
 
-  int64_t value2 = 4;
+  int64_t i = 4;
   int64_t value3 = 0x1505;
   do {
-    value1 = value2 - 1;
-    --value2;
+    value1 = i - 1;
+    --i;
     value3 = value3 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + key);
-  } while (value2 != 0);
+  } while (i != 0);
   Scaleform_HashSetBase_add_uint_HashsetCachedEntry(self, self, (uint64_t)(key), (uint64_t)(value3));
 }
 
@@ -1964,7 +1964,7 @@ struct LoadProcess
 struct LoadTaskData
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
+	unsigned __int64 pPathAllocator;
 };
 
 struct Scaleform_GFx_ShapeSwfReader
@@ -1988,7 +1988,7 @@ unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Lo
 	Scaleform_GFx_ShapeSwfReader reader;
 	LoadTaskData* p382 = p->pLoadData;
 	reader.Shape = auiArg0;
-	unsigned __int64 u302 = p382->u30;
+	unsigned __int64 u302 = p382->pPathAllocator;
 	reader.FillStyles_Data_Data = 0;
 	reader.FillStyles_Data_Size = 0;
 	reader.FillStyles_Data_Policy = 0;

@@ -28,6 +28,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14030c560  bsmain/BSModelDB.h:365
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
@@ -500,6 +501,12 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
 
 // @f4 0x14030cfc0  shared/tesforms/objects/TESAmmo.cpp:96
 namespace ns_TESAmmo_InitItemImpl {
+struct TESAmmo
+{
+    char pad0[0x160];
+    uint64_t data_pProjectile; // +0x160
+};
+
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -521,7 +528,7 @@ void TESAmmo_InitItemImpl(uint64_t self, uint64_t arg2)
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult361);
             const uint64_t callResult581 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult901 = RTDynamicCast(callResult581, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSProjectile_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x160) = callResult901;
+            reinterpret_cast<TESAmmo*>(self)->data_pProjectile = callResult901;
         }
         TESForm_SetInitialized(self, 1);
     }
@@ -2260,16 +2267,16 @@ extern "C" {
 struct TargetObject {
     uint64_t field_00;
     uint64_t field_08;
-    uint64_t field_10;
-    uint32_t field_18;
+    uint64_t BodyIdxA_pBuffer;
+    uint32_t iSize;
 };
 
 void bhkUtilFunctions_SystemIndexData_dtor(TargetObject* self) {
     TargetObject* sub_obj = reinterpret_cast<TargetObject*>(reinterpret_cast<uint8_t*>(self) + 8);
 
-    if (self->field_10 != 0) {
+    if (self->BodyIdxA_pBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(sub_obj);
-        sub_obj->field_18 = 0;
+        sub_obj->iSize = 0;
     }
 
     BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
@@ -2299,7 +2306,7 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteFormFactory_TESAmmo_44_scalar_deleting
 {
     object->ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2330,7 +2337,7 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteObjectFormFactory_TESAmmo_44_20_1_scal
 {
     object->ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2401,7 +2408,7 @@ TESAmmo* TESAmmo_scalar_deleting_dtor(TESAmmo* object, uint32_t deletionFlags)
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2489,7 +2496,7 @@ TESAmmo* ConcreteFormFactory<TESAmmo, static_cast<ENUM_FORM_ID>(44)>::Create()
     const int initialized = 2;
 
     const size_t formSize = 0x1b0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESAmmo_ctor(storage);
     }

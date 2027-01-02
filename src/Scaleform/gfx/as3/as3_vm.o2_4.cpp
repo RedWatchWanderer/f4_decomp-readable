@@ -3820,13 +3820,49 @@ ASString CTraits::GetName() const
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_GetName
 
 // @f4 0x1420a8d30  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:538
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Abc
+{
+struct Multiname
+{
+    char pad0[0x8];
+    long NameIndex; // +0x8
+};
+}
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Abc
+{
+struct ConstPool
+{
+    char pad0[0x40];
+    int64_t ConstStr_Data_Data; // +0x40
+};
+}
+}
+}
+}
+
 extern void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(uint64_t, uint64_t);
 
 uint64_t * Scaleform_GFx_AS3_Abc_Multiname_GetName(int64_t argument1,uint64_t *argument2,int64_t argument3)
 {
   uint8_t buffer18 [16];
 
-  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(*(int64_t *)(argument3 + 0x40) + (uint64_t)*(uint32_t *)(argument1 + 8) * 8, (uint64_t)(buffer18));
+  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(reinterpret_cast<Scaleform::GFx::AS3::Abc::ConstPool*>(argument3)->ConstStr_Data_Data + (uint64_t)reinterpret_cast<uint32_t&>(reinterpret_cast<Scaleform::GFx::AS3::Abc::Multiname*>(argument1)->NameIndex) * 8, (uint64_t)(buffer18));
   *argument2 = (*(uint64_t *)&buffer18[0]);
   argument2[1] = *(uint64_t *)&buffer18[8];
   return argument2;
@@ -3862,9 +3898,27 @@ void* Object::GetName(void* apArg2)
 }   // namespace ns_Scaleform_GFx_AS3_Object_GetName
 
 // @f4 0x1420a8d90  Scaleform/gfx/as3/as3_instance.cpp:326
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace InstanceTraits
+{
+struct RTraits
+{
+    char pad0[0xD0];
+    int64_t Name; // +0xD0
+};
+}
+}
+}
+}
+
 int64_t * Scaleform_GFx_AS3_InstanceTraits_RTraits_GetName(int64_t argument1,int64_t *argument2)
 {
-  int64_t value2 = *(int64_t *)(argument1 + 0xd0);
+  int64_t value2 = reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::RTraits*>(argument1)->Name;
   *argument2 = value2;
   int *value1 = (int *)(value2 + 0x18);
   ++*value1;

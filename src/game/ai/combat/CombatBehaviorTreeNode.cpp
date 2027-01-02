@@ -1,7 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorTreeNode in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <atomic>
@@ -962,7 +962,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNode_scalar_deleting_dtor(CombatBehavi
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

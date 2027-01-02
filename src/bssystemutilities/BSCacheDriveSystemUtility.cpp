@@ -7,7 +7,7 @@
 #include <string>
 #include <sstream>
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292d320  bssystemutilities/BSCacheDriveSystemUtility.cpp:27
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -110,7 +110,7 @@ void* BSCacheDriveSystemUtility::BSCacheDriveSystemUtility_scalar_deleting_dtor(
 {
 	this->BSCacheDriveSystemUtility::~BSCacheDriveSystemUtility();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

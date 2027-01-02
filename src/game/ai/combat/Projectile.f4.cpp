@@ -28,6 +28,7 @@
 #include <float.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiPoint3A.h"
@@ -3322,10 +3323,6 @@ class BSMagicShaderParticles
 public:
     ~BSMagicShaderParticles();
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 class BGSExplosion;

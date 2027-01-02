@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedStr.h"
 #include "shared/HashEntry.h"
 #include "shared/HashMap.h"
@@ -51,7 +52,7 @@ void BSScript_Internal_EventRelay_RemoveAllRelays(void* a, layout::BSTSmartPoint
         if (r == 0)
         {
             BSScript_Object_dtor(q);
-            MemoryManager::Instance().Deallocate(q, false);
+            ourFree(q);
         }
     }
 }
@@ -2042,7 +2043,7 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_EventRelay(BSTScatterTableBase* ta
     table->pTerminator = &BSTScatterTableKernel_deadbeef_TargetList;
     BSTScatterTableEntry* entries;
     if (auiSize != 0) {
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(capacity * sizeof(BSTScatterTableEntry), 0, false));
+        entries = static_cast<BSTScatterTableEntry*>(ourMalloc(capacity * sizeof(BSTScatterTableEntry)));
     } else {
         entries = 0;
     }
@@ -2093,9 +2094,9 @@ char* BSTScatterTableEntry_ctor_EventRelay(char* self, char* apNext, char* aKey,
 {
     BSFixedString_ctor_2(self, aKey);
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
-    char* value3 = *reinterpret_cast<char**>(aValue);
-    if (value3 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
+    char* targetList = *reinterpret_cast<char**>(aValue);
+    if (targetList != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(targetList));
     }
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;
@@ -2171,7 +2172,7 @@ void BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor(RemoveObjectFunctor* 
     void* object = holder->pTargetObj.pPtr;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        ourFree(object);
     }
 }
 }   // namespace ns_BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor
@@ -2415,11 +2416,6 @@ class CachedErrorMessageImpl_3a5d9d4f : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_3a5d9d4f* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -2439,7 +2435,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_52f4adbe(void** self, uint32_t flags) {

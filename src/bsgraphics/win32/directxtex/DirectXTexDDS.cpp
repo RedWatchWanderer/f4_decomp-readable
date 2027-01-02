@@ -1,6 +1,6 @@
 // Functions of bsgraphics/win32/directxtex/DirectXTexDDS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <windows.h>
 #include <dxgiformat.h>
@@ -1575,7 +1575,7 @@ class ImageArray
 {
 public:
     explicit ImageArray(Image* p) : _Myptr(p) {}
-    ~ImageArray() { MemoryManager::Instance().Deallocate(_Myptr, false); }
+    ~ImageArray() { operator delete[](_Myptr); }
     Image* get() const { return _Myptr; }
     Image& operator[](size_t i) const { return _Myptr[i]; }
 private:
@@ -1873,7 +1873,7 @@ void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_dtor(void* 
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3af10  VC/Memory:1555
@@ -1882,7 +1882,7 @@ void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_dtor(void
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3af50  VC/Memory:1398
@@ -1964,14 +1964,14 @@ int std_unique_ptr_void_handle_closer::std_unique_ptr_operator_int_std_Bool_stru
 
 void std_default_delete_unsigned_int_0_operator_call(void*, void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3aff0  VC/Memory:1169
 
 void std_default_delete_DirectX_Image_0_operator_call(void*, void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3b0a0  VC/Memory:1614
@@ -1980,7 +1980,7 @@ void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_Delete(void
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3b0e0  VC/Memory:1614
@@ -1989,7 +1989,7 @@ void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_Delete(vo
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3b1a0  VC/Memory:1584
@@ -2006,7 +2006,7 @@ void std_unique_ptr_unsigned_int_0::std_unique_ptr_unsigned_int_0_std_default_de
     void* old = _Myptr;
     if (_Ptr != old)
     {
-        MemoryManager::Instance().Deallocate(old, false);
+        operator delete[](old);
         _Myptr = _Ptr;
     }
 }

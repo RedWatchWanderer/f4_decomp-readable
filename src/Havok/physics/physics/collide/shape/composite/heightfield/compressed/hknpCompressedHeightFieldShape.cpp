@@ -264,9 +264,9 @@ struct hkArray_unsigned_short {
 
 struct hknpCompressedHeightFieldShape {
     uint8_t pad0[0x30];
-    unsigned char m30;
+    unsigned char m_edgeWeldingMap;
     uint8_t pad31[0x7f];
-    unsigned char mb0;
+    unsigned char m_minMaxTree;
     uint8_t padb1[0x3f];
     hkArray_unsigned_short m_storage;
     hkArray_unsigned_short m_shapeTags;
@@ -276,8 +276,8 @@ void hknpCompressedHeightFieldShape_dtor(hknpCompressedHeightFieldShape* apArg1)
 {
     apArg1->m_shapeTags.~hkArray_unsigned_short();
     apArg1->m_storage.~hkArray_unsigned_short();
-    hknpMinMaxQuadTree_dtor(&apArg1->mb0);
-    hknpSparseCompactMap_unsigned_short_dtor(&apArg1->m30);
+    hknpMinMaxQuadTree_dtor(&apArg1->m_minMaxTree);
+    hknpSparseCompactMap_unsigned_short_dtor(&apArg1->m_edgeWeldingMap);
     hknpShape_dtor(apArg1);
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_dtor

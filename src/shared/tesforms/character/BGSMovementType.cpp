@@ -24,7 +24,7 @@
 #include "layout/BSTScatterTableKernel_BSFixedString_BGSMovementType.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14056c7c0  shared/tesforms/character/BGSMovementType.cpp:48
 namespace ns_BGSMovementType_ctor {
@@ -108,7 +108,7 @@ struct Object2
 struct BGSMovementType
 {
     uint8_t unk00[0x20];
-    void* unk20;
+    void* MovementTypeData;
     uint32_t MovementTypeData_DefaultData_Speeds_0_0;
     uint32_t MovementTypeData_DefaultData_Speeds_0_1;
     uint32_t MovementTypeData_DefaultData_Speeds_0_2;
@@ -141,7 +141,7 @@ void BGSMovementType_InitializeData(BGSMovementType* __restrict object)
 {
     Object2 temp;
     void* str = BSFixedString_ctor_char((AliasName*)&temp, 0);
-    BSFixedString_operator_assign_2(&object->unk20, str);
+    BSFixedString_operator_assign_2(&object->MovementTypeData, str);
     BSFixedString_dtor(&temp);
 
     object->MovementTypeData_DefaultData_Speeds_0_1 = 0x42c80000;
@@ -965,7 +965,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSMovementType(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1000,7 +1000,7 @@ MovementTypeFactory* MovementTypeFactory::ConcreteFormFactory_BGSMovementType_13
     this->ConcreteFormFactory::~ConcreteFormFactory();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1024,7 +1024,7 @@ BGSMovementTypeFormFactory* ConcreteObjectFormFactory_BGSMovementType_ScalarDele
     IFormFactory_UnregisterFormFactory(0x83);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1040,7 +1040,7 @@ void* BGSMovementType_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMovementType_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1077,7 +1077,7 @@ BGSMovementType* ConcreteFormFactory<BGSMovementType, static_cast<ENUM_FORM_ID>(
     const int initialized = 2;
 
     const size_t objectSize = 0xa0;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSMovementType_ctor(storage);
     }

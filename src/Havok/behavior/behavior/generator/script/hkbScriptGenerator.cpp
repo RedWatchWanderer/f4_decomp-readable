@@ -20,20 +20,20 @@ struct hkbScriptGenerator
 {
     void* m0;
     uint8_t pad8[0x48];
-    uint8_t m50;
+    uint8_t m_partitionInfo;
     uint8_t pad51[0x27];
     void* volatile m_syncInfo;
     uint8_t pad80[0x8];
     void* volatile m_child;
-    uint8_t m90;
+    uint8_t m_onActivateScript;
     uint8_t pad91[0x7];
-    uint8_t m98;
+    uint8_t m_onPreUpdateScript;
     uint8_t pad99[0x7];
-    uint8_t ma0;
+    uint8_t m_onGenerateScript;
     uint8_t pada1[0x7];
-    uint8_t ma8;
+    uint8_t m_onHandleEventScript;
     uint8_t pada9[0x7];
-    uint8_t mb0;
+    uint8_t m_onDeactivateScript;
     uint8_t padb1[0x7];
     int64_t mb8;
     int64_t mc0;
@@ -51,15 +51,15 @@ void* hkbScriptGenerator_ctor(hkbScriptGenerator* obj)
 {
     hkbNode_ctor_hkbNodeType(obj, HKB_NODE_TYPE_SCRIPT_GENERATOR);
     obj->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&obj->m50);
+    hkbGeneratorPartitionInfo_ctor(&obj->m_partitionInfo);
     obj->m0 = hkbScriptGenerator_vftable;
     obj->m_syncInfo = 0;
     obj->m_child = 0;
-    hkStringPtr_ctor(&obj->m90);
-    hkStringPtr_ctor(&obj->m98);
-    hkStringPtr_ctor(&obj->ma0);
-    hkStringPtr_ctor(&obj->ma8);
-    hkStringPtr_ctor(&obj->mb0);
+    hkStringPtr_ctor(&obj->m_onActivateScript);
+    hkStringPtr_ctor(&obj->m_onPreUpdateScript);
+    hkStringPtr_ctor(&obj->m_onGenerateScript);
+    hkStringPtr_ctor(&obj->m_onHandleEventScript);
+    hkStringPtr_ctor(&obj->m_onDeactivateScript);
     obj->mb8 = -1;
     obj->mc0 = -1;
     obj->m_refOnDeactivate = 0xffffffff;
@@ -135,6 +135,12 @@ uint8_t hkbScriptGenerator_isValid(int64_t self,uint64_t character,uint64_t erro
 
 // @f4 0x141ef2ea0  Havok/behavior/behavior/generator/script/hkbScriptGenerator.cpp:92
 namespace ns_hkbScriptGenerator_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbScriptGenerator_ctor_2(uint64_t, uint64_t);
@@ -142,7 +148,7 @@ extern void hkbScriptGenerator_ctor_2(uint64_t, uint64_t);
 void hkbScriptGenerator_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xd0);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xd0);
   if (value1 == 0) {
     return;
   }

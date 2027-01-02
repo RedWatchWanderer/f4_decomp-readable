@@ -44,6 +44,7 @@
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400376e0  bsmain/BSModelDB.h:365
 namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor {
@@ -983,7 +984,7 @@ void BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileI
                     void* data = entry->Value;
                     if (data) {
                         BSTArray_dtor_DynamicIdleDataSingletonHelper(data);
-                        MemoryManager::Instance().Deallocate(data, false);
+                        operator delete(data);
                     }
                     entry->pNext = 0;
                 }
@@ -992,7 +993,7 @@ void BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileI
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1445,7 +1446,7 @@ int BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper(void
     if (apItem != 0)
     {
         BSTArray_dtor_DynamicIdleDataSingletonHelper(apItem, apArg2, apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -1526,7 +1527,7 @@ void* BSTArray_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(void* object,
 {
     BSTArray_dtor_DynamicIdleDataSingletonHelper(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1549,7 +1550,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1568,7 +1569,7 @@ void* DynamicIdleDataSingletonHelper::DynamicIdleDataSingletonHelper_scalar_dele
 {
     DynamicIdleDataSingletonHelper_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1584,7 +1585,7 @@ void* DynamicIdleDataSingletonHelper_FileInfo_scalar_deleting_dtor(void* self, u
     BSFixedString_dtor((char*)self + 8);
     BSFixedString_dtor(self);
     if (b & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

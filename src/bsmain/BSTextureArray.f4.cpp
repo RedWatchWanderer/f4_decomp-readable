@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSResource.h"
 #include "layout/BSResource_ID.h"
 
@@ -965,9 +966,6 @@ public:
 };
 class MasterTexture : public Texture {
 public:
-    static void *operator new(size_t aSize) throw() {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
     MasterTexture(const Info &arInfo, unsigned auiRequiredSlices) throw();
     char pad10[0x188 - 0x10];
     MasterTexture *pNext;

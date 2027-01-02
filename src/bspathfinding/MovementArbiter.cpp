@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/FixedStr.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ScatterEntry.h"
 #include "BSFixedString.h"
 
@@ -532,7 +532,7 @@ void* MovementArbiter::MovementArbiter_scalar_deleting_dtor(unsigned int flags)
 {
 	this->MovementArbiter::~MovementArbiter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

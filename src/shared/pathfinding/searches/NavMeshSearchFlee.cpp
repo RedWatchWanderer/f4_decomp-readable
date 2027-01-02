@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 #include <cstdint>
 #include "types/PathingRequestFlee.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407891d0  shared/pathfinding/searches/NavMeshSearchFlee.cpp:42
 namespace ns_NavMeshSearchFlee_ctor {
@@ -288,7 +288,7 @@ void* NavMeshSearchFlee_scalar_deleting_dtor(NavMeshSearchFlee* apArg1, int apAr
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

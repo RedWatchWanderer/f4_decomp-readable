@@ -15,7 +15,7 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b4c40  game/script/bindings/BGSBGSReferenceEffectBindings.cpp:94
 // src: STRING "VisualEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x3C and
@@ -126,7 +126,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSReferenceEffect(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -141,7 +141,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_BGSReferenceEffect(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

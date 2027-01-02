@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <new>
 #include <intrin.h>
@@ -227,7 +228,6 @@ class BSTArrayRefCounted : public BSTArray<T, Allocator>
 {
 public:
     BSTArrayRefCounted() : uiRefCount(0) {}
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount();
 

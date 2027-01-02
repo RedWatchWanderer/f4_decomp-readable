@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "ActorValueOwner.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 struct FixedString {
   const char *pData;
   void BSFixedString_ctor_char(const char *) throw();
@@ -112,6 +112,6 @@ void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
   arOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(tempDesc.pString ? tempDesc.pString : "");
   char *allocation = tempDesc.pString;
   if (allocation) {
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete[](allocation);
   }
 }

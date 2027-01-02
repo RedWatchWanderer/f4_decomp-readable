@@ -26,7 +26,7 @@
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140446e00  bscore/bstevent.h:126
 struct TESExitFurnitureEvent;
@@ -234,11 +234,11 @@ struct InterlockedWord4At28 {
 HolotapeChatterEvent* HolotapeChatterEvent_ctor(HolotapeChatterEvent* self, layout::NiPointer_TESObjectREFR* aspRef, layout::NiPointer_TESObjectREFR* aspTapeRef, uint64_t apChatter, float afNumericData, uint64_t auiTapeBaseID, uint64_t ausTapeUniqueID)
 {
     self->spRef.m_pObject = aspRef->m_pObject;
-    TESObjectREFR* value221 = aspRef->m_pObject;
-    if (value221 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value221)->value);
+    TESObjectREFR* objectREFR = aspRef->m_pObject;
+    if (objectREFR != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(objectREFR)->value);
     }
-    self->spRef.m_pObject = value221;
+    self->spRef.m_pObject = objectREFR;
     BSFixedString_ctor_char((reinterpret_cast<uint64_t>(&self->strChatter)), apChatter);
     self->fNumericData = afNumericData;
     self->spTapeRef.m_pObject = aspTapeRef->m_pObject;
@@ -1932,7 +1932,7 @@ REFREventCallbacks::IEventCallback* REFREventCallbacks::IEventCallback::REFREven
 {
     this->IEventCallback::~IEventCallback();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1948,7 +1948,7 @@ void* REFREventCallbacks_IEventCallbackFactory_scalar_deleting_dtor(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

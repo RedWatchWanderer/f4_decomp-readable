@@ -18,6 +18,7 @@
 #include "Setting.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <windows.h>
 #include "BSFixedString.h"
@@ -432,7 +433,6 @@ enum IO_TASK_PRIORITY
 class QueuedFile
 {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     virtual ~QueuedFile();
@@ -483,7 +483,6 @@ public:
 class AnimationObject : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted
 {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     AnimationObject(BSPointerHandle<TESObjectREFR> ahRef, TESObjectANIO* apANIO, const BSTSmartPointer<QueuedAnimationObject>& arspQueued)
@@ -1028,7 +1027,7 @@ void AnimationObjects::ReleaseAnimationObjectForRef(
         if (pLayer) {
             pInputEnableLayer.pObject = 0;
             if (pLayer->DecRef() == 0) {
-                MemoryManager::Instance().Deallocate(pLayer, false);
+                operator delete(pLayer);
             }
         }
         iInputLayerID = 0x7FFFFFFFu;

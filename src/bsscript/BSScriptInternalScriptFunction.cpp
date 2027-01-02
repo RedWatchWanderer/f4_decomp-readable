@@ -1,7 +1,7 @@
 // Functions of bsscript/BSScriptInternalScriptFunction in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -118,7 +118,7 @@ void BSScript_Internal_ScriptFunction_dtor(ScriptFunction* apThis)
 {
 	unsigned __int64 u782 = apThis->pLineNumbersA;
 	apThis->pVtable = BSScript_Internal_ScriptFunction_vftable;
-	MemoryManager::Instance().Deallocate((void*)u782, false);
+	operator delete[]((void*)u782);
 	apThis->sSourceFilename.~BSFixedString();
 	apThis->sDocString.~BSFixedString();
 	BSScript_ByteCode_PackedInstructionStream_dtor(&apThis->k48);
@@ -648,7 +648,7 @@ ScriptFunction* ScriptFunction::BSScript_Internal_ScriptFunction_scalar_deleting
     BSScript_Internal_ScriptFunction_dtor(this);
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

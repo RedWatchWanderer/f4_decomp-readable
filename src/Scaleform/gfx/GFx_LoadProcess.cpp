@@ -342,7 +342,7 @@ struct ImageFileInfo
     unsigned short TargetWidth; // +0x28
     unsigned short TargetHeight; // +0x2a
     int Use; // +0x2c
-    unsigned char m30; // +0x30
+    unsigned char ExportName; // +0x30
 };
 
 struct Scaleform_GFx_ImageFileInfo
@@ -361,7 +361,7 @@ void* Scaleform_GFx_ImageFileInfo_ctor_GFx_LoadProcess(ImageFileInfo* apArg1, Sc
 {
     Scaleform_GFx_ResourceFileInfo_ctor(apArg1, other);
     apArg1->m0 = Scaleform_GFx_ImageFileInfo_vftable;
-    Scaleform_String_ctor_SF_String_2(&apArg1->m30);
+    Scaleform_String_ctor_SF_String_2(&apArg1->ExportName);
     apArg1->TargetWidth = other->TargetWidth;
     apArg1->TargetHeight = other->TargetHeight;
     apArg1->Use = other->Use;
@@ -546,7 +546,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void* vf14(void*, int, void*);
+    virtual void* AllocAutoHeap(void*, int, void*);
 };
 
 struct Scaleform_GFx_ImageResource
@@ -596,7 +596,7 @@ RefCountVImpl* Scaleform_Render_SubImage_ctor(void*, void*, void*);
 SubImageResource::SubImageResource(Scaleform_GFx_ImageResource* pbase, Object6* baseid, Scaleform_Render_Rect_unsigned_long* rect)
 {
     int tmp = 3;
-    void* result = Scaleform_Memory_pGlobalHeap->vf14(pbase->pImage, 0x40, &tmp);
+    void* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pbase->pImage, 0x40, &tmp);
     RefCountVImpl* value4;
     if (result != 0)
     {
@@ -972,7 +972,7 @@ void Scaleform_GFx_LoadProcess_dtor(LoadProcess* self)
 namespace ns_Scaleform_GFx_LoadStates_dtor {
 struct Object2
 {
-    void* m0;
+    void* pObject;
 };
 
 struct MemoryHeap
@@ -1033,9 +1033,9 @@ void Scaleform_GFx_LoadStates_dtor(LoadStates* apArg1)
     Object2* cur = (Object2*)value3;
     for (unsigned __int64 cur2 = value2; (cur2) != 0; --cur2)
     {
-        if (cur->m0 != 0)
+        if (cur->pObject != 0)
         {
-            Scaleform_GFx_Resource_Release(cur->m0);
+            Scaleform_GFx_Resource_Release(cur->pObject);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
     }
@@ -3515,7 +3515,7 @@ struct WrapperImageSource
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual bool unk58();
+    virtual bool IsDecodeOnlyImageCompatible();
     void* unk08Data;
     ChildObject* pDelegate;
 };
@@ -3526,7 +3526,7 @@ ChildObject* Scaleform_Render_ImageSource_CreateCompatibleImage(Scaleform::Rende
 
 ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(Scaleform::Render::WrapperImageSource* object, void* arg)
 {
-    if (object->unk58())
+    if (object->IsDecodeOnlyImageCompatible())
     {
         object->pDelegate->AddRef();
         return object->pDelegate;

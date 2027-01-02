@@ -9,7 +9,7 @@
 #include "types/TESRegionObject.h"
 #include "layout/TESRegionObject.h"
 #include "layout/TESRegionObject_REGION_OBJECT_DATA.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402944a0  shared/regions/TESRegionObject.cpp:778
 namespace ns_TESRegionObject_ConvertOldToNew {
@@ -263,7 +263,7 @@ TESRegionObject *TESRegionObject::Copy(
                                TESRegionObject *apCopyInto) {
   if (!apCopyInto) {
     void *storage =
-        MemoryManager::Instance().Allocate(sizeof(TESRegionObject), 0, false);
+        operator new(sizeof(TESRegionObject));
     apCopyInto = storage ? TESRegionObject_ctor_TESForm(storage, pParent, pForm,
                                    Data_sGenerateNearRadius)
                    : 0;

@@ -109,6 +109,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Bleedout { struct Event; }
@@ -769,7 +770,7 @@ protected:
   void Deallocate(void *, bool) throw();
 public:
   static __forceinline void Free(void *apMem) {
-    ::MemoryManager::Instance().Deallocate(apMem, false);
+    operator delete[](apMem);
   }
 };
 
@@ -905,7 +906,7 @@ protected:
   void Deallocate(void *, bool) throw();
 public:
   static __forceinline void Free(void *apMem) {
-    ::MemoryManager::Instance().Deallocate(apMem, false);
+    operator delete[](apMem);
   }
 };
 
@@ -1067,7 +1068,7 @@ void Actor_AdjustArrowsInQuiver(ModelOwner* owner, BSTSmartPointer_BipedAnim* as
         if (part)
             part->SetHidden(n >= icount);
         if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
             arrowName.pString = 0;
         }
     }
@@ -2317,7 +2318,7 @@ extern uint32_t BGSEquipIndex_INVALID;
 
 uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
 {
-    *reinterpret_cast<uint32_t*>(arg2) = BGSEquipIndex_INVALID;
+    reinterpret_cast<BGSEquipIndex*>(arg2)->uiIndex = BGSEquipIndex_INVALID;
     AIProcess* currentProcess = arg1->pCurrentProcess;
     if (currentProcess == 0) {
         return arg2;
@@ -7953,8 +7954,8 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, EquippedItem* arE
 {
     if (arEquippedItem->Item_pObject->cFormType == apArg1->aeFormType->m0)
     {
-        Object6* value3 = apArg1->arFunctor->arFunctor;
-        Object8* value4 = value3->bfoundMeleeAttackState;
+        Object6* functor = apArg1->arFunctor->arFunctor;
+        Object8* value4 = functor->bfoundMeleeAttackState;
         int value2 = arEquippedItem->spData->m38;
         int value;
         if (value4->m0 == 0 && ((unsigned int)(value2 - 1)) > 5)
@@ -7968,7 +7969,7 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, EquippedItem* arE
         (&value4->m0)[0] = value;
         if (value2 != 0)
         {
-            StopActorAttack_Actor_Combat(value3->arFunctor->__this, arEquippedItem->EquipIndex, value2, value3);
+            StopActorAttack_Actor_Combat(functor->arFunctor->__this, arEquippedItem->EquipIndex, value2, functor);
         }
     }
     return BSContainer::Continue;

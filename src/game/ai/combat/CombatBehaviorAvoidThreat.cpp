@@ -770,6 +770,12 @@ void CombatBehaviorAvoidThreatBase_LoadGame(uint64_t self, uint64_t apLoadGameBu
 }   // namespace ns_CombatBehaviorAvoidThreatBase_LoadGame
 
 // @f4 0x1410e0ad0  game/ai/combat/CombatBehaviorAvoidThreat.cpp:288
+struct CombatBehaviorAvoidThreatBase
+{
+    char pad0[0x8];
+    uint64_t spInterruptedPath; // +0x8
+};
+
 class DispatchInterface_44 {
 public:
 
@@ -778,25 +784,26 @@ public:
 
 void CombatBehaviorAvoidThreatBase_RestartInterruptedPath(uint64_t self, uint64_t arStartLocation, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    CombatBehaviorAvoidThreatBase* pCombatBehaviorAvoidThreatBase = reinterpret_cast<CombatBehaviorAvoidThreatBase*>(self);
+    const uint64_t interruptedPath = pCombatBehaviorAvoidThreatBase->spInterruptedPath;
+    if (interruptedPath == 0) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(value1 + 0x10) = *reinterpret_cast<const uint32_t*>(arStartLocation);
-    *reinterpret_cast<uint32_t*>(value1 + 0x14) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x4);
-    *reinterpret_cast<uint32_t*>(value1 + 0x18) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x8);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint8_t*>(value8 + 0x3a) = (*reinterpret_cast<const uint8_t*>(value8 + 0x3a) | 2);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value10 == 0) {
+    *reinterpret_cast<uint32_t*>(interruptedPath + 0x10) = *reinterpret_cast<const uint32_t*>(arStartLocation);
+    *reinterpret_cast<uint32_t*>(interruptedPath + 0x14) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x4);
+    *reinterpret_cast<uint32_t*>(interruptedPath + 0x18) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x8);
+    const uint64_t interruptedPath2 = pCombatBehaviorAvoidThreatBase->spInterruptedPath;
+    *reinterpret_cast<uint8_t*>(interruptedPath2 + 0x3a) = (*reinterpret_cast<const uint8_t*>(interruptedPath2 + 0x3a) | 2);
+    const uint64_t interruptedPath3 = pCombatBehaviorAvoidThreatBase->spInterruptedPath;
+    if (interruptedPath3 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
-    const uint32_t atomicValue12 = reinterpret_cast<std::atomic<uint32_t>*>(value10 + 0x8)->fetch_sub(1) - 1;
+    pCombatBehaviorAvoidThreatBase->spInterruptedPath = 0;
+    const uint32_t atomicValue12 = reinterpret_cast<std::atomic<uint32_t>*>(interruptedPath3 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue12 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_44*>(value10)->Invoke(1, self, arg4);
+    reinterpret_cast<DispatchInterface_44*>(interruptedPath3)->Invoke(1, self, arg4);
 }
 
 // @f4 0x1410e17a0  game/ai/combat/CombatBehaviorAvoidThreat.cpp:470
@@ -863,10 +870,10 @@ void CombatBehaviorDodgeThreat_SaveGame(uint64_t *self,uint64_t apSaveGameBuffer
 {
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, *self);
   {
-    int64_t value1 [2];
-    PathingStreamSaveGame_ctor((uint64_t)(value1), apSaveGameBuffer);
-    ((PathingStreamSaveGame *)value1)->DoWritePathingRequest((void *)(self + 1));
-    PathingStreamSaveGame_dtor((uint64_t)(value1));
+    int64_t stream [2];
+    PathingStreamSaveGame_ctor((uint64_t)(stream), apSaveGameBuffer);
+    ((PathingStreamSaveGame *)stream)->DoWritePathingRequest((void *)(self + 1));
+    PathingStreamSaveGame_dtor((uint64_t)(stream));
   }
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<CombatBehaviorDodgeThreat*>(self)->spAimController);
   AITimer_SaveGame((uint64_t)(self + 3), apSaveGameBuffer);
@@ -2369,11 +2376,11 @@ uint64_t CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat(uint64_t);
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextAvoidThreat(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
+    const uint32_t memberSize = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
     const uint32_t size = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size));
+    CombatBehaviorStack_CheckBuffer(arg1, (((((memberSize + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size));
     const uint32_t oldSize = arg1->uiSize;
-    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
+    arg1->uiSize = (((((memberSize + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);

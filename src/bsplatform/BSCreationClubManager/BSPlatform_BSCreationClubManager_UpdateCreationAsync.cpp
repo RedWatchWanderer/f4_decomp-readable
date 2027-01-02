@@ -3,7 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "f4_common.h"
 #include <chrono>
 #include <functional>
@@ -35,7 +35,7 @@ public:
         do {
           char *text = s->pString;
           if (text) {
-            MemoryManager::Instance().Deallocate(text, false);
+            operator delete[](text);
             s->pString = 0;
           }
         } while (++s, --left);
@@ -129,12 +129,6 @@ struct Operation {
 };
 class BSAsyncRequestBase {
 public:
-  static void *operator new(size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
   virtual ~BSAsyncRequestBase();
   Operation operation;
   int64_t startTime;

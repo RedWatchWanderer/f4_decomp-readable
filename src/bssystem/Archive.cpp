@@ -17,6 +17,7 @@
 #include <atomic>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer_NiTexture.h"
 #include <new>
 #include <xmmintrin.h>
@@ -130,13 +131,13 @@ void ArchiveManager_Init(bool abUseArchives, const char* apMasterFilePath, const
     if (apArchiveList != 0)
     {
         size_t ilistSize = strlen(apArchiveList);
-        void* buffer = MemoryManager::Instance().Allocate(ilistSize + 1, 0, false);
+        void* buffer = operator new[](ilistSize + 1);
         ArchiveManager_sMasterArchiveList = buffer;
         imp_strcpy_s((char*)buffer, ilistSize + 1, apArchiveList);
     }
     else
     {
-        void* buffer = MemoryManager::Instance().Allocate(0, 0, false);
+        void* buffer = operator new[](0);
         ArchiveManager_sMasterArchiveList = buffer;
         *(char*)buffer = 0;
     }
@@ -159,7 +160,7 @@ void ArchiveManager_SetInvalidation(bool abInvalidate, const char* apInvalidatio
 	ArchiveManager_bInvalidateOlderFiles = abInvalidate;
 	if (apInvalidationFile) {
 		size_t ilistSize = strlen(apInvalidationFile);
-		ArchiveManager_sArchiveInvalidationFile = static_cast<char*>(MemoryManager::Instance().Allocate(ilistSize + 1, 0, false));
+		ArchiveManager_sArchiveInvalidationFile = static_cast<char*>(operator new[](ilistSize + 1));
 		strcpy_s(ArchiveManager_sArchiveInvalidationFile, ilistSize + 1, apInvalidationFile);
 	}
 }
@@ -176,11 +177,11 @@ void ArchiveManager_Shutdown()
 {
     void* first = ArchiveManager_sArchiveInvalidationFile;
     if (first) {
-        MemoryManager::Instance().Deallocate(first, 0);
+        operator delete[](first);
     }
     void* second = ArchiveManager_sMasterArchiveList;
     if (second) {
-        MemoryManager::Instance().Deallocate(second, 0);
+        operator delete[](second);
     }
 }
 }   // namespace ns_ArchiveManager_Shutdown
@@ -220,7 +221,7 @@ Archive * ArchiveManager::OpenArchive(char const * apArchiveName, unsigned short
         return (Archive *)((uint8_t *)0x0);
     }
     strcpy_s(pnewPath2,0x104,pnewPath);
-    uint8_t *v2 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x260, 0, false)));
+    uint8_t *v2 = ((uint8_t *)(operator new(0x260)));
     v2 = v2 != 0 ? (uint8_t *)Archive_ctor(v2,pnewPath2,0x40000,false,abInvalidateOtherArchives) : 0;
     if (v2 != nullptr) {
         if ((v2[0x4c] != (uint8_t)0x0) && ((v2[0x238] & 1) == 0)) {
@@ -342,12 +343,12 @@ void ArchiveManager::CloseAll() {
   if (ArchiveManager_pArchiveList) {
     ArchiveArray *all = ArchiveManager_pArchiveList;
     BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_dtor(all);
-    MemoryManager::Instance().Deallocate(all, false);
+    operator delete(all);
     ArchiveManager_pArchiveList = 0;
   }
   if (ArchiveManager_pInvalidateFileNameHashes) {
     for (unsigned i = 0; i < ArchiveManager_pInvalidateFileNameHashes->size; ++i)
-      MemoryManager::Instance().Deallocate((*ArchiveManager_pInvalidateFileNameHashes)[i], false);
+      operator delete((*ArchiveManager_pInvalidateFileNameHashes)[i]);
     HashArray *files = ArchiveManager_pInvalidateFileNameHashes;
     if (files->data) {
       files->Deallocate();
@@ -355,11 +356,11 @@ void ArchiveManager::CloseAll() {
     }
     BSTArrayBase_dtor(files);
     BSTArrayHeapAllocator_dtor(files);
-    MemoryManager::Instance().Deallocate(files, false);
+    operator delete(files);
   }
   if (ArchiveManager_pInvalidateDirectoryHashes) {
     for (unsigned i = 0; i < ArchiveManager_pInvalidateDirectoryHashes->size; ++i)
-      MemoryManager::Instance().Deallocate((*ArchiveManager_pInvalidateDirectoryHashes)[i], false);
+      operator delete((*ArchiveManager_pInvalidateDirectoryHashes)[i]);
     HashArray *directories = ArchiveManager_pInvalidateDirectoryHashes;
     if (directories->data) {
       directories->Deallocate();
@@ -367,7 +368,7 @@ void ArchiveManager::CloseAll() {
     }
     BSTArrayBase_dtor(directories);
     BSTArrayHeapAllocator_dtor(directories);
-    MemoryManager::Instance().Deallocate(directories, false);
+    operator delete(directories);
   }
   for (unsigned i = 0; i < 9; ++i) {
     ArchiveManager_spMasterArchives.first[i].assign(0);
@@ -1432,10 +1433,7 @@ struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(lay
 // @f4 0x141b5df60  bssystem/Archive.cpp:1941
 namespace ns_Archive_GetDirectoryString {
 static inline void* malloc_(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-static inline void free_(void* mem) {
-    MemoryManager::Instance().Deallocate(mem, false);
+    return operator new[](size);
 }
 
 extern int NiFile_ms_iSeekSet;
@@ -1508,7 +1506,7 @@ char* Archive::GetDirectoryString(unsigned __int64 auiDirectoryIndex) {
         }
         Read(&clength, 1);
         if (pDirectoryStringArray) {
-            free_(pDirectoryStringArray);
+            operator delete[](pDirectoryStringArray);
             pDirectoryStringArray = 0;
         }
         pDirectoryStringArray = (char*)malloc_(clength);
@@ -1731,7 +1729,7 @@ inline void ReleaseBuffer(void* buffer)
 {
     if (buffer)
     {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        operator delete[](buffer);
     }
 }
 
@@ -1759,13 +1757,13 @@ void Archive_DeleteDirectoryStringArray(ResourceBufferOwner* owner)
 
 // @f4 0x141b5e690  bssystem/Archive.cpp:1898
 namespace ns_Archive_DeleteFilenameStringArray {
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};static void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}struct Archive{void* p0;void* m_uiAbsoluteCurrentPos;void* m_uiBufferAllocSize;void* m_uiBufferReadSize;void* m_uiPos;void* m_uiCurrentFilePos;void* m_pBuffer;void* p38;void* m_kSystemFile_hFile;void* p48;void* p50;void* m_pAuxBuffer;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* uiResult;void* uiIOSize;void* uiTrueFilePos;void* uiFileSize;void* p190;void* spPageCache;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;void* p1c8;unsigned uiDirectories,uiFiles;void* p1d8;void* p1e0;void* pDirectories;void* ArchiveFileTime;void* uiFileNameArrayOffset;void* uiLastDirectoryIndex;void* uiLastFileIndex;void* ArchiveCriticalSection_CriticalSection_DebugInfo;void* p218;void* ArchiveCriticalSection_CriticalSection_OwningThread;void* ArchiveCriticalSection_CriticalSection_LockSemaphore;void* ArchiveCriticalSection_CriticalSection_SpinCount;unsigned char cArchiveFlags;void* pDirectoryStringArray;void* pDirectoryStringOffsets;void* pFileNameStringArray;void** pFileNameStringOffsets;void DeleteFilenameStringArray(bool);};
+struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};static void Free(void* p){operator delete[](p);}struct Archive{void* p0;void* m_uiAbsoluteCurrentPos;void* m_uiBufferAllocSize;void* m_uiBufferReadSize;void* m_uiPos;void* m_uiCurrentFilePos;void* m_pBuffer;void* p38;void* m_kSystemFile_hFile;void* p48;void* p50;void* m_pAuxBuffer;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* uiResult;void* uiIOSize;void* uiTrueFilePos;void* uiFileSize;void* p190;void* spPageCache;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;void* p1c8;unsigned uiDirectories,uiFiles;void* p1d8;void* p1e0;void* pDirectories;void* ArchiveFileTime;void* uiFileNameArrayOffset;void* uiLastDirectoryIndex;void* uiLastFileIndex;void* ArchiveCriticalSection_CriticalSection_DebugInfo;void* p218;void* ArchiveCriticalSection_CriticalSection_OwningThread;void* ArchiveCriticalSection_CriticalSection_LockSemaphore;void* ArchiveCriticalSection_CriticalSection_SpinCount;unsigned char cArchiveFlags;void* pDirectoryStringArray;void* pDirectoryStringOffsets;void* pFileNameStringArray;void** pFileNameStringOffsets;void DeleteFilenameStringArray(bool);};
 void Archive::DeleteFilenameStringArray(bool abPreserveOffsets){if(!(cArchiveFlags&4)){if(pFileNameStringArray)Free(pFileNameStringArray);pFileNameStringArray=0;if(pFileNameStringOffsets&&!abPreserveOffsets){for(unsigned i=0;i<uiDirectories;++i)Free(pFileNameStringOffsets[i]);Free(pFileNameStringOffsets);pFileNameStringOffsets=0;}}cArchiveFlags&=~32;}
 }   // namespace ns_Archive_DeleteFilenameStringArray
 
 // @f4 0x141b5e7e0  bssystem/Archive.cpp:1921
 namespace ns_Archive_DeleteFileData {
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};static void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}struct Entry{void* field00;void* field08;void* pFiles;};
+struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};static void Free(void* p){operator delete[](p);}struct Entry{void* field00;void* field08;void* pFiles;};
 struct Archive{void* field000;void* m_uiAbsoluteCurrentPos;void* m_uiBufferAllocSize;void* m_uiBufferReadSize;void* m_uiPos;void* m_uiCurrentFilePos;void* m_pBuffer;void* field038;void* m_kSystemFile_hFile;void* field048;void* field050;void* m_pAuxBuffer;void* field060;void* field068;void* field070;void* field078;void* field080;void* field088;void* field090;void* field098;void* field0a0;void* field0a8;void* field0b0;void* field0b8;void* field0c0;void* field0c8;void* field0d0;void* field0d8;void* field0e0;void* field0e8;void* field0f0;void* field0f8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* uiResult;void* uiIOSize;void* uiTrueFilePos;void* uiFileSize;void* field190;void* spPageCache;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;unsigned uiDirectories,uiFiles;void* field1d8;void* field1e0;Entry* pDirectories;void* ArchiveFileTime;void* uiFileNameArrayOffset;void* uiLastDirectoryIndex;void* uiLastFileIndex;void* ArchiveCriticalSection_CriticalSection_DebugInfo;void* field218;void* ArchiveCriticalSection_CriticalSection_OwningThread;void* ArchiveCriticalSection_CriticalSection_LockSemaphore;void* ArchiveCriticalSection_CriticalSection_SpinCount;unsigned char cArchiveFlags;void DeleteFileData();};void Archive::DeleteFileData(){if(!(cArchiveFlags&4)){if(pDirectories){for(unsigned i=0;i<uiDirectories;++i)Free(pDirectories[i].pFiles);Free(pDirectories);}pDirectories=0;}}
 }   // namespace ns_Archive_DeleteFileData
 
@@ -1809,14 +1807,14 @@ void ArchiveFile_dtor(ArchiveFile* apArg1)
     apArg1->m0 = ArchiveFile_vftable;
     if (value != 0)
     {
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete[](value);
     }
-    Archive* value4 = apArg1->spArchive;
+    Archive* archive = apArg1->spArchive;
     apArg1->m_pBuffer = 0;
     apArg1->m_bGood = 0;
-    if (value4 != 0)
+    if (archive != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&value4->m1b0;
+        NiRefObject* sub = (NiRefObject*)&archive->m1b0;
         long count0 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (count0 == 0)
         {
@@ -2441,12 +2439,12 @@ void CompressedArchiveFile_dtor(CompressedArchiveFile* apThis)
 	if (u1c02)
 	{
 	inflateEnd_2(u1c02);
-	MemoryManager::Instance().Deallocate((void*)u1c02, false);
+	operator delete[]((void*)u1c02);
 	}
 	unsigned __int64 u1c82 = apThis->pUncompressedBuffer;
 	if (u1c82)
 	{
-	MemoryManager::Instance().Deallocate((void*)u1c82, false);
+	operator delete[]((void*)u1c82);
 	}
 	ArchiveFile_dtor(apThis);
 }
@@ -3229,7 +3227,7 @@ void* BSTArray_BSHash_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_BSHash
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3244,7 +3242,7 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_scalar_deleting_dtor(void
     BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3287,7 +3285,7 @@ void* NiPointer_Archive_scalar_deleting_dtor(NiPointer_Archive* apArg1, int apAr
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3305,7 +3303,7 @@ void* ScalarDeletingDestructor(Archive* object, unsigned int flags)
 {
     Archive_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3323,7 +3321,7 @@ void* ScalarDeletingDestructor(ArchiveFile* object, unsigned int flags)
 {
     ArchiveFile_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3345,7 +3343,7 @@ void* ScalarDeletingDestructor(CompressedArchiveFile* object, unsigned int flags
 {
     CompressedArchiveFile_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -15,7 +15,7 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* self
 struct Src {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_message_m_length;
     uint64_t unk18;
 };
 
@@ -32,7 +32,7 @@ extern "C" Dst* bnet_BNetErrorResult_ctor(Dst* self, Src* src)
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 8;
     *reinterpret_cast<uint64_t*>(p + 8) = 0;
     *(p + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_uint64(p, reinterpret_cast<uint8_t*>(src) + 0x18, reinterpret_cast<void*>(src->unk10));
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(p, reinterpret_cast<uint8_t*>(src) + 0x18, reinterpret_cast<void*>(src->m_message_m_length));
     return self;
 }
 

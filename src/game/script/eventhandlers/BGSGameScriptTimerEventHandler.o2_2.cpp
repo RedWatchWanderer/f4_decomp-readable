@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSIntrusiveRefCounted.h"
 #include "types/Calendar.h"
 
@@ -904,8 +905,6 @@ namespace GameScript
                 : uiTargetTime(auiTargetTime), uiTimerID(auiTimerID), spObject(aspObject)
             {
             }
-            static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-            static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
             unsigned int uiTargetTime;                  // 04
             unsigned int uiTimerID;                     // 08
@@ -1207,8 +1206,6 @@ namespace GameScript
                 : uiTargetTime(auiTargetTime), uiTimerID(auiTimerID), spObject(aspObject)
             {
             }
-            static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-            static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
             unsigned int uiTargetTime;                  // 04
             unsigned int uiTimerID;                     // 08

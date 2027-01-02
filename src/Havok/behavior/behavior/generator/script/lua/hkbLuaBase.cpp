@@ -595,6 +595,12 @@ int hkbLuaBase::hklua_hkbSetWorldFromModel(hkbInternal::lua_State* L)
 
 // @f4 0x1419f8b00  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:1561
 namespace ns_hkbLuaBase_hklua_hkbGetOldWorldFromModel {
+struct hkbCharacter
+{
+    char pad0[0x30];
+    int64_t * m_generatorOutput; // +0x30
+};
+
 extern void hkbLuaBase_checkNumArgs(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbLuaBase_getOptions(uint64_t);
 extern uint64_t hkbLuaBase_accessCharacter_LuaOptions(uint64_t, uint64_t);
@@ -606,7 +612,7 @@ uint64_t hkbLuaBase_hklua_hkbGetOldWorldFromModel(uint64_t L)
   uint64_t options = hkbLuaBase_getOptions(L);
   int64_t luaOptions = hkbLuaBase_accessCharacter_LuaOptions(L, options);
   hkbLuaBase_hkQsTransform_push(L, (uint64_t)((int64_t)*(short *)(**(int64_t **)(luaOptions + 0x30) + 0x14) +
-                        **(int64_t **)(luaOptions + 0x30)));
+                        *reinterpret_cast<hkbCharacter*>(luaOptions)->m_generatorOutput));
   return 1;
 }
 }   // namespace ns_hkbLuaBase_hklua_hkbGetOldWorldFromModel
@@ -4848,7 +4854,7 @@ int hkbLuaBase::hkVector4_setReciprocal4(hkbInternal::lua_State * L)
     hkbLuaBase::checkNumArgs((hkbInternal::lua_State *)(a1), 2, "hkVector4:setReciprocal4");
     uint8_t *check = hkbLuaBase_hkVector4_check(a1,2);
     uint8_t *v2 = hkbLuaBase_hkVector4_check(a1,1);
-    v4 = _mm_rcp_ps(*(__m128 *)check);
+    v4 = _mm_rcp_ps(reinterpret_cast<hkVector4f*>(check)->m_quad);
     v3 = _mm_mul_ps(*(__m128 *)check, v4);
     v3 = _mm_sub_ps(hkMath_hkSse_floatTwo, v3);
     v3 = _mm_mul_ps(v3, v4);
@@ -6858,6 +6864,11 @@ int hkbLuaBase_hkQsTransform_getRotation(void* L)
 
 // @f4 0x1419ffda0  Havok/behavior/behavior/generator/script/lua/hkbluaqstransform.cxx:19
 namespace ns_hkbLuaBase_hkQsTransform_setRotation {
+struct hkQuaternionf
+{
+    __m128 m_vec; // +0x0
+};
+
 struct Quaternion;
 
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
@@ -6869,7 +6880,7 @@ int hkbLuaBase_hkQsTransform_setRotation(void* L)
     hkbLuaBase_checkNumArgs(L, 2, "hkQsTransform:setRotation");
     void* rotation = hkbLuaBase_hkQuaternion_check(L, 2);
     void* target = hkbLuaBase_hkQsTransform_check(L, 1);
-    __m128 value = *(__m128*)rotation;
+    __m128 value = reinterpret_cast<hkQuaternionf*>(rotation)->m_vec;
     *(__m128*)((char*)target + 0x10) = value;
     return 0;
 }
@@ -7328,7 +7339,7 @@ int hkbLuaBase_hkQsTransform_isApproximatelyEqual(void* self)
 namespace ns_hkbLuaBase_hkQsTransform_setZero {
 
 struct Transform {
-    __m128 unk00;
+    __m128 m_translation;
     __m128 m_rotation;
     __m128 m_scale;
 };
@@ -7341,7 +7352,7 @@ int hkbLuaBase_hkQsTransform_setZero(void* L)
     hkbLuaBase_checkNumArgs(L, 1, "hkQsTransform:setZero");
     Transform* transform = (Transform*)hkbLuaBase_hkQsTransform_check(L, 1);
     __m128 zero = _mm_setzero_ps();
-    transform->unk00 = zero;
+    transform->m_translation = zero;
     transform->m_rotation = zero;
     transform->m_scale = zero;
     return 0;

@@ -30,6 +30,7 @@
 #include "shared/PolymorphicObject.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSProcedureParamInfo.h"
 #include "shared/BGSPackageDataList.h"
 #include "BSTArray_inst.h"
@@ -2975,7 +2976,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2993,7 +2994,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3009,7 +3010,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseWeaponParamTypes(void*
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3026,7 +3027,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3038,7 +3039,7 @@ namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_scalar_deleting_
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator base for procedure factories.
@@ -3073,7 +3074,7 @@ void* BSTEventSink_WeaponFiredEvent_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3102,7 +3103,7 @@ BSTTuple_NiPointer_BGSAttackData_float* BSTTuple_NiPointer_BGSAttackData_float_s
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -3127,7 +3128,7 @@ void* BGSProcedureUseWeapon::BGSProcedureUseWeapon_scalar_deleting_dtor(unsigned
 {
 	this->BGSProcedureUseWeapon::~BGSProcedureUseWeapon();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3160,7 +3161,7 @@ void* BGSProcedureUseWeaponExecState_scalar_deleting_dtor(BGSProcedureUseWeaponE
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

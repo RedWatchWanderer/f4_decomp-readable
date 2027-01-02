@@ -8,7 +8,7 @@
 #include "Actor.h"
 #include "AITimer.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <float.h>
 #include "shared/CombatObjectBase.h"
@@ -865,7 +865,7 @@ struct CombatTargetSelectorPreferred {
     uint32_t hTarget;       // 18 (a form ID)
     uint32_t ePriority;       // 1C
     uint8_t unk20[8];     // 20
-    uint8_t unk28[8];     // 28
+    uint8_t UpdateTimer[8];     // 28
     uint32_t hPreferredTarget;       // 30 (a form ID)
 };
 
@@ -881,7 +881,7 @@ void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selec
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &selector->hTarget);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &selector->ePriority, 4, 4);
     CombatFlagsT_int_LoadGame(selector->unk20, apLoadGameBuffer);
-    AITimer_LoadGame(selector->unk28, apLoadGameBuffer);
+    AITimer_LoadGame(selector->UpdateTimer, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &selector->hPreferredTarget);
 }
 }   // namespace ns_CombatTargetSelectorPreferred_LoadGame
@@ -1982,7 +1982,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorFixe
 {
     object->AutoRegisterCombatObject<CombatTargetSelectorFixed>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2047,7 +2047,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorPref
 {
     object->AutoRegisterCombatObject<CombatTargetSelectorPreferred>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2112,7 +2112,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorRand
 {
     object->AutoRegisterCombatObject<CombatTargetSelectorRandom>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2177,7 +2177,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorStan
 {
     object->AutoRegisterCombatObject<CombatTargetSelectorStandard>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2233,7 +2233,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorFixed, BS
 {
     object->AutoRegisterCreator<CombatTargetSelectorFixed, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2289,7 +2289,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorPreferred
 {
     object->AutoRegisterCreator<CombatTargetSelectorPreferred, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2300,7 +2300,7 @@ namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorRandom
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator base for CombatObjectBase factories: the virtual destructor releases the object when the delete flag is set.
@@ -2374,7 +2374,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorStandard,
 {
     object->AutoRegisterCreator<CombatTargetSelectorStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2421,7 +2421,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2468,7 +2468,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2515,7 +2515,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2562,7 +2562,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2598,7 +2598,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorFixed, Comb
 {
     object->BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2634,7 +2634,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorPreferred, 
 {
     object->BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2670,7 +2670,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorRandom, Com
 {
     object->BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2706,7 +2706,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorStandard, C
 {
     object->BSTDerivedCreator<CombatTargetSelectorStandard, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2740,7 +2740,7 @@ CombatTargetSelector* CombatTargetSelector_scalar_deleting_dtor(CombatTargetSele
 {
     selector->CombatTargetSelector::~CombatTargetSelector();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(selector, false);
+        operator delete(selector);
     }
     return selector;
 }
@@ -2774,7 +2774,7 @@ CombatTargetSelector* CombatTargetSelectorFixed_scalar_deleting_dtor(CombatTarge
 {
     selector->CombatTargetSelector::~CombatTargetSelector();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(selector, false);
+        operator delete(selector);
     }
     return selector;
 }
@@ -2818,7 +2818,7 @@ CombatTargetSelectorPreferred* CombatTargetSelectorPreferred_scalar_deleting_dto
     CombatObjectBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2852,7 +2852,7 @@ CombatTargetSelector* CombatTargetSelectorRandom_scalar_deleting_dtor(CombatTarg
 {
     selector->CombatTargetSelector::~CombatTargetSelector();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(selector, false);
+        operator delete(selector);
     }
     return selector;
 }
@@ -2894,10 +2894,6 @@ public:
 class CombatTargetSelectorStandard : public CombatTargetSelector
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~CombatTargetSelectorStandard() throw()
     {
@@ -2953,7 +2949,7 @@ struct Obj
 // src: reasoned name — creates a combat target selector.
 Obj* BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Create()
 {
-    Obj* object = (Obj*)MemoryManager::Instance().Allocate(0x28, 0, false);
+    Obj* object = (Obj*)operator new(0x28);
     if (object)
     {
         object->m_pVtable = NiRefObject_vftable;
@@ -3042,7 +3038,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1410a5dd0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -3056,7 +3052,6 @@ extern volatile long NiRefObject_ms_uiObjects;
 // src: RTTI
 class NiRefObject {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
@@ -3111,7 +3106,6 @@ public:
     }
     virtual ~NiRefObject();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     uint32_t refCount;

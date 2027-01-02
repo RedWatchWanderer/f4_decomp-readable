@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/BSLookIKNote in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/NiBinaryStream.h"
@@ -144,11 +144,6 @@ class BSLookIKNote : public BSAnimNote
 {
 public:
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
-
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     BSLookIKNote() : BSAnimNote(kLookIK), fGain(0.0f), eState(kInactive) {}
 
@@ -437,7 +432,7 @@ void* BSLookIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNote_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

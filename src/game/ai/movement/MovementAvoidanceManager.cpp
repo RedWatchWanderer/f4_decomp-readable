@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <atomic>
@@ -29,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
+#include "fields/ProcessLists.h"
 
 // @f4 0x140f24c70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call {
@@ -264,7 +266,7 @@ void MovementAvoidanceManager_Update(__int64 self)
     v1044 = (unsigned int)(v1006);
     collectAvoidanceData = v1043;
     v1045 = (unsigned char)1;
-    if ((unsigned int)*(int*)((char*)(v1042) + 80) > v1044) {
+    if ((unsigned int)reinterpret_cast<fields::ProcessLists*>(v1042)->HighActorHandleArray_iSize > v1044) {
         LocalL:;
         if (v1045 != (unsigned char)0) {
             v1046 = *(__int64*)((char*)(v1042) + 64);
@@ -274,7 +276,7 @@ void MovementAvoidanceManager_Update(__int64 self)
             v_lh0 = (int)(v1049);
             v1045 = CollectHighActorsAvoidanceData_operator_call((__int64)&collectAvoidanceData, v1048);
             v1044 = v1044 + (unsigned int)1;
-            if (v1044 < (unsigned int)*(int*)((char*)(v1042) + 80)) goto LocalL;
+            if (v1044 < (unsigned int)reinterpret_cast<fields::ProcessLists*>(v1042)->HighActorHandleArray_iSize) goto LocalL;
         }
     }
     v1063 = (unsigned int)(*(int*)hPlayer);
@@ -1675,7 +1677,7 @@ void* BSTTuple_scalar_deleting_dtor_IMovementAvoidanceManager(void* apArg1, unsi
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1687,7 +1689,7 @@ void* IMovementAvoidanceManager_AvoidanceData_scalar_deleting_dtor(void* apArg1,
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1704,7 +1706,7 @@ char* IMovementAvoidanceManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = IMovementAvoidanceManager_vftable;
     BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS = 0;
     if ((arg1 & 1) != 0) {
-        MemoryManager::Instance().Deallocate(arg0, false);
+        operator delete(arg0);
     }
     return arg0;
 }
@@ -1722,7 +1724,7 @@ void* ScalarDeletingDestructor(MovementAvoidanceManager* object, unsigned int fl
 {
     MovementAvoidanceManager_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

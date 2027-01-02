@@ -53,7 +53,7 @@ struct hkbScriptAssetLoader
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
+    unsigned char m_scriptEntries; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -66,8 +66,8 @@ void* hkbScriptAssetLoader_dtor(hkbScriptAssetLoader* apArg1)
 {
     apArg1->m0 = hkbScriptAssetLoader_vftable;
     hkbScriptAssetLoader_clearEntries(apArg1);
-    hkStorageStringMap_clear_hkbScriptAssetLoader(&apArg1->m18);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m18);
+    hkStorageStringMap_clear_hkbScriptAssetLoader(&apArg1->m_scriptEntries);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m_scriptEntries);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

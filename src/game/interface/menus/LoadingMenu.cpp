@@ -54,6 +54,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "types/Main.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1841,7 +1842,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     unsigned char v1009;
     unsigned char defaultLoadScreen;
     __int64 v1038;
-    BSScrapArray_TESLoadScreen_ptr* v1039;
+    BSScrapArray_TESLoadScreen_ptr* artScreensA;
     __int64 v1040;
     __int64 v1041;
     unsigned int v1042;
@@ -1850,7 +1851,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     __int64 v1058;
     __int64 v1060;
     __int64 v1061;
-    BSScrapArray_TESLoadScreen_ptr* v1062;
+    BSScrapArray_TESLoadScreen_ptr* artScreensA2;
     __int64 v1063;
 
     unsigned int v1065;
@@ -1871,7 +1872,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
     __int64 t22;
     __int64 t29;
     v1004 = *(__int64*)appMain;
-    if (*(unsigned char*)((char*)(v1004) + 37) != (unsigned char)0) {
+    if (reinterpret_cast<Main*>(v1004)->bResetGame != (unsigned char)0) {
         formFlags = (unsigned int)(static_cast<int>(apForm->iFormFlags));
         v1009 = (unsigned char)((unsigned char)(formFlags >> (unsigned char)10) & (unsigned char)1);
     } else {
@@ -1884,18 +1885,18 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
             *(int*)((char*)(a0->rNumNonDefaultScreens)) += 1;
             v1038 = *(__int64*)((char*)(apForm) + 40);
             if (v1038 != (__int64)0 && *(__int64*)((char*)(v1038)) != (__int64)0) {
-                v1039 = a0->rArtScreensA;
+                artScreensA = a0->rArtScreensA;
                 v1040 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 v1041 = (__int64)&lframe;
-                v1042 = (unsigned int)(static_cast<int>(v1039->uiAllocSize));
-                v1043 = reinterpret_cast<__int64>(v1039) + (__int64)24;
+                v1042 = (unsigned int)(static_cast<int>(artScreensA->uiAllocSize));
+                v1043 = reinterpret_cast<__int64>(artScreensA) + (__int64)24;
                 *(__int64*)((char*)((__int64)&lframe)) = v1040;
-                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1039);
+                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(artScreensA);
                 addUninitialized = BSTArrayBase_AddUninitialized(v1043, v1041, (int)(v1042), (int)(8));
                 if (addUninitialized != (unsigned int)(-1)) {
                     v1058 = addUninitialized;
                     t13 = v1058 << 3;
-                    v1060 = (__int64)(v1039->pBuffer) + t13;
+                    v1060 = (__int64)(artScreensA->pBuffer) + t13;
                     if (v1060 != (__int64)0) {
                         *(__int64*)((char*)(v1060)) = (__int64)(apForm);
                     }
@@ -1905,18 +1906,18 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
         } else {
             v1061 = *(__int64*)((char*)(apForm) + 40);
             if (v1061 != (__int64)0 && *(__int64*)((char*)(v1061)) != (__int64)0) {
-                v1062 = a0->rArtScreensA;
+                artScreensA2 = a0->rArtScreensA;
                 v1063 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 v1064 = (__int64)&lframe;
-                v1065 = (unsigned int)(static_cast<int>(v1062->uiAllocSize));
-                v1066 = reinterpret_cast<__int64>(v1062) + (__int64)24;
+                v1065 = (unsigned int)(static_cast<int>(artScreensA2->uiAllocSize));
+                v1066 = reinterpret_cast<__int64>(artScreensA2) + (__int64)24;
                 *(__int64*)((char*)((__int64)&lframe)) = v1063;
-                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1062);
+                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(artScreensA2);
                 addUninitialized2 = BSTArrayBase_AddUninitialized(v1066, v1064, (int)(v1065), (int)(8));
                 if (addUninitialized2 != (unsigned int)(-1)) {
                     v1081 = addUninitialized2;
                     t22 = v1081 << 3;
-                    v1083 = (__int64)(v1062->pBuffer) + t22;
+                    v1083 = (__int64)(artScreensA2->pBuffer) + t22;
                     if (v1083 != (__int64)0) {
                         *(__int64*)((char*)(v1083)) = (__int64)(apForm);
                     }

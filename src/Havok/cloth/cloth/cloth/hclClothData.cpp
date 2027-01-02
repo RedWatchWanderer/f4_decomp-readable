@@ -84,8 +84,8 @@ struct hclClothData {
 struct Elem {
     uint8_t unk00[0x10];
     uint64_t unk10;
-    int unk18;
-    int unk1c;
+    int m_type;
+    int m_subType;
 };
 
 extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* meshName, int meshType, int meshSubType)
@@ -97,8 +97,8 @@ extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* 
             Elem* rdi = reinterpret_cast<Elem*>(self->m_bufferDefinitions_m_data[esi]);
             uint64_t rdxv = rdi->unk10 & 0xfffffffffffffffeULL;
             if (hkString_strCasecmp(meshName, rdxv) == 0 &&
-                rdi->unk18 == meshType &&
-                rdi->unk1c == meshSubType) {
+                rdi->m_type == meshType &&
+                rdi->m_subType == meshSubType) {
                 return ebx;
             }
             ++ebx;
@@ -249,6 +249,18 @@ Record* hclClothData_InstanceOptions_ctor(Record* self)
 
 // @f4 0x141e18750  Havok/cloth/cloth/cloth/hclClothData.cpp:122
 namespace ns_hclClothData_createInstance {
+struct hclSimClothPose
+{
+    char pad0[0x18];
+    int64_t m_positions_m_data; // +0x18
+};
+
+struct hclSimClothData
+{
+    char pad0[0x40];
+    int m_particleDatas_m_size; // +0x40
+};
+
 extern int32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*imp_TlsGetValue)(unsigned long);
 
@@ -282,14 +294,14 @@ int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
                     int j = 0;
                     int64_t sd = *(int64_t*)(*(int64_t *)&((fields::hclClothData *)aThis)->m_simClothDatas_m_data + off);
                     int64_t table = *(int64_t*)(*(int64_t*)(sd + 0xd8) + (int64_t)*(int32_t*)((uint8_t*)options + 8) * 8);
-                    uint32_t n = *(uint32_t*)(sd + 0x40);
+                    uint32_t n = reinterpret_cast<hclSimClothData*>(sd)->m_particleDatas_m_size;
                     if (n != 0)
                     {
                         do
                         {
                             int64_t o = (int64_t)j * 0x10;
                             hkVector4f_setTransformedPos_hkTransformf((float*)(*(int64_t*)(sim + 0x18) + o), (float*)((uint8_t*)options + 0x10), (float*)(*(int64_t*)(table + 0x18) + o));
-                            hkVector4f_setTransformedPos_hkTransformf((float*)(*(int64_t*)(sim + 0x28) + o), (float*)((uint8_t*)options + 0x10), (float*)(*(int64_t*)(table + 0x18) + o));
+                            hkVector4f_setTransformedPos_hkTransformf((float*)(*(int64_t*)(sim + 0x28) + o), (float*)((uint8_t*)options + 0x10), (float*)(reinterpret_cast<hclSimClothPose*>(table)->m_positions_m_data + o));
                             j++;
                         } while ((uint32_t)j < n);
                     }

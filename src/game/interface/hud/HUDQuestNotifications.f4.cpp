@@ -7,7 +7,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSTEventSink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <memory>
 #include <type_traits>
@@ -289,7 +289,6 @@ public:
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
     BSGFxShaderFXTarget(const Scaleform::GFx::Value& aVal);
-    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     uint8_t pad58[0x90 - 0x58];
     BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator> ShaderFXObjects;
@@ -1302,7 +1301,7 @@ void* BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor(BSTValu
 {
     p->BSTValueEventSink<HUDNotificationDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor
@@ -1426,7 +1425,7 @@ void* BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor(BSTValueEv
 {
     p->BSTValueEventSink<HUDObjectiveDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor

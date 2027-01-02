@@ -1,5 +1,5 @@
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -8,9 +8,6 @@
 #include "types/TESContainer.h"
 enum IO_TASK_PRIORITY { Immediate = 0 };
 struct EngineAllocated {
-    static void *operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 class QueuedFile : public EngineAllocated {
   public:

@@ -32,6 +32,7 @@
 #include <new>
 #include <utility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/CFilter.h"
@@ -369,24 +370,24 @@ struct ImpactData
 {
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     uint8_t pad0[0xc];
-    unsigned char mc; // +0xc
+    unsigned char kNormal; // +0xc
     uint8_t padd[0x13];
-    unsigned char m20; // +0x20
+    unsigned char hCollidee; // +0x20
     uint8_t pad21[0xf];
     void* pMaterialType; // +0x30
-    unsigned char m38; // +0x38
+    unsigned char eDamageLimb; // +0x38
     uint8_t pad39[0x3];
-    unsigned char m3c; // +0x3c
+    unsigned char eCollisionLayer; // +0x3c
     uint8_t pad3d[0xb];
-    unsigned char m48; // +0x48
+    unsigned char eResultOverride; // +0x48
     uint8_t pad49[0x3];
-    unsigned char m4c; // +0x4c
+    unsigned char fDecalSize; // +0x4c
     uint8_t pad4d[0x3];
-    unsigned char m50; // +0x50
+    unsigned char iCollisionShapeKey; // +0x50
     uint8_t pad51[0x3];
-    unsigned char m54; // +0x54
+    unsigned char sTargetWorldObjectCount; // +0x54
     uint8_t pad55[0x1];
-    unsigned char m56; // +0x56
+    unsigned char sTargetWorldObjectIndex; // +0x56
     uint8_t pad57[0x1];
     unsigned char bProcessed; // +0x58
     unsigned char bSpellCast; // +0x59
@@ -406,7 +407,7 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 void ImpactData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, this, 4 + 8, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->mc, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->kNormal, 4 + 8, 4);
     void* form;
     {
         int tmp = 0;
@@ -415,18 +416,18 @@ void ImpactData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
     void* result5 = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, BGSMaterialType_RTTI_Type_Descriptor, 0);
     this->pMaterialType = result5;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m38, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->eDamageLimb, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bProcessed, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m54, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m56, 2, 2);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &this->m20);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m3c, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m48, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->sTargetWorldObjectCount, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->sTargetWorldObjectIndex, 2, 2);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &this->hCollidee);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->eCollisionLayer, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->eResultOverride, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bSpellCast, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m4c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->fDecalSize, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bEffectSpawned, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bBackface, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m50, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->iCollisionShapeKey, 4, 4);
 }
 }   // namespace ns_Projectile_ImpactData_LoadGame
 
@@ -3180,21 +3181,21 @@ extern uint64_t BSShaderManager_St;
 
 void Projectile_DetachLight(Projectile* self)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->spLight);
-    if (value1 == 0) {
+    const uint64_t light = reinterpret_cast<const uint64_t&>(self->spLight);
+    if (light == 0) {
         return;
     }
-    ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, value1);
-    const uint64_t value4 =reinterpret_cast<const uint64_t&>(self->spLight);
-    if (value4 == 0) {
+    ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, light);
+    const uint64_t light2 =reinterpret_cast<const uint64_t&>(self->spLight);
+    if (light2 == 0) {
         return;
     }
     reinterpret_cast<uint64_t&>(self->spLight) = 0;
-    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(light2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_46*>(value4)->DeleteThis();
+    reinterpret_cast<DispatchInterface_46*>(light2)->DeleteThis();
 }
 
 // @f4 0x140fceb10  game/ai/combat/Projectile.cpp:5096
@@ -11213,6 +11214,12 @@ void BSTEventSource_ProjectileBeginUpdateEvent_dtor(BSTEventSource_ProjectileBeg
 
 // @f4 0x140fdd5b0  game/ai/combat/Projectile.cpp:2876
 namespace ns_ApplyTypedDamageFunctor_operator_call {
+struct EffectSetting
+{
+    char pad0[0x78];
+    void* data_pAssociatedForm; // +0x78
+};
+
 extern "C" float EffectItem_GetMagnitude(void* self);
 extern "C" void TESObjectREFR_DamageObject_BGSDamageType(void* self, void* a, float f, int c);
 
@@ -11231,7 +11238,7 @@ extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, EffectItem* apIt
     if (apItem != nullptr) {
         uint8_t* p = apItem->pEffectSetting;
         if (*reinterpret_cast<int*>(p + 0xd0) == 0x2d) {
-            void* pdamageType = *reinterpret_cast<void**>(p + 0x78);
+            void* pdamageType = reinterpret_cast<EffectSetting*>(p)->data_pAssociatedForm;
             float f = EffectItem_GetMagnitude(apItem);
             TESObjectREFR_DamageObject_BGSDamageType(self->pTarget, pdamageType, f, 0);
         }
@@ -11267,7 +11274,7 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11289,7 +11296,7 @@ void* ApplyTypedDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ApplyTypedDamageFunctor::~ApplyTypedDamageFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11304,7 +11311,7 @@ void* BSClonePools_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSClonePools_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -11326,7 +11333,7 @@ void* HealthDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->HealthDamageFunctor::~HealthDamageFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

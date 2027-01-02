@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <new>
 #include "shared/ConstructedObject.h"
@@ -148,7 +148,7 @@ void NiBlendBoolInterpolator_ctor_bool(void* slot, uint8_t flag, float value, ui
 
 void NiBoolInterpController_CreateBlendInterpolator(const NiBoolInterpController* object, uint32_t usIndex, bool bManagerControlled, void* bAccumulateAnimations, float fWeightThreshold, uint8_t ucArraySize)
 {
-    void* slot = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* slot = operator new(0x50);
     if (slot != NULL)
         NiBlendBoolInterpolator_ctor_bool(slot, bManagerControlled, fWeightThreshold, ucArraySize);
 }
@@ -272,7 +272,7 @@ void* ScalarDeletingDestructor(NiBoolInterpController* object, unsigned int flag
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

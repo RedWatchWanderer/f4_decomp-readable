@@ -294,7 +294,7 @@ extern "C" void hkMatrix3f_setMul(void* out, void* a, void* b);
 struct hkMatrix3f {
     __m128 unk00;
     __m128 unk10;
-    __m128 unk20;
+    __m128 m_col2;
 };
 
 extern "C" void hkMatrix3f_mul(hkMatrix3f* self, void* a, void* b)
@@ -303,7 +303,7 @@ extern "C" void hkMatrix3f_mul(hkMatrix3f* self, void* a, void* b)
     hkMatrix3f_setMul(&temp, self, a);
     self->unk00 = temp.unk00;
     self->unk10 = temp.unk10;
-    self->unk20 = temp.unk20;
+    self->m_col2 = temp.m_col2;
 }
 }   // namespace ns_hkMatrix3f_mul
 

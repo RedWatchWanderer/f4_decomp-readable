@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class BGSPerkRankArray;
 class BGSPerkRankArray {
@@ -24,7 +24,7 @@ void BGSPerkRankArray::ClearPerks(bool abRemoveFormUser)
     MemoryContextScope ctx0(0x62);
     v2 = *(uint8_t **)(self + 8);
     if (v2 != (uint8_t *)0x0) {
-        MemoryManager::Instance().Deallocate((void *)(v2), false);
+        operator delete[]((void *)(v2));
         *(uint64_t *)(self + 8) = 0;
         *(uint32_t *)(self + 0x10) = 0;
     }

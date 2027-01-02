@@ -7,7 +7,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "BSPathingLocation.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "types/BSNavmesh.h"
@@ -87,7 +87,6 @@ template <class Event> struct CombatPathMovementMessageEvent : MovementMessage {
         vtable = &CombatPathMovementMessageEvent_CombatPathTeleportEvent_vftable;
         refCount = 0;
     }
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 struct MessagePointer {
     MovementMessage *ptr;

@@ -6,7 +6,7 @@
 #include "shared/HandleManager.h"
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14070a020  shared/ai/BGSProcedureUseIdleMarker.cpp:500
 namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessLow {
@@ -179,7 +179,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
         if (!spPathRequest) {
             AllocationContextScope scope;
             scope.Enter(74);
-            void* memory = MemoryManager::Instance().Allocate(0x140, 0, false);
+            void* memory = operator new(0x140);
             PathingRequest* fresh = memory ? PathingRequest_ctor(memory) : 0;
             PathingRequest* old = spPathRequest;
             if (fresh != old) {

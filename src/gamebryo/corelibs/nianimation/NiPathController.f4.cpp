@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiPathController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "NiPointer.h"
@@ -12,9 +12,6 @@ namespace ns_NiPathController_CreateObject {
 // Gamebryo reference-counted object base.  src: PC_PDB_2019 (class key)
 class NiObject : public NiRefObject {
 public:
-    // Gamebryo objects come from the engine heap; a failed allocation yields null.
-    static void* operator new(size_t uiSize) throw() { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pvMem) throw() { MemoryManager::Instance().Deallocate(pvMem, false); }
 };
 
 

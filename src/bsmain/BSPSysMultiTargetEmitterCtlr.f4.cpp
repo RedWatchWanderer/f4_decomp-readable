@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "types/BSMasterParticleSystem.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141ce50f0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:310
 namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone {
@@ -16,7 +16,7 @@ struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocat
 
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
 struct Base_NiPSysEmitterCtlr_ctor{void** vtable;char rest[0x78];Base_NiPSysEmitterCtlr_ctor();};
-struct BSPSysMultiTargetEmitterCtlr:Base_NiPSysEmitterCtlr_ctor {void* pMasterParticleSystem;unsigned short usMaxFullEmitters;BSPSysMultiTargetEmitterCtlr(){vtable=BSPSysMultiTargetEmitterCtlr_vftable;pMasterParticleSystem=0;usMaxFullEmitters=0;}static void* operator new(size_t size){return MemoryManager::Instance().Allocate(size,0,false);}void NiPSysEmitterCtlr_CopyMembers(BSPSysMultiTargetEmitterCtlr*,void*);BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_CreateClone(void*);};
+struct BSPSysMultiTargetEmitterCtlr:Base_NiPSysEmitterCtlr_ctor {void* pMasterParticleSystem;unsigned short usMaxFullEmitters;BSPSysMultiTargetEmitterCtlr(){vtable=BSPSysMultiTargetEmitterCtlr_vftable;pMasterParticleSystem=0;usMaxFullEmitters=0;}void NiPSysEmitterCtlr_CopyMembers(BSPSysMultiTargetEmitterCtlr*,void*);BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_CreateClone(void*);};
 BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_CreateClone(void* kCloning){Context context(0x3b);BSPSysMultiTargetEmitterCtlr* pkObject=new BSPSysMultiTargetEmitterCtlr;NiPSysEmitterCtlr_CopyMembers(pkObject,kCloning);pkObject->usMaxFullEmitters=usMaxFullEmitters;return pkObject;}
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone
 
@@ -60,11 +60,7 @@ public:
 NiObject* BSPSysMultiTargetEmitterCtlr::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSPSysMultiTargetEmitterCtlr), 0, false);
-    if (memory) {
-        return new (memory) BSPSysMultiTargetEmitterCtlr;
-    }
-    return 0;
+    return new BSPSysMultiTargetEmitterCtlr;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateObject
 

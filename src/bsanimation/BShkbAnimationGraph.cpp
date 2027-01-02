@@ -150,11 +150,11 @@ struct BShkbAnimationGraph
     uint8_t pad119[0x57];
     unsigned char m170;
     uint8_t pad171[0x57];
-    unsigned char m1c8;
+    unsigned char CharacterInstance;
     uint8_t pad1c9[0xb7];
     Object2* CharacterInstance_m_eventQueue;
     uint8_t pad288[0x18];
-    unsigned char m2a0;
+    unsigned char BoneMappingA;
     uint8_t pad2a1[0x17];
     void* NonTransControllerA_pBuffer;
     uint8_t pad2c0[0x8];
@@ -164,7 +164,7 @@ struct BShkbAnimationGraph
     uint8_t pad2d8[0x8];
     int BoneLODA_iSize;
     uint8_t pad2e4[0x4];
-    unsigned char m2e8;
+    unsigned char LoadedEventPayloadA;
     uint8_t pad2e9[0xf];
     unsigned char m2f8;
     uint8_t pad2f9[0x7];
@@ -176,7 +176,7 @@ struct BShkbAnimationGraph
     uint8_t pad324[0x4];
     unsigned char m328;
     uint8_t pad329[0x37];
-    unsigned char m360;
+    unsigned char ProjectName;
     uint8_t pad361[0x7];
     void* ProjectHandle;
     uint8_t pad370[0x8];
@@ -199,7 +199,7 @@ struct Object2
 struct Object4
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -271,7 +271,7 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
     apArg1->m0 = BShkbAnimationGraph_vftable;
     if (apArg1->sphkbBehaviorGraph != 0)
     {
-        hkbCharacter_deactivate(&apArg1->m1c8, 0);
+        hkbCharacter_deactivate(&apArg1->CharacterInstance, 0);
         if (apArg1->CharacterInstance_m_eventQueue != 0)
         {
             Object2* eventQueue = apArg1->CharacterInstance_m_eventQueue;
@@ -292,12 +292,12 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
             void* output = apArg1->pOutput;
             void* outputTracks = apArg1->pOutput->m_tracks;
             Object4* result3 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
-            hkMemoryRouter_easyFree(result3->m58, outputTracks);
+            hkMemoryRouter_easyFree(result3->m_heap, outputTracks);
             value8 = output;
         }
         {
             Object4* result5 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
-            result5->m58->blockFree(value8, 0x10);
+            result5->m_heap->blockFree(value8, 0x10);
         }
         value11 = value8;
     }
@@ -309,15 +309,15 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
             void* lastOutput = apArg1->pLastOutput;
             void* lastOutputTracks = apArg1->pLastOutput->m_tracks;
             Object4* result7 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
-            hkMemoryRouter_easyFree(result7->m58, lastOutputTracks);
+            hkMemoryRouter_easyFree(result7->m_heap, lastOutputTracks);
             value16 = lastOutput;
         }
         Object4* result9 = (Object4*)TlsGetValue((unsigned long)hkMemoryRouter_s_memoryRouter);
-        result9->m58->blockFree(value16, 0x10);
+        result9->m_heap->blockFree(value16, 0x10);
     }
     apArg1->pLastOutput = 0;
     apArg1->pOutput = 0;
-    SetRagdollInterfaceOnCharacter(&apArg1->m1c8, 0);
+    SetRagdollInterfaceOnCharacter(&apArg1->CharacterInstance, 0);
     BShkbAnimationGraph_KillNonTransControllers(apArg1);
     if (apArg1->spSkeletonRoot != 0)
     {
@@ -359,7 +359,7 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
             BSResource_EntryQueue_Push_BSAnimationDBData((uint8_t*)bShkbHkxDB + offset * 8, handle);
         }
     }
-    BSFixedString_dtor(&apArg1->m360);
+    BSFixedString_dtor(&apArg1->ProjectName);
     BSTArray_dtor_PushedSpeedContourInfo((uint8_t*)apArg1 + 0x328);
     uint8_t* queue = (uint8_t*)apArg1 + 0x300;
     void* value35 = ((*(uint32_t*)queue & 0x80000000) != 0) ? (void*)(queue + 8) : *(void**)(queue + 8);
@@ -369,7 +369,7 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
         *(uint32_t*)(queue + 0x20) = 0;
     }
     BSTArrayBase_dtor(queue + 0x20);
-    BSTArray_hkRefPtr_hkbEventPayload_BSTSmallArrayHeapAllocator_8_Clear(&apArg1->m2e8, true);
+    BSTArray_hkRefPtr_hkbEventPayload_BSTSmallArrayHeapAllocator_8_Clear(&apArg1->LoadedEventPayloadA, true);
     BSTArrayBase_dtor(&apArg1->m2f8);
     if (apArg1->BoneLODA_pBuffer != 0)
     {
@@ -385,8 +385,8 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
     }
     BSTArrayBase_dtor(&apArg1->NonTransControllerA_iSize);
     BSTArrayHeapAllocator_dtor(&apArg1->NonTransControllerA_pBuffer);
-    BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_dtor(&apArg1->m2a0);
-    hkbCharacter_dtor(&apArg1->m1c8);
+    BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_dtor(&apArg1->BoneMappingA);
+    hkbCharacter_dtor(&apArg1->CharacterInstance);
     BSTEventSource_BSTransformDeltaEvent_dtor(&apArg1->m170);
     BSTEventSource_BSSubGraphActivationUpdate_dtor(&apArg1->m118);
     BSTEventSource_BSMovementDataChangedEvent_dtor(&apArg1->mc0);
@@ -1151,6 +1151,12 @@ void BShkbAnimationGraph::SyncNonTransControllers(hkbGeneratorOutput& arOutput)
 
 // @f4 0x14161d430  bsanimation/BShkbAnimationGraph.cpp:3435
 namespace ns_BShkbAnimationGraph_RescanNonTransTargets {
+struct hkbCharacterSetup
+{
+    char pad0[0x20];
+    int64_t m_animationSkeleton; // +0x20
+};
+
 uint64_t BSTArray_ForEach_BShkNonTransformController(int64_t *a1, int64_t *a2);
 int64_t * NonTransControllerTargetFinder_ctor(int64_t *a1, int64_t *a2, int64_t a3);
 
@@ -1191,11 +1197,11 @@ static inline void HkRemoveReference(void* p)
 void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
 {
     int64_t characterInstance_m_setup_m_pntr = *(int64_t *)&((fields::BShkbAnimationGraph *)self)->CharacterInstance_m_setup_m_pntr;
-    int64_t l3 = *(int64_t *)(characterInstance_m_setup_m_pntr + 0x20);
+    int64_t l3 = reinterpret_cast<hkbCharacterSetup*>(characterInstance_m_setup_m_pntr)->m_animationSkeleton;
     if (l3 != 0) {
         HkAddReference((void *)l3);
     }
-    int64_t *pskel = *(int64_t **)(characterInstance_m_setup_m_pntr + 0x20);
+    int64_t *pskel = reinterpret_cast<int64_t *&>(reinterpret_cast<hkbCharacterSetup*>(characterInstance_m_setup_m_pntr)->m_animationSkeleton);
     if (pskel != nullptr) {
         uint64_t u5 = *(uint64_t *)&((fields::BShkbAnimationGraph *)self)->spSkeletonRoot_m_pObject;
         HkAddReference(pskel);
@@ -6584,7 +6590,7 @@ struct BSTScatterTableBase {
 
 struct BSTScatterTableEntry {
     uint8_t unk00[8];
-    uint8_t unk08[0x88];
+    uint8_t Value[0x88];
     void* pNext;
 };
 
@@ -6594,7 +6600,7 @@ extern "C" void BSTScatterTableBase_KillTable_SavedDirectAtModifierData(BSTScatt
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
             if (pentry->pNext != nullptr) {
-                aFunctor(pentry, pentry->unk08);
+                aFunctor(pentry, pentry->Value);
                 pentry->pNext = nullptr;
                 BSFixedString_dtor(pentry);
             }
@@ -11483,11 +11489,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11498,9 +11504,9 @@ void* BSTObjectArena_ctor_ClipGeneratorSaveData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11514,11 +11520,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11529,9 +11535,9 @@ void* BSTObjectArena_ctor_SavedDirectAtModifierData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11545,11 +11551,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11560,9 +11566,9 @@ void* BSTObjectArena_ctor_SavedLayerGeneratorData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11576,11 +11582,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11591,9 +11597,9 @@ void* BSTObjectArena_ctor_SavedLookAtModifierData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11607,11 +11613,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11622,9 +11628,9 @@ void* BSTObjectArena_ctor_SavedManualSelectorGeneratorData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11638,11 +11644,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11653,9 +11659,9 @@ void* BSTObjectArena_ctor_SavedPoseMatchingGenData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11669,11 +11675,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11684,9 +11690,9 @@ void* BSTObjectArena_ctor_SavedStateMachineData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11700,11 +11706,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11715,9 +11721,9 @@ void* BSTObjectArena_ctor_SavedSyncClipGenData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11731,11 +11737,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11746,9 +11752,9 @@ void* BSTObjectArena_ctor_SavedTweenerModifierData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11771,11 +11777,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11786,9 +11792,9 @@ void* BSTObjectArena_ctor_SavedActiveTransitionInfo(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11802,11 +11808,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11817,9 +11823,9 @@ void* BSTObjectArena_ctor_SavedIntervalTransitionInfo(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -11833,11 +11839,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -11848,9 +11854,9 @@ void* BSTObjectArena_ctor_SavedLayerData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -13079,15 +13085,24 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_SavedLayer
 
 // @f4 0x141631b90  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_SavedLookAtModifierData {
+namespace BShkbUtils
+{
+struct SavedLookAtModifierData
+{
+    uint8_t bPrevLookAtTarget; // +0x0
+    uint8_t bTargetOutsideLimitsPrev; // +0x1
+};
+}
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSTArray_ctor_BShkbAnimationGraph(uint64_t, uint64_t);
 
 uint64_t BSTScatterTableEntry_ctor_SavedLookAtModifierData(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2(self, aKey);
-    const uint8_t prevLookAtTarget = *reinterpret_cast<const uint8_t*>(aValue);
+    const uint8_t prevLookAtTarget = reinterpret_cast<BShkbUtils::SavedLookAtModifierData*>(aValue)->bPrevLookAtTarget;
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(prevLookAtTarget));
-    const uint8_t targetOutsideLimitsPrev = *reinterpret_cast<const uint8_t*>(aValue + 0x1);
+    const uint8_t targetOutsideLimitsPrev = reinterpret_cast<BShkbUtils::SavedLookAtModifierData*>(aValue)->bTargetOutsideLimitsPrev;
     *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(targetOutsideLimitsPrev));
     const uint8_t useCustomRefPose = *reinterpret_cast<const uint8_t*>(aValue + 0x2);
     *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(useCustomRefPose));
@@ -16603,8 +16618,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -16625,9 +16640,9 @@ void BSTScatterTableBase_dtor_BSFixedString_short_BSTScatterTableScrapAllocator(
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_short_BSTScatterTableScrapAllocator(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_short_BSTScatterTableScrapAllocator(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;

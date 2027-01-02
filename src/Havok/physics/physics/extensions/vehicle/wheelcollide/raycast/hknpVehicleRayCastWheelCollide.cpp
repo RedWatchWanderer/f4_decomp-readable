@@ -2042,7 +2042,7 @@ struct BoneRecord
     uint8_t unk00[0x40];
     __m128 unk40;
     uint8_t unk50[0x10];
-    __m128 unk60;
+    __m128 m_suspensionDirectionWs;
     uint8_t unk70[0x50];
 };
 
@@ -2079,7 +2079,7 @@ void hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit(void* unused, I
     __m128 zero = _mm_setzero_ps();
     __m128i bits = _mm_insert_epi16(_mm_castps_si128(zero), 0x8000, 1);
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(bits, 0));
-    __m128 negated = _mm_xor_ps(signMask, bone->unk60);
+    __m128 negated = _mm_xor_ps(signMask, bone->m_suspensionDirectionWs);
     __m128 swapped = _mm_unpackhi_ps(negated, (&out->m_contactPoint_m_separatingNormal)[0]);
     out->m_contactPoint_m_separatingNormal = _mm_shuffle_ps(negated, swapped, 0xC4);
 

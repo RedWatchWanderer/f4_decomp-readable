@@ -25,6 +25,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413838c0  bscore/BSTObjectArena.h:105
 namespace BSScript { class Object; }
@@ -386,7 +387,7 @@ void std_unique_ptr_Delete_BSScript(layout::std_unique_ptr_BSTObjectArena_String
     if (arg1 != 0)
     {
         BSTObjectArena_dtor_ReadableStringTable(arg1);
-        MemoryManager::Instance().Deallocate(arg1, false);
+        operator delete(arg1);
     }
 }
 }   // namespace ns_std_unique_ptr_Delete_ReadableStringTable

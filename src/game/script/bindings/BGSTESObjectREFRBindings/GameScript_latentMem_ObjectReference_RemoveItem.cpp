@@ -1,4 +1,4 @@
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSScript_IVirtualMachine.h"
@@ -97,7 +97,6 @@ class RemoveItemFunctor : public DelayFunctor {
     unsigned short uniqueID;
     bool silent;
     bool completed;
-    static void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
     RemoveItemFunctor(BSScript::IVirtualMachine *machine, unsigned stack, const ObjectHandle &source,
                       unsigned short unique, unsigned form, ObjectHandle target, int quantity, bool quietly)
         : DelayFunctor(stack), vm(machine) {

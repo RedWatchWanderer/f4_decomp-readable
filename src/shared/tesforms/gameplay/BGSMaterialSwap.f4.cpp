@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
@@ -383,7 +383,7 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
                     break;
 
                 size_t tokenLen = strlen(ptok);
-                char* tokenCopy = static_cast<char*>(MemoryManager::Instance().Allocate(tokenLen + 1, 0, false));
+                char* tokenCopy = static_cast<char*>(operator new[](tokenLen + 1));
                 FormatTextBuffer(tokenCopy, tokenLen + 1, ptok);
                 basePatternTokensA.Add(tokenCopy);
 
@@ -413,7 +413,7 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
                     break;
 
                 size_t tokenLen = strlen(ptok);
-                char* tokenCopy = static_cast<char*>(MemoryManager::Instance().Allocate(tokenLen + 1, 0, false));
+                char* tokenCopy = static_cast<char*>(operator new[](tokenLen + 1));
                 FormatTextBuffer(tokenCopy, tokenLen + 1, ptok);
                 swapPatternTokensA.Add(tokenCopy);
 

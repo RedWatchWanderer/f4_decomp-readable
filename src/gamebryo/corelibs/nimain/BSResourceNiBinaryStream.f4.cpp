@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/NiBinaryStream.h"
 #include "enums/BSResource.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b93840  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:96
 namespace ns_BSResourceNiBinaryStream_ctor_BSTSmartPointer {
@@ -241,7 +241,7 @@ BSResourceNiBinaryStream::~BSResourceNiBinaryStream()
             BSResource::ReadBuffer::Deallocate(pBuffer);
         else {
             Buffer* allocation = pBuffer;
-            MemoryManager::Instance().Deallocate(allocation, false);
+            ourFree(allocation);
         }
     }
     if (spStream.get())

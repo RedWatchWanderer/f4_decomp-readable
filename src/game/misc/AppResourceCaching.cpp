@@ -3,7 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -418,7 +418,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_AppResourceCaching_HPol(
 
         if (abFreeMemory) {
             void *block = this->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             this->uiSize = 0;
             this->pTable = 0;
         }
@@ -471,7 +471,7 @@ void BSTScatterTableBase_KillTable_BSResource_ID(BSTScatterTableBase* container,
 
         if (abFreeMemory) {
             BSTScatterTableEntry* buffer = container->pTable;
-            MemoryManager::Instance().Deallocate(buffer, false);
+            ourFree(buffer);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -488,7 +488,7 @@ void BSTScatterTableBase_KillTable_BSResource_ID(BSTScatterTableBase* container,
 // @f4 0x140d0d250  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ID_AppResourceCaching {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void BSTScatterTableBase_KillTable_ID_AppResourceCaching(layout::BSTScatterTableBase_ID_unsigned_int* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
@@ -935,7 +935,7 @@ void BSTScatterTableKernel_NoOpFunctor_AppResourceCaching_HPol(void* key, void* 
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void BSTScatterTableBase_dtor_AppResourceCaching_HPol(BSTScatterTableBase* self) {
@@ -983,7 +983,7 @@ void BSTScatterTableBase_dtor_ID_AppResourceCaching(layout::BSTScatterTableBase_
             entries += 24;
         }
         void* buf = self->pTable;
-        MemoryManager::Instance().Deallocate(buf, false);
+        ourFree(buf);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -1032,7 +1032,7 @@ void BSTScatterTableBase_dtor_BSResource_ID(HashTable* table)
             ++entry;
         }
         void* block = table->buckets;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
@@ -1273,7 +1273,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSResource::ArchiveRegisteredEvent>*
 {
     object->BSTEventSink<BSResource::ArchiveRegisteredEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1298,7 +1298,7 @@ void* BSTEventSink<TESDataHandlerPostBuildFileListEvent>::BSTEventSink_TESDataHa
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1309,7 +1309,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTScatterT
 struct BSTScatterTableEntry_BSResource_ID_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BSResource_ID_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_BSResource_ID_unsigned_int* self, uint32_t flags) {
@@ -1326,7 +1326,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTSetKeyVa
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSResource_ID_BSTSetKeyValuePolicy(BSTScatterTableEntry* self, uint32_t flags) {
@@ -1347,7 +1347,7 @@ void* BSTTuple_BSFixedString_BSResource_LooseFileLocation_scalar_deleting_dtor(v
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1363,7 +1363,7 @@ void* DeleteAppResourceCachingCacheESMOp(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = AppResourceCaching_CacheESMOp_vftable;
     BSResource_CacheDrive_Op_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1378,7 +1378,7 @@ void* AppResourceCaching_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
     AppResourceCaching_Manager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1393,7 +1393,7 @@ void* BSResource_CacheDrive_Op_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_CacheDrive_Op_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1406,7 +1406,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTScatterTableDefaultKVStorage
 
@@ -1417,7 +1417,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTSetKeyValuePolicy
 
@@ -1476,7 +1476,7 @@ void SmallArr::ClearElements(bool freeMem) {
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint {
 void BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint
 
@@ -1484,7 +1484,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint(void*, void* apB
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_BSTSetKeyValuePolicy {
 void BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_BSTSetKeyValuePolicy(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_BSTSetKeyValuePolicy
 
@@ -1624,7 +1624,7 @@ template <class Entry> struct HashTable {
                 ++entry;
             }
             void* memory = entries;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             entries = 0;
         }
         capacity = 0;
@@ -2912,7 +2912,7 @@ void BSTScatterTableBase_Rehash_AppResourceCaching_HPol(Table_BSTScatterTableBas
     BSTScatterTableEntry_unsigned_int_unsigned_int* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry_unsigned_int_unsigned_int* entries = (BSTScatterTableEntry_unsigned_int_unsigned_int*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int), 0, false);
+    BSTScatterTableEntry_unsigned_int_unsigned_int* entries = (BSTScatterTableEntry_unsigned_int_unsigned_int*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2939,7 +2939,7 @@ void BSTScatterTableBase_Rehash_AppResourceCaching_HPol(Table_BSTScatterTableBas
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_AppResourceCaching_HPol
@@ -2977,7 +2977,7 @@ void BSTScatterTableBase_Rehash_ID_AppResourceCaching(Table_BSTScatterTableBase_
     BSTScatterTableEntry_BSResource_ID_unsigned_int* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry_BSResource_ID_unsigned_int* entries = (BSTScatterTableEntry_BSResource_ID_unsigned_int*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_BSResource_ID_unsigned_int), 0, false);
+    BSTScatterTableEntry_BSResource_ID_unsigned_int* entries = (BSTScatterTableEntry_BSResource_ID_unsigned_int*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry_BSResource_ID_unsigned_int));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -3004,7 +3004,7 @@ void BSTScatterTableBase_Rehash_ID_AppResourceCaching(Table_BSTScatterTableBase_
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ID_AppResourceCaching
@@ -3043,7 +3043,7 @@ void BSTScatterTableBase_Rehash_BSResource_ID(Table_BSTScatterTableBase_Rehash_B
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -3072,7 +3072,7 @@ void BSTScatterTableBase_Rehash_BSResource_ID(Table_BSTScatterTableBase_Rehash_B
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSResource_ID
@@ -3264,10 +3264,10 @@ void BSTScatterTableBase_SetAtImpl_AppResourceCaching_2(BSTScatterTableBase* sel
   uint8_t auStackX_8 [8];
 
   uint32_t value1 = *aKey;
-  char noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),value1,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
-  while (noOpPreviousValueFunctor == '\0') {
+  char inserted = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),value1,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
+  while (inserted == '\0') {
     BSTScatterTableBase_Rehash_AppResourceCaching_HPol((uint64_t)(self));
-    noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),value1,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
+    inserted = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),value1,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_AppResourceCaching_2
@@ -3283,10 +3283,10 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_AppResour
   uint8_t auStackX_8 [8];
 
   uint32_t file = aKey->uiFile;
-  char appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),file,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
-  while (appResourceCaching == '\0') {
+  char inserted = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),file,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
+  while (inserted == '\0') {
     BSTScatterTableBase_Rehash_ID_AppResourceCaching((uint64_t)(self));
-    appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),file,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
+    inserted = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),file,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2

@@ -145,7 +145,7 @@ struct Object2
     uint8_t pad38[0x18];
     unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
-    unsigned char m60; // +0x60
+    unsigned char m_axisOfRotation; // +0x60
     uint8_t pad61[0x1f];
     void* m_boneChainIndices_m_data; // +0x80
     int m_boneChainIndices_m_size; // +0x88
@@ -172,7 +172,7 @@ void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* mod)
     apArg1->m_parentBoneIndices_m_data = 0;
     apArg1->m_parentBoneIndices_m_size = 0;
     apArg1->m_parentBoneIndices_m_capacityAndFlags = 0x80000000;
-    hkString_memCpy(&apArg1->m60, &mod->m60, 0 + 0x1b);
+    hkString_memCpy(&apArg1->m_axisOfRotation, &mod->m60, 0 + 0x1b);
     apArg1->m_userData |= 1;
     return apArg1;
 }
@@ -263,6 +263,12 @@ void hkbTwistModifier_deactivate(hkbTwistModifier* apArg1)
 
 // @f4 0x141ef6a90  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:139
 namespace ns_hkbTwistModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbTwistModifier_ctor(uint64_t, uint64_t);
@@ -270,7 +276,7 @@ extern void hkbTwistModifier_ctor(uint64_t, uint64_t);
 void hkbTwistModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xa0);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xa0);
   if (value1 == 0) {
     return;
   }

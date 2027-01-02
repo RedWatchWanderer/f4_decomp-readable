@@ -2,12 +2,7 @@
 #include <vector>
 #include <new>
 #include <string>
-#include "MemoryManager.h"
-
-void operator delete(void* p)
-{
-    MemoryManager::Instance().Deallocate(p, false);
-}
+#include "NewOverloads.h"
 
 class BinaryFile {
 public:

@@ -165,14 +165,14 @@ void Modifiers::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x140e25a10  game/ai/ActorValueStorage.cpp:116
 struct Self {
     void* f00;
-    int f08;
+    int fModifiers_2;
 };
 
 // src: reasoned — clears a pointer and an int field
 void Modifiers_Revert(Self* self)
 {
     self->f00 = 0;
-    self->f08 = 0;
+    self->fModifiers_2 = 0;
 }
 
 // @f4 0x140e25a20  game/ai/ActorValueStorage.cpp:149

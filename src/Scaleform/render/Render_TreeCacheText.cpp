@@ -15,7 +15,7 @@ struct TreeCacheText {
     void* pRenderer2D;
     uint8_t unk30[0x88];
     uint64_t pNextNoBatch;
-    uint8_t unk_c0[0x10];
+    uint8_t TMProvider[0x10];
 };
 
 struct Owner {
@@ -51,7 +51,7 @@ TreeCacheText* Scaleform_Render_TreeCacheText_ctor(TreeCacheText* object, void* 
     object->vtable = &Scaleform_Render_TreeCacheText_vftable;
     object->pNextNoBatch = 0;
     void* src = owner->field_dd8;
-    Scaleform_Render_TextMeshProvider_ctor(&object->unk_c0, src);
+    Scaleform_Render_TextMeshProvider_ctor(&object->TMProvider, src);
 
     return object;
 }

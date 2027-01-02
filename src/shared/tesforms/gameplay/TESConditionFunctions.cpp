@@ -21579,7 +21579,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(lastTarget, v1034);
         v1050 = *(__int64*)((char*)((__int64)&sptar));
         if (v1050 != (__int64)0) {
-            v1051 = (*(unsigned char*)((char*)(v1050) + 26) == (unsigned char)65) ? v1050 : v1035;
+            v1051 = (reinterpret_cast<TESObjectREFR*>(v1050)->cFormType == (unsigned char)65) ? v1050 : v1035;
             if (v1051 != (__int64)0) {
                 *(int*)((char*)(afReturnValue)) = 1065353216;
             }

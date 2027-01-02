@@ -286,12 +286,12 @@ struct hkbCharacterControllerDriver
     uint64_t unk38; // 038
     uint64_t unk40; // 040
     uint64_t unk48; // 048
-    uint64_t unk50; // 050
+    uint64_t m_supportingNormal; // 050
 };
 
 uint64_t* hkbCharacterControllerDriver_getSupportingNormal(hkbCharacterControllerDriver* object)
 {
-    return &object->unk50;
+    return &object->m_supportingNormal;
 }
 
 // @f4 0x14198c4e0  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:215

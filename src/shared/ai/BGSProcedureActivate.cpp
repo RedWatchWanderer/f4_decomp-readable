@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -1292,8 +1293,6 @@ public:
     {
         ActivationCompletionInfo() : eType(0) {}
 
-        void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-
         // src: PDB 1.10.155 (name) (reads the completion info back)
         void LoadGame(BGSLoadGameBuffer* buffer)
         {
@@ -2566,7 +2565,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureActivate_ScalarDeleting
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2583,7 +2582,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureActivate(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2599,7 +2598,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureActivateParamTypes(void* 
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2616,7 +2615,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureActivateExecState(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2641,7 +2640,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureActivate_ScalarDeletingDe
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2658,7 +2657,7 @@ void* BSTEventSink_AttachReference_Event_scalar_deleting_dtor(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2675,7 +2674,7 @@ void* BSTEventSink_TESFurnitureEvent_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2699,7 +2698,7 @@ void* BGSProcedureActivate::BGSProcedureActivate_scalar_deleting_dtor(unsigned i
 {
 	this->BGSProcedureActivate::~BGSProcedureActivate();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2714,7 +2713,7 @@ void* BGSProcedureActivateExecState_scalar_deleting_dtor(void* apArg1, int apArg
     BGSProcedureActivateExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

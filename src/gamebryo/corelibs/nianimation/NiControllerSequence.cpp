@@ -14,6 +14,7 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/FixedString.h"
 #include "shared/Member10_Object.h"
@@ -440,19 +441,19 @@ void NiControllerSequence_CreateSequenceFromFile_char(void* pcFilename, unsigned
     NiControllerSequence_CreateSequenceFromFile_NiStream(kStream, uiIndex, &spTempControllerSequence);
     if (apArg3->m_pObject != (void*)spTempControllerSequence)
     {
-        NiControllerSequence* value7 = apArg3->m_pObject;
+        NiControllerSequence* ptmp = apArg3->m_pObject;
         if (spTempControllerSequence != 0)
         {
             void* value6 = apArg3->m_pObject;
             _InterlockedIncrement((long*)&spTempControllerSequence->m_uiRefCount);
-            value7 = (NiControllerSequence*)value6;
+            ptmp = (NiControllerSequence*)value6;
         }
         apArg3->m_pObject = (NiControllerSequence*)spTempControllerSequence;
-        if (value7 != 0)
+        if (ptmp != 0)
         {
-            if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
+            if (_InterlockedDecrement((long*)&ptmp->m_uiRefCount) == 0)
             {
-                value7->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }
@@ -2460,7 +2461,7 @@ struct NiControllerSequence
 {
     void* m0;
     uint8_t pad8[0x8];
-    unsigned char m10;
+    unsigned char m_kName;
     uint8_t pad11[0x7];
     void* m18;
     void* m_pkInterpArray;
@@ -2484,7 +2485,7 @@ struct NiControllerSequence
     unsigned int m_fDestFrame;
     uint8_t pad7c[0x4];
     void* m_pkPartnerSequence;
-    unsigned char m88;
+    unsigned char m_kAccumRootName;
     uint8_t pad89[0x7];
     void* m_pkAccumRoot;
     void* m_spDeprecatedStringPalette;
@@ -2505,7 +2506,7 @@ void* NiControllerSequence_ctor(NiControllerSequence* apArg1)
 
     NiObject_ctor(apArg1);
     apArg1->m0 = &NiControllerSequence_vftable;
-    BSFixedString_ctor(&apArg1->m10);
+    BSFixedString_ctor(&apArg1->m_kName);
     apArg1->m_fSeqWeight = 0x3f800000;
     apArg1->m18 = (void*)zero;
     apArg1->m_pkInterpArray = (void*)zero;
@@ -2525,7 +2526,7 @@ void* NiControllerSequence_ctor(NiControllerSequence* apArg1)
     apArg1->m_fEndTime = 0xff7fffff;
     apArg1->m_fDestFrame = 0xff7fffff;
     apArg1->m_pkPartnerSequence = (void*)zero;
-    BSFixedString_ctor(&apArg1->m88);
+    BSFixedString_ctor(&apArg1->m_kAccumRootName);
     apArg1->m_pkAccumRoot = (void*)zero;
     (&apArg1->m_spDeprecatedStringPalette)[0] = (void*)zero;
     apArg1->ssCurAnimNIdx = -1;
@@ -4086,7 +4087,7 @@ void* NiControllerSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiControllerSequence_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4102,7 +4103,7 @@ void* NiMultiTargetTransformController_scalar_deleting_dtor(void* apArg1, int ap
     NiMultiTargetTransformController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4135,7 +4136,7 @@ void* NiTextKeyMatch_scalar_deleting_dtor(NiTextKeyMatch* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
