@@ -15,6 +15,7 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "BSTArray.inl"
+#include <functional>
 
 // @f4 0x142784e90  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg {
@@ -3095,38 +3096,16 @@ void std_Func_impl_Do_call_lambda_d2f89bfd(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_d2f89bfd
 
 // @f4 0x142788020  VC/functional:515
-namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet {
-class std___Func_class {
-public:
-    bool IsNull();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::IsNull()
-{
-    return _Impl == 0;
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet
+template bool std::_Func_class<BSScript::Variable *,BSScript::Variable &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x142788030  VC/functional:515
-namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_Variable();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_Variable()
-{
-    return _Impl == 0;
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet_2
+template bool std::_Func_class<void,BSScript::Variable &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x142788040  VC/xrefwrap:326
 // Returns its argument unchanged.
@@ -3325,55 +3304,22 @@ void* std_Func_impl_Get_lambda_d2f89bfd(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_d2f89bfd
 
 // @f4 0x1427881c0  VC/functional:515
-namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet()
-{
-    return _Impl == this;
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet
+template bool std::_Func_class<BSScript::Variable *,BSScript::Variable &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1427881d0  VC/functional:515
-namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2()
-{
-    return _Impl == this;
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2
+template bool std::_Func_class<void,BSScript::Variable &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1427881e0  VC/functional:515
-namespace ns_std_Func_class_Local_bool_Variable {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_bool_Variable();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_bool_Variable()
-{
-    return _Impl == this;
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_Local_bool_Variable
+template bool std::_Func_class<bool,BSScript::Variable const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1427881f0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_14bc8f35 {
@@ -3834,103 +3780,22 @@ void* std_Func_impl_Target_type_lambda_d2f89bfd()
 }
 
 // @f4 0x1427886a0  VC/functional:515
-namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet
+template void std::_Func_class<BSScript::Variable *,BSScript::Variable &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1427886d0  VC/functional:515
-namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet_2(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet_2
+template void std::_Func_class<void,BSScript::Variable &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x142788700  VC/functional:515
-namespace ns_std_Func_class_Tidy_bool_Variable {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_bool_Variable(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_Tidy_bool_Variable
+template void std::_Func_class<bool,BSScript::Variable const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x142788730  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_14bc8f35 {

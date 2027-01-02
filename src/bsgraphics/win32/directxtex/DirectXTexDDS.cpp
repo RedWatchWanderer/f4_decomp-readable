@@ -1993,21 +1993,4 @@ void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_Delete(vo
 }
 
 // @f4 0x141d3b1a0  VC/Memory:1584
-namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset {
-struct std_unique_ptr_unsigned_int_0
-{
-    void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* newData);
-
-    void* _Myptr;
-};
-
-void std_unique_ptr_unsigned_int_0::std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* _Ptr)
-{
-    void* old = _Myptr;
-    if (_Ptr != old)
-    {
-        operator delete[](old);
-        _Myptr = _Ptr;
-    }
-}
-}   // namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset
+template void std::unique_ptr<unsigned int [0],std::default_delete<unsigned int [0]> >::reset(unsigned int *);

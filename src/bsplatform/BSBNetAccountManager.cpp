@@ -8337,33 +8337,10 @@ void std_Func_class_dtor_BSBNetAccountManager(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_BSBNetAccountManager
 
 // @f4 0x1425be180  VC/functional:637
-namespace ns_std_function_dtor_BSPlatform_char {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSPlatform_char();
-};
-
-void std_function::std_function_dtor_BSPlatform_char()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_function_dtor_BSPlatform_char
+template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,char const *,char const *)>::~function(void);
 
 // @f4 0x1425be1d0  VC/vector:899
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_dtor {

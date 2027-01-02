@@ -9125,37 +9125,8 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_dtor()
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_dtor
 
 // @f4 0x1427a6fc0  VC/functional:514
-namespace ns_std_Func_class_dtor_BSScriptLinkerProcessor {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSScriptLinkerProcessor(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_BSScriptLinkerProcessor
+class BSFixedString;
+template std::_Func_class<BSFixedString,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1427a7020  VC/functional:637
 namespace ns_std_function_BSFixedString_cdecl_void_dtor {
@@ -9239,39 +9210,8 @@ uint32_t BSContainer_HashMapDeleter_operator_call_BSTScrapHashMap(void* a, void*
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSTScrapHashMap
 
 // @f4 0x1427a7360  VC/functional:514
-namespace ns_std_Func_class_operator_call_BSScriptLinkerProcessor {
-struct CallResult {
-    uint64_t first;
-    uint64_t second;
-};
-
-// The callable stored by a std::function-style wrapper.
-class CallableImpl {
-public:
-    virtual void _Copy();
-    virtual void _Move();
-    virtual CallResult _Do_call();
-};
-
-// A std::function<CallResult()> layout stand-in: small-buffer space, then the callable.
-class std__Func_class {
-public:
-    CallResult std_Func_class_operator_call_BSScriptLinkerProcessor() const;
-
-    uint64_t space00;
-    uint64_t space08;
-    uint64_t space10;
-    CallableImpl* _Impl;
-};
-
-// Calls the stored callable; throws bad_function_call when empty.
-CallResult std__Func_class::std_Func_class_operator_call_BSScriptLinkerProcessor() const {
-    if (!_Impl) {
-        std::_Xbad_function_call();
-    }
-    return _Impl->_Do_call();
-}
-}   // namespace ns_std_Func_class_operator_call_BSScriptLinkerProcessor
+class BSFixedString;
+template BSFixedString std::_Func_class<BSFixedString,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(void) const;
 
 // @f4 0x1427a7390
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTScrapHashMap_IFunction {

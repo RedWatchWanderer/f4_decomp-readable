@@ -15886,13 +15886,6 @@ struct SetPapyrusVarFunctor {
 };
 }
 
-namespace std {
-template <class T> struct _Callable_obj {
-    T callee;
-    _Callable_obj(const T& value) throw() : callee(value) {}
-};
-}
-
 struct SetPapyrusVarImpl {
     const void* vtable;
     std::_Callable_obj<SetPapyrusVarFunctor> callable;

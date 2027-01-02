@@ -39,6 +39,8 @@
 #include "layout/NiAlphaProperty.h"
 #include "layout/NiTFlags_unsigned_short_NiProperty.h"
 #include "TESForm.h"
+#include <memory>
+#include <string>
 
 // @f4 0x1401ce9f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2840,29 +2842,7 @@ void std_Deque_alloc_dtor_Reader(std__Deque_alloc* collection)
 }   // namespace ns_std_Deque_alloc_dtor_Reader
 
 // @f4 0x1401d13a0  VC/xstring:963
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_dtor {
-struct std_basic_string_char {
-    union {
-        char buf[16];
-        char* ptr;
-    };
-    uint64_t _Mysize;
-    uint64_t _Myres;
-
-    void std_basic_string_char_std_char_traits_char_std_allocator_char_dtor();
-};
-
-void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_allocator_char_dtor()
-{
-    if (_Myres >= 16) {
-        char* p = ptr;
-        operator delete(p);
-    }
-    _Myres = 15;
-    _Mysize = 0;
-    buf[0] = 0;
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_dtor
+template std::basic_string<char,std::char_traits<char>,std::allocator<char> >::~basic_string(void);
 
 // @f4 0x1401d1410  VC/deque:1221
 namespace ns_std_deque_Json_Value_std_allocator_Json_Value_dtor {
@@ -3927,32 +3907,7 @@ void _Deque_alloc::_Free_proxy()
 }   // namespace ns_std_Deque_alloc_Free_proxy_Reader
 
 // @f4 0x1401d20a0  VC/xstring:2253
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy {
-struct std_basic_string_char {
-    uint8_t* data;
-    uint8_t pad8[0x8];
-    uint64_t _Mysize;
-    uint64_t _Myres;
-
-    void std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize);
-};
-
-void memcpy_2(void*, void*, uint64_t);
-
-void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize)
-{
-    if (_Built && 0x10 <= _Myres)
-    {
-        uint8_t* _Ptr = data;
-        if (1 <= _Newsize)
-            memcpy_2(this, _Ptr, _Newsize);
-        operator delete(_Ptr);
-    }
-    _Myres = 0xf;
-    _Mysize = _Newsize;
-    ((uint8_t*)_Newsize)[(uintptr_t)this] = 0;
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy
+template void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Tidy(bool, unsigned __int64);
 
 // @f4 0x1401d2200  VC/deque:1857
 namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_Tidy {

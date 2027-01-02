@@ -1819,7 +1819,7 @@
 },
 {
 "address":"0x141b0a970",
-"symbol":"?std_Func_class_dtor_uchar_uint64@ns_std_Func_class_dtor_uchar_uint64@@YAXPEAUstd__Func_class@1@@Z",
+"symbol":"??1?$_Func_class@XPEAE_KAEA_KU_Nil@std@@U12@U12@U12@@std@@QEAA@XZ",
 "size":44
 },
 {
@@ -1839,7 +1839,7 @@
 },
 {
 "address":"0x141b0ab00",
-"symbol":"?std_Func_class_Tidy_uchar_uint64@ns_std_Func_class_Tidy_uchar_uint64@@YAXPEAUstd__Func_class@1@@Z",
+"symbol":"?_Tidy@?$_Func_class@XPEAE_KAEA_KU_Nil@std@@U12@U12@U12@@std@@IEAAXXZ",
 "size":44
 },
 {
@@ -5918,12 +5918,12 @@
 },
 {
 "address":"0x141b13390",
-"symbol":"?std_mersenne_twister_operator_call@std_mersenne_twister@ns_std_mersenne_twister_operator_call@@QEAAIXZ",
+"symbol":"??R?$mersenne_twister@I$0CA@$0CHA@$0BIN@$0BP@$0JJAILANP@$0L@$06$0JNCMFGIA@$0P@$0OPMGAAAA@$0BC@@std@@QEAAIXZ",
 "size":165
 },
 {
 "address":"0x141b13460",
-"symbol":"?std_Rng_from_urng_Get_all_bits@ns_std_Rng_from_urng_Get_all_bits@@YAIPEAUstd__Rng_from_urng@1@@Z",
+"symbol":"?_Get_all_bits@?$_Rng_from_urng@IV?$mersenne_twister_engine@I$0CA@$0CHA@$0BIN@$0BP@$0JJAILANP@$0L@$0PPPPPPPP@$06$0JNCMFGIA@$0P@$0OPMGAAAA@$0BC@$0GMAHIJGF@@std@@@std@@QEAAIXZ",
 "size":81
 },
 {
@@ -5943,12 +5943,12 @@
 },
 {
 "address":"0x141b13700",
-"symbol":"?std_mersenne_twister_seed@ns_std_mersenne_twister_seed@@YAXPEAUstd_mersenne_twister@1@II@Z",
+"symbol":"?seed@?$mersenne_twister@I$0CA@$0CHA@$0BIN@$0BP@$0JJAILANP@$0L@$06$0JNCMFGIA@$0P@$0OPMGAAAA@$0BC@@std@@QEAAXKI@Z",
 "size":69
 },
 {
 "address":"0x141b13750",
-"symbol":"std_mersenne_twister_engine_seed",
+"symbol":"?seed@?$mersenne_twister_engine@I$0CA@$0CHA@$0BIN@$0BP@$0JJAILANP@$0L@$0PPPPPPPP@$06$0JNCMFGIA@$0P@$0OPMGAAAA@$0BC@$0GMAHIJGF@@std@@QEAAXK@Z",
 "size":58
 },
 {
@@ -33046,7 +33046,7 @@
 },
 {
 "address":"0x141d3b1a0",
-"symbol":"?std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset@std_unique_ptr_unsigned_int_0@ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset@@QEAAXPEAX@Z",
+"symbol":"?reset@?$unique_ptr@$$BY0A@IU?$default_delete@$$BY0A@I@std@@@std@@QEAAXPEAI@Z",
 "size":94
 }
 ],

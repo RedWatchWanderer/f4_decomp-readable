@@ -43,6 +43,7 @@
 #include "layout/BGSObjectInstance.h"
 #include "layout/EquippedItem.h"
 #include "layout/PlayerCharacter.h"
+#include <functional>
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -1923,66 +1924,22 @@ void BSTThreadScrapFunction_BSContainer_ForEachResult_BSScript_Object::BSTThread
 }   // namespace ns_BSTThreadScrapFunction_dtor_BSContainer_ForEachResult
 
 // @f4 0x1404dd370  VC/functional:515
-namespace ns_std_Func_class_dtor_BSContainer_ForEachResult {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSContainer_ForEachResult(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSContainer_ForEachResult
+namespace BSScript {
+    class Object;
+}
+template std::_Func_class<enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1404dd3b0  VC/functional:637
-namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor {
-struct std_function_BSContainer_ForEachResult_BSScript_Object
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor();
-};
-
-void std_function_BSContainer_ForEachResult_BSScript_Object::std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor
+namespace BSScript {
+    class Object;
+}
+template std::function<enum BSContainer::ForEachResult(BSScript::Object *)>::~function(void);
 
 // @f4 0x1404dd410
 namespace ns_FindAliasWithScript_dtor {
@@ -5057,37 +5014,13 @@ void* std_Func_impl_Target_type_lambda_f95be250()
 }   // namespace ns_std_Func_impl_Target_type_lambda_f95be250
 
 // @f4 0x1404dee80  VC/functional:515
-namespace ns_std_Func_class_Tidy_BSContainer_ForEachResult {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSContainer_ForEachResult(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSContainer_ForEachResult
+namespace BSScript {
+    class Object;
+}
+template void std::_Func_class<enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1404deec0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_f95be250 {

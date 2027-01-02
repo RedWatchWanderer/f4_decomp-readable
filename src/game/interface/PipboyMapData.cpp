@@ -4913,190 +4913,22 @@ extern "C" void PipboyThrottleSettings_bool_dtor(void* self)
 }
 
 // @f4 0x140c2cf00  VC/functional:516
-namespace ns_std_Func_class_dtor_bool_uchar {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_bool_uchar(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_bool_uchar
+template std::_Func_class<bool,unsigned char,unsigned char,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140c2cf30  VC/functional:516
-namespace ns_std_Func_class_dtor_bool_float {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_bool_float(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_bool_float
+template std::_Func_class<bool,float,float,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140c2cf60  VC/functional:516
-namespace ns_std_Func_class_dtor_bool {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_bool(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_bool
+template std::_Func_class<bool,bool,bool,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140c2cfe0  VC/functional:637
-namespace ns_std_function_bool_cdecl_unsigned_char_unsigned_char_dtor {
-struct std_function_bool_unsigned_char_unsigned_char
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_unsigned_char_unsigned_char_dtor();
-};
-
-void std_function_bool_unsigned_char_unsigned_char::std_function_bool_cdecl_unsigned_char_unsigned_char_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_bool_cdecl_unsigned_char_unsigned_char_dtor
+template std::function<bool(unsigned char,unsigned char)>::~function(void);
 
 // @f4 0x140c2d030  VC/functional:637
-namespace ns_std_function_bool_cdecl_float_float_dtor {
-struct std_function_bool_float_float
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_float_float_dtor();
-};
-
-void std_function_bool_float_float::std_function_bool_cdecl_float_float_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_bool_cdecl_float_float_dtor
+template std::function<bool(float,float)>::~function(void);
 
 // @f4 0x140c2d080  VC/functional:637
-namespace ns_std_function_bool_cdecl_bool_bool_dtor {
-struct std_function_bool_bool_bool
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_bool_bool_dtor();
-};
-
-void std_function_bool_bool_bool::std_function_bool_cdecl_bool_bool_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_bool_cdecl_bool_bool_dtor
+template std::function<bool(bool,bool)>::~function(void);
 
 // @f4 0x140c2d0e0
 namespace ns_PipboyMapData_UpdateQuestTargetFunctor_dtor {
@@ -5285,73 +5117,10 @@ int64_t * std_function_bool_cdecl_bool_bool_operator_assign(int64_t *argument1)
 }
 
 // @f4 0x140c2d4b0  VC/functional:516
-namespace ns_std_Func_class_operator_call_bool_uchar {
-namespace std
-{
-    __declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
-}
-
-struct Impl
-{
-    virtual void _Copy();
-    virtual void _Move();
-    virtual bool _Do_call(char& a2, char& a3);
-};
-
-struct std__Func_class
-{
-    uint8_t _Space[0x18];
-    Impl*   _Impl;   // 0x18
-};
-
-void std_Func_class_operator_call_bool_uchar(std__Func_class* self, char _Vx0, char _Vx1)
-{
-    Impl* p = self->_Impl;
-    if (!p)
-        std::_Xbad_function_call();
-    p->_Do_call(_Vx0, _Vx1);
-}
-}   // namespace ns_std_Func_class_operator_call_bool_uchar
+template bool std::_Func_class<bool,unsigned char,unsigned char,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(unsigned char, unsigned char) const;
 
 // @f4 0x140c2d4f0  VC/functional:516
-namespace ns_std_Func_class_operator_call_bool_float {
-// The standard library's bad-call handler.  src: shared symbol map
-namespace std
-{
-    __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call();
-}
-
-// The part of the callable's virtual table this routine reaches.  src: reasoned name
-struct CallableVtbl
-{
-    char pad000[0x10];
-    void (*_Do_call)(void* aSelf, float* a1, float* a2);  // 0x10
-};
-
-// The callable object.  src: reasoned name
-struct Callable
-{
-    CallableVtbl* m_pVtbl;  // 0x00
-};
-
-// The object that holds the callable.  src: reasoned name
-struct std__Func_class
-{
-    char pad000[0x18];
-    Callable* _Impl;  // 0x18
-};
-
-// Invokes the held callable with the two values.
-// src: reasoned name
-void std_Func_class_operator_call_bool_float(std__Func_class* self, float _Vx0, float _Vx1)
-{
-    Callable* callable = self->_Impl;
-    if (callable == NULL)
-        std::_Xbad_function_call();
-
-    callable->m_pVtbl->_Do_call(callable, &_Vx0, &_Vx1);
-}
-}   // namespace ns_std_Func_class_operator_call_bool_float
+template bool std::_Func_class<bool,float,float,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(float, float) const;
 
 // @f4 0x140c2d530  VC/functional:516
 // A std::function-style holder keeps its inline words first and the target at 0x18.
@@ -6733,55 +6502,13 @@ bool std_Func_impl_Do_call_lambda_203712f3(char* self, char* _V0, char* _V1)
 }
 
 // @f4 0x140c309f0  VC/functional:516
-namespace ns_std_Func_class_Empty_uchar {
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_uchar();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_uchar()
-{
-    return _Impl == 0;
-}
-}   // namespace ns_std_Func_class_Empty_uchar
+template bool std::_Func_class<bool,unsigned char,unsigned char,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x140c30a00  VC/functional:516
-namespace ns_std_Func_class_Empty_float {
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_float();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_float()
-{
-    return _Impl == 0;
-}
-}   // namespace ns_std_Func_class_Empty_float
+template bool std::_Func_class<bool,float,float,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x140c30a10  VC/functional:516
-namespace ns_std_Func_class_Empty_bool {
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_bool();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_bool()
-{
-    return _Impl == 0;
-}
-}   // namespace ns_std_Func_class_Empty_bool
+template bool std::_Func_class<bool,bool,bool,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x140c30a20  VC/xrefwrap:326
 // Returns the object it was called on.
@@ -6914,55 +6641,13 @@ void* std_Func_impl_Get_lambda_ed11d247(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_ed11d247
 
 // @f4 0x140c30b10  VC/functional:516
-namespace ns_std_Func_class_Local_uchar {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_uchar();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_uchar()
-{
-    return _Impl == this;
-}
-}   // namespace ns_std_Func_class_Local_uchar
+template bool std::_Func_class<bool,unsigned char,unsigned char,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140c30b20  VC/functional:516
-namespace ns_std_Func_class_Local_bool_float {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_bool_float();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_bool_float()
-{
-    return _Impl == this;
-}
-}   // namespace ns_std_Func_class_Local_bool_float
+template bool std::_Func_class<bool,float,float,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140c30b30  VC/functional:516
-namespace ns_std_Func_class_Local_bool {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_bool();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_bool()
-{
-    return _Impl == this;
-}
-}   // namespace ns_std_Func_class_Local_bool
+template bool std::_Func_class<bool,bool,bool,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140c30b40  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_203712f3 {
@@ -7229,103 +6914,13 @@ void* std_Func_impl_Target_type_lambda_ed11d247()
 }
 
 // @f4 0x140c30ed0  VC/functional:516
-namespace ns_std_Func_class_Tidy_bool_uchar {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_bool_uchar(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_bool_uchar
+template void std::_Func_class<bool,unsigned char,unsigned char,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140c30f00  VC/functional:516
-namespace ns_std_Func_class_Tidy_bool_float {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_bool_float(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_bool_float
+template void std::_Func_class<bool,float,float,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140c30f30  VC/functional:516
-namespace ns_std_Func_class_Tidy_bool {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_bool(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_bool
+template void std::_Func_class<bool,bool,bool,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140c30f60  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_203712f3 {

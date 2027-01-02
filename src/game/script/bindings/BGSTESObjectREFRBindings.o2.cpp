@@ -35,6 +35,7 @@
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include <functional>
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -5972,33 +5973,8 @@ void std_Func_impl_dtor_ExtraDataList(FuncImplStandIn* object) {
 }   // namespace ns_std_Func_impl_dtor_ExtraDataList
 
 // @f4 0x14142c720  VC/functional:637
-namespace ns_std_function_void_cdecl_ExtraDataList_dtor {
-struct std_function_void_ExtraDataList
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_ExtraDataList_dtor();
-};
-
-void std_function_void_ExtraDataList::std_function_void_cdecl_ExtraDataList_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
-}   // namespace ns_std_function_void_cdecl_ExtraDataList_dtor
+class ExtraDataList;
+template std::function<void(ExtraDataList &)>::~function(void);
 
 // @f4 0x14142c770
 namespace ns_GameScript_AddItemFunctor_dtor {

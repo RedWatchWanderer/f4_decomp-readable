@@ -4733,46 +4733,10 @@ NiPointer* NiPointer_ShadowSceneNode_operator_assign(NiPointer* self, NiRefObjec
 }   // namespace ns_NiPointer_ShadowSceneNode_operator_assign
 
 // @f4 0x140aebae0  VC/functional:515
-namespace ns_std_Func_class_operator_call_Interface3D {
-// std::_Func_class<void, Interface3D::Renderer *>::operator()
-// src: PDB 1.10.155
-
-namespace Interface3D
-{
-// src: PDB 1.10.155
-class Renderer;
-} // namespace Interface3D
-
-// Type-erased target of a std::function<void(Interface3D::Renderer *)>.
-// The virtual slots follow std::_Func_base of this toolset: _Copy, _Move, _Do_call, _Target_type, _Delete_this.
-class RendererCallableBase
-{
-public:
-	virtual RendererCallableBase* Copy(void* where) = 0;
-	virtual RendererCallableBase* Move(void* where) = 0;
-	virtual void DoCall(Interface3D::Renderer*& renderer) = 0;
-	virtual const std::type_info& TargetType() const = 0;
-	virtual void DeleteThis(bool deallocate) = 0;
-};
-
-// std::function<void(Interface3D::Renderer *)>: inline storage for a small target, then the target itself.
-class std__Func_class
-{
-public:
-	void operator()(Interface3D::Renderer* renderer) const;
-
-	void* _Space[3];
-	RendererCallableBase* _Impl;
-};
-
-void std__Func_class::operator()(Interface3D::Renderer* renderer) const
-{
-	RendererCallableBase* const impl = _Impl;
-	if (impl == nullptr)
-		std::_Xbad_function_call();
-	impl->DoCall(renderer);
+namespace Interface3D {
+    class Renderer;
 }
-}   // namespace ns_std_Func_class_operator_call_Interface3D
+template void std::_Func_class<void,Interface3D::Renderer *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(Interface3D::Renderer *) const;
 
 // @f4 0x140aebb10
 namespace ns_Interface3D_Renderer_LightParams_scalar_deleting_dtor {
