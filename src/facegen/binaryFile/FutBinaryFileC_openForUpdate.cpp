@@ -1,8 +1,10 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdio.h>
 #include <string>
 #include <vector>
+#include "GameOperatorNew.h"
 
 // Q14: the game inlines these std::vector members in the form VS2012 gives without its try/catch blocks.
 namespace std
@@ -26,15 +28,7 @@ inline vector<char>::vector(const vector<char>& _Right)
 }
 }
 
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 // src: reasoned (values from the calls in the FutBinaryFileC open functions)
 enum FutErrorCodeE {

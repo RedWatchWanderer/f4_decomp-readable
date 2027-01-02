@@ -1,18 +1,12 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <string.h>
 #include <vector>
 #include <string>
 #include "MemoryManager.h"
+#include "GameOperatorNew.h"
 
-inline void* operator new(size_t size)
-{
-	return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
-inline void operator delete(void* memory)
-{
-	MemoryManager::Instance().Deallocate(memory, false);
-}
 
 template <class T>
 class FR2MatrixVTC

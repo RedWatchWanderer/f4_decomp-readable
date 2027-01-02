@@ -2,10 +2,9 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 
-// The engine's operator new: every allocation goes through MemoryManager.
-inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
 #include <functional>
+#include "GameOperatorNew.h"
 
 // The functions of the mods manager that wait for their answer (CreateUGC, GetCategoriesList, GetAuthoredContentList, ...)
 // bind a callback that stores the result and the data in two local variables of theirs. Here are the constructors

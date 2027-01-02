@@ -1,9 +1,11 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "Setting.h"
 #include <string>
 #include <stdio.h>
 #include "types/FutBinaryFileC.h"
 #include "MemoryManager.h"
+#include "GameOperatorNew.h"
 
 enum MEM_CONTEXT
 {
@@ -23,10 +25,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-inline void operator delete(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
 
 namespace BSResource { class Stream; }
 struct BSTSmartPointerIntrusiveRefCount;

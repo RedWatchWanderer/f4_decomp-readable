@@ -1,12 +1,11 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "types/FanFgFileDataS.h"
 #include "MemoryManager.h"
 
-// FaceGen units route the global heap to the game's memory manager.
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-inline void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
 #include <string>
+#include "GameOperatorNew.h"
 
 // src: PC_PDB_2019 (class and member names)
 class FutBinaryFileC {

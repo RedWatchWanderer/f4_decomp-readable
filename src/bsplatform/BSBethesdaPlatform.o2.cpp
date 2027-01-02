@@ -25,6 +25,7 @@
 #include "enums/bnet_BNetServer.h"
 #include "enums/bnet_Country.h"
 #include "enums/bnet_Product_BILoggingPlatform.h"
+#include "GameOperatorNew.h"
 
 namespace BSPlatform { class BSCreation; }
 

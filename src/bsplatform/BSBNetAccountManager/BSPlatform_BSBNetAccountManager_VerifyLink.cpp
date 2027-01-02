@@ -3,10 +3,8 @@
 #define _VARIADIC_MAX 10
 #include <functional>
 #include "MemoryManager.h"
+#include "GameOperatorNew.h"
 
-inline void* operator new(size_t auiSize) {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 namespace BSPlatform {
 

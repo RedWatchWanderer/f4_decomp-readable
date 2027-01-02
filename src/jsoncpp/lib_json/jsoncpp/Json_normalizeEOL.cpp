@@ -611,6 +611,7 @@ std::istream& operator>>(std::istream&, Value&);
 #include <vector>
 #include <string>
 #include <ostream>
+#include "GameOperatorNew.h"
 #if defined(JSONCPP_DISABLE_DLL_INTERFACE_WARNING)
 #endif
 namespace Json {

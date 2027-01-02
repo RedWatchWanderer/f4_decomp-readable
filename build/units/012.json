@@ -87783,6 +87783,8 @@
 "??_C@_01EEMJAFIK@?6?$AA@":"0x142c55330",
 "??_C@_04LOAJBDKD@true?$AA@":"0x142c937f4",
 "??_C@_05LAPONLG@false?$AA@":"0x142c937ec",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Json_BuiltStyledStreamWriter_writeCommentAfterValueOnSameLine@ns_Json_BuiltStyledStreamWriter_write@@YAXPEAUBuiltStyledStreamWriter@1@_K@Z":"0x1414a34b0",
 "?Json_BuiltStyledStreamWriter_writeCommentAfterValueOnSameLine@ns_Json_BuiltStyledStreamWriter_write@@YAXPEAUObject@1@_K@Z":"0x1414a34b0",
 "?Json_BuiltStyledStreamWriter_writeCommentBeforeValue@ns_Json_BuiltStyledStreamWriter_write@@YAXPEAUBuiltStyledStreamWriter@1@_K@Z":"0x1414a3840",
@@ -87801,6 +87803,7 @@
 "?Json_valueToString_int64@ns_Json_valueToString_int@@YAX_K000I@Z":"0x1414a2560",
 "?Json_valueToString_uint64@@YAXPEAUObject1414a2440@@_KPEAX2I@Z":"0x1414a2660",
 "?Json_valueToString_uint64@ns_Json_valueToString_uint@@YAXPEAUObject1414a2440@1@_KPEAX2I@Z":"0x1414a2660",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z":"0x14148ffb0",
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@AEBV12@_K1@Z":"0x140262680",
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z":"0x1402627d0",
@@ -88151,6 +88154,9 @@
 ],
 "symbols":{
 "??_C@_0EP@BNJJBJIL@in?5Json?3?3Value?3?3duplicateStringV@":"0x142db8d10",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z":"0x1402627d0",
 "?throwRuntimeError@Json@@YAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z":"0x1414a0ca0",
 "__imp_malloc":"0x142c17b00",
@@ -88284,6 +88290,9 @@
 ],
 "symbols":{
 "??_C@_0BA@JFNIOLAK@string?5too?5long?$AA@":"0x142c67120",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAX_K0@Z":"0x140261de0",
 "?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA_N_K_N@Z":"0x1402621d0",
 "__imp_?_Xlength_error@std@@YAXPEBD@Z":"0x142c17850"
@@ -88585,6 +88594,9 @@
 ],
 "symbols":{
 "??_C@_0BD@LAMGIMLG@Line?5?$CFd?0?5Column?5?$CFd?$AA@":"0x142db8b68",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z":"0x1402627d0",
 "__imp_sprintf_s":"0x142c17af0",
 "__security_check_cookie":"0x1429377c0",

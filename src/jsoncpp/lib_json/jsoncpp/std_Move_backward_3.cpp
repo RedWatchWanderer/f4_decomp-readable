@@ -1,5 +1,7 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include <deque>
 #include <string>
+#include "GameOperatorNew.h"
 
 namespace Json {
     typedef const char* Location;

@@ -1,12 +1,11 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "MemoryManager.h"
 #include <string>
 #include <vector>
 
-inline void operator delete(void *memory) throw() {
-    MemoryManager::Instance().Deallocate(memory, false);
-}
 
 #include <cstdio>
+#include "GameOperatorNew.h"
 class FutBinaryFileC {
   public:
     explicit FutBinaryFileC(const std::string &fileId);

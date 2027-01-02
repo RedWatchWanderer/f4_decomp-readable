@@ -54,6 +54,7 @@
 #include "layout/BSUserContent_ReleaseNote.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "GameOperatorNew.h"
 
 namespace ModManager { struct DownloadImageRequest; }
 

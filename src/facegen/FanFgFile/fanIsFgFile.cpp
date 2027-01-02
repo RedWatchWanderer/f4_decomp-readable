@@ -1,15 +1,11 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-void operator delete(void* apMemory);
 
-// The game replaces the global operator delete with the memory manager's.
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 #include <string>
+#include "GameOperatorNew.h"
 
 // FaceGen binary file reader (only what this function needs).
 class FutBinaryFileC {

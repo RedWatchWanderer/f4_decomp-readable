@@ -41,6 +41,7 @@
 #include "enums/BSPlatform.h"
 #include "enums/bnet_Language.h"
 #include "BSFixedString.h"
+#include "GameOperatorNew.h"
 
 // @f4 0x1425c3fb0  bsplatform/BSCreationClubManager.cpp:69
 namespace ns_BSPlatform_BSCreationClubManager_dtor {

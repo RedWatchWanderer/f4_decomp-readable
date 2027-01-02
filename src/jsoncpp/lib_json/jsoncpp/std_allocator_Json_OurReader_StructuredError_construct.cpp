@@ -101,6 +101,7 @@ class ValueConstIterator;
 } // namespace Json
 #endif // JSON_FORWARDS_H_INCLUDED
 #endif // if !defined(JSON_IS_AMALGAMATION)
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include <string>
 #include <vector>
 #include <exception>
@@ -822,6 +823,7 @@ JSON_API std::ostream& operator<<(std::ostream&, const Value& root);
 #include <sstream>
 #include <memory>
 #include <set>
+#include "GameOperatorNew.h"
 namespace Json {
 class OurFeatures {
 public:

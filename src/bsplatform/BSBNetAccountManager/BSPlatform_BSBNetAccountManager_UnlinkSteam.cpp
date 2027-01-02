@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <functional>
 #include "MemoryManager.h"
+#include "GameOperatorNew.h"
 
 // src: PC_PDB_2019 0x1425b4490
 
@@ -39,13 +40,6 @@ unsigned long long BSPlatform_BSBNetAccountManager_UnlinkSteamAsync(BSPlatform::
 	std::function<void(BSPlatform::BNetResult, unsigned long long)> aCallback);
 BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_FlushRequest(BSPlatform::BSBethesdaPlatform* apThis, unsigned long long auiRequestId);
 
-inline void* operator new(size_t auiSize)
-{
-	void* pMemory = MemoryManager::Instance().Allocate(auiSize, 0, false);
-	if (!pMemory)
-		std::_Xbad_alloc();
-	return pMemory;
-}
 
 BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::UnlinkSteam(char const* apPassword)
 {

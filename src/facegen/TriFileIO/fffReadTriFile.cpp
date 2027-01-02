@@ -1,10 +1,12 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "shared/bs_containers.h"
 #include "shared/bs_scrap_array.h"
 #include "shared/fut_binary_file.h"
 #include "BSFixedString.h"
 
 #include <string.h>
+#include "GameOperatorNew.h"
 
 // The engine's name for memset.
 inline void* ourMemset(void* apDest, int aiValue, size_t aCount)

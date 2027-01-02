@@ -2,17 +2,13 @@
 #include "f4_common.h"
 #include <functional>
 #include "MemoryManager.h"
+#include "GameOperatorNew.h"
 
 // src: PC_PDB_2019 0x1425b31a0
 // BSPlatform::BSBNetAccountManager::LoginPS4 (BSPlatform/BSBNetAccountManager.cpp): drops the current user, starts
 // the PS4 login with a callback that stores its result, flushes the request and returns that result
 // (6 when the platform is not ready).
 
-// The game's global operator new (src: PC_PDB_2019, MemoryManager.h)
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 namespace bnet
 {

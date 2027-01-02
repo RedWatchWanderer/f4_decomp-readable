@@ -3,13 +3,10 @@
 #include "MemoryManager.h"
 #define _VARIADIC_MAX 10
 
-__forceinline void* __cdecl operator new(size_t sz) {
-    return MemoryManager::Instance().Allocate(sz, 0, false);
-}
-void __cdecl operator delete(void* p) throw();
 
 #include <functional>
 #include "f4_common.h"
+#include "GameOperatorNew.h"
 
 namespace BSPlatform {
 

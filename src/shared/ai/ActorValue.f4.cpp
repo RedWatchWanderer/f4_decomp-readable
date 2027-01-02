@@ -29,6 +29,7 @@
 #include "types/TESDescription.h"
 #include "types/DestructibleObjectData.h"
 #include "enums/BSContainer.h"
+#include "GameOperatorNew.h"
 
 // @f4 0x14069b100  shared/ai/ActorValue.cpp:412
 namespace ns_ActorValue_dtor {

@@ -1,19 +1,13 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string>
 #include <vector>
 #include "BSFixedString.h"
+#include "GameOperatorNew.h"
 
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 namespace BSResource {
 class Stream {

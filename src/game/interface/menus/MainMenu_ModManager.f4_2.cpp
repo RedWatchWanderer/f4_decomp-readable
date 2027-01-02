@@ -17,6 +17,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "enums/BSPlatform.h"
 #include "BSFixedString.h"
+#include "GameOperatorNew.h"
 
 // @f4 0x140b65b70  game/interface/menus/MainMenu_ModManager.cpp:1337
 namespace ns_ModManager_PopulateModData {

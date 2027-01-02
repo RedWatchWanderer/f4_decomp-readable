@@ -50431,6 +50431,7 @@
 "symbols":{
 "??A?$map@PEBDNU?$less@PEBD@std@@V?$allocator@U?$pair@QEBDN@std@@@2@@std@@QEAAAEANAEBQEBD@Z":"0x14025aa20",
 "??A?$map@PEBDU?$pair@JN@std@@U?$less@PEBD@2@V?$allocator@U?$pair@QEBDU?$pair@JN@std@@@std@@@2@@std@@QEAAAEAU?$pair@JN@1@AEBQEBD@Z":"0x14025aad0",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?NVFlex_critSec@@3U_RTL_CRITICAL_SECTION@@A":"0x1458e1298",
@@ -50589,7 +50590,10 @@
 ],
 "symbols":{
 "??$_Insert_at@AEAU?$pair@QEBDN@std@@PEAU?$_Tree_node@U?$pair@QEBDN@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@PEBDNU?$less@PEBD@std@@V?$allocator@U?$pair@QEBDN@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEBDN@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@QEBDN@std@@PEAX@1@AEAU?$pair@QEBDN@1@1@Z":"0x140258880",
-"??$_Insert_nohint@AEAU?$pair@QEBDN@std@@PEAU?$_Tree_node@U?$pair@QEBDN@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@PEBDNU?$less@PEBD@std@@V?$allocator@U?$pair@QEBDN@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEBDN@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@QEBDN@1@PEAU?$_Tree_node@U?$pair@QEBDN@std@@PEAX@1@@Z":"0x1402592c0"
+"??$_Insert_nohint@AEAU?$pair@QEBDN@std@@PEAU?$_Tree_node@U?$pair@QEBDN@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@PEBDNU?$less@PEBD@std@@V?$allocator@U?$pair@QEBDN@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEBDN@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@QEBDN@1@PEAU?$_Tree_node@U?$pair@QEBDN@std@@PEAX@1@@Z":"0x1402592c0",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450"
 }
 },
 {
@@ -50611,7 +50615,10 @@
 ],
 "symbols":{
 "??$_Insert_at@AEAU?$pair@QEBDU?$pair@JN@std@@@std@@PEAU?$_Tree_node@U?$pair@QEBDU?$pair@JN@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@PEBDU?$pair@JN@std@@U?$less@PEBD@2@V?$allocator@U?$pair@QEBDU?$pair@JN@std@@@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEBDU?$pair@JN@std@@@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@QEBDU?$pair@JN@std@@@std@@PEAX@1@AEAU?$pair@QEBDU?$pair@JN@std@@@1@1@Z":"0x140258b50",
-"??$_Insert_nohint@AEAU?$pair@QEBDU?$pair@JN@std@@@std@@PEAU?$_Tree_node@U?$pair@QEBDU?$pair@JN@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@PEBDU?$pair@JN@std@@U?$less@PEBD@2@V?$allocator@U?$pair@QEBDU?$pair@JN@std@@@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEBDU?$pair@JN@std@@@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@QEBDU?$pair@JN@std@@@1@PEAU?$_Tree_node@U?$pair@QEBDU?$pair@JN@std@@@std@@PEAX@1@@Z":"0x140259430"
+"??$_Insert_nohint@AEAU?$pair@QEBDU?$pair@JN@std@@@std@@PEAU?$_Tree_node@U?$pair@QEBDU?$pair@JN@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@PEBDU?$pair@JN@std@@U?$less@PEBD@2@V?$allocator@U?$pair@QEBDU?$pair@JN@std@@@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEBDU?$pair@JN@std@@@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@QEBDU?$pair@JN@std@@@1@PEAU?$_Tree_node@U?$pair@QEBDU?$pair@JN@std@@@std@@PEAX@1@@Z":"0x140259430",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450"
 }
 },
 {
@@ -52239,6 +52246,7 @@
 ],
 "symbols":{
 "??_C@_0BA@JFNIOLAK@string?5too?5long?$AA@":"0x142c67120",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
@@ -52268,10 +52276,14 @@
 ],
 "symbols":{
 "??$use_facet@V?$codecvt@DDH@std@@@std@@YAAEBV?$codecvt@DDH@0@AEBVlocale@0@@Z":"0x140260720",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "__imp_?_Fiopen@std@@YAPEAU_iobuf@@PEBDHH@Z":"0x142c176c0",
 "__imp_?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAXXZ":"0x142c17648",
 "__imp_?always_noconv@codecvt_base@std@@QEBA_NXZ":"0x142c17888",
 "__imp_?getloc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEBA?AVlocale@2@XZ":"0x142c175f0",
+"__imp_abort":"0x142c17a00",
 "std_basic_filebuf_char_std_char_traits_char_Init_Stinit":"0x1458e1150"
 }
 },
@@ -52352,6 +52364,7 @@
 ],
 "symbols":{
 "??_C@_0BA@JFNIOLAK@string?5too?5long?$AA@":"0x142c67120",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAX_K0@Z":"0x140261de0",
@@ -52411,6 +52424,9 @@
 "symbols":{
 "??_C@_0BA@JFNIOLAK@string?5too?5long?$AA@":"0x142c67120",
 "??_C@_0BI@CFPLBAOH@invalid?5string?5position?$AA@":"0x142c67130",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAX_K0@Z":"0x140261de0",
 "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@_K0@Z":"0x140262be0",
 "__imp_?_Xlength_error@std@@YAXPEBD@Z":"0x142c17850",
@@ -52437,6 +52453,9 @@
 ],
 "symbols":{
 "??_C@_0BA@JFNIOLAK@string?5too?5long?$AA@":"0x142c67120",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAX_K0@Z":"0x140261de0",
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@AEBV12@_K1@Z":"0x140262680",
 "__imp_?_Xlength_error@std@@YAXPEBD@Z":"0x142c17850",
@@ -52512,6 +52531,9 @@
 "symbols":{
 "??_C@_0BG@PADBLCHM@iostream?5stream?5error?$AA@":"0x142c67108",
 "??_C@_0O@BFJCFAAK@unknown?5error?$AA@":"0x142c670b0",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z":"0x1402627d0",
 "__imp_?_Syserror_map@std@@YAPEBDH@Z":"0x142c178b0"
 }

@@ -182,6 +182,7 @@ class ValueConstIterator;
 
 #endif // JSON_FORWARDS_H_INCLUDED
 #endif // if !defined(JSON_IS_AMALGAMATION)
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include <string>
 #include <vector>
 #include <exception>
@@ -1826,6 +1827,7 @@ JSON_API std::ostream& operator<<(std::ostream&, const Value& root);
 #include <algorithm> // min()
 #include <iomanip>
 #include <float.h>
+#include "GameOperatorNew.h"
 
 // src: PC_PDB_2019 0x141491e20
 template void std::allocator<Json::PathArgument>::construct(Json::PathArgument*, const Json::PathArgument&);

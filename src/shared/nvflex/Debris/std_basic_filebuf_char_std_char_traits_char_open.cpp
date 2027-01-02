@@ -1,7 +1,9 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 
 #include <stdio.h>
 #include <sstream>
+#include "GameOperatorNew.h"
 
 namespace std
 {

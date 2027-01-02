@@ -107884,8 +107884,17 @@
 "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA":"0x1438cc980",
 "?close@BSResourceFaceGenBinaryFile@@UEAAXXZ":"0x14066a360",
 "?fanReadFgFile@@YA_NAEAVFutBinaryFileC@@AEAUFanFgFileDataS@@@Z":"0x14292f560",
+"?openForAppend@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z":"0x14292e880",
+"?openForOverwrite@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z":"0x14292e470",
 "?openForRead@BSResourceFaceGenBinaryFile@@QEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@@Z":"0x140669e00",
+"?openForRead@BSResourceFaceGenBinaryFile@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z":"0x14066a1a0",
+"?openForUpdate@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z":"0x14292e590",
+"?read@BSResourceFaceGenBinaryFile@@UEAA_NPEAXII@Z":"0x14066a250",
+"?readHeader@BSResourceFaceGenBinaryFile@@UEAA_NPEAXII@Z":"0x14066a2a0",
+"?seek@BSResourceFaceGenBinaryFile@@UEAA_NJ@Z":"0x14066a330",
 "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA":"0x1438cce00",
+"?write@FutBinaryFileC@@UEAA_NPEBXII@Z":"0x14292eb90",
+"?writeHeader@FutBinaryFileC@@UEAA_NPEBXII@Z":"0x14292ea50",
 "_tls_index":"0x1467347b4"
 }
 },
@@ -107941,6 +107950,7 @@
 "symbols":{
 "??4?$BSTSmartPointer@VCoordData@FG@BSFaceGenDB@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAVCoordData@FG@BSFaceGenDB@@@Z":"0x140670c90",
 "??_C@_08CFMHLNPF@FRFG0001?$AA@":"0x142cea648",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?BSFaceGenDB_CreateData_BSFaceGenDB_FG_CoordData@@YAPEAVCoordData@FG@BSFaceGenDB@@AEAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@PEBDAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z":"0x14066dc80",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",

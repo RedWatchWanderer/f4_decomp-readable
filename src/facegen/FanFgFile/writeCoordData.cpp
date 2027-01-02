@@ -1,7 +1,9 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <vector>
 #include "MemoryManager.h"
 #include "types/FutBinaryFileC.h"
+#include "GameOperatorNew.h"
 
 
 // src: PDB 1.10.155

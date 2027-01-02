@@ -1,17 +1,14 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <windows.h>
 #include <map>
 #include <list>
 #include <utility>
 #include "MemoryManager.h"
+#include "GameOperatorNew.h"
 
 extern "C" __declspec(dllimport) int __stdcall nvtxRangePop();
 
-// The game routes the global delete to its own heap.
-inline void __cdecl operator delete(void* pMemory)
-{
-    MemoryManager::Instance().Deallocate(pMemory, false);
-}
 
 namespace NVFlex
 {

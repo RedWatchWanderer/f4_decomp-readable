@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <string.h>
+#include "GameOperatorNew.h"
 
 // The fixed categories call the one-argument allocator before construction.
 extern void *AllocateDefaultAlignedBytes(size_t aSize);

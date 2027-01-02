@@ -1,7 +1,9 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <string>
 #include <new>
 #include <xmemory>
+#include "GameOperatorNew.h"
 
 namespace Json
 {

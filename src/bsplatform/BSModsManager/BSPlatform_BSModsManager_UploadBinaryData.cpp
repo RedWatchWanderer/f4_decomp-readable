@@ -11,15 +11,12 @@ extern "C" {
     extern const char str_empty[];
 }
 
-__forceinline void* __cdecl operator new(size_t sz) {
-    return MemoryManager::Instance().Allocate(sz, 0, false);
-}
-void __cdecl operator delete(void* p) throw();
 
 #include <memory>
 #include <functional>
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "GameOperatorNew.h"
 
 
 

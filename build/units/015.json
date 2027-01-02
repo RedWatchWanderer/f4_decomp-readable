@@ -139275,6 +139275,7 @@
 "?BSTArrayBase_dtor@ns_ActorValue_dtor@@YAXPEAX@Z":"0x141b10fc0",
 "?BSTArrayHeapAllocator_dtor@ns_ActorValue_dtor@@YAXPEAX@Z":"0x141b11250",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?IFormFactory_RegisterFormFactory@ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_ctor@@YAXEPEAVLocalIFormFactory@1@@Z":"0x140151bd0",
 "?IFormFactory_UnregisterFormFactory@ns_atexit_sActorValueFormFactory@@YAXE@Z":"0x140151c30",
 "?IFormFactory_dtor@FormFactoryBase@@QEAAXXZ":"0x140151af0",
@@ -139318,7 +139319,10 @@
 }
 ],
 "symbols":{
-"??_7?$_Func_impl@U?$_Callable_fun@Q6AXPEAVActor@@AEBVActorValueInfo@@MM0@Z$0A@@std@@V?$allocator@V?$_Func_class@XPEAVActor@@AEBVActorValueInfo@@MMPEAV1@U_Nil@std@@U34@@std@@@2@XPEAVActor@@AEBVActorValueInfo@@MMPEAV4@U_Nil@2@U62@@std@@6B@":"0x142cedc98"
+"??_7?$_Func_impl@U?$_Callable_fun@Q6AXPEAVActor@@AEBVActorValueInfo@@MM0@Z$0A@@std@@V?$allocator@V?$_Func_class@XPEAVActor@@AEBVActorValueInfo@@MMPEAV1@U_Nil@std@@U34@@std@@@2@XPEAVActor@@AEBVActorValueInfo@@MMPEAV4@U_Nil@2@U62@@std@@6B@":"0x142cedc98",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450"
 }
 },
 {

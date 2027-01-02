@@ -1,7 +1,9 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <string>
 #include <new>
 #include "MemoryManager.h"
+#include "GameOperatorNew.h"
 
 template<class T> class FR2MatrixVTC { unsigned char matrixStorage[32]; };
 class FutBinaryFileC {
@@ -17,11 +19,6 @@ extern bool writeCoordData(FutBinaryFileC& file, unsigned int egmKey, unsigned i
                           const FR2MatrixVTC<float>& m00, const FR2MatrixVTC<float>& m01,
                           const FR2MatrixVTC<float>& m10, const FR2MatrixVTC<float>& m11);
 
-// Game's global operator delete override: routes through MemoryManager.
-__forceinline void operator delete(void* p) throw()
-{
-    MemoryManager::Instance().Deallocate(p, false);
-}
 
 // src: PC_PDB_2019 0x1429305e0
 bool fanWriteFgFile(const std::string& fname, unsigned int egmKey, unsigned int egtKey,

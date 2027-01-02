@@ -73316,6 +73316,7 @@
 "??_C@_0P@CFCBOPAN@User?5Cancelled?$AA@":"0x143038618",
 "??_M@YAXPEAX_KHP6AX0@Z@Z":"0x1429372a8",
 "?AcceptLegalDocumentAsync@BSBNetAccountManager@BSPlatform@ns_BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync@@QEAA_KHV?$function@$$A6AXW4BNetResult@BSPlatform@ns_BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync@@_K@Z@std@@@Z":"0x1425b5f80",
+"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?BSPlatform_BSBNetAccountManager_GetLegalDocumentsListAsync@ns_BSPlatform_BSBethesdaPlatform_GetLegalDocumentsListAsync@@YA_KPEAX_NV?$function@$$A6AXW4BNetResult@ns_BSPlatform_BSBethesdaPlatform_GetLegalDocumentsListAsync@@_K@Z@std@@@Z":"0x1425b57b0",
 "?BSPlatform_BSBNetAccountManager_GetUnacceptedLegalDocumentsListAsync@ns_BSPlatform_BSBethesdaPlatform_GetUnacceptedLegalDocumentsListAsync@@YA_KPEAXV?$function@$$A6AXW4BNetResult@ns_BSPlatform_BSBethesdaPlatform_GetUnacceptedLegalDocumentsListAsync@@_K@Z@std@@@Z":"0x1425b5bc0",
 "?BSPlatform_BSBNetAccountManager_IsLoggedIn@@YA_NPEAUUpdateHandler@@_N@Z":"0x1425b28d0",
@@ -79596,6 +79597,7 @@
 "?AcceptLegalDocumentAsync@BSBNetAccountManager@BSPlatform@@QEAA_KHV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x1425b5f80",
 "?AcceptLegalDocumentSyncCallback@BSBNetAccountManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEAW432@@Z":"0x1425b7500",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -79627,6 +79629,7 @@
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?CreateQuickAccountAsync@BSBNetAccountManager@BSPlatform@@QEAA_KAEBVBSBNetAccountInfo@2@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x1425b3760",
 "?CreateQuickAccountSyncCallback@BSBNetAccountManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEAW432@@Z":"0x1425b7460",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
@@ -79657,6 +79660,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSEntitlement@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@ZXV12@W432@_KAEBV4@PEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSTArray@VBSEntitlement@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSEntitlement@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSEntitlement@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x143046108",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?GetEntitlementsListAsync@BSBNetAccountManager@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSEntitlement@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z":"0x1425b62a0",
 "?GetEntitlementsListSyncCallback@BSBNetAccountManager@BSPlatform@@AEAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSEntitlement@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@Z":"0x1425b7510",
@@ -79718,6 +79722,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@ZXV12@W432@_KAEBV4@PEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x1430460c8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?GetLegalDocumentsListAsync@BSBNetAccountManager@BSPlatform@@QEAA_K_NV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z":"0x1425b57b0",
 "?GetLegalDocumentsListSyncCallback@BSBNetAccountManager@BSPlatform@@AEAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@Z":"0x1425b74d0",
@@ -79750,6 +79755,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@ZXV12@W432@_KAEBV4@PEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x1430460c8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?GetLegalDocumentsListSyncCallback@BSBNetAccountManager@BSPlatform@@AEAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@Z":"0x1425b74d0",
 "?GetUnacceptedLegalDocumentsListAsync@BSBNetAccountManager@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSLegalDocument@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z":"0x1425b5bc0",
@@ -79781,6 +79787,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsAccountLinkableAsync@BSBNetAccountManager@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x1425b3c70",
@@ -79841,6 +79848,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -79902,6 +79910,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?LoginAsync@BSBNetAccountManager@BSPlatform@@QEAA_KPEBD0V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x1425b2ac0",
@@ -79932,6 +79941,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?LoginPS4Async@BSBNetAccountManager@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x1425b3290",
@@ -79962,6 +79972,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?LoginSteamAsync@BSBNetAccountManager@BSPlatform@@QEAA_KPEAE_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x1425b2e70",
@@ -79992,6 +80003,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?LoginSyncCallback@BSBNetAccountManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEAW432@@Z":"0x1425b7450",
@@ -80050,6 +80062,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?RequestCodeAsync@BSBNetAccountManager@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x1425b5190",
@@ -80080,6 +80093,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -80114,6 +80128,7 @@
 "?BSPlatform_BSBNetAccountManager_IsLoggedIn@@YA_NPEBVBSBNetAccountManager@BSPlatform@@_N@Z":"0x1425b28d0",
 "?BSPlatform_BSBNetAccountManager_UnlinkSteamAsync@@YA_KPEAVBSBNetAccountManager@BSPlatform@@PEBDV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x1425b4570",
 "?BSPlatform_BSBethesdaPlatform_FlushRequest@@YA?AW4BNetResult@BSPlatform@@PEAVBSBethesdaPlatform@2@_K@Z":"0x142577120",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?UnlinkSyncCallback@BSBNetAccountManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEAW432@@Z":"0x1425b7490",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
@@ -80142,6 +80157,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -80173,6 +80189,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
@@ -80203,6 +80220,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSBNetAccountManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSBNetAccountManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x143046048",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -89227,6 +89245,7 @@
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?ConstructItems@?$BSTArray@VBSCreation@BSPlatform@@VBSTArrayHeapAllocator@@@@AEAAXIIAEBVBSCreation@BSPlatform@@@Z":"0x140b57ec0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?GetCreationsListFromVccsEntitlementsAsync@BSCreationClubManager@BSPlatform@@AEAA_KAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSCreation@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z":"0x1425c6a00",
 "?GetVccsCatalogItemEntitlementListAsync@BSCreationClubManager@BSPlatform@@AEAA_KPEBDV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@@@Z@std@@@Z":"0x1425c7040",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
@@ -106071,6 +106090,7 @@
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?CreateUGCAsync@BSModsManager@BSPlatform@@QEAA_KAEBVBSUserContent@2@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KPEBD@Z@std@@@Z":"0x14257ce00",
 "?CreateUGCSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEBDPEAW432@PEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z":"0x142584800",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -106174,6 +106194,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?DeleteUGCAsync@BSModsManager@BSPlatform@@QEAA_KPEBDV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x14257e380",
 "?DeleteUGCSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEAW432@@Z":"0x142584870",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
@@ -106205,6 +106226,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEBDPEAW432@@ZXV12@W432@_KPEBDPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@U_Nil@2@U92@U92@U92@U92@U92@U92@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KPEBDU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KPEBDU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303bab8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?DownloadBinaryDataAsync@BSModsManager@BSPlatform@@QEAA_KPEBDHH0_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_KPEBD@Z@std@@@Z":"0x14257eb20",
 "?DownloadBinaryDataSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEBDPEAW432@@Z":"0x142584890",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
@@ -106278,6 +106300,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?DownloadImageAsync@BSModsManager@BSPlatform@@QEAA_KPEBDPEAE_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x14257efb0",
 "?DownloadImageSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEAW432@@Z":"0x1425848b0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
@@ -106309,6 +106332,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlagContentAsync@BSModsManager@BSPlatform@@QEAA_KPEBDW4AbuseType@BSUserContent@2@0V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x142580360",
 "?FlagContentSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEAW432@@Z":"0x142584910",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
@@ -106340,6 +106364,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?FollowAsync@BSModsManager@BSPlatform@@QEAA_KPEBDV?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z":"0x14257f980",
 "?FollowSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KPEAW432@@Z":"0x1425848e0",
@@ -106373,6 +106398,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@ZXV12@W432@_KAEBV4@PEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x14303baf8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?GetAuthoredContentListAsync@BSModsManager@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z":"0x142580720",
 "?GetAuthoredContentListSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@Z":"0x142584920",
@@ -106471,6 +106497,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@ZXV12@W432@_KAEBV4@PEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x14303baf8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?GetFeaturedContentListAsync@BSModsManager@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z":"0x142581720",
 "?GetFeaturedContentListSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@Z":"0x1425849b0",
@@ -106504,6 +106531,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@ZXV12@W432@_KAEBV4@PEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x14303baf8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?GetFollowedContentListAsync@BSModsManager@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z":"0x1425811a0",
 "?GetFollowedContentListSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@Z":"0x142584980",
@@ -106537,6 +106565,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@ZXV12@W432@_KAEBV4@PEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x14303baf8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?GetSubscribedContentListAsync@BSModsManager@BSPlatform@@QEAA_KV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z":"0x142580c20",
 "?GetSubscribedContentListSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@Z":"0x142584950",
@@ -106569,6 +106598,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBVBSUserContent@2@PEAW432@PEAV42@@ZXV12@W432@_KAEBV42@PEAW432@PEAV42@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAVBSUserContent@4@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBVBSUserContent@2@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBVBSUserContent@5@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x14303ba78",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Clear@BSUserContent@BSPlatform@@QEAAXXZ":"0x14256e320",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?GetUGCAsync@BSModsManager@BSPlatform@@QEAA_KPEBDV?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBVBSUserContent@2@@Z@std@@@Z":"0x14257e010",
 "?GetUGCSyncCallback@BSModsManager@BSPlatform@@AEAAXW4BNetResult@2@_KAEBVBSUserContent@2@PEAW432@PEAV42@@Z":"0x142584840",
@@ -106632,6 +106662,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -106665,6 +106696,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@ZXV12@W432@_KAEBV4@PEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x14303baf8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -106768,6 +106800,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -106799,6 +106832,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -106830,6 +106864,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -106861,6 +106896,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -106953,6 +106989,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEAW432@@ZXV12@W432@_KPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@PEAW4BNetResult@4@U_Nil@2@U82@U82@U82@U82@U82@U82@U82@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303ba38",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FlushRequest@BSBethesdaPlatform@BSPlatform@@AEAA?AW4BNetResult@2@_K@Z":"0x142577120",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?IsLoggedIn@BSBNetAccountManager@BSPlatform@@QEBA_N_N@Z":"0x1425b28d0",
@@ -107139,6 +107176,7 @@
 "symbols":{
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEBDPEAW432@@ZXV12@W432@_KPEBDPEAW432@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@@std@@QEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@U_Nil@2@U92@U92@U92@U92@U92@U92@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KPEBDU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KPEBDU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303bab8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA":"0x1438cc980",
@@ -223084,6 +223122,7 @@
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@PEAW432@PEAV4@@ZXV12@W432@_KAEBV4@PEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@PEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@std@@U45@U45@U45@U45@U45@U45@U45@U45@@std@@@2@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@U_Nil@2@U72@U72@U72@U72@U72@U72@U72@U72@@std@@6B@":"0x14303baf8",
 "??_7?$_Func_impl@U?$_Callable_obj@V?$_Bind@$00XU?$_Pmf_wrap@P8BSModsManager@BSPlatform@@EAAXW4BNetResult@2@_KPEBDPEAW432@PEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@ZXV12@W432@_KPEBDPEAW432@PEAV4@U_Nil@std@@U56@U56@U56@U56@U56@U56@@std@@PEAVBSModsManager@BSPlatform@@AEAV?$_Ph@$00@2@AEAV?$_Ph@$01@2@AEAV?$_Ph@$02@2@PEAW4BNetResult@4@PEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@U_Nil@2@@std@@$0A@@std@@V?$allocator@V?$_Func_class@XW4BNetResult@BSPlatform@@_KPEBDU_Nil@std@@U34@U34@U34@U34@U34@U34@U34@U34@@std@@@2@XW4BNetResult@BSPlatform@@_KPEBDU_Nil@2@U62@U62@U62@U62@U62@U62@U62@U62@@std@@6B@":"0x14303b9f8",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA":"0x1438cc980",
 "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA":"0x1438cce00",

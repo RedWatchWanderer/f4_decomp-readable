@@ -1,7 +1,9 @@
 // Functions of jsoncpp/lib_json/jsoncpp in the original source (src: PDB 1.10.155).
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <string>
 #include <vector>
+#include "GameOperatorNew.h"
 
 // @f4 0x1414a2410  jsoncpp/src/lib_json/jsoncpp.cpp:4034
 void Json_valueToString_int64(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);

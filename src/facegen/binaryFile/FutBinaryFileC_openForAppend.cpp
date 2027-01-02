@@ -1,14 +1,11 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <stdio.h>
 #include <string>
 #include <vector>
 #include "MemoryManager.h"
+#include "GameOperatorNew.h"
 
-inline void __cdecl operator delete(void* pointer) throw()
-{
-    if (pointer)
-        MemoryManager::Instance().Deallocate(pointer, false);
-}
 
 enum FutErrorCodeE
 {

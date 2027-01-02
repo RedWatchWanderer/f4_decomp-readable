@@ -4,10 +4,9 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// The game's operator new, which the standard allocator uses here.
-inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
 #include <functional>
+#include "GameOperatorNew.h"
 
 // BSPlatform/BSCreationClubManager.cpp
 // src: PC_PDB_2019
