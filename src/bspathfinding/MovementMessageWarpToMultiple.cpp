@@ -553,13 +553,13 @@ public:
 
 struct ElementArray50
 {
-	void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear(bool a_freeMemory);
+	void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear(bool abFreeMemory);
 
 	BSTArrayHeapAllocator allocator;  // 00
 	BSTArrayBase base;                // 10
 };
 
-void ElementArray50::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear(bool a_freeMemory)
+void ElementArray50::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
 {
 	ArrayElement50* element = static_cast<ArrayElement50*>(allocator.data);
 	if (!element)
@@ -569,7 +569,7 @@ void ElementArray50::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocato
 		element->~ArrayElement50();
 		++element;
 	}
-	if (a_freeMemory)
+	if (abFreeMemory)
 		allocator.Deallocate();
 	base.size = 0;
 }

@@ -749,9 +749,9 @@ inline Holder* GetHolder()
 }
 
 // Passes the item on to the shared holder's registry.
-void BSTGlobalEvent_Notify_InventoryUpdateEvent(void* item)
+void BSTGlobalEvent_Notify_InventoryUpdateEvent(void* arEvent)
 {
-    GetHolder()->registry.BSTEventSource_InventoryUpdateEvent_Notify(item);
+    GetHolder()->registry.BSTEventSource_InventoryUpdateEvent_Notify(arEvent);
 }
 
 // @f4 0x1412bb4e0  game/interface/UIMessageData.h:229
@@ -1037,7 +1037,7 @@ namespace ns_TESFormUIData_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void UIMessage_dtor(void* object);
 
-// src: RTTI (IUIMessageData, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (TESFormUIData, vtable slot 0 is its scalar deleting destructor)
 class IUIMessageData
 {
 public:
@@ -1214,12 +1214,12 @@ void init_bhkConvert_vHk2BSScaleSC_UIMessageData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_UIMessageData
 
 // @f4 0x142bf67c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

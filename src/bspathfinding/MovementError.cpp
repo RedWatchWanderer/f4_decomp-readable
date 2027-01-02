@@ -560,12 +560,12 @@ struct Item34Array {
 };
 
 // Appends a copy of item and returns its index.  src: reasoned (BSTArray push_back for 0x34-byte items)
-uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(Item34Array* array, const Item34& item)
+uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(Item34Array* array, const Item34& amValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, sizeof(Item34));
     Item34* ploc = static_cast<Item34*>(array->allocator.data) + index;
-    new (ploc) Item34(item);
+    new (ploc) Item34(amValue);
     return index;
 }
 
@@ -574,13 +574,13 @@ uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(Item34Array* arra
 extern void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructItems_MovementErrorFrame(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
+uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x34);
     if (iindex != UINT32_MAX) {
-        BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructItems_MovementErrorFrame(fields, iindex, 1, value);
+        BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructItems_MovementErrorFrame(fields, iindex, 1, aValue);
     }
     return iindex;
 }
@@ -680,17 +680,17 @@ struct BSTArray_MovementErrorFrame {
     uint32_t iAllocSize;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRead* self, BSTArray_MovementErrorFrame* arRetVal)
+extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRead* arStream, BSTArray_MovementErrorFrame* arRetVal)
 {
     uint32_t isize;
-    void** vtbl = *reinterpret_cast<void***>(self);
+    void** vtbl = *reinterpret_cast<void***>(arStream);
     typedef void (*GetCountFn)(BSPathingStreamRead*, uint32_t*);
     GetCountFn fn = reinterpret_cast<GetCountFn>(vtbl[4]);
-    fn(self, &isize);
+    fn(arStream, &isize);
     BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i) {
         uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + static_cast<uint64_t>(i) * 0x34;
-        MovementErrorFrame_Read(item, self);
+        MovementErrorFrame_Read(item, arStream);
     }
     return true;
 }

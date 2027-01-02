@@ -226,9 +226,9 @@ void ImageSpaceEffectPipboyScreen::ReturnTextures()
 
 // @f4 0x1428964c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

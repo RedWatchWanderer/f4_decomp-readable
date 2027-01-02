@@ -239,17 +239,17 @@ public:
 
 // src: PC_PDB_2019 0x1419a9280
 void hkaSkeletonMapperUtils::computeChainLengthAndPosition(const hkaSkeleton* skeleton,
-                                                          const hkQsTransformf* localPose, short startBone,
-                                                          short endBone, float& chainLength,
-                                                          hkVector4f& chainPosition)
+                                                          const hkQsTransformf* pose, short start,
+                                                          short end, float& lengthOut,
+                                                          hkVector4f& posOut)
 {
     hkSimdFloat32 length;
     length.setZero();
-    chainPosition.setZero();
-    for (short bone = endBone; bone > startBone; bone = skeleton->m_parentIndices[bone]) {
-        const hkQsTransformf& local = localPose[bone];
+    posOut.setZero();
+    for (short bone = end; bone > start; bone = skeleton->m_parentIndices[bone]) {
+        const hkQsTransformf& local = pose[bone];
         const hkVector4f& imaginary = local.getRotation().getImag();
-        const hkVector4f position = chainPosition;
+        const hkVector4f position = posOut;
         const hkSimdFloat32 real = imaginary.getComponent<3>();
         const hkSimdFloat32 dot = imaginary.dot<3>(position);
         hkVector4f cross;
@@ -260,11 +260,11 @@ void hkaSkeletonMapperUtils::computeChainLengthAndPosition(const hkaSkeleton* sk
         rotated.setMul(imaginary, dot);
         rotated.add(parallel);
         rotated.addMul(cross, real);
-        chainPosition.setAdd(rotated, rotated);
-        chainPosition.add(local.getTranslation());
+        posOut.setAdd(rotated, rotated);
+        posOut.add(local.getTranslation());
         length.add(local.getTranslation().length<3>());
     }
-    chainLength = length.getReal();
+    lengthOut = length.getReal();
 }
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
@@ -374,7 +374,7 @@ public:
 
 private:
     static void computeMappingTransform(hkaSkeletonMapperData::MappingType type, const hkQsTransformf* poseA, hkInt16 boneA, const hkQsTransformf* poseB, hkInt16 boneB, hkQsTransformf& aFromBOut, float positionTolerance, float rotationTolerance);
-    static bool checkRotation(const Params& params, const hkaSkeleton* skeletonA, const hkaSkeleton* skeletonB, hkInt16 boneA, hkInt16 boneB, const hkQsTransformf& aFromB, const hkQsTransformf& bFromA);
+    static bool checkRotation(const Params& params, const hkaSkeleton* skeletonA, const hkaSkeleton* skeletonB, hkInt16 boneA, hkInt16 boneB, const hkQsTransformf& aToBTransform, const hkQsTransformf& bToATransform);
     static void addUserMappings(const Params& params, const hkaSkeleton* skeletonA, const hkaSkeleton* skeletonB, const hkQsTransformf* poseA, const hkQsTransformf* poseB, const hkArray<UserMapping>& userMappingsAtoB, hkaSkeletonMapperData& aToB, hkArray<hkInt16>& map_BtoA);
 };
 
@@ -658,36 +658,36 @@ extern void hkErrStream_ctor(uint64_t, uint64_t, uint64_t);
 extern void hkErrStream_dtor(uint64_t);
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 
-void invalidBoneMapWarning(int argument1,UserMapping* argument2)
+void invalidBoneMapWarning(int result,UserMapping* mapping)
 {
   uint64_t value1;
   uint8_t buffer228 [32];
   uint8_t buffer208 [512];
 
-  if (argument1 == 1) {
+  if (result == 1) {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Couldn\'t find bones for mapping ("));
-    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneIn));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(mapping->m_boneIn));
     value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(" - "));
-    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneOut));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(mapping->m_boneOut));
     hkOstream_operator_shl_char_2(value1, (uint64_t)(")"));
     value1 = 0x8f;
   }
-  else if (argument1 == 2) {
+  else if (result == 2) {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Couldn\'t find partitions corresponding to the bones for mapping ("));
-    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneIn));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(mapping->m_boneIn));
     value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(" - "));
-    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneOut));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(mapping->m_boneOut));
     hkOstream_operator_shl_char_2(value1, (uint64_t)(")"));
     value1 = 0x93;
   }
   else {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("The bone mapping ("));
-    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneIn));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(mapping->m_boneIn));
     value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(" - "));
-    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(argument2->m_boneOut));
+    value1 = hkOstream_operator_shl_char_2(value1, (uint64_t)(mapping->m_boneOut));
     hkOstream_operator_shl_char_2(value1, (uint64_t)(") is incorrect as the partitions to which they belong conflicts with the partition map"));
     value1 = 0x97;
   }
@@ -697,16 +697,16 @@ void invalidBoneMapWarning(int argument1,UserMapping* argument2)
 }   // namespace ns_invalidBoneMapWarning
 
 // @f4 0x1419a9ae0  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:156
-void getBoneRange(int argument1,layout::hkaSkeleton* argument2,int argument3,int *argument4,int *argument5)
+void getBoneRange(int partitionIndex,layout::hkaSkeleton* skeleton,int mappingType,int *startBoneIndex,int *numBones)
 {
-  if ((argument3 == 0) || (argument2->m_partitions.m_size == 0)) {
-    *argument4 = 0;
-    *argument5 = argument2->m_bones.m_size;
+  if ((mappingType == 0) || (skeleton->m_partitions.m_size == 0)) {
+    *startBoneIndex = 0;
+    *numBones = skeleton->m_bones.m_size;
     return;
   }
-  int value1 = (int)*(short *)(reinterpret_cast<int64_t>(argument2->m_partitions.m_data) + 8 + (int64_t)argument1 * 0x10);
-  *argument4 = value1;
-  *argument5 = *(short *)(reinterpret_cast<int64_t>(argument2->m_partitions.m_data) + 10 + (int64_t)argument1 * 0x10) + value1;
+  int value1 = (int)*(short *)(reinterpret_cast<int64_t>(skeleton->m_partitions.m_data) + 8 + (int64_t)partitionIndex * 0x10);
+  *startBoneIndex = value1;
+  *numBones = *(short *)(reinterpret_cast<int64_t>(skeleton->m_partitions.m_data) + 10 + (int64_t)partitionIndex * 0x10) + value1;
 }
 
 // @f4 0x1419a9b30  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:171
@@ -1241,7 +1241,7 @@ template hkArray<ns_hkArray_operator_assign_UserMapping::UserMapping,hkContainer
 
 // @f4 0x1419aa8d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_Match_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419aa8d0
 // src: reasoned name
 
 class hkMemoryAllocator {

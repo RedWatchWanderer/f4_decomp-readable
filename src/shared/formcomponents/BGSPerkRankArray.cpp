@@ -252,10 +252,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSPerkRankArray_lambda_a4023ab0_operator_call(const uint32_t& key, void* const& item)
+bool BGSPerkRankArray_lambda_a4023ab0_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -301,7 +301,7 @@ struct Elem1_8
 	unsigned int u0;
 };
 
-unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis, unsigned int auiArg1)
+unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis, unsigned int aP0)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -311,7 +311,7 @@ unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis,
 	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = auiArg1;
+	v1->u0 = aP0;
 	}
 	}
 	return iindex;
@@ -326,12 +326,12 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSPerk_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t apPerkRankData)
 {
-    if (arg2 == 0) {
+    if (apPerkRankData == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apPerkRankData);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     uint32_t outputValue1 = value1;
     if (value1 == 0) {
@@ -340,11 +340,11 @@ uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     if (value2 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = TESForm_GetFile(value2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+    const uint64_t callResult1 = TESForm_GetFile(value2, (static_cast<uint32_t>(apPerkRankData) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
     const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPerk_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg2) = callResult4;
+    *reinterpret_cast<uint64_t*>(apPerkRankData) = callResult4;
     return BSContainer::Continue;
 }
 

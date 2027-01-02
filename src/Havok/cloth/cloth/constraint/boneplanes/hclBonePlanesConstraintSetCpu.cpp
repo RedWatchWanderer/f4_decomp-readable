@@ -168,13 +168,13 @@ void Obj::hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTr
 void hclBonePlanesConstraintSet_applyBonePlanes(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_amount);
 void hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_amount);
 
-void hclBonePlanesConstraintSet_apply(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_amount, bool a_alternate)
+void hclBonePlanesConstraintSet_apply(void* a_arg1, void* simClothInstance, void* clothInstance, void* index, float constraintStiffness, bool preserveVelocity)
 {
-	if (a_amount > 0.0f) {
-		if (a_alternate)
-			hclBonePlanesConstraintSet_applyBonePlanes(a_arg1, a_arg2, a_arg3, a_arg4, a_amount);
+	if (constraintStiffness > 0.0f) {
+		if (preserveVelocity)
+			hclBonePlanesConstraintSet_applyBonePlanes(a_arg1, simClothInstance, clothInstance, index, constraintStiffness);
 		else
-			hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(a_arg1, a_arg2, a_arg3, a_arg4, a_amount);
+			hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(a_arg1, simClothInstance, clothInstance, index, constraintStiffness);
 	}
 }
 

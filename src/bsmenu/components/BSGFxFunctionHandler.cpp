@@ -249,14 +249,14 @@ struct Owner {
     char unknown000[0x58];
     Part* pOwner;
 
-    void BSGFxFunctionHandler_Call(Scaleform::GFx::FunctionHandler::Params* arg);
+    void BSGFxFunctionHandler_Call(Scaleform::GFx::FunctionHandler::Params* params);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BSGFxFunctionHandler_Call(Scaleform::GFx::FunctionHandler::Params* arg)
+void Owner::BSGFxFunctionHandler_Call(Scaleform::GFx::FunctionHandler::Params* params)
 {
     if (pOwner)
-        pOwner->CallFlashFunction(arg);
+        pOwner->CallFlashFunction(params);
 }
 
 // @f4 0x1420f0490  bsmenu/components/BSGFxFunctionHandler.cpp:80

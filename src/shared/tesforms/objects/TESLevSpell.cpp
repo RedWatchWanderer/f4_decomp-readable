@@ -480,30 +480,30 @@ bool TESLevSpell::IsSpecialCategory(unsigned int aucType)
 void TESForm_SaveGame(void*, void*);
 void TESLeveledList_SaveGame(void*, void*);
 
-void TESLevSpell_SaveGame(void* apArg1, void* apArg2)
+void TESLevSpell_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
-    TESForm_SaveGame(apArg1, apArg2);
-    TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apArg2);
+    TESForm_SaveGame(apArg1, apSaveGameBuffer);
+    TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apSaveGameBuffer);
 }
 
 // @f4 0x14031ed80  shared/tesforms/objects/TESLevSpell.cpp:315
 void TESForm_LoadGame(void*, void*);
 void TESLeveledList_LoadGame(void*, void*);
 
-void TESLevSpell_LoadGame(void* apArg1, void* apArg2)
+void TESLevSpell_LoadGame(void* apArg1, void* apLoadGameBuffer)
 {
-    TESForm_LoadGame(apArg1, apArg2);
-    TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apArg2);
+    TESForm_LoadGame(apArg1, apLoadGameBuffer);
+    TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apLoadGameBuffer);
 }
 
 // @f4 0x14031edc0  shared/tesforms/objects/TESLevSpell.cpp:323
 void TESForm_Revert(void*, void*);
 void TESLeveledList_Revert(void*, void*);
 
-void TESLevSpell_Revert(void* apArg1, void* apArg2)
+void TESLevSpell_Revert(void* apArg1, void* apLoadGameBuffer)
 {
-    TESForm_Revert(apArg1, apArg2);
-    TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apArg2);
+    TESForm_Revert(apArg1, apLoadGameBuffer);
+    TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apLoadGameBuffer);
 }
 
 // @f4 0x14031ee00  shared/tesforms/objects/TESLevSpell.cpp:97
@@ -1260,12 +1260,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESLevSpell()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLevSpell
 
 // @f4 0x142b64250
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

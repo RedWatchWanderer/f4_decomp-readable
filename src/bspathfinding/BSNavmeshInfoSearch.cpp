@@ -1795,7 +1795,7 @@ namespace ns_BSPrecomputedNavmeshInfoSearch_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void AStarSearch_dtor(void* object);
 
-// src: RTTI (BSNavmeshInfoSearch, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BSPrecomputedNavmeshInfoSearch, vtable slot 0 is its scalar deleting destructor)
 class BSNavmeshInfoSearch
 {
 public:
@@ -1937,15 +1937,15 @@ AStarNode<const BSNavmeshInfo*, DoorPtr>* AStarSearch<const BSNavmeshInfo*, Door
 void AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(void* object, void* first, void* second, float start, float value);
 
 // Calls AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2 with a start of 0 and the value it is given, the other arguments unchanged.
-void AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(void* object, void* first, void* second, float value)
+void AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(void* object, void* aiKey, void* aNodeData, float afHeuristic)
 {
-    AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(object, first, second, 0.0f, value);
+    AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(object, aiKey, aNodeData, 0.0f, afHeuristic);
 }
 
 // @f4 0x1424fde80  bspathfinding/astarsearch.h:323
 namespace ns_AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2 {
-// addr: 0x14077ee30
-// src: PC_PDB_2019 0x14077ee30
+// addr: 0x1424fde80
+// src: PC_PDB_2019 0x1424fde80
 // src: reasoned layout
 // AStarSearch<ParentSpaceNode,TeleportLink,1>::AddStartNode
 
@@ -2196,8 +2196,8 @@ Result* AStarSearch::AStarSearch_BuildNodePath_BSNavmeshInfo()
 
 // @f4 0x1424fe0d0  bspathfinding/astarsearch.h:502
 namespace ns_AStarSearch_BuildPathStart_BSNavmeshInfo {
-// addr: 0x1407881e0
-// src: public PC_PDB_2019 0x1407881e0
+// addr: 0x1424fe0d0
+// src: public PC_PDB_2019 0x1424fe0d0
 // AStarSearch<BSFastNavmeshTriLocation,void *,3>::BuildPathStart
 
 struct AStarNode {
@@ -2417,7 +2417,7 @@ struct StackEntry {
 
 struct EntryStack {
     void BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(bool flag);
-    void BSTObjectArena_ClearFront_BSNavmeshInfo(bool flag);
+    void BSTObjectArena_ClearFront_BSNavmeshInfo(bool abFreeMemory);
 
     StackEntry* pHead;
     uint8_t unk08[0x20];
@@ -2426,7 +2426,7 @@ struct EntryStack {
 };
 
 // Pops the top entry.
-void EntryStack::BSTObjectArena_ClearFront_BSNavmeshInfo(bool flag) {
+void EntryStack::BSTObjectArena_ClearFront_BSNavmeshInfo(bool abFreeMemory) {
     NiRefObject* object = pCurrHeadPos->object;
     if (object) {
         if (_InterlockedDecrement(&object->refCount) == 0) {
@@ -2435,7 +2435,7 @@ void EntryStack::BSTObjectArena_ClearFront_BSNavmeshInfo(bool flag) {
     }
     ++pCurrHeadPos;
     if (pCurrHeadPos >= pHead + 0x200) {
-        BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(flag);
+        BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(abFreeMemory);
     }
     --Size;
 }

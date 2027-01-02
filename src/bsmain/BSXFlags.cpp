@@ -241,7 +241,7 @@ namespace ns_BSXFlags_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void NiExtraData_dtor(void* object);
 
-// src: RTTI (NiIntegerExtraData, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BSXFlags, vtable slot 0 is its scalar deleting destructor)
 class NiIntegerExtraData
 {
 public:

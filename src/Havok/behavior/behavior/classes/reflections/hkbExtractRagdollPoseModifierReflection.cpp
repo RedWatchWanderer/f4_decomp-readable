@@ -11,10 +11,10 @@
 
 void hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbExtractRagdollPoseModifier(void* apThis)
+void finishLoadedObjecthkbExtractRagdollPoseModifier(void* p)
 {
-	if (apThis)
-		hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de3540  Havok/behavior/behavior/classes/reflections/hkbExtractRagdollPoseModifierReflection.cpp:154

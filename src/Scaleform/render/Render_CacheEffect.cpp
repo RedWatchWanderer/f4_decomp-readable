@@ -1746,8 +1746,6 @@ struct HMatrix
     void* pHandle;
 };
 
-struct SortKeyInterface;
-
 struct Object7
 {
     uint8_t pad0[0x8];
@@ -2543,25 +2541,25 @@ struct BracketedList
     void* context;
     LinkNode back;
 
-    void Scaleform_Render_UserDataEffect_ChainNext(LinkList* list);
+    void Scaleform_Render_UserDataEffect_ChainNext(LinkList* chain);
 };
 
 // Puts this object's front node before the list's head and its back node after the list's tail.
-void BracketedList::Scaleform_Render_UserDataEffect_ChainNext(LinkList* list)
+void BracketedList::Scaleform_Render_UserDataEffect_ChainNext(LinkList* chain)
 {
     LinkNode* last = &back;
     LinkNode* first = &front;
-    first->next = list->head;
+    first->next = chain->head;
     first->data = 0;
     first->state = 0;
-    list->tail->next = last;
+    chain->tail->next = last;
     last->data = 0;
     last->state = 0;
-    uint32_t total = (list->count & 0x7FFFFFFF) + 2;
+    uint32_t total = (chain->count & 0x7FFFFFFF) + 2;
     count = total;
-    list->head = first;
-    list->tail = last;
-    list->count = total;
+    chain->head = first;
+    chain->tail = last;
+    chain->count = total;
 }
 
 // @f4 0x14244f8f0  Scaleform/render/Render_CacheEffect.cpp:546
@@ -3106,7 +3104,7 @@ int Scaleform_Render_ViewMatrix3DEffect_GetType()
 }
 
 // @f4 0x14244fb60  Scaleform/render/Render_MatrixPool.h:382
-// addr: 0x14214d4b0
+// addr: 0x14244fb60
 // src: reasoned
 
 struct DataA
@@ -3142,7 +3140,7 @@ void* Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserDataFloat(Holder** holder)
 // src: reasoned
 struct Triple
 {
-    void Scaleform_Render_BundleEntryRange_Init(void* a, void* b, uint32_t c);
+    void Scaleform_Render_BundleEntryRange_Init(void* first, void* last, uint32_t length);
 
     void*    pFirst;  // 0x00
     void*    pLast; // 0x08
@@ -3150,11 +3148,11 @@ struct Triple
 };
 
 // Sets all three fields.
-void Triple::Scaleform_Render_BundleEntryRange_Init(void* a, void* b, uint32_t c)
+void Triple::Scaleform_Render_BundleEntryRange_Init(void* first, void* last, uint32_t length)
 {
-    pFirst = a;
-    pLast = b;
-    Length = c;
+    pFirst = first;
+    pLast = last;
+    Length = length;
 }
 
 // @f4 0x14244fbb0  Scaleform/render/Render_StateBag.h:256
@@ -3192,9 +3190,9 @@ void BundleEntry::SetNextPattern(uint64_t nextPattern)
 void Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(void* a, void* b, uint64_t bytes);
 
 // Reasoned: Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData for a count of 32-bit items.
-void Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserDataFloat(void* a, void* b, uint64_t count)
+void Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserDataFloat(void* a, void* data, uint64_t count)
 {
-    Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(a, b, count * 4);
+    Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(a, data, count * 4);
 }
 
 // @f4 0x142450310  Scaleform/render/Render_CacheEffect.cpp:313
@@ -3579,11 +3577,11 @@ public:
 };
 
 // Visits the chain from its far end back to node.
-void Scaleform_Render_CacheEffectChain_updateBundleChain(void* visitor, ChainNode* node, void* first, void* second) {
-    if (node->pNext) {
-        Scaleform_Render_CacheEffectChain_updateBundleChain(visitor, node->pNext, first, second);
+void Scaleform_Render_CacheEffectChain_updateBundleChain(void* visitor, ChainNode* effect, void* chain, void* maskChain) {
+    if (effect->pNext) {
+        Scaleform_Render_CacheEffectChain_updateBundleChain(visitor, effect->pNext, chain, maskChain);
     }
-    node->ChainNext(first, second);
+    effect->ChainNext(chain, maskChain);
 }
 
 // @f4 0x142b37fa0  Scaleform/kernel/sf_array.h:61

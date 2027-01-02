@@ -517,7 +517,6 @@ template<class T0> class hknpGrid
 public:
     hkArray<T0,hkContainerHeapAllocator> m_entries;   // 0x0
 };
-class hknpSpaceSplitter;
 
 // src: reconstructed from the PDB line map of hknpSoftContactModifier.cpp (no SDK body for hknp in the 2014 tree)
 void hknpSoftContactModifier::manifoldProcessCallback(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, const hknpCdBody& cdBodyA, const hknpCdBody& cdBodyB, hknpManifold* __restrict manifold)

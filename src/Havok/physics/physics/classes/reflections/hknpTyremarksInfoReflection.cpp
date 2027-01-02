@@ -355,14 +355,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpTyremarksInfo_operator_delete(GameObject* object, uint64_t index)
+void hknpTyremarksInfo_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141e074a0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:58
@@ -413,7 +413,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141e07600  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpTyremarksWheel_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141e07600
 // src: reasoned name
 
 class hkMemoryAllocator {

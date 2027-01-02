@@ -454,14 +454,14 @@ bool NativeFunction2::BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned
 }
 
 // @f4 0x1413f3e40  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESLevSpell_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESLevSpell_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESLevSpell_IsValid()
 {
     return vtable != 0;
 }

@@ -37,9 +37,9 @@ struct BGSSoundCategory : SourceOwnerBase, EventSource {
 };
 
 // Opens a scope on owner's event source and fires it with no arguments.
-void GameScript_mem_SoundCategory_Pause(void* apVM, void* auiStackID, BGSSoundCategory* owner) {
+void GameScript_mem_SoundCategory_Pause(void* apVM, void* auiStackID, BGSSoundCategory* apSelf) {
     BSSoundCategoryHandle catHandle;
-    BSSoundCategoryHandle_ctor(&catHandle, owner);
+    BSSoundCategoryHandle_ctor(&catHandle, apSelf);
     BSSoundCategoryHandle_Pause(&catHandle, 0, 0);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_Pause
@@ -62,11 +62,11 @@ struct Wrapper {
 //
 // The unused first two parameters are what put the live argument in r8; the
 // 8-byte local is then allocated in r8's home slot (`lea rcx,[rsp+0x40]`).
-void GameScript_mem_SoundCategory_UnPause(void* apVM, void* auiStackID, void* pArgument)
+void GameScript_mem_SoundCategory_UnPause(void* apVM, void* auiStackID, void* apSelf)
 {
     Wrapper kWrapper;
 
-    BSSoundCategoryHandle_ctor(&kWrapper, pArgument ? (void*)((char*)pArgument + 0x30) : NULL);
+    BSSoundCategoryHandle_ctor(&kWrapper, apSelf ? (void*)((char*)apSelf + 0x30) : NULL);
     BSSoundCategoryHandle_Unpause(&kWrapper, NULL, NULL);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_UnPause
@@ -87,11 +87,11 @@ struct Wrapper {
 
 // Builds the wrapper from the third argument and finishes it.
 // src: reasoned name (sibling of 0x1413b7910; differs only in the finisher)
-void GameScript_mem_SoundCategory_Mute(void* apVM, void* auiStackID, void* pArgument)
+void GameScript_mem_SoundCategory_Mute(void* apVM, void* auiStackID, void* apSelf)
 {
     Wrapper kWrapper;
 
-    BSSoundCategoryHandle_ctor(&kWrapper, pArgument ? (void*)((char*)pArgument + 0x30) : NULL);
+    BSSoundCategoryHandle_ctor(&kWrapper, apSelf ? (void*)((char*)apSelf + 0x30) : NULL);
     BSSoundCategoryHandle_Mute(&kWrapper, NULL, NULL);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_Mute
@@ -133,19 +133,19 @@ struct Object
 void BSSoundCategoryHandle_ctor(void*, void*, Object*);
 void BSSoundCategoryHandle_SetVolume(void*, float);
 
-void GameScript_mem_SoundCategory_SetVolume(void* apVM, void* auiStackID, Object* apArg3, float arg1)
+void GameScript_mem_SoundCategory_SetVolume(void* apVM, void* auiStackID, Object* apSelf, float arg1)
 {
     __int64 tmp;
     void* value;
-    if (apArg3 != 0)
+    if (apSelf != 0)
     {
-        value = &apArg3->m30;
+        value = &apSelf->m30;
     }
     else
     {
         value = 0;
     }
-    BSSoundCategoryHandle_ctor(&tmp, value, apArg3);
+    BSSoundCategoryHandle_ctor(&tmp, value, apSelf);
     BSSoundCategoryHandle_SetVolume(&tmp, arg1);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_SetVolume
@@ -172,10 +172,10 @@ struct TargetHandle {
 
 // Wraps the holder's target in a handle (none for a null holder) and passes the value to it.
 // src: reasoned (FUN_ placeholder until the owning class is known)
-void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, BGSSoundCategory* holder, float arg1)
+void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, BGSSoundCategory* apSelf, float arg1)
 {
     TargetHandle handle;
-    handle.BSSoundCategoryHandle_ctor(holder ? &holder->target : 0);
+    handle.BSSoundCategoryHandle_ctor(apSelf ? &apSelf->target : 0);
     handle.BSSoundCategoryHandle_SetFrequency(arg1);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_SetFrequency
@@ -183,9 +183,9 @@ void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, BGS
 // @f4 0x1413b7a50  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:108
 // src: STRING "SoundCategory" (the script object type name it passes); reasoned name. It forwards the type id 0x86 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSSoundCategoryTypeToScript(void** owner)
+void GameScript_BindBGSSoundCategoryTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x86, "SoundCategory");
 }
 
@@ -505,14 +505,14 @@ bool BSScript_NativeFunction1_BGSSoundCategory_void_float_HasStub(BSScript_Nativ
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundCategory_void_float_HasStub
 
 // @f4 0x1413b8310  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSSoundCategory_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSSoundCategory_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSSoundCategory_IsValid()
 {
     return vtable != 0;
 }

@@ -72,10 +72,10 @@ void* getVtablehknpScaledConvexShape()
 
 void hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpScaledConvexShapeBase(void* apThis)
+void finishLoadedObjecthknpScaledConvexShapeBase(void* p)
 {
-	if (apThis)
-		hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141defca0  Havok/physics/physics/classes/reflections/hknpScaledConvexShapeReflection.cpp:145

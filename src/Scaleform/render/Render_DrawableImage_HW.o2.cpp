@@ -70,10 +70,10 @@ struct RenderImageRef
 
 bool Scaleform_Render_DrawableImage_createTextureFromManager(TextureImage* destination, RenderImage* source, TextureManager* manager);
 
-void Scaleform_Render_DICommand_CreateTexture_ExecuteHW(Scaleform::Render::DICommand_CreateTexture* destination, RenderImageRef* source)
+void Scaleform_Render_DICommand_CreateTexture_ExecuteHW(Scaleform::Render::DICommand_CreateTexture* destination, RenderImageRef* context)
 {
-    TextureManager* manager = source->pHAL->dispatch->GetTextureManager(source->pHAL);
-    Scaleform_Render_DrawableImage_createTextureFromManager(destination->pImage, source->pHAL, manager);
+    TextureManager* manager = context->pHAL->dispatch->GetTextureManager(context->pHAL);
+    Scaleform_Render_DrawableImage_createTextureFromManager(destination->pImage, context->pHAL, manager);
 }
 
 // @f4 0x1423fa350  Scaleform/render/Render_DrawableImage_HW.cpp:109
@@ -320,17 +320,17 @@ struct HAL {
 }
 }
 
-extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* self, Cls_arg2* context, void** out, void* r9)
+extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* self, Cls_arg2* context, void** tex, void* texgen)
 {
     void* r = reinterpret_cast<Scaleform::Render::DrawableImage*>(self->pSource)->GetRenderTarget();
     void* res1 = reinterpret_cast<Scaleform::Render::RenderTarget*>(r)->GetTexture();
-    *out = res1;
+    *tex = res1;
 
     void* r2 = reinterpret_cast<Scaleform::Render::DrawableImage*>(self->pImageCompare1)->GetRenderTarget();
     void* res2 = reinterpret_cast<Scaleform::Render::RenderTarget*>(r2)->GetTexture();
-    out[1] = res2;
+    tex[1] = res2;
 
-    return reinterpret_cast<Scaleform::Render::HAL*>(context->pHAL)->DrawableCompare(out, r9);
+    return reinterpret_cast<Scaleform::Render::HAL*>(context->pHAL)->DrawableCompare(tex, texgen);
 }
 
 // @f4 0x1423fb300  Scaleform/render/Render_DrawableImage_HW.cpp:366
@@ -354,20 +354,20 @@ struct Src
 
 struct F2 { float x, y; };
 
-void Scaleform_Render_DICommand_ApplyFilter_ExecuteHWGetImages(Src* src, uint64_t* tags, float* out)
+void Scaleform_Render_DICommand_ApplyFilter_ExecuteHWGetImages(Src* src, uint64_t* images, float* readOffsets)
 {
-    tags[0] = src->pImage;
+    images[0] = src->pImage;
     F2 f1;
     f1.x = (float)src->DestPoint_x;
     f1.y = (float)src->DestPoint_y;
-    out[0] = f1.x;
-    out[1] = f1.y;
-    tags[1] = src->pSource;
+    readOffsets[0] = f1.x;
+    readOffsets[1] = f1.y;
+    images[1] = src->pSource;
     F2 f0;
     f0.x = (float)src->SourceRect_x1;
     f0.y = (float)src->SourceRect_y1;
-    out[2] = f0.x;
-    out[3] = f0.y;
+    readOffsets[2] = f0.x;
+    readOffsets[3] = f0.y;
 }
 
 // @f4 0x1423fb360  Scaleform/render/Render_DrawableImage_HW.cpp:274

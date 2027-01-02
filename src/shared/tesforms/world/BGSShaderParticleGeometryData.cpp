@@ -1218,15 +1218,15 @@ struct BGSShaderParticleGeometryData_QDataF_Entry
 // Reasoned: the value of entry i.
 struct BGSShaderParticleGeometryData_QDataF_Table
 {
-    float BGSShaderParticleGeometryData_QDataF(uint32_t index) const;
+    float BGSShaderParticleGeometryData_QDataF(uint32_t aeID) const;
 
     uint8_t              unk00[0x20];
     BGSShaderParticleGeometryData_QDataF_Entry* Data_pBuffer; // 0x20
 };
 
-float BGSShaderParticleGeometryData_QDataF_Table::BGSShaderParticleGeometryData_QDataF(uint32_t index) const
+float BGSShaderParticleGeometryData_QDataF_Table::BGSShaderParticleGeometryData_QDataF(uint32_t aeID) const
 {
-    return Data_pBuffer[index].value;
+    return Data_pBuffer[aeID].value;
 }
 
 // @f4 0x140390970  shared/tesforms/world/BGSShaderParticleGeometryData.h:82
@@ -1354,15 +1354,15 @@ struct BGSShaderParticleGeometryData_SetData_float_Entry
 // Reasoned: sets the value of entry i.
 struct BGSShaderParticleGeometryData_SetData_float_Table
 {
-    void BGSShaderParticleGeometryData_SetData_float(uint32_t index, float value);
+    void BGSShaderParticleGeometryData_SetData_float(uint32_t aeID, float afVal);
 
     uint8_t              unk00[0x20];
     BGSShaderParticleGeometryData_SetData_float_Entry* Data_pBuffer; // 0x20
 };
 
-void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometryData_SetData_float(uint32_t index, float value)
+void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometryData_SetData_float(uint32_t aeID, float afVal)
 {
-    Data_pBuffer[index].value = value;
+    Data_pBuffer[aeID].value = afVal;
 }
 
 // @f4 0x140390a80  bsshader/shaders/BSEffectShaderProperty.h:284

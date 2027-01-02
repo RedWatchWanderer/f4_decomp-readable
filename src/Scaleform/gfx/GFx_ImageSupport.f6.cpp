@@ -58,8 +58,8 @@ namespace Scaleform
         public:
             typedef void (*ConvertFunc)(uint8_t* pd, const uint8_t* ps, uint64_t size, Palette* pal, void* arg);
 
-            ImageScanlineBufferImpl(ImageFormat sourceFormat, unsigned width, ImageFormat destFormat,
-                                    uint8_t* buffer, uint64_t bufferSize);
+            ImageScanlineBufferImpl(ImageFormat readFormat, unsigned width, ImageFormat convertSourceFormat,
+                                    uint8_t* tempBuffer, uint64_t tempBufferSize);
             ~ImageScanlineBufferImpl();
 
             uint8_t* GetReadBuffer() const { return pReadBuffer; }

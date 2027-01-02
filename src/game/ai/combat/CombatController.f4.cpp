@@ -125,7 +125,7 @@ inline void GameDelete(T* object) {
 
 class CombatGroup {
 public:
-    void DecrementAttackerCount(Actor* attacker);
+    void DecrementAttackerCount(Actor* apTarget);
     void RemoveMember(Actor* member);
 };
 class CombatState { public: ~CombatState(); };
@@ -5329,16 +5329,16 @@ public:
     char pad00[0x20];
     AvoidNodeMap kAvoidNodes; // +0x20
     BSSpinLock Lock;                   // +0x48
-    template <class F> BSContainer::ForEachResult ForEachAvoidNode(F& aFunctor);
+    template <class F> BSContainer::ForEachResult ForEachAvoidNode(F& arFunctor);
 };
 
-template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& aFunctor)
+template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode(F& arFunctor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     if (kAvoidNodes.size())
     {
         BSAutoLock<BSSpinLock> theLock(Lock);
-        MapVisitor<F> kVisitor = { &eresult, &aFunctor };
+        MapVisitor<F> kVisitor = { &eresult, &arFunctor };
         kAvoidNodes.BSTScatterTableBase_ForEachImpl_lambda_882714d8(kVisitor);
     }
     return eresult;

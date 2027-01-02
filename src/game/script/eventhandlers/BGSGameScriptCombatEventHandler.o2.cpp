@@ -88,13 +88,13 @@ template unsigned int BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<G
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy {
 extern char BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy() const
 {
     return &BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 }
@@ -104,13 +104,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ob
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_HitFilterSet {
 extern char BSTScatterTableKernel_deadbeef_HitFilterSet;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_HitFilterSet() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_HitFilterSet() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_HitFilterSet() const
 {
     return &BSTScatterTableKernel_deadbeef_HitFilterSet;
 }
@@ -120,13 +120,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Hi
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet {
 extern char BSTScatterTableKernel_deadbeef_MagicEffectApplyFilterSet;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet() const
 {
     return &BSTScatterTableKernel_deadbeef_MagicEffectApplyFilterSet;
 }
@@ -479,7 +479,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_RadiationDamageRegistrationList(Ra
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_RadiationDamageRegistrationList
 
 // @f4 0x141303fe0  bscore/BSTArray.inl:1040
-void BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -487,13 +487,13 @@ void BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_Remove(void* storage, u
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 40);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 40);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -1339,7 +1339,7 @@ public:
 
 struct RecordArray
 {
-    RecordIterator BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(RecordIterator position);
+    RecordIterator BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(RecordIterator aWhere);
 
     HitFilter* data() { return static_cast<HitFilter*>(allocator.data); }
 
@@ -1347,9 +1347,9 @@ struct RecordArray
     BSTArrayBase base;
 };
 
-RecordIterator RecordArray::BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(RecordIterator position)
+RecordIterator RecordArray::BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(RecordIterator aWhere)
 {
-    uint32_t index = static_cast<uint32_t>(position.pCurrent - data());
+    uint32_t index = static_cast<uint32_t>(aWhere.pCurrent - data());
     uint32_t tail = base.size - index - 1;
     uint32_t moveCount = tail < 1 ? tail : 1;
     base.MoveItems(allocator.data, index, base.size - moveCount, moveCount, sizeof(HitFilter));
@@ -1359,18 +1359,18 @@ RecordIterator RecordArray::BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_
 }
 
 // @f4 0x141304b20  bscore/BSTArray.inl:1146
-void BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
+void BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 40);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x141304b80  bscore/BSTArray.inl:1121
@@ -1421,18 +1421,18 @@ FilterIterator FilterArray::RemoveFast(FilterIterator aWhere)
 }   // namespace ns_BSTArray_RemoveFast_GameScript_MagicEffectApplyFilter_BSTArrayIterator
 
 // @f4 0x141304c10  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_MagicEffectApplyFilter(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_MagicEffectApplyFilter(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 16);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x141304c70  bscore/BSTScatterTable.h:1159
@@ -1787,20 +1787,20 @@ inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatt
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Item, 0);
-    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;
@@ -1835,21 +1835,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_HitFilterSet(ScatterTable
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_5(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_5(ScatterTable* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_HitFilterSet(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_HitFilterSet(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1885,21 +1885,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_6(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_6(ScatterTable* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_MagicEffectApplyFilterSet(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1954,13 +1954,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_HitFilterSet(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_5(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_5(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_HitFilterSet(map);
 }
 
@@ -2072,10 +2072,10 @@ struct ScriptArrayCallbackImpl4 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_6ceeec5bb504410218d413efc75d68ec>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl4* ThreadScrapFunction_6ceeec5b_Copy(const ScriptArrayCallbackImpl4* impl, void* where)
+ScriptArrayCallbackImpl4* ThreadScrapFunction_6ceeec5b_Copy(const ScriptArrayCallbackImpl4* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(where);
+    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }
@@ -2162,10 +2162,10 @@ struct ScriptArrayCallbackImpl3 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_898abd2961a84fe7b4220d0b27c32717>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl3* ThreadScrapFunction_898abd29_Copy(const ScriptArrayCallbackImpl3* impl, void* where)
+ScriptArrayCallbackImpl3* ThreadScrapFunction_898abd29_Copy(const ScriptArrayCallbackImpl3* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(where);
+    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
@@ -2209,10 +2209,10 @@ struct ScriptArrayCallbackImpl4 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_b3fc61b57caa2aa63196986f3e8b20fc>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl4* ThreadScrapFunction_b3fc61b5_Copy(const ScriptArrayCallbackImpl4* impl, void* where)
+ScriptArrayCallbackImpl4* ThreadScrapFunction_b3fc61b5_Copy(const ScriptArrayCallbackImpl4* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(where);
+    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }
@@ -2831,10 +2831,10 @@ struct ScriptArrayCallbackImpl3 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_39ffcfa6da85b565c1035d777af94bf4>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl3* ThreadScrapFunction_39ffcfa6_Move(const ScriptArrayCallbackImpl3* impl, void* where)
+ScriptArrayCallbackImpl3* ThreadScrapFunction_39ffcfa6_Move(const ScriptArrayCallbackImpl3* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(where);
+    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
@@ -2878,10 +2878,10 @@ struct ScriptArrayCallbackImpl4 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_6ceeec5bb504410218d413efc75d68ec>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl4* ThreadScrapFunction_6ceeec5b_Move(const ScriptArrayCallbackImpl4* impl, void* where)
+ScriptArrayCallbackImpl4* ThreadScrapFunction_6ceeec5b_Move(const ScriptArrayCallbackImpl4* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(where);
+    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }
@@ -2968,10 +2968,10 @@ struct ScriptArrayCallbackImpl3 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_898abd2961a84fe7b4220d0b27c32717>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl3* ThreadScrapFunction_898abd29_Move(const ScriptArrayCallbackImpl3* impl, void* where)
+ScriptArrayCallbackImpl3* ThreadScrapFunction_898abd29_Move(const ScriptArrayCallbackImpl3* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(where);
+    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
@@ -3015,10 +3015,10 @@ struct ScriptArrayCallbackImpl4 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_b3fc61b57caa2aa63196986f3e8b20fc>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl4* ThreadScrapFunction_b3fc61b5_Move(const ScriptArrayCallbackImpl4* impl, void* where)
+ScriptArrayCallbackImpl4* ThreadScrapFunction_b3fc61b5_Move(const ScriptArrayCallbackImpl4* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(where);
+    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }
@@ -3173,9 +3173,9 @@ class ScrapAllocator;
 
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_lambda_39ffcfa6(ScrapAllocator*, size_t count, const void*)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_39ffcfa6(ScrapAllocator*, size_t aiCount, const void*)
 {
-    const size_t bytes = count * 40;
+    const size_t bytes = aiCount * 40;
 
     ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, bytes, 8);
@@ -3562,12 +3562,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptCombatEventHandler()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptCombatEventHandler
 
 // @f4 0x142bf7130
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

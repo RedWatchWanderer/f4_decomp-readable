@@ -404,7 +404,7 @@ public:
 class TESObjectCELL {
 public:
     // src: PC_PDB_2019 0x1403e0090
-    void AttachReference3D(TESObjectREFR* apRef, bool abQueueAttach, bool abSkipUpdateTree);
+    void AttachReference3D(TESObjectREFR* apRef, bool abOnTop, bool abQueueAttach);
 };
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
@@ -1492,7 +1492,7 @@ protected:
 class TESBoundObject;
 class ShaderReferenceEffect : public ReferenceEffect {
 public:
-    virtual bool GetStackableMatch(BSTempEffect* effect) const;
+    virtual bool GetStackableMatch(BSTempEffect* apMatch) const;
 
 private:
     typedef BSResource::RHandleType<BSResource::TextureEntry, BSResource::TextureDB> TextureHandle;
@@ -1579,12 +1579,12 @@ struct BSPointerHandleSmartPointer {
 bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& result);
 
 // src: PC_PDB_2019 0x140c81400
-bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect) const
+bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* apMatch) const
 {
-    if (!effect || effect == this || effect->GetType() != kShaderReferenceEffect)
+    if (!apMatch || apMatch == this || apMatch->GetType() != kShaderReferenceEffect)
         return false;
 
-    const ShaderReferenceEffect* other = static_cast<ShaderReferenceEffect*>(effect);
+    const ShaderReferenceEffect* other = static_cast<ShaderReferenceEffect*>(apMatch);
     const TESEffectShader* shader = other->pEffectData;
     const bool hasMembrane = shader && !shader->LacksMembraneShader();
     const bool nonStackable = static_cast<unsigned char>(other->uiFlags >> 6) & 1;

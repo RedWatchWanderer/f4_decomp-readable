@@ -24,11 +24,11 @@ extern "C" void hkStringPtr_ctor(void* self, void* src);
 extern "C" void hkStringPtr_operator_assign(void* self, void* src);
 extern "C" void hkString_memCpy(void* dst, void* src, uint64_t size);
 
-extern "C" void* hknpMaterial_ctor_2(void* self, void* src)
+extern "C" void* hknpMaterial_ctor_2(void* self, void* other)
 {
-    hkStringPtr_ctor(self, src);
-    hkStringPtr_operator_assign(self, src);
-    hkString_memCpy(reinterpret_cast<uint8_t*>(self) + 8, reinterpret_cast<uint8_t*>(src) + 8, 0x48);
+    hkStringPtr_ctor(self, other);
+    hkStringPtr_operator_assign(self, other);
+    hkString_memCpy(reinterpret_cast<uint8_t*>(self) + 8, reinterpret_cast<uint8_t*>(other) + 8, 0x48);
     return self;
 }
 

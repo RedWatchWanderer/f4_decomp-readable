@@ -195,7 +195,7 @@ struct RecordOwner
     uint32_t m_actualChunkSize;
 };
 
-bool TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(RecordOwner* a_owner, SavedRecord* a_out)
+bool TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(RecordOwner* a_owner, SavedRecord* aStruct)
 {
     ScrapBuffer buffer(a_owner->m_actualChunkSize);
     buffer.pLoc = static_cast<const uint8_t*>(buffer.BufferA);
@@ -206,9 +206,9 @@ bool TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(RecordOwner* a_owner, 
         uint32_t second = 0;
         buffer.Read(first);
         buffer.Read(second);
-        buffer.Read(a_out->third);
-        a_out->pZoneOwner = first;
-        a_out->pLocation = second;
+        buffer.Read(aStruct->third);
+        aStruct->pZoneOwner = first;
+        aStruct->pLocation = second;
     }
     return bres;
 }

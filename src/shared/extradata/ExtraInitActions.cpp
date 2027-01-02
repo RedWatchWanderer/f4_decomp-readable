@@ -117,14 +117,14 @@ struct InitActionI
 
 void InitActionI_Append(Object2*, void*, void*);
 
-void InitActionI_Prepend(Object2* apArg1, std_unique_ptr_InitActionI* aAction)
+void InitActionI_Prepend(Object2* arHead, std_unique_ptr_InitActionI* aAction)
 {
-    void* value = apArg1->_Myptr;
-    apArg1->_Myptr = aAction->_Myptr;
+    void* value = arHead->_Myptr;
+    arHead->_Myptr = aAction->_Myptr;
     aAction->_Myptr = 0;
     {
         void* tmp = value;
-        InitActionI_Append(apArg1, &tmp, value);
+        InitActionI_Append(arHead, &tmp, value);
     }
     if (aAction->_Myptr != 0)
     {
@@ -714,14 +714,14 @@ struct DestHolder {
 
 // Moves the source pointer into the destination slot when it is still empty.
 // src: reasoned name
-bool ExtraInitActions_lambda_0d0705f6_operator_call(SourceHolder* pSource, DestHolder* pDest)
+bool ExtraInitActions_lambda_0d0705f6_operator_call(SourceHolder* pSource, DestHolder* arTest)
 {
-    if (pDest->m_sp8._Myptr == NULL)
+    if (arTest->m_sp8._Myptr == NULL)
     {
         std_unique_ptr_InitActionI temp;
         temp._Myptr = pSource->m_pSlot0->_Myptr;
         pSource->m_pSlot0->_Myptr = NULL;
-        pDest->m_sp8 = temp;
+        arTest->m_sp8 = temp;
         return false;
     }
 
@@ -808,10 +808,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ExtraInitActions_lambda_b222343c_operator_call(const uint32_t& key, void* const& item)
+bool ExtraInitActions_lambda_b222343c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -822,10 +822,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ExtraInitActions_lambda_bb11393c_operator_call(const uint32_t& key, void* const& item)
+bool ExtraInitActions_lambda_bb11393c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -836,10 +836,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ExtraInitActions_lambda_d1e6bd98_operator_call(void* context, ManagedObject* const& object)
+bool ExtraInitActions_lambda_d1e6bd98_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
@@ -872,9 +872,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool ExtraInitActions_lambda_17289d9e_operator_call(void* context, void* const& item)
+bool ExtraInitActions_lambda_17289d9e_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1014,18 +1014,18 @@ struct ExtendedMap {
 
 typedef void (*EntryCallback)(MapEntry* entry, void** value);
 
-void BSTScatterTableBase_KillTable_InitActionI(ExtendedMap* map, EntryCallback callback, bool freeBuckets)
+void BSTScatterTableBase_KillTable_InitActionI(ExtendedMap* map, EntryCallback aFunctor, bool abFreeMemory)
 {
     MapEntry* pentry = map->pTable;
     if (pentry != 0) {
         for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
-                callback(pentry, &pentry->Value);
+                aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
             }
             ++pentry;
         }
-        if (freeBuckets) {
+        if (abFreeMemory) {
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -1213,10 +1213,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_InitActionI();
 FactoryCreator* BSTFactoryManager_GetFactory_InitActionI(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_InitActionI(BSTSingletonImplicit_QInstance_InitActionI(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_InitActionI(BSTSingletonImplicit_QInstance_InitActionI(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;

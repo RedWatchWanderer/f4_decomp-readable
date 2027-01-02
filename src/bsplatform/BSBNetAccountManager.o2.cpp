@@ -168,30 +168,30 @@ void std_vector_int_bnet_impl_StdAllocator_int_clear(std_vector_int_bnet__impl_S
 
 // @f4 0x1425c2790  VC/xmemory0:585
 
-void std_allocator_deallocate_lambda_fb41d256(void*, void* block, unsigned __int64)
+void std_allocator_deallocate_lambda_fb41d256(void*, void* _Ptr, unsigned __int64)
 {
-    operator delete(block);
+    operator delete(_Ptr);
 }
 
 // @f4 0x1425c27d0  VC/xmemory0:585
 
-void std_allocator_deallocate_BSEntitlement(void*, void* block, unsigned __int64)
+void std_allocator_deallocate_BSEntitlement(void*, void* _Ptr, unsigned __int64)
 {
-    operator delete(block);
+    operator delete(_Ptr);
 }
 
 // @f4 0x1425c2810  VC/xmemory0:585
 
-void std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument(void*, void* block, unsigned __int64)
+void std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument(void*, void* _Ptr, unsigned __int64)
 {
-    operator delete(block);
+    operator delete(_Ptr);
 }
 
 // @f4 0x1425c2850  VC/xmemory0:585
 
-void std_allocator_deallocate_Bind_BSBNetAccountManager(void*, void* block, unsigned __int64)
+void std_allocator_deallocate_Bind_BSBNetAccountManager(void*, void* _Ptr, unsigned __int64)
 {
-    operator delete(block);
+    operator delete(_Ptr);
 }
 
 // @f4 0x1425c28c0  bscore/BSTArray.inl:297
@@ -394,12 +394,12 @@ struct IndexVector
 
 void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(IndexVector* vector, size_t capacity);
 
-void std_vector_int_bnet_impl_StdAllocator_int_reserve(IndexVector* vector, size_t capacity)
+void std_vector_int_bnet_impl_StdAllocator_int_reserve(IndexVector* vector, size_t _Count)
 {
-    if (static_cast<size_t>(vector->_Myend - vector->_Myfirst) < capacity) {
-        if (capacity > SIZE_MAX / sizeof(*vector->_Myfirst))
+    if (static_cast<size_t>(vector->_Myend - vector->_Myfirst) < _Count) {
+        if (_Count > SIZE_MAX / sizeof(*vector->_Myfirst))
             std::_Xlength_error("vector<T> too long");
-        std_vector_int_bnet_impl_StdAllocator_int_Reallocate(vector, capacity);
+        std_vector_int_bnet_impl_StdAllocator_int_Reallocate(vector, _Count);
     }
 }
 

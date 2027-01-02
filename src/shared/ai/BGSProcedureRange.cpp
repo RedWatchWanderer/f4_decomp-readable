@@ -660,12 +660,12 @@ struct BGSProcessContext {
     A* rExecState;
 };
 
-void BGSProcedureRange_InitExecState(void*, BGSProcessContext* arg2)
+void BGSProcedureRange_InitExecState(void*, BGSProcessContext* arContext)
 {
-    A* rexecState = arg2->rExecState;
+    A* rexecState = arContext->rExecState;
     if (rexecState->field9c != BSUntypedPointerHandle_21_5_hNull)
         return;
-    void** p0 = (void**)arg2->rParams;
+    void** p0 = (void**)arContext->rParams;
     void* ractor = *p0;
     void* tmp;
     void* r = Actor_GetActorHandle(ractor, &tmp);
@@ -1478,7 +1478,7 @@ public:
 
 
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {
-    FindTriangleForLocationTraversableFilter(unsigned char traversal, float minHeight, float maxHeight);
+    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
     bool IsValidTri(const NiPoint3&, const BSNavmesh&, unsigned short, const NiPoint3&);
 
 private:
@@ -2405,9 +2405,9 @@ struct RangeFollowerInfo { char pad[4]; uint32_t iGroup; };
 extern "C" RangeFollowerInfo* BGSRangeFormationsSingleton_QFollowerInfo(void*, int*);
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
-int BGSProcedureRange_lambda_544a6126_operator_call(void* self, layout::BSPointerHandle_Actor* a, layout::BSPointerHandle_Actor* ahActorRight)
+int BGSProcedureRange_lambda_544a6126_operator_call(void* self, layout::BSPointerHandle_Actor* ahActorLeft, layout::BSPointerHandle_Actor* ahActorRight)
 {
-    int v = a->iBits;
+    int v = ahActorLeft->iBits;
     RangeFollowerInfo* pleft = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
     v = ahActorRight->iBits;
     RangeFollowerInfo* pright = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
@@ -2552,9 +2552,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BGSProcedureRange_lambda_7036b973_operator_call(void* context, void* const& item)
+bool BGSProcedureRange_lambda_7036b973_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -3141,9 +3141,9 @@ struct ElementArray {
 };
 
 // Copy-constructs count elements from source starting at index.
-void BSTArray_ConstructItems_BGSProcedureRange(ElementArray* array, uint32_t index, uint32_t count, const BSPathingNode* source) {
-    BSPathingNode* element = &array->pBuffer[index];
-    for (uint32_t i = 0; i < count; ++i) {
+void BSTArray_ConstructItems_BGSProcedureRange(ElementArray* array, uint32_t aiStartIndex, uint32_t aiCount, const BSPathingNode* source) {
+    BSPathingNode* element = &array->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i) {
         BSPathingNode* slot = &element[i];
         if (slot) {
             BSPathingNode_ctor_2(slot, source);
@@ -3407,14 +3407,14 @@ struct SearchValue
     uint32_t value;
 };
 
-bool IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor(SearchArray* array, SearchValue* target,
+bool IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor(SearchArray* arArray, SearchValue* arValue,
     const ArrayEqualFunctor<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
-    uint32_t count = array->count;
+    uint32_t count = arArray->count;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->entries[i] == target->value)
+        if (arArray->entries[i] == arValue->value)
             found = (int)i;
     }
     return found != -1;
@@ -3666,7 +3666,7 @@ struct Actor {
     uint32_t m_uiRefCount;
 };
 
-bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, layout::BSPointerHandle_Actor* out)
+bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, layout::BSPointerHandle_Actor* arhHandle)
 {
     uint32_t x = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(self, &x);
@@ -3680,7 +3680,7 @@ bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* self, 
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, pform);
         result = tmp;
     }
-    out->iBits = result;
+    arhHandle->iBits = result;
     return ok;
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5
@@ -3836,7 +3836,7 @@ bool BSTBTreePolicy_RemoveEntry_Setting(NameTree* tree, BSTBTreePolicy_Node* apN
 
 // @f4 0x14001e1d0  game/savegame/buffers/BGSSaveGameBuffer.h:139
 namespace ns_BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5 {
-// addr: 0x140c5e2b0
+// addr: 0x14001e1d0
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
 
 struct NiRefObject {
@@ -6760,10 +6760,10 @@ struct BlockDeque {
     uint32_t Size;             // 0x38
 
     void BSTObjectArenaScrapAlloc_Deallocate(Block* block) throw();
-    void BSTObjectArena_Clear_BSNavmesh(bool release);
+    void BSTObjectArena_Clear_BSNavmesh(bool abFreeMemory);
 };
 
-void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
+void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~DequeEntry();
         Block* first = pHead;
@@ -6778,7 +6778,7 @@ void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
             } else {
                 pCurrHeadPos = next->cBuffer;
             }
-            if (release) {
+            if (abFreeMemory) {
                 BSTObjectArenaScrapAlloc_Deallocate(first);
             } else {
                 first->pNext = pAvail;
@@ -6799,7 +6799,7 @@ void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
         } else {
             pCurrHeadPos = next->cBuffer;
         }
-        if (release) {
+        if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(pHead);
         } else {
             pHead->pNext = pAvail;
@@ -6812,7 +6812,7 @@ void BlockDeque::BSTObjectArena_Clear_BSNavmesh(bool release) {
     pCurrAddPos = 0;
     pCurrHeadPos = 0;
     ppTail = &pHead;
-    if (release) {
+    if (abFreeMemory) {
         while (pAvail != 0) {
             Block* pnext = pAvail->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(pAvail);
@@ -7523,9 +7523,9 @@ struct FlagHolder {
 };
 
 // Tells whether the given bit of the holder's field is set.
-bool Actor_GetFlag(FlagHolder* self, uint32_t bit)
+bool Actor_GetFlag(FlagHolder* self, uint32_t aeVal)
 {
-    if (self->uiFlags & (1u << bit))
+    if (self->uiFlags & (1u << aeVal))
         return true;
 
     return false;
@@ -9125,7 +9125,7 @@ struct SettingCollectionMap {
     char pSettingFile[260];
     void* pHandle;
     SettingTree Settings;
-    void Remove(const Setting* setting);
+    void Remove(const Setting* apSetting);
 };
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -9133,11 +9133,11 @@ bool BSTBTreePolicy_RemoveImpl_Setting(SettingTreeState* state, const BSFixedStr
 void BSFixedString_dtor(BSFixedString* string);
 
 // RTTI: SettingCollectionMap<Setting>, slot 2 (Remove).
-void SettingCollectionMap::Remove(const Setting* setting)
+void SettingCollectionMap::Remove(const Setting* apSetting)
 {
-    if (setting && setting->pKey) {
+    if (apSetting && apSetting->pKey) {
         BSFixedString key;
-        BSTBTreePolicy_RemoveImpl_Setting(&Settings.state, BSFixedString_ctor_char(&key, setting->pKey));
+        BSTBTreePolicy_RemoveImpl_Setting(&Settings.state, BSFixedString_ctor_char(&key, apSetting->pKey));
         BSFixedString_dtor(&key);
     }
 }
@@ -9653,18 +9653,18 @@ void BSTBTreePolicy_Node::BSTBTreePolicy_ShiftLeft_Setting(uint32_t auiEnd, uint
 // @f4 0x1400268e0  bscore/bstbtree.h:883
 // src: PDB 1.10.155 name BSTBTreePolicy::ShiftRight.
 // src: Fallout 4 executable; shifts two overlapping ranges one element forward.
-void BSTBTreePolicy_BSFixedString_Setting_ptr_ShiftRight(uint8_t* base, uint32_t index, uint32_t endIndex)
+void BSTBTreePolicy_BSFixedString_Setting_ptr_ShiftRight(uint8_t* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    const uint32_t count = endIndex - index;
+    const uint32_t count = auiEnd - auiStart;
     if (count != 0) {
         const size_t firstBytes = static_cast<size_t>(count) * 16;
-        const size_t start = index;
-        uint8_t* const first = base + start * 16;
+        const size_t start = auiStart;
+        uint8_t* const first = apNode + start * 16;
         memmove_s(first + 16, firstBytes, first, firstBytes);
 
         const size_t secondBytes = static_cast<size_t>(count) * 8;
-        const uint8_t* const second = (base + 0x48) + start * 8;
-        memmove_s(base + (start + 10) * 8, secondBytes, second, secondBytes);
+        const uint8_t* const second = (apNode + 0x48) + start * 8;
+        memmove_s(apNode + (start + 10) * 8, secondBytes, second, secondBytes);
     }
 }
 

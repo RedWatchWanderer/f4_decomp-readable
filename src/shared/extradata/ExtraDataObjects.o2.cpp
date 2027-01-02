@@ -1766,7 +1766,7 @@ void ReleaseHandle(EntryNode* apEntry) {
 template void BSTArray<BSTTuple<BGSKeyword const*,bool>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1400db7e0  bscore/BSTArray.inl:1040
-void BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1774,13 +1774,13 @@ void BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Remove(void* sto
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 40);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 40);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -2975,7 +2975,7 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase {
     }
 
     // src: reasoned name
-    bool __fastcall Resize(uint32_t a_newSize);
+    bool __fastcall SetSize(uint32_t a_newSize);
 };
 
 extern "C" {
@@ -2993,7 +2993,7 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t aiNewSize) {
+bool __fastcall Array::SetSize(uint32_t aiNewSize) {
     bool bres = true;
     if (aiNewSize == 0) {
         clear();

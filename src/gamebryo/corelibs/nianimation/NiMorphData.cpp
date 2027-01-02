@@ -165,12 +165,12 @@ public:
     bool m_bRelativeTargets;             // 0x20: offsets are relative, not absolute
 };
 
-bool NiMorphData::IsEqual(NiObject* pkObject)
+bool NiMorphData::IsEqual(NiObject* pObject)
 {
-    if (!NiObject::IsEqual(pkObject))
+    if (!NiObject::IsEqual(pObject))
         return false;
 
-    NiMorphData* pkOther = (NiMorphData*)pkObject;
+    NiMorphData* pkOther = (NiMorphData*)pObject;
 
     // The shape is compared first: the targets are only compared one by one when
     // the two objects hold the same number of targets and vertices and agree on how

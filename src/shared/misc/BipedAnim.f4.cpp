@@ -7405,7 +7405,7 @@ struct BGSInventoryItem {
     };
 
     template <class F>
-    BSContainer::ForEachResult ForEachStack(F& functor);
+    BSContainer::ForEachResult ForEachStack(F& arFunctor);
     template <class F>
     BSContainer::ForEachResult ForEachExtraList(F& functor);
 
@@ -7433,12 +7433,12 @@ struct FindEquippedExtraDataFunctor {
 
 // Calls the functor on each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraDataFunctor>(FindEquippedExtraDataFunctor& functor)
+BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraDataFunctor>(FindEquippedExtraDataFunctor& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     Stack* pstack = spStackData;
     while (result == BSContainer::Continue && pstack) {
-        result = functor(*pstack);
+        result = arFunctor(*pstack);
         pstack = pstack->spNextStack;
     }
     return result;

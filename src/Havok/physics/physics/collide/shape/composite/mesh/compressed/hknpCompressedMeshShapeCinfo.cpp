@@ -236,9 +236,9 @@ struct Table
     void* m_convexShapes;
 };
 
-void* hknpDefaultCompressedMeshShapeCinfo_getConvexShape(const Table* table, int index)
+void* hknpDefaultCompressedMeshShapeCinfo_getConvexShape(const Table* table, int convexIndex)
 {
-    return (uint8_t*)table->m_convexShapes + (int64_t)index * 128;
+    return (uint8_t*)table->m_convexShapes + (int64_t)convexIndex * 128;
 }
 
 // @f4 0x141e13cd0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:68

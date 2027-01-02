@@ -4311,7 +4311,7 @@ public:
     void CombatBehaviorStack_CheckBuffer(uint32_t needed);
 
     template <class T, class A1>
-    ObjectPtr Allocate(A1& a1);
+    ObjectPtr Allocate(A1& arData1);
 
     char* pBuffer;
     uint32_t uiBufferSize;
@@ -4321,13 +4321,13 @@ public:
 // Makes room for a CombatBehaviorIdle on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
-CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorIdle, float>(float& a1)
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorIdle, float>(float& arData1)
 {
     uint32_t newSize = uiSize + ((sizeof(CombatBehaviorIdle) + 3) & ~3u);
     CombatBehaviorStack_CheckBuffer(newSize);
     ObjectPtr object = { this, uiSize };
     uiSize = newSize;
-    new (pBuffer + object.offset) CombatBehaviorIdle(a1);
+    new (pBuffer + object.offset) CombatBehaviorIdle(arData1);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorIdle_float
@@ -4349,7 +4349,7 @@ public:
     void CombatBehaviorStack_CheckBuffer(uint32_t needed);
 
     template <class T, class A1, class A2>
-    ObjectPtr Allocate(A1& a1, A2& a2);
+    ObjectPtr Allocate(A1& arData1, A2& arData2);
 
     char* pBuffer;
     uint32_t uiBufferSize;
@@ -4373,13 +4373,13 @@ public:
 // Makes room for a CombatBehaviorSetBlackboardFlag on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
-CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSetBlackboardFlag, CombatBlackboardFlag*, bool>(CombatBlackboardFlag*& a1, bool& a2)
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorSetBlackboardFlag, CombatBlackboardFlag*, bool>(CombatBlackboardFlag*& arData1, bool& arData2)
 {
     uint32_t newSize = uiSize + ((sizeof(CombatBehaviorSetBlackboardFlag) + 3) & ~3u);
     CombatBehaviorStack_CheckBuffer(newSize);
     ObjectPtr object = { this, uiSize };
     uiSize = newSize;
-    new (pBuffer + object.offset) CombatBehaviorSetBlackboardFlag(a1, a2);
+    new (pBuffer + object.offset) CombatBehaviorSetBlackboardFlag(arData1, arData2);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSetBlackboardFlag_CombatBlackboardFlag
@@ -4666,25 +4666,25 @@ struct ScatterTable {
     uint32_t pad0c;
     ScatterEntry* pTerminator;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler);
 };
 
 // src: PC_PDB_2019 0x14085b270
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
-    (void)functor;
+bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
+    (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[(uiSize - 1) & hash];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[(uiSize - 1) & auiHashValue];
         if (!phead->pNext) {
-            new (phead) ScatterEntry(key, val, pTerminator);
+            new (phead) ScatterEntry(aKey, aValue, pTerminator);
             --uiFree;
             inserted = true;
         } else {
             ScatterEntry* cur = phead;
             bool found = false;
             do {
-                if (cur->Key == key) {
-                    cur->val = val;
+                if (cur->Key == aKey) {
+                    cur->val = aValue;
                     found = true;
                     break;
                 }
@@ -4693,13 +4693,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BSTTuple_uchar(this, entries);
+                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BSTTuple_uchar(this, apTable);
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC_2(&homeHash, phead->Key, 0);
-                    ScatterEntry* home = &entries[(uiSize - 1) & homeHash];
+                    ScatterEntry* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
-                        new (spare) ScatterEntry(key, val, phead->pNext);
+                        new (spare) ScatterEntry(aKey, aValue, phead->pNext);
                         phead->pNext = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -4708,7 +4708,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         prev->pNext = spare;
-                        new (phead) ScatterEntry(key, val, pTerminator);
+                        new (phead) ScatterEntry(aKey, aValue, pTerminator);
                     }
                     inserted = true;
                 } else {
@@ -5778,16 +5778,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorChargePast>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorChargePast>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorChargePast))) CombatBehaviorChargePast;
-    thread->GetObject<CombatBehaviorChargePast>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorChargePast))) CombatBehaviorChargePast;
+    apThread->GetObject<CombatBehaviorChargePast>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChargePast_Enter
 
@@ -5888,16 +5888,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorFlipDynamicObject>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorFlipDynamicObject>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorFlipDynamicObject))) CombatBehaviorFlipDynamicObject;
-    thread->GetObject<CombatBehaviorFlipDynamicObject>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorFlipDynamicObject))) CombatBehaviorFlipDynamicObject;
+    apThread->GetObject<CombatBehaviorFlipDynamicObject>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFlipDynamicObject_Enter
 
@@ -6112,16 +6112,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorSprintAway>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorSprintAway>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorSprintAway))) CombatBehaviorSprintAway;
-    thread->GetObject<CombatBehaviorSprintAway>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorSprintAway))) CombatBehaviorSprintAway;
+    apThread->GetObject<CombatBehaviorSprintAway>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSprintAway_Enter
 
@@ -6221,16 +6221,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorWithdraw>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorWithdraw>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorWithdraw))) CombatBehaviorWithdraw;
-    thread->GetObject<CombatBehaviorWithdraw>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorWithdraw))) CombatBehaviorWithdraw;
+    apThread->GetObject<CombatBehaviorWithdraw>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWithdraw_Enter
 
@@ -6740,16 +6740,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObjectBase {
 public:
-    void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer);
+    void LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // Loads the node: makes its behavior object on top of the thread's stack and lets it read its saved state.
 // src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChargePast>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChargePast>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorChargePast))) CombatBehaviorChargePast;
-    thread->GetObject<CombatBehaviorChargePast>()->LoadGame(buffer);
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorChargePast))) CombatBehaviorChargePast;
+    apThread->GetObject<CombatBehaviorChargePast>()->LoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_LoadGame
 
@@ -6855,16 +6855,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObjectBase {
 public:
-    void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer);
+    void LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // Loads the node: makes its behavior object on top of the thread's stack and lets it read its saved state.
 // src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlipDynamicObject>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlipDynamicObject>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorFlipDynamicObject))) CombatBehaviorFlipDynamicObject;
-    thread->GetObject<CombatBehaviorFlipDynamicObject>()->LoadGame(buffer);
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorFlipDynamicObject))) CombatBehaviorFlipDynamicObject;
+    apThread->GetObject<CombatBehaviorFlipDynamicObject>()->LoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFlipDynamicObject
 
@@ -7105,16 +7105,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObjectBase {
 public:
-    void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer);
+    void LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // Loads the node: makes its behavior object on top of the thread's stack and lets it read its saved state.
 // src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWithdraw>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWithdraw>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorWithdraw))) CombatBehaviorWithdraw;
-    thread->GetObject<CombatBehaviorWithdraw>()->LoadGame(buffer);
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorWithdraw))) CombatBehaviorWithdraw;
+    apThread->GetObject<CombatBehaviorWithdraw>()->LoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_LoadGame
 

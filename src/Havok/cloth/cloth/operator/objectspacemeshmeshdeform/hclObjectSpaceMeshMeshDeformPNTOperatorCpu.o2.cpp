@@ -142,18 +142,18 @@ struct MeshDeformOperator {
     char pad28[0x28];
     char m_objectSpaceDeformer_m_fourBlendEntries[0x10];    // 50
 
-    void hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(hclBufferUsageTracker* collector);
+    void hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(hclBufferUsageTracker* tracker);
 };
 
 // src: RTTI - hclObjectSpaceMeshMeshDeformPNTOperator, virtual function slot 7: register buffer usage
 // (input buffer, then position, normal and tangent of the output buffer).
-void MeshDeformOperator::hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(hclBufferUsageTracker* collector)
+void MeshDeformOperator::hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(hclBufferUsageTracker* tracker)
 {
-    hclBufferUsageTracker_flagTrianglesRead(collector, m_inputBufferIdx);
-    hclBufferUsageTracker_flagAllVerticesRead(collector, m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
-    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, collector, m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
-    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, collector, m_outputBufferIdx, hclBufferUsage::COMPONENT_NORMAL);
-    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, collector, m_outputBufferIdx, hclBufferUsage::COMPONENT_TANGENT);
+    hclBufferUsageTracker_flagTrianglesRead(tracker, m_inputBufferIdx);
+    hclBufferUsageTracker_flagAllVerticesRead(tracker, m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, tracker, m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, tracker, m_outputBufferIdx, hclBufferUsage::COMPONENT_NORMAL);
+    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, tracker, m_outputBufferIdx, hclBufferUsage::COMPONENT_TANGENT);
 }
 
 // @f4 0x141eb97b0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTOperatorCpu.cpp:46

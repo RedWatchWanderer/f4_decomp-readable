@@ -101,10 +101,10 @@ struct Object
 
 void hclObjectSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned int, unsigned int);
 
-void hclObjectSpaceSkinPNOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
+void hclObjectSpaceSkinPNOperator_getBufferUsage(Object* apThis, unsigned __int64 tracker)
 {
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->m_outputBufferIndex, 0);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->m_outputBufferIndex, 1);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, tracker, apThis->m_outputBufferIndex, 0);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, tracker, apThis->m_outputBufferIndex, 1);
 }
 
 // @f4 0x141e895c0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNOperatorCpu.cpp:42
@@ -172,8 +172,6 @@ public:
     void executeCpu(hclTransformSet const& transformSetIn,
                     hclBuffer const& bufferOut) const;
 };
-
-class hclBuffer;
 
 // src: PC_PDB_2019 0x141e895c0
 void hclObjectSpaceSkinPNOperator::executeCpu(

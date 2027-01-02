@@ -254,13 +254,13 @@ struct hkpFixedConstraintData
     uint8_t m_atoms_m_ballSocket_m_solvingMethod;
 };
 
-void hkpFixedConstraintData_setSolvingMethod(hkpFixedConstraintData* object, int mode)
+void hkpFixedConstraintData_setSolvingMethod(hkpFixedConstraintData* object, int method)
 {
-    if (mode != 0)
+    if (method != 0)
     {
-        if (--mode != 0)
+        if (--method != 0)
             return;
-        object->m_atoms_m_setupStabilization_m_enabled = (uint8_t)mode;
+        object->m_atoms_m_setupStabilization_m_enabled = (uint8_t)method;
         object->m_atoms_m_ballSocket_m_solvingMethod = 1;
     }
     else
@@ -344,11 +344,11 @@ struct hkpFixedConstraintData
 };
 
 // src: PC_PDB_2019 0x14192b820
-int* hkpFixedConstraintData_setInertiaStabilizationFactor(hkpFixedConstraintData* object, int* result, float value)
+int* hkpFixedConstraintData_setInertiaStabilizationFactor(hkpFixedConstraintData* object, int* result, float inertiaStabilizationFactorIn)
 {
     float one = 1.0f;
     float zero = 0.0f;
-    float tmp = value;
+    float tmp = inertiaStabilizationFactorIn;
     volatile_float* source = &tmp;
     __m128 v = _mm_set_ss(*source);
 
@@ -469,14 +469,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkpFixedConstraintData_operator_delete(GameObject* object, uint64_t index)
+void hkpFixedConstraintData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14192b9b0

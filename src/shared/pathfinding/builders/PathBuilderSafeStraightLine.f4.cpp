@@ -48,11 +48,11 @@ uint32_t PathingRequestSafeStraightLine_GetClassType();
 bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestSafeStraightLine(Handler* handler, const CountedRef& aspRequest, SharedBlockRef aspRetSolution)
 {
     bool bret;
-    if (request.object != 0 && request.object->GetType() == PathingRequestSafeStraightLine_GetClassType()) {
-        BSPathingRequest* object = request.object;
+    if (aspRequest.object != 0 && aspRequest.object->GetType() == PathingRequestSafeStraightLine_GetClassType()) {
+        BSPathingRequest* object = aspRequest.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));

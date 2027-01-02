@@ -721,9 +721,9 @@ bool BGSAddonNode_lambda_ce3402fa_operator_call(const uint32_t& key, void* const
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSAddonNode_lambda_21809acd_operator_call(void*, void* entry)
+bool BGSAddonNode_lambda_21809acd_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1247,7 +1247,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_a2bb76b9116bcde59ee56021df29dd47_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -1265,7 +1265,7 @@ struct Worka2bb76b9 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void AddonSoundTable::BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9<Worka2bb76b9>(Worka2bb76b9& functor)
+void AddonSoundTable::BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9<Worka2bb76b9>(Worka2bb76b9& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1284,7 +1284,7 @@ void AddonSoundTable::BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9<Worka2bb76
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -1302,14 +1302,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_GetAt_BGSAddonNode(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_GetAt_BGSAddonNode(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
 {
     HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -1466,14 +1466,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const SmartPtr* value);
+    bool SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const SmartPtr* aValue);
 };
 
 // src: PC_PDB_2019 0x1402e2dd0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const SmartPtr* aValue) {
+bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const SmartPtr* aValue) {
     bool result = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -1489,11 +1489,11 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -2424,15 +2424,15 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSAddonNode_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BGSAddonNode_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAddonNode_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAddonNode_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
+    if (apTable) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
         if (pentry && pentry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (pentry->key == k) {
                     presult = pentry;
@@ -2569,7 +2569,7 @@ OBJECT_TYPE ConcreteObjectFormFactory_BGSAddonNode_GetObjectType(const IFormFact
 }
 
 // @f4 0x1402e4100  bscore/BSTScatterTable.h:171
-// addr: 0x140cd2190
+// addr: 0x1402e4100
 // src: reasoned name
 
 struct Node140cd2190 {
@@ -2666,14 +2666,14 @@ struct HashTableHeader_1402e4270
     HashEntry* pTerminator;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra(HashTableHeader_1402e4270* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra(HashTableHeader_1402e4270* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
 {
     HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (table->uiSize - 1)];
+    if (apTable) {
+        HashEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2971,7 +2971,7 @@ public:
     Entry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSAddonNode_2(Entry* entries, uint32_t hash, const Entry* entry);
+    bool BSTScatterTableKernel_SetAt_BGSAddonNode_2(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry);
 };
 
 extern "C" {
@@ -2981,19 +2981,19 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandl
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAddonNode_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAddonNode_2(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        Entry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
             phead->pNext = sentinel;
             --freeCount;
         } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(this, apTable);
             uint32_t existingHash;
             BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            Entry* pcoll = &apTable[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
                 pentry->pNext = phead->pNext;

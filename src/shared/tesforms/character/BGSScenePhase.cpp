@@ -262,7 +262,7 @@ struct Registration {
         return ((iPhaseFlags >> 2) & 1) != 0;
     }
 
-    void BGSScenePhase_InitItem(Owner* owner);
+    void BGSScenePhase_InitItem(Owner* apParentScene);
 
     Link StartConditions;
     Link CompletionConditions;
@@ -270,18 +270,18 @@ struct Registration {
 };
 
 // Detaches the registration from owner.
-void Registration::BGSScenePhase_InitItem(Owner* owner) {
-    StartConditions.TESCondition_InitItem(owner);
-    CompletionConditions.TESCondition_InitItem(owner);
-    if (!IsPersistent() || owner->pTemplateScene) {
+void Registration::BGSScenePhase_InitItem(Owner* apParentScene) {
+    StartConditions.TESCondition_InitItem(apParentScene);
+    CompletionConditions.TESCondition_InitItem(apParentScene);
+    if (!IsPersistent() || apParentScene->pTemplateScene) {
         if (IsRegistered()) {
-            uint32_t count = owner->PhasesA_iSize;
+            uint32_t count = apParentScene->PhasesA_iSize;
             int32_t index = -1;
             for (uint32_t i = 0; i < count; ++i) {
                 if (index != -1) {
                     break;
                 }
-                if (owner->PhasesA_pBuffer[i] == this) {
+                if (apParentScene->PhasesA_pBuffer[i] == this) {
                     index = i;
                 }
             }
@@ -443,7 +443,7 @@ inline It Find(__int64 key, unsigned int hash)
     return r;
 }
 
-int BGSScenePhase_GetQuestStages(__int64 form, unsigned short* outLow, unsigned short* arusEndStage)
+int BGSScenePhase_GetQuestStages(__int64 form, unsigned short* arusBeginStage, unsigned short* arusEndStage)
 {
     __int64 key = form; // Q14: copying the parameter frees its home slot for the locals below
     int hash;
@@ -454,7 +454,7 @@ int BGSScenePhase_GetQuestStages(__int64 form, unsigned short* outLow, unsigned 
     It it = Find(key, hash);
     unsigned int value = it.e ? it.e->value : defaultValue;
 
-    *outLow = (unsigned short)value;
+    *arusBeginStage = (unsigned short)value;
     *arusEndStage = (unsigned short)(value >> 16);
     return value >> 16;
 }
@@ -1731,12 +1731,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScenePhase()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSScenePhase
 
 // @f4 0x142b6e020
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

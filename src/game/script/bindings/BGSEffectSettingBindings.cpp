@@ -20,9 +20,9 @@
 // @f4 0x1413bed90  game/script/bindings/BGSEffectSettingBindings.cpp:38
 // src: STRING "MagicEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x15 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindEffectSettingTypeToScript(void** owner)
+void GameScript_BindEffectSettingTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x15, "MagicEffect");
 }
 
@@ -364,14 +364,14 @@ bool BSScript_NativeFunction0_EffectSetting_bool_HasStub(Attached12ed* self)
 }
 
 // @f4 0x1413bf370  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_EffectSetting_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_EffectSetting_IsValid()
+bool SelfTraits::BSScript_SelfTraits_EffectSetting_IsValid()
 {
     return vtable != 0;
 }

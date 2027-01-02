@@ -222,9 +222,9 @@ void hkbRigidBodyRagdollControlsModifier_cloneNode(uint64_t self)
 // @f4 0x141ef24c0  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.cpp:83
 void hkbRagdollModifierUtils_rigidBodyRagdollControlsModifierModify(void*, void*, void*);
 
-void hkbRigidBodyRagdollControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
+void hkbRigidBodyRagdollControlsModifier_modify(void* apArg1, void* context, void* inOut)
 {
-    hkbRagdollModifierUtils_rigidBodyRagdollControlsModifierModify(apArg1, apArg3, apArg3);
+    hkbRagdollModifierUtils_rigidBodyRagdollControlsModifierModify(apArg1, inOut, inOut);
 }
 
 // @f4 0x141ef24d0  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.cpp:49
@@ -301,14 +301,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbRigidBodyRagdollControlsModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbRigidBodyRagdollControlsModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ef2650

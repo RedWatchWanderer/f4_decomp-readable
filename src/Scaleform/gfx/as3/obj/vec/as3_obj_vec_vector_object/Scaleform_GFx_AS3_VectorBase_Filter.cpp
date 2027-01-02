@@ -35,7 +35,7 @@ public:
   void *heap;
   char runtime[0x70];
   bool exception;
-  void ThrowUninitializedError(const Error &);
+  void ThrowTypeError(const Error &);
 };
 class Traits {
 public:
@@ -192,7 +192,7 @@ void VectorBase<Scaleform::GFx::ASStringNode *>::Filter<CurrentVector>(
   int kind = callback.flags & 31;
   if (kind <= 4 || static_cast<unsigned>(kind - 8) <= 3) {
     VM &machine = *vm;
-    machine.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, machine));
+    machine.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, machine));
     return;
   }
   {

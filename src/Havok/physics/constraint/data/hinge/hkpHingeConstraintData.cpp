@@ -456,11 +456,11 @@ struct hkpHingeConstraintData
 };
 
 // src: PC_PDB_2019 0x14192edf0
-int* hkpHingeConstraintData_setInertiaStabilizationFactor(hkpHingeConstraintData* object, int* result, float value)
+int* hkpHingeConstraintData_setInertiaStabilizationFactor(hkpHingeConstraintData* object, int* result, float inertiaStabilizationFactorIn)
 {
     float one = 1.0f;
     float zero = 0.0f;
-    float tmp = value;
+    float tmp = inertiaStabilizationFactorIn;
     volatile_float* source = &tmp;
     __m128 v = _mm_set_ss(*source);
 
@@ -479,17 +479,17 @@ struct hkpConstraintData_RuntimeInfo
     uint32_t m_numSolverResults;
 };
 
-void hkpHingeConstraintData_getRuntimeInfo(uint32_t unused, uint8_t flag, hkpConstraintData_RuntimeInfo* info)
+void hkpHingeConstraintData_getRuntimeInfo(uint32_t unused, uint8_t wantRuntime, hkpConstraintData_RuntimeInfo* infoOut)
 {
-    if (flag)
+    if (wantRuntime)
     {
-        info->m_numSolverResults = 5;
-        info->m_sizeOfExternalRuntime = 0x28;
+        infoOut->m_numSolverResults = 5;
+        infoOut->m_sizeOfExternalRuntime = 0x28;
     }
     else
     {
-        info->m_sizeOfExternalRuntime = 0;
-        info->m_numSolverResults = 0;
+        infoOut->m_sizeOfExternalRuntime = 0;
+        infoOut->m_numSolverResults = 0;
     }
 }
 
@@ -603,14 +603,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkpHingeConstraintData_operator_delete(GameObject* object, uint64_t index)
+void hkpHingeConstraintData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14192ef60

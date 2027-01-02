@@ -2719,10 +2719,10 @@ BSFixedString* ThrottleMessageData_ctor_uint(AddRecord* out, BSFixedString* name
 void BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Add(BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8* set, BSFixedString* name);
 void FlashLocationText_ShowLocationText(void* self, const char* text);
 
-bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
+bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* arHUDDataBase)
 {
-    if (reinterpret_cast<void*&>(reinterpret_cast<HUDDataBase*>(event)->MessageType) == HUDCRC32_HDT_SHOW_LOCATION) {
-        uint8_t* text = event + 0x28;
+    if (reinterpret_cast<void*&>(reinterpret_cast<HUDDataBase*>(arHUDDataBase)->MessageType) == HUDCRC32_HDT_SHOW_LOCATION) {
+        uint8_t* text = arHUDDataBase + 0x28;
         BSFixedString locationText(BSFixedStringCS_QString(text));
         bool matched = *&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == locationText.data;
         if (!matched) {
@@ -2916,10 +2916,10 @@ class HUDMenu {
     template<class T> void AddHUDObject(const char*);
 };
 // src: PC_PDB_2019 0x14127e120
-template<> void HUDMenu::AddHUDObject<DirectionalHitIndicators>(const char* member) {
+template<> void HUDMenu::AddHUDObject<DirectionalHitIndicators>(const char* apMemberName) {
     const Scaleform::GFx::Value& parent = pFilterHolder->value;
     {
-        std::unique_ptr<HUDComponentBase> widget(new DirectionalHitIndicators(parent,member));
+        std::unique_ptr<HUDComponentBase> widget(new DirectionalHitIndicators(parent,apMemberName));
         unsigned index = HUDObjectsA.append(HUDObjectsA.capacity & 0x7fffffffu);
         void** slot = HUDObjectsA.data() + index;
         if (slot) new(slot) std::unique_ptr<HUDComponentBase>(std::move(widget));
@@ -2963,10 +2963,10 @@ class HUDMenu {
     template<class T> void AddHUDObject(const char*);
 };
 // src: PC_PDB_2019 0x14127e2a0
-template<> void HUDMenu::AddHUDObject<ExplosiveIndicators>(const char* member) {
+template<> void HUDMenu::AddHUDObject<ExplosiveIndicators>(const char* apMemberName) {
     const Scaleform::GFx::Value& parent = pFilterHolder->value;
     {
-        std::unique_ptr<HUDComponentBase> widget(new ExplosiveIndicators(parent,member));
+        std::unique_ptr<HUDComponentBase> widget(new ExplosiveIndicators(parent,apMemberName));
         unsigned index = HUDObjectsA.append(HUDObjectsA.capacity & 0x7fffffffu);
         void** slot = HUDObjectsA.data() + index;
         if (slot) new(slot) std::unique_ptr<HUDComponentBase>(std::move(widget));
@@ -3012,10 +3012,10 @@ class HUDMenu {
     template<class T> void AddHUDObject(const char*);
 };
 // src: PC_PDB_2019 0x14127f780
-template<> void HUDMenu::AddHUDObject<HUDLocationText>(const char* member) {
+template<> void HUDMenu::AddHUDObject<HUDLocationText>(const char* apMemberName) {
     const Scaleform::GFx::Value& parent = pFilterHolder->value;
     {
-        std::unique_ptr<HUDComponentBase> widget(new HUDLocationText(parent,member));
+        std::unique_ptr<HUDComponentBase> widget(new HUDLocationText(parent,apMemberName));
         unsigned index = HUDObjectsA.append(HUDObjectsA.capacity & 0x7fffffffu);
         void** slot = HUDObjectsA.data() + index;
         if (slot) new(slot) std::unique_ptr<HUDComponentBase>(std::move(widget));
@@ -3152,16 +3152,16 @@ class GameMenuBase : public IMenu {
 };
 
 class HUDMenu : public GameMenuBase, public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<RequestHUDModesEvent> {
-    template <class T> void AddHUDObject(const char* name);
+    template <class T> void AddHUDObject(const char* apMemberName);
 
     BSTArray<std::unique_ptr<HUDComponentBase>, BSTSmallArrayHeapAllocator<256> > HUDObjectsA;
 };
 
 // src: PC_PDB_2019 0x1412806d0
-template <> void HUDMenu::AddHUDObject<HUDStealthMeter>(const char* name)
+template <> void HUDMenu::AddHUDObject<HUDStealthMeter>(const char* apMemberName)
 {
     const Scaleform::GFx::Value& parent = filterHolder->GetDisplayObject();
-    HUDObjectsA.PushBack(std::unique_ptr<HUDComponentBase>(new HUDStealthMeter(parent, name)));
+    HUDObjectsA.PushBack(std::unique_ptr<HUDComponentBase>(new HUDStealthMeter(parent, apMemberName)));
     shaderFXTargets.PushBack(HUDObjectsA.Back().get());
 }
 }   // namespace ns_HUDMenu_AddHUDObject_HUDStealthMeter

@@ -281,8 +281,6 @@ namespace Scaleform
             CacheableBound_Succeeded
         };
 
-        class TreeCacheNode;
-
         // stand-in for CacheEffect: its vftable is unnamed, so it is stored here by hand
         class SF_NOVTABLE CacheEffect
         {

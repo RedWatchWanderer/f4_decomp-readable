@@ -56,9 +56,9 @@ void hkbHandIkControlsModifier_cloneNode(uint64_t self)
 // @f4 0x141edfa90  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.cpp:84
 void hkbHandIkControlsModifierUtils_modifyInternal(void*, void*, void*);
 
-void hkbHandIkControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
+void hkbHandIkControlsModifier_modify(void* apArg1, void* context, void* inOut)
 {
-    hkbHandIkControlsModifierUtils_modifyInternal(apArg1, apArg3, apArg3);
+    hkbHandIkControlsModifierUtils_modifyInternal(apArg1, inOut, inOut);
 }
 
 // @f4 0x141edfaa0  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.cpp:25
@@ -81,15 +81,15 @@ public:
   virtual ~hkbHandIkControlsModifier();
   hkbHandIkControlsModifier(hkFinishLoadedObjectFlag f);
 };
-hkbHandIkControlsModifier::hkbHandIkControlsModifier(hkFinishLoadedObjectFlag f)
-  : hkbModifier(f)
+hkbHandIkControlsModifier::hkbHandIkControlsModifier(hkFinishLoadedObjectFlag flag)
+  : hkbModifier(flag)
 {
-  if (f.m_finishing) m_flagByte = 0x4e;
+  if (flag.m_finishing) m_flagByte = 0x4e;
 }
 
 // @f4 0x141edffc0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dtor {
-// addr: 0x1400603a0
+// addr: 0x141edffc0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -193,14 +193,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbHandIkControlsModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbHandIkControlsModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ee0110  Havok/common/base/container/array/hkarray.inl:583
@@ -280,7 +280,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkbHandIkControlsModifier_Hand_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkbHandIkControlsModifier_Hand_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -288,7 +288,7 @@ HashSlot* hkArrayBase_hkbHandIkControlsModifier_Hand_reserve(HashTable* table, H
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x70);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 0x70);
     }
     else
     {

@@ -2426,10 +2426,10 @@ extern "C" float Actor_GetCurrentWeaponHealthPct(void* self)
 extern "C" void* Actor_GetCurrentItem_TESObjectLIGH_34(void* self, void* out, uint32_t arg);
 
 
-extern "C" void* Actor_GetCurrentTorch(void* self, uint32_t arg)
+extern "C" void* Actor_GetCurrentTorch(void* self, uint32_t aEquipIndex)
 {
     uint8_t out[16];
-    void* ret = Actor_GetCurrentItem_TESObjectLIGH_34(self, out, arg);
+    void* ret = Actor_GetCurrentItem_TESObjectLIGH_34(self, out, aEquipIndex);
     void* result = *reinterpret_cast<void**>(ret);
     RefCounted* obj = *reinterpret_cast<RefCounted**>(out + 8);
     if (obj != nullptr) {
@@ -3016,7 +3016,7 @@ static inline void ReleaseWeaponData(WeaponData* data)
 }
 
 // src: PC_PDB_2019 0x140e00870
-void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex aEquipIndex, uint32_t state)
+void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex aEquipIndex, uint32_t aeAttackState)
 {
     uint32_t previousState = (actor->flags >> 25) & 7u;
 
@@ -3029,14 +3029,14 @@ void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex aEquipIndex, uint32
     if (actor->pCurrentProcess && AIProcess_GetEquippedWeapon(actor->pCurrentProcess, aEquipIndex, &weapon))
     {
         previousState = weapon.spData->attackState;
-        weapon.spData->attackState = state;
-        if (previousState == 0x10u && (uint32_t)(state - 0xfu) > 1u)
+        weapon.spData->attackState = aeAttackState;
+        if (previousState == 0x10u && (uint32_t)(aeAttackState - 0xfu) > 1u)
             EquippedWeaponData_StopLoopingFireSounds(weapon.spData);
     }
 
     WeaponData* previousWeaponData = 0;
 
-    if ((uint32_t)(state - 1u) <= 5u)
+    if ((uint32_t)(aeAttackState - 1u) <= 5u)
     {
         EquippedWeapon previousWeapon;
         BGSObjectInstance_ctor_TESForm(&previousWeapon, 0, 0);
@@ -3061,7 +3061,7 @@ void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex aEquipIndex, uint32
         }
 
         actor->flags &= ~(7u << 25);
-        actor->flags |= (state & 7u) << 25;
+        actor->flags |= (aeAttackState & 7u) << 25;
 
         ReleaseWeaponData(previousWeaponData);
         ReleaseInstanceData(previousWeapon.Item_spInstanceData);
@@ -5670,11 +5670,11 @@ extern "C" void Actor_SetGunState(Actor* self)
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void* self);
 extern "C" void Actor_PerformAction_BGSAction(void* self, void* entry, void* arg);
 
-extern "C" void Actor_PerformAction_uint(void* self, int32_t index, void* arg)
+extern "C" void Actor_PerformAction_uint(void* self, int32_t auiAction, void* apTarget)
 {
     void* table = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(self);
-    void* entry = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(table) + 0x20 + static_cast<int64_t>(index) * 8);
-    Actor_PerformAction_BGSAction(self, entry, arg);
+    void* entry = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(table) + 0x20 + static_cast<int64_t>(auiAction) * 8);
+    Actor_PerformAction_BGSAction(self, entry, apTarget);
 }
 
 // @f4 0x140e05070  game/ai/Actor_Combat.cpp:4661
@@ -7234,9 +7234,9 @@ bool Actor_Combat_lambda_1d840745_operator_call(unsigned int* apValue, layout::B
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Actor_Combat_lambda_863b2bcc_operator_call(void*, void** handle)
+bool Actor_Combat_lambda_863b2bcc_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -7467,10 +7467,10 @@ uint32_t Closure::Actor_Combat_lambda_eebc0212_operator_call(const EquippedWeapo
 }   // namespace ns_Actor_Combat_lambda_eebc0212_operator_call
 
 // @f4 0x140e09240  game/ai/Actor.h:3135
-TwoPointers* Actor_Combat_lambda_9b50db13_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* Actor_Combat_lambda_9b50db13_ctor(TwoPointers* ptr, void* _BfoundMeleeAttackState, void* _ArFunctor)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _BfoundMeleeAttackState;
+    ptr->second = _ArFunctor;
     return ptr;
 }
 
@@ -7512,10 +7512,10 @@ extern "C" uint32_t Actor_Combat_lambda_9b50db13_operator_call(const Functor* se
 }   // namespace ns_Actor_Combat_lambda_9b50db13_operator_call
 
 // @f4 0x140e092d0  game/ai/Actor.h:3135
-TwoPointers* Actor_Combat_lambda_fae163dd_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* Actor_Combat_lambda_fae163dd_ctor(TwoPointers* ptr, void* _BfoundMeleeAttackState, void* _ArFunctor)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _BfoundMeleeAttackState;
+    ptr->second = _ArFunctor;
     return ptr;
 }
 
@@ -7563,10 +7563,10 @@ int32_t CombatFlagLambda::operator()(const EquippedWeapon* arEquippedWeapon) con
 }   // namespace ns_Actor_Combat_lambda_fae163dd_operator_call
 
 // @f4 0x140e09340  game/ai/Actor.h:3135
-TwoPointers* Actor_Combat_lambda_02a0ea38_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* Actor_Combat_lambda_02a0ea38_ctor(TwoPointers* ptr, void* _BfoundMeleeAttackState, void* _ArFunctor)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _BfoundMeleeAttackState;
+    ptr->second = _ArFunctor;
     return ptr;
 }
 
@@ -7635,10 +7635,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* Actor_Combat_lambda_8b7375a5_ctor(PairB220* self, void* first, void* second)
+PairB220* Actor_Combat_lambda_8b7375a5_ctor(PairB220* self, void* _BfoundMeleeAttackState, void* _ArFunctor)
 {
-    self->bfoundMeleeAttackState = first;
-    self->arFunctor = second;
+    self->bfoundMeleeAttackState = _BfoundMeleeAttackState;
+    self->arFunctor = _ArFunctor;
     return self;
 }
 
@@ -7791,7 +7791,7 @@ int Actor_Combat_lambda_5b112882_operator_call(Closure* self, EquippedItem* arEq
 }   // namespace ns_Actor_Combat_lambda_5b112882_operator_call
 
 // @f4 0x140e09870  game/ai/AIProcess.h:1453
-void* Actor_Combat_lambda_747b3f9c_ctor(void** self, void* value) { *self = value; return self; }
+void* Actor_Combat_lambda_747b3f9c_ctor(void** self, void* _ArFunctor) { *self = _ArFunctor; return self; }
 
 // @f4 0x140e09880  game/ai/AIProcess.h:1453
 namespace ns_Actor_Combat_lambda_747b3f9c_operator_call {
@@ -7826,7 +7826,7 @@ BSContainer::ForEachResult EquippedAttackStateVisitor::operator()(const Equipped
 }   // namespace ns_Actor_Combat_lambda_747b3f9c_operator_call
 
 // @f4 0x140e098d0  game/ai/AIProcess.h:1453
-void* Actor_Combat_lambda_aacee7fb_ctor(void** self, void* value) { *self = value; return self; }
+void* Actor_Combat_lambda_aacee7fb_ctor(void** self, void* _ArFunctor) { *self = _ArFunctor; return self; }
 
 // @f4 0x140e098e0  game/ai/AIProcess.h:1453
 namespace ns_Actor_Combat_lambda_aacee7fb_operator_call {
@@ -7857,7 +7857,7 @@ BSContainer::ForEachResult EquippedAttackBlockVisitor::operator()(const Equipped
 }   // namespace ns_Actor_Combat_lambda_aacee7fb_operator_call
 
 // @f4 0x140e09950  game/ai/AIProcess.h:1453
-void* Actor_Combat_lambda_26e7295b_ctor(void** self, void* value) { *self = value; return self; }
+void* Actor_Combat_lambda_26e7295b_ctor(void** self, void* _ArFunctor) { *self = _ArFunctor; return self; }
 
 // @f4 0x140e09960  game/ai/AIProcess.h:1453
 namespace ns_Actor_Combat_lambda_26e7295b_operator_call {
@@ -9385,16 +9385,16 @@ public:
     uint64_t f138[(0x300 - 0x138) / 8];
     AIProcess* pCurrentProcess;
 
-    int __fastcall ForEachAttackState(void** arArg);
+    int __fastcall ForEachAttackState(void** arFunctor);
 };
 
 // src: PC_PDB_2019 0x140e0a9f0
-int __fastcall Actor::ForEachAttackState(void** arArg) {
+int __fastcall Actor::ForEachAttackState(void** arFunctor) {
     uint8_t bfoundMeleeAttackState = 0;
     Wrapper w;
     Functor fn;
     fn.flagPtr = &bfoundMeleeAttackState;
-    fn.arg = arArg;
+    fn.arg = arFunctor;
     Functor* pFn = &fn;
     uint8_t local78 = 0x2b;
     void* p = pCurrentProcess;
@@ -9413,7 +9413,7 @@ int __fastcall Actor::ForEachAttackState(void** arArg) {
     if (res == 1 && !bfoundMeleeAttackState && (f130 & 0xe000000) != 0) {
         BGSObjectInstance obj;
         BGSObjectInstance_ctor_TESForm(&obj, 0, 0);
-        StopActorAttack_Actor_Combat(*arArg, BGSEquipIndex_DEFAULT, (f130 >> 0x19) & 7);
+        StopActorAttack_Actor_Combat(*arFunctor, BGSEquipIndex_DEFAULT, (f130 >> 0x19) & 7);
         return BSContainer::Continue;
     }
     return res;
@@ -9466,16 +9466,16 @@ public:
     uint64_t f138[(0x300 - 0x138) / 8];
     AIProcess* pCurrentProcess;
 
-    int __fastcall ForEachAttackState(void* arArg);
+    int __fastcall ForEachAttackState(void* arFunctor);
 };
 
 // src: PC_PDB_2019 0x140e0ac90
-int __fastcall Actor::ForEachAttackState(void* arArg) {
+int __fastcall Actor::ForEachAttackState(void* arFunctor) {
     uint8_t bfoundMeleeAttackState = 0;
     Wrapper w;
     Functor fn;
     fn.flagPtr = &bfoundMeleeAttackState;
-    fn.arg = arArg;
+    fn.arg = arFunctor;
     Functor* pFn = &fn;
     uint8_t local78 = 0x2b;
     void* p = pCurrentProcess;
@@ -9494,7 +9494,7 @@ int __fastcall Actor::ForEachAttackState(void* arArg) {
     if (eresult == 1 && !bfoundMeleeAttackState && (f130 & 0xe000000) != 0) {
         Obj obj;
         BGSObjectInstance_ctor_TESForm(&obj, 0, 0);
-        eresult = Actor_Combat_lambda_7ef71a16_operator_call(arArg, (f130 >> 0x19) & 7, &obj, BGSEquipIndex_DEFAULT);
+        eresult = Actor_Combat_lambda_7ef71a16_operator_call(arFunctor, (f130 >> 0x19) & 7, &obj, BGSEquipIndex_DEFAULT);
     }
     return eresult;
 }
@@ -10207,9 +10207,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_0927f3cf {
 int AIProcess_ForEachEquippedItem_lambda_be16747a(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_0927f3cf(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_0927f3cf(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_be16747a(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_0927f3cf
@@ -10453,9 +10453,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_94ea1728 {
 int AIProcess_ForEachEquippedItem_lambda_42b7009f(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_94ea1728(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_94ea1728(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_42b7009f(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_94ea1728
@@ -11523,9 +11523,9 @@ struct FlagOwner
     uint32_t WeaponData_uiFlags;
 };
 
-bool TESObjectWEAP_GetIsMinorCrime(FlagOwner* owner, FlagSource* source)
+bool TESObjectWEAP_GetIsMinorCrime(FlagOwner* owner, FlagSource* apData)
 {
-    uint32_t flags = source ? source->uiFlags : owner->WeaponData_uiFlags;
+    uint32_t flags = apData ? apData->uiFlags : owner->WeaponData_uiFlags;
     return ((flags >> 4) & 1) ? true : false;
 }
 

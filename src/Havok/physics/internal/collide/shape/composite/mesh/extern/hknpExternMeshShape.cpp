@@ -71,9 +71,9 @@ hkQuad hkMath::quadFabs(const hkQuad& v)
 }   // namespace ns_hkMath_quadFabs_hknpExternMeshShape
 
 // @f4 0x14165d200  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hknpExternMeshShape(int apArg1, int apArg2)
+int hkMath_max2_int_int_hknpExternMeshShape(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x14165d210  Havok/common/internal/math/hkvector4utilinternal.inl:11
@@ -2860,40 +2860,40 @@ namespace hkcdSimdTreeUtils {
 
     template <typename COMPACT, int UNROLL2, int B1, int B2, typename QUERY>
     void aabbOverlaps_Internal(
-        const hkcdSimdTree::TransposedAabb& aabb,
+        const hkcdSimdTree::TransposedAabb& aabbT,
         const hkcdSimdTree::Node* nodes,
         QUERY& query,
-        const unsigned int* stack,
-        unsigned int* __restrict top);
+        const unsigned int* stackBase,
+        unsigned int* __restrict stack);
 
     // src: PC_PDB_2019 0x14166cfe0
     template <>
     void aabbOverlaps_Internal<CompactAndCount_SSE42, 1, 0, 0, hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector> >(
-        const hkcdSimdTree::TransposedAabb& aabb,
+        const hkcdSimdTree::TransposedAabb& aabbT,
         const hkcdSimdTree::Node* nodes,
         hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>& query,
-        const unsigned int* stack,
-        unsigned int* __restrict top)
+        const unsigned int* stackBase,
+        unsigned int* __restrict stack)
     {
-        long long stackSize = top - stack;
+        long long stackSize = stack - stackBase;
         if (stackSize != 0) {
             do {
                 hkIntVector zero;
                 zero.setZero();
                 if ((unsigned long long)stackSize >= 2) {
-                    const hkcdSimdTree::Node& node0 = nodes[top[-2]];
-                    const hkcdSimdTree::Node& node1 = nodes[top[-1]];
+                    const hkcdSimdTree::Node& node0 = nodes[stack[-2]];
+                    const hkcdSimdTree::Node& node1 = nodes[stack[-1]];
 
                     hkIntVector sh0;
                     hkVector4fComparison isInt0;
                     decodeNodeData(node0.m_data, zero, sh0, isInt0);
-                    hkVector4fComparison ov0 = aabb.overlaps_aabb_1v4(node0);
+                    hkVector4fComparison ov0 = aabbT.overlaps_aabb_1v4(node0);
                     hkVector4fComparison ovInt0, ovLeaf0;
                     splitOverlap(ov0, isInt0, ovInt0, ovLeaf0);
                     hkIntVector intIds0;
                     int nInt0 = CompactAndCount_SSE42::compactAndCount(ovInt0, sh0, intIds0);
-                    storeIntVec(top - 2, intIds0);
-                    top = (top + nInt0) - 2;
+                    storeIntVec(stack - 2, intIds0);
+                    stack = (stack + nInt0) - 2;
                     hkIntVector leafIds0;
                     int nLeaf0 = CompactAndCount_SSE42::compactAndCount(ovLeaf0, sh0, leafIds0);
                     emitLeaves(query, leafIds0, nLeaf0);
@@ -2901,33 +2901,33 @@ namespace hkcdSimdTreeUtils {
                     hkIntVector sh1;
                     hkVector4fComparison isInt1;
                     decodeNodeData(node1.m_data, zero, sh1, isInt1);
-                    hkVector4fComparison ov1 = aabb.overlaps_aabb_1v4(node1);
+                    hkVector4fComparison ov1 = aabbT.overlaps_aabb_1v4(node1);
                     hkVector4fComparison ovInt1, ovLeaf1;
                     splitOverlap(ov1, isInt1, ovInt1, ovLeaf1);
                     hkIntVector intIds1;
                     int nInt1 = CompactAndCount_SSE42::compactAndCount(ovInt1, sh1, intIds1);
-                    storeIntVec(top, intIds1);
-                    top += nInt1;
+                    storeIntVec(stack, intIds1);
+                    stack += nInt1;
                     hkIntVector leafIds1;
                     int nLeaf1 = CompactAndCount_SSE42::compactAndCount(ovLeaf1, sh1, leafIds1);
                     emitLeaves(query, leafIds1, nLeaf1);
                 } else {
-                    const hkcdSimdTree::Node& n0 = nodes[*--top];
+                    const hkcdSimdTree::Node& n0 = nodes[*--stack];
                     hkIntVector sh0;
                     hkVector4fComparison isInt0;
                     decodeNodeData(n0.m_data, zero, sh0, isInt0);
-                    hkVector4fComparison ov0 = aabb.overlaps_aabb_1v4(n0);
+                    hkVector4fComparison ov0 = aabbT.overlaps_aabb_1v4(n0);
                     hkVector4fComparison ovInt0, ovLeaf0;
                     splitOverlap(ov0, isInt0, ovInt0, ovLeaf0);
                     hkIntVector intIds0;
                     int nInt0 = CompactAndCount_SSE42::compactAndCount(ovInt0, sh0, intIds0);
-                    storeIntVec(top, intIds0);
-                    top += nInt0;
+                    storeIntVec(stack, intIds0);
+                    stack += nInt0;
                     hkIntVector leafIds0;
                     int nLeaf0 = CompactAndCount_SSE42::compactAndCount(ovLeaf0, sh0, leafIds0);
                     emitLeaves(query, leafIds0, nLeaf0);
                 }
-                stackSize = top - stack;
+                stackSize = stack - stackBase;
             } while (stackSize != 0);
         }
     }
@@ -3615,8 +3615,8 @@ void hkArrayUtil_destruct_DynamicStorage32_SAHBin(Item_14167c180b* t, uint32_t n
 
 // @f4 0x14167c200  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_DynamicStorage32_SAHTask {
-// addr: 0x14005d530
-// src: public symbol name, PC_PDB_2019 0x14005d530
+// addr: 0x14167c200
+// src: public symbol name, PC_PDB_2019 0x14167c200
 
 class hkMemoryAllocator {
 public:
@@ -19210,9 +19210,9 @@ struct UnknownRecord
     int unk04;
     int m_size;
 };
-void hkArrayBase_unsigned_int_popBack(UnknownRecord* record, int value)
+void hkArrayBase_unsigned_int_popBack(UnknownRecord* record, int numToRemove)
 {
-    record->m_size -= value;
+    record->m_size -= numToRemove;
 }
 
 // @f4 0x141690090  Havok/common/base/container/array/hkarray.inl:266
@@ -23352,9 +23352,9 @@ template hkResult hkArray<ns_hkArray_reserveExactly_CodecRawUint::hkcdDynamicTre
 void hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(void* object, void* result, int count);
 
 // src: reasoned; hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint with the count doubled, returning the result pointer. Name unknown.
-void* hkcdDynamicTree_DynamicStorage_reserveLeaves_CodecRawUint(void* object, void* result, int count)
+void* hkcdDynamicTree_DynamicStorage_reserveLeaves_CodecRawUint(void* object, void* result, int numAdditionalLeaves)
 {
-    hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(object, result, count * 2);
+    hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(object, result, numAdditionalLeaves * 2);
     return result;
 }
 
@@ -23637,7 +23637,7 @@ public:
     int m_size;
     int m_capacityAndFlags;
 
-    hkResult* hkArray_trySetSize(hkResult* result, int newSize);
+    hkResult* hkArray_trySetSize(hkResult* result, int size);
 };
 
 __forceinline void destruct(Unknown_Item* items, int count)
@@ -23655,21 +23655,21 @@ __forceinline void construct(Unknown_Item* items, int count)
 }
 
 // Grows the storage if needed, destroys the items past the new size and builds the new ones.
-hkResult* hkArray::hkArray_trySetSize(hkResult* result, int newSize)
+hkResult* hkArray::hkArray_trySetSize(hkResult* result, int size)
 {
     int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < newSize) {
+    if (capacity < size) {
         int doubled = capacity * 2;
-        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, this, newSize < doubled ? doubled : newSize, 0x40);
+        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, this, size < doubled ? doubled : size, 0x40);
         if (result->m_enum != 0) {
             return result;
         }
     } else {
         result->m_enum = 0;
     }
-    destruct(m_data + newSize, m_size - newSize);
-    construct(m_data + m_size, newSize - m_size);
-    m_size = newSize;
+    destruct(m_data + size, m_size - size);
+    construct(m_data + m_size, size - m_size);
+    m_size = size;
     return result;
 }
 }   // namespace ns_hkArray_trySetSize_DynamicStorage32

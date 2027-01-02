@@ -80,22 +80,22 @@ struct FormPair
         TESGlobal* second;
     };
 
-    void ContainerItemExtra_InitItem(TESForm* owner);
+    void ContainerItemExtra_InitItem(TESForm* apOwner);
 };
 
-void FormPair::ContainerItemExtra_InitItem(TESForm* owner)
+void FormPair::ContainerItemExtra_InitItem(TESForm* apOwner)
 {
     if (first)
     {
         uint32_t id = firstId;
-        TESForm::AddCompileIndex(id, owner->GetFile(-1));
+        TESForm::AddCompileIndex(id, apOwner->GetFile(-1));
         first = TESForm_GetFormByNumericID(id);
         if (first)
         {
             if (first->cFormType == 0x2d && second)
             {
                 id = secondId;
-                TESForm::AddCompileIndex(id, owner->GetFile(-1));
+                TESForm::AddCompileIndex(id, apOwner->GetFile(-1));
                 second = dynamic_cast<TESGlobal*>(TESForm_GetFormByNumericID(id));
             }
             return;
@@ -367,9 +367,9 @@ bool ContainerItemExtra_CanFormHaveHealthData(void* apForm)
 
 // @f4 0x14007ee10  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ContainerItemExtra_lambda_4f3eb622_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ContainerItemExtra_lambda_4f3eb622_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -393,9 +393,9 @@ bool ContainerItemExtra_lambda_4f3eb622_operator_call(const uint32_t& key, void*
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool ContainerItemExtra_lambda_67506569_operator_call(void*, void* entry)
+bool ContainerItemExtra_lambda_67506569_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

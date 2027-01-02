@@ -1107,9 +1107,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, layout::BSResource_Entry_TriData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BSFaceGenNiNode_lambda_1d0133c6_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_TriData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, value->pEntry, *key);
+bool BSFaceGenNiNode_lambda_1d0133c6_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_TriData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

@@ -877,36 +877,36 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value);
+    bool SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const ValT* aValue);
 };
 
 // src: PC_PDB_2019 0x140808dc0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value) {
+bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const ValT* aValue) {
     bool result = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[hash & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
-            new (phead) ScatterEntry(*key, *value, sentinel);
+            new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = phead;
             do {
-                if (cur->Key == *key) {
-                    cur->Value = *value;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbCharacter(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbCharacter(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
-                        new (freeEntry) ScatterEntry(*key, *value, phead->pNext);
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
                     } else {
                         while (pcoll->pNext != phead) {
@@ -914,7 +914,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         pcoll->pNext = freeEntry;
-                        new (phead) ScatterEntry(*key, *value, sentinel);
+                        new (phead) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }

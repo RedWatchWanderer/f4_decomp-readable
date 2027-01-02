@@ -2024,27 +2024,27 @@ struct hkMeshVertexBuffer_LockedVertices_Buffer
     uint8_t m_element_m_numValues;
 };
 
-void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const hkMeshVertexBuffer_LockedVertices_Buffer* source,
-                   hkMeshVertexBuffer_LockedVertices_Buffer* dest,
-                   int32_t count)
+void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const hkMeshVertexBuffer_LockedVertices_Buffer* srcBuffer,
+                   hkMeshVertexBuffer_LockedVertices_Buffer* dstBuffer,
+                   int32_t numVertices)
 {
-    uint8_t bytes = source->m_element_m_numValues;
-    if (bytes != dest->m_element_m_numValues)
+    uint8_t bytes = srcBuffer->m_element_m_numValues;
+    if (bytes != dstBuffer->m_element_m_numValues)
         return;
-    if ((uint8_t)(source->m_element_m_dataType - 7) > 1)
+    if ((uint8_t)(srcBuffer->m_element_m_dataType - 7) > 1)
         return;
-    if (dest->m_element_m_dataType != 2)
+    if (dstBuffer->m_element_m_dataType != 2)
         return;
 
-    uint8_t* src = source->m_start;
-    int32_t dstStride = dest->m_stride;
+    uint8_t* src = srcBuffer->m_start;
+    int32_t dstStride = dstBuffer->m_stride;
 
-    int32_t srcStride = source->m_stride;
-    uint8_t* dst = dest->m_start;
+    int32_t srcStride = srcBuffer->m_stride;
+    uint8_t* dst = dstBuffer->m_start;
     switch (bytes)
     {
     case 1:
-        for (int32_t i = 0; i < count; ++i)
+        for (int32_t i = 0; i < numVertices; ++i)
         {
             uint32_t value = *src;
             src += srcStride;
@@ -2053,7 +2053,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const hkMeshVertexBuffer_Lo
         }
         break;
     case 2:
-        for (int32_t i = 0; i < count; ++i)
+        for (int32_t i = 0; i < numVertices; ++i)
         {
             uint32_t value = *(const uint32_t*)src;
             src += srcStride;
@@ -2063,7 +2063,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const hkMeshVertexBuffer_Lo
         }
         break;
     case 3:
-        for (int32_t i = 0; i < count; ++i)
+        for (int32_t i = 0; i < numVertices; ++i)
         {
             uint32_t value = *(const uint32_t*)src;
             dst[0] = (uint8_t)value;
@@ -2074,7 +2074,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const hkMeshVertexBuffer_Lo
         }
         break;
     case 4:
-        for (int32_t i = 0; i < count; ++i)
+        for (int32_t i = 0; i < numVertices; ++i)
         {
             uint32_t value = *(const uint32_t*)src;
             src += srcStride;
@@ -2089,7 +2089,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const hkMeshVertexBuffer_Lo
     {
         int32_t dwords = bytes >> 2;
         int32_t remainder = bytes & 3;
-        for (int32_t i = 0; i < count; ++i)
+        for (int32_t i = 0; i < numVertices; ++i)
         {
             uint8_t* s = src;
             uint8_t* d = dst;
@@ -2174,14 +2174,14 @@ struct VertexBuf {
     unsigned char m_element_m_numValues;   // +0x0D
 };
 
-void hkMeshVertexBufferUtil_convertInt16ToUint8Dword(const VertexBuf* src, VertexBuf* dst, int count) {
-    if (src->m_element_m_numValues == 4 && dst->m_element_m_numValues == 4 && src->m_element_m_dataType == 3 &&
-        (dst->m_element_m_dataType == 7 || dst->m_element_m_dataType == 8)) {
-        const short* s = static_cast<const short*>(src->m_start);
-        unsigned char* d = static_cast<unsigned char*>(dst->m_start);
-        int dstStride = static_cast<int>(static_cast<unsigned __int64>(dst->m_stride) / sizeof(short));
-        int srcStride = src->m_stride;
-        for (int i = 0; i < count; ++i) {
+void hkMeshVertexBufferUtil_convertInt16ToUint8Dword(const VertexBuf* srcBuffer, VertexBuf* dstBuffer, int numVertices) {
+    if (srcBuffer->m_element_m_numValues == 4 && dstBuffer->m_element_m_numValues == 4 && srcBuffer->m_element_m_dataType == 3 &&
+        (dstBuffer->m_element_m_dataType == 7 || dstBuffer->m_element_m_dataType == 8)) {
+        const short* s = static_cast<const short*>(srcBuffer->m_start);
+        unsigned char* d = static_cast<unsigned char*>(dstBuffer->m_start);
+        int dstStride = static_cast<int>(static_cast<unsigned __int64>(dstBuffer->m_stride) / sizeof(short));
+        int srcStride = srcBuffer->m_stride;
+        for (int i = 0; i < numVertices; ++i) {
             int r = s[0];
             int g = s[1];
             int b = s[2];
@@ -2637,14 +2637,14 @@ struct StringRow
     uint8_t m_element_m_numValues;
 };
 
-void hkMeshVertexBufferUtil_convertUint8ToUint16(StringRow* source, StringRow* dest, int32_t rowCount)
+void hkMeshVertexBufferUtil_convertUint8ToUint16(StringRow* srcBuffer, StringRow* dstBuffer, int32_t numVertices)
 {
-    int sourceCount = source->m_element_m_numValues;
-    int32_t sourceStride = source->m_stride;
-    uint8_t* sourceData = source->m_start;
-    int destCount = dest->m_element_m_numValues;
-    int32_t destStride = dest->m_stride;
-    uint16_t* destData = (uint16_t*)dest->m_start;
+    int sourceCount = srcBuffer->m_element_m_numValues;
+    int32_t sourceStride = srcBuffer->m_stride;
+    uint8_t* sourceData = srcBuffer->m_start;
+    int destCount = dstBuffer->m_element_m_numValues;
+    int32_t destStride = dstBuffer->m_stride;
+    uint16_t* destData = (uint16_t*)dstBuffer->m_start;
 
     if (sourceCount > destCount)
         return;
@@ -2652,10 +2652,10 @@ void hkMeshVertexBufferUtil_convertUint8ToUint16(StringRow* source, StringRow* d
     int64_t n = (uint32_t)sourceCount;
     int64_t m = (uint32_t)destCount;
 
-    if (rowCount <= 0)
+    if (numVertices <= 0)
         return;
 
-    uint64_t row = (uint32_t)rowCount;
+    uint64_t row = (uint32_t)numVertices;
     do
     {
         for (int64_t i = 0; i < n; ++i)

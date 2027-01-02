@@ -75,8 +75,8 @@ extern void* NiAnimationKey_ms_inserts[];
 }
 
 // Registers handler slot callbacks in global dispatch tables.
-void NiLinRotKey_RegisterSupportedFunctions(int a, int b) {
-    intptr_t idx = (intptr_t)a * 6 + b;
+void NiLinRotKey_RegisterSupportedFunctions(int eContent, int eType) {
+    intptr_t idx = (intptr_t)eContent * 6 + eType;
     NiAnimationKey_ms_interps[idx] = (void*)&NiLinRotKey_Interpolate;
     NiAnimationKey_ms_curves[idx] = 0;
     NiAnimationKey_ms_equals[idx] = (void*)&NiLinRotKey_Equal;
@@ -108,11 +108,11 @@ void NiLinRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 
 // @f4 0x141c4fb20  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:57
 
-void NiLinRotKey_DeleteArray(void* apArg1)
+void NiLinRotKey_DeleteArray(void* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         operator delete[](rbx);
     }
 }

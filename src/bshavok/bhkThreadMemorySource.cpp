@@ -269,8 +269,8 @@ unsigned int bhkThreadMemorySource_GetPageSize(const bhkThreadMemorySource*)
 }
 
 // @f4 0x141e225a0  bshavok/bhkThreadMemorySource.cpp:1762
-uint64_t bhkThreadMemorySource_Size(void *, const void *object) {
-  const char *bytes = static_cast<const char *>(object);
+uint64_t bhkThreadMemorySource_Size(void *, const void *apPointer) {
+  const char *bytes = static_cast<const char *>(apPointer);
   return *reinterpret_cast<const uint64_t *>(bytes - 0x20) &
          0x1fffffffffffffffULL;
 }
@@ -455,9 +455,9 @@ bool bhkThreadMemorySource::Owns(void* apPointer)
 }   // namespace ns_bhkThreadMemorySource_PointerInHeap
 
 // @f4 0x141e22780  bshavok/bhkThreadMemorySource.cpp:1786
-extern "C" uint64_t bhkThreadMemorySource_TotalSize(void* unk_rcx, uint64_t* unk_rdx_minus_0x20)
+extern "C" uint64_t bhkThreadMemorySource_TotalSize(void* unk_rcx, uint64_t* apPointer)
 {
-    uint64_t value = unk_rdx_minus_0x20[-4];
+    uint64_t value = apPointer[-4];
     uint64_t mask = 0x1fffffffffffffff;
 
     return value & mask;
@@ -646,27 +646,27 @@ struct List {
     uint32_t unk24;
 };
 
-extern "C" void bhkThreadMemorySource_Row_RemoveFullPage(List* self, Node* node)
+extern "C" void bhkThreadMemorySource_Row_RemoveFullPage(List* self, Node* apPage)
 {
-    Node* next = node->pRight;
-    if (next == node) {
+    Node* next = apPage->pRight;
+    if (next == apPage) {
         self->head = nullptr;
         self->tail = nullptr;
     } else {
-        if (node == self->tail) {
+        if (apPage == self->tail) {
             self->tail = nullptr;
         }
-        if (node == self->head) {
+        if (apPage == self->head) {
             self->head = next;
         }
-        Node* prev = node->pLeft;
+        Node* prev = apPage->pLeft;
         next->pLeft = prev;
-        Node* prev2 = node->pLeft;
+        Node* prev2 = apPage->pLeft;
         prev2->pRight = next;
     }
-    uint32_t size = node->usTotalElem;
-    node->pRight = nullptr;
-    node->pLeft = nullptr;
+    uint32_t size = apPage->usTotalElem;
+    apPage->pRight = nullptr;
+    apPage->pLeft = nullptr;
     self->iTotalFreeBlocks -= size;
     self->iTotalBytes += 0xFFFFE000U;
 }
@@ -694,33 +694,33 @@ struct bhkThreadMemorySource_Row {
 };
 
 // Links a fresh block into the pool's block ring and threads its memory into a list of free items.
-void bhkThreadMemorySource_Row_AddPage(bhkThreadMemorySource_Row* pool, bhkThreadMemorySource_BlockPage* block, int bytes, bhkThreadMemorySource_Row_AddPage_Item* memory)
+void bhkThreadMemorySource_Row_AddPage(bhkThreadMemorySource_Row* pool, bhkThreadMemorySource_BlockPage* apPage, int aiBufferSize, bhkThreadMemorySource_Row_AddPage_Item* apBuffer)
 {
     pool->iTotalBytes += 0x2000;
     if (pool->pPageList) {
-        block->pRight = pool->pPageList;
-        block->pLeft = pool->pPageList->pLeft;
-        pool->pPageList->pLeft->pRight = block;
-        pool->pPageList->pLeft = block;
+        apPage->pRight = pool->pPageList;
+        apPage->pLeft = pool->pPageList->pLeft;
+        pool->pPageList->pLeft->pRight = apPage;
+        pool->pPageList->pLeft = apPage;
     } else {
-        block->pLeft = block;
-        block->pRight = block;
+        apPage->pLeft = apPage;
+        apPage->pRight = apPage;
     }
     bhkThreadMemorySource_Row_AddPage_Item* freeItems = 0;
     uint16_t uselemcount = 0;
-    while (bytes >= pool->iElemSize) {
-        memory->next = freeItems;
-        freeItems = memory;
-        bytes -= pool->iElemSize;
-        memory = (bhkThreadMemorySource_Row_AddPage_Item*)((char*)memory + pool->iElemSize);
+    while (aiBufferSize >= pool->iElemSize) {
+        apBuffer->next = freeItems;
+        freeItems = apBuffer;
+        aiBufferSize -= pool->iElemSize;
+        apBuffer = (bhkThreadMemorySource_Row_AddPage_Item*)((char*)apBuffer + pool->iElemSize);
         ++uselemcount;
     }
-    block->pBlocks = freeItems;
-    block->usFreeElem = uselemcount;
-    block->usTotalElem = uselemcount;
-    pool->pCurrAlloc = block;
+    apPage->pBlocks = freeItems;
+    apPage->usFreeElem = uselemcount;
+    apPage->usTotalElem = uselemcount;
+    pool->pCurrAlloc = apPage;
     pool->iTotalFreeBlocks += uselemcount;
-    pool->pPageList = block;
+    pool->pPageList = apPage;
 }
 
 // @f4 0x141e22bf0  bshavok/bhkThreadMemorySource.cpp:387

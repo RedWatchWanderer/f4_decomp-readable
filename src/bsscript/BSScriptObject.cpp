@@ -1352,8 +1352,8 @@ extern "C" {
     uint64_t BSScript_Object_GetHandle(void* param);
 }
 
-bool std_Callable_obj_lambda_aa508c04_0_ApplyX_bool_BSScript_Object(void* self, void* param) {
-    uint64_t result = BSScript_Object_GetHandle(param);
+bool std_Callable_obj_lambda_aa508c04_0_ApplyX_bool_BSScript_Object(void* self, void* _V0) {
+    uint64_t result = BSScript_Object_GetHandle(_V0);
     return result == *(uint64_t*)self;
 }
 
@@ -1528,7 +1528,7 @@ void* std_Func_base_scalar_deleting_dtor_bool_Object(void** self, uint32_t flags
 
 // @f4 0x1426ee620
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_aa508c04 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_bool_Object[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -1538,7 +1538,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_t flags)
 {
     vftable = std_Func_base_vftable_bool_Object;
@@ -1682,10 +1682,10 @@ struct ScriptArrayCallbackImpl1 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_aa508c0490b5d03f84e8df305b079f1d>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl1* ThreadScrapFunction_aa508c04_Copy(const ScriptArrayCallbackImpl1* impl, void* where)
+ScriptArrayCallbackImpl1* ThreadScrapFunction_aa508c04_Copy(const ScriptArrayCallbackImpl1* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(where);
+    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl1*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl1)));
     }
@@ -1726,10 +1726,10 @@ struct ScriptArrayCallbackImpl3 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_c4dfd8b813eb5a6fb55e5f83560882ce>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl3* ThreadScrapFunction_c4dfd8b8_Copy(const ScriptArrayCallbackImpl3* impl, void* where)
+ScriptArrayCallbackImpl3* ThreadScrapFunction_c4dfd8b8_Copy(const ScriptArrayCallbackImpl3* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(where);
+    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
@@ -1839,8 +1839,8 @@ struct TargetObject {
     uint64_t _Callee;
 };
 
-bool std_Func_impl_Do_call_lambda_aa508c04(TargetObject* self, void* param) {
-    uint64_t result = BSScript_Object_GetHandle(param);
+bool std_Func_impl_Do_call_lambda_aa508c04(TargetObject* self, void* _V0) {
+    uint64_t result = BSScript_Object_GetHandle(_V0);
     return result == self->_Callee;
 }
 
@@ -1956,10 +1956,10 @@ struct ScriptArrayCallbackImpl1 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_aa508c0490b5d03f84e8df305b079f1d>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl1* ThreadScrapFunction_aa508c04_Move(const ScriptArrayCallbackImpl1* impl, void* where)
+ScriptArrayCallbackImpl1* ThreadScrapFunction_aa508c04_Move(const ScriptArrayCallbackImpl1* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(where);
+    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl1*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl1)));
     }
@@ -2000,10 +2000,10 @@ struct ScriptArrayCallbackImpl3 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_c4dfd8b813eb5a6fb55e5f83560882ce>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl3* ThreadScrapFunction_c4dfd8b8_Move(const ScriptArrayCallbackImpl3* impl, void* where)
+ScriptArrayCallbackImpl3* ThreadScrapFunction_c4dfd8b8_Move(const ScriptArrayCallbackImpl3* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(where);
+    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }

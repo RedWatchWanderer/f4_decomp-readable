@@ -165,7 +165,7 @@ RefObject* NiStream_GetObjectFromLinkID(void* obj);
 
 // Refreshes the owner: updates its flags object (clears bit 4, sets bits 1 and 2), then replaces its held reference
 // with the one looked up from the counted object.
-void bhkNPCollisionObject_LinkObject(FlagOwner* owner, Counted* counted) {
+void bhkNPCollisionObject_LinkObject(FlagOwner* owner, Counted* arStream) {
     NiCollisionObject_LinkObject(owner);
 
     FlagValue* apObject = owner->m_pkSceneObject;
@@ -174,10 +174,10 @@ void bhkNPCollisionObject_LinkObject(FlagOwner* owner, Counted* counted) {
         apObject->m_uFlags = (flags & ~0x10ull) | 6ull;
     }
 
-    if (counted->m_BSStreamHeader_uiVersion < 0x78u) {
-        NiStream_GetObjectFromLinkID(counted);
+    if (arStream->m_BSStreamHeader_uiVersion < 0x78u) {
+        NiStream_GetObjectFromLinkID(arStream);
     }
-    RefObject* newValue = NiStream_GetObjectFromLinkID(counted);
+    RefObject* newValue = NiStream_GetObjectFromLinkID(arStream);
 
     owner->spSystem = newValue;
 }

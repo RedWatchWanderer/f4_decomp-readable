@@ -304,11 +304,11 @@ void Projectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSav
 
 // src: RTTI (slot 17 of FlameProjectile's vtable). Saves the base projectile, then
 // its two floats at +0x270 and +0x274.
-void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer)
+void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* apSaveGameBuffer)
 {
-    Projectile_SaveGame(projectile, buffer);
-    FlameProjectileWrite(buffer, projectile->fExpirationTimer);
-    FlameProjectileWrite(buffer, projectile->fConeAngle);
+    Projectile_SaveGame(projectile, apSaveGameBuffer);
+    FlameProjectileWrite(apSaveGameBuffer, projectile->fExpirationTimer);
+    FlameProjectileWrite(apSaveGameBuffer, projectile->fConeAngle);
 }
 
 // @f4 0x140fb8210  game/ai/combat/FlameProjectile.cpp:382
@@ -880,12 +880,12 @@ void init_bhkConvert_vHk2BSScaleSC_FlameProjectile()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FlameProjectile
 
 // @f4 0x142be8730
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

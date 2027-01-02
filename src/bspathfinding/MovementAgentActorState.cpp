@@ -290,13 +290,13 @@ struct BSPathingStreamRead
     virtual void unknown050(uint8_t* flag);
 };
 
-void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStreamRead& source)
+void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStreamRead& arInitStream)
 {
     uint32_t value;
-    source.DoRead(&value);
+    arInitStream.DoRead(&value);
     object->ePriority = value;
     uint8_t bactive = 1;
-    source.unknown050(&bactive);
+    arInitStream.unknown050(&bactive);
     object->eState = bactive ? 1 : 2;
 }
 }   // namespace ns_MovementAgentActorState_Init
@@ -453,16 +453,16 @@ void BSPathingFaceTarget_Write(void* value, BSPathingStreamWrite* stream);   // 
 
 // src: RTTI (slot 11 of MovementAgentActorState's vtable). Saves the member at
 // +0x30, the data's point and speed, then the values at +0x58 and +0x70.
-void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, BSPathingStreamWrite* stream)
+void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, BSPathingStreamWrite* arStream)
 {
-    BSPathingFaceTarget_Write(state->unk30, stream);
+    BSPathingFaceTarget_Write(state->unk30, arStream);
     MovementActorData* data = state->spParameters;
-    stream->WriteFloat(data->x);
-    stream->WriteFloat(data->y);
-    stream->WriteFloat(data->z);
-    stream->WriteFloat(state->spParameters->fAngleAcceleration);
-    stream->WriteUInt32(state->eState);
-    stream->WriteUInt32(state->ePriority);
+    arStream->WriteFloat(data->x);
+    arStream->WriteFloat(data->y);
+    arStream->WriteFloat(data->z);
+    arStream->WriteFloat(state->spParameters->fAngleAcceleration);
+    arStream->WriteUInt32(state->eState);
+    arStream->WriteUInt32(state->ePriority);
 }
 
 // @f4 0x142503110  bspathfinding/bspathingstream.h:142

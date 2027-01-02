@@ -8,10 +8,10 @@
 
 void BSBoneSwitchGeneratorBoneData_ctor(void* apThis);
 
-void finishLoadedObjectBSBoneSwitchGeneratorBoneData(void* apThis)
+void finishLoadedObjectBSBoneSwitchGeneratorBoneData(void* p)
 {
-	if (apThis)
-		BSBoneSwitchGeneratorBoneData_ctor(apThis);
+	if (p)
+		BSBoneSwitchGeneratorBoneData_ctor(p);
 }
 
 // @f4 0x141df0dc0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorBoneDataReflection.cpp:84

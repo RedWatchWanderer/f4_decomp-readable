@@ -53,10 +53,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool Perks_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool Perks_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1033,15 +1033,15 @@ bool FindReferenceCountedPerk(ReferenceCountedPerk* arItem, void* apPerk)
 // @f4 0x1409c98d0  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& Perks_lambda_fd7265fe_ctor(const Handle32& other);
+    Handle32& Perks_lambda_fd7265fe_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::Perks_lambda_fd7265fe_ctor(const Handle32& other)
+Handle32& Handle32::Perks_lambda_fd7265fe_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -1074,9 +1074,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool Perks_lambda_32fe06de_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool Perks_lambda_32fe06de_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -1170,7 +1170,7 @@ struct Elem1_0
 	char pad0c[0x4];
 };
 
-unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Object* apThis, unsigned __int64 auiArg1)
+unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Object* apThis, unsigned __int64 aP0)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -1180,7 +1180,7 @@ unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Obj
 	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = auiArg1;
+	v1->u0 = aP0;
 	v1->u8 = 1;
 	}
 	}
@@ -1193,18 +1193,18 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(unsigned __int64, unsigned int);
 
-unsigned __int64 CheckAllocArray_PerkRankData(unsigned __int64 auiArg0, unsigned int auiArg1)
+unsigned __int64 CheckAllocArray_PerkRankData(unsigned __int64 apArray, unsigned int auiInitialSize)
 {
-	if (!auiArg0)
+	if (!apArray)
 	{
 	unsigned __int64 r1 = (unsigned __int64)operator new(0x18);
 	if (r1)
 	{
-	return BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(r1, auiArg1);
+	return BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(r1, auiInitialSize);
 	}
 	return r1;
 	}
-	return auiArg0;
+	return apArray;
 }
 
 // @f4 0x1409c9be0  game/ai/Perks.cpp:63
@@ -1229,18 +1229,18 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(unsigned __int64, unsigned int);
 
-unsigned __int64 CheckAllocArray_ReferenceCountedPerk(unsigned __int64 auiArg0, unsigned int auiArg1)
+unsigned __int64 CheckAllocArray_ReferenceCountedPerk(unsigned __int64 apArray, unsigned int auiInitialSize)
 {
-	if (!auiArg0)
+	if (!apArray)
 	{
 	unsigned __int64 r1 = (unsigned __int64)operator new(0x18);
 	if (r1)
 	{
-	return BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(r1, auiArg1);
+	return BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(r1, auiInitialSize);
 	}
 	return r1;
 	}
-	return auiArg0;
+	return apArray;
 }
 
 // @f4 0x1409c9d50  bscore/bstarrayalg.h:197
@@ -1775,18 +1775,18 @@ template void BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::MoveItems(u
 template void BSTArray<PerkRankData*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1409cacc0  bscore/BSTArray.inl:1146
-void BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x1409cad20  bscore/BSTArray.inl:1146

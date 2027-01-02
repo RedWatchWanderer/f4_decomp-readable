@@ -328,14 +328,14 @@ struct Effect {
 
 // Allocates, constructs, and initializes an active effect instance under guarded TLS tag 0x5c.
 // src: PC_PDB_2019 0x140c5b4f0
-void* DisguiseEffect_Instantiate(void* a, void* b, void* c) {
+void* DisguiseEffect_Instantiate(void* apCaster, void* apSpell, void* apEffect) {
     AutoTag guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     Effect* peffect = reinterpret_cast<Effect*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa0, 0, false));
     if (peffect) {
-        ActiveEffect_ctor(peffect, a, b, c);
+        ActiveEffect_ctor(peffect, apCaster, apSpell, apEffect);
         peffect->eState = 0;
         peffect->vtbl = DisguiseEffect_vftable;
     } else {
@@ -1175,12 +1175,10 @@ void init_bhkConvert_vHk2BSScaleSC_DisguiseEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DisguiseEffect
 
 // @f4 0x142bd4ed0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -46,9 +46,9 @@ public:
 };
 
 // Builds the modifier; a non-zero mode also sets the 0x7e flag bits.
-BSAlignBoneModifier::BSAlignBoneModifier(AlignMode mode) : m_targetName(mode)
+BSAlignBoneModifier::BSAlignBoneModifier(AlignMode flag) : m_targetName(flag)
 {
-    if (mode.m_finishing)
+    if (flag.m_finishing)
         flags = 0x7e;
 }
 
@@ -241,11 +241,11 @@ public:
 
 extern Type* BSIAlignBoneModifierSingleton_pInstanceS;
 
-void BSIAlignBoneModifierSingleton_GetTargetInfo(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned __int64 auiArg8)
+void BSIAlignBoneModifierSingleton_GetTargetInfo(unsigned __int64 arContext, unsigned int aModifierContext, unsigned __int64 apTargetBoneNameC, unsigned char abMirrored, unsigned __int64 arWeapParentMSC, unsigned __int64 arWeapMS, unsigned __int64 arWeapMirrorMSC, unsigned __int64 arHasTarget, unsigned __int64 arTargetMS)
 {
 	Type* instanceS = BSIAlignBoneModifierSingleton_pInstanceS;
 	if (instanceS)
 	{
-	instanceS->GetTargetInfoImpl(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
+	instanceS->GetTargetInfoImpl(arContext, aModifierContext, apTargetBoneNameC, abMirrored, arWeapParentMSC, arWeapMS, arWeapMirrorMSC, arHasTarget, arTargetMS);
 	}
 }

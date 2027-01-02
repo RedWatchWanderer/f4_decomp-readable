@@ -3514,10 +3514,10 @@ Scaleform_RangeDataArray_ConstIterator* Scaleform_RangeDataArray_ConstIterator_o
 }   // namespace ns_Scaleform_RangeDataArray_ConstIterator_operator_add
 
 // @f4 0x142277de0  Scaleform/kernel/sf_array.h:683
-uint64_t * Scaleform_ArrayBase_Iterator_operator_add(uint64_t *argument1,uint64_t *argument2,int argument3)
+uint64_t * Scaleform_ArrayBase_Iterator_operator_add(uint64_t *argument1,uint64_t *argument2,int delta)
 {
   *argument2 = *argument1;
-  argument2[1] = (int64_t)argument3 + argument1[1];
+  argument2[1] = (int64_t)delta + argument1[1];
   return argument2;
 }
 
@@ -7689,9 +7689,9 @@ void* Scaleform_Render_Text_Paragraph_GetIteratorAt(Object* apArg1, void* apArg2
 
 uint64_t Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(layout::RangeDataArray_TextFormat*, int64_t);
 
-uint8_t* Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText(layout::RangeDataArray_TextFormat* self, uint8_t* a1, int64_t a2)
+uint8_t* Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText(layout::RangeDataArray_TextFormat* self, uint8_t* a1, int64_t index)
 {
-    uint64_t ptr = Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(self, a2);
+    uint64_t ptr = Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(self, index);
     *(uint64_t*)(a1) = (uint64_t)self;
     *(uint64_t*)(a1 + 0x8) = (uint64_t)0;
     if ((int64_t)ptr >= (int64_t)0) {
@@ -7713,9 +7713,9 @@ uint8_t* Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text
 
 uint64_t Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(layout::RangeDataArray_TextFormat*, int64_t);
 
-uint8_t* Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText_2(layout::RangeDataArray_TextFormat* self, uint8_t* a1, int64_t a2)
+uint8_t* Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText_2(layout::RangeDataArray_TextFormat* self, uint8_t* a1, int64_t index)
 {
-    uint64_t ptr = Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(self, a2);
+    uint64_t ptr = Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(self, index);
     *(uint64_t*)(a1) = (uint64_t)self;
     *(uint64_t*)(a1 + 0x8) = (uint64_t)0;
     if ((int64_t)ptr >= (int64_t)0) {
@@ -10516,11 +10516,11 @@ namespace ns_Scaleform_Range_MoveIndex {
 struct Range { __int64 Index; unsigned __int64 Length; };   // the members used here
 
 // src: PC_PDB_2019 0x14227ed70
-long long Scaleform_Range_MoveIndex(Range* self, long long amount) {
+long long Scaleform_Range_MoveIndex(Range* self, long long delta) {
     long long room = self->Length;
-    if (amount > room) amount = room;
-    self->Index += amount;
-    self->Length = room - amount;
+    if (delta > room) delta = room;
+    self->Index += delta;
+    self->Length = room - delta;
     return self->Index;
 }
 }   // namespace ns_Scaleform_Range_MoveIndex

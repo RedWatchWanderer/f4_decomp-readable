@@ -290,11 +290,11 @@ extern "C" void Json_Reader_parse_jsoncpp(void* self, const char* begin, const c
 
 // Replaces the owner's name and restarts the range parse over it.
 // src: reasoned name
-void Json_Reader_parse_basic_string(Json::Reader* self, const EngineString& name, void* argument, bool flag)
+void Json_Reader_parse_basic_string(Json::Reader* self, const EngineString& document, void* root, bool collectComments)
 {
-    if (&self->document_ != &name)
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&self->document_, &name, 0, (size_t)-1);
+    if (&self->document_ != &document)
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&self->document_, &document, 0, (size_t)-1);
 
     const char* text = self->document_.c_str();
-    Json_Reader_parse_jsoncpp(self, text, text + self->document_._Mysize, argument, flag);
+    Json_Reader_parse_jsoncpp(self, text, text + self->document_._Mysize, root, collectComments);
 }

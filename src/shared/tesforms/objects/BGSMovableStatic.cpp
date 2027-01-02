@@ -522,7 +522,7 @@ struct Obj {
     void* pSoundLoop;
 };
 
-void BGSMovableStatic_SetLoopingSound(Obj* self, void* v) { self->pSoundLoop = v; }
+void BGSMovableStatic_SetLoopingSound(Obj* self, void* apSound) { self->pSoundLoop = apSound; }
 
 // @f4 0x1429c17f0  shared/tesforms/objects/BGSMovableStatic.cpp:60
 extern unsigned char BGSMovableStaticRegister[];

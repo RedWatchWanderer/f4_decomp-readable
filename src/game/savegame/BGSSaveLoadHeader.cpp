@@ -277,7 +277,7 @@ NiTexture* NiTexture_CreateEmpty(const FixedString* name, uint32_t flags, uint32
 void* BSGraphics_Renderer_CreateTextureFromBuffer(RendererTextures* textures, uint32_t width, uint32_t height, const void* pixels, bool a, bool b, uint32_t format, uint32_t usage, bool c);
 
 // Reads one level of an image into scrap memory and wraps it in a new renderer texture.
-void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* out, BGSSaveLoadFile* apFile, uint32_t aiOffset, uint32_t aiWidth, uint32_t aiHeight, int type, uint32_t aeUsage)
+void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* aspTexture, BGSSaveLoadFile* apFile, uint32_t aiOffset, uint32_t aiWidth, uint32_t aiHeight, int type, uint32_t aeUsage)
 {
     BGSSaveLoadFile_SeekSet(apFile, aiOffset);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -293,7 +293,7 @@ void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* out, BGSSaveLoadFile*
         BSFixedString_dtor(&name);
     }
     psrctex->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, aiWidth, aiHeight, pixels, false, false, aeUsage, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
-    *out = psrctex;
+    *aspTexture = psrctex;
     ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pixels);
 }
 }   // namespace ns_BGSSaveLoadHeader_LoadScreenshot
@@ -645,12 +645,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadHeader()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadHeader
 
 // @f4 0x142bd81d0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

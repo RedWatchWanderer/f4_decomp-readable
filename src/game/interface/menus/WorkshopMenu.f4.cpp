@@ -1813,13 +1813,13 @@ static __forceinline float TickFloat(uint64_t ticks, float wrap)
 // closing (which leaves the workshop), and the frame update (the menu's animations, finished item loads, the
 // selected item's state and the happiness bar). The message is always passed on.
 // src: PC_PDB_2019 0x140bef5e0
-UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
+UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& arMessage)
 {
     MemoryContextScope context(0x42);
-    switch (message.eType) {
+    switch (arMessage.eType) {
     case kMessage_UserEvent:
-        if (message.QData()) {
-            const BSFixedString& event = static_cast<BSUIMessageData*>(message.QData())->fixedString;
+        if (arMessage.QData()) {
+            const BSFixedString& event = static_cast<BSUIMessageData*>(arMessage.QData())->fixedString;
             bool placementStatusChanged = event == strPlacementStatusChanged;
             if (event == strUpdateButtons || event == strItemScrapped || placementStatusChanged) {
                 if (!placementStatusChanged) {
@@ -1856,8 +1856,8 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
             spworkshop = other;
         }
         bool closingAll = false;
-        if (message.QData()) {
-            const BSFixedString& name = static_cast<BSUIMessageData*>(message.QData())->fixedString;
+        if (arMessage.QData()) {
+            const BSFixedString& name = static_cast<BSUIMessageData*>(arMessage.QData())->fixedString;
             closingAll = name == InterfaceStrings::QClosingAllMenus();
         }
         if (Workshop::QEnabled()) {

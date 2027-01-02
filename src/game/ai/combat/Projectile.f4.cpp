@@ -151,7 +151,7 @@ class BGSSaveGameBuffer
 public:
     virtual ~BGSSaveGameBuffer();
     void SaveFormID(const TESForm* apForm, unsigned int auiVersion);
-    void SaveDataEndian(const void* apData, unsigned int auiLength, unsigned int auiSize, unsigned int auiVersion);
+    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
     template <class T>
     void SaveData(const T* apValues, unsigned int auiSize, unsigned int auiVersion)
     {
@@ -7248,7 +7248,7 @@ void SendHit(const NiPointer<TESObjectREFR>& arspTarget, const NiPointer<TESObje
 class TESTrapListener
 {
 public:
-    static bool CheckTargetValid(TESObjectREFR* apTarget, TESObjectREFR* apTrap);
+    static bool CheckTargetValid(TESObjectREFR* apTrigger, TESObjectREFR* apTarget);
 };
 
 
@@ -7460,8 +7460,6 @@ public:
     NiCollisionObject* m_spCollisionObject;
     NiTFlags<uint64_t, NiAVObject> m_uFlags;
 };
-
-class NiTimeController;
 
 template <class T>
 class NiPointer

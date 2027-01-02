@@ -56,29 +56,29 @@ static_assert(sizeof(hkbGeneratorOutput::Tracks) == 0x10, "First track header of
 
 class hkbRagdollModifierUtils
 {
-    static void setRealTrackData(hkbGeneratorOutput& output, int trackId, float value);
+    static void setRealTrackData(hkbGeneratorOutput& inOut, int trackId, float trackData);
 };
 
 // src: PC_PDB_2019 0x141fcd310
-void hkbRagdollModifierUtils::setRealTrackData(hkbGeneratorOutput& output, int trackId, float value)
+void hkbRagdollModifierUtils::setRealTrackData(hkbGeneratorOutput& inOut, int trackId, float trackData)
 {
-    hkbGeneratorOutput::Tracks& tracks = *output.m_tracks;
+    hkbGeneratorOutput::Tracks& tracks = *inOut.m_tracks;
     if (tracks.m_masterHeader.m_numTracks <= trackId ||
         (tracks.headers()[trackId].m_flags & hkbGeneratorOutput::TrackHeader::kDisabled))
         return;
 
-    hkbGeneratorOutput::Track track = output.getTrack(trackId);
+    hkbGeneratorOutput::Track track = inOut.getTrack(trackId);
     if (track.m_header->m_capacity > 0)
     {
-        *static_cast<float*>(track.m_data) = value;
+        *static_cast<float*>(track.m_data) = trackData;
         track.m_header->m_onFraction = 1.0f;
     }
 }
 
 // @f4 0x141fcd350  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_int_int_hkbRagdollModifierUtils(int apArg1, int apArg2)
+int hkMath_min2_int_int_hkbRagdollModifierUtils(int x, int y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x141fcd360  Havok/common/base/types/hkBaseTypes.h:749

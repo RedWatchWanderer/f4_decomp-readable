@@ -763,17 +763,17 @@ void DoCrossFade(void* arTrack, void* arFinale)
 // @f4 0x1404b9a00  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* arArray, void* arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
-    while (low < high) {
-        unsigned int pivotPosition = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(range, items, low, high);
+    while (aiLowIndex < aiHighIndex) {
+        unsigned int pivotPosition = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivotPosition != 0) {
-            ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(range, items, low, pivotPosition - 1);
+            ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivotPosition >= range->count - 1) {
+        if (pivotPosition >= arArray->count - 1) {
             break;
         }
-        low = pivotPosition + 1;
+        aiLowIndex = pivotPosition + 1;
     }
 }
 

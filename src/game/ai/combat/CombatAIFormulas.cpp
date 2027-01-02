@@ -94,11 +94,11 @@ float CombatAIFormulas_CalcDefensiveMult(Actor* apActor)
 // @f4 0x14123b730  game/ai/combat/CombatAIFormulas.cpp:51
 extern "C" TESCombatStyle* Actor_GetCombatStyle(void* self);
 
-extern "C" float CombatAIFormulas_CalcOffensiveMultOffset(void* self)
+extern "C" float CombatAIFormulas_CalcOffensiveMultOffset(void* apActor)
 {
-    TESCombatStyle* a = Actor_GetCombatStyle(self);
+    TESCombatStyle* a = Actor_GetCombatStyle(apActor);
     float value = a->GeneralData.fOffensiveMult;
-    TESCombatStyle* b = Actor_GetCombatStyle(self);
+    TESCombatStyle* b = Actor_GetCombatStyle(apActor);
     value -= b->GeneralData.fDefensiveMult;
     return value;
 }
@@ -323,7 +323,7 @@ void* CombatAIFormulas_lambda_b234320d_operator_bool_cdecl_CombatMathUtilities_G
 }
 
 // @f4 0x14123bba0  game/ai/combat/CombatPathingRequest.h:70
-void* CombatAIFormulas_lambda_463b270b_ctor(void** self, void* value) { *self = value; return self; }
+void* CombatAIFormulas_lambda_463b270b_ctor(void** self, void* _Point) { *self = _Point; return self; }
 
 // @f4 0x14123bbb0  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatAIFormulas_lambda_463b270b_operator_call {

@@ -546,15 +546,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 void BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(Array* array, uint32_t* scratch);
 
 // Empties the array: runs BSTArray_ForEach_BSPrecomputedNavmeshInfoPath on it, then frees the block when asked and sets the size to 0.
-void ClearArray_BSNavmeshInfo(Array* array, bool abFreeMemory)
+void ClearArray_BSNavmeshInfo(Array* arArray, bool abFreeMemory)
 {
     uint32_t scratch;
-    BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(array, &scratch);
-    if (array->data) {
+    BSTArray_ForEach_BSPrecomputedNavmeshInfoPath(arArray, &scratch);
+    if (arArray->data) {
         if (abFreeMemory) {
-            array->Deallocate();
+            arArray->Deallocate();
         }
-        array->size = 0;
+        arArray->size = 0;
     }
 }
 }   // namespace ns_ClearArray_BSNavmeshInfo

@@ -58,14 +58,14 @@ void BSListenSocket_Accept(void*, void*, void*);
 unsigned int BSCompanionDirectConnection_ctor(unsigned __int64, unsigned __int64);
 void BSListenSocket_Renew(void*);
 
-unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis, Arg1* apArg1)
+unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis, Arg1* arRenewed)
 {
 	BSSocketError error;
 	Local10 kLocal10;
 	kLocal10.u0 = 0xffffffffffffffff;
 	BSListenSocket_Accept(&apThis->k8, &error, &kLocal10);
 	unsigned int platformCode = error.PlatformCode;
-	apArg1->u0 = 0;
+	arRenewed->u0 = 0;
 	if (BSSocketError_NONE == platformCode)
 	{
 	unsigned __int64 r2 = (unsigned __int64)operator new(0x108);
@@ -79,7 +79,7 @@ unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis,
 	if (BSSocketError_INACTIVEDISABLED == platformCode)
 	{
 	BSListenSocket_Renew(&apThis->k8);
-	apArg1->u0 = 1;
+	arRenewed->u0 = 1;
 	}
 	return 0;
 }

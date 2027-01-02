@@ -578,18 +578,18 @@ extern "C" BSFixedString strUpdateButtons; // src: STRING "Update Buttons"
 extern "C" ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // src: PC_PDB_2019 0x140bf2f60
-BSEventNotifyControl WorkshopMenu::ProcessEvent(const PickRefUpdateEvent& event, BSTEventSource<PickRefUpdateEvent>*)
+BSEventNotifyControl WorkshopMenu::ProcessEvent(const PickRefUpdateEvent& arEvt, BSTEventSource<PickRefUpdateEvent>*)
 {
     NiPointer<TESObjectREFR> pickedRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hPlacementItem, pickedRef);
     TESObjectREFR* reference = pickedRef.get();
-    if (event.HasChanged || event.ActivateDistChange || event.ConnectionTypeChange) {
+    if (arEvt.HasChanged || arEvt.ActivateDistChange || arEvt.ConnectionTypeChange) {
         if (!reference || !reference->AsActor() || !reference->IsDead(false) || Workshop::IsTurret(reference))
             BSUIMessageData::SendUIStringMessage(InterfaceStrings::QWorkshopMenu(), kUpdate, strUpdateButtons);
     }
 
     const bool bisElectricalDevice = reference && (PowerUtils::ItemIsPowerConnection(*reference) || reference->IsSpline());
-    if (event.HasChanged && powerConnectionContext != bisElectricalDevice) {
+    if (arEvt.HasChanged && powerConnectionContext != bisElectricalDevice) {
         BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kWorkshopPower);
         if (bisElectricalDevice)
             BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kWorkshopPower);
@@ -2396,10 +2396,10 @@ struct Object4
     int uiUniqueIndex; // +0xec
 };
 
-unsigned char WorkshopMenu_lambda_248698bd_operator_call(void* apArg1, Object* apArg2, BSTTuple* aItem)
+unsigned char WorkshopMenu_lambda_248698bd_operator_call(void* apArg1, Object* aarrayItem, BSTTuple* aItem)
 {
     unsigned char value;
-    if (((apArg2->First != 0 && aItem->First != 0) && apArg2->First->pFormToLoad == aItem->First->pFormToLoad) && apArg2->First->uiUniqueIndex == aItem->First->uiUniqueIndex)
+    if (((aarrayItem->First != 0 && aItem->First != 0) && aarrayItem->First->pFormToLoad == aItem->First->pFormToLoad) && aarrayItem->First->uiUniqueIndex == aItem->First->uiUniqueIndex)
     {
         value = 1;
     }
@@ -2407,10 +2407,10 @@ unsigned char WorkshopMenu_lambda_248698bd_operator_call(void* apArg1, Object* a
     {
         value = 0;
     }
-    if (apArg2->First != 0)
+    if (aarrayItem->First != 0)
     {
-        Object4* value2 = apArg2->First;
-        long result = _InterlockedExchangeAdd((long*)&apArg2->First->iRefCount, -1);
+        Object4* value2 = aarrayItem->First;
+        long result = _InterlockedExchangeAdd((long*)&aarrayItem->First->iRefCount, -1);
         if ((result - 1) == 0)
         {
             value2->vf0(-1 + 2, aItem);
@@ -5877,11 +5877,11 @@ struct std_unique_ptr_WorkshopMenu_FXWorkshopMenu
     }
 };
 
-void BSGFxObject_make_unique_ptr_WorkshopMenu(std_unique_ptr_WorkshopMenu_FXWorkshopMenu* dst, void* arParam1)
+void BSGFxObject_make_unique_ptr_WorkshopMenu(std_unique_ptr_WorkshopMenu_FXWorkshopMenu* arPointer, void* arParam1)
 {
     void* memory = operator new(0x1e8);
     std_unique_ptr_WorkshopMenu_FXWorkshopMenu made(memory ? new (memory) FXWorkshopMenu(arParam1) : 0);
-    *dst = made;
+    *arPointer = made;
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_WorkshopMenu
 
@@ -6968,17 +6968,17 @@ struct RefObject {
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_WorkshopMenuGeometry(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_WorkshopMenuGeometry(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_WorkshopMenuGeometry(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_WorkshopMenuGeometry(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->uiRefCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->uiRefCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
             delete ptmp;
     }
@@ -7018,13 +7018,13 @@ struct Ptr {
     Base* _Myptr;
 
     // src: reasoned name
-    Ptr* __fastcall MoveAssign(Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* _Right);
 };
 
-Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
-    if (this != rhs) {
-        Base* np = rhs->_Myptr;
-        rhs->_Myptr = 0;
+Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
+    if (this != _Right) {
+        Base* np = _Right->_Myptr;
+        _Right->_Myptr = 0;
         Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
@@ -7649,12 +7649,12 @@ void ReleaseRange(BSTArray* self, uint32_t index, uint32_t aiCount)
 // @f4 0x140bffde0  bsmenu/bstinterpolator.inl:49
 extern "C" float BSTInterpolator_GetInterpolationValue_float(void* self);
 
-extern "C" void BSTInterpolator_GetCurrent(void* self, float* out)
+extern "C" void BSTInterpolator_GetCurrent(void* self, float* aCurrent)
 {
     float t = BSTInterpolator_GetInterpolationValue_float(self);
     float lo = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 4);
     float hi = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
-    *out = lo + (hi - lo) * t;
+    *aCurrent = lo + (hi - lo) * t;
 }
 
 // @f4 0x140bffe60  bsmenu/bstinterpolator.inl:81

@@ -68,7 +68,7 @@ void* getVtablehkpLimitedHingeConstraintData(void* apArg1, void* apArg2, void* a
 
 // @f4 0x141df23f0  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.h:96
 namespace ns_hkpLimitedHingeConstraintData_ctor_hkFinishLoadedObjectFlag {
-// addr: 0x141de8820
+// addr: 0x141df23f0
 // src: reasoned from disassembly of prismatic constraint data construction
 
 

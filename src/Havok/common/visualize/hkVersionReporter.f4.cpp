@@ -88,8 +88,8 @@ struct hkStringBuf
 extern "C" int  hkString_strLen(const char* s);
 extern "C" void hkStringBuf_printf(void* self, const char* fmt, ...);
 extern "C" void hkOArchive_dtor(void* self);
-extern "C" void hkOArchive_write8u(void* self, unsigned char v);
-extern "C" void hkOArchive_write16u(void* self, unsigned short v);
+extern "C" void hkOArchive_write8u(void* self, unsigned char u);
+extern "C" void hkOArchive_write16u(void* self, unsigned short u);
 extern "C" void hkOArchive_write32(void* self, unsigned int v);
 extern "C" int  hkOArchive_writeRaw(void* self, const void* p, int len);
 extern "C" void hkDisplaySerializeOStream_ctor_hkStreamWriter(void* self, hkStreamWriter* w);

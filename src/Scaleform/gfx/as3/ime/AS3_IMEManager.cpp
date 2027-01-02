@@ -10,11 +10,11 @@
 // @f4 0x1424196f0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -100,7 +100,7 @@ extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern bool Scaleform_GFx_AS3_NotifyLoadInitCandidateList_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*, void*, Loader*, void*);
 
-NotifyLoadInitCandidateList* Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor(NotifyLoadInitCandidateList* apArg1, void* pmovieRoot, Loader* loader, void* apArg4)
+NotifyLoadInitCandidateList* Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor(NotifyLoadInitCandidateList* apArg1, void* pmovieRoot, Loader* loader, void* pASIMEManager)
 {
     (&apArg1->m0)[0] = Scaleform_RefCountImplCore_vftable;
     (&apArg1->RefCount)[0] = 1;
@@ -112,11 +112,11 @@ NotifyLoadInitCandidateList* Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor(
     {
         (&loader->RefCount)[0] = ((loader->RefCount) + 1) & 0x8fbfffff;
     }
-    if (apArg4 != 0)
+    if (pASIMEManager != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg4, pmovieRoot, loader, apArg4);
+        Scaleform_RefCountImpl_AddRef(pASIMEManager, pmovieRoot, loader, pASIMEManager);
     }
-    (&apArg1->pASIMEManager)[0] = apArg4;
+    (&apArg1->pASIMEManager)[0] = pASIMEManager;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor
@@ -586,10 +586,10 @@ URLBuilder* Scaleform_GFx_URLBuilder_scalar_deleting_dtor(URLBuilder* apThis, un
 extern void Scaleform_RefCountNTSImpl_Release(void* object);
 
 // src: reasoned - releases the referenced object when the stored pointer is nonnull.
-void Scaleform_GFx_ASIMEManager_ASRootMovieCreated(const void*, void* const* object)
+void Scaleform_GFx_ASIMEManager_ASRootMovieCreated(const void*, void* const* spr)
 {
-    if (*object)
-        Scaleform_RefCountNTSImpl_Release(*object);
+    if (*spr)
+        Scaleform_RefCountNTSImpl_Release(*spr);
 }
 
 // @f4 0x142419ec0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:269
@@ -852,9 +852,9 @@ void Scaleform_GFx_ASIMEManager_BroadcastDisplayStatusWindow()
 // @f4 0x14241a7a0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:477
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void*, void*, const char*, const char*);
 
-void Scaleform_GFx_AS3_IMEManager_BroadcastDisplayStatusWindow(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_IMEManager_BroadcastDisplayStatusWindow(void* apArg1, void* pString)
 {
-    Scaleform_GFx_AS3_IMEManager_DispatchEvent(apArg1, apArg2, "DisplayStatusWindow", "StatusWindow");
+    Scaleform_GFx_AS3_IMEManager_DispatchEvent(apArg1, pString, "DisplayStatusWindow", "StatusWindow");
 }
 
 // @f4 0x14241a7c0  Scaleform/gfx/gfx_asimemanager.h:85
@@ -880,9 +880,9 @@ void Scaleform_GFx_ASIMEManager_BroadcastRemoveStatusWindow()
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "RemoveStatusWindow" of the object "StatusWindow".  src: STRING "StatusWindow", "RemoveStatusWindow"
-void Scaleform_GFx_AS3_IMEManager_BroadcastRemoveStatusWindow(void* first, void* second)
+void Scaleform_GFx_AS3_IMEManager_BroadcastRemoveStatusWindow(void* first, void* pString)
 {
-    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "RemoveStatusWindow", "StatusWindow");
+    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, pString, "RemoveStatusWindow", "StatusWindow");
 }
 
 // @f4 0x14241a810  Scaleform/gfx/gfx_asimemanager.h:103
@@ -896,9 +896,9 @@ void Scaleform_GFx_ASIMEManager_BroadcastSetConversionStatus()
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetConversionStatus" of the object "StatusWindow".  src: STRING "StatusWindow", "SetConversionStatus"
-void Scaleform_GFx_AS3_IMEManager_BroadcastSetConversionStatus(void* first, void* second)
+void Scaleform_GFx_AS3_IMEManager_BroadcastSetConversionStatus(void* first, void* pString)
 {
-    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetConversionStatus", "StatusWindow");
+    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, pString, "SetConversionStatus", "StatusWindow");
 }
 
 // @f4 0x14241a840  Scaleform/gfx/gfx_asimemanager.h:97
@@ -912,9 +912,9 @@ void Scaleform_GFx_ASIMEManager_BroadcastSetCurrentInputLanguage()
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetCurrentInputLanguage" of the object "LangBar".  src: STRING "LangBar", "SetCurrentInputLanguage"
-void Scaleform_GFx_AS3_IMEManager_BroadcastSetCurrentInputLanguage(void* first, void* second)
+void Scaleform_GFx_AS3_IMEManager_BroadcastSetCurrentInputLanguage(void* first, void* pString)
 {
-    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetCurrentInputLanguage", "LangBar");
+    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, pString, "SetCurrentInputLanguage", "LangBar");
 }
 
 // @f4 0x14241a870  Scaleform/gfx/gfx_asimemanager.h:100
@@ -928,9 +928,9 @@ void Scaleform_GFx_ASIMEManager_BroadcastSetIMEName()
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetIMEName" of the object "LangBar".  src: STRING "LangBar", "SetIMEName"
-void Scaleform_GFx_AS3_IMEManager_BroadcastSetIMEName(void* first, void* second)
+void Scaleform_GFx_AS3_IMEManager_BroadcastSetIMEName(void* first, void* pString)
 {
-    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetIMEName", "LangBar");
+    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, pString, "SetIMEName", "LangBar");
 }
 
 // @f4 0x14241a8a0  Scaleform/gfx/gfx_asimemanager.h:94
@@ -944,9 +944,9 @@ void Scaleform_GFx_ASIMEManager_BroadcastSetSupportedIMEs()
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetSupportedIMENames" of the object "LangBar".  src: STRING "LangBar", "SetSupportedIMENames"
-void Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedIMEs(void* first, void* second)
+void Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedIMEs(void* first, void* pString)
 {
-    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetSupportedIMENames", "LangBar");
+    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, pString, "SetSupportedIMENames", "LangBar");
 }
 
 // @f4 0x14241a8d0  Scaleform/gfx/gfx_asimemanager.h:91
@@ -960,9 +960,9 @@ void Scaleform_GFx_ASIMEManager_BroadcastSetSupportedLanguages()
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetSupportedLanguages" of the object "LangBar".  src: STRING "LangBar", "SetSupportedLanguages"
-void Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedLanguages(void* first, void* second)
+void Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedLanguages(void* first, void* pString)
 {
-    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetSupportedLanguages", "LangBar");
+    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, pString, "SetSupportedLanguages", "LangBar");
 }
 
 // @f4 0x14241a900  Scaleform/gfx/gfx_asimemanager.h:88
@@ -976,9 +976,9 @@ void Scaleform_GFx_ASIMEManager_BroadcastSwitchLanguage()
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetCurrentLanguage" of the object "StatusWindow".  src: STRING "StatusWindow", "SetCurrentLanguage"
-void Scaleform_GFx_AS3_IMEManager_BroadcastSwitchLanguage(void* first, void* second)
+void Scaleform_GFx_AS3_IMEManager_BroadcastSwitchLanguage(void* first, void* pString)
 {
-    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetCurrentLanguage", "StatusWindow");
+    Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, pString, "SetCurrentLanguage", "StatusWindow");
 }
 
 // @f4 0x14241a930  Scaleform/gfx/ime/GFx_IMEManager.h:460
@@ -1388,7 +1388,7 @@ struct ASIMEManager {
 }
 }
 
-void Scaleform_GFx_ASIMEManager_SetIMEManager(Scaleform::GFx::ASIMEManager* self, void* v) { self->pimeManager = v; }
+void Scaleform_GFx_ASIMEManager_SetIMEManager(Scaleform::GFx::ASIMEManager* self, void* pimeMgr) { self->pimeManager = pimeMgr; }
 
 // @f4 0x14241be80  Scaleform/gfx/gfx_asimemanager.h:141
 // Does nothing (an empty override or callback).
@@ -1399,7 +1399,7 @@ void Scaleform_GFx_ASIMEManager_SetIMEMoviePath()
 // @f4 0x14241be90  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:113
 extern "C" void Scaleform_String_operator_assign_char(void* self, const char* text);
 // src: PC_PDB_2019 0x14241be90
-void Scaleform_GFx_AS3_IMEManager_SetIMEMoviePath(void* self, const char* text) { Scaleform_String_operator_assign_char((char*)self + 0x10, text); }
+void Scaleform_GFx_AS3_IMEManager_SetIMEMoviePath(void* self, const char* pcandidateSwfPath) { Scaleform_String_operator_assign_char((char*)self + 0x10, pcandidateSwfPath); }
 
 // @f4 0x14241bea0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeeventex.h:87
 struct IMEEventEx;

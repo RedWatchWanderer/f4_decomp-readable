@@ -170,9 +170,9 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(Owner*
 // @f4 0x1417c8ab0  Havok/common/base/container/stringmap/hkstringmap.h:16
 int hkString_strCmp(void* a, void* b);
 
-int hkStringMapOperations_equal(void* unused, void* a, void* b)
+int hkStringMapOperations_equal(void* unused, void* k1, void* k2)
 {
-    return hkString_strCmp(a, b) == 0 ? 1 : 0;
+    return hkString_strCmp(k1, k2) == 0 ? 1 : 0;
 }
 
 // @f4 0x1417c8ad0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:167
@@ -961,9 +961,9 @@ struct Table
 
 void hkCachedHashMap_resizeTable(void* table, int capacity);
 
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_reserve(Table* table, int requested)
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_reserve(Table* table, int numElements)
 {
-    int needed = requested + requested;
+    int needed = numElements + numElements;
     int capacity = 8;
     while (capacity < needed)
         capacity += capacity;

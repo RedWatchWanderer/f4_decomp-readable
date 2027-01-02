@@ -168,25 +168,25 @@ struct MotionSource
     MotionSample* samples;
 };
 
-bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vector3* positions)
+bool NiPSysPositionModifier_Update(void*, float fTime, MotionSource* pkData, Vector3* apVerts)
 {
-    source->dispatch->ResolveAddedParticles(source);
-    MotionSample* pkParticles = source->samples;
-    for (uint16_t us = 0; us < source->count; ++us)
+    pkData->dispatch->ResolveAddedParticles(pkData);
+    MotionSample* pkParticles = pkData->samples;
+    for (uint16_t us = 0; us < pkData->count; ++us)
     {
         MotionSample& pkCurrentParticle = pkParticles[us];
-        float elapsed = time - pkCurrentParticle.lastUpdate;
+        float elapsed = fTime - pkCurrentParticle.lastUpdate;
         Vector3 velocity = pkCurrentParticle.velocity;
         if (!(elapsed >= 0.0f))
             elapsed = 0.0f;
-        Vector3& position = positions[us];
+        Vector3& position = apVerts[us];
         velocity.x *= elapsed;
         velocity.y *= elapsed;
         velocity.z *= elapsed;
         position.x = velocity.x + position.x;
         position.y = velocity.y + position.y;
         position.z = velocity.z + position.z;
-        pkCurrentParticle.lastUpdate = time;
+        pkCurrentParticle.lastUpdate = fTime;
     }
     return true;
 }

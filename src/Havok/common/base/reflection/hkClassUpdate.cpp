@@ -9,25 +9,25 @@ void updateClassVersion1Inplace_hkClassUpdate(void*, void*, int);
 void updateConstraintInstance300(void*, void*);
 void updateEnumSizeAndTypeZero();
 
-void hkClass_updateMetadataInplace(void* apArg1, void* apArg2, int apArg3)
+void hkClass_updateMetadataInplace(void* c, void* updated, int sourceVersion)
 {
-    if (apArg3 == 1)
+    if (sourceVersion == 1)
     {
-        updateClassVersion1Inplace_hkClassUpdate(apArg1, apArg2, apArg3);
-        updateConstraintInstance300(apArg1, apArg2);
+        updateClassVersion1Inplace_hkClassUpdate(c, updated, sourceVersion);
+        updateConstraintInstance300(c, updated);
     }
     else
     {
-        if (apArg3 >= 4)
+        if (sourceVersion >= 4)
         {
             goto L_4d;
         }
     }
-    walkMembers(apArg1, apArg2, 2, updatePointerCharToCString);
+    walkMembers(c, updated, 2, updatePointerCharToCString);
     L_4d: ;
-    if (apArg3 < 5)
+    if (sourceVersion < 5)
     {
-        walkMembers(apArg1, apArg2, 8, updateEnumSizeAndTypeZero);
+        walkMembers(c, updated, 8, updateEnumSizeAndTypeZero);
     }
 }
 

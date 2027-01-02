@@ -100,11 +100,11 @@ void* hkbnpCharacterRigidBodyController_ctor(hkbnpCharacterRigidBodyController* 
 void hkbnpCharacterController_applyVelocityModifiers(void*, hkbContext const&, hkbGeneratorOutput const&,
     hkVector4f const&, hkBinaryReal, float, hkVector4f&);
 
-void hkbnpCharacterRigidBodyController_applyVelocityModifiers(void* self, hkbContext const& ctx,
-    hkbGeneratorOutput const& out, hkVector4f const& vec,
-    hkBinaryReal br, float n, hkVector4f& result)
+void hkbnpCharacterRigidBodyController_applyVelocityModifiers(void* self, hkbContext const& context,
+    hkbGeneratorOutput const& currentOutput, hkVector4f const& desiredVelocity,
+    hkBinaryReal gravityBlendFactor, float timestep, hkVector4f& newVelocityOut)
 {
-    hkbnpCharacterController_applyVelocityModifiers(self, ctx, out, vec, br, n, result);
+    hkbnpCharacterController_applyVelocityModifiers(self, context, currentOutput, desiredVelocity, gravityBlendFactor, timestep, newVelocityOut);
 }
 
 // @f4 0x1419c0510  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:45
@@ -374,17 +374,17 @@ struct Context0600
     VirtualTarget0600* m_characterRigidBody;
 };
 
-bool hkbnpCharacterRigidBodyController_checkSupport(Context0600* context, uint32_t unused, float scale, __m128* output)
+bool hkbnpCharacterRigidBodyController_checkSupport(Context0600* context, uint32_t unused, float timestep, __m128* supportingNormalOut)
 {
     VirtualTarget0600* target = context->m_characterRigidBody;
     Params0600 params;
-    params.scale = scale;
-    params.invScale = 1.0f / scale;
+    params.scale = timestep;
+    params.invScale = 1.0f / timestep;
     target->checkSupport(&params, &context->sub20);
 
     bool enabled = context->sub20.m_supportedState != 0;
     if (enabled)
-        *output = context->m_groundInfo_m_surfaceNormal;
+        *supportingNormalOut = context->m_groundInfo_m_surfaceNormal;
     return enabled;
 }
 
@@ -570,14 +570,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbnpCharacterRigidBodyController_operator_delete(GameObject* object, uint64_t index)
+void hkbnpCharacterRigidBodyController_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419c0880

@@ -124,8 +124,6 @@ struct hknpCollisionResult
 	hkPadSpu<hkUint32> m_hitResult;
 };
 
-class hknpCollisionFilter;
-
 // src: Havok 2014.1.0 SDK, Physics/Physics/Collide/Query/Collector/hknpCollisionQueryCollector.h
 class hknpCollisionQueryCollector : public hkBaseObject
 {

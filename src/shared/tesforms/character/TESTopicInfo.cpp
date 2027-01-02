@@ -4777,9 +4777,9 @@ extern bool BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_N
 extern void BSTScatterTableBase_Rehash_TOPIC_INFO_QUESTSTAGEDATA(HashTable* table);
 
 // Removes the entry for a key from a chained hash table when both values equal the default, otherwise inserts it.
-void TESTopicInfo_SetQuestStages(uint64_t key, uint16_t first, uint16_t ausEndStage)
+void TESTopicInfo_SetQuestStages(uint64_t key, uint16_t ausBeginStage, uint16_t ausEndStage)
 {
-    if (first == TESQuestStage_usInvalidStageIndexC && ausEndStage == TESQuestStage_usInvalidStageIndexC) {
+    if (ausBeginStage == TESQuestStage_usInvalidStageIndexC && ausEndStage == TESQuestStage_usInvalidStageIndexC) {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         HashEntry* entries = AllQuestStageMap_at_8.entries;
@@ -4810,7 +4810,7 @@ void TESTopicInfo_SetQuestStages(uint64_t key, uint16_t first, uint16_t ausEndSt
     } else {
         uint64_t keyCopy = key;
         TOPIC_INFO_QUESTSTAGEDATA kstageData;
-        kstageData.usBeginStageID = first;
+        kstageData.usBeginStageID = ausBeginStage;
         kstageData.usEndStageID = ausEndStage;
         uint32_t hash;
         uint8_t result;
@@ -6379,11 +6379,11 @@ inline BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* Find(BSTScatterTableK
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESTopicInfo(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_TESTopicInfo(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Construct(phead, aKey, aValue, table->pTerminator);
             --table->uiFree;
@@ -6394,11 +6394,11 @@ bool BSTScatterTableKernel_SetAt_TESTopicInfo(BSTScatterTableKernel* table, BSTS
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_uint(table, entries);
+                BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_uint(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_TESTopicInfo_ptr_unsigned_int* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
@@ -6435,20 +6435,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_TESTopicInfo_2(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESTopicInfo_2(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -6465,11 +6465,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESTopicInfo_2(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSTScatterTableHeapAllocator(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSTScatterTableHeapAllocator(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -6510,20 +6510,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_TESTopicInfo_BSTArray_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESTopicInfo_BSTArray_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -6540,11 +6540,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESTopicInfo_BSTArray_NoOpPrev
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSTArray(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSTArray(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -6585,20 +6585,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_TESTopicInfo_BGSSoundOutput_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESTopicInfo_BGSSoundOutput_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -6615,11 +6615,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESTopicInfo_BGSSoundOutput_No
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundOutput(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundOutput(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -6660,20 +6660,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_TESTopicInfo_TESActorBase_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESTopicInfo_TESActorBase_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -6690,11 +6690,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESTopicInfo_TESActorBase_NoOp
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESActorBase(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESActorBase(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -6760,11 +6760,11 @@ inline BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* Find(BST
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Construct(phead, aKey, aValue, table->pTerminator);
             --table->uiFree;
@@ -6775,11 +6775,11 @@ bool BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_NoOpPrev
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* pentry = BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_QUESTSTAGEDATA(table, entries);
+                BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* pentry = BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_QUESTSTAGEDATA(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_TESTopicInfo_ptr_TOPIC_INFO_QUESTSTAGEDATA* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
@@ -6914,14 +6914,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* sentinel;
-    bool SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* entries, uint32_t hash, const uint64_t* key, const ValObj* value);
+    bool SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const ValObj* aValue);
 };
 
 // src: PC_PDB_2019 0x1406267f0
-bool ScatterTable::SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* entries, uint32_t auiHashValue, const uint64_t* aKey, const ValObj* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const ValObj* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -6937,11 +6937,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedStrin
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BGSLocalizedString(this, entries);
+                BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BGSLocalizedString(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_TESTopicInfo_ptr_BGSLocalizedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_TESTopicInfo_BGSLocalizedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -6998,14 +6998,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* sentinel;
-    bool SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* entries, uint32_t hash, const uint64_t* key, const ValObj* value);
+    bool SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const ValObj* aValue);
 };
 
 // src: PC_PDB_2019 0x140626960
-bool ScatterTable::SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* entries, uint32_t auiHashValue, const uint64_t* aKey, const ValObj* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const ValObj* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -7021,11 +7021,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* en
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSFixedString(this, entries);
+                BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_TESTopicInfo_BSFixedString(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_TESTopicInfo_ptr_BSFixedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_TESTopicInfo_BSFixedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -7087,11 +7087,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_DIFFICULTY_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_DIFFICULTY_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Construct(phead, aKey, aValue, table->pTerminator);
             --table->uiFree;
@@ -7102,11 +7102,11 @@ bool BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_DIFFICULTY_NoOp
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_DIFFICULTY(table, entries);
+                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_DIFFICULTY(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
@@ -7168,11 +7168,11 @@ inline BSTScatterTableEntry_TESTopicInfo_ptr_CHARISMA_CHALLENGE_SUCCESS* Find(BS
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopicInfo_ptr_CHARISMA_CHALLENGE_SUCCESS* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopicInfo_ptr_CHARISMA_CHALLENGE_SUCCESS* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_TESTopicInfo_ptr_CHARISMA_CHALLENGE_SUCCESS* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESTopicInfo_ptr_CHARISMA_CHALLENGE_SUCCESS* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Construct(phead, aKey, aValue, table->pTerminator);
             --table->uiFree;
@@ -7183,11 +7183,11 @@ bool BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_NoOpPre
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_TESTopicInfo_ptr_CHARISMA_CHALLENGE_SUCCESS* pentry = BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_SUCCESS(table, entries);
+                BSTScatterTableEntry_TESTopicInfo_ptr_CHARISMA_CHALLENGE_SUCCESS* pentry = BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_SUCCESS(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESTopicInfo_ptr_CHARISMA_CHALLENGE_SUCCESS* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_TESTopicInfo_ptr_CHARISMA_CHALLENGE_SUCCESS* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;
@@ -8166,7 +8166,7 @@ struct FunctorObj {
 
 // Allocates and initializes a script functor object and swaps it into the output smart pointer.
 // src: PC_PDB_2019 0x14062a370
-void REFREventCallbacks_ConcreteEventCallbackFactory_Create_TopicResultCallBack(void* self, FunctorSmartPtr* outPtr)
+void REFREventCallbacks_ConcreteEventCallbackFactory_Create_TopicResultCallBack(void* self, FunctorSmartPtr* apNewObj)
 {
     (void)self;
     FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager::Instance().Allocate(0x10, 0, false));
@@ -8177,9 +8177,9 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_Create_TopicResultCallBack(
         obj = 0;
     }
     FunctorSmartPtr tmp(reinterpret_cast<FunctorRefBase*>(obj));
-    if (outPtr->pPtr != tmp.pPtr) {
-        FunctorRefBase* old = outPtr->pPtr;
-        outPtr->pPtr = tmp.pPtr;
+    if (apNewObj->pPtr != tmp.pPtr) {
+        FunctorRefBase* old = apNewObj->pPtr;
+        apNewObj->pPtr = tmp.pPtr;
         tmp.pPtr = old;
     }
 }
@@ -8351,16 +8351,16 @@ extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTableBase_GetAtImpl_TOPIC_INFO_QUESTSTAGEDATA(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
+bool BSTScatterTableBase_GetAtImpl_TOPIC_INFO_QUESTSTAGEDATA(uint8_t* self, const uint64_t* aKey, uint32_t* aValue) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
         uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
         uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
         if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *keyPtr;
+            uint64_t key = *aKey;
             do {
                 if (*reinterpret_cast<const uint64_t*>(cur) == key) {
                     found = cur;
@@ -8372,7 +8372,7 @@ bool BSTScatterTableBase_GetAtImpl_TOPIC_INFO_QUESTSTAGEDATA(uint8_t* self, cons
     }
     bool ok = (found != nullptr);
     if (ok) {
-        *outVal = *reinterpret_cast<const uint32_t*>(found + 8);
+        *aValue = *reinterpret_cast<const uint32_t*>(found + 8);
     }
     return ok;
 }
@@ -8921,20 +8921,20 @@ namespace ns_BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_QUESTSTAGEDATA(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_QUESTSTAGEDATA(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TOPIC_INFO_QUESTSTAGEDATA(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

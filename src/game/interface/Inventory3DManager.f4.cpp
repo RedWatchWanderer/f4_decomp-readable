@@ -1846,9 +1846,9 @@ namespace BSTextureDB
                                   BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
                                                                             BSResource::EntryDBTraits<DBTraits,
                                                                                                     BSResource::EntryDB<DBTraits> >::CArgs>,
-                                                          BSResource::EntryDB<DBTraits> >& arHandle,
-                                  bool abDefer, unsigned int auiPriority, unsigned int auiFlags, bool abClear, bool abHighlight,
-                                  bool abForce);
+                                                          BSResource::EntryDB<DBTraits> >& arResult,
+                                  bool abIsCubeMap, unsigned int auiLoadLevel, unsigned int auiPriority, bool abReplicateCubeMap, bool abIsSRGB,
+                                  bool aAllowDegrade);
 }
 
 

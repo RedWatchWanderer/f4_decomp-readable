@@ -695,16 +695,16 @@ public:
 
 class PipboyInventoryMenu {
 public:
-    bool ExamineCurrentItem(int itemIndex);
+    bool ExamineCurrentItem(int aiSelectedIndex);
 };
 
 // src: PC_PDB_2019 0x140b8e4b0
-bool PipboyInventoryMenu::ExamineCurrentItem(int itemIndex)
+bool PipboyInventoryMenu::ExamineCurrentItem(int aiSelectedIndex)
 {
-    if (itemIndex == -1)
-        itemIndex = StoredSelections[CurrFilterIndex];
-    if (itemIndex >= 0) {
-        const PipboyObject* item = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->inventoryData.GetItemAt(itemIndex);
+    if (aiSelectedIndex == -1)
+        aiSelectedIndex = StoredSelections[CurrFilterIndex];
+    if (aiSelectedIndex >= 0) {
+        const PipboyObject* item = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->inventoryData.GetItemAt(aiSelectedIndex);
         const unsigned handleID = item->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->value;
         const PipboyArray* stacks = item->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
         const unsigned uistackID = static_cast<const PipboyPrimitiveValue<unsigned>*>((*stacks)[0])->value;
@@ -1964,17 +1964,17 @@ public:
 class PipboySubMenu {
 public:
     template <class G, class P>
-    static void UpdateSimpleDataEntry(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
+    static void UpdateSimpleDataEntry(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                       Scaleform::GFx::Value& rValueToModify);
 };
 
 // Copies a primitive member of the Pipboy data into a field of the menu's object.  src: modding community (Buffout 4 PDB)
 template <>
-void PipboySubMenu::UpdateSimpleDataEntry<long, int32_t>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu::UpdateSimpleDataEntry<long, int32_t>(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<int32_t>* member = object->GetPrimitiveMember(memberName);
-    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<long>(member->value)));
+    PipboyPrimitiveValue<int32_t>* member = apDataSource->GetPrimitiveMember(aKeyToUse);
+    rValueToModify.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(static_cast<long>(member->value)));
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_long_int
 
@@ -2057,17 +2057,17 @@ public:
 class PipboySubMenu {
 public:
     template <class G, class P>
-    static void UpdateSimpleDataEntry(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
+    static void UpdateSimpleDataEntry(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                       Scaleform::GFx::Value& rValueToModify);
 };
 
 // Copies a primitive member of the Pipboy data into a field of the menu's object.  src: modding community (Buffout 4 PDB)
 template <>
-void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, uint32_t>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, uint32_t>(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<uint32_t>* member = object->GetPrimitiveMember(memberName);
-    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
+    PipboyPrimitiveValue<uint32_t>* member = apDataSource->GetPrimitiveMember(aKeyToUse);
+    rValueToModify.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_unsigned_int
 
@@ -2150,17 +2150,17 @@ public:
 class PipboySubMenu {
 public:
     template <class G, class P>
-    static void UpdateSimpleDataEntry(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
+    static void UpdateSimpleDataEntry(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                       Scaleform::GFx::Value& rValueToModify);
 };
 
 // Copies a primitive member of the Pipboy data into a field of the menu's object.  src: modding community (Buffout 4 PDB)
 template <>
-void PipboySubMenu::UpdateSimpleDataEntry<double, float>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu::UpdateSimpleDataEntry<double, float>(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<float>* member = object->GetPrimitiveMember(memberName);
-    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<double>(member->value)));
+    PipboyPrimitiveValue<float>* member = apDataSource->GetPrimitiveMember(aKeyToUse);
+    rValueToModify.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(static_cast<double>(member->value)));
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_float_float
 
@@ -2241,17 +2241,17 @@ public:
 class PipboySubMenu {
 public:
     template <class G, class P>
-    static void UpdateSimpleDataEntry(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
+    static void UpdateSimpleDataEntry(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                       Scaleform::GFx::Value& rValueToModify);
 };
 
 // Copies a primitive member of the Pipboy data into a field of the menu's object.  src: modding community (Buffout 4 PDB)
 template <>
-void PipboySubMenu::UpdateSimpleDataEntry<bool, bool>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu::UpdateSimpleDataEntry<bool, bool>(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<bool>* member = object->GetPrimitiveMember(memberName);
-    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(member->value));
+    PipboyPrimitiveValue<bool>* member = apDataSource->GetPrimitiveMember(aKeyToUse);
+    rValueToModify.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(member->value));
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_bool_bool
 
@@ -2334,18 +2334,18 @@ public:
 class PipboySubMenu {
 public:
     template <class G, class P>
-    static void UpdateSimpleDataEntryIfPresent(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
+    static void UpdateSimpleDataEntryIfPresent(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                       Scaleform::GFx::Value& rValueToModify);
 };
 
 // Copies a primitive member of the Pipboy data into a field of the menu's object.  src: modding community (Buffout 4 PDB)
 template <>
-void PipboySubMenu::UpdateSimpleDataEntryIfPresent<unsigned long, uint32_t>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu::UpdateSimpleDataEntryIfPresent<unsigned long, uint32_t>(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<uint32_t>* pValue = object->GetPrimitiveMember(memberName);
+    PipboyPrimitiveValue<uint32_t>* pValue = apDataSource->GetPrimitiveMember(aKeyToUse);
     if (pValue) {
-        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<unsigned long>(pValue->value)));
+        rValueToModify.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(static_cast<unsigned long>(pValue->value)));
     }
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_unsigned_long_unsigned_int
@@ -2429,18 +2429,18 @@ public:
 class PipboySubMenu {
 public:
     template <class G, class P>
-    static void UpdateSimpleDataEntryIfPresent(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
+    static void UpdateSimpleDataEntryIfPresent(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                       Scaleform::GFx::Value& rValueToModify);
 };
 
 // Copies a primitive member of the Pipboy data into a field of the menu's object.  src: modding community (Buffout 4 PDB)
 template <>
-void PipboySubMenu::UpdateSimpleDataEntryIfPresent<double, float>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu::UpdateSimpleDataEntryIfPresent<double, float>(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<float>* pValue = object->GetPrimitiveMember(memberName);
+    PipboyPrimitiveValue<float>* pValue = apDataSource->GetPrimitiveMember(aKeyToUse);
     if (pValue) {
-        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<double>(pValue->value)));
+        rValueToModify.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(static_cast<double>(pValue->value)));
     }
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_float_float
@@ -2522,18 +2522,18 @@ public:
 class PipboySubMenu {
 public:
     template <class G, class P>
-    static void UpdateSimpleDataEntryIfPresent(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
+    static void UpdateSimpleDataEntryIfPresent(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                       Scaleform::GFx::Value& rValueToModify);
 };
 
 // Copies a primitive member of the Pipboy data into a field of the menu's object.  src: modding community (Buffout 4 PDB)
 template <>
-void PipboySubMenu::UpdateSimpleDataEntryIfPresent<bool, bool>(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                                                 Scaleform::GFx::Value& out)
+void PipboySubMenu::UpdateSimpleDataEntryIfPresent<bool, bool>(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,
+                                                 Scaleform::GFx::Value& rValueToModify)
 {
-    PipboyPrimitiveValue<bool>* pValue = object->GetPrimitiveMember(memberName);
+    PipboyPrimitiveValue<bool>* pValue = apDataSource->GetPrimitiveMember(aKeyToUse);
     if (pValue) {
-        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(pValue->value));
+        rValueToModify.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(pValue->value));
     }
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_bool_bool

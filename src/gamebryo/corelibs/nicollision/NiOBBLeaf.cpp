@@ -172,7 +172,7 @@ struct Node {
     virtual void slot0();
     virtual bool IsLeaf();
     virtual void TestCollision();
-    virtual int NiOBBLeaf_FindCollisions(Node* other,NiAVObject* a1,NiAVObject* a2,NiAVObject* bodyA,NiAVObject* bodyB,int a5,int depth,unsigned int stampA,unsigned int stampB,void* a9);
+    virtual int NiOBBLeaf_FindCollisions(Node* pTestNode,NiAVObject* pkRoot0,NiAVObject* pkRoot1,NiAVObject* pkObj0,NiAVObject* pkObj1,int iMaxDepth,int iTestMaxDepth,unsigned int uiChangeStamp0,unsigned int uiChangeStamp1,void* bCollision);
     int NiOBBLeaf_FaceFaceCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
     int NiOBBNode_BoxBoxCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
     Bounds m_box;

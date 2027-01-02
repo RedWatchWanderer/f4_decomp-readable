@@ -712,7 +712,7 @@ static inline uint32_t GetWaterMaterial(Actor* actor)
     return uicrc_BGSImpactManager;
 }
 
-void GetFootstepLocationDetails(Actor* arActor, uint32_t* material, NiPoint3* arLocation)
+void GetFootstepLocationDetails(Actor* arActor, uint32_t* areMaterial, NiPoint3* arLocation)
 {
     TES* source = tes;
     CellState* pcell = source->pInteriorCell;
@@ -725,7 +725,7 @@ void GetFootstepLocationDetails(Actor* arActor, uint32_t* material, NiPoint3* ar
         pcell = TESDataHandler_GetCellFromWorldCoord(handler, arLocation->x, arLocation->y, world, haveCell);
     }
 
-    *material = 0;
+    *areMaterial = 0;
     if (!pcell)
         return;
 
@@ -742,10 +742,10 @@ void GetFootstepLocationDetails(Actor* arActor, uint32_t* material, NiPoint3* ar
             goto afterMaterial;
         value = pcontroller->eSupportMaterial;
     }
-    *material = value;
+    *areMaterial = value;
 
 afterMaterial:
-    if (*material != 0)
+    if (*areMaterial != 0)
         return;
     if (haveCell)
         return;
@@ -758,7 +758,7 @@ afterMaterial:
     TESObjectLAND_GetCoordData(pland, &cdata, arLocation, 1u);
     TESLandTexture* plandTex = TESObjectLAND_GetMainTexture_uchar(pland, cdata.unk18, cdata.unk3c);
     if (plandTex)
-        *material = TESLandTexture_GetHavokMaterialType(plandTex);
+        *areMaterial = TESLandTexture_GetHavokMaterialType(plandTex);
 
     float fheight = 0.0f;
     if (TESObjectCELL_GetLandHeight(pcell, arLocation, fheight))
@@ -1106,14 +1106,14 @@ uint32_t AddUnique_BGSFootstepSet_BSScrapArrayAllocator(FunctorArray* arArray, S
 
 // @f4 0x140d1c1b0  bscore/bstarrayalg.h:197
 // src: reasoned name; searches indirect pointer storage from a supplied index.
-unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned int start,
+unsigned int FindIndirectPointerEntry(void* arArray, void* const* arValue, unsigned int aiStartIndex,
     const ArrayEqualFunctor<BGSFootstepSet*,BGSFootstepSet*>& arFunctor)
 {
-    char* state = static_cast<char*>(array);
+    char* state = static_cast<char*>(arArray);
     unsigned int result = 0xffffffffu;
-    for (unsigned int index = start;
+    for (unsigned int index = aiStartIndex;
          index < *reinterpret_cast<unsigned int*>(state + 0x18) && result == 0xffffffffu; ++index) {
-        if ((*reinterpret_cast<void***>(state + 8))[index] == *value)
+        if ((*reinterpret_cast<void***>(state + 8))[index] == *arValue)
             result = index;
     }
     return result;
@@ -1127,15 +1127,15 @@ struct PointerArray {
     uint32_t iSize;
 };
 
-int Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet(PointerArray* array, LookupKey* key)
+int Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet(PointerArray* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->iSize; ++index)
+    for (unsigned int index = 0; index < arArray->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->pBuffer + index;
-        if (*slot == key->object)
+        const void** slot = arArray->pBuffer + index;
+        if (*slot == arValue->object)
             found = index;
     }
     return found;
@@ -2291,12 +2291,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSImpactManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSImpactManager
 
 // @f4 0x142bd8e40
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

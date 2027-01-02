@@ -38,11 +38,11 @@ bool hkMatrix3f::hkMatrix3f_isApproximatelyEqual(const hkMatrix3f& m, float zero
 }   // namespace ns_hkMatrix3f_isApproximatelyEqual
 
 // @f4 0x14169c4c0  Havok/common/base/math/matrix/hkMatrix3f.cpp:145
-extern "C" uint8_t hkMatrix3f_isApproximatelyEqualSimd(const void* a, const void* b, const void* c)
+extern "C" uint8_t hkMatrix3f_isApproximatelyEqualSimd(const void* a, const void* t, const void* sZ)
 {
     const __m128* pa = static_cast<const __m128*>(a);
-    const __m128* pb = static_cast<const __m128*>(b);
-    const __m128* pc = static_cast<const __m128*>(c);
+    const __m128* pb = static_cast<const __m128*>(t);
+    const __m128* pc = static_cast<const __m128*>(sZ);
     __m128i d0 = _mm_castps_si128(_mm_sub_ps(pb[1], pa[1]));
     __m128i d1 = _mm_castps_si128(_mm_sub_ps(pb[0], pa[0]));
     d0 = _mm_srli_epi32(_mm_slli_epi32(d0, 1), 1);
@@ -252,11 +252,11 @@ void AccumulateScaledPackedVector3(hkMatrix3f* sum, const __m128* scale, const h
 extern "C" void hkMatrix3f_setMulInverse(void* self, void* a, void* b);
 extern "C" void hkMatrix3f_setMul(void* self, void* a, void* b);
 
-extern "C" void hkMatrix3f_changeBasis(void* self, void* a)
+extern "C" void hkMatrix3f_changeBasis(void* self, void* r)
 {
     uint8_t buf[0x30];
-    hkMatrix3f_setMulInverse(buf, self, a);
-    hkMatrix3f_setMul(self, a, buf);
+    hkMatrix3f_setMulInverse(buf, self, r);
+    hkMatrix3f_setMul(self, r, buf);
 }
 
 // @f4 0x14169cdf0  Havok/common/base/math/matrix/hkMatrix3f.cpp:217

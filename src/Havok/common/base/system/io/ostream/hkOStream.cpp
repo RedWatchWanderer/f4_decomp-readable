@@ -819,14 +819,14 @@ static inline void printNull(Printer* printer)
     printer->write("(null)", 6);
 }
 
-Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* args)
+Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* str)
 {
     Printer* printer = (Printer*)*&((fields::hkOstream *)wrapper)->m_writer_m_pntr;
-    const char* text = args->m_string_m_data;
+    const char* text = str->m_string_m_data;
 
     if (text != 0)
     {
-        printer->write(text, args->m_string_m_size - 1);
+        printer->write(text, str->m_string_m_size - 1);
     }
     else
     {
@@ -1261,14 +1261,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkArrayStreamWriter_operator_delete(GameObject* object, uint64_t index)
+void hkArrayStreamWriter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14174dc00  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:24
@@ -1292,14 +1292,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkMemoryTrackStreamWriter_operator_delete(GameObject* object, uint64_t index)
+void hkMemoryTrackStreamWriter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14174dc90  Havok/common/base/system/io/ostream/hkOstream.h:41
@@ -1307,14 +1307,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkOstream_operator_delete(GameObject* object, uint64_t index)
+void hkOstream_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14174dce0  Havok/common/base/types/hkrefptr.inl:109

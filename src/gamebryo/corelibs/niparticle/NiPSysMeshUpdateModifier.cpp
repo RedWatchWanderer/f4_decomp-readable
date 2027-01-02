@@ -617,7 +617,7 @@ struct NiMeshPSysData
     void* m_kPools_m_pBase; // +0xc8
     uint8_t padd0[0x2];
     unsigned short m_kPools_m_usSize; // +0xd2
-    void FillPool(unsigned int apArg2, NiAVObject* apArg3);
+    void FillPool(unsigned int uiGeneration, NiAVObject* pkOriginal);
 };
 
 struct Object2
@@ -637,15 +637,15 @@ struct NiRefObject
 NiRefObject* NiObject_Clone(void*);
 void* NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(Object2*, int, void*);
 
-void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
+void NiMeshPSysData::FillPool(unsigned int uiGeneration, NiAVObject* pkOriginal)
 {
     void* tmp;
-    if (apArg2 < (unsigned int)m_kPools_m_usSize)
+    if (uiGeneration < (unsigned int)m_kPools_m_usSize)
     {
-        Object2* value8 = (Object2*)(((void**)m_kPools_m_pBase)[apArg2]);
-        if ((((void**)m_kPools_m_pBase)[apArg2]) != 0)
+        Object2* value8 = (Object2*)(((void**)m_kPools_m_pBase)[uiGeneration]);
+        if ((((void**)m_kPools_m_pBase)[uiGeneration]) != 0)
         {
-            Object2* pkPool = (Object2*)(((void**)m_kPools_m_pBase)[apArg2]);
+            Object2* pkPool = (Object2*)(((void**)m_kPools_m_pBase)[uiGeneration]);
             int value7 = 0;
             if (0 < pkPool->m_usMaxSize)
             {

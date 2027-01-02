@@ -275,7 +275,7 @@ void* CreatureSounds_QAwakeTag()
 }   // namespace ns_CreatureSounds_QAwakeTag
 
 // @f4 0x1405a1b50  shared/tesforms/character/CreatureSounds.cpp:110
-void* CreatureSounds_lambda_4031924e_ctor(void** self, void* value) { *self = value; return self; }
+void* CreatureSounds_lambda_4031924e_ctor(void** self, void* _ApOwner) { *self = _ApOwner; return self; }
 
 // @f4 0x1405a1b60  shared/tesforms/character/CreatureSounds.cpp:101
 class TESFile;
@@ -325,10 +325,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool CreatureSounds_lambda_babdac70_operator_call(const uint32_t& key, void* const& item)
+bool CreatureSounds_lambda_babdac70_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -547,8 +547,8 @@ template bool BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator>::SetAllocSize(unsi
 
 // @f4 0x1405a22e0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize {
-// addr: 0x14025cae0
-// src: public symbol name, PC_PDB_2019 0x14025cae0
+// addr: 0x1405a22e0
+// src: public symbol name, PC_PDB_2019 0x1405a22e0
 
 inline void* operator new(size_t, void* apPlace) throw() { return apPlace; }
 inline void operator delete(void*, void*) throw() {}

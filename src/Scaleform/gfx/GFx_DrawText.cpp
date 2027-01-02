@@ -8,11 +8,11 @@
 // @f4 0x1422e9ad0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -1299,8 +1299,6 @@ struct TextParams
 {
     uint8_t data[1];
 };
-
-struct TreeContainer;
 
 struct DrawTextImpl
 {

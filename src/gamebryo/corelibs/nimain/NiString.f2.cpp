@@ -105,27 +105,27 @@ public:
       return false;
     return true;
   }
-  bool ToPoint3(NiPoint3 &color);
+  bool ToPoint3(NiPoint3 &kPoint);
 };
 
 // src: NiString conversion family and three consecutive coordinate outputs
-bool NiString::ToPoint3(NiPoint3 &point) {
+bool NiString::ToPoint3(NiPoint3 &kPoint) {
   char acSeps[sizeof(" \t(,)")];
   memcpy(acSeps, " \t(,)", sizeof(acSeps));
   char *buffer = NiString_AllocateAndCopyHandle(m_kHandle);
   char *pcContext;
   NiString kString(strtok_s(buffer, acSeps, &pcContext));
-  if (!kString.ToFloat(point.x)) {
+  if (!kString.ToFloat(kPoint.x)) {
     freeBuffer(buffer);
     return false;
   }
   NiString kString2(strtok_s(0, acSeps, &pcContext));
-  if (!kString2.ToFloat(point.y)) {
+  if (!kString2.ToFloat(kPoint.y)) {
     freeBuffer(buffer);
     return false;
   }
   NiString kString3(strtok_s(0, acSeps, &pcContext));
-  if (!kString3.ToFloat(point.z)) {
+  if (!kString3.ToFloat(kPoint.z)) {
     freeBuffer(buffer);
     return false;
   }

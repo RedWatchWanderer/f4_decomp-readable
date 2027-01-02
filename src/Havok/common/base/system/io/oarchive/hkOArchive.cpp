@@ -254,49 +254,49 @@ void hkOArchive_writeDouble64(void* owner, double value)
 // @f4 0x1417c5b60  Havok/common/base/system/io/oarchive/hkOArchive.cpp:117
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
-void hkOArchive_writeArray16u(void* apArg1, void* apArg2, int apArg3)
+void hkOArchive_writeArray16u(void* apArg1, void* array, int nelem)
 {
-    hkOArchive_writeArrayGeneric(apArg1, apArg2, 2, apArg3);
+    hkOArchive_writeArrayGeneric(apArg1, array, 2, nelem);
 }
 
 // @f4 0x1417c5b80  Havok/common/base/system/io/oarchive/hkOArchive.cpp:122
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
-void hkOArchive_writeArray32(void* apArg1, void* apArg2, int apArg3)
+void hkOArchive_writeArray32(void* apArg1, void* array, int nelem)
 {
-    hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
+    hkOArchive_writeArrayGeneric(apArg1, array, 4, nelem);
 }
 
 // @f4 0x1417c5ba0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:127
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
-void hkOArchive_writeArray32u(void* apArg1, void* apArg2, int apArg3)
+void hkOArchive_writeArray32u(void* apArg1, void* array, int nelem)
 {
-    hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
+    hkOArchive_writeArrayGeneric(apArg1, array, 4, nelem);
 }
 
 // @f4 0x1417c5bc0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:132
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
-void hkOArchive_writeArray64(void* apArg1, void* apArg2, int apArg3)
+void hkOArchive_writeArray64(void* apArg1, void* array, int nelem)
 {
-    hkOArchive_writeArrayGeneric(apArg1, apArg2, 8, apArg3);
+    hkOArchive_writeArrayGeneric(apArg1, array, 8, nelem);
 }
 
 // @f4 0x1417c5be0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:137
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
-void hkOArchive_writeArray64u(void* apArg1, void* apArg2, int apArg3)
+void hkOArchive_writeArray64u(void* apArg1, void* array, int nelem)
 {
-    hkOArchive_writeArrayGeneric(apArg1, apArg2, 8, apArg3);
+    hkOArchive_writeArrayGeneric(apArg1, array, 8, nelem);
 }
 
 // @f4 0x1417c5c00  Havok/common/base/system/io/oarchive/hkOArchive.cpp:142
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
-void hkOArchive_writeArrayFloat32(void* apArg1, void* apArg2, int apArg3)
+void hkOArchive_writeArrayFloat32(void* apArg1, void* array, int nelem)
 {
-    hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
+    hkOArchive_writeArrayGeneric(apArg1, array, 4, nelem);
 }
 
 // @f4 0x1417c5c20  Havok/common/base/system/io/oarchive/hkOArchive.cpp:147
@@ -533,14 +533,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkOArchive_operator_delete(GameObject* object, uint64_t index)
+void hkOArchive_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417c6010

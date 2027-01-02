@@ -2868,7 +2868,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDMarkerData()
 // @f4 0x142bc8da0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData {
 extern "C" {
-extern uint8_t BSTSingletonSDMBase_pinstanceS_Pathing;
+extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x2000000];
 long _InterlockedExchangeAdd(long* p, long value);
 }
 
@@ -2880,8 +2880,8 @@ struct Elem {
 // atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData: release a batch of referenced objects.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData()
 {
-    int i = 0x1fffff;
-    Elem* p = (Elem*)&BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    Elem* p = (Elem*)(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + sizeof(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject));
     for (; i >= 0; --i) {
         --p;
         void* obj = p->obj;

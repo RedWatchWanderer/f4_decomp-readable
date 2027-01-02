@@ -427,8 +427,6 @@ class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 };
 
 
-class ExtraDataList;
-
 // src: PC_PDB_2019 (CFilter: a collision filter word, its system group in the high half)
 class CFilter
 {

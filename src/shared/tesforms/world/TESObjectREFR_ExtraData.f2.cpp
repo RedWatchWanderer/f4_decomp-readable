@@ -256,7 +256,7 @@ float ExtraDataList_GetLightFade(void* value);
 // src: reasoned
 struct Owner
 {
-    float TESObjectREFR_GetFade(float base);
+    float TESObjectREFR_GetFade(float afFade);
 
     uint8_t         unk000[0xE0];
     Form* data_pObjectReference;   // 0xE0
@@ -265,16 +265,16 @@ struct Owner
 };
 
 // For form type 0x22, adds the owner's value to the base (keeping the "no value" marker); otherwise the base.
-float Owner::TESObjectREFR_GetFade(float base)
+float Owner::TESObjectREFR_GetFade(float afFade)
 {
     if (data_pObjectReference->formType == 0x22)
     {
         float fextraFade = ExtraDataList_GetLightFade(spExtraList);
         if (fextraFade == FLT_MAX)
             return FLT_MAX;
-        return fextraFade + base;
+        return fextraFade + afFade;
     }
-    return base;
+    return afFade;
 }
 
 // @f4 0x14047e9e0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1517

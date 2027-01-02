@@ -56,9 +56,9 @@ struct Elem {
 };
 
 // Allocates an array of 8-byte elements initialized to -1.0f using MemoryManager.
-Elem* NiLinFloatKey_CreateArray(uint32_t count)
+Elem* NiLinFloatKey_CreateArray(uint32_t uiNumKeys)
 {
-    return new Elem[count];
+    return new Elem[uiNumKeys];
 }
 
 // @f4 0x141c4ede0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:84

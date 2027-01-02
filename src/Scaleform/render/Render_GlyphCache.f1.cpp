@@ -352,7 +352,7 @@ public:
 };
 
 void TessellateQuadCurve(TessBase* con, const ToleranceParams* param,
-                         float x1, float y1, float x2, float y2);
+                         float x2, float y2, float x3, float y3);
 
 class GlyphFitter : public TessBase
 {

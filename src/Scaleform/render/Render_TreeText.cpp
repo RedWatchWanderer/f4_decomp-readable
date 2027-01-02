@@ -385,15 +385,15 @@ Scaleform_Ptr_Scaleform_Render_TextLayout* Scaleform_Ptr_Scaleform_Render_TextLa
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText_2(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText_2(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -532,10 +532,10 @@ extern uint32_t Scaleform_Render_ContextImpl_ConstructCopyCalls;
 void* Scaleform_Render_LinearHeap_Alloc(void*, int);
 void Scaleform_Render_TreeText_NodeData_ctor(void*, void*);
 
-void Scaleform_Render_ContextImpl_ContextData_ImplMixin_ConstructCopy_TreeText(void* object, void* object2)
+void Scaleform_Render_ContextImpl_ContextData_ImplMixin_ConstructCopy_TreeText(void* object, void* heap)
 {
     Scaleform_Render_ContextImpl_ConstructCopyCalls++;
-    void* result = Scaleform_Render_LinearHeap_Alloc(object2, 176);
+    void* result = Scaleform_Render_LinearHeap_Alloc(heap, 176);
     if (result != 0) {
         Scaleform_Render_TreeText_NodeData_ctor(result, object);
     }
@@ -1378,9 +1378,9 @@ void Scaleform_Render_TreeText_SetAAMode(uint64_t self,int aa)
 void Scaleform_Render_TreeText_SetBackgroundColor_ulong(void* block, uint32_t value);
 
 // Forwards the value pointed to by the second argument to the block handler.
-void Scaleform_Render_TreeText_SetBackgroundColor_Color(void* block, uint32_t* value)
+void Scaleform_Render_TreeText_SetBackgroundColor_Color(void* block, uint32_t* bkgColor)
 {
-    Scaleform_Render_TreeText_SetBackgroundColor_ulong(block, *value);
+    Scaleform_Render_TreeText_SetBackgroundColor_ulong(block, *bkgColor);
 }
 
 // @f4 0x1423f2f70  Scaleform/render/Render_TreeText.cpp:570

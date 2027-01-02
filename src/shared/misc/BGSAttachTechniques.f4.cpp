@@ -419,7 +419,7 @@ public:
     };
 
     virtual void Unk_00();
-    virtual bool Attach(void* a_args);
+    virtual bool Attach(void* arData);
 };
 
 struct PolicyRef
@@ -443,9 +443,9 @@ struct AttachArgs
 void BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(void* a_node, PolicyRef* a_ref) throw();
 void BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(void* a_root, PolicyRef* a_ref) throw();
 
-bool BGSParticleArrayAttach::Attach(void* a_args)
+bool BGSParticleArrayAttach::Attach(void* arData)
 {
-    AttachArgs* args = static_cast<AttachArgs*>(a_args);
+    AttachArgs* args = static_cast<AttachArgs*>(arData);
     CollectEmitterPolicy collectPolicy;
     PolicyRef nodeRef = { &collectPolicy };
     BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(args->node, &nodeRef);

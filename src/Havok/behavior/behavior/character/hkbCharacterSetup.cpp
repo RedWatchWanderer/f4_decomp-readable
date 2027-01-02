@@ -99,18 +99,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCharacterSetup_setUnscaledSkeleton(Object* apArg1, void* apArg2)
+void hkbCharacterSetup_setUnscaledSkeleton(Object* apArg1, void* skeleton)
 {
-    if (apArg2 != 0)
+    if (skeleton != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(skeleton);
     }
     if (apArg1->m_unscaledAnimationSkeleton != 0)
     {
         auto t1 = apArg1->m_unscaledAnimationSkeleton;
         HkRemoveReference(t1);
     }
-    apArg1->m_unscaledAnimationSkeleton = apArg2;
+    apArg1->m_unscaledAnimationSkeleton = skeleton;
 }
 
 // @f4 0x1418794b0  Havok/behavior/behavior/character/hkbCharacterSetup.cpp:78
@@ -481,14 +481,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCharacterSetup_operator_delete(GameObject* object, uint64_t index)
+void hkbCharacterSetup_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141879a90  Havok/common/base/types/hkrefptr.inl:109

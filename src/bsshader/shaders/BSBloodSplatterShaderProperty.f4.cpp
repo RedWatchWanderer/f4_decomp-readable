@@ -14,7 +14,7 @@ struct TagScope{unsigned old;TagScope(unsigned tag):old(etMemContextS){etMemCont
 struct NiCloningProcess;
 struct __declspec(novtable) Base_BSShaderProperty_ctor {virtual void slot0();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Base_BSShaderProperty_ctor() throw();};
 struct BSBloodSplatterShaderProperty:Base_BSShaderProperty_ctor{void* field70;void* field78;void* field80;unsigned eTextureClampMode;void* pfFadeAlpha;BSBloodSplatterShaderProperty() throw():field70(0),field78(0),field80(0),eTextureClampMode(0),pfFadeAlpha(0){}void CopyMembers(BSBloodSplatterShaderProperty*,NiCloningProcess*);BSBloodSplatterShaderProperty* CreateClone(NiCloningProcess*);};
-BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty::CreateClone(NiCloningProcess* context){TagScope tag(0x1c);void* storage=operator new(sizeof(BSBloodSplatterShaderProperty));BSBloodSplatterShaderProperty* clone=storage?new(storage)BSBloodSplatterShaderProperty:0;CopyMembers(clone,context);return clone;}
+BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty::CreateClone(NiCloningProcess* arCloneData){TagScope tag(0x1c);void* storage=operator new(sizeof(BSBloodSplatterShaderProperty));BSBloodSplatterShaderProperty* clone=storage?new(storage)BSBloodSplatterShaderProperty:0;CopyMembers(clone,arCloneData);return clone;}
 
 // @f4 0x1428327b0  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:93
 namespace ns_BSBloodSplatterShaderProperty_dtor {

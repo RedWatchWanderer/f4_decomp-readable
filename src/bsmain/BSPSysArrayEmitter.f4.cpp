@@ -78,15 +78,15 @@ private:
 };
 
 // src: PC_PDB_2019 0x141cc1920
-BSPSysArrayEmitter::BSPSysArrayEmitter(const char* name, NiAVObject* emitterObject, PARTICLEARRAYTYPE type,
-                                       float speed, float speedVariation, float declination,
-                                       float declinationVariation, float planarAngle,
-                                       float planarAngleVariation, NiColorA initialColor, float radius,
-                                       float radiusVariation, float lifespan, float lifespanVariation)
-    : NiPSysVolumeEmitter(name, emitterObject, speed, speedVariation, declination, declinationVariation,
-                          planarAngle, planarAngleVariation, initialColor, radius, radiusVariation,
-                          lifespan, lifespanVariation),
-      eType(type), aObjects(0, 1) {
+BSPSysArrayEmitter::BSPSysArrayEmitter(const char* apName, NiAVObject* apEmitter, PARTICLEARRAYTYPE aeType,
+                                       float afSpeed, float afSpeedV, float afDeclination,
+                                       float afDeclinationV, float afPlanarAngle,
+                                       float afPlanarAngleV, NiColorA aInitialColor, float afInitialRadius,
+                                       float afLifeSpan, float afLifeSpanV, float afRadiusV)
+    : NiPSysVolumeEmitter(apName, apEmitter, afSpeed, afSpeedV, afDeclination, afDeclinationV,
+                          afPlanarAngle, afPlanarAngleV, aInitialColor, afInitialRadius, afLifeSpan,
+                          afLifeSpanV, afRadiusV),
+      eType(aeType), aObjects(0, 1) {
     SetupArray();
 }
 

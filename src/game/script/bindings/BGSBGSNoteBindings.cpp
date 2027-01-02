@@ -40,9 +40,9 @@ void RegistrarContext::GameScript_BindBGSNoteTypeToScript()
 
 // @f4 0x1413b1770  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSBGSNoteBindings_lambda_82ecf6d7_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSBGSNoteBindings_lambda_82ecf6d7_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

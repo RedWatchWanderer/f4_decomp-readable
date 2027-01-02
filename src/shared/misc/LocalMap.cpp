@@ -85,16 +85,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool LocalMap_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool LocalMap_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::LocalMap_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::LocalMap_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -1282,7 +1282,7 @@ uint32_t GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(GridCellArray* gr
 
 // @f4 0x1401df1e0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_AccumulateSceneFunctor {
-// addr: 0x140cf5760
+// addr: 0x1401df1e0
 
 namespace BSContainer
 {
@@ -1340,7 +1340,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_AccumulateSceneFunctor(con
 
 // @f4 0x1401df270  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_BuildOverlayFunctor {
-// addr: 0x140cf5760
+// addr: 0x1401df270
 
 namespace BSContainer
 {
@@ -1512,13 +1512,13 @@ struct TargetObject
     SourceObject* spObject;
 };
 
-TargetObject* ScopedCull_ctor(TargetObject* object, SourceObject* source, uint8_t flag)
+TargetObject* ScopedCull_ctor(TargetObject* object, SourceObject* apObject, uint8_t abCull)
 {
-    object->spObject = source;
-    if (source != NULL)
-        _InterlockedIncrement(&source->m_uiRefCount);
-    object->bOriginalState = source->flagState & 1;
-    source->SetAppCulled(flag);
+    object->spObject = apObject;
+    if (apObject != NULL)
+        _InterlockedIncrement(&apObject->m_uiRefCount);
+    object->bOriginalState = apObject->flagState & 1;
+    apObject->SetAppCulled(abCull);
     return object;
 }
 

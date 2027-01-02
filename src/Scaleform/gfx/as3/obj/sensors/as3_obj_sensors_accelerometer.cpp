@@ -148,7 +148,7 @@ Accelerometer* Accelerometer::Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerom
 
 // @f4 0x1424187d0  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:142
 namespace ns_Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_vftable[];
 
 struct Accelerometer {
@@ -159,7 +159,7 @@ struct Accelerometer {
 // Base class constructor.
 void Scaleform_GFx_AS3_Class_ctor(Accelerometer* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 Accelerometer* Accelerometer::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
@@ -170,19 +170,19 @@ Accelerometer* Accelerometer::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer
 
 // @f4 0x142418800  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:122
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_vftable[];
 
-struct CombatInventoryItem {
+struct Accelerometer {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_ctor();
+    Accelerometer* Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(Accelerometer* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_ctor()
+// Constructor.
+Accelerometer* Accelerometer::Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_vftable;

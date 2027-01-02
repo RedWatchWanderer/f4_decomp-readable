@@ -593,9 +593,9 @@ struct SkippedResultsSchema
     hkUint64 uiUnknown08;   // meaning unknown
 };
 
-extern "C" void hk1dLinearVelocityMotorBeginJacobian(const hkVector4f& direction, const hkVector4f& pivot,
+extern "C" void hk1dLinearVelocityMotorBeginJacobian(const hkVector4f& directionOfConstraint, const hkVector4f& pivot,
                                           const hkpConstraintQueryIn& in, hkUint8* jac,
-                                          MotorInput& motorIn);
+                                          MotorInput& statusOut);
 extern "C" void hkCalcMotorData(const hkpConstraintMotor* motor, const MotorInput* motorIn,
                      MotorOutput* motorOut);
 extern "C" void hk1dLinearVelocityMotorCommitJacobian(MotorOutput& motorOut, const hkpConstraintQueryIn& in,

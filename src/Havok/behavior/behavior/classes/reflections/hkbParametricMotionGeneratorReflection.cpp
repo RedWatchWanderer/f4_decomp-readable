@@ -9,10 +9,10 @@
 
 void hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbParametricMotionGenerator(void* apThis)
+void finishLoadedObjecthkbParametricMotionGenerator(void* p)
 {
-	if (apThis)
-		hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de5c30  Havok/behavior/behavior/classes/reflections/hkbParametricMotionGeneratorReflection.cpp:130

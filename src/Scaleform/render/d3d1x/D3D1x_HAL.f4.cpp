@@ -1011,7 +1011,7 @@ namespace Scaleform
             class RenderTargetData : public RenderBuffer::RenderTargetData
             {
             public:
-                static void UpdateData(RenderBuffer* prt, ID3D11View* prtView, DepthStencilBuffer* pdsb, ID3D11View* pdsView);
+                static void UpdateData(RenderBuffer* buffer, ID3D11View* prt, DepthStencilBuffer* pdsb, ID3D11View* pdss);
 
                 ID3D11View* pRenderSurface;                 // +0x20
                 ID3D11View* pDSSurface;                     // +0x28

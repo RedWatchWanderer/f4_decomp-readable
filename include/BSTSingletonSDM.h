@@ -29,14 +29,13 @@ template<class T0> struct BSTSingletonSDMBase;
 
 template<class T0, class T1> struct BSTSingletonSDMBase<BSTSDMTraits<T0, T1> > : public BSTSDMTraits<T0, T1>, public T1
 {
-    static T0* pinstanceS;      // the one object, or null
-
     static void KillSDM()
     {
-        if (pinstanceS)
+        T0*& pInstance = QInstancePtr();
+        if (pInstance)
         {
-            T1::Destroy(pinstanceS);
-            pinstanceS = 0;
+            T1::Destroy(pInstance);
+            pInstance = 0;
         }
     }
 
@@ -53,7 +52,7 @@ template<class T0, class T1> struct BSTSingletonSDMBase<BSTSDMTraits<T0, T1> > :
 private:
     static T0*& QInstancePtr()
     {
-        static T0* pinstanceS;
+        static T0* pinstanceS;      // the one object, or null
         return pinstanceS;
     }
 };

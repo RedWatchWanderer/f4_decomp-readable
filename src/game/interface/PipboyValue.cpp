@@ -18,8 +18,8 @@ public:
     uint64_t pParentValue;
 };
 
-PipboyValue::PipboyValue(uint64_t value)
-    : uiId((uint32_t)PipboyValue_uiNextIdS), IsDirtyToGame(1), IsDirtyToCompanion(1), pParentValue(value)
+PipboyValue::PipboyValue(uint64_t apparentValue)
+    : uiId((uint32_t)PipboyValue_uiNextIdS), IsDirtyToGame(1), IsDirtyToCompanion(1), pParentValue(apparentValue)
 {
     ++PipboyValue_uiNextIdS;
 }

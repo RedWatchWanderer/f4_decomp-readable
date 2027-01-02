@@ -227,12 +227,12 @@ struct hclConvexHeightFieldShape_BoundingVolume
 	__m128 m_radiusSquared;
 };
 
-hclConvexHeightFieldShape_BoundingVolume& hclConvexHeightFieldShape_BoundingVolume_ctor(hclConvexHeightFieldShape_BoundingVolume& a_result, FadeSource* a_source, const __m128& a_radius, const void* a_input)
+hclConvexHeightFieldShape_BoundingVolume& hclConvexHeightFieldShape_BoundingVolume_ctor(hclConvexHeightFieldShape_BoundingVolume& a_result, FadeSource* shape, const __m128& expansionRadius, const void* worldFromCollidable)
 {
 	Transform transform;
-	transform.hkTransformf_setMulMulInverse(a_input, &a_source->m_frame60);
+	transform.hkTransformf_setMulMulInverse(worldFromCollidable, &shape->m_frame60);
 	a_result.m_position = transform.m_translation;
-	float radius = _mm_cvtss_f32(a_radius) + 255.0f / a_source->m_range;
+	float radius = _mm_cvtss_f32(expansionRadius) + 255.0f / shape->m_range;
 	a_result.m_radiusSquared = _mm_set1_ps(radius * radius);
 	return a_result;
 }

@@ -198,9 +198,9 @@ BSSystemFile::ErrorCode PageFile::Write(const void* apSrc, unsigned __int64 auiP
 
 // @f4 0x141b59590  bssystem/BSTBTreeFile.cpp:226
 // Reasoned: the power-of-two capacity for 1.5 times the count (at most 2^31).
-uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
+uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t auiPageCount)
 {
-    uint32_t uiactualPageCount = (count * 3) >> 1;
+    uint32_t uiactualPageCount = (auiPageCount * 3) >> 1;
     uint32_t uitabSize = 1;
     uint32_t ui = 31;
     while (uitabSize < uiactualPageCount && ui-- != 0)
@@ -831,9 +831,9 @@ struct Record
 };
 
 // src: reasoned name (assigns the value and returns the record).
-Record* BSBTreeFile_MemoryPager_ctor(Record* self, unsigned int unused, unsigned int value)
+Record* BSBTreeFile_MemoryPager_ctor(Record* self, unsigned int auiPageCount, unsigned int auiPageSize)
 {
-    self->uiPageSize = value;
+    self->uiPageSize = auiPageSize;
     return self;
 }
 

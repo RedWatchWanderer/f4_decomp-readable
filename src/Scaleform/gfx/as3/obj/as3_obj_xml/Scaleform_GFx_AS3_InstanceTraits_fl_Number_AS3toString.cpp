@@ -164,9 +164,9 @@ namespace Scaleform
                 };
 
                 StringManager& GetStringManager() const { return StringManagerRef; }
-                void ThrowUninitializedError(const Error& e);
+                void ThrowTypeError(const Error& e);
                 // ThrowRangeError is folded into this name in the symbol map
-                void ThrowSecurityError(const Error& e);
+                void ThrowRangeError(const Error& e);
 
                 void* unk00[2];
                 StringManager& StringManagerRef;
@@ -237,7 +237,7 @@ namespace Scaleform
                         unsigned long radix = 10;
                         if (!_this.IsNumber())
                         {
-                            vm.ThrowUninitializedError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
+                            vm.ThrowTypeError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
                             return;
                         }
                         if (argc > 0 && !argv[0].IsUndefined())
@@ -246,7 +246,7 @@ namespace Scaleform
                                 return;
                             if (radix < 2 || radix > 36)
                             {
-                                vm.ThrowSecurityError(VM::Error(VM::eInvalidRadixError, vm));
+                                vm.ThrowRangeError(VM::Error(VM::eInvalidRadixError, vm));
                                 return;
                             }
                         }

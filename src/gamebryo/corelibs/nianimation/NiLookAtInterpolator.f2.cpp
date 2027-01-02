@@ -342,10 +342,10 @@ static inline float MinValue(float first, float second)
 
 void NiInterpolator_GetActiveTimeRange(NiInterpolator* bound, float* minimum, float* maximum, uint32_t flags);
 
-void NiLookAtInterpolator_GetActiveTimeRangeImpl(NiLookAtInterpolator* owner, float* minimum, float* maximum)
+void NiLookAtInterpolator_GetActiveTimeRangeImpl(NiLookAtInterpolator* owner, float* arBegin, float* arEnd)
 {
-    *minimum = 3.402823466e38f;
-    *maximum = -3.402823466e38f;
+    *arBegin = 3.402823466e38f;
+    *arEnd = -3.402823466e38f;
 
     NiInterpolator** current = owner->m_aspInterpolators;
     NiInterpolator** end = current + 3;
@@ -359,8 +359,8 @@ void NiLookAtInterpolator_GetActiveTimeRangeImpl(NiLookAtInterpolator* owner, fl
             float curEnd = 0.0f;
             NiInterpolator_GetActiveTimeRange(bound, &curBegin, &curEnd, 0);
 
-            *minimum = MinValue(*minimum, curBegin);
-            *maximum = BSMAX(curEnd, *maximum);
+            *arBegin = MinValue(*arBegin, curBegin);
+            *arEnd = BSMAX(curEnd, *arEnd);
 
             long count0 = _InterlockedDecrement(&bound->m_uiRefCount);
             if (count0 == 0)

@@ -1361,7 +1361,7 @@ struct TESObjectLIGH
 {
     unsigned char space[0x150];
     unsigned int data_color;
-    void SetColor(unsigned char low, unsigned char middle, unsigned char high);
+    void SetColor(unsigned char aiRed, unsigned char aiGreen, unsigned char aiBlue);
 };
 
 // Packs three bytes into one word and stores it: the first byte lands in bits 0-7, the second
@@ -1371,16 +1371,16 @@ struct TESObjectLIGH
 // src: TESObjectLIGH_SetColor - nothing in the executable names it: no symbol at this address, no string
 // or fourcc loaded here, no cross-reference of any kind to the address (so neither a caller nor
 // a vtable), no unwind record for it either, and no named symbol anywhere in its page block.
-void TESObjectLIGH::SetColor(unsigned char low, unsigned char middle, unsigned char high)
+void TESObjectLIGH::SetColor(unsigned char aiRed, unsigned char aiGreen, unsigned char aiBlue)
 {
-    data_color = (middle * 0x100) | (high * 0x10000) | low;
+    data_color = (aiGreen * 0x100) | (aiBlue * 0x10000) | aiRed;
 }
 
 // @f4 0x140ef54b0  game/ai/PlayerCharacter.h:720
 // src: reasoned - set qword at 0xc78
-void PlayerCharacter_SetCombatGroup(layout::PlayerCharacter* self, long long value)
+void PlayerCharacter_SetCombatGroup(layout::PlayerCharacter* self, long long apGroup)
 {
-    self->pCombatGroup = reinterpret_cast<CombatGroup*>(value);
+    self->pCombatGroup = reinterpret_cast<CombatGroup*>(apGroup);
 }
 
 // @f4 0x140ef54c0  game/ai/PlayerCharacter.h:704
@@ -3684,12 +3684,12 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerCharacter()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerCharacter
 
 // @f4 0x142be0210
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -568,7 +568,7 @@ public:
 template <class Context>
 class CombatBehaviorTreeCreateContextNode {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 
     // Saves the thread's context and makes the newest stack object the context. The context starts; unless that
     // changed the thread's node, it updates once and the thread enters the first child.  src: modding community
@@ -593,15 +593,15 @@ public:
 // Makes the context object (and room for its blackboard) on top of the thread's stack, then enters the context.
 // src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::Enter(CombatBehaviorThread* apThread)
 {
     uint32_t dataSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> >::QInstance()->dataSize + 3) & ~3u;
-    uint32_t newSize = thread->Stack.size + ((dataSize + sizeof(CombatBehaviorContextMovementRequest) + 3) & ~3u);
-    thread->Stack.CombatBehaviorStack_CheckBuffer(newSize);
-    CombatBehaviorStack::ObjectPtr object = { &thread->Stack, thread->Stack.size };
-    thread->Stack.size = newSize;
-    new (thread->Stack.buffer + object.uiStackIndex) CombatBehaviorContextMovementRequest();
-    EnterContext(thread, object);
+    uint32_t newSize = apThread->Stack.size + ((dataSize + sizeof(CombatBehaviorContextMovementRequest) + 3) & ~3u);
+    apThread->Stack.CombatBehaviorStack_CheckBuffer(newSize);
+    CombatBehaviorStack::ObjectPtr object = { &apThread->Stack, apThread->Stack.size };
+    apThread->Stack.size = newSize;
+    new (apThread->Stack.buffer + object.uiStackIndex) CombatBehaviorContextMovementRequest();
+    EnterContext(apThread, object);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextMovementRequest
 
@@ -698,7 +698,7 @@ public:
 // src: PC_PDB_2019 0x1408864f0
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::LoadGame(
-    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     uint32_t uiBBSize = (GetSingletonArray()->uiMemberSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
@@ -707,7 +707,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::
     uint32_t uiOff = apThread->Stack.uiSize;
     apThread->Stack.uiSize = uiNewSize;
     new (apThread->Stack.pBuffer + uiOff) CombatBehaviorContextMovementRequest();
-    reinterpret_cast<CombatBehaviorContextMovementRequest*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apBuffer);
+    reinterpret_cast<CombatBehaviorContextMovementRequest*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apLoadGameBuffer);
     uint32_t uiFrameNew = apThread->Stack.uiSize + static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
     apThread->Stack.CheckBuffer(uiFrameNew);
     uint32_t uiFrameOff = apThread->Stack.uiSize;

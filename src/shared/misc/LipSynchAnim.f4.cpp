@@ -46,18 +46,18 @@ struct Header {
 
 struct LipSynchAnim {
     uint32_t iNumFrames;
-    bool SaveToFile(BSOStream* stream, bool compress, uint32_t extra, bool adjust) const;
+    bool SaveToFile(BSOStream* apFile, bool abCompress, uint32_t auiNumTargets, bool abFacegenDefault) const;
 };
 
 bool LipSynchAnim_Gather(const LipSynchAnim* anim, char* buffer, uint32_t size, bool compress);
 bool LipSynchAnim_Compress(const LipSynchAnim* anim, char* buffer, uint32_t& compressedSize);
 uint32_t BSIOStreamTraits_Write(BSIOStreamTraits* stream, const void* data, uint32_t size);
 
-bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
+bool LipSynchAnim::SaveToFile(BSOStream* apFile, bool abCompress,
                    uint32_t auiNumTargets, bool abFacegenDefault) const
 {
     bool bok = false;
-    if (stream != 0)
+    if (apFile != 0)
     {
         uint32_t scale = auiNumTargets;
         if (abFacegenDefault)
@@ -111,8 +111,8 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
                 }
             }
 
-            BSIOStreamTraits_Write(&stream->spStream, &LHead, 12);
-            bok = BSIOStreamTraits_Write(&stream->spStream, pbuffer, writtenSize) == writtenSize;
+            BSIOStreamTraits_Write(&apFile->spStream, &LHead, 12);
+            bok = BSIOStreamTraits_Write(&apFile->spStream, pbuffer, writtenSize) == writtenSize;
         }
     }
     return bok;
@@ -375,16 +375,16 @@ class EntryDB<LipSynchAnimDB::DBTraits> : public IEntryDB, public EntryDBBase<Li
 namespace LipSynchAnimDB {
 
 // src: PC_PDB_2019 0x1401d7010
-BSResource::ErrorCode Demand(const BSResource::ID& arID, HandleType& arHandle) {
+BSResource::ErrorCode Demand(const BSResource::ID& arNameID, HandleType& arResult) {
     BSResource::ErrorCode err = BSResource::kNotExist;
     if (bEnableLipLookup_uValue_str) {
-        BSResource::ID id(arID.file, LipSynchAnimDB_LipID_at_4, arID.uiDir);
-        err = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arHandle);
+        BSResource::ID id(arNameID.file, LipSynchAnimDB_LipID_at_4, arNameID.uiDir);
+        err = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arResult);
     }
-    bool blookForFuz = (err == BSResource::kNotExist) ? !LipSynchAnimDB_WavEquivExists(arID) : false;
+    bool blookForFuz = (err == BSResource::kNotExist) ? !LipSynchAnimDB_WavEquivExists(arNameID) : false;
     if (blookForFuz) {
-        BSResource::ID id(arID.file, LipSynchAnimDB_LipVoiceID_uiExt, arID.uiDir);
-        return BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arHandle);
+        BSResource::ID id(arNameID.file, LipSynchAnimDB_LipVoiceID_uiExt, arNameID.uiDir);
+        return BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arResult);
     }
     return err;
 }

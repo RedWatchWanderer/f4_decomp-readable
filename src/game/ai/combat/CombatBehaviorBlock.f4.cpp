@@ -996,7 +996,7 @@ class CombatUtilities
 public:
 	static bool IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR* apTarget, BGSAttackData* apAttackData,
 		float afAngleScale, float* apStrikeAngle, bool abCheckReach);
-	static bool CalculateAnticipatedMeleeAttackResult(Actor* apTarget, Actor* apAttacker);
+	static bool CalculateAnticipatedMeleeAttackResult(Actor* apAttacker, Actor* apTarget);
 };
 
 class ActionInput
@@ -3803,7 +3803,7 @@ public:
 template <class Context>
 class CombatBehaviorTreeCreateContextNode {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 
     // Saves the thread's context and makes the newest stack object the context. The context starts; unless that
     // changed the thread's node, it updates once and the thread enters the first child.  src: modding community
@@ -3828,15 +3828,15 @@ public:
 // Makes the context object (and room for its blackboard) on top of the thread's stack, then enters the context.
 // src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::Enter(CombatBehaviorThread* apThread)
 {
     uint32_t dataSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> >::QInstance()->dataSize + 3) & ~3u;
-    uint32_t newSize = thread->Stack.size + ((dataSize + sizeof(CombatBehaviorContextBlock) + 3) & ~3u);
-    thread->Stack.CombatBehaviorStack_CheckBuffer(newSize);
-    CombatBehaviorStack::ObjectPtr object = { &thread->Stack, thread->Stack.size };
-    thread->Stack.size = newSize;
-    new (thread->Stack.buffer + object.uiStackIndex) CombatBehaviorContextBlock();
-    EnterContext(thread, object);
+    uint32_t newSize = apThread->Stack.size + ((dataSize + sizeof(CombatBehaviorContextBlock) + 3) & ~3u);
+    apThread->Stack.CombatBehaviorStack_CheckBuffer(newSize);
+    CombatBehaviorStack::ObjectPtr object = { &apThread->Stack, apThread->Stack.size };
+    apThread->Stack.size = newSize;
+    new (apThread->Stack.buffer + object.uiStackIndex) CombatBehaviorContextBlock();
+    EnterContext(apThread, object);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Enter
 

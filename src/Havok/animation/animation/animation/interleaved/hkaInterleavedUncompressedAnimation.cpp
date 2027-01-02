@@ -102,10 +102,10 @@ struct Self {
 };
 
 // Calls the object's sixth virtual function with the time, its two values (+0x18, +0x1C) and the two arguments.
-void hkaInterleavedUncompressedAnimation_sampleTracks(Self* object, float time, void* argument, void* other)
+void hkaInterleavedUncompressedAnimation_sampleTracks(Self* object, float time, void* transformTracksOut, void* floatTracksOut)
 {
     const uint32_t* values = reinterpret_cast<const uint32_t*>(reinterpret_cast<char*>(object) + 0x18);
-    object->samplePartialTracks(time, values[0], argument, values[1], other);
+    object->samplePartialTracks(time, values[0], transformTracksOut, values[1], floatTracksOut);
 }
 
 // @f4 0x141fa13c0  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:76

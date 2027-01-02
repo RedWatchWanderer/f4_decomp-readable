@@ -110,14 +110,14 @@ public:
 namespace BSPathingLockDataUtils {
 // src: PC_PDB_2019 0x14248c440
 bool CanActorOpenClosedDoorsOnNavmeshTriangle(BSNavmesh& arNavmesh, unsigned short ausTriangle,
-    const BSTSmartPointer<BSPathingLockData>& lockData, float& arfOutCost)
+    const BSTSmartPointer<BSPathingLockData>& aspLockData, float& arfOutCost)
 {
-    bool bresult = static_cast<bool>(lockData);
+    bool bresult = static_cast<bool>(aspLockData);
     if (bresult) {
         BSScrapArray<PathingDoorPtr> closedDoorsA;
         if (arNavmesh.GetClosedDoorInfoForTriangle(ausTriangle, closedDoorsA)) {
             for (unsigned int i = 0; bresult && i < closedDoorsA.size; ++i) {
-                const BSPathingLockData* actorLock = lockData.get();
+                const BSPathingLockData* actorLock = aspLockData.get();
                 const PathingDoorPtr* doorData = closedDoorsA.GetData();
                 float fdoorCost = 0.0f;
                 bresult = actorLock->CanTraverse(doorData[i], fdoorCost);

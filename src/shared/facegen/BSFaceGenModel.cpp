@@ -559,9 +559,9 @@ struct RefSlotArray {
 void BSFixedString_operator_assign(void* destination, void* source);
 
 // Assign element `index` of the array from the given smart-pointer slot.
-void BSFaceGenModelExtraData_SetBoneName(RefSlotArray* self, uint32_t index, void* value)
+void BSFaceGenModelExtraData_SetBoneName(RefSlotArray* self, uint32_t auiBone, void* arBoneName)
 {
-    BSFixedString_operator_assign(&self->slots[index], value);
+    BSFixedString_operator_assign(&self->slots[auiBone], arBoneName);
 }
 
 // @f4 0x14067f500  shared/facegen/BSFaceGenModel.cpp:308

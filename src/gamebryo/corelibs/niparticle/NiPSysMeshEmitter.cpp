@@ -319,20 +319,20 @@ struct NiPSysMeshEmitter
 {
     uint8_t unk00[0xc8];
     void* listener;
-    void AddNiGeometryEmitter(NiGeometry* object);
+    void AddNiGeometryEmitter(NiGeometry* pkGeomEmitter);
 };
 
 void NiTArray_AddFirstEmpty_NiGeometry(void* self, NiGeometry** object);
 
-void NiPSysMeshEmitter::AddNiGeometryEmitter(NiGeometry* object)
+void NiPSysMeshEmitter::AddNiGeometryEmitter(NiGeometry* pkGeomEmitter)
 {
-    if (object != 0)
+    if (pkGeomEmitter != 0)
     {
-        NiGeometry* current = object;
-        _InterlockedIncrement(&object->m_uiRefCount);
+        NiGeometry* current = pkGeomEmitter;
+        _InterlockedIncrement(&pkGeomEmitter->m_uiRefCount);
         NiTArray_AddFirstEmpty_NiGeometry((uint8_t*)this + 0xc8, &current);
-        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
-            object->DeleteThis();
+        if (_InterlockedDecrement(&pkGeomEmitter->m_uiRefCount) == 0)
+            pkGeomEmitter->DeleteThis();
     }
 }
 }   // namespace ns_NiPSysMeshEmitter_AddNiGeometryEmitter
@@ -1467,12 +1467,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {
@@ -1500,12 +1500,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {

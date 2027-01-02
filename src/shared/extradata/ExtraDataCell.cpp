@@ -32,7 +32,7 @@ public:
 };
 
 // src: RTTI for ExtraCell3D; retains the referenced scene object.
-ExtraCell3D::ExtraCell3D(NiRefObject* root) : BSExtraData(2), spCellNode(root)
+ExtraCell3D::ExtraCell3D(NiRefObject* apRoot) : BSExtraData(2), spCellNode(apRoot)
 {}
 }   // namespace ns_ExtraCell3D_ctor
 
@@ -92,7 +92,7 @@ public:
     CellHfCollision* spCellHfCollision_m_pObject;                    // 20
 };
 
-ExtraHavok::ExtraHavok(bhkWorld* world) : BSExtraData(0x1), spWorld(world), spCellHfCollision_m_pObject(0)
+ExtraHavok::ExtraHavok(bhkWorld* apWorld) : BSExtraData(0x1), spWorld(apWorld), spCellHfCollision_m_pObject(0)
 {
 }
 }   // namespace ns_ExtraHavok_ctor_bhkWorld
@@ -116,7 +116,7 @@ public:
 };
 
 // src: RTTI for ExtraHavok; retains the referenced physics world.
-ExtraHavok::ExtraHavok(NiRefObject* world) : BSExtraData(1), spWorld(0), spCellHfCollision(world)
+ExtraHavok::ExtraHavok(NiRefObject* apCellHfCollision) : BSExtraData(1), spWorld(0), spCellHfCollision(apCellHfCollision)
 {}
 }   // namespace ns_ExtraHavok_ctor_CellHfCollision
 

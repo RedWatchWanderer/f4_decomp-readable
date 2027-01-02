@@ -86,8 +86,6 @@ public:
     unsigned char unknown040[0x290];
 };
 
-class TESObjectCELL;
-
 // src: PDB 1.10.155 (class, method GetWorldSpace, the size, 0x138)
 class TES
 {

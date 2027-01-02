@@ -880,16 +880,16 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(voi
 
 namespace Script
 {
-    bool WornCoversBipedSlotConditionFunction(ConditionCheckParams& arParams, void* apParam1, void* apParam2, float& afResult);
+    bool WornCoversBipedSlotConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
 }
 
 // src: PC_PDB_2019 0x1404d17e0
-bool Script::WornCoversBipedSlotConditionFunction(ConditionCheckParams& arParams, void* apParam1, void* apParam2, float& afReturnValue)
+bool Script::WornCoversBipedSlotConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     uint32_t uiSlot = (uint32_t)(uintptr_t)apParam1;
     // the result is cleared as a 32-bit integer zero: a float store lets the compiler hoist the read of the params above it
     *(uint32_t*)&afReturnValue = 0;
-    TESObjectREFR* pRef = arParams.pActionRef;
+    TESObjectREFR* pRef = arData.pActionRef;
     Actor* pActor = pRef ? pRef->AsActor() : 0;
     if (pActor)
     {
@@ -1682,20 +1682,20 @@ extern PlayerCharacter* pPlayer;
 
 namespace Script
 {
-    bool GetCommandLocationDistanceConditionFunction(ConditionCheckParams& arParams, void* apParam1, void* apParam2, float& afResult);
+    bool GetCommandLocationDistanceConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
 }
 
 // src: PC_PDB_2019 0x1404d8890
-bool Script::GetCommandLocationDistanceConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afResult)
+bool Script::GetCommandLocationDistanceConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     // the result is cleared as a 32-bit integer zero (as in the game's other condition functions)
-    *(uint32_t*)&afResult = 0;
+    *(uint32_t*)&afReturnValue = 0;
     BSPointerHandle_TESObjectREFR hLocation = pPlayer->hCommandWaitMarker;
     DistanceQuery kQuery(pPlayer->GetActorDoingPlayerCommand(), hLocation.get());
     if (kQuery.spTarget.m_pObject)
-        afResult = kQuery.pActor->GetDistanceFromReference(kQuery.spTarget.m_pObject, false, false);
+        afReturnValue = kQuery.pActor->GetDistanceFromReference(kQuery.spTarget.m_pObject, false, false);
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("CommandLocationDistance: %0.f", afResult);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("CommandLocationDistance: %0.f", afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetCommandLocationDistanceConditionFunction

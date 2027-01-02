@@ -66,10 +66,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatManager_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatManager_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -83,25 +83,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x141084030  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -3323,13 +3323,13 @@ template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHand
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatCoverMap_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CombatCoverMap_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CombatCoverMap_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatCoverMap_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CombatCoverMap_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_CombatCoverMap_QBuffer_cBuffer;
 }
@@ -3339,13 +3339,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatCove
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatDialogueManager_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CombatDialogueManager_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CombatDialogueManager_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatDialogueManager_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CombatDialogueManager_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_CombatDialogueManager_QBuffer_cBuffer;
 }
@@ -3355,13 +3355,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatDial
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_CombatMagicEffectDataManager;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_CombatMagicEffectDataManager;
 }
@@ -3371,13 +3371,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatMagi
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatPathManager_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CombatPathManager_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CombatPathManager_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatPathManager_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CombatPathManager_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_CombatPathManager_QBuffer_cBuffer;
 }
@@ -3387,13 +3387,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatPath
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatPositionMap_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CombatPositionMap_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CombatPositionMap_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatPositionMap_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CombatPositionMap_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_CombatPositionMap_QBuffer_cBuffer;
 }
@@ -3403,13 +3403,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatPosi
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatTargetMap_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CombatTargetMap_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CombatTargetMap_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatTargetMap_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CombatTargetMap_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_CombatTargetMap_QBuffer_cBuffer;
 }
@@ -3419,13 +3419,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatTarg
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatThreatMap_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CombatThreatMap_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CombatThreatMap_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatThreatMap_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CombatThreatMap_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_CombatThreatMap_QBuffer_cBuffer;
 }
@@ -3435,13 +3435,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatThre
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatTargetMap {
 extern char BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_CombatTargetMap() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatTargetMap() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_CombatTargetMap() const
 {
     return &BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 }

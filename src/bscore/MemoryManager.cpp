@@ -857,10 +857,10 @@ void MemoryManager_SetReallocOnCrossPageBoundary(uint64_t abReallocOnCrossPageBo
 extern __declspec(thread) bool ThreadLocalSettings_bEnableFailedAllocST;
 
 // src: reasoned; sets the thread-local flag and returns its previous value. Name unknown.
-bool MemoryManager_EnableFailedAlloc(bool value)
+bool MemoryManager_EnableFailedAlloc(bool abEnable)
 {
     bool bresult = ThreadLocalSettings_bEnableFailedAllocST;
-    ThreadLocalSettings_bEnableFailedAllocST = value;
+    ThreadLocalSettings_bEnableFailedAllocST = abEnable;
     return bresult;
 }
 
@@ -1383,11 +1383,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_MemoryManagement_PMPEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_MemoryManagement_PMPEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<MemoryManagement::PMPEvent>*,BSTEventSink<MemoryManagement::PMPEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }

@@ -341,10 +341,10 @@ struct Self
 };
 
 // Asks the stored object to resolve the index and records whether it did.
-extern "C" int32_t BSIOStreamTraits_Seek(Self* self, int32_t index, int32_t mode)
+extern "C" int32_t BSIOStreamTraits_Seek(Self* self, int32_t aiOffset, int32_t aeSeekMode)
 {
     int64_t uipos = 0;
-    if (self->spStream != 0 && self->spStream->DoSeek(index, mode, &uipos))
+    if (self->spStream != 0 && self->spStream->DoSeek(aiOffset, aeSeekMode, &uipos))
     {
         self->bValid = 1;
         return (int32_t)uipos;
@@ -555,10 +555,10 @@ struct RefHandle {
 
 FixedStrHandle* BSFixedString_ctor_2(FixedStrHandle* dst, const FixedStrHandle* src);
 
-RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* src)
+RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* aRhs)
 {
-    dst->spStream = src->spStream;
-    RefTarget* t = src->spStream;
+    dst->spStream = aRhs->spStream;
+    RefTarget* t = aRhs->spStream;
     if (t != NULL) {
         uint32_t cur = (uint32_t)t->uiFlags;
         uint32_t exp;
@@ -569,8 +569,8 @@ RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* src)
                                                         (long)exp);
         } while (cur != exp);
     }
-    dst->bValid = src->bValid;
-    BSFixedString_ctor_2(&dst->FileName, &src->FileName);
+    dst->bValid = aRhs->bValid;
+    BSFixedString_ctor_2(&dst->FileName, &aRhs->FileName);
     return dst;
 }
 

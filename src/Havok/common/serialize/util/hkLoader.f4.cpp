@@ -135,18 +135,18 @@ struct Obj {
     char pad[0x10];
     hkArray<hkResource*> m_loadedData;
 
-    void* hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry(hkStreamReader* stream, const hkClass* expectedClass, const hkTypeInfoRegistry* reg);
+    void* hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry(hkStreamReader* streamIn, const hkClass* expectedClass, const hkTypeInfoRegistry* finish);
 };
 
-void* Obj::hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry(hkStreamReader* stream, const hkClass* expectedClass, const hkTypeInfoRegistry* reg) {
+void* Obj::hkLoader_load_hkStreamReader_hkClass_hkTypeInfoRegistry(hkStreamReader* streamIn, const hkClass* expectedClass, const hkTypeInfoRegistry* finish) {
     hkSerializeUtil::ErrorDetails err;
     hkSerializeUtil::LoadOptions opts;
-    opts.m_typeInfoReg = reg;
-    hkResource* res = hkSerializeUtil::load(stream, &err, opts);
+    opts.m_typeInfoReg = finish;
+    hkResource* res = hkSerializeUtil::load(streamIn, &err, opts);
     if (!res) {
         return 0;
     }
-    void* obj = res->getContentsPointer(expectedClass->getName(), reg);
+    void* obj = res->getContentsPointer(expectedClass->getName(), finish);
     if (obj) {
         m_loadedData.pushBack(res);
     }

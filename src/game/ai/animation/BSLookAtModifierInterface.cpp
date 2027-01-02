@@ -110,12 +110,12 @@ struct Cls_c {
     void* unk380;
 };
 
-extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* b, layout::hkBool* outFlag, float* outVec)
+extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* arContextC, layout::hkBool* arHasTarget, float* arTargetLocation)
 {
-    outFlag->m_bool = 0;
-    void* prootBehavior = b->m_rootBehavior;
+    arHasTarget->m_bool = 0;
+    void* prootBehavior = arContextC->m_rootBehavior;
     if (prootBehavior == nullptr) {
-        prootBehavior = b->m_character;
+        prootBehavior = arContextC->m_character;
         prootBehavior = reinterpret_cast<hkbCharacter*>(prootBehavior)->m_behaviorGraph;
         if (prootBehavior == nullptr) {
             return;
@@ -137,15 +137,15 @@ extern "C" void BSLookAtModifierInterface_GetTargetInfoImpl(Cls_c* self, Cls_b* 
         return;
     }
     bool r = Actor_GetLookAt(c);
-    outFlag->m_bool = r;
+    arHasTarget->m_bool = r;
     float* v = Actor_GetLookAtLocation(c);
     float x = v[0];
     float y = v[1];
     float z = v[2];
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(outVec) + 0xc) = 0;
-    outVec[0] = x;
-    outVec[1] = y;
-    outVec[2] = z;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arTargetLocation) + 0xc) = 0;
+    arTargetLocation[0] = x;
+    arTargetLocation[1] = y;
+    arTargetLocation[2] = z;
 }
 
 // @f4 0x140834a10  game/ai/animation/BSLookAtModifierInterface.cpp:290
@@ -159,15 +159,15 @@ void BSLookAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl(
 // @f4 0x140834a30  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& BSLookAtModifierInterface_lambda_4fe12740_ctor(const Handle32& other);
+    Handle32& BSLookAtModifierInterface_lambda_4fe12740_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::BSLookAtModifierInterface_lambda_4fe12740_ctor(const Handle32& other)
+Handle32& Handle32::BSLookAtModifierInterface_lambda_4fe12740_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -465,12 +465,10 @@ void init_bhkConvert_vHk2BSScaleSC_BSLookAtModifierInterface()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSLookAtModifierInterface
 
 // @f4 0x142bc3610
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

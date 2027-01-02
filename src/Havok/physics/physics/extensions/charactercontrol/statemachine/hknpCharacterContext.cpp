@@ -119,15 +119,15 @@ struct Cls {
     uint32_t m_numUpdatesInCurrentState;
 };
 
-extern "C" void hknpCharacterContext_setState(Cls* self, uint32_t a, void* b, void* c)
+extern "C" void hknpCharacterContext_setState(Cls* self, uint32_t state, void* input, void* output)
 {
     uint32_t edi = self->m_currentState;
     void* rax = hknpCharacterStateManager_getState(self->m_stateManager, edi);
-    reinterpret_cast<hknpCharacterState*>(rax)->leaveState(*reinterpret_cast<hknpCharacterContext*>(self), a, *reinterpret_cast<const hknpCharacterInput*>(b), *reinterpret_cast<hknpCharacterOutput*>(c));
-    self->m_currentState = a;
+    reinterpret_cast<hknpCharacterState*>(rax)->leaveState(*reinterpret_cast<hknpCharacterContext*>(self), state, *reinterpret_cast<const hknpCharacterInput*>(input), *reinterpret_cast<hknpCharacterOutput*>(output));
+    self->m_currentState = state;
     self->m_numUpdatesInCurrentState = 0;
-    void* rax2 = hknpCharacterStateManager_getState(self->m_stateManager, a);
-    reinterpret_cast<hknpCharacterState*>(rax2)->enterState(*reinterpret_cast<hknpCharacterContext*>(self), edi, *reinterpret_cast<const hknpCharacterInput*>(b), *reinterpret_cast<hknpCharacterOutput*>(c));
+    void* rax2 = hknpCharacterStateManager_getState(self->m_stateManager, state);
+    reinterpret_cast<hknpCharacterState*>(rax2)->enterState(*reinterpret_cast<hknpCharacterContext*>(self), edi, *reinterpret_cast<const hknpCharacterInput*>(input), *reinterpret_cast<hknpCharacterOutput*>(output));
 }
 
 // @f4 0x1416a6180  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.cpp:60

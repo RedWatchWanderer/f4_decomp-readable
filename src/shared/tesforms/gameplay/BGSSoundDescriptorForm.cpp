@@ -664,18 +664,18 @@ struct BGSSoundDescriptorForm_DoResolve_Outer
 // Fills in the record's value and asks the handler (at 0x08); false without a handler.
 struct BGSSoundDescriptorForm_DoResolve_Inner
 {
-    bool BGSSoundDescriptorForm_DoResolve(BGSSoundDescriptorForm_DoResolve_Out* out);
+    bool BGSSoundDescriptorForm_DoResolve(BGSSoundDescriptorForm_DoResolve_Out* arResolution);
 
     uint64_t                unk00;
     BGSSoundDescriptorForm_DoResolve_Handler* handler; // 0x08
 };
 
-bool BGSSoundDescriptorForm_DoResolve_Inner::BGSSoundDescriptorForm_DoResolve(BGSSoundDescriptorForm_DoResolve_Out* out)
+bool BGSSoundDescriptorForm_DoResolve_Inner::BGSSoundDescriptorForm_DoResolve(BGSSoundDescriptorForm_DoResolve_Out* arResolution)
 {
     if (handler)
     {
-        out->value = reinterpret_cast<const BGSSoundDescriptorForm_DoResolve_Outer*>(reinterpret_cast<const char*>(this) - 0xc)->value;
-        return handler->Handle(out);
+        arResolution->value = reinterpret_cast<const BGSSoundDescriptorForm_DoResolve_Outer*>(reinterpret_cast<const char*>(this) - 0xc)->value;
+        return handler->Handle(arResolution);
     }
     return false;
 }
@@ -800,9 +800,9 @@ uint32_t BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl()
 // @f4 0x1404bf290  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_68d59e00(void* self, void** value);
 
-void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* value)
+void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_lambda_68d59e00((uint8_t*)self + 8, &saved);
 }
 
@@ -868,17 +868,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
 		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->Key == *key)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
@@ -889,7 +889,7 @@ bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, Tabl
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->Value;
+		*aValue = found->Value;
 	return ok;
 }
 
@@ -1244,10 +1244,10 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSSoun
 // @f4 0x1404bf870  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* base = table;
     layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BGSSoundDescriptor* entries = base->pTable;
@@ -1258,7 +1258,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTa
         const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -1269,7 +1269,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTa
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint64_t*>(found + 8);
+        *aValue = *reinterpret_cast<const uint64_t*>(found + 8);
     }
     return ok;
 }

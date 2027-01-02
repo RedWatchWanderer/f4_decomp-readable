@@ -414,11 +414,11 @@ struct BitField {
     uint64_t extra;
 };
 
-uint64_t Scaleform_HeapPT_FreeBin_GetBytes(BitField* field, uint64_t shift)
+uint64_t Scaleform_HeapPT_FreeBin_GetBytes(BitField* node, uint64_t shift)
 {
-    uint64_t value = field->count;
+    uint64_t value = node->count;
     if (value >= 0x41)
-        value = field->extra;
+        value = node->extra;
     return value << shift;
 }
 

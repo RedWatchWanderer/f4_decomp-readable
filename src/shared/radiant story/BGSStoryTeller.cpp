@@ -210,10 +210,10 @@ int BGSStoryTeller_ProcessEvent(Object* object, const TESQuestStageItemDoneEvent
 void BGSStoryTeller_FindQuestsForEvents(void*, void*);
 void BGSStoryTeller_UpdateRunningQuests(void*, void*);
 
-void BGSStoryTeller::FindQuestsForEventsAndUpdate(void* apArg2)
+void BGSStoryTeller::FindQuestsForEventsAndUpdate(void* apJobList)
 {
-    BGSStoryTeller_FindQuestsForEvents(this, apArg2);
-    BGSStoryTeller_UpdateRunningQuests(this, apArg2);
+    BGSStoryTeller_FindQuestsForEvents(this, apJobList);
+    BGSStoryTeller_UpdateRunningQuests(this, apJobList);
 }
 
 
@@ -1405,9 +1405,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryTeller_lambda_dd829772_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool BGSStoryTeller_lambda_dd829772_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1507,22 +1507,22 @@ struct ElementArray {
 };
 
 // Appends the element unless an equal pointer is already present; returns its index.
-uint32_t AddUnique_TESQuest_BSTArrayHeapAllocator(ElementArray* array, Element* const& element)
+uint32_t AddUnique_TESQuest_BSTArrayHeapAllocator(ElementArray* arArray, Element* const& arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (uint32_t i = 0; i < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<Element**>(array->allocator.data)[i] == element) {
+    for (uint32_t i = 0; i < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<Element**>(arArray->allocator.data)[i] == arValue) {
             index = i;
         }
     }
     uint32_t result = index;
     if (index == 0xFFFFFFFF) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-        uint32_t slot = array->base.AddUninitialized(functor, array->allocator.capacity, sizeof(Element*));
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&arArray->allocator);
+        uint32_t slot = arArray->base.AddUninitialized(functor, arArray->allocator.capacity, sizeof(Element*));
         if (slot != 0xFFFFFFFF) {
-            Element** entry = &static_cast<Element**>(array->allocator.data)[slot];
+            Element** entry = &static_cast<Element**>(arArray->allocator.data)[slot];
             if (entry) {
-                *entry = element;
+                *entry = arValue;
             }
         }
         result = slot;
@@ -1562,22 +1562,22 @@ struct BSTArray_TESQuest_ptr
     HeapItem** pBuffer;      // 0x00
 };
 
-void ArrayBuildHeap_TESQuest(BSTArray_TESQuest_ptr* self, uint32_t auiStart, uint32_t auiEnd, Compare arFunctor)
+void ArrayBuildHeap_TESQuest(BSTArray_TESQuest_ptr* arArray, uint32_t auiStart, uint32_t auiEnd, Compare arFunctor)
 {
-    HeapItem* value = self->pBuffer[auiStart];
+    HeapItem* value = arArray->pBuffer[auiStart];
     uint32_t uichildIndex = auiStart * 2 + 1;
     while (uichildIndex < auiEnd)
     {
         uint32_t right = uichildIndex + 1;
-        if (right < auiEnd && arFunctor(&self->pBuffer[uichildIndex], &self->pBuffer[right]) < 0)
+        if (right < auiEnd && arFunctor(&arArray->pBuffer[uichildIndex], &arArray->pBuffer[right]) < 0)
             uichildIndex = right;
-        if (arFunctor(&self->pBuffer[uichildIndex], &value) < 0)
+        if (arFunctor(&arArray->pBuffer[uichildIndex], &value) < 0)
             break;
-        self->pBuffer[auiStart] = self->pBuffer[uichildIndex];
+        arArray->pBuffer[auiStart] = arArray->pBuffer[uichildIndex];
         auiStart = uichildIndex;
         uichildIndex = auiStart * 2 + 1;
     }
-    self->pBuffer[auiStart] = value;
+    arArray->pBuffer[auiStart] = value;
 }
 }   // namespace ns_ArrayBuildHeap_TESQuest
 
@@ -1897,12 +1897,12 @@ struct PairArray {
     uint32_t iSize;
 };
 
-int Find_BSTTuple_uint(PairArray* array, const PairKey* key)
+int Find_BSTTuple_uint(PairArray* arArray, const PairKey* arValue)
 {
     int found = -1;
-    for (uint32_t index = 0; index < array->iSize && found == -1; ++index)
+    for (uint32_t index = 0; index < arArray->iSize && found == -1; ++index)
     {
-        if (array->pBuffer[index].First == key->First && array->pBuffer[index].Second == key->Second)
+        if (arArray->pBuffer[index].First == arValue->First && arArray->pBuffer[index].Second == arValue->Second)
             found = (int)index;
     }
     return found;
@@ -2937,12 +2937,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStoryTeller()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSStoryTeller
 
 // @f4 0x142bc2180
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

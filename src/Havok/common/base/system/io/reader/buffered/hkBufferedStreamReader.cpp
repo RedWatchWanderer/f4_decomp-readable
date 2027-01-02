@@ -494,10 +494,10 @@ struct Object2
 };
 
 
-int refillBuffer(hkStreamReader* apArg1, void* buf, int nbytes)
+int refillBuffer(hkStreamReader* sr, void* buf, int nbytes)
 {
     __int64 tmp;
-    Object2* result = apArg1->isOk(&tmp, nbytes);
+    Object2* result = sr->isOk(&tmp, nbytes);
     if (result->m0 == 0)
     {
         return 0;
@@ -511,7 +511,7 @@ int refillBuffer(hkStreamReader* apArg1, void* buf, int nbytes)
         int result2;
         do
         {
-            result2 = apArg1->read((uint8_t*)buf + (__int64)cur2, cur);
+            result2 = sr->read((uint8_t*)buf + (__int64)cur2, cur);
             if (result2 <= 0)
             {
                 return cur2;
@@ -592,14 +592,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkSeekableStreamReader_operator_delete(GameObject* object, uint64_t index)
+void hkSeekableStreamReader_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14174a010

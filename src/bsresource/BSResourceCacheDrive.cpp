@@ -54,13 +54,13 @@ BSResource::ICacheDriveOp::~ICacheDriveOp()
 namespace ns_BSResource_QCacheEventSource {
 extern char BSResource_CacheEventSource;
 
-class BGSProcedureRangeExecState
+class BSResource
 {
 public:
     const void* BSResource_QCacheEventSource() const;
 };
 
-const void* BGSProcedureRangeExecState::BSResource_QCacheEventSource() const
+const void* BSResource::BSResource_QCacheEventSource() const
 {
     return &BSResource_CacheEventSource;
 }
@@ -73,7 +73,7 @@ void BSResource_CacheDrive_Message(const char* apLogMessage)
 }
 
 // @f4 0x141b886c0  bsresource/BSResourceCacheDrive.cpp:986
-void BSResource_CacheDrive_VMessage(const char* apFormat, ...)
+void BSResource_CacheDrive_VMessage(const char* apLogMessage, ...)
 {
 }
 
@@ -1040,24 +1040,24 @@ inline int32_t FindCandidate(Op* owner, CacheDrive* source, Stream** first)
 }
 
 // Picks the candidate that matches the caller's data, then submits the follow-up job for it.
-void BSResource_CacheDrive_Task_OnValid(BSTSmartPointer_BSResource_CacheDrive_Op* holder, CacheDrive* arCacheDrive)
+void BSResource_CacheDrive_Task_OnValid(BSTSmartPointer_BSResource_CacheDrive_Op* arspOp, CacheDrive* arCacheDrive)
 {
-    Op* owner = holder->pPtr;
+    Op* owner = arspOp->pPtr;
     Stream* first = 0;
     int32_t eerror;
 
     if (owner->pDestLocation != 0) {
         void* data = BSFixedString_QString(&owner->state);
-        eerror = TestCandidate(holder->pPtr->pDestLocation, data, &first);
+        eerror = TestCandidate(arspOp->pPtr->pDestLocation, data, &first);
     } else {
         eerror = FindCandidate(owner, arCacheDrive, &first);
     }
 
     if (eerror == 0) {
-        BSResource_RegisterStreamAt(BSFixedString_QString(&holder->pPtr->state), holder->pPtr->pDestLocation);
+        BSResource_RegisterStreamAt(BSFixedString_QString(&arspOp->pPtr->state), arspOp->pPtr->pDestLocation);
     }
 
-    BSResource_CacheDrive_VMessage(">>>>>>>- OnValid: '%s'\r\n", BSFixedString_QString(&holder->pPtr->state));
+    BSResource_CacheDrive_VMessage(">>>>>>>- OnValid: '%s'\r\n", BSFixedString_QString(&arspOp->pPtr->state));
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
@@ -1066,10 +1066,10 @@ void BSResource_CacheDrive_Task_OnValid(BSTSmartPointer_BSResource_CacheDrive_Op
     CacheEvent args;
     args.eType = 1;
     args.fValue = 100.0f;
-    args.rFileName = &holder->pPtr->state;
+    args.rFileName = &arspOp->pPtr->state;
     args.rStringValue = &BSFixedString_QEmptyString_empty;
     BSTEventSource_BSResource_CacheEvent_Notify(&BSResource_CacheEventSource, &args);
-    holder->pPtr->OnValid(arCacheDrive);
+    arspOp->pPtr->OnValid(arCacheDrive);
     if (first != 0)
         first->DecRef();
 }
@@ -3312,15 +3312,15 @@ struct CountedArray {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_CacheDrive(CountedArray* array, Counted** value) {
+uint32_t BSTArray_Add_CacheDrive(CountedArray* array, Counted** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xFFFFFFFF) {
         Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
-            *slot = *value;
-            if (*value) {
-                _InterlockedIncrement((&(*value)->uiRefCount));
+            *slot = *aValue;
+            if (*aValue) {
+                _InterlockedIncrement((&(*aValue)->uiRefCount));
             }
         }
     }
@@ -3428,7 +3428,7 @@ struct RefCountedArray {
     BSTArrayBase base;
 };
 
-void BSTArray_Clear_CacheDrive(RefCountedArray* array, bool freeMemory)
+void BSTArray_Clear_CacheDrive(RefCountedArray* array, bool abFreeMemory)
 {
     if (array->allocator.data) {
         uint32_t count = array->base.size;
@@ -3443,7 +3443,7 @@ void BSTArray_Clear_CacheDrive(RefCountedArray* array, bool freeMemory)
                 ++entry;
             } while (--remaining != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->allocator.Deallocate();
         }
         array->base.size = 0;
@@ -3471,10 +3471,10 @@ struct RefObjectPtrArray
     NiRefObject** pBuffer;  // 00
 };
 
-void BSTArray_DestructItems_CacheDrive(RefObjectPtrArray* a_array, uint32_t a_start, uint32_t a_count)
+void BSTArray_DestructItems_CacheDrive(RefObjectPtrArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** iter = a_array->pBuffer + a_start;
-    for (uint32_t i = 0; i < a_count; ++i) {
+    NiRefObject** iter = a_array->pBuffer + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
             object->DecRefCount();
@@ -4175,7 +4175,7 @@ struct NodeOwner;
 struct Node
 {
 	void BSResource_CacheDrive_ValidateContext_InitPartitionInfo();
-	void BSResource_CacheDrive_ValidateContext_ValidateTask(NodeOwner** a_owner);
+	void BSResource_CacheDrive_ValidateContext_ValidateTask(NodeOwner** arspTask);
 
 	uint64_t unk00;   // 00
 	uint64_t unk08;   // 08
@@ -4197,16 +4197,16 @@ struct NodeOwner
 	NodeHelper* pCleanFilesList;    // 28
 };
 
-void Node::BSResource_CacheDrive_ValidateContext_ValidateTask(NodeOwner** a_owner)
+void Node::BSResource_CacheDrive_ValidateContext_ValidateTask(NodeOwner** arspTask)
 {
-	NodeHelper* helper = (*a_owner)->pCleanFilesList;
+	NodeHelper* helper = (*arspTask)->pCleanFilesList;
 	if (helper) {
 		uint64_t copy = rCacheDrive;
 		helper->BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(copy);
 	}
-	if ((*a_owner)->BSResource_CacheDrive_Task_ValidateFiles(this)) {
+	if ((*arspTask)->BSResource_CacheDrive_Task_ValidateFiles(this)) {
 		BSResource_CacheDrive_ValidateContext_InitPartitionInfo();
-		(*a_owner)->BSResource_CacheDrive_Task_ValidateSpace(this);
+		(*arspTask)->BSResource_CacheDrive_Task_ValidateSpace(this);
 	}
 }
 

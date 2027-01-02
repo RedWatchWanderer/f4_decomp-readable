@@ -67,7 +67,7 @@ struct Elem {
 };
 
 // Allocates an array of 28-byte elements initialized to -1.0f using MemoryManager.
-Elem* NiTCBFloatKey_CreateArray(uint32_t count)
+Elem* NiTCBFloatKey_CreateArray(uint32_t uiNumKeys)
 {
-    return new Elem[count];
+    return new Elem[uiNumKeys];
 }

@@ -106,7 +106,7 @@ void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream& kStre
 }   // namespace ns_NiPSysPlanarCollider_LoadBinary
 
 // @f4 0x141c75420  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:292
-struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* m_pkSpawnModifier;void* field20;void* field28;void* m_pkManager;void* m_spNext;void* m_pkColliderObj;void NiPSysCollider_LinkObject(Stream*);void NiPSysPlanarCollider_LinkObject(Stream*);};void Controller::NiPSysPlanarCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);m_pkColliderObj=stream->NiStream_GetObjectFromLinkID();}
+struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* m_pkSpawnModifier;void* field20;void* field28;void* m_pkManager;void* m_spNext;void* m_pkColliderObj;void NiPSysCollider_LinkObject(Stream*);void NiPSysPlanarCollider_LinkObject(Stream*);};void Controller::NiPSysPlanarCollider_LinkObject(Stream* kStream){NiPSysCollider_LinkObject(kStream);m_pkColliderObj=kStream->NiStream_GetObjectFromLinkID();}
 
 // @f4 0x141c75460  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:299
 void NiPSysCollider_RegisterStreamables();
@@ -329,15 +329,15 @@ struct Owner {
     NiObject* m_pkColliderObj;   // +0x40
 };
 
-void NiPSysPlanarCollider_ProcessClone(Owner* self, NiCloningProcess* cloning)
+void NiPSysPlanarCollider_ProcessClone(Owner* self, NiCloningProcess* kCloning)
 {
-    NiPSysCollider_ProcessClone((NiObject*)self, cloning);
+    NiPSysCollider_ProcessClone((NiObject*)self, kCloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    kCloning->cloneMap.Lookup((NiObject*)self, clone);
     Owner* dest = (Owner*)clone;
     if (self->m_pkColliderObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->m_pkColliderObj, fieldClone);
+        bool cloned = kCloning->cloneMap.Lookup(self->m_pkColliderObj, fieldClone);
         dest->m_pkColliderObj = cloned ? fieldClone : self->m_pkColliderObj;
     }
 }

@@ -1292,7 +1292,7 @@ void RegisterButtonBarMenu() {
 
 // @f4 0x142bcba40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu {
-extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
 struct AtomicRefCountEntry {
     void* data;
@@ -1304,7 +1304,7 @@ struct AtomicRefCountEntry {
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu()
 {
     int i = 0x1FFFFF;
-    unsigned char* entryPtr = BSTSingletonSDMBase_pinstanceS_Pathing;
+    unsigned char* entryPtr = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 16 * (1 << 21);
     const int kEntryStride = 0x10;
 
     for (; i >= 0; --i) {

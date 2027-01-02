@@ -22,10 +22,10 @@ struct Transform
     __m128 m_atoms_m_pivots_m_translationB;
 };
 
-void hkpBallAndSocketConstraintData_setInBodySpace(Transform* self, const __m128* a, const __m128* b)
+void hkpBallAndSocketConstraintData_setInBodySpace(Transform* self, const __m128* pivotA, const __m128* pivotB)
 {
-    self->m_atoms_m_pivots_m_translationA = *a;
-    self->m_atoms_m_pivots_m_translationB = *b;
+    self->m_atoms_m_pivots_m_translationA = *pivotA;
+    self->m_atoms_m_pivots_m_translationB = *pivotB;
 }
 
 // @f4 0x14192d3d0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:22
@@ -220,8 +220,8 @@ unsigned char hkpBallAndSocketConstraintData::getNotifiedBodyIndex() const {
 
 // @f4 0x14192d560  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:113
 // src: PC_PDB_2019 0x14192d560
-void hkpBallAndSocketConstraintData_setSolvingMethod(void* self, unsigned int n) {
-    switch (n) { case 0: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 1; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 0; break; case 1: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 0; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 1; break; }
+void hkpBallAndSocketConstraintData_setSolvingMethod(void* self, unsigned int method) {
+    switch (method) { case 0: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 1; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 0; break; case 1: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 0; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 1; break; }
 }
 
 // @f4 0x14192d580  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:142
@@ -267,9 +267,9 @@ inline float clampval(Out* out, float value, float low, float high)
     return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_load_ss(&value), _mm_load_ss(&low)), _mm_load_ss(&high)));
 }
 
-Out* hkpBallAndSocketConstraintData_setInertiaStabilizationFactor(Target* self, Out* out, float val)
+Out* hkpBallAndSocketConstraintData_setInertiaStabilizationFactor(Target* self, Out* out, float inertiaStabilizationFactorIn)
 {
-    self->m_atoms_m_ballSocket_m_inertiaStabilizationFactor = clampval(out, val, 0.0f, 1.0f);
+    self->m_atoms_m_ballSocket_m_inertiaStabilizationFactor = clampval(out, inertiaStabilizationFactorIn, 0.0f, 1.0f);
     return out;
 }
 
@@ -377,14 +377,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkpBallAndSocketConstraintData_operator_delete(GameObject* object, uint64_t index)
+void hkpBallAndSocketConstraintData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14192d6f0

@@ -173,11 +173,11 @@ extern "C" void hkSolverAllocator_dtor(void* self)
 // @f4 0x141e20900  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:48
 int hkSolverAllocator_allocate(void* object, uint32_t* size, bool flag);
 
-int hkSolverAllocator_blockAlloc(void* object, uint32_t size)
+int hkSolverAllocator_blockAlloc(void* object, uint32_t numBytes)
 {
-    if (size != 0)
+    if (numBytes != 0)
     {
-        uint32_t aligned = (size + 0x7f) & 0xffffff80;
+        uint32_t aligned = (numBytes + 0x7f) & 0xffffff80;
         return hkSolverAllocator_allocate(object, &aligned, true);
     }
     return 0;
@@ -187,18 +187,18 @@ int hkSolverAllocator_blockAlloc(void* object, uint32_t size)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
-void hkSolverAllocator_blockFree(hkSolverAllocator* allocator, void* address, int size)
+void hkSolverAllocator_blockFree(hkSolverAllocator* allocator, void* address, int numBytes)
 {
-    if (address != nullptr && size != 0)
-        allocator->bufFree(address, (size + 0x7f) & 0xffffff80);
+    if (address != nullptr && numBytes != 0)
+        allocator->bufFree(address, (numBytes + 0x7f) & 0xffffff80);
 }
 
 // @f4 0x141e20970  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:73
 void hkSolverAllocator_allocate(void*, void*, int);
 
-void hkSolverAllocator_bufAlloc(void* apArg1, void* apArg2)
+void hkSolverAllocator_bufAlloc(void* apArg1, void* reqNumInOut)
 {
-    hkSolverAllocator_allocate(apArg1, apArg2, 0);
+    hkSolverAllocator_allocate(apArg1, reqNumInOut, 0);
 }
 
 // @f4 0x141e20980  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:160
@@ -498,8 +498,8 @@ void* hkSolverAllocator_scalar_deleting_dtor(void* apArg1)
 
 // @f4 0x141e20ea0  Havok/common/base/memory/allocator/solver/hkSolverAllocator.h:66
 // Returns the third integer argument.
-int hkSolverAllocator_getAllocatedSize(int a, int b, int c) {
-    return c;
+int hkSolverAllocator_getAllocatedSize(int a, int obj, int nbytes) {
+    return nbytes;
 }
 
 // @f4 0x141e20eb0  Havok/common/base/container/array/hkarray.inl:47
@@ -591,9 +591,9 @@ public:
 };
 
 // src: PC_PDB_2019 0x141e20f40
-void hkArrayBase_hkSolverAllocator_Element_setDataUserFree(HkArrayBaseElement* apThis, hkSolverAllocator_Element* apPtr, int aiSize, int aiCapacity)
+void hkArrayBase_hkSolverAllocator_Element_setDataUserFree(HkArrayBaseElement* apThis, hkSolverAllocator_Element* ptr, int size, int capacity)
 {
-    apThis->m_data = apPtr;
-    apThis->m_size = aiSize;
-    apThis->m_capacityAndFlags = aiCapacity | static_cast<int>(0x80000000u);
+    apThis->m_data = ptr;
+    apThis->m_size = size;
+    apThis->m_capacityAndFlags = capacity | static_cast<int>(0x80000000u);
 }

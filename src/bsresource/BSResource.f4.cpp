@@ -87,9 +87,9 @@ void RegisterDBForExtension(unsigned int extension, IEntryDB* database);
 extern "C" BSResource::ResourceRegistry* BSTSingletonSDMBase_pinstanceS_ExtensionToDB;
 
 // src: PC_PDB_2019 0x141b7d350
-void BSResource::RegisterDBForExtension(unsigned int extension, IEntryDB* database)
+void BSResource::RegisterDBForExtension(unsigned int auiExt, IEntryDB* apDB)
 {
-    BSTSingletonSDMBase_pinstanceS_ExtensionToDB->RegisterDBForExtension(extension, database);
+    BSTSingletonSDMBase_pinstanceS_ExtensionToDB->RegisterDBForExtension(auiExt, apDB);
 }
 }   // namespace ns_BSResource_RegisterDBForExtension
 
@@ -111,9 +111,9 @@ struct Reply;
 bool BSResource_SDirectory2_Retrieve_ID_Stream(Service* service, Request* request, Reply* reply);
 
 // Runs the request through the service; returns 1 when the service did not handle it, 0 when it did.
-uint32_t BSResource_GetStream(Request* request, Reply* reply)
+uint32_t BSResource_GetStream(Request* arID, Reply* arpResult)
 {
-    return !BSResource_SDirectory2_Retrieve_ID_Stream(BSResource_SDirectory2_GetReader().service, request, reply);
+    return !BSResource_SDirectory2_Retrieve_ID_Stream(BSResource_SDirectory2_GetReader().service, arID, arpResult);
 }
 
 // @f4 0x141b7d4b0  bsresource/BSResource.cpp:1348

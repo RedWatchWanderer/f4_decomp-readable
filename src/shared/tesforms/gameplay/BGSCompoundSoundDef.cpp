@@ -1278,9 +1278,9 @@ void BSTSetBase_ForEach_HasChildFormFunctor(void* self, void* arFunctor)
 // @f4 0x1402cf0e0  bscore/bstset.h:95
 void BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor(void* self, void** value);
 
-void BSTSetBase_ForEach_MaxAudibleDistanceFunctor(void* self, void* value)
+void BSTSetBase_ForEach_MaxAudibleDistanceFunctor(void* self, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor((uint8_t*)self + 8, &saved);
 }
 
@@ -2142,15 +2142,15 @@ struct BSTScatterTableKernel {
     BSTScatterTableEntry* pTerminator;
 
     // src: PC_PDB_2019 0x1402cf750
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, void* const& key, void* const& val, void* functor);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, void* const& aKey, void* const& aValue, void* arPreviousValueHandler);
 };
 
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, void* const& aKey, void* const& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, void* const& aKey, void* const& aValue, void* arPreviousValueHandler) {
     (void)aValue;
     (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[(uiSize - 1) & auiHashValue];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(aKey, pTerminator);
             --uiFree;
@@ -2169,11 +2169,11 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
             if (found) {
                 inserted = true;
             } else {
-                BSTScatterTableEntry* spare = reinterpret_cast<BSTScatterTableEntry*>(BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(this, entries));
+                BSTScatterTableEntry* spare = reinterpret_cast<BSTScatterTableEntry*>(BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(this, apTable));
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(phead->Item), 0);
-                    BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
+                    BSTScatterTableEntry* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
                         new (spare) BSTScatterTableEntry(aKey, phead->pNext);
                         phead->pNext = spare;
@@ -2920,7 +2920,6 @@ template unsigned int BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm*>:
 void BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy()
 {
 }
-template void BSTSet<BGSSoundDescriptorForm*>::TableKernel::NoOpFunctor(BGSSoundDescriptorForm* const&, BGSSoundDescriptorForm* const&);
 
 // @f4 0x1402d0740  bscore/BSTArray.inl:367
 unsigned BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_QAllocSize(unsigned* value) {
@@ -3024,26 +3023,26 @@ struct SmallArray {
     bool BSTSmallArrayHeapAllocatorCore_Allocate(unsigned int count, unsigned int itemSize, unsigned int localSize);
     bool BSTSmallArrayHeapAllocatorCore_Reallocate(unsigned int count, unsigned int oldSize, unsigned int a, unsigned int b, unsigned int itemSize, unsigned int localSize);
     void BSTArray_ConstructDefaultItems_BSAudioMonitor(unsigned int start, unsigned int count);
-    bool BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_SetSize(unsigned int newSize);
+    bool BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_SetSize(unsigned int aiNewSize);
 };
-bool SmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_SetSize(unsigned int newSize) {
+bool SmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_SetSize(unsigned int aiNewSize) {
     bool bres = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (Data()) size = 0;
-    } else if (newSize == size) {
+    } else if (aiNewSize == size) {
         bres = true;
     } else {
         unsigned int capacity = flags & 0x7FFFFFFF;
-        if (newSize > capacity) {
-            if (capacity == 0) bres = BSTSmallArrayHeapAllocatorCore_Allocate(newSize, 8, 0x18);
-            else bres = BSTSmallArrayHeapAllocatorCore_Reallocate(newSize, size, 0, 0, 8, 0x18);
+        if (aiNewSize > capacity) {
+            if (capacity == 0) bres = BSTSmallArrayHeapAllocatorCore_Allocate(aiNewSize, 8, 0x18);
+            else bres = BSTSmallArrayHeapAllocatorCore_Reallocate(aiNewSize, size, 0, 0, 8, 0x18);
             if (!bres) goto done;
-            BSTArray_ConstructDefaultItems_BSAudioMonitor(size, newSize - size);
-        } else if (newSize >= size) {
-            BSTArray_ConstructDefaultItems_BSAudioMonitor(size, newSize - size);
+            BSTArray_ConstructDefaultItems_BSAudioMonitor(size, aiNewSize - size);
+        } else if (aiNewSize >= size) {
+            BSTArray_ConstructDefaultItems_BSAudioMonitor(size, aiNewSize - size);
         }
     }
-    size = newSize;
+    size = aiNewSize;
 done:
     return bres;
 }

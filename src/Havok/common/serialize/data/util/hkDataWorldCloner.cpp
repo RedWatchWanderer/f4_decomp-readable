@@ -1266,7 +1266,7 @@ protected:
 public:
     // The slot of key, inserting it with value def when absent.
     // src: PC_PDB_2019 0x14193eb90
-    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL def)
+    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL val)
     {
         {
             int numElems = m_numElems & static_cast<int>(NUM_ELEMS_MASK);
@@ -1290,7 +1290,7 @@ public:
         }
 
         m_elem[i].key = key;
-        m_elem[i].val = def;
+        m_elem[i].val = val;
         m_numElems++;
         return reinterpret_cast<Iterator>(hkUlong(i));
     }

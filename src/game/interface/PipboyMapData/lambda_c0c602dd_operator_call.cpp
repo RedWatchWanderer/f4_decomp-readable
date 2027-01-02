@@ -610,8 +610,6 @@ public:
     uint8_t unknown048[0x50];
 };
 
-class PipboyThrottleManager;
-
 // src: PDB 1.10.155 (class BGSQuestObjective: pOwnerQuest)
 class BGSQuestObjective
 {

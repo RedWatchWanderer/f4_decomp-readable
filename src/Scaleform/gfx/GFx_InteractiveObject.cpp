@@ -488,9 +488,9 @@ struct Scaleform_GFx_InteractiveObject
 
 void Scaleform_GFx_DisplayObjectBase_SetGeomData(void* owner, void* target);
 
-void Scaleform_GFx_InteractiveObject_CloneInternalData(Owner* owner, Scaleform_GFx_InteractiveObject* other)
+void Scaleform_GFx_InteractiveObject_CloneInternalData(Owner* owner, Scaleform_GFx_InteractiveObject* src)
 {
-    void* target = other->pGeomData;
+    void* target = src->pGeomData;
     if (target != 0)
         Scaleform_GFx_DisplayObjectBase_SetGeomData(owner, target);
 
@@ -499,7 +499,7 @@ void Scaleform_GFx_InteractiveObject_CloneInternalData(Owner* owner, Scaleform_G
     {
         Handler* handler = reinterpret_cast<Handler*>(&owner->table[index]);
         Item* item = handler->unk08();
-        item->unk70(other);
+        item->unk70(src);
     }
 }
 
@@ -1237,10 +1237,10 @@ struct MaskNode
 
 uint16_t Scaleform_GFx_InteractiveObject_GetFocusGroupMask(MaskNode* node);
 
-bool Scaleform_GFx_InteractiveObject_IsFocusAllowed(MaskNode* node, uint8_t* base, uint32_t index)
+bool Scaleform_GFx_InteractiveObject_IsFocusAllowed(MaskNode* node, uint8_t* proot, uint32_t controllerIdx)
 {
-    uint8_t* bytePtr = base;
-    uint32_t bitIndex = index;
+    uint8_t* bytePtr = proot;
+    uint32_t bitIndex = controllerIdx;
     uint32_t bit = bytePtr[(size_t)bitIndex + 0x2f54];
 
     MaskNode* current = node;
@@ -1499,13 +1499,13 @@ struct Target
     uint32_t Flags2;
 };
 
-bool Scaleform_GFx_InteractiveObject_IsValidOptAdvListMember(Source* source, Target* target)
+bool Scaleform_GFx_InteractiveObject_IsValidOptAdvListMember(Source* source, Target* proot)
 {
     uint32_t flags = source->Flags;
 
     if ((uint8_t)(flags >> 21) & 1)
     {
-        uint32_t targetBits = target->Flags2 >> 3;
+        uint32_t targetBits = proot->Flags2 >> 3;
         uint32_t sourceBits = flags >> 23;
 
         if (!(((uint8_t)targetBits ^ (uint8_t)sourceBits) & 1))
@@ -1575,14 +1575,14 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Scaleform_GFx_InteractiveObj
     void* value5 = apArg1->pNameHandle;
     if (apArg1->pNameHandle != 0)
     {
-        Scaleform_GFx_CharacterHandle* value2 = apArg1->pNameHandle;
+        Scaleform_GFx_CharacterHandle* nameHandle = apArg1->pNameHandle;
         --apArg1->pNameHandle->RefCount;
-        if (value2->RefCount <= 0)
+        if (nameHandle->RefCount <= 0)
         {
-            Scaleform_GFx_CharacterHandle_dtor(value2);
-            Scaleform_Memory_pGlobalHeap->Free(value2);
+            Scaleform_GFx_CharacterHandle_dtor(nameHandle);
+            Scaleform_Memory_pGlobalHeap->Free(nameHandle);
         }
-        value5 = value2;
+        value5 = nameHandle;
     }
     apArg1->pNameHandle = (Scaleform_GFx_CharacterHandle*)poldChar->pNameHandle;
     void* value9 = poldChar->pNameHandle;

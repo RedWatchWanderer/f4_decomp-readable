@@ -1380,14 +1380,14 @@ struct Message {
 };
 
 // Builds a kind-1 message (flags 0x1020, code 0x2a) from the sender and up to 4 KB of data.
-Message* BSSystemMonitorMessageScreenshotData_ctor(Message* message, void* sender, const void* data, size_t size)
+Message* BSSystemMonitorMessageScreenshotData_ctor(Message* message, void* aOffset, const void* apData, size_t aSize)
 {
-    message->Offset = sender;
+    message->Offset = aOffset;
     message->uiMsgSize = 0x1020;
     message->eType = 0x2A;
     message->uiEndianFlag = 1;
-    message->Size = size;
-    memcpy_s(message->DataA, 0x1000, data, size);
+    message->Size = aSize;
+    memcpy_s(message->DataA, 0x1000, apData, aSize);
     return message;
 }
 
@@ -2061,10 +2061,10 @@ struct EntryTable {
 };
 
 // Appends a copy of the given record to the table and returns nothing.
-void BSSystemMonitorMessageTextureInfoSendPacket_AddInfo(EntryTable* table, const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* entry)
+void BSSystemMonitorMessageTextureInfoSendPacket_AddInfo(EntryTable* table, const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* arInfo)
 {
     BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* slot = &table->entries[table->NumInfo];
-    BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(slot, entry);
+    BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(slot, arInfo);
     table->NumInfo++;
 }
 

@@ -8,13 +8,13 @@
 namespace ns_hknpAction_staticClass {
 extern char hknpActionClass;
 
-class BGSProcedureRangeExecState
+class hknpAction
 {
 public:
     const void* hknpAction_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hknpAction_staticClass() const
+const void* hknpAction::hknpAction_staticClass() const
 {
     return &hknpActionClass;
 }
@@ -24,13 +24,13 @@ const void* BGSProcedureRangeExecState::hknpAction_staticClass() const
 namespace ns_hknpUnaryAction_staticClass {
 extern char hknpUnaryActionClass;
 
-class BGSProcedureRangeExecState
+class hknpUnaryAction
 {
 public:
     const void* hknpUnaryAction_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hknpUnaryAction_staticClass() const
+const void* hknpUnaryAction::hknpUnaryAction_staticClass() const
 {
     return &hknpUnaryActionClass;
 }
@@ -40,13 +40,13 @@ const void* BGSProcedureRangeExecState::hknpUnaryAction_staticClass() const
 namespace ns_hknpBinaryAction_staticClass {
 extern char hknpBinaryActionClass;
 
-class BGSProcedureRangeExecState
+class hknpBinaryAction
 {
 public:
     const void* hknpBinaryAction_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hknpBinaryAction_staticClass() const
+const void* hknpBinaryAction::hknpBinaryAction_staticClass() const
 {
     return &hknpBinaryActionClass;
 }
@@ -56,13 +56,13 @@ const void* BGSProcedureRangeExecState::hknpBinaryAction_staticClass() const
 namespace ns_hknpArrayAction_staticClass {
 extern char hknpArrayActionClass;
 
-class BGSProcedureRangeExecState
+class hknpArrayAction
 {
 public:
     const void* hknpArrayAction_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hknpArrayAction_staticClass() const
+const void* hknpArrayAction::hknpArrayAction_staticClass() const
 {
     return &hknpArrayActionClass;
 }

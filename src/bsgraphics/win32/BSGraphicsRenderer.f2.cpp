@@ -601,14 +601,14 @@ void CreateD3DAndSwapChain() {
 }   // namespace ns_BSGraphics_CreateD3DAndSwapChain
 
 // @f4 0x141d1dce0  WindowsKits/8.0/include/um/d3d11.h:1125
-extern "C" bool operator_eq_D3D11_VIEWPORT(const D3D11_VIEWPORT* self, const D3D11_VIEWPORT* other)
+extern "C" bool operator_eq_D3D11_VIEWPORT(const D3D11_VIEWPORT* l, const D3D11_VIEWPORT* other)
 {
-    if (self->TopLeftX == other->TopLeftX &&
-        self->TopLeftY == other->TopLeftY &&
-        self->Width == other->Width &&
-        self->Height == other->Height &&
-        self->MinDepth == other->MinDepth &&
-        self->MaxDepth == other->MaxDepth)
+    if (l->TopLeftX == other->TopLeftX &&
+        l->TopLeftY == other->TopLeftY &&
+        l->Width == other->Width &&
+        l->Height == other->Height &&
+        l->MinDepth == other->MinDepth &&
+        l->MaxDepth == other->MaxDepth)
     {
         return true;
     }

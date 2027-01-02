@@ -29,47 +29,38 @@ template void BSTDerivedCreator<ArrowDetachHandler, IHandlerFunctor<Actor, BSFix
 
 // @f4 0x140f8ad50  bssystem/bstcreatefactory.h:111
 class AttachReferenceHandler;
-class Actor;
 template void BSTDerivedCreator<AttachReferenceHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ad70  bssystem/bstcreatefactory.h:111
 class AttackStateChangeHandler0;
-class Actor;
 template void BSTDerivedCreator<AttackStateChangeHandler0, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ad90  bssystem/bstcreatefactory.h:111
 class AttackStateChangeHandler1;
-class Actor;
 template void BSTDerivedCreator<AttackStateChangeHandler1, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8adb0  bssystem/bstcreatefactory.h:111
 class AttackStateChangeHandler2;
-class Actor;
 template void BSTDerivedCreator<AttackStateChangeHandler2, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8add0  bssystem/bstcreatefactory.h:111
 class AttackStateChangeHandler3;
-class Actor;
 template void BSTDerivedCreator<AttackStateChangeHandler3, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8adf0  bssystem/bstcreatefactory.h:111
 class AttackStateChangeHandler4;
-class Actor;
 template void BSTDerivedCreator<AttackStateChangeHandler4, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ae10  bssystem/bstcreatefactory.h:111
 class AttackStateChangeHandler;
-class Actor;
 template void BSTDerivedCreator<AttackStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ae30  bssystem/bstcreatefactory.h:111
 class AttackStopHandler;
-class Actor;
 template void BSTDerivedCreator<AttackStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ae50  bssystem/bstcreatefactory.h:111
 class AttackWinEndHandler;
-class Actor;
 template void BSTDerivedCreator<AttackWinEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ae70  bssystem/bstcreatefactory.h:111
@@ -79,47 +70,38 @@ template void BSTDerivedCreator<AttackWinStartHandler, IHandlerFunctor<Actor, BS
 
 // @f4 0x140f8ae90  bssystem/bstcreatefactory.h:111
 class AwakeSoundFadeHandler;
-class Actor;
 template void BSTDerivedCreator<AwakeSoundFadeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8aeb0  bssystem/bstcreatefactory.h:111
 class AwakeSoundPauseHandler;
-class Actor;
 template void BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8aed0  bssystem/bstcreatefactory.h:111
 class AwakeSoundResumeHandler;
-class Actor;
 template void BSTDerivedCreator<AwakeSoundResumeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8aef0  bssystem/bstcreatefactory.h:111
 class AwakeSoundStopHandler;
-class Actor;
 template void BSTDerivedCreator<AwakeSoundStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af10  bssystem/bstcreatefactory.h:111
 class BedEnterHandler;
-class Actor;
 template void BSTDerivedCreator<BedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af30  bssystem/bstcreatefactory.h:111
 class BedFurnitureExitHandler;
-class Actor;
 template void BSTDerivedCreator<BedFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af50  bssystem/bstcreatefactory.h:111
 class BowDrawnHandler;
-class Actor;
 template void BSTDerivedCreator<BowDrawnHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af70  bssystem/bstcreatefactory.h:111
 class BowReleaseHandler;
-class Actor;
 template void BSTDerivedCreator<BowReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8af90  bssystem/bstcreatefactory.h:111
 class BowZoomStartHandler;
-class Actor;
 template void BSTDerivedCreator<BowZoomStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8afb0  bssystem/bstcreatefactory.h:111
@@ -129,47 +111,38 @@ template void BSTDerivedCreator<BowZoomStopHandler, IHandlerFunctor<Actor, BSFix
 
 // @f4 0x140f8afd0  bssystem/bstcreatefactory.h:111
 class CameraOverrideStartHandler;
-class Actor;
 template void BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8aff0  bssystem/bstcreatefactory.h:111
 class CameraOverrideStopHandler;
-class Actor;
 template void BSTDerivedCreator<CameraOverrideStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b010  bssystem/bstcreatefactory.h:111
 class CameraShakeHandler;
-class Actor;
 template void BSTDerivedCreator<CameraShakeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b030  bssystem/bstcreatefactory.h:111
 class ChairEnterHandler;
-class Actor;
 template void BSTDerivedCreator<ChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b050  bssystem/bstcreatefactory.h:111
 class ChairFurnitureExitHandler;
-class Actor;
 template void BSTDerivedCreator<ChairFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b070  bssystem/bstcreatefactory.h:111
 class CullFurnitureBoneHandler;
-class Actor;
 template void BSTDerivedCreator<CullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b090  bssystem/bstcreatefactory.h:111
 class CullWeaponsHandler;
-class Actor;
 template void BSTDerivedCreator<CullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b0b0  bssystem/bstcreatefactory.h:111
 class DeathEmoteHandler;
-class Actor;
 template void BSTDerivedCreator<DeathEmoteHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b0d0  bssystem/bstcreatefactory.h:111
 class DeathStopHandler;
-class Actor;
 template void BSTDerivedCreator<DeathStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b0f0  bssystem/bstcreatefactory.h:111
@@ -179,47 +152,38 @@ template void BSTDerivedCreator<DesyncInteractionHandler, IHandlerFunctor<Actor,
 
 // @f4 0x140f8b110  bssystem/bstcreatefactory.h:111
 class DisableCharacterBumperHandler;
-class Actor;
 template void BSTDerivedCreator<DisableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b130  bssystem/bstcreatefactory.h:111
 class DisableCharacterPitchHandler;
-class Actor;
 template void BSTDerivedCreator<DisableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b150  bssystem/bstcreatefactory.h:111
 class DisableCollisionHandler;
-class Actor;
 template void BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b170  bssystem/bstcreatefactory.h:111
 class DoNotInterruptAnimationHandler;
-class Actor;
 template void BSTDerivedCreator<DoNotInterruptAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b190  bssystem/bstcreatefactory.h:111
 class EjectShellCasingHandler;
-class Actor;
 template void BSTDerivedCreator<EjectShellCasingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b1b0  bssystem/bstcreatefactory.h:111
 class EnableCharacterBumperHandler;
-class Actor;
 template void BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b1d0  bssystem/bstcreatefactory.h:111
 class EnableCharacterPitchHandler;
-class Actor;
 template void BSTDerivedCreator<EnableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b1f0  bssystem/bstcreatefactory.h:111
 class EnableCollisionHandler;
-class Actor;
 template void BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b210  bssystem/bstcreatefactory.h:111
 class EndSummonAnimationHandler;
-class Actor;
 template void BSTDerivedCreator<EndSummonAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b230  bssystem/bstcreatefactory.h:111
@@ -229,47 +193,38 @@ template void BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor,
 
 // @f4 0x140f8b250  bssystem/bstcreatefactory.h:111
 class FlightActionEndHandler;
-class Actor;
 template void BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b270  bssystem/bstcreatefactory.h:111
 class FlightActionEntryEndHandler;
-class Actor;
 template void BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b290  bssystem/bstcreatefactory.h:111
 class FlightActionGrabHandler;
-class Actor;
 template void BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b2b0  bssystem/bstcreatefactory.h:111
 class FlightActionHandler;
-class Actor;
 template void BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b2d0  bssystem/bstcreatefactory.h:111
 class FlightActionReleaseHandler;
-class Actor;
 template void BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b2f0  bssystem/bstcreatefactory.h:111
 class FlightCrashLandStartHandler;
-class Actor;
 template void BSTDerivedCreator<FlightCrashLandStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b310  bssystem/bstcreatefactory.h:111
 class FlightCruisingHandler;
-class Actor;
 template void BSTDerivedCreator<FlightCruisingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b330  bssystem/bstcreatefactory.h:111
 class FlightHoveringHandler;
-class Actor;
 template void BSTDerivedCreator<FlightHoveringHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b350  bssystem/bstcreatefactory.h:111
 class FlightLandEndHandler;
-class Actor;
 template void BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b370  bssystem/bstcreatefactory.h:111
@@ -279,47 +234,38 @@ template void BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, BSFixe
 
 // @f4 0x140f8b390  bssystem/bstcreatefactory.h:111
 class FlightLandingHandler;
-class Actor;
 template void BSTDerivedCreator<FlightLandingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b3b0  bssystem/bstcreatefactory.h:111
 class FlightPerchingHandler;
-class Actor;
 template void BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b3d0  bssystem/bstcreatefactory.h:111
 class FlightTakeOffHandler;
-class Actor;
 template void BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b3f0  bssystem/bstcreatefactory.h:111
 class GetUpEndHandler;
-class Actor;
 template void BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b410  bssystem/bstcreatefactory.h:111
 class GetUpStartHandler;
-class Actor;
 template void BSTDerivedCreator<GetUpStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b430  bssystem/bstcreatefactory.h:111
 class GunDownStateChangeHandler;
-class Actor;
 template void BSTDerivedCreator<GunDownStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b450  bssystem/bstcreatefactory.h:111
 class HeadTrackingOffHandler;
-class Actor;
 template void BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b470  bssystem/bstcreatefactory.h:111
 class HeadTrackingOnHandler;
-class Actor;
 template void BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b490  bssystem/bstcreatefactory.h:111
 class HeadTrackingRotationOffHandler;
-class Actor;
 template void BSTDerivedCreator<HeadTrackingRotationOffHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b4b0  bssystem/bstcreatefactory.h:111
@@ -379,27 +325,22 @@ template void BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSF
 
 // @f4 0x140f8b610  bssystem/bstcreatefactory.h:111
 class KnockdownHandler;
-class Actor;
 template void BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b630  bssystem/bstcreatefactory.h:111
 class KnockdownTargetHandler;
-class Actor;
 template void BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b650  bssystem/bstcreatefactory.h:111
 class LeftHandSpellCastHandler;
-class Actor;
 template void BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b670  bssystem/bstcreatefactory.h:111
 class LeftHandSpellFireHandler;
-class Actor;
 template void BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b690  bssystem/bstcreatefactory.h:111
 class LoopingActivateHandler;
-class Actor;
 template void BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b6b0  bssystem/bstcreatefactory.h:111
@@ -409,47 +350,38 @@ template void BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFi
 
 // @f4 0x140f8b6d0  bssystem/bstcreatefactory.h:111
 class MountDismountEndHandler;
-class Actor;
 template void BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b6f0  bssystem/bstcreatefactory.h:111
 class NPCAttachHandler;
-class Actor;
 template void BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b710  bssystem/bstcreatefactory.h:111
 class NPCDetachHandler;
-class Actor;
 template void BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b730  bssystem/bstcreatefactory.h:111
 class PairedAttackDialogueHandler;
-class Actor;
 template void BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b750  bssystem/bstcreatefactory.h:111
 class PairedStopHandler;
-class Actor;
 template void BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b770  bssystem/bstcreatefactory.h:111
 class PerformActivationHandler;
-class Actor;
 template void BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b790  bssystem/bstcreatefactory.h:111
 class PickNewIdleHandler;
-class Actor;
 template void BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b7b0  bssystem/bstcreatefactory.h:111
 class PipboyBootSequenceHandler;
-class Actor;
 template void BSTDerivedCreator<PipboyBootSequenceHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b7d0  bssystem/bstcreatefactory.h:111
 class PitchOverrideEndHandler;
-class Actor;
 template void BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b7f0  bssystem/bstcreatefactory.h:111
@@ -459,47 +391,38 @@ template void BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor
 
 // @f4 0x140f8b810  bssystem/bstcreatefactory.h:111
 class PlayerBedEnterHandler;
-class Actor;
 template void BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b830  bssystem/bstcreatefactory.h:111
 class PlayerChairEnterHandler;
-class Actor;
 template void BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b850  bssystem/bstcreatefactory.h:111
 class PlayerFastEquipSoundHandler;
-class Actor;
 template void BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b870  bssystem/bstcreatefactory.h:111
 class PlayerFurnitureExitHandler;
-class Actor;
 template void BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b890  bssystem/bstcreatefactory.h:111
 class PlayerSightedStateChangeHandler;
-class Actor;
 template void BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b8b0  bssystem/bstcreatefactory.h:111
 class PlayerSneakStateChangeHandler;
-class Actor;
 template void BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b8d0  bssystem/bstcreatefactory.h:111
 class PlayerTerminalEnterHandler;
-class Actor;
 template void BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b8f0  bssystem/bstcreatefactory.h:111
 class RagdollAndGetUpHandler;
-class Actor;
 template void BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b910  bssystem/bstcreatefactory.h:111
 class RagdollStartHandler;
-class Actor;
 template void BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b930  bssystem/bstcreatefactory.h:111
@@ -509,47 +432,38 @@ template void BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, 
 
 // @f4 0x140f8b950  bssystem/bstcreatefactory.h:111
 class RecoilStopHandler;
-class Actor;
 template void BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b970  bssystem/bstcreatefactory.h:111
 class ReevaluateGraphStateHandler;
-class Actor;
 template void BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b990  bssystem/bstcreatefactory.h:111
 class RelaxedStateChangeHandler;
-class Actor;
 template void BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b9b0  bssystem/bstcreatefactory.h:111
 class ReloadCompleteHandler;
-class Actor;
 template void BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b9d0  bssystem/bstcreatefactory.h:111
 class ReloadStateChangeHandler;
-class Actor;
 template void BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8b9f0  bssystem/bstcreatefactory.h:111
 class RemoveRagdollHandler;
-class Actor;
 template void BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ba10  bssystem/bstcreatefactory.h:111
 class RightHandSpellCastHandler;
-class Actor;
 template void BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ba30  bssystem/bstcreatefactory.h:111
 class RightHandSpellFireHandler;
-class Actor;
 template void BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ba50  bssystem/bstcreatefactory.h:111
 class SandManKillHandler;
-class Actor;
 template void BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8ba70  bssystem/bstcreatefactory.h:111
@@ -559,47 +473,38 @@ template void BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor
 
 // @f4 0x140f8ba90  bssystem/bstcreatefactory.h:111
 class SneakStateChangeHandler;
-class Actor;
 template void BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bab0  bssystem/bstcreatefactory.h:111
 class StaggeredStopHandler;
-class Actor;
 template void BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bad0  bssystem/bstcreatefactory.h:111
 class StartFloatingHandler;
-class Actor;
 template void BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8baf0  bssystem/bstcreatefactory.h:111
 class StartPCapVoiceHandler;
-class Actor;
 template void BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb10  bssystem/bstcreatefactory.h:111
 class StopFloatingHandler;
-class Actor;
 template void BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb30  bssystem/bstcreatefactory.h:111
 class StopMountCameraHandler;
-class Actor;
 template void BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb50  bssystem/bstcreatefactory.h:111
 class SyncDeferDeathHandler;
-class Actor;
 template void BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb70  bssystem/bstcreatefactory.h:111
 class SyncEarlyExitHandler;
-class Actor;
 template void BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bb90  bssystem/bstcreatefactory.h:111
 class UncullBoneHandler;
-class Actor;
 template void BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bbb0  bssystem/bstcreatefactory.h:111
@@ -609,47 +514,38 @@ template void BSTDerivedCreator<UncullFurnitureBoneHandler, IHandlerFunctor<Acto
 
 // @f4 0x140f8bbd0  bssystem/bstcreatefactory.h:111
 class UncullWeaponsHandler;
-class Actor;
 template void BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bbf0  bssystem/bstcreatefactory.h:111
 class UpdateSightedHandler;
-class Actor;
 template void BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc10  bssystem/bstcreatefactory.h:111
 class UseStealthBoyHandler;
-class Actor;
 template void BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc30  bssystem/bstcreatefactory.h:111
 class UseStimpakHandler;
-class Actor;
 template void BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc50  bssystem/bstcreatefactory.h:111
 class VoiceSpellCastHandler;
-class Actor;
 template void BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc70  bssystem/bstcreatefactory.h:111
 class VoiceSpellFireHandler;
-class Actor;
 template void BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bc90  bssystem/bstcreatefactory.h:111
 class WeaponAttachHandler;
-class Actor;
 template void BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bcb0  bssystem/bstcreatefactory.h:111
 class WeaponBeginDrawHandler;
-class Actor;
 template void BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bcd0  bssystem/bstcreatefactory.h:111
 class WeaponBeginSheatheHandler;
-class Actor;
 template void BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bcf0  bssystem/bstcreatefactory.h:111
@@ -661,7 +557,6 @@ template void BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFi
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-class Actor;
 class BSFixedString;
 class WeaponDrawHandler;
 template <class TDerived, class TBase> struct BSTDerivedCreator;
@@ -675,13 +570,10 @@ void Destroy(BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete apCreatedObject;
 }
-class WeaponDrawHandler;
-class Actor;
 template void BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bd30  bssystem/bstcreatefactory.h:111
 class WeaponFireHandler;
-class Actor;
 template void BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bd50  bssystem/bstcreatefactory.h:111
@@ -691,12 +583,10 @@ template void BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSF
 
 // @f4 0x140f8bd70  bssystem/bstcreatefactory.h:111
 class WeaponSwingHandler;
-class Actor;
 template void BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bd90  bssystem/bstcreatefactory.h:111
 class ZeroPitchHandler;
-class Actor;
 template void BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::Destroy(const IHandlerFunctor<Actor, BSFixedString>*) const;
 
 // @f4 0x140f8bdb0  shared/tesforms/objects/TESObjectWEAP.h:671
@@ -892,21 +782,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(BSTSc
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1135,12 +1025,12 @@ void init_bhkConvert_vHk2BSScaleSC_AnimationEventHandlers()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AnimationEventHandlers
 
 // @f4 0x142be7300
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

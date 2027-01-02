@@ -1169,13 +1169,13 @@ static Entry* Find(uint32_t hash, uint64_t key)
     return result;
 }
 
-void* BGSRelationship_GetRelationship(const TESNPC* a, const TESNPC* apNPC2)
+void* BGSRelationship_GetRelationship(const TESNPC* apNPC1, const TESNPC* apNPC2)
 {
     void* result = 0;
-    if (a && apNPC2)
+    if (apNPC1 && apNPC2)
     {
         uint32_t lo = apNPC2->iFormID;
-        uint32_t hi = a->iFormID;
+        uint32_t hi = apNPC1->iFormID;
         if (hi < lo)
         {
             uint32_t t = lo;
@@ -1227,9 +1227,9 @@ bool BGSRelationship_lambda_d6f5579a_operator_call(uint32_t* key, layout::BSReso
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSRelationship_lambda_a46d01c5_operator_call(void*, void* entry)
+bool BGSRelationship_lambda_a46d01c5_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1882,12 +1882,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSRelationship()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSRelationship
 
 // @f4 0x142b6dbf0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

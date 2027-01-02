@@ -159,38 +159,38 @@ class hkbCharacter;
 
 // src: PC_PDB_2019 0x141a89e00
 void hkbPosePredictionUtils::predictWorldFromModelIncrementalError(
-    const hkbCharacter& character, float time, float fraction, const hkQsTransformf& worldFromModel,
-    const hkQsTransformf& targetWorldFromModel, hkQsTransformf& errorOut, hkQsTransformf* predictedWorldFromModel)
+    const hkbCharacter& character, float timeOffset, float blendValue, const hkQsTransformf& desiredTransform,
+    const hkQsTransformf& modelSpaceOffset, hkQsTransformf& blendedError, hkQsTransformf* predictedWorldFromModelOut)
 {
-    errorOut.setIdentity();
-    if (fraction > 0.0f)
+    blendedError.setIdentity();
+    if (blendValue > 0.0f)
     {
-        predictWorldFromModelError(character, time, worldFromModel, targetWorldFromModel, errorOut,
-                                   predictedWorldFromModel);
-        if (!(fraction >= real_3f800000))
+        predictWorldFromModelError(character, timeOffset, desiredTransform, modelSpaceOffset, blendedError,
+                                   predictedWorldFromModelOut);
+        if (!(blendValue >= real_3f800000))
         {
             const hkSimdFloat32 zero = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
             const hkSimdFloat32 identityWeight =
-                hkSimdFloat32::getConstant<HK_QUADREAL_1>() - hkSimdFloat32::fromFloat(fraction);
-            const hkSimdFloat32 weight = hkSimdFloat32::convert(_mm_set1_ps(fraction));
+                hkSimdFloat32::getConstant<HK_QUADREAL_1>() - hkSimdFloat32::fromFloat(blendValue);
+            const hkSimdFloat32 weight = hkSimdFloat32::convert(_mm_set1_ps(blendValue));
             hkVector4f scaleIdentity, rotationIdentity, scale;
             scaleIdentity.set(identityWeight, identityWeight, identityWeight, zero);
-            hkQuadFloat32 translationWeight = _mm_set1_ps(fraction);
-            scale.m_quad = _mm_mul_ps(weight.m_real, errorOut.m_scale.m_quad);
-            translationWeight = _mm_mul_ps(translationWeight, errorOut.m_translation.m_quad);
+            hkQuadFloat32 translationWeight = _mm_set1_ps(blendValue);
+            scale.m_quad = _mm_mul_ps(weight.m_real, blendedError.m_scale.m_quad);
+            translationWeight = _mm_mul_ps(translationWeight, blendedError.m_translation.m_quad);
             scale.m_quad = _mm_add_ps(scale.m_quad, scaleIdentity.m_quad);
-            errorOut.m_scale = scale;
-            errorOut.m_translation.m_quad = translationWeight;
+            blendedError.m_scale = scale;
+            blendedError.m_translation.m_quad = translationWeight;
             rotationIdentity.set(zero, zero, zero, identityWeight);
-            const float signedFraction = errorOut.m_rotation.m_vec(3) < 0.0f ? -fraction : fraction;
+            const float signedFraction = blendedError.m_rotation.m_vec(3) < 0.0f ? -blendValue : blendValue;
             const hkSimdFloat32 rotationWeight = hkSimdFloat32::convert(_mm_set1_ps(signedFraction));
-            errorOut.m_rotation.m_vec.setAddMul(rotationIdentity, errorOut.m_rotation.m_vec, rotationWeight);
-            errorOut.m_rotation.normalize();
+            blendedError.m_rotation.m_vec.setAddMul(rotationIdentity, blendedError.m_rotation.m_vec, rotationWeight);
+            blendedError.m_rotation.normalize();
         }
     }
     else
     {
-        errorOut.setIdentity();
+        blendedError.setIdentity();
     }
 }
 #pragma pop_macro("g_vectorfConstants")

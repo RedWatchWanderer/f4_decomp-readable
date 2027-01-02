@@ -137,8 +137,6 @@ public:
     unsigned int GetPushType() const { return (uiDataFlags >> 2) & 3; }
 };
 
-class TESImageSpaceModifier;
-
 
 class MagicCaster
 {

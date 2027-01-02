@@ -10,13 +10,13 @@
 namespace ns_hclConvexHeightFieldShape_staticClass {
 extern char hclConvexHeightFieldShapeClass;
 
-class BGSProcedureRangeExecState
+class hclConvexHeightFieldShape
 {
 public:
     const void* hclConvexHeightFieldShape_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclConvexHeightFieldShape_staticClass() const
+const void* hclConvexHeightFieldShape::hclConvexHeightFieldShape_staticClass() const
 {
     return &hclConvexHeightFieldShapeClass;
 }

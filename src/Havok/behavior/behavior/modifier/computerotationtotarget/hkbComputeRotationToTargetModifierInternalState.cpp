@@ -42,9 +42,9 @@ struct Dest
     __m128 value;
 };
 
-void hkbComputeRotationToTargetModifier_getInternalState(Source* src, Dest* dst)
+void hkbComputeRotationToTargetModifier_getInternalState(Source* src, Dest* internalStateOut)
 {
-    dst->value = src->m_rotationOut;
+    internalStateOut->value = src->m_rotationOut;
 }
 
 // @f4 0x141fcabb0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.cpp:28

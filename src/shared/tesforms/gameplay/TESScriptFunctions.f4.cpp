@@ -4135,14 +4135,14 @@ class Script
 {
 public:
     static bool ParseParameters(const SCRIPT_PARAMETER* apParamInfo, const char* apScriptData, uint32_t& arOpcodeOffset, TESObjectREFR* apThisObj, TESObjectREFR* apContainingObj, Script* apScriptObj, ScriptLocals* apLocals, ...);
-    static bool GetAliasedRefFunction(const SCRIPT_PARAMETER* apParamInfo, const char* apScriptData, TESObjectREFR* apThisObj, TESObjectREFR* apContainingObj, Script* apScriptObj, ScriptLocals* apLocals, float& arResult, uint32_t& arOpcodeOffset);
+    static bool GetAliasedRefFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset);
 };
 
 // src: PC_PDB_2019 0x1405112d0
-bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& arResult, uint32_t& auiOffset)
+bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     bool bretval = true;
-    *(uint32_t*)&arResult = 0;
+    *(uint32_t*)&afReturnValue = 0;
     uint32_t uialiasID = 0;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID))
         bretval = false;
@@ -4157,7 +4157,7 @@ bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParameters, const c
             if (kRef.spRef)
             {
                 uiFormID = kRef.spRef->iFormID;
-                Script_PutNumericIDInFloat(&uiFormID, arResult);
+                Script_PutNumericIDInFloat(&uiFormID, afReturnValue);
             }
         }
         if (Script_m_bSystemOutput)
@@ -4651,20 +4651,20 @@ struct InventoryLine {
                            worn, equipment, outfit, lock);
   }
 };
-int DisplayInventoryFunctor_operator_call(DisplayInventoryFunctor *report, BGSInventoryItem *entry) {
-  if (entry->pObject) {
-    entry->ForEachExtraList(report);
+int DisplayInventoryFunctor_operator_call(DisplayInventoryFunctor *report, BGSInventoryItem *arItem) {
+  if (arItem->pObject) {
+    arItem->ForEachExtraList(report);
     char pequipped[260] = {};
     char pplayable[16] = {};
     char prefix[8] = {};
-    WornLabels labels = {entry, pequipped};
-    entry->ForEachStack(labels);
-    TESForm *base = entry->pObject;
+    WornLabels labels = {arItem, pequipped};
+    arItem->ForEachStack(labels);
+    TESForm *base = arItem->pObject;
     switch (base->getType()) {
     case ArmorForm: {
-      InventoryLine(report, entry, entry->name(), 0)
-          .print(entry, prefix, pplayable, pequipped);
-      TESObjectARMO *armor = static_cast<TESObjectARMO *>(entry->pObject);
+      InventoryLine(report, arItem, arItem->name(), 0)
+          .print(arItem, prefix, pplayable, pequipped);
+      TESObjectARMO *armor = static_cast<TESObjectARMO *>(arItem->pObject);
       if (armor && report->iFlags > 0) {
         for (unsigned m = 0; m < armor->modelArray.size; ++m) {
           TESForm *part = armor->modelArray[m].addon;
@@ -4681,19 +4681,19 @@ int DisplayInventoryFunctor_operator_call(DisplayInventoryFunctor *report, BGSIn
     case WeaponForm: {
       // Keep the instance data alive until the line has been printed.
       InventoryLine(
-          report, entry, entry->name(),
+          report, arItem, arItem->name(),
           report->pActor &&
                   !Actor_CanUseWeapon(report->pActor,
-                                 BGSObjectInstance(base, entry->spStackData->spExtra),
+                                 BGSObjectInstance(base, arItem->spStackData->spExtra),
                                  true)
               ? " [CANNOT EQUIP]"
               : "")
-          .printWeapon(entry, prefix, pplayable, pequipped);
+          .printWeapon(arItem, prefix, pplayable, pequipped);
       break;
     }
     default: {
-      InventoryLine(report, entry, entry->name(), 0)
-          .print(entry, prefix, pplayable, pequipped);
+      InventoryLine(report, arItem, arItem->name(), 0)
+          .print(arItem, prefix, pplayable, pequipped);
       break;
     }
     }

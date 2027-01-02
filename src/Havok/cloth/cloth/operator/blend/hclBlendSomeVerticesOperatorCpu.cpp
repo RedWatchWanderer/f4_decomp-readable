@@ -78,14 +78,14 @@ struct Owner
 void hclBufferUsageTracker_flagVertexRead(void* context, uint32_t a, uint32_t b, uint8_t flag);
 void hclBufferUsageTracker_flagVertexWritten(Context*,int,uint32_t,int);
 
-void hclBlendSomeVerticesOperator_getBufferUsage(Owner* owner, void* context)
+void hclBlendSomeVerticesOperator_getBufferUsage(Owner* owner, void* tracker)
 {
     for (int index = 0; index < owner->m_blendEntries_m_size; ++index)
     {
         uint16_t value = *(uint16_t*)((uintptr_t)(index * 8) + (uintptr_t)owner->m_blendEntries_m_data);
-        hclBufferUsageTracker_flagVertexRead(context, owner->m_bufferIdx_A, value, 0);
-        hclBufferUsageTracker_flagVertexRead(context, owner->m_bufferIdx_B, value, 0);
-        hclBufferUsageTracker_flagVertexWritten((Context*)context, owner->m_bufferIdx_C, value, 0);
+        hclBufferUsageTracker_flagVertexRead(tracker, owner->m_bufferIdx_A, value, 0);
+        hclBufferUsageTracker_flagVertexRead(tracker, owner->m_bufferIdx_B, value, 0);
+        hclBufferUsageTracker_flagVertexWritten((Context*)tracker, owner->m_bufferIdx_C, value, 0);
     }
 }
 

@@ -506,7 +506,7 @@ struct Table
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,HashTable*,int,int);
 
-uint16_t* hkArrayBase_unsigned_short_expandBy(Table* table, void* key, int delta)
+uint16_t* hkArrayBase_unsigned_short_expandBy(Table* table, void* alloc, int delta)
 {
     const int index = table->m_size;
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
@@ -518,7 +518,7 @@ uint16_t* hkArrayBase_unsigned_short_expandBy(Table* table, void* key, int delta
         HashSlot slot;
         if (needed < doubled)
             needed = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)&slot, key, (HashTable*)table, needed, 2);
+        hkArrayUtil_reserve((LocalHashSlot*)&slot, alloc, (HashTable*)table, needed, 2);
     }
 
     uint16_t* data = table->m_data;

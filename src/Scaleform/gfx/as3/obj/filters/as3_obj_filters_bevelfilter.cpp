@@ -2168,19 +2168,19 @@ namespace Scaleform
 
 // @f4 0x1423db750  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:447
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_vftable[];
 
-struct CombatInventoryItem {
+struct BevelFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_ctor();
+    BevelFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(BevelFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_ctor()
+// Constructor.
+BevelFilter* BevelFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_vftable;
@@ -2190,19 +2190,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filte
 
 // @f4 0x1423db780  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:425
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BevelFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_filters_BevelFilter_vftable[];
 
-struct CombatInventoryItem {
+struct BevelFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_filters_BevelFilter_ctor();
+    BevelFilter* Scaleform_GFx_AS3_InstanceTraits_fl_filters_BevelFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(BevelFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_filters_BevelFilter_ctor()
+// Constructor.
+BevelFilter* BevelFilter::Scaleform_GFx_AS3_InstanceTraits_fl_filters_BevelFilter_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_filters_BevelFilter_vftable;
@@ -2266,19 +2266,19 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_ctor(BevelFilter* apArg
 
 // @f4 0x1423db830  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilter.cpp:95
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_vftable[];
 
-struct CombatInventoryItem {
+struct BitmapFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_ctor();
+    BitmapFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(BitmapFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_ctor()
+// Constructor.
+BitmapFilter* BitmapFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_vftable;
@@ -2288,19 +2288,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filte
 
 // @f4 0x1423db860  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilter.cpp:73
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_vftable[];
 
-struct CombatInventoryItem {
+struct BitmapFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_ctor();
+    BitmapFilter* Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(BitmapFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_ctor()
+// Constructor.
+BitmapFilter* BitmapFilter::Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_vftable;
@@ -2330,19 +2330,19 @@ BitmapFilter* Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_ctor(BitmapFil
 
 // @f4 0x1423db8c0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilterquality.cpp:59
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_vftable[];
 
-struct CombatInventoryItem {
+struct BitmapFilterQuality {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_ctor();
+    BitmapFilterQuality* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(BitmapFilterQuality* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_ctor()
+// Constructor.
+BitmapFilterQuality* BitmapFilterQuality::Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_vftable;
@@ -2376,19 +2376,19 @@ extern "C" BitmapFilterQuality* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilte
 
 // @f4 0x1423db930  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfiltertype.cpp:59
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_vftable[];
 
-struct CombatInventoryItem {
+struct BitmapFilterType {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_ctor();
+    BitmapFilterType* Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(BitmapFilterType* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_ctor()
+// Constructor.
+BitmapFilterType* BitmapFilterType::Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_vftable;
@@ -2426,19 +2426,19 @@ BitmapFilterType* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_ctor(Bit
 
 // @f4 0x1423db9b0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_blurfilter.cpp:189
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_vftable[];
 
-struct CombatInventoryItem {
+struct BlurFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_ctor();
+    BlurFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(BlurFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_ctor()
+// Constructor.
+BlurFilter* BlurFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_vftable;
@@ -2448,19 +2448,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filte
 
 // @f4 0x1423db9e0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_blurfilter.cpp:167
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_vftable[];
 
-struct CombatInventoryItem {
+struct BlurFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_ctor();
+    BlurFilter* Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(BlurFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_ctor()
+// Constructor.
+BlurFilter* BlurFilter::Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_vftable;
@@ -2721,19 +2721,19 @@ namespace Scaleform
 
 // @f4 0x1423dbb00  Scaleform/gfx/as3/obj/filters/as3_obj_filters_colormatrixfilter.cpp:194
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_vftable[];
 
-struct CombatInventoryItem {
+struct ColorMatrixFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_ctor();
+    ColorMatrixFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ColorMatrixFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_ctor()
+// Constructor.
+ColorMatrixFilter* ColorMatrixFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_vftable;
@@ -2743,19 +2743,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filte
 
 // @f4 0x1423dbb30  Scaleform/gfx/as3/obj/filters/as3_obj_filters_colormatrixfilter.cpp:172
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_vftable[];
 
-struct CombatInventoryItem {
+struct ColorMatrixFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_ctor();
+    ColorMatrixFilter* Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(ColorMatrixFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_ctor()
+// Constructor.
+ColorMatrixFilter* ColorMatrixFilter::Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_vftable;
@@ -2834,19 +2834,19 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_filters_ConvolutionFilter_ct
 
 // @f4 0x1423dbc00  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.cpp:430
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_vftable[];
 
-struct CombatInventoryItem {
+struct DisplacementMapFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_ctor();
+    DisplacementMapFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(DisplacementMapFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_ctor()
+// Constructor.
+DisplacementMapFilter* DisplacementMapFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_vftable;
@@ -2856,19 +2856,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filte
 
 // @f4 0x1423dbc30  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.cpp:408
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_DisplacementMapFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_filters_DisplacementMapFilter_vftable[];
 
-struct CombatInventoryItem {
+struct DisplacementMapFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_filters_DisplacementMapFilter_ctor();
+    DisplacementMapFilter* Scaleform_GFx_AS3_InstanceTraits_fl_filters_DisplacementMapFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(DisplacementMapFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_filters_DisplacementMapFilter_ctor()
+// Constructor.
+DisplacementMapFilter* DisplacementMapFilter::Scaleform_GFx_AS3_InstanceTraits_fl_filters_DisplacementMapFilter_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_filters_DisplacementMapFilter_vftable;
@@ -2995,19 +2995,19 @@ DisplacementMapFilter::DisplacementMapFilter(InstanceTraits::Traits& t)
 
 // @f4 0x1423dbd10  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfiltermode.cpp:61
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilterMode_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilterMode_vftable[];
 
-struct CombatInventoryItem {
+struct DisplacementMapFilterMode {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilterMode_ctor();
+    DisplacementMapFilterMode* Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilterMode_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(DisplacementMapFilterMode* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilterMode_ctor()
+// Constructor.
+DisplacementMapFilterMode* DisplacementMapFilterMode::Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilterMode_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilterMode_vftable;
@@ -3048,19 +3048,19 @@ DisplacementMapFilterMode* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapF
 
 // @f4 0x1423dbd90  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:397
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_vftable[];
 
-struct CombatInventoryItem {
+struct DropShadowFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_ctor();
+    DropShadowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(DropShadowFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_ctor()
+// Constructor.
+DropShadowFilter* DropShadowFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_vftable;
@@ -3070,19 +3070,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filte
 
 // @f4 0x1423dbdc0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:375
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_vftable[];
 
-struct CombatInventoryItem {
+struct DropShadowFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_ctor();
+    DropShadowFilter* Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(DropShadowFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_ctor()
+// Constructor.
+DropShadowFilter* DropShadowFilter::Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_vftable;
@@ -3146,19 +3146,19 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_ctor(DropShadowFil
 
 // @f4 0x1423dbe80  Scaleform/gfx/as3/obj/filters/as3_obj_filters_glowfilter.cpp:321
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_vftable[];
 
-struct CombatInventoryItem {
+struct GlowFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_ctor();
+    GlowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(GlowFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_ctor()
+// Constructor.
+GlowFilter* GlowFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_vftable;
@@ -3168,19 +3168,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filte
 
 // @f4 0x1423dbeb0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_glowfilter.cpp:299
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_vftable[];
 
-struct CombatInventoryItem {
+struct GlowFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_ctor();
+    GlowFilter* Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(GlowFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_ctor()
+// Constructor.
+GlowFilter* GlowFilter::Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_vftable;
@@ -3450,19 +3450,19 @@ namespace Scaleform
 
 // @f4 0x1423dbff0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_gradientbevelfilter.cpp:96
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_vftable[];
 
-struct CombatInventoryItem {
+struct GradientBevelFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_ctor();
+    GradientBevelFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(GradientBevelFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_ctor()
+// Constructor.
+GradientBevelFilter* GradientBevelFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_vftable;
@@ -3472,19 +3472,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filte
 
 // @f4 0x1423dc020  Scaleform/gfx/as3/obj/filters/as3_obj_filters_gradientglowfilter.cpp:96
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_vftable[];
 
-struct CombatInventoryItem {
+struct GradientGlowFilter {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_ctor();
+    GradientGlowFilter* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(GradientGlowFilter* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_ctor()
+// Constructor.
+GradientGlowFilter* GradientGlowFilter::Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_vftable;
@@ -6300,8 +6300,6 @@ namespace Scaleform
 
         class ASString;
 
-        class ASStringManager;
-
         namespace AS3
         {
             class CheckResult
@@ -7220,12 +7218,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_MakeObject(void* object, void* result, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(found, source);
-    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 
 // @f4 0x1423de910  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.cpp:415
@@ -7710,7 +7708,7 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet(Beve
 float cosf_2(float, double);
 float sinf_2(float);
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet(__int64 obj, __int64 unused, double value)
+void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet(__int64 obj, __int64 result, double value)
 {
     __int64 target = *(__int64*)(obj + 0x40);
     float scale = *(float*)(target + 0x3c);
@@ -9932,7 +9930,7 @@ public:
     virtual BSRecord* GetBevelFilterData();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet(BSRecordOwner* self, int unused, uint32_t value)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet(BSRecordOwner* self, int result, uint32_t value)
 {
     BSRecord* record = self->GetBevelFilterData();
     uint8_t savedFlags = record->flags;
@@ -10265,12 +10263,12 @@ public:
     virtual void Unk012();
     virtual void Unk013();    virtual Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet_Entry* Get(void* key); // 0xa0
 
-    void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet(void* key, bool set);
+    void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet(void* result, bool value);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet_Table::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet(void* key, bool set)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet_Table::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet(void* result, bool value)
 {
-    Get(key)->flags |= set ? 0x10 : 0;
+    Get(result)->flags |= value ? 0x10 : 0;
 }
 
 // @f4 0x1423e0350  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:203
@@ -10462,15 +10460,15 @@ struct DisplayBinding {
     RenderBinding* FilterData;
     DisplayPointer MapBitmap;
 
-    void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* display);
+    void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* value);
 };
 
-void DisplayBinding::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* display)
+void DisplayBinding::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* value)
 {
-    MapBitmap.Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(display);
+    MapBitmap.Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(value);
     RenderNode* replacement = 0;
     if (MapBitmap.pObject)
-        replacement = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(display, display);
+        replacement = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(value, value);
     RenderBinding* binding = FilterData;
     binding->SetNode(replacement);
 }

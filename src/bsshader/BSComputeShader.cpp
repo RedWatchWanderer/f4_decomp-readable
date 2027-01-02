@@ -204,7 +204,7 @@ struct ShaderTable {
 struct BSComputeShader {
   unsigned char header[0x28];
   ShaderTable shaders;
-    unsigned LoadTechniquesFromStream(BSIStream *input);
+    unsigned LoadTechniquesFromStream(BSIStream *apStream);
 };
 struct ShaderManager;
 extern ShaderManager BSGraphics_gRenderer;
@@ -258,16 +258,16 @@ inline bool insertRecord(ShaderTable &table, BSGraphics_ComputeShader *record,
   return true;
 }
 
-unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *input) {
-  if (input->spStream.bValid) {
+unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *apStream) {
+  if (apStream->spStream.bValid) {
     unsigned version = 0, uinumhs = 0, uinumds = 0, uinumps = 0, uinumcs = 0;
-    BSIOStreamTraits_Read(&input->spStream, &version, sizeof(version));
-    BSIOStreamTraits_Read(&input->spStream, &uinumhs, sizeof(uinumhs));
-    BSIOStreamTraits_Read(&input->spStream, &uinumds, sizeof(uinumds));
-    BSIOStreamTraits_Read(&input->spStream, &uinumps, sizeof(uinumps));
-    BSIOStreamTraits_Read(&input->spStream, &uinumcs, sizeof(uinumcs));
+    BSIOStreamTraits_Read(&apStream->spStream, &version, sizeof(version));
+    BSIOStreamTraits_Read(&apStream->spStream, &uinumhs, sizeof(uinumhs));
+    BSIOStreamTraits_Read(&apStream->spStream, &uinumds, sizeof(uinumds));
+    BSIOStreamTraits_Read(&apStream->spStream, &uinumps, sizeof(uinumps));
+    BSIOStreamTraits_Read(&apStream->spStream, &uinumcs, sizeof(uinumcs));
     for (unsigned uic = 0; uic < uinumcs; ++uic) {
-      BSGraphics_ComputeShader *record = BSGraphics_Renderer_CreateComputeShaderFromStream(&BSGraphics_gRenderer, input);
+      BSGraphics_ComputeShader *record = BSGraphics_Renderer_CreateComputeShaderFromStream(&BSGraphics_gRenderer, apStream);
       if (!record)
         continue;
       ShaderTable &table = shaders;

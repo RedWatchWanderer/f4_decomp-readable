@@ -40,15 +40,15 @@ struct PointerList {
     uint32_t size;
 };
 
-bool BSShaderPropertyLightData_IsAttachedToLight(PointerList* list, void* value, int unused, int* outIndex)
+bool BSShaderPropertyLightData_IsAttachedToLight(PointerList* list, void* apSSLight, int unused, int* auiInsertPosition)
 {
     uint32_t count = list->size;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i) {
-        if (list->lLightList_pBuffer[i] == value)
+        if (list->lLightList_pBuffer[i] == apSSLight)
             index = i;
     }
-    *outIndex = index;
+    *auiInsertPosition = index;
     return index != ~0u;
 }
 
@@ -67,14 +67,14 @@ struct TrackSet {
 };
 
 // True when the last two present tracks decrease at time (or when fewer than two are present).
-bool BSShaderPropertyLightData_AreLightsSorted(TrackSet* set, void* time) {
+bool BSShaderPropertyLightData_AreLightsSorted(TrackSet* set, void* apObjBound) {
     uint32_t uiend = set->lLightList_iSize < set->uiLightListFence ? set->lLightList_iSize : set->uiLightListFence;
     float previous = -1000.0f;
     bool decreasing = true;
     for (uint32_t i = 0; i < uiend; ++i) {
         Track* plight = set->lLightList_pBuffer[i];
         if (plight) {
-            float value = BSLight_GetLuminanceToBound(plight, time);
+            float value = BSLight_GetLuminanceToBound(plight, apObjBound);
             decreasing = previous > value;
             previous = value;
         }
@@ -139,12 +139,12 @@ struct Cls {
     uint32_t lLightList_iSize;
 };
 
-extern "C" float BSShaderPropertyLightData_GetTotaledLuminanceAtPoint(Cls* self, void* b, void* c, uint32_t start)
+extern "C" float BSShaderPropertyLightData_GetTotaledLuminanceAtPoint(Cls* self, void* arPoint, void* apTorch, uint32_t auiStartIndex)
 {
     float ftotaledLuminance = 0.0f;
-    for (uint32_t ui = start; ui < self->lLightList_iSize; ++ui) {
+    for (uint32_t ui = auiStartIndex; ui < self->lLightList_iSize; ++ui) {
         void** data = self->data;
-        ftotaledLuminance += BSLight_GetLuminanceAtPoint(data[ui], b, c);
+        ftotaledLuminance += BSLight_GetLuminanceAtPoint(data[ui], arPoint, apTorch);
     }
     return ftotaledLuminance;
 }

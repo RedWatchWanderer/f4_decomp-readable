@@ -268,13 +268,13 @@ struct Obj_141ba3950
     uint8_t pad00[0x100];
     Target_141ba3950* m_spCollisionObject;    // 0x100
 
-    void NiAVObject_LinkObject(Node_141ba3950* src);
+    void NiAVObject_LinkObject(Node_141ba3950* kStream);
 };
 
-void Obj_141ba3950::NiAVObject_LinkObject(Node_141ba3950* src)
+void Obj_141ba3950::NiAVObject_LinkObject(Node_141ba3950* kStream)
 {
-    NiObjectNET_LinkObject(this, src);
-    Target_141ba3950* newObj = NiStream_GetObjectFromLinkID(src);
+    NiObjectNET_LinkObject(this, kStream);
+    Target_141ba3950* newObj = NiStream_GetObjectFromLinkID(kStream);
     Target_141ba3950* old = m_spCollisionObject;
     if (old != newObj)
     {
@@ -285,7 +285,7 @@ void Obj_141ba3950::NiAVObject_LinkObject(Node_141ba3950* src)
             old->DeleteThis();
     }
     if (m_spCollisionObject)
-        m_spCollisionObject->Convert(src->m_uiNifFileVersion, 0);
+        m_spCollisionObject->Convert(kStream->m_uiNifFileVersion, 0);
 }
 
 // @f4 0x141ba39d0  gamebryo/corelibs/nimain/NiAVObject.cpp:549
@@ -835,25 +835,25 @@ struct AVObject141ba3ea0 {
 
     bool TestFlag(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
 
-    void NiAVObject_UpdateDownwardPass(UpdateData141ba3ea0& data);
+    void NiAVObject_UpdateDownwardPass(UpdateData141ba3ea0& arData);
 };
 
 // src: RTTI - NiAVObject, virtual function slot 48: run the controllers when asked, update world data and bound,
 // and mark the update when the object is not flagged (bit 30).
-void AVObject141ba3ea0::NiAVObject_UpdateDownwardPass(UpdateData141ba3ea0& data)
+void AVObject141ba3ea0::NiAVObject_UpdateDownwardPass(UpdateData141ba3ea0& arData)
 {
-    if (data.flags & 1)
+    if (arData.flags & 1)
     {
         for (Controller141ba3ea0* controller = controllers; controller != NULL; controller = controller->next)
         {
-            controller->Update(data);
+            controller->Update(arData);
         }
     }
-    UpdateWorldData(data);
+    UpdateWorldData(arData);
     UpdateWorldBound();
     if (!TestFlag(30))
     {
-        data.flags |= 0x80000;
+        arData.flags |= 0x80000;
     }
 }
 
@@ -1649,13 +1649,13 @@ struct NiAVObject_AttachParent_Obj {
     NiAVObject_AttachParent_Sub* m_pkParent;
 };
 
-extern "C" void NiAVObject_AttachParent(NiAVObject_AttachParent_Obj* self, void* value)
+extern "C" void NiAVObject_AttachParent(NiAVObject_AttachParent_Obj* self, void* pkParent)
 {
     NiAVObject_AttachParent_Sub* pkOldParent = self->m_pkParent;
     if (pkOldParent != nullptr) {
         pkOldParent->DetachChild(self);
     }
-    self->m_pkParent = static_cast<NiAVObject_AttachParent_Sub*>(value);
+    self->m_pkParent = static_cast<NiAVObject_AttachParent_Sub*>(pkParent);
 }
 
 // @f4 0x141ba4720  gamebryo/corelibs/nimain/NiAVObject.cpp:777

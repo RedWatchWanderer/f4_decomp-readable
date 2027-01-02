@@ -368,19 +368,19 @@ void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode(voi
 
 // @f4 0x142417b10  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmldocument.cpp:101
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_vftable[];
 
-struct CombatInventoryItem {
+struct XMLDocument {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_ctor();
+    XMLDocument* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(XMLDocument* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_ctor()
+// Constructor.
+XMLDocument* XMLDocument::Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_vftable;
@@ -390,19 +390,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_xml_X
 
 // @f4 0x142417b40  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmldocument.cpp:79
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_vftable[];
 
-struct CombatInventoryItem {
+struct XMLDocument {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_ctor();
+    XMLDocument* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(XMLDocument* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_ctor()
+// Constructor.
+XMLDocument* XMLDocument::Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_vftable;
@@ -439,19 +439,19 @@ XMLDocument* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor(XMLDocument* ap
 
 // @f4 0x142417bb0  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnode.cpp:129
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_vftable[];
 
-struct CombatInventoryItem {
+struct XMLNode {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_ctor();
+    XMLNode* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(XMLNode* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_ctor()
+// Constructor.
+XMLNode* XMLNode::Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_vftable;
@@ -461,19 +461,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_xml_X
 
 // @f4 0x142417be0  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnode.cpp:107
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_vftable[];
 
-struct CombatInventoryItem {
+struct XMLNode {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_ctor();
+    XMLNode* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(XMLNode* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_ctor()
+// Constructor.
+XMLNode* XMLNode::Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_vftable;
@@ -562,19 +562,19 @@ void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLNode* apArg1, void* t, 
 
 // @f4 0x142417c90  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnodetype.cpp:57
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_vftable[];
 
-struct CombatInventoryItem {
+struct XMLNodeType {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_ctor();
+    XMLNodeType* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(XMLNodeType* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_ctor()
+// Constructor.
+XMLNodeType* XMLNodeType::Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_vftable;
@@ -1298,10 +1298,10 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_MakeObject(void* object, void* result, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(found, source);
-    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }

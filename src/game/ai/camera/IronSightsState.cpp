@@ -152,9 +152,9 @@ void IronSightsState_GetTranslation(IronSightsState* self, NiPoint3* arTranslati
 
 // @f4 0x141248700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* IronSightsState_lambda_ed84fbdb_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* IronSightsState_lambda_ed84fbdb_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

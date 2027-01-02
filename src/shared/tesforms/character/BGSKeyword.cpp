@@ -588,22 +588,22 @@ struct ElementArray {
 };
 
 // Appends the element unless an equal pointer is already present; returns its index.
-uint32_t AddUnique_BGSKeyword_BSTArrayHeapAllocator(ElementArray* array, Element* const& element)
+uint32_t AddUnique_BGSKeyword_BSTArrayHeapAllocator(ElementArray* arArray, Element* const& arValue)
 {
     uint32_t index = 0xFFFFFFFF;
-    for (uint32_t i = 0; i < array->base.size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<Element**>(array->allocator.data)[i] == element) {
+    for (uint32_t i = 0; i < arArray->base.size && index == 0xFFFFFFFF; ++i) {
+        if (static_cast<Element**>(arArray->allocator.data)[i] == arValue) {
             index = i;
         }
     }
     uint32_t result = index;
     if (index == 0xFFFFFFFF) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-        uint32_t slot = array->base.AddUninitialized(functor, array->allocator.capacity, sizeof(Element*));
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&arArray->allocator);
+        uint32_t slot = arArray->base.AddUninitialized(functor, arArray->allocator.capacity, sizeof(Element*));
         if (slot != 0xFFFFFFFF) {
-            Element** entry = &static_cast<Element**>(array->allocator.data)[slot];
+            Element** entry = &static_cast<Element**>(arArray->allocator.data)[slot];
             if (entry) {
-                *entry = element;
+                *entry = arValue;
             }
         }
         result = slot;
@@ -653,15 +653,15 @@ struct ScatterTable64 {
 };
 
 // description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_BGSKeyword_ptr_BGSAttractionRule_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool BSTScatterTableKernel_BGSKeyword_ptr_BGSAttractionRule_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry64* pentry = &apTable[auiHashValue & (table->capacity - 1)];
         if (pentry->next) {
             ScatterTableEntry64* pprev = 0;
             do {
-                if (pentry->key == *key) {
+                if (pentry->key == *arKey) {
                     ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
                     if (pfree == table->sentinel) {
@@ -856,20 +856,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -886,11 +886,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_N
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -1271,14 +1271,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BGSKeyword_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BGSKeyword_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
     ScatterEntry24* presult = NULL;
-    if (entries) {
-        ScatterEntry24* pentry = SlotFor(table, entries, hash);
+    if (apTable) {
+        ScatterEntry24* pentry = SlotFor(table, apTable, aHashValue);
         if (pentry && pentry->pNext) {
             do {
-                if (pentry->Key == *key) {
+                if (pentry->Key == *aKey) {
                     presult = pentry;
                     break;
                 }
@@ -1689,20 +1689,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatter
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1794,7 +1794,7 @@ extern "C" void BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems(void* se
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
-extern "C" uint8_t BGSLocAlias_Type;
+extern "C" uint8_t BGSKeyword_pTypedKeywordsA[0x1c8];
 
 struct BSTArray_BGSKeyword_ptr {
     void* pBuffer;
@@ -1806,7 +1806,7 @@ struct BSTArray_BGSKeyword_ptr {
 
 extern "C" void atexit_BGSKeyword_pTypedKeywordsA()
 {
-    BSTArray_BGSKeyword_ptr* entry = reinterpret_cast<BSTArray_BGSKeyword_ptr*>(&BGSLocAlias_Type);
+    BSTArray_BGSKeyword_ptr* entry = reinterpret_cast<BSTArray_BGSKeyword_ptr*>(BGSKeyword_pTypedKeywordsA + sizeof(BGSKeyword_pTypedKeywordsA));
     int32_t count = 0x12;
     do {
         entry = reinterpret_cast<BSTArray_BGSKeyword_ptr*>(reinterpret_cast<uint8_t*>(entry) - 0x18);

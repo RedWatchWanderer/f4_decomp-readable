@@ -265,15 +265,15 @@ unsigned short* hkMemoryAllocator_bufAlloc_hkHalf(hkMemoryAllocator* object, int
 
 
 
-hkMatrix3f* hkMemoryAllocator_bufAlloc_hkMatrix3f(hkMemoryAllocator* object, int& size)
+hkMatrix3f* hkMemoryAllocator_bufAlloc_hkMatrix3f(hkMemoryAllocator* object, int& reqNumInOut)
 {
-    int bytes = size * 3;
+    int bytes = reqNumInOut * 3;
     bytes <<= 4;
     void* memory = object->bufAlloc(bytes);
     int divisor = 0x2aaaaaab;
     int count = bytes / divisor;
     count = (count >> 3) + ((count >> 3) >> 31);
-    size = bytes / 48;
+    reqNumInOut = bytes / 48;
     return static_cast<hkMatrix3f*>(memory);
 }
 
@@ -326,15 +326,15 @@ template hkQuaternionf* hkMemoryAllocator::_bufAlloc<hkQuaternionf>(int&);
 
 
 
-hkMatrix3f* hkMemoryAllocator_bufAlloc_hkRotationf(hkMemoryAllocator* object, int& size)
+hkMatrix3f* hkMemoryAllocator_bufAlloc_hkRotationf(hkMemoryAllocator* object, int& reqNumInOut)
 {
-    int bytes = size * 3;
+    int bytes = reqNumInOut * 3;
     bytes <<= 4;
     void* memory = object->bufAlloc(bytes);
     int divisor = 0x2aaaaaab;
     int count = bytes / divisor;
     count = (count >> 3) + ((count >> 3) >> 31);
-    size = bytes / 48;
+    reqNumInOut = bytes / 48;
     return static_cast<hkMatrix3f*>(memory);
 }
 
@@ -433,14 +433,14 @@ struct ThreadLocalData
     hkMemoryAllocator* context;
 };
 
-uint32_t hkMemHeapBufAlloc_signed_char(uint32_t* value)
+uint32_t hkMemHeapBufAlloc_signed_char(uint32_t* reqInOut)
 {
     ThreadLocalData* tls = (ThreadLocalData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* context = tls->context;
 
-    uint32_t local = *value;
+    uint32_t local = *reqInOut;
     uint32_t result = context->bufAlloc(&local);
-    *value = local;
+    *reqInOut = local;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_signed_char
@@ -474,14 +474,14 @@ struct ThreadLocalData
     hkMemoryAllocator* context;
 };
 
-uint32_t hkMemHeapBufAlloc_char_hkDataObjectToNative(uint32_t* value)
+uint32_t hkMemHeapBufAlloc_char_hkDataObjectToNative(uint32_t* reqInOut)
 {
     ThreadLocalData* tls = (ThreadLocalData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* context = tls->context;
 
-    uint32_t local = *value;
+    uint32_t local = *reqInOut;
     uint32_t result = context->bufAlloc(&local);
-    *value = local;
+    *reqInOut = local;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_char_hkDataObjectToNative
@@ -515,14 +515,14 @@ struct ThreadLocalData
     hkMemoryAllocator* context;
 };
 
-uint32_t hkMemHeapBufAlloc_unsigned_char(uint32_t* value)
+uint32_t hkMemHeapBufAlloc_unsigned_char(uint32_t* reqInOut)
 {
     ThreadLocalData* tls = (ThreadLocalData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* context = tls->context;
 
-    uint32_t local = *value;
+    uint32_t local = *reqInOut;
     uint32_t result = context->bufAlloc(&local);
-    *value = local;
+    *reqInOut = local;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_unsigned_char
@@ -546,15 +546,15 @@ struct ThreadData
     hkMemoryAllocator* heap;
 };
 
-short* hkMemHeapBufAlloc_short(int& count)
+short* hkMemHeapBufAlloc_short(int& reqInOut)
 {
     int size;
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int* sizePtr = &size;
     hkMemoryAllocator* heap = threadData->heap;
-    size = count + count;
+    size = reqInOut + reqInOut;
     void* result = heap->bufAlloc(sizePtr);
-    count = size / 2;
+    reqInOut = size / 2;
     return (short*)result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_short
@@ -578,15 +578,15 @@ struct ThreadData
     hkMemoryAllocator* heap;
 };
 
-short* hkMemHeapBufAlloc_unsigned_short(int& count)
+short* hkMemHeapBufAlloc_unsigned_short(int& reqInOut)
 {
     int size;
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int* sizePtr = &size;
     hkMemoryAllocator* heap = threadData->heap;
-    size = count + count;
+    size = reqInOut + reqInOut;
     void* result = heap->bufAlloc(sizePtr);
-    count = size / 2;
+    reqInOut = size / 2;
     return (short*)result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_unsigned_short
@@ -625,15 +625,15 @@ struct ThreadStorage
     hkMemoryAllocator* allocator;
 };
 
-void* hkMemHeapBufAlloc_int(Object* buffer)
+void* hkMemHeapBufAlloc_int(Object* reqInOut)
 {
     ThreadStorage* storage = (ThreadStorage*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t byteSize;
     int32_t* sizePtr = &byteSize;
     hkMemoryAllocator* allocator = storage->allocator;
-    *sizePtr = buffer->count * 4;
+    *sizePtr = reqInOut->count * 4;
     void* memory = allocator->bufAlloc(byteSize);
-    buffer->count = byteSize / 4;
+    reqInOut->count = byteSize / 4;
     return memory;
 }
 }   // namespace ns_hkMemHeapBufAlloc_int
@@ -797,13 +797,13 @@ struct CountHolder
     int count;
 };
 
-void* hkMemHeapBufAlloc_hkVariant(CountHolder* holder)
+void* hkMemHeapBufAlloc_hkVariant(CountHolder* reqInOut)
 {
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* allocator = tls->allocator;
-    int size = holder->count * 16;
+    int size = reqInOut->count * 16;
     void* result = allocator->bufAlloc(size);
-    holder->count = size / 16;
+    reqInOut->count = size / 16;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkVariant
@@ -837,14 +837,14 @@ struct ThreadLocalData
     hkMemoryAllocator* context;
 };
 
-uint32_t hkMemHeapBufAlloc_hkBool(uint32_t* value)
+uint32_t hkMemHeapBufAlloc_hkBool(uint32_t* reqInOut)
 {
     ThreadLocalData* tls = (ThreadLocalData*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* context = tls->context;
 
-    uint32_t local = *value;
+    uint32_t local = *reqInOut;
     uint32_t result = context->bufAlloc(&local);
-    *value = local;
+    *reqInOut = local;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkBool
@@ -868,15 +868,15 @@ struct ThreadData
     hkMemoryAllocator* heap;
 };
 
-short* hkMemHeapBufAlloc_hkHalf(int& count)
+short* hkMemHeapBufAlloc_hkHalf(int& reqInOut)
 {
     int size;
     ThreadData* threadData = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int* sizePtr = &size;
     hkMemoryAllocator* heap = threadData->heap;
-    size = count + count;
+    size = reqInOut + reqInOut;
     void* result = heap->bufAlloc(sizePtr);
-    count = size / 2;
+    reqInOut = size / 2;
     return (short*)result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkHalf
@@ -910,14 +910,14 @@ struct ThreadLocalData
     hkMemoryAllocator* manager;
 };
 
-void* hkMemHeapBufAlloc_hkMatrix3f(int* value)
+void* hkMemHeapBufAlloc_hkMatrix3f(int* reqInOut)
 {
     void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadLocalData* data = static_cast<ThreadLocalData*>(tls);
     hkMemoryAllocator* __restrict manager = data->manager;
-    int count = *value * 48;
+    int count = *reqInOut * 48;
     void* result = manager->bufAlloc(&count);
-    *value = count / 48;
+    *reqInOut = count / 48;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkMatrix3f
@@ -986,14 +986,14 @@ struct ThreadLocalData
     hkMemoryAllocator* manager;
 };
 
-void* hkMemHeapBufAlloc_hkQsTransformf(int* value)
+void* hkMemHeapBufAlloc_hkQsTransformf(int* reqInOut)
 {
     void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadLocalData* data = static_cast<ThreadLocalData*>(tls);
     hkMemoryAllocator* __restrict manager = data->manager;
-    int count = *value * 48;
+    int count = *reqInOut * 48;
     void* result = manager->bufAlloc(&count);
-    *value = count / 48;
+    *reqInOut = count / 48;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkQsTransformf
@@ -1031,13 +1031,13 @@ struct CountHolder
     int count;
 };
 
-void* hkMemHeapBufAlloc_hkQuaternionf(CountHolder* holder)
+void* hkMemHeapBufAlloc_hkQuaternionf(CountHolder* reqInOut)
 {
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* allocator = tls->allocator;
-    int size = holder->count * 16;
+    int size = reqInOut->count * 16;
     void* result = allocator->bufAlloc(size);
-    holder->count = size / 16;
+    reqInOut->count = size / 16;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkQuaternionf
@@ -1071,14 +1071,14 @@ struct ThreadLocalData
     hkMemoryAllocator* manager;
 };
 
-void* hkMemHeapBufAlloc_hkRotationf(int* value)
+void* hkMemHeapBufAlloc_hkRotationf(int* reqInOut)
 {
     void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadLocalData* data = static_cast<ThreadLocalData*>(tls);
     hkMemoryAllocator* __restrict manager = data->manager;
-    int count = *value * 48;
+    int count = *reqInOut * 48;
     void* result = manager->bufAlloc(&count);
-    *value = count / 48;
+    *reqInOut = count / 48;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkRotationf
@@ -1180,13 +1180,13 @@ struct CountHolder
     int count;
 };
 
-void* hkMemHeapBufAlloc_hkVector4f(CountHolder* holder)
+void* hkMemHeapBufAlloc_hkVector4f(CountHolder* reqInOut)
 {
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* allocator = tls->allocator;
-    int size = holder->count * 16;
+    int size = reqInOut->count * 16;
     void* result = allocator->bufAlloc(size);
-    holder->count = size / 16;
+    reqInOut->count = size / 16;
     return result;
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkVector4f
@@ -1292,13 +1292,13 @@ struct CopyInfoOut
     uint64_t pointersOut_m_data;
     uint64_t unk08;
     hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator array;
-    void addAlloc(void* ptr, int value);
+    void addAlloc(void* p, int size);
 };
 
 extern uint8_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, EntryArray*, uint32_t);
 
-void CopyInfoOut::addAlloc(void* p, int value)
+void CopyInfoOut::addAlloc(void* p, int size)
 {
     hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator* array = &this->array;
 
@@ -1308,7 +1308,7 @@ void CopyInfoOut::addAlloc(void* p, int value)
     Alloc* entry = array->m_data + array->m_size;
     array->m_size++;
     entry->m_addr = p;
-    entry->m_size = value;
+    entry->m_size = size;
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_addAlloc
 

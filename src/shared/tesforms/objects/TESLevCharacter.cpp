@@ -23,10 +23,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESLevCharacter_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESLevCharacter_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -40,25 +40,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESLevCharacter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESLevCharacter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESLevCharacter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESLevCharacter_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14031b700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESLevCharacter_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESLevCharacter_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -496,30 +496,30 @@ bool TESLevCharacter::GetLevel(unsigned int aucType)
 void TESForm_SaveGame(void*, void*);
 void TESLeveledList_SaveGame(void*, void*);
 
-void TESLevCharacter_SaveGame(void* apArg1, void* apArg2)
+void TESLevCharacter_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
-    TESForm_SaveGame(apArg1, apArg2);
-    TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apArg2);
+    TESForm_SaveGame(apArg1, apSaveGameBuffer);
+    TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apSaveGameBuffer);
 }
 
 // @f4 0x14031bf40  shared/tesforms/objects/TESLevCharacter.cpp:175
 void TESForm_LoadGame(void*, void*);
 void TESLeveledList_LoadGame(void*, void*);
 
-void TESLevCharacter_LoadGame(void* apArg1, void* apArg2)
+void TESLevCharacter_LoadGame(void* apArg1, void* apLoadGameBuffer)
 {
-    TESForm_LoadGame(apArg1, apArg2);
-    TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apArg2);
+    TESForm_LoadGame(apArg1, apLoadGameBuffer);
+    TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apLoadGameBuffer);
 }
 
 // @f4 0x14031bf80  shared/tesforms/objects/TESLevCharacter.cpp:183
 void TESForm_Revert(void*, void*);
 void TESLeveledList_Revert(void*, void*);
 
-void TESLevCharacter_Revert(void* apArg1, void* apArg2)
+void TESLevCharacter_Revert(void* apArg1, void* apLoadGameBuffer)
 {
-    TESForm_Revert(apArg1, apArg2);
-    TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apArg2);
+    TESForm_Revert(apArg1, apLoadGameBuffer);
+    TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apLoadGameBuffer);
 }
 
 // @f4 0x14031bfd0  bsmain/BSQueuedResourceCollection.h:216
@@ -528,10 +528,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLevCharacter_lambda_8bd7cb81_operator_call(const uint32_t& key, void* const& item)
+bool TESLevCharacter_lambda_8bd7cb81_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }

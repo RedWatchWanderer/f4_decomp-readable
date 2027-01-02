@@ -603,17 +603,17 @@ struct RefObject {
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* apRhs)
 {
     RefObject* old = pPtr;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->iRefCount);
-        pPtr = other;
+    if (apRhs != old) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->iRefCount);
+        pPtr = apRhs;
         if (old && _InterlockedDecrement(&old->iRefCount) == 0)
             delete old;
     }

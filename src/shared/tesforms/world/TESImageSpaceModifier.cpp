@@ -149,7 +149,7 @@ TESImageSpaceModifier::~TESImageSpaceModifier() {
 // Reasoned: whether the limit (0x24) is active (0x20) and the value exceeds it.
 struct TESImageSpaceModifier_IsExpired_Limit
 {
-    bool TESImageSpaceModifier_IsExpired(float value) const;
+    bool TESImageSpaceModifier_IsExpired(float afAge) const;
 
     uint8_t unk00[0x20];
     bool    Data_bAnimatable; // 0x20
@@ -157,9 +157,9 @@ struct TESImageSpaceModifier_IsExpired_Limit
     float   Data_fDuration;  // 0x24
 };
 
-bool TESImageSpaceModifier_IsExpired_Limit::TESImageSpaceModifier_IsExpired(float value) const
+bool TESImageSpaceModifier_IsExpired_Limit::TESImageSpaceModifier_IsExpired(float afAge) const
 {
-    return Data_bAnimatable ? value > Data_fDuration : false;
+    return Data_bAnimatable ? afAge > Data_fDuration : false;
 }
 
 // @f4 0x14039b240  shared/tesforms/world/TESImageSpaceModifier.cpp:168

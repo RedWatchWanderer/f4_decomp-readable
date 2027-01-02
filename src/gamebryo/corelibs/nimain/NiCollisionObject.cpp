@@ -24,14 +24,14 @@ void NiCollisionObject_CopyMembers(void)
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 
-void NiCollisionObject_LoadBinary(void* apArg1, void* apArg2)
+void NiCollisionObject_LoadBinary(void* apArg1, void* kStream)
 {
-    NiObject_LoadBinary(apArg1, apArg2);
-    NiStream_ReadLinkID(apArg2);
+    NiObject_LoadBinary(apArg1, kStream);
+    NiStream_ReadLinkID(kStream);
 }
 
 // @f4 0x142971c60  gamebryo/corelibs/nimain/NiCollisionObject.cpp:89
-struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* target;void NiObject_LinkObject(Stream*);void NiCollisionObject_LinkObject(Stream*);};void Controller::NiCollisionObject_LinkObject(Stream* stream){NiObject_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
+struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* target;void NiObject_LinkObject(Stream*);void NiCollisionObject_LinkObject(Stream*);};void Controller::NiCollisionObject_LinkObject(Stream* kStream){NiObject_LinkObject(kStream);target=kStream->NiStream_GetObjectFromLinkID();}
 
 // @f4 0x142971ca0  gamebryo/corelibs/nimain/NiCollisionObject.cpp:95
 namespace ns_NiCollisionObject_RegisterStreamables {
@@ -93,10 +93,10 @@ bool NiCollisionObject_RegisterStreamables(NiCollisionObject* object, void* kStr
 
 void NiObject_SaveBinary();
 
-void NiCollisionObject_SaveBinary(NiCollisionObject* apThis, NiStream& apArg1)
+void NiCollisionObject_SaveBinary(NiCollisionObject* apThis, NiStream& kStream)
 {
 	NiObject_SaveBinary();
-	apArg1.SaveLinkID(apThis->m_pkSceneObject);
+	kStream.SaveLinkID(apThis->m_pkSceneObject);
 }
 
 // @f4 0x142971d30  gamebryo/corelibs/nimain/NiCollisionObject.cpp:113
@@ -263,24 +263,24 @@ struct UserObject {
 };
 
 // Registers this object with the user, releasing the object it used before.
-void NiCollisionObject_SetSceneGraphObject(SelfObject* self, UserObject* user)
+void NiCollisionObject_SetSceneGraphObject(SelfObject* self, UserObject* pkSceneObject)
 {
-    self->m_pkSceneObject = user;
-    if (user == NULL)
+    self->m_pkSceneObject = pkSceneObject;
+    if (pkSceneObject == NULL)
         return;
 
-    SelfObject* previous = user->m_spCollisionObject;
+    SelfObject* previous = pkSceneObject->m_spCollisionObject;
     if (previous == self)
         return;
 
     _InterlockedIncrement(&self->m_uiRefCount);
-    user->m_spCollisionObject = self;
+    pkSceneObject->m_spCollisionObject = self;
 
     if (previous != NULL && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
         previous->vtbl->DeleteThis(previous);
 
-    if (user->m_spCollisionObject != NULL && user->m_spCollisionObject->m_pkSceneObject != user)
-        return user->m_spCollisionObject->vtbl->SetSceneGraphObject(user->m_spCollisionObject, user);
+    if (pkSceneObject->m_spCollisionObject != NULL && pkSceneObject->m_spCollisionObject->m_pkSceneObject != pkSceneObject)
+        return pkSceneObject->m_spCollisionObject->vtbl->SetSceneGraphObject(pkSceneObject->m_spCollisionObject, pkSceneObject);
 }
 
 // @f4 0x142971eb0  gamebryo/corelibs/nimain/NiCollisionObject.cpp:30

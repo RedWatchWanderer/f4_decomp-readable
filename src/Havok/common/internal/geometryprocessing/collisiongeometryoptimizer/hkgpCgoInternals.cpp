@@ -1070,13 +1070,13 @@ struct Vector4List
     int32_t m_size;
 };
 
-void projectOnPlanes(Vector4List* list, const __m128* input, __m128* output)
+void projectOnPlanes(Vector4List* planes, const __m128* input, __m128* xOut)
 {
     __m128 acc = *input;
-    int64_t count = list->m_size;
+    int64_t count = planes->m_size;
     if (count > 0)
     {
-        __m128* data = list->m_data;
+        __m128* data = planes->m_data;
         __m128 limit = g_vectorfConstants_2_m128_f32_0;
         do
         {
@@ -1098,13 +1098,13 @@ void projectOnPlanes(Vector4List* list, const __m128* input, __m128* output)
             --count;
         } while (count != 0);
     }
-    *output = acc;
+    *xOut = acc;
 }
 
 // @f4 0x1419f4650  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_int_int_hkgpCgoInternals(int apArg1, int apArg2)
+int hkMath_min2_int_int_hkgpCgoInternals(int x, int y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x1419f4660  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:46
@@ -1359,10 +1359,10 @@ struct BSSortLess
 void hkAlgorithm_quickSortRecursive_float_hkAlgorithm_less_float(void* apData, int start, int end, BSSortLess less);
 
 // src: PC_PDB_2019 0x1419f4e20
-void hkAlgorithm_quickSort_float_hkAlgorithm_less_float(void* apData, int count, BSSortLess less)
+void hkAlgorithm_quickSort_float_hkAlgorithm_less_float(void* pArr, int iSize, BSSortLess cmpLess)
 {
-    if (count > 1)
-        hkAlgorithm_quickSortRecursive_float_hkAlgorithm_less_float(apData, 0, count - 1, less);
+    if (iSize > 1)
+        hkAlgorithm_quickSortRecursive_float_hkAlgorithm_less_float(pArr, 0, iSize - 1, cmpLess);
 }
 
 // @f4 0x1419f4e60  Havok/common/base/algorithm/sort/hkSort.inl:143

@@ -89,27 +89,27 @@ public:
 	virtual void DoGetEulerAngles(void*);
 };
 
-Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2, IMovementState* apArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, float afArg6, float afArg7, float afArg8)
+Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* aspRequest, Arg2* aspPath, IMovementState* arMovementState, unsigned __int64 apRegisterInterface, unsigned __int64 arCurrentPointOnPath, float afCurrentParameter, float afDistanceToGoal, float afTimeDelta)
 {
-	apThis->spRequest = apArg1->pPtr;
-	Type1_0* pathingRequest = apArg1->pPtr;
+	apThis->spRequest = aspRequest->pPtr;
+	Type1_0* pathingRequest = aspRequest->pPtr;
 	if (pathingRequest)
 	{
 	_InterlockedIncrement(&pathingRequest->uiRefCount);
 	}
-	apThis->spPath = apArg2->pPtr;
-	Type4_0* pathingSolution = apArg2->pPtr;
+	apThis->spPath = aspPath->pPtr;
+	Type4_0* pathingSolution = aspPath->pPtr;
 	if (pathingSolution)
 	{
 	_InterlockedIncrement(&pathingSolution->uiRefCount);
 	}
-	apThis->pRegisterInterface = auiArg4;
-	apThis->rMovementState = apArg3;
-	apThis->fCurrentParameter = afArg6;
-	apThis->fDistanceToGoal = afArg7;
-	apThis->rCurrentPointOnPath = auiArg5;
-	apThis->fTimeDelta = afArg8;
-	apArg3->DoGetLocation(apThis);
+	apThis->pRegisterInterface = apRegisterInterface;
+	apThis->rMovementState = arMovementState;
+	apThis->fCurrentParameter = afCurrentParameter;
+	apThis->fDistanceToGoal = afDistanceToGoal;
+	apThis->rCurrentPointOnPath = arCurrentPointOnPath;
+	apThis->fTimeDelta = afTimeDelta;
+	arMovementState->DoGetLocation(apThis);
 	apThis->rMovementState->DoGetEulerAngles(&apThis->k10);
 	return apThis;
 }

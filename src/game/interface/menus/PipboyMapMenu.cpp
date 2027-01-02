@@ -2768,7 +2768,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_e1e330edd353cdaa6b073f5fcf6bc5cb_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_MapMarkerData(F& functor);
+    void BSTScatterTableBase_ForEachImpl_MapMarkerData(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -2794,7 +2794,7 @@ struct FindMarker {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_MapMarkerData<FindMarker>(FindMarker& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_MapMarkerData<FindMarker>(FindMarker& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -2813,7 +2813,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_MapMarkerData<FindMark
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);

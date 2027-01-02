@@ -290,12 +290,12 @@ struct Object
 
 unsigned char BSNavmeshSearchFilters_CanCrossEdge();
 
-unsigned char BSNavmeshSearchMaxCostFilters_CanCrossEdge(Object* apThis, NavmeshSearchTraversalData* apArg1, Arg2* apArg2)
+unsigned char BSNavmeshSearchMaxCostFilters_CanCrossEdge(Object* apThis, NavmeshSearchTraversalData* arTraversalData, Arg2* arfInOutCost)
 {
 	unsigned char canCrossEdge = BSNavmeshSearchFilters_CanCrossEdge();
 	if (canCrossEdge)
 	{
-	if ((apArg1->fCostUpToFromNode + apArg2->f0) < apThis->MaxCostFilter)
+	if ((arTraversalData->fCostUpToFromNode + arfInOutCost->f0) < apThis->MaxCostFilter)
 	{
 	return 1;
 	}

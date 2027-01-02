@@ -652,7 +652,7 @@ public:
 class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController
 {
 public:
-    virtual void contactAddedCallback(const hknpCharacterProxy* proxy, const hknpCharacterProxy::Contact& contact);
+    virtual void contactAddedCallback(const hknpCharacterProxy* proxy, const hknpCharacterProxy::Contact& arPoint);
 
     uint8_t pad010[0x444 - 0x18];
     int iNumCollisions;          // 444
@@ -662,9 +662,9 @@ public:
 };
 
 void bhkCharProxyController::contactAddedCallback(const hknpCharacterProxy* proxy,
-                                                  const hknpCharacterProxy::Contact& contact)
+                                                  const hknpCharacterProxy::Contact& arPoint)
 {
-    const hknpCharacterProxy::Contact::FilterInfo filterInfo = contact.m_collisionFilterInfoB;
+    const hknpCharacterProxy::Contact::FilterInfo filterInfo = arPoint.m_collisionFilterInfoB;
     if (filterInfo.m_layer == 30) {
         if (uiStickyCollisionGroup == 0 || filterInfo.m_group == uiStickyCollisionGroup) {
             ++iNumCollisions;
@@ -2689,11 +2689,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_bhkNonSupportContactEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_bhkNonSupportContactEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<bhkNonSupportContactEvent>*,BSTEventSink<bhkNonSupportContactEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -4405,17 +4405,17 @@ struct hkContactPoint
     __m128 m_separatingNormal;
 };
 
-void hkContactPoint_setFlipped(hkContactPoint* out, const hkContactPoint* in)
+void hkContactPoint_setFlipped(hkContactPoint* out, const hkContactPoint* point)
 {
-    __m128 w = in->m_separatingNormal;
+    __m128 w = point->m_separatingNormal;
     __m128 ww = _mm_shuffle_ps(w, w, 0xff);
     ww = _mm_mul_ps(ww, w);
     __m128i sign = _mm_setzero_si128();
     sign = _mm_insert_epi16(sign, 0x8000, 1);
-    __m128 xyz = _mm_add_ps(ww, in->m_position);
+    __m128 xyz = _mm_add_ps(ww, point->m_position);
     out->m_position = xyz;
     sign = _mm_shuffle_epi32(sign, 0x40);
-    out->m_separatingNormal = _mm_xor_ps(_mm_castsi128_ps(sign), in->m_separatingNormal);
+    out->m_separatingNormal = _mm_xor_ps(_mm_castsi128_ps(sign), point->m_separatingNormal);
 }
 
 // @f4 0x141dc90a0  bshavok/bhkCharacterProxy.h:130

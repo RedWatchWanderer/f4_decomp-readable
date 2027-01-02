@@ -1280,9 +1280,9 @@ namespace {
 } // namespace
 
 // src: PC_PDB_2019 0x140d70010
-void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
+void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& arData)
 {
-    if (data.bChangeMotionOnAttachments != 0)
+    if (arData.bChangeMotionOnAttachments != 0)
     {
         ChangeMotionFunctor changeMotionFunc;
         changeMotionFunc.eType = 1;
@@ -1293,7 +1293,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
             BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(motionGraph.object, &changeMotionFunc);
     }
 
-    if (data.bSetUnlockedBoneConstraintsEnabled != 0)
+    if (arData.bSetUnlockedBoneConstraintsEnabled != 0)
     {
         BoneConstraintFunctor enanbleUnlockedConstraints;
         enanbleUnlockedConstraints.unk00 = 0;
@@ -1308,7 +1308,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
     inputData.unk00 = 0.0f;
     ActionData actionData;
     ActionInputData* pInput = &inputData;
-    ActionInput_ctor(&actionData, ActionInput::AP_TRY, actor, defaults->action, data.pTarget, *pInput);
+    ActionInput_ctor(&actionData, ActionInput::AP_TRY, actor, defaults->action, arData.pTarget, *pInput);
     BSFixedString_ctor(&actionData.firstString);
     BSFixedString_ctor(&actionData.TargetAnimEvent);
     actionData.unk40 = _mm_castps_si128(_mm_setzero_ps());
@@ -9781,7 +9781,7 @@ public:
     bool CheckforNewPackage(Actor* apActor, bool abForce);
     void SetCommandPackage(TESPackage* apPackage);
     void SetCommandState(bool abCommanded, bool abDoingFavor, Actor* apCommander);
-    void SetPCapLineFired(bool abFired);
+    void SetDoingCommand(bool bDoingCommand);
     bool StopCurrentIdle(Actor& arActor, bool abInstant, bool abKillFlavor);
     void SetCurrentActionComplete(bool abComplete);
     void SetProcedureEvalTimer(float afTime);
@@ -9856,7 +9856,7 @@ void Actor::InitiateFavorPackage(TESObjectREFR* apRef, COMMAND_TYPE aeType)
             pCurrentProcess->SetCommandPackage(0);
             pCurrentProcess->SetCommandType(COMMAND_NONE);
             pCurrentProcess->SetCommandState(false, false, 0);
-            pCurrentProcess->SetPCapLineFired(false);
+            pCurrentProcess->SetDoingCommand(false);
             pCurrentProcess->StopCurrentIdle(*this, false, true);
             pCurrentProcess->ClearCurrentDataforProcess(this);
             pCurrentProcess->SetCurrentActionComplete(true);
@@ -9882,7 +9882,7 @@ done:
         GetCurrentActorMover()->ClearPath();
     }
     if (pCurrentProcess) {
-        pCurrentProcess->SetPCapLineFired(true);
+        pCurrentProcess->SetDoingCommand(true);
         pCurrentProcess->CalculateIgnoreCombatState(this, 0);
     }
 }
@@ -9975,7 +9975,7 @@ public:
   void SetCommandPackage(TESPackage *apPack) throw();
   bool StopCurrentIdle(Actor &arActor, bool abInstant, bool abKillFlavor) throw();
   void SetCommandType(COMMAND_TYPE aeType) throw();
-  void SetPCapLineFired(bool abLineFired) throw();
+  void SetDoingCommand(bool abLineFired) throw();
 };
 
 class ActorValue {
@@ -10043,7 +10043,7 @@ void Actor::InitiateCommandModeActivatePackage(TESObjectREFR *apRef, COMMAND_TYP
     pCurrentProcess->SetCommandPackage(ppack);
     pCurrentProcess->StopCurrentIdle(*this, false, true);
     pCurrentProcess->SetCommandType(aeType);
-    pCurrentProcess->SetPCapLineFired(true);
+    pCurrentProcess->SetDoingCommand(true);
     const ActorValueInfo &rInfo = *BSTSingletonImplicit_ActorValue_QInstance().pAV278;
     kActorValueOwner.SetActorValue(rInfo, 0.0f);
     if (cFlags134 & 0xe)
@@ -10453,8 +10453,6 @@ public:
   unsigned uiFlags;
   bool GetFlag(unsigned bit) const { return (uiFlags >> bit) & 1; }
 };
-
-class AIProcess;
 
 class Calendar;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -14433,7 +14431,7 @@ public:
     void SetEvalTimer(float afTime);
     void ClearScriptHeadTrackTarget(Actor* apActor);
     COMMAND_TYPE QCommandType();
-    void SetDoingCommand(bool abFired);
+    void SetDoingCommand(bool bDoingCommand);
     bool FindSpecialIdletoPlay(Actor& arActor, DEFAULT_OBJECT aeIdle, TESBoundObject* apObject, TESObjectREFR* apTarget);
     TESPackage* GetCommandPackage() const;
     void SetCommandPackage(TESPackage* apPackage);
@@ -14676,7 +14674,7 @@ public:
     void InitiateFavorPackage(TESObjectREFR* apTarget, COMMAND_TYPE aeType);
     bool GetShouldAttackActor(Actor* apTarget, char acReason);
     void TrespassAlarm(TESObjectREFR* apRef, TESForm* apOwner, int aiCrime);
-    void AttackAlarm(Actor* apTarget, bool abForce);
+    void AttackAlarm(Actor* apAttacker, bool abMinor);
     void ForceDetect(Actor* apTarget, bool abForce, float afTime);
     bool StartCombat(Actor* apTarget, Actor* apHelper);
     void EvaluatePackage(bool abImmediate, bool abResetAI);
@@ -19709,7 +19707,7 @@ public:
 
 class BGSTrespassEvent {
 public:
-  BGSTrespassEvent(TESObjectREFR *apTrespasser, TESObjectREFR *apActor, BGSLocation *apLocation, bool abFlag);
+  BGSTrespassEvent(TESObjectREFR *apVictim, TESObjectREFR *apTrespasser, BGSLocation *apLocation, bool abCrime);
   char data[0x20];
 };
 
@@ -26100,7 +26098,7 @@ enum FLY_STATE { FLY_STATE_TAKEOFF = 1 };
 
 class Actor : public TESObjectREFR {
 public:
-    void StartFlight(FLY_STATE newState);
+    void StartFlight(FLY_STATE aeState);
     bool SetFlyState(FLY_STATE newState);
     ActorMover* GetCurrentActorMover() const;
 
@@ -26109,10 +26107,10 @@ protected:
 };
 
 // src: PC_PDB_2019 0x140dac770
-void Actor::StartFlight(FLY_STATE newState)
+void Actor::StartFlight(FLY_STATE aeState)
 {
-    if (newState != FLY_STATE_TAKEOFF)
-        SetFlyState(newState);
+    if (aeState != FLY_STATE_TAKEOFF)
+        SetFlyState(aeState);
 
     BGSDefaultObjectManager& defaults = BGSDefaultObjectManager::QInstance();
     const ActionInput::Data input;
@@ -27713,8 +27711,8 @@ public:
 class AIProcess;
 class Actor {
 public:
-    bool SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>& request,
-                                      BSTSmartPointer<BSPathingSolution>& solution, bool spliceStart);
+    bool SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
+                                      BSTSmartPointer<BSPathingSolution>& aspPath, bool abDoSplice);
     ActorMover* GetCurrentActorMover() const;
 
 private:
@@ -27725,12 +27723,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x140dae740
-bool Actor::SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>& request,
+bool Actor::SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
                                         BSTSmartPointer<BSPathingSolution>& aspPath, bool abDoSplice)
 {
     AutoMemContext context(kPathingContext);
-    if (request && aspPath && pCurrentProcess)
-        request->GetRestrictions().SetAvoidNodes(request->GetRestrictions().GetAvoidNodes());
+    if (aspRequest && aspPath && pCurrentProcess)
+        aspRequest->GetRestrictions().SetAvoidNodes(aspRequest->GetRestrictions().GetAvoidNodes());
 
     if (abDoSplice) {
         BSTSmartPointer<BSPathingSolution> oldSolution;
@@ -27741,7 +27739,7 @@ bool Actor::SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>
                 aspPath->SpliceStart(path->GetPathProgress(), oldSolution, false);
         }
     }
-    return GetCurrentActorMover()->SetRequestAndPath(request, aspPath);
+    return GetCurrentActorMover()->SetRequestAndPath(aspRequest, aspPath);
 }
 }   // namespace ns_Actor_SetPathfindingRequestAndPath
 
@@ -27991,7 +27989,7 @@ struct FindTriangleForLocationFilter {
 };
 
 struct FindTriangleForLocationWaterFilter : public FindTriangleForLocationFilter {
-    FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aTraversalFlags, float afMinHeight, float afMaxHeight);
+    FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
 
     char pad08[0x20 - 0x08];
 };
@@ -29976,7 +29974,7 @@ public:
 
 class Actor : public TESObjectREFR {
 public:
-    bool InitiateMountPackage(Actor* mount);
+    bool InitiateMountPackage(Actor* apMount);
     ActorMover* GetCurrentActorMover() const;
     void ClearPath();
     bool IsMountable(const Actor*, bool);
@@ -30043,15 +30041,15 @@ extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: PC_PDB_2019 0x140db5250
-bool Actor::InitiateMountPackage(Actor* requestedMount)
+bool Actor::InitiateMountPackage(Actor* apMount)
 {
-    Actor* pmount = requestedMount;
+    Actor* pmount = apMount;
     bool initiated = false;
     {
         AutoMemContext context(kClearPathMemory);
         GetCurrentActorMover()->ClearPath();
     }
-    if (!requestedMount) {
+    if (!apMount) {
         unsigned int savedMountHandle;
         const unsigned int* handle = CopyExtraData7BValue(extraList, &savedMountHandle);
         BSPointerHandleSmartPointer spmount;
@@ -31979,7 +31977,7 @@ public:
     bool MakeInventoryChanges();
     bool HasOutfitItems(BGSOutfit* apOutfit);
     void AddWornOutfit(BGSOutfit* apOutfit, bool abForceUpdate);
-    BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE aeCombatType, WEAPON_TYPE aeType, bool abCheckAmmo, float* apfValue) const;
+    BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType, bool abUseCanNotWear, float* apfScore) const;
     bool WearingObject(TESBoundObject* apObject, unsigned int* apuiStackID) const;
     TESAmmo* GetBestAmmo(unsigned int* apuiStackID) const;
     unsigned int GetInventoryObjectCount(const TESBoundObject* apObject) const;

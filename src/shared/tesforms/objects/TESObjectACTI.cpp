@@ -227,24 +227,24 @@ struct Record
     Color fVolume;
     Tail tail;
 
-    void TESObjectACTIDefs_RadioReceiverData_LoadFrom(Stream* stream);
+    void TESObjectACTIDefs_RadioReceiverData_LoadFrom(Stream* arStreamer);
 };
 
-void Record::TESObjectACTIDefs_RadioReceiverData_LoadFrom(Stream* stream)
+void Record::TESObjectACTIDefs_RadioReceiverData_LoadFrom(Stream* arStreamer)
 {
     uint32_t uioutputID = 0;
-    if (stream->usVersion >= 0x5c)
+    if (arStreamer->usVersion >= 0x5c)
     {
         uint8_t* p = (uint8_t*)&uioutputID;
-        p[0] = *stream->pLoc++;
-        p[1] = *stream->pLoc++;
-        p[2] = *stream->pLoc++;
-        p[3] = *stream->pLoc++;
+        p[0] = *arStreamer->pLoc++;
+        p[1] = *arStreamer->pLoc++;
+        p[2] = *arStreamer->pLoc++;
+        p[3] = *arStreamer->pLoc++;
     }
     pOutputOverride = uioutputID;
-    fFrequency.Load(stream);
-    fVolume.Load(stream);
-    tail.Load(stream);
+    fFrequency.Load(arStreamer);
+    fVolume.Load(arStreamer);
+    tail.Load(arStreamer);
 }
 
 // @f4 0x140327cd0  shared/tesforms/objects/TESObjectACTI.cpp:108
@@ -1657,21 +1657,21 @@ void AIProcess_ProcessGreet_DIALOGUE_TYPE(unsigned __int64, Arg1*, unsigned int,
 unsigned char TESObjectACTI_GetCanInteract(Arg1*, unsigned __int64);
 void AIProcess_SetDoingCommand(unsigned __int64, unsigned int);
 
-unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, bool auiArg2, unsigned __int64 auiArg3, float afArg4)
+unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apActor, bool abOwned, unsigned __int64 apItemActivated, float afMoralityMult)
 {
-	if ((unsigned char)auiArg2)
+	if ((unsigned char)abOwned)
 	{
-	if (afArg4 > 2.0f)
+	if (afMoralityMult > 2.0f)
 	{
-	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, 0, 0, 0, 1, 0);
+	AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, 0, 0, 0, 1, 0);
 	return COMMAND_REFUSAL_MORAL;
 	}
 	}
-	unsigned char canInteract = TESObjectACTI_GetCanInteract(apArg1, auiArg3);
+	unsigned char canInteract = TESObjectACTI_GetCanInteract(apActor, apItemActivated);
 	if (!canInteract)
 	{
-	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer, 0, canInteract, canInteract, 1, canInteract);
-	AIProcess_SetDoingCommand(apArg1->pCurrentProcess, 0);
+	AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer, 0, canInteract, canInteract, 1, canInteract);
+	AIProcess_SetDoingCommand(apActor->pCurrentProcess, 0);
 	return COMMAND_REFUSAL_IMPOSSIBLE;
 	}
 	return COMMAND_REFUSAL_NONE;
@@ -1725,14 +1725,14 @@ public:
     virtual void CheckSaveGame();
     char pad[0x68 - 8];
     Sub sub;   // 0x68
-    void TESObjectACTI_SaveGame(Buffer* buffer);
+    void TESObjectACTI_SaveGame(Buffer* apSaveGameBuffer);
 };
 
-void TESFlora::TESObjectACTI_SaveGame(Buffer* buffer)
+void TESFlora::TESObjectACTI_SaveGame(Buffer* apSaveGameBuffer)
 {
-    TESForm_SaveGame(this, buffer);
-    if (buffer->HasFlag())
-        BGSSaveGameBuffer_SaveString(buffer, sub.GetFullName(), 0);
+    TESForm_SaveGame(this, apSaveGameBuffer);
+    if (apSaveGameBuffer->HasFlag())
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, sub.GetFullName(), 0);
 }
 
 // @f4 0x140329300  shared/tesforms/objects/TESObjectACTI.cpp:588
@@ -3192,11 +3192,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESObjectACTIDefs_RadioReceiverData_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_TESObjectACTIDefs_RadioReceiverData_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -3207,11 +3207,11 @@ bool BSTScatterTableKernel_SetAt_TESObjectACTIDefs_RadioReceiverData_NoOpPreviou
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESObjectACTIDefs(table, entries);
+                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESObjectACTIDefs(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
@@ -3273,11 +3273,11 @@ inline BSTScatterTableEntry_unsigned_int_TESCondition_ptr* Find(BSTScatterTableK
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESCondition_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_TESCondition_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_TESCondition_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_TESCondition_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_TESCondition_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_TESCondition_ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -3288,11 +3288,11 @@ bool BSTScatterTableKernel_SetAt_TESCondition_NoOpPreviousValueFunctor(BSTScatte
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_TESCondition_ptr* pentry = BSTScatterTableKernel_GetNewEntry_TESCondition(table, entries);
+                BSTScatterTableEntry_unsigned_int_TESCondition_ptr* pentry = BSTScatterTableKernel_GetNewEntry_TESCondition(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_TESCondition_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_unsigned_int_TESCondition_ptr* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
@@ -3344,14 +3344,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned_int_BGSLocalizedString* sentinel;
-    bool BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned_int_BGSLocalizedString* entries, uint32_t hash, const uint32_t* key, const FixedStr* value);
+    bool BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned_int_BGSLocalizedString* apTable, uint32_t auiHashValue, const uint32_t* aKey, const FixedStr* aValue);
 };
 
 // src: PC_PDB_2019 0x1401b4d80
-bool ScatterTable::BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned_int_BGSLocalizedString* entries, uint32_t auiHashValue, const uint32_t* aKey, const FixedStr* aValue) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned_int_BGSLocalizedString* apTable, uint32_t auiHashValue, const uint32_t* aKey, const FixedStr* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSLocalizedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BGSLocalizedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_unsigned_int_BGSLocalizedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -3367,11 +3367,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousVa
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_unsigned_int_BGSLocalizedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BGSLocalizedString(this, entries);
+                BSTScatterTableEntry_unsigned_int_BGSLocalizedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BGSLocalizedString(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSLocalizedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_BGSLocalizedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uint_BGSLocalizedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -4685,12 +4685,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectACTI()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectACTI
 
 // @f4 0x142b647a0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

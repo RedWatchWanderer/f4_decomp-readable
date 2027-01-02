@@ -8,10 +8,10 @@
 
 void hkbTwistModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbTwistModifier(void* apThis)
+void finishLoadedObjecthkbTwistModifier(void* p)
 {
-	if (apThis)
-		hkbTwistModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbTwistModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de89e0  Havok/behavior/behavior/classes/reflections/hkbTwistModifierReflection.cpp:223

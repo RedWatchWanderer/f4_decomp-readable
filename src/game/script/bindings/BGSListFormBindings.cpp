@@ -17,9 +17,9 @@
 // @f4 0x1413d35c0  game/script/bindings/BGSListFormBindings.cpp:22
 // src: STRING "FormList" (the script object type name it passes); reasoned name. It forwards the type id 0x5E and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindListFormTypeToScript(void** owner)
+void GameScript_BindListFormTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x5E, "FormList");
 }
 
@@ -399,19 +399,19 @@ struct TypeInfoPtr
 };
 
 // Binds the script object to the handle of the given game object when the handle has the script's type.
-void BSScript_Internal_BindCObject_TESForm_BGSListFormBindings(BSTSmartPointer_BSScript_Object& object, const void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESForm_BGSListFormBindings(BSTSmartPointer_BSScript_Object& apScriptObj, const void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     uint32_t typeID = 0;
     TypeInfoPtr type;
     type.object = 0;
-    if (object.pPtr->pType) {
-        type.object = object.pPtr->pType;
+    if (apScriptObj.pPtr->pType) {
+        type.object = apScriptObj.pPtr->pType;
         _InterlockedIncrement(&type.object->uiRefCount);
     }
     if (arVM->GetTypeIDForScriptObject(type.object->sName, typeID)) {
         uint64_t handle = akHandlePolicy->GetHandleForObject(0, akCObj);
         if (akHandlePolicy->HandleIsType(typeID, handle) || handle == akHandlePolicy->EmptyHandle())
-            arVM->GetObjectBindPolicy()->BSScript_ObjectBindPolicy_BindObject(object, handle);
+            arVM->GetObjectBindPolicy()->BSScript_ObjectBindPolicy_BindObject(apScriptObj, handle);
     }
     type.Release();
 }
@@ -867,14 +867,14 @@ bool BSScript_NativeFunction1_BGSListForm_bool_TESForm_HasStub(BSScript_NativeFu
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_bool_TESForm_HasStub
 
 // @f4 0x1413d4a70  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSListForm_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSListForm_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSListForm_IsValid()
 {
     return vtable != 0;
 }

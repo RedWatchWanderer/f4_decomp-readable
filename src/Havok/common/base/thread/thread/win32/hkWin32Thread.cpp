@@ -43,9 +43,9 @@ struct ThreadStatus
     int32_t m_enum;
 };
 
-ThreadStatus* hkThread_startThread(ThreadState* state, ThreadStatus* status, LPTHREAD_START_ROUTINE startAddress, void* parameter, uint32_t reserved, int32_t stackSize)
+ThreadStatus* hkThread_startThread(ThreadState* state, ThreadStatus* status, LPTHREAD_START_ROUTINE func, void* arg, uint32_t name, int32_t stackSize)
 {
-    HANDLE handle = CreateThread(0, (SIZE_T)stackSize, startAddress, parameter, 0, (LPDWORD)&stackSize);
+    HANDLE handle = CreateThread(0, (SIZE_T)stackSize, func, arg, 0, (LPDWORD)&stackSize);
     state->m_thread = handle;
     if (handle == 0)
     {

@@ -118,13 +118,13 @@ void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 void NiStream_ReadMultipleLinkIDs(void*);
 
-void NiSkinInstance_LoadBinary(void* apArg1, void* apArg2)
+void NiSkinInstance_LoadBinary(void* apArg1, void* kStream)
 {
-    NiObject_LoadBinary(apArg1, apArg2);
-    NiStream_ReadLinkID(apArg2);
-    NiStream_ReadLinkID(apArg2);
-    NiStream_ReadLinkID(apArg2);
-    NiStream_ReadMultipleLinkIDs(apArg2);
+    NiObject_LoadBinary(apArg1, kStream);
+    NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(kStream);
+    NiStream_ReadMultipleLinkIDs(kStream);
 }
 
 // @f4 0x141bcdc30  gamebryo/corelibs/nimain/NiSkinInstance.cpp:188

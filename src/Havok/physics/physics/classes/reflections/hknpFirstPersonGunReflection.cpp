@@ -7,10 +7,10 @@
 
 void hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpFirstPersonGun(void* apThis)
+void finishLoadedObjecthknpFirstPersonGun(void* p)
 {
-	if (apThis)
-		hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141e02e30  Havok/physics/physics/classes/reflections/hknpFirstPersonGunReflection.cpp:164

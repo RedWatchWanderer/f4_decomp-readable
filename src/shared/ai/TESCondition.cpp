@@ -380,9 +380,9 @@ struct ConditionCheckParams_AddExtraForm_Struct {
     uint32_t uiExtraFormCount;
 };
 
-extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraForm_Struct* self, void* value)
+extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraForm_Struct* self, void* apForm)
 {
-    if (value == nullptr) {
+    if (apForm == nullptr) {
         return;
     }
     uint32_t count = self->uiExtraFormCount;
@@ -396,14 +396,14 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
             if (bfound) {
                 return;
             }
-            bfound = (self->pExtraForms[i] == value) ? true : false;
+            bfound = (self->pExtraForms[i] == apForm) ? true : false;
             ++i;
         } while (i < count);
         if (bfound) {
             return;
         }
     }
-    self->pExtraForms[count] = value;
+    self->pExtraForms[count] = apForm;
     ++self->uiExtraFormCount;
 }
 
@@ -1085,7 +1085,7 @@ void ScriptScopeData::TESCondition_ScriptScopeData_dtor() const
 }   // namespace ns_TESCondition_ScriptScopeData_dtor
 
 // @f4 0x14072b240  game/ai/AIProcess.h:1380
-void* TESCondition_lambda_2296c50c_ctor(void** self, void* value) { *self = value; return self; }
+void* TESCondition_lambda_2296c50c_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x14072b250  game/ai/AIProcess.h:1380
 namespace ns_TESCondition_lambda_2296c50c_operator_call {
@@ -1181,9 +1181,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1748,12 +1748,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESCondition()
 }
 
 // @f4 0x142bbcf30
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

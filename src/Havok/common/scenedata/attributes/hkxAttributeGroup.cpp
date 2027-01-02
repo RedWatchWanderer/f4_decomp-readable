@@ -163,72 +163,72 @@ int* hkxAttributeGroup_getMatrixValue(void* group, int* result, const char* name
 extern unsigned char hkxSparselyAnimatedBoolClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
-void hkxAttributeGroup_findBoolAttributeByName(void* apArg1, void* apArg2)
+void hkxAttributeGroup_findBoolAttributeByName(void* apArg1, void* name)
 {
-    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedBoolClass);
+    hkxAttributeGroup_findAttributeObjectByName(apArg1, name, hkxSparselyAnimatedBoolClass);
 }
 
 // @f4 0x141a99b50  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:239
 extern unsigned char hkxSparselyAnimatedIntClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
-void hkxAttributeGroup_findIntAttributeByName(void* apArg1, void* apArg2)
+void hkxAttributeGroup_findIntAttributeByName(void* apArg1, void* name)
 {
-    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedIntClass);
+    hkxAttributeGroup_findAttributeObjectByName(apArg1, name, hkxSparselyAnimatedIntClass);
 }
 
 // @f4 0x141a99b70  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:245
 extern unsigned char hkxSparselyAnimatedEnumClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
-void hkxAttributeGroup_findEnumAttributeByName(void* apArg1, void* apArg2)
+void hkxAttributeGroup_findEnumAttributeByName(void* apArg1, void* name)
 {
-    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedEnumClass);
+    hkxAttributeGroup_findAttributeObjectByName(apArg1, name, hkxSparselyAnimatedEnumClass);
 }
 
 // @f4 0x141a99b90  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:251
 extern unsigned char hkxSparselyAnimatedStringClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
-void hkxAttributeGroup_findStringAttributeByName(void* apArg1, void* apArg2)
+void hkxAttributeGroup_findStringAttributeByName(void* apArg1, void* name)
 {
-    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedStringClass);
+    hkxAttributeGroup_findAttributeObjectByName(apArg1, name, hkxSparselyAnimatedStringClass);
 }
 
 // @f4 0x141a99bb0  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:257
 extern unsigned char hkxAnimatedFloatClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
-void hkxAttributeGroup_findFloatAttributeByName(void* apArg1, void* apArg2)
+void hkxAttributeGroup_findFloatAttributeByName(void* apArg1, void* name)
 {
-    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedFloatClass);
+    hkxAttributeGroup_findAttributeObjectByName(apArg1, name, hkxAnimatedFloatClass);
 }
 
 // @f4 0x141a99bd0  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:263
 extern unsigned char hkxAnimatedVectorClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
-void hkxAttributeGroup_findVectorAttributeByName(void* apArg1, void* apArg2)
+void hkxAttributeGroup_findVectorAttributeByName(void* apArg1, void* name)
 {
-    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedVectorClass);
+    hkxAttributeGroup_findAttributeObjectByName(apArg1, name, hkxAnimatedVectorClass);
 }
 
 // @f4 0x141a99bf0  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:268
 extern unsigned char hkxAnimatedQuaternionClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
-void hkxAttributeGroup_findQuaternionAttributeByName(void* apArg1, void* apArg2)
+void hkxAttributeGroup_findQuaternionAttributeByName(void* apArg1, void* name)
 {
-    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedQuaternionClass);
+    hkxAttributeGroup_findAttributeObjectByName(apArg1, name, hkxAnimatedQuaternionClass);
 }
 
 // @f4 0x141a99c10  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:274
 extern unsigned char hkxAnimatedMatrixClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
-void hkxAttributeGroup_findMatrixAttributeByName(void* apArg1, void* apArg2)
+void hkxAttributeGroup_findMatrixAttributeByName(void* apArg1, void* name)
 {
-    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedMatrixClass);
+    hkxAttributeGroup_findAttributeObjectByName(apArg1, name, hkxAnimatedMatrixClass);
 }
 
 // @f4 0x141a99c30  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:200

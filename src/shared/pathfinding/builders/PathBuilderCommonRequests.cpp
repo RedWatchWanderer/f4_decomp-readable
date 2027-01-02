@@ -467,11 +467,11 @@ extern "C" void BSPathBuilder_ctor(void* builder, NavRef* source, void* goal);
 extern "C" bool BSPathBuilder_BuildPath(void* builder);
 extern "C" void BSPathBuilder_dtor(void* builder);
 
-bool PathBuilderPathingRequest_BuildPath(void* self, NavTarget** source, void* goal) {
+bool PathBuilderPathingRequest_BuildPath(void* self, NavTarget** aspRequest, void* aspRetSolution) {
     PathBuilderLocal builder;
     {
-        NavRef held(*source);
-        BSPathBuilder_ctor(&builder, &held, goal);
+        NavRef held(*aspRequest);
+        BSPathBuilder_ctor(&builder, &held, aspRetSolution);
     }
     bool ok = BSPathBuilder_BuildPath(&builder);
     BSPathBuilder_dtor(&builder);
@@ -497,13 +497,13 @@ struct BSPathingRequest
 
 unsigned char BuildZeroLengthPath(void*, void*, void*);
 
-int PathBuilderRotatePath_BuildPath(void* apArg1, BSTSmartPointer_PathingRequestRotate* apArg2, void* aspRetSolution)
+int PathBuilderRotatePath_BuildPath(void* apArg1, BSTSmartPointer_PathingRequestRotate* aspRequest, void* aspRetSolution)
 {
-    BSPathingRequest* tmp = (BSPathingRequest*)apArg2->pPtr;
-    PathingRequestRotate* value2 = apArg2->pPtr;
-    if (apArg2->pPtr != 0)
+    BSPathingRequest* tmp = (BSPathingRequest*)aspRequest->pPtr;
+    PathingRequestRotate* value2 = aspRequest->pPtr;
+    if (aspRequest->pPtr != 0)
     {
-        _InterlockedIncrement((long*)&apArg2->pPtr->uiRefCount);
+        _InterlockedIncrement((long*)&aspRequest->pPtr->uiRefCount);
         value2 = (PathingRequestRotate*)tmp;
     }
     unsigned char result = BuildZeroLengthPath(&tmp, aspRetSolution, aspRetSolution);
@@ -527,9 +527,9 @@ extern "C" bool BuildZeroLengthPath(void* self, void* arg);
 
 struct PathBuilderStopMovingPath;
 
-extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath* self, BSTSmartPointer_PathingRequestStopMoving* arg, void* aspRetSolution)
+extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath* self, BSTSmartPointer_PathingRequestStopMoving* aspRequest, void* aspRetSolution)
 {
-    RefCounted* rbx = reinterpret_cast<RefCounted*>(arg->pPtr);
+    RefCounted* rbx = reinterpret_cast<RefCounted*>(aspRequest->pPtr);
     RefCounted* local = rbx;
     if (rbx != nullptr) {
         _InterlockedIncrement(&rbx->refCount);

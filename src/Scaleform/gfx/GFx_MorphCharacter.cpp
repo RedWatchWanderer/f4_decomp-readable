@@ -365,8 +365,6 @@ struct ShapeBaseCharacterDef;
 struct GFxObjectInterface;
 struct MemoryHeap;
 
-struct ConstShapeWithStyles;
-
 struct ShapeBaseCharacterDef
 {
     void* vfptr;

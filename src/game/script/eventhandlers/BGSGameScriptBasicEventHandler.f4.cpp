@@ -1014,25 +1014,25 @@ struct BasicEventHandler {
     uint8_t pad_pol[0x8];
     HandlePolicy* handlePolicy;
 
-    uint32_t ProcessEvent(const TESCellAttachDetachEvent& ev, void* source);
+    uint32_t ProcessEvent(const TESCellAttachDetachEvent& arEvt, void* source);
 };
 
 // Dispatches a cell attach or detach Papyrus event and updates policy on detach.
 // src: PC_PDB_2019 0x14145a3e0
-uint32_t BasicEventHandler::ProcessEvent(const TESCellAttachDetachEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESCellAttachDetachEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.hObj;
+    Form* obj = arEvt.hObj;
     if (obj) {
         uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
         {
-            const void* evName = ev.bAttached ? &sOnCellAttachEventC : &sOnCellDetachEventC;
+            const void* evName = arEvt.bAttached ? &sOnCellAttachEventC : &sOnCellDetachEventC;
             ScrapFunc filterFunc;
             ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments_address);
             SmartPtr callback;
             GameVM_SendEventToObjectAndRelated(vm, handle, evName, &argFunc, &filterFunc, &callback);
         }
-        if (!ev.bAttached) {
+        if (!arEvt.bAttached) {
             GameScript_HandlePolicy_UpdatePersistence(handlePolicy);
         }
     }
@@ -2041,16 +2041,16 @@ struct BasicEventHandler {
     uint8_t pad_pol[0x8];
     HandlePolicy* handlePolicy;
 
-    uint32_t ProcessEvent(const TESLocationClearedEvent& ev, void* source);
+    uint32_t ProcessEvent(const TESLocationClearedEvent& arEvt, void* source);
 };
 
 // Dispatches a location cleared Papyrus event when the location flag is set.
 // src: PC_PDB_2019 0x14145c070
-uint32_t BasicEventHandler::ProcessEvent(const TESLocationClearedEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESLocationClearedEvent& arEvt, void* source) {
     (void)source;
-    if (ev.pLoc->bCleared != 0) {
+    if (arEvt.pLoc->bCleared != 0) {
         MemoryContextTracker tracker(0x12);
-        BGSLocation* obj = ev.pLoc;
+        BGSLocation* obj = arEvt.pLoc;
         uint64_t handle = handlePolicy->GetHandleForObject(obj->cFormType, obj);
         ScrapFunc filterFunc;
         ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
@@ -2421,15 +2421,15 @@ struct BasicEventHandler {
     uint8_t pad_ivm[0x8];
     IVirtualMachine* ivm;
 
-    uint32_t ProcessEvent(const TESResetEvent& ev, void* source);
+    uint32_t ProcessEvent(const TESResetEvent& arEvt, void* source);
 };
 
 // Notifies the VM and dispatches a reset Papyrus event for non-deleted forms.
 // src: PC_PDB_2019 0x14145ce60
-uint32_t BasicEventHandler::ProcessEvent(const TESResetEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const TESResetEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    TESObjectREFR* obj = ev.hObject;
+    TESObjectREFR* obj = arEvt.hObject;
     if (!obj->IsDeleted()) {
         uint64_t handle = handlePolicy->GetHandleForObject(obj->cFormType, obj);
         ivm->ResetAllBoundObjects(handle);
@@ -3815,15 +3815,15 @@ struct BasicEventHandler {
     uint8_t pad_pol[0x8];
     HandlePolicy* handlePolicy;
 
-    uint32_t ProcessEvent(const PowerOffEvent& ev, void* source);
+    uint32_t ProcessEvent(const PowerOffEvent& arEvt, void* source);
 };
 
 // Dispatches a Papyrus basic event when the target form is non-null.
 // src: PC_PDB_2019 0x14145e470
-uint32_t BasicEventHandler::ProcessEvent(const PowerOffEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const PowerOffEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.spItem;
+    Form* obj = arEvt.spItem;
     if (obj) {
         uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
         ScrapFunc filterFunc;
@@ -3905,20 +3905,20 @@ struct BasicEventHandler {
     uint8_t pad_ivm[0x8];
     void* ivm;
 
-    uint32_t ProcessEvent(const PowerOnEvent& ev, void* source);
+    uint32_t ProcessEvent(const PowerOnEvent& arEvt, void* source);
 };
 
 // Dispatches a Papyrus basic event with a single object handle argument.
 // src: PDB 1.10.155 (name)
-uint32_t BasicEventHandler::ProcessEvent(const PowerOnEvent& ev, void* source) {
+uint32_t BasicEventHandler::ProcessEvent(const PowerOnEvent& arEvt, void* source) {
     (void)source;
     MemoryContextTracker tracker(0x12);
-    Form* obj = ev.spItem;
+    Form* obj = arEvt.spItem;
     if (obj) {
         uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
         ScrapFunc filterFunc;
         SingleObjectRefrHandleArgument arg;
-        ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &ev.spPowerSource, ivm));
+        ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleObjectRefrHandleArgument(GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(&arg, &arEvt.spPowerSource, ivm));
         SmartPtr callback;
         GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPowerOnEventC, &argFunc, &filterFunc, &callback);
     }
@@ -5532,13 +5532,13 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_cf63525a(TESObjectCELL* container, void* context)
+int TESObjectCELL_ForEachReference_lambda_cf63525a(TESObjectCELL* container, void* aFunc)
 {
     SpinLockGuard guard(&container->kSpinLock);
     int result = 1;
     for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
-        result = BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call(context, item);
+        result = BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call(aFunc, item);
     }
     return result;
 }

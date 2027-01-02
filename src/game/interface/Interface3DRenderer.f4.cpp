@@ -81,8 +81,8 @@ public:
 
 class BSShaderManager {
 public:
-    static void GetTexture(const char* apName, bool abDemand, NiPointer<NiTexture>& arTexture, bool abSRGB,
-                           bool abCompressed, bool abFlag);
+    static void GetTexture(const char* apFilename, bool abCheckHardDrive, NiPointer<NiTexture>& aspTexture, bool abCubeMap,
+                           bool abSRGB, bool abAllowDegrade);
 };
 
 namespace Interface3D {

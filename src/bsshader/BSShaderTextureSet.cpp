@@ -469,13 +469,13 @@ void NiStream_SaveCString(NiStream& stream, const char* text);             // Ni
 
 // src: RTTI (slot 30 of BSShaderTextureSet's vtable) and Gamebryo (SaveBinary): the base object, the texture count
 // (10), then each texture path.
-void SaveBinary(BSShaderTextureSet* set, NiStream& stream)
+void SaveBinary(BSShaderTextureSet* set, NiStream& kStream)
 {
-    NiObject_SaveBinary(set, stream);
+    NiObject_SaveBinary(set, kStream);
     uint32_t count = 10;
-    TextureSetSaveBinary(stream, count);
+    TextureSetSaveBinary(kStream, count);
     for (uint32_t i = 0; i < 10; ++i) {
-        NiStream_SaveCString(stream, BSFixedString_QString(set->pTextureNames[i]));
+        NiStream_SaveCString(kStream, BSFixedString_QString(set->pTextureNames[i]));
     }
 }
 }   // namespace ns_BSShaderTextureSet_SaveBinary
@@ -689,9 +689,9 @@ void CreateNS_BSShaderTextureSet_Create(void)
 
 // @f4 0x1427bd4e0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSShaderTextureSet_lambda_5536399b_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShaderTextureSet_lambda_5536399b_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -699,10 +699,10 @@ unsigned int* BSShaderTextureSet_lambda_5536399b_ctor(unsigned int* self, const 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSShaderTextureSet_lambda_5536399b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
+bool BSShaderTextureSet_lambda_5536399b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

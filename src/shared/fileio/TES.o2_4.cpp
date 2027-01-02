@@ -25,10 +25,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TES_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TES_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -42,16 +42,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TES_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TES_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TES_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TES_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -67,9 +67,9 @@ __m128 hkMath_quadReciprocal_TES(const __m128* values)
 
 // @f4 0x1400f4250  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TES_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TES_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -566,22 +566,22 @@ struct VisibilityVisitor
 {
     uint8_t bCull;
 
-    uint32_t SetCullMarkersFunctor_operator_call(const ReferencePtr& target);
+    uint32_t SetCullMarkersFunctor_operator_call(const ReferencePtr& aspRef);
 };
 
-uint32_t VisibilityVisitor::SetCullMarkersFunctor_operator_call(const ReferencePtr& target)
+uint32_t VisibilityVisitor::SetCullMarkersFunctor_operator_call(const ReferencePtr& aspRef)
 {
-    if (target.Get() && target.Get()->GetSceneObject())
+    if (aspRef.Get() && aspRef.Get()->GetSceneObject())
     {
-        if (TESObjectREFR_IsMarker(target.Get()) ||
-            (target.Get()->GetExtraData()->GetPrimitive() && target.Get()->data_pObjectReference &&
-             target.Get()->data_pObjectReference->cFormType == 0x1b))
+        if (TESObjectREFR_IsMarker(aspRef.Get()) ||
+            (aspRef.Get()->GetExtraData()->GetPrimitive() && aspRef.Get()->data_pObjectReference &&
+             aspRef.Get()->data_pObjectReference->cFormType == 0x1b))
         {
-            SceneObject* scene = target.Get()->GetSceneObject();
+            SceneObject* scene = aspRef.Get()->GetSceneObject();
             scene->vtable->SetAppCulled(scene, bCull);
         }
 
-        SceneObject* scene = target.Get()->GetSceneObject();
+        SceneObject* scene = aspRef.Get()->GetSceneObject();
         if (scene->IsFadeEnabled())
         {
             SceneObject* fade = scene->vtable->IsFadeNode(scene);
@@ -618,12 +618,12 @@ struct RefHolder {
 
 typedef void (*SetFn)(Markers*, unsigned char);
 
-int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* h);
-int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* h)
+int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* aspRef);
+int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* aspRef)
 {
-    Ref* r = h->m_pObject;
-    if (r && (Markers *)((TESObjectREFR *)r)->Get3D() && h->m_pObject->data_pObjectReference == self->pBoundMarker) {
-        Markers* m = (Markers *)((TESObjectREFR *)h->m_pObject)->Get3D();
+    Ref* r = aspRef->m_pObject;
+    if (r && (Markers *)((TESObjectREFR *)r)->Get3D() && aspRef->m_pObject->data_pObjectReference == self->pBoundMarker) {
+        Markers* m = (Markers *)((TESObjectREFR *)aspRef->m_pObject)->Get3D();
         (*(SetFn**)m)[45](m, self->bCull);
     }
     return BSContainer::Continue;

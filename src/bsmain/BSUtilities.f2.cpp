@@ -86,18 +86,18 @@ static inline void setRow(NiPoint4::NiPoint4Struct &point, __m128 v) {
   point.w = 0.0f;
 }
 
-void BSUtilities_ReflectCameraAboutArbitraryPlane(const NiCamera &source, const NiPlane &plane,
-                   NiCamera &mirror) {
-  __declspec(align(16)) NiPoint3A normal(plane.m_kNormal);
-  __declspec(align(16)) NiPoint3A position(source.m_kWorld.m_Translate);
-  __declspec(align(16)) NiPoint3A forward(axis(source.m_kWorld.m_Rotate.m_pEntry[0]));
-  __declspec(align(16)) NiPoint3A up(axis(source.m_kWorld.m_Rotate.m_pEntry[2]));
-  __declspec(align(16)) NiPoint3A right(axis(source.m_kWorld.m_Rotate.m_pEntry[1]));
+void BSUtilities_ReflectCameraAboutArbitraryPlane(const NiCamera &apCamera, const NiPlane &apPlane,
+                   NiCamera &apReflectedCamera) {
+  __declspec(align(16)) NiPoint3A normal(apPlane.m_kNormal);
+  __declspec(align(16)) NiPoint3A position(apCamera.m_kWorld.m_Translate);
+  __declspec(align(16)) NiPoint3A forward(axis(apCamera.m_kWorld.m_Rotate.m_pEntry[0]));
+  __declspec(align(16)) NiPoint3A up(axis(apCamera.m_kWorld.m_Rotate.m_pEntry[2]));
+  __declspec(align(16)) NiPoint3A right(axis(apCamera.m_kWorld.m_Rotate.m_pEntry[1]));
 
   const __m128 two = _mm_set_ss(2.0f);
   __m128 planeNormal = _mm_load_ps(&normal.x);
-  float distance = plane.m_kNormal.x * position.x + plane.m_kNormal.y * position.y +
-                   plane.m_kNormal.z * position.z - plane.m_fConstant;
+  float distance = apPlane.m_kNormal.x * position.x + apPlane.m_kNormal.y * position.y +
+                   apPlane.m_kNormal.z * position.z - apPlane.m_fConstant;
   PackedFloat4 reflectedPosition = _mm_add_ps(
       _mm_load_ps(&position.x),
       _mm_mul_ps(_mm_set1_ps(distance * two.m128_f32[0]),
@@ -110,18 +110,18 @@ void BSUtilities_ReflectCameraAboutArbitraryPlane(const NiCamera &source, const 
       _mm_sub_ps(_mm_setzero_ps(), _mm_load_ps(&up.x)), planeNormal, two);
   __m128 reflectedRight = reflectAxis(_mm_load_ps(&right.x), planeNormal, two);
 
-  putXYZ(mirror.m_kLocal.m_Translate, reflectedPosition);
+  putXYZ(apReflectedCamera.m_kLocal.m_Translate, reflectedPosition);
   // The first row stages X and Y before writing either component.
-  setRow(mirror.m_kLocal.m_Rotate.m_pEntry[0].v, reflectedForward);
-  putXYZ(mirror.m_kLocal.m_Rotate.m_pEntry[1].v, reflectedRight);
-  mirror.m_kLocal.m_Rotate.m_pEntry[1].v.w = 0;
-  putXYZ(mirror.m_kLocal.m_Rotate.m_pEntry[2].v, reflectedUp);
-  mirror.m_kLocal.m_Rotate.m_pEntry[2].v.w = 0;
-  mirror.m_kLocal.m_fScale = fabsf(source.m_kWorld.m_fScale);
+  setRow(apReflectedCamera.m_kLocal.m_Rotate.m_pEntry[0].v, reflectedForward);
+  putXYZ(apReflectedCamera.m_kLocal.m_Rotate.m_pEntry[1].v, reflectedRight);
+  apReflectedCamera.m_kLocal.m_Rotate.m_pEntry[1].v.w = 0;
+  putXYZ(apReflectedCamera.m_kLocal.m_Rotate.m_pEntry[2].v, reflectedUp);
+  apReflectedCamera.m_kLocal.m_Rotate.m_pEntry[2].v.w = 0;
+  apReflectedCamera.m_kLocal.m_fScale = fabsf(apCamera.m_kWorld.m_fScale);
 
-  NiCamera_SetViewFrustum(&mirror, source.m_kViewFrustum);
+  NiCamera_SetViewFrustum(&apReflectedCamera, apCamera.m_kViewFrustum);
   NiUpdateData update;
-  NiAVObject_Update(&mirror, update);
+  NiAVObject_Update(&apReflectedCamera, update);
 }
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

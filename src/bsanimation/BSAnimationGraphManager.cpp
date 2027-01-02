@@ -453,11 +453,11 @@ bool BSAnimationGraphManager::AddDependentManager(void* const* aspGraphManager, 
 
 // @f4 0x141608c80  bsanimation/BSAnimationGraphManager.cpp:516
 // src: PDB 1.10.155 name BSAnimationGraphManager::IsAlreadyDependentManager; description (ours): searches for the key after clearing the tag bit on each stored value.
-bool BSAnimationGraphManager_IsAlreadyDependentManager(const uintptr_t* fields, const uintptr_t* key) {
+bool BSAnimationGraphManager_IsAlreadyDependentManager(const uintptr_t* fields, const uintptr_t* aspGraphManager) {
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < static_cast<uint32_t>(fields[13]) && result == UINT32_MAX; ++i) {
         const uintptr_t* data = reinterpret_cast<const uintptr_t*>(fields[11]);
-        if (*key == (data[static_cast<size_t>(i)] & ~uintptr_t(1))) {
+        if (*aspGraphManager == (data[static_cast<size_t>(i)] & ~uintptr_t(1))) {
             result = i;
         }
     }
@@ -827,15 +827,15 @@ bool ChannelFindFunctor(BSAnimationGraphChannel** aspAnimGraphChannel, const BSF
 extern "C" void* BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper();
 extern "C" void* BSTFactoryManager_GetFactory_BSAnimationGraphLoadScrapper(void* self, void* key);
 
-extern "C" void ScrapLoadDataForType(void* self, void* arg)
+extern "C" void ScrapLoadDataForType(void* arGraphType, void* arReadFrom)
 {
     void* obj = BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper();
-    void* found = BSTFactoryManager_GetFactory_BSAnimationGraphLoadScrapper(obj, self);
+    void* found = BSTFactoryManager_GetFactory_BSAnimationGraphLoadScrapper(obj, arGraphType);
     if (found != nullptr) {
         void** vtable = *reinterpret_cast<void***>(found);
         typedef void (*Fn)(void*, void*);
         Fn fn = reinterpret_cast<Fn>(vtable[1]);
-        fn(found, arg);
+        fn(found, arReadFrom);
     }
 }
 
@@ -1336,12 +1336,12 @@ uint32_t EntryArray::Find_BSAnimationGraphChannel(SearchContext* arValue, uint32
 
 // @f4 0x14160a300  bscore/bstarrayalg.h:197
 // src: REASONED searches for the key after clearing the tag bit on each stored value.
-uint32_t FindUntaggedKeyAt0(const BSTArrayHeapAllocator* entries, const uintptr_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindUntaggedKeyAt0(const BSTArrayHeapAllocator* arArray, const uintptr_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uintptr_t* data = static_cast<const uintptr_t*>(entries->data);
-        if (*key == (data[static_cast<size_t>(i)] & ~uintptr_t(1))) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uintptr_t* data = static_cast<const uintptr_t*>(arArray->data);
+        if (*arValue == (data[static_cast<size_t>(i)] & ~uintptr_t(1))) {
             result = i;
         }
     }
@@ -1421,17 +1421,17 @@ struct PointerTable
         return found;
     }
 
-    bool BSTScatterTableKernel_GetAt_BSAnimationGraphManager(PointerEntry* entries, uint32_t hash, const void* const& key, void*& value) const;
+    bool BSTScatterTableKernel_GetAt_BSAnimationGraphManager(PointerEntry* apTable, uint32_t auiHashValue, const void* const& aKey, void*& aValue) const;
 };
 
-bool PointerTable::BSTScatterTableKernel_GetAt_BSAnimationGraphManager(PointerEntry* entries, uint32_t hash, const void* const& key,
-                                void*& value) const
+bool PointerTable::BSTScatterTableKernel_GetAt_BSAnimationGraphManager(PointerEntry* apTable, uint32_t auiHashValue, const void* const& aKey,
+                                void*& aValue) const
 {
-    PointerEntry* entry = Find(entries, hash, key);
+    PointerEntry* entry = Find(apTable, auiHashValue, aKey);
     const bool found = entry ? true : false;
     if (found)
     {
-        value = entry->Value;
+        aValue = entry->Value;
     }
     return found;
 }
@@ -1521,14 +1521,14 @@ class BSAnimationGraphManager {
 public:
     // BSAnimationGraphManager::ResetChannelArray  // src: modding community (Buffout 4 PDB)
     template <class Allocator>
-    void ResetChannelArray(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>, Allocator>& channels);
+    void ResetChannelArray(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>, Allocator>& arChannelA);
 };
 
 // Resets every channel of the array.
 template <>
-void BSAnimationGraphManager::ResetChannelArray<BSScrapArrayAllocator>(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>, BSScrapArrayAllocator>& channels)
+void BSAnimationGraphManager::ResetChannelArray<BSScrapArrayAllocator>(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>, BSScrapArrayAllocator>& arChannelA)
 {
-    for (BSTSmartPointer<BSAnimationGraphChannel>& channel : channels) {
+    for (BSTSmartPointer<BSAnimationGraphChannel>& channel : arChannelA) {
         channel->ResetImpl();
     }
 }
@@ -2684,12 +2684,12 @@ void StaticAllocator_Deallocate_BSAnimationGraphLoadScrapper()
 namespace ns_BSTScatterTableKernel_DestructEntry_BSAnimationGraphLoadScrapper {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableKernel {
 public:
     void BSTScatterTableKernel_DestructEntry_BSAnimationGraphLoadScrapper();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_BSAnimationGraphLoadScrapper()
+void BSTScatterTableKernel::BSTScatterTableKernel_DestructEntry_BSAnimationGraphLoadScrapper()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);
@@ -2792,10 +2792,10 @@ struct TaggedPointerArray
     uint64_t* pBuffer;
 };
 
-void BSTArray_DestructItems_BSAnimationGraphManager(TaggedPointerArray* array, uint32_t startIndex, uint32_t count)
+void BSTArray_DestructItems_BSAnimationGraphManager(TaggedPointerArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint64_t* slot = &array->pBuffer[startIndex];
-    for (uint32_t i = 0; i < count; ++i)
+    uint64_t* slot = &array->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         *slot &= 0xfffffffffffffffeULL;
         RefCountedObject* object = (RefCountedObject*)*slot;
@@ -2812,15 +2812,15 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSAnimationGraphManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSAnimationGraphManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAnimationGraphManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAnimationGraphManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
+    if (apTable) {
+        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
         if (pentry && pentry->next) {
-            uint64_t k = key;
+            uint64_t k = aKey;
             do {
                 if (pentry->key == k) {
                     presult = pentry;

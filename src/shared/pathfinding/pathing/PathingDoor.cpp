@@ -1115,9 +1115,9 @@ struct RefCounted : public BSIntrusiveRefCounted
 	virtual ~RefCounted();
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, RefCounted* const* aRhs)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *aRhs;
 	RefCounted* ptmp = *apThis;
 	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
 	if (ptmp && !ptmp->DecRef())
@@ -1128,7 +1128,7 @@ RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, Re
 // @f4 0x140778cd0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSPathingDoor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSPathingDoor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* self, VisitFn aFunctor, bool abFreeMemory)
 {
     layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* base = self;
     uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
@@ -1137,12 +1137,12 @@ void BSTScatterTableBase_KillTable_BSPathingDoor(layout::BSTScatterTableBase_uns
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             base->uiSize = 0;
             base->pTable = nullptr;
         }
@@ -1195,11 +1195,11 @@ inline BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* Find(BS
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -1210,11 +1210,11 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, entries);
+                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -1668,21 +1668,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(BSTScatterT
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1710,13 +1710,13 @@ void BSTScatterTableBase_Rehash_BSPathingDoor(layout::BSTScatterTableBase_unsign
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor* a_map, const uint32_t* aKey, void* aValue)
 {
 	uint32_t hashOut;
-	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
+	BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(reinterpret_cast<char*>(a_map), a_map->pTable, hash, a_key, a_value, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(reinterpret_cast<char*>(a_map), a_map->pTable, hash, aKey, aValue, &inserted)) {
 		BSTScatterTableBase_Rehash_BSPathingDoor(a_map);
 	}
 }

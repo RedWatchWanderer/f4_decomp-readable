@@ -20,9 +20,9 @@ struct Holder {
 };
 
 // Reports entry 56 as "LeveledItem".  src: STRING "LeveledItem"
-void GameScript_BindTESLevItemTypeToScript(Holder* holder)
+void GameScript_BindTESLevItemTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(56, "LeveledItem");
+    apVM->pPtr->RegisterObjectType(56, "LeveledItem");
 }
 
 // @f4 0x1413f2ea0  game/script/bindings/BGSTESLevItemBindings.cpp:54
@@ -334,14 +334,14 @@ bool BSScript_NativeFunction3_HasStub_TESLevItem(Attached12ed* self)
 }
 
 // @f4 0x1413f3410  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESLevItem_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESLevItem_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESLevItem_IsValid()
 {
     return vtable != 0;
 }

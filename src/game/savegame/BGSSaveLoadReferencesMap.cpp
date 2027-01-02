@@ -458,25 +458,25 @@ void BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace(void* target, voi
 
 // src: PC_PDB_2019 0x140cfd350
 
-void BGSSaveLoadReferencesMap::LoadChangedReference(uint32_t id, BGSReconstructFormsInAllFilesMap* target)
+void BGSSaveLoadReferencesMap::LoadChangedReference(uint32_t aiRefID, BGSReconstructFormsInAllFilesMap* apReconstructForms)
 {
     uint64_t zero = 0;
     Query query;
     query.iChangeFlags = (uint32_t)zero;
     query.UnloadedFormBuffer = (void*)zero;
 
-    if (!BGSSaveLoadChangesMap_GetChanges(get_manager(), id, &query))
+    if (!BGSSaveLoadChangesMap_GetChanges(get_manager(), aiRefID, &query))
         return;
 
-    uint32_t einitialDataType = BGSSaveLoadInitialData_GetInitialDataType_uint(id, (uint32_t)(zero + 0x40), query.iChangeFlags);
+    uint32_t einitialDataType = BGSSaveLoadInitialData_GetInitialDataType_uint(aiRefID, (uint32_t)(zero + 0x40), query.iChangeFlags);
 
     if ((einitialDataType - 5) > 1) {
-        ((Reporter)SaveGameWarning_char)("Ref %08X is in the references map but is neither a created reference or a moved reference", id);
+        ((Reporter)SaveGameWarning_char)("Ref %08X is in the references map but is neither a created reference or a moved reference", aiRefID);
         return;
     }
 
     if (query.UnloadedFormBuffer == (void*)zero) {
-        ((Reporter)SaveGameWarning_char)("Ref %08X is in the references map but there is no unloaded buffer for it in the changes map", id);
+        ((Reporter)SaveGameWarning_char)("Ref %08X is in the references map but there is no unloaded buffer for it in the changes map", aiRefID);
         return;
     }
 
@@ -484,7 +484,7 @@ void BGSSaveLoadReferencesMap::LoadChangedReference(uint32_t id, BGSReconstructF
     BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(&query.UnloadedFormBuffer, einitialDataType, &result);
 
     if (einitialDataType == 5) {
-        void* pform = BGSSaveLoadInitialData_CreateReference(id, &result, 0);
+        void* pform = BGSSaveLoadInitialData_CreateReference(aiRefID, &result, 0);
         if (pform != 0)
             BGSSaveLoadGame_LoadForm(pSaveLoadGame, pform);
         return;
@@ -495,12 +495,12 @@ void BGSSaveLoadReferencesMap::LoadChangedReference(uint32_t id, BGSReconstructF
 
     if (ReferenceInitialData_GetOriginalLocationCellAndWorld(&result, &found, &pworld)) {
         if (found != (void*)zero) {
-            BGSConstructFormsInAllFilesMap_AddReference_TESObjectCELL(target, found, id, (uint32_t)zero);
+            BGSConstructFormsInAllFilesMap_AddReference_TESObjectCELL(apReconstructForms, found, aiRefID, (uint32_t)zero);
             return;
         }
-        BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace(target, pworld, result.iOriginalCellX, result.iOriginalCellY, id, (uint32_t)zero);
+        BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace(apReconstructForms, pworld, result.iOriginalCellX, result.iOriginalCellY, aiRefID, (uint32_t)zero);
     } else {
-        SaveGameWarning_char("CELLS: Could not find cell or worldspace %08X for moved reference %08X", result.iOriginalLocationID, id);
+        SaveGameWarning_char("CELLS: Could not find cell or worldspace %08X for moved reference %08X", result.iOriginalLocationID, aiRefID);
     }
 }
 

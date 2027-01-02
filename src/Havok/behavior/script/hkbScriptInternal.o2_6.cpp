@@ -1066,14 +1066,14 @@ namespace hkbInternal
 void* hkbInternal_hks_Debugger_Allocate(void*, int, int, int);
 int hkbInternal_hks_netTransportTCPIP_ctor(void*, void*, int, int);
 
-int hkbInternal_hks_netTransport_Create(void* apArg1, int apArg2, unsigned char apArg3)
+int hkbInternal_hks_netTransport_Create(void* parent, int port, unsigned char deferNetworkStartup)
 {
-    void* result = hkbInternal_hks_Debugger_Allocate(apArg1, 0, 0, 0x40);
+    void* result = hkbInternal_hks_Debugger_Allocate(parent, 0, 0, 0x40);
     if (result == 0)
     {
         return 0;
     }
-    return hkbInternal_hks_netTransportTCPIP_ctor(result, apArg1, apArg2, apArg3);
+    return hkbInternal_hks_netTransportTCPIP_ctor(result, parent, port, deferNetworkStartup);
 }
 
 // @f4 0x141a14270  Havok/script/vm/debugger/netTransportTCPIP.cpp:43
@@ -3699,16 +3699,16 @@ long hksf_ftell(HksFile* file)
 }   // namespace ns_hkbInternal_hksf_ftell
 
 // @f4 0x141a16dd0  Havok/script/vm/platform/file/filewindows.cpp:275
-int hkbInternal_hksf_ungetc(int c, FILE** stream)
+int hkbInternal_hksf_ungetc(int c, FILE** file)
 {
-    return ungetc(c, *stream);
+    return ungetc(c, *file);
 }
 
 // @f4 0x141a16de0  Havok/script/vm/platform/file/filewindows.cpp:282
 // Reads a line into buf from the stream held by the given handle.
-char* hkbInternal_hksf_fgets(char* buf, int size, FILE** pfile)
+char* hkbInternal_hksf_fgets(char* buff, int size, FILE** file)
 {
-    return fgets(buf, size, *pfile);
+    return fgets(buff, size, *file);
 }
 
 // @f4 0x141a16df0  Havok/script/vm/platform/file/filewindows.cpp:289
@@ -3809,12 +3809,12 @@ struct HksFile
     FILE* m_file;
 };
 
-int hkbInternal_hksf_fclose(HksFile* object, bool closeUnderlyingFile)
+int hkbInternal_hksf_fclose(HksFile* file, bool closeUnderlyingFile)
 {
     int result = 0;
     if (closeUnderlyingFile)
-        result = fclose(object->m_file);
-    hkbInternal_deleteFile(object);
+        result = fclose(file->m_file);
+    hkbInternal_deleteFile(file);
     return result;
 }
 }   // namespace ns_hkbInternal_hksf_fclose
@@ -3929,10 +3929,10 @@ void hkbInternal_hksf_rmdir(void)
 // @f4 0x141a16fd0  Havok/script/vm/platform/file/filecommon.cpp:12
 void hkbInternal_hksf_debugvprintf(void* owner, void* args);
 
-void hkbInternal_hksf_debugprintf(void* owner, ...)
+void hkbInternal_hksf_debugprintf(void* format, ...)
 {
-    void* args = (char*)&owner + 8;
-    hkbInternal_hksf_debugvprintf(owner, args);
+    void* args = (char*)&format + 8;
+    hkbInternal_hksf_debugvprintf(format, args);
 }
 
 // @f4 0x141a17000  Havok/script/vm/platform/file/filewindows.cpp:331
@@ -4293,27 +4293,27 @@ void WriteKey(LuaStateOutFile* file, LuaObject* key)
 // @f4 0x141a17560  Havok/script/vm/platform/assert/assert.cpp:46
 
 // src: PC_PDB_2019 0x141a17560 hkbInternal::hksDefaultErrorFunction
-int hkbInternal_hksDefaultErrorFunction(void* a, int b, void* c, int e, void* f, void* g)
+int hkbInternal_hksDefaultErrorFunction(void* file, int line, void* functionName, int id, void* condition, void* message)
 {
-  printf("Havok Script Assertion [r $build] 0x%08X failed:\n\tAssertion (%s) failed\n\tin %s() : \"%s\"\n\tat %s(%d)\n", e, f, c, g, a, b);
+  printf("Havok Script Assertion [r $build] 0x%08X failed:\n\tAssertion (%s) failed\n\tin %s() : \"%s\"\n\tat %s(%d)\n", id, condition, functionName, message, file, line);
   return 1;
 }
 
 // @f4 0x141a175b0  Havok/script/vm/platform/memory/Memory.cpp:43
-void* hkbInternal_hks_defaultAllocator(void* unused, void* source, size_t size, size_t alignment)
+void* hkbInternal_hks_defaultAllocator(void* userData, void* oldMemory, size_t oldSize, size_t newSize)
 {
     void* result = 0;
 
-    if (alignment != 0)
+    if (newSize != 0)
     {
-        result = _aligned_malloc(alignment, 0x10);
+        result = _aligned_malloc(newSize, 0x10);
 
-        if (source != 0)
-            memcpy(result, source, size);
+        if (oldMemory != 0)
+            memcpy(result, oldMemory, oldSize);
     }
 
-    if (source != 0)
-        _aligned_free(source);
+    if (oldMemory != 0)
+        _aligned_free(oldMemory);
 
     return result;
 }
@@ -5080,11 +5080,11 @@ void hks_mspace_free(void* msp, void* mem)
 void hkbInternal_hks_dlmalloc_hks_mspace_malloc(void* a, void* b);
 void hkbInternal_hks_dlmalloc_internal_realloc(void* a, void* b, void* c);
 
-void hkbInternal_hks_dlmalloc_hks_mspace_realloc(void* a, void* b, void* c)
+void hkbInternal_hks_dlmalloc_hks_mspace_realloc(void* msp, void* oldmem, void* bytes)
 {
-    if (b == 0)
-        return hkbInternal_hks_dlmalloc_hks_mspace_malloc(a, c);
-    return hkbInternal_hks_dlmalloc_internal_realloc(a, b, c);
+    if (oldmem == 0)
+        return hkbInternal_hks_dlmalloc_hks_mspace_malloc(msp, bytes);
+    return hkbInternal_hks_dlmalloc_internal_realloc(msp, oldmem, bytes);
 }
 
 // @f4 0x141a17f10  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:3402

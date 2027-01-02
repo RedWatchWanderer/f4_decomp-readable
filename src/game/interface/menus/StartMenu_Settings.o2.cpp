@@ -163,10 +163,10 @@ struct TESDataHandler {
 
 int nsStartMenu_Settings_MarkAsShownFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor(TESDataHandler* owner, int index, void* context)
-{    PointerArray& list = owner->lists[index];
+void TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor(TESDataHandler* owner, int aeType, void* arFunc)
+{    PointerArray& list = owner->lists[aeType];
     for (void* pform : list) {
-        if (pform != nullptr && nsStartMenu_Settings_MarkAsShownFunctor_operator_call(context, pform) == BSContainer::Stop) {
+        if (pform != nullptr && nsStartMenu_Settings_MarkAsShownFunctor_operator_call(arFunc, pform) == BSContainer::Stop) {
             break;
         }
     }

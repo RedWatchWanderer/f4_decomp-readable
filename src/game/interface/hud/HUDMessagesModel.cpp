@@ -456,9 +456,9 @@ void HUDModes_OnHUDModesChanged(void* collection, ForwardedItem* item);  // adds
 
 // src: reasoned name (one instance of a handler template). Adds the held item to the collection at +0x128 and
 // returns 0.
-uint32_t HUDMessagesModel_ProcessEvent_HUDModeEvent(HUDMessagesModel* object, ForwardedItem** item)
+uint32_t HUDMessagesModel_ProcessEvent_HUDModeEvent(HUDMessagesModel* object, ForwardedItem** arEvent)
 {
-    HUDModes_OnHUDModesChanged(object->collection, *item);
+    HUDModes_OnHUDModesChanged(object->collection, *arEvent);
     return Continue;
 }
 

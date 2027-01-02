@@ -1821,9 +1821,9 @@ bool PipboyPlayerInfoData_lambda_0ff3f178_operator_call(unsigned int* apValue, l
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PipboyPlayerInfoData_lambda_03146513_operator_call(void*, void** handle)
+bool PipboyPlayerInfoData_lambda_03146513_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2022,11 +2022,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PerkPointIncreaseEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_PerkPointIncreaseEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<PerkPointIncreaseEvent>*,BSTEventSink<PerkPointIncreaseEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2277,8 +2277,8 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_b416b61a(void* arFunctor)
 
 // @f4 0x140c3e0f0  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_bb1b755a {
-// addr: 0x140bb2c10
-// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// addr: 0x140c3e0f0
+// src: public symbol name, PC_PDB_2019 0x140c3e0f0
 // ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
 
 struct ActorValueInfo
@@ -2523,10 +2523,10 @@ struct Owner {
 };
 
 // description (ours): (hash-table find returning the mapped value, or 0)
-void* PipboyObject_GetMember_PipboyPrimitiveValue_char(Owner* self, const uint64_t& key)
+void* PipboyObject_GetMember_PipboyPrimitiveValue_char(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->Value;
     return value;
@@ -3986,12 +3986,12 @@ void atexit_PipboyPlayerInfoData_GoldKeySC() { BSFixedString_dtor(&PipboyPlayerI
 }   // namespace ns_atexit_PipboyPlayerInfoData_GoldKeySC
 
 // @f4 0x142bd3e20
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

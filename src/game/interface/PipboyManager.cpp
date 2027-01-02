@@ -2795,7 +2795,7 @@ struct ByteValueList
 // src: reasoned - forwards a byte value to the list member at +0x1C8.
 struct ByteValueOwner
 {
-	void PipboyManager_SetPipboyActive(uint8_t a_value);
+	void PipboyManager_SetPipboyActive(uint8_t aActive);
 
 	uint64_t      unk000;   // 000
 	uint64_t      unk008;   // 008
@@ -2857,9 +2857,9 @@ struct ByteValueOwner
 	ByteValueList values;   // 1C8
 };
 
-void ByteValueOwner::PipboyManager_SetPipboyActive(uint8_t a_value)
+void ByteValueOwner::PipboyManager_SetPipboyActive(uint8_t aActive)
 {
-	values.BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(a_value);
+	values.BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(aActive);
 }
 
 // @f4 0x140c21820  game/interface/PipboyManager.cpp:483
@@ -4568,12 +4568,12 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyManager
 
 // @f4 0x142bd2b60
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

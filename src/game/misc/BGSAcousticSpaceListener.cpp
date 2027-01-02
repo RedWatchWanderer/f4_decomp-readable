@@ -717,9 +717,9 @@ bool BGSAcousticSpaceListener_lambda_b8c850b6_helper_func_cdecl(ManagedObject* c
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSAcousticSpaceListener_lambda_8a0574a3_operator_call(void*, void** handle)
+bool BGSAcousticSpaceListener_lambda_8a0574a3_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -961,16 +961,16 @@ struct IdArrayOwner {
     uint32_t iSize;
 };
 
-uint32_t Find_ASpaceRefData(IdArrayOwner* owner, const layout::BSPointerHandle_TESObjectREFR* id)
+uint32_t Find_ASpaceRefData(IdArrayOwner* arArray, const layout::BSPointerHandle_TESObjectREFR* arValue)
 {
     uint32_t found = UINT32_MAX;
-    uint32_t count = owner->iSize;
+    uint32_t count = arArray->iSize;
     for (uint32_t index = 0; index < count && found == UINT32_MAX; ++index)
     {
-        uint64_t* items = (owner->flags & 0x80000000u)
-            ? reinterpret_cast<uint64_t*>(&owner->unk08)
-            : reinterpret_cast<uint64_t*>(owner->unk08);
-        if (static_cast<uint32_t>(items[index]) == id->iBits)
+        uint64_t* items = (arArray->flags & 0x80000000u)
+            ? reinterpret_cast<uint64_t*>(&arArray->unk08)
+            : reinterpret_cast<uint64_t*>(arArray->unk08);
+        if (static_cast<uint32_t>(items[index]) == arValue->iBits)
             found = index;
     }
     return found;

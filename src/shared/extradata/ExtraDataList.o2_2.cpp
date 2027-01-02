@@ -3761,10 +3761,10 @@ struct LinkTable {
 };
 
 // Copy a code and the following link from the table into a result record.
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPointerHandle(ResultRecord* out, const LinkTable* table, uint32_t index)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPointerHandle(ResultRecord* out, const LinkTable* apNode, uint32_t auiIndex)
 {
-    memcpy_s(out, sizeof(out->Entry), &table->Entries[index], sizeof(out->Entry));
-    out->pNode = table->links[index + 1];
+    memcpy_s(out, sizeof(out->Entry), &apNode->Entries[auiIndex], sizeof(out->Entry));
+    out->pNode = apNode->links[auiIndex + 1];
 }
 
 // @f4 0x1400b16d0  bscore/BSTScatterTable.h:1665
@@ -4051,13 +4051,13 @@ struct KeyedEntry
 
 struct KeyedEntryArray
 {
-    void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(bool release);
+    void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(bool abFreeMemory);
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-void KeyedEntryArray::BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(bool release)
+void KeyedEntryArray::BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
 {
     KeyedEntry* entries = static_cast<KeyedEntry*>(allocator.data);
     if (entries)
@@ -4065,7 +4065,7 @@ void KeyedEntryArray::BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(boo
         uint32_t size = base.size;
         for (uint32_t i = 0; i < size; ++i)
             entries[i].~KeyedEntry();
-        if (release)
+        if (abFreeMemory)
             allocator.Deallocate();
         base.size = 0;
     }
@@ -7129,7 +7129,7 @@ void BSTArray_RemoveFast_ExtraLinkedRefChildren(InlineArray* self, uint32_t aiIn
 
 // @f4 0x1400b5360  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_RefrInteraction {
-// addr: 0x140fdee10
+// addr: 0x1400b5360
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

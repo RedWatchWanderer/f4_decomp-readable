@@ -37,16 +37,16 @@ struct LockGuard {
 
 struct EventRegistry {
     bool BSLog_FlushBufferToFile(uint32_t id, bool enable);
-    bool BSLog_FlushBuffer(uint32_t id, bool enable);
+    bool BSLog_FlushBuffer(uint32_t auiBytes, bool abFlushFile);
 
     uint8_t unk00[0x18];
     BSSpinLock kBufferLock;
 };
 
 // Locked wrapper around the registration update.
-bool EventRegistry::BSLog_FlushBuffer(uint32_t id, bool enable) {
+bool EventRegistry::BSLog_FlushBuffer(uint32_t auiBytes, bool abFlushFile) {
     LockGuard guard(&kBufferLock);
-    return BSLog_FlushBufferToFile(id, enable);
+    return BSLog_FlushBufferToFile(auiBytes, abFlushFile);
 }
 
 // @f4 0x142ad3380  game/script/BGSGameScriptLogger.cpp:12

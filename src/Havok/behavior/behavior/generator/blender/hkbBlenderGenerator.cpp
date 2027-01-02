@@ -1231,14 +1231,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbBlenderGeneratorChild_operator_delete(GameObject* object, uint64_t index)
+void hkbBlenderGeneratorChild_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418ce2c0  Havok/behavior/behavior/character/hkbBoneWeightArray.h:23
@@ -1387,7 +1387,7 @@ hkbBoneWeightArray* hkbBoneWeightArray_scalar_deleting_dtor(hkbBoneWeightArray* 
 
 // @f4 0x1418ce4e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418ce4e0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1415,7 +1415,7 @@ void hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate(ValueBuffer* buffer
 
 // @f4 0x1418ce540  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbGenerator_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418ce540
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1443,7 +1443,7 @@ void hkArrayBase_hkbGenerator_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAl
 
 // @f4 0x1418ce5a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbGeneratorSyncInfo_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418ce5a0
 // src: reasoned name
 
 class hkMemoryAllocator {

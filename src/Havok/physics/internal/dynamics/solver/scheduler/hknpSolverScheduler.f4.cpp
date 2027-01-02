@@ -255,8 +255,6 @@ class hknpDeactivationState;
 class hknpMotionProperties;
 class hknpBodyId;
 
-class hknpSolverStepInfo;
-
 // src: Havok 2014.1.0 SDK, Common/Base/Algorithm/Sort/hkSort.h
 namespace hkAlgorithm
 {

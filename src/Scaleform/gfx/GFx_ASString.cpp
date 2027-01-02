@@ -598,26 +598,26 @@ struct Scaleform_HashSetBase { TableType* pTable; };   // the members used here
 
 __int64 strncmp_2(__int64, __int64, __int64, __int64);
 
-__int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* obj, ASStringKey* obj2, __int64 value)
+__int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* obj, ASStringKey* key, __int64 hashValue)
 {
     __int64 ptr3;
     __int64 tableTy;
     __int64 length;
     __int64 result;
     TableType* ptr = obj->pTable;
-    __int64 ptr2 = ((value + 1) << 4) + reinterpret_cast<__int64>(ptr);
-    __int64 value2 = value;
+    __int64 ptr2 = ((hashValue + 1) << 4) + reinterpret_cast<__int64>(ptr);
+    __int64 value2 = hashValue;
     if (*(__int64*)ptr2 != -2) {
         ptr3 = *(__int64*)(ptr2 + 8);
         if (((unsigned int)*(int*)(ptr3 + 0x1c) & static_cast<__int64>(ptr->SizeMask)) == value2) {
             for (;;) {
                 tableTy = *(__int64*)(ptr2 + 8);
                 ptr3 = (unsigned int)*(int*)(tableTy + 0x1c) & ptr->SizeMask;
-                if (ptr3 == value) {
-                    length = obj2->Length;
+                if (ptr3 == hashValue) {
+                    length = key->Length;
                     ptr3 = (unsigned int)*(int*)(tableTy + 0x20);
                     if (ptr3 == length) {
-                        ptr3 = strncmp_2(*(__int64*)tableTy, reinterpret_cast<__int64>(obj2->pStr), length, reinterpret_cast<__int64>(ptr));
+                        ptr3 = strncmp_2(*(__int64*)tableTy, reinterpret_cast<__int64>(key->pStr), length, reinterpret_cast<__int64>(ptr));
                         if ((unsigned int)ptr3 == 0) {
                             result = value2;
                             return result;
@@ -1687,9 +1687,9 @@ void ASString::Clear()
 // @f4 0x1421abe30  Scaleform/gfx/GFx_ASString.h:808
 extern layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(uint64_t, uint64_t, uint64_t, uint64_t);
 
-int64_t * Scaleform_GFx_ASStringManager_CreateConstString(uint64_t argument1,int64_t *argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5)
+int64_t * Scaleform_GFx_ASStringManager_CreateConstString(uint64_t argument1,int64_t *argument2,uint64_t pstr,uint64_t length, uint32_t stringFlags)
 {
-  layout::ASStringNode* createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode(argument1, argument3, argument4, (uint64_t)(argument5));
+  layout::ASStringNode* createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode(argument1, pstr, length, (uint64_t)(stringFlags));
   *argument2 = reinterpret_cast<int64_t>(createConstStringNode);
   ++createConstStringNode->RefCount;
   return argument2;
@@ -3191,9 +3191,9 @@ unsigned long GFx::ASConstString::GetNextChar(char const ** offset) const
 
 extern "C" unsigned __int64 Scaleform_String_BernsteinHashFunctionCIS(void const* data, unsigned __int64 length, unsigned __int64 init);
 
-unsigned __int64 Scaleform_GFx_ASConstString_HashFunction(char const* data, unsigned __int64 length)
+unsigned __int64 Scaleform_GFx_ASConstString_HashFunction(char const* pchar, unsigned __int64 length)
 {
-    return Scaleform_String_BernsteinHashFunctionCIS(data, length, 0x1505u) & 0xFFFFFFu;
+    return Scaleform_String_BernsteinHashFunctionCIS(pchar, length, 0x1505u) & 0xFFFFFFu;
 }
 
 // @f4 0x1421ac770  Scaleform/gfx/GFx_ASString.cpp:739

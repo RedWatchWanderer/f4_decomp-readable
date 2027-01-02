@@ -273,24 +273,24 @@ struct FormReference
     uint32_t kind;
     uint32_t id;
 
-    void BGSTopicSubtypeUnion_Load(TESFile* buffer);
+    void BGSTopicSubtypeUnion_Load(TESFile* apFile);
 };
 
 void TESFile_GetChunkData_uint(TESFile* buffer, void* destination, uint32_t size);
 void TESForm_AddCompileIndex(uint32_t* id, TESFile* buffer);
 uint32_t TESTopic_GetDialogueSubtypeFrom4CC(uint32_t id);
 
-void FormReference::BGSTopicSubtypeUnion_Load(TESFile* buffer)
+void FormReference::BGSTopicSubtypeUnion_Load(TESFile* apFile)
 {
     SerializedReference record = {};
-    TESFile_GetChunkData_uint(buffer, &record, sizeof(record));
+    TESFile_GetChunkData_uint(apFile, &record, sizeof(record));
     kind = record.kind;
     if (kind == 0)
     {
         id = record.id;
         if (id)
         {
-            TESForm_AddCompileIndex(&id, buffer);
+            TESForm_AddCompileIndex(&id, apFile);
         }
     }
     else

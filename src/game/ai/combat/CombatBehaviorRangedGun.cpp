@@ -86,10 +86,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorRangedGun_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorRangedGun_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -103,16 +103,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorRangedGun_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatBehaviorRangedGun_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatBehaviorRangedGun_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatBehaviorRangedGun_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -120,15 +120,15 @@ bool HolderStub::CombatBehaviorRangedGun_lambda_3763db3e_operator_call(layout::H
 // @f4 0x14088e340  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& CombatBehaviorRangedGun_lambda_3917b636_ctor(const Handle32& other);
+    Handle32& CombatBehaviorRangedGun_lambda_3917b636_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::CombatBehaviorRangedGun_lambda_3917b636_ctor(const Handle32& other)
+Handle32& Handle32::CombatBehaviorRangedGun_lambda_3917b636_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -3996,15 +3996,15 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover(layout:
     arg1->uiSize = (size + 0x20);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorGunReload((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = 0;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + value7) + 0x14) = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = NiPoint3_ZERO_z;
+    CombatBehaviorEventSink_ctor_CombatBehaviorGunReload((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = 0;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + buffer) + 0x10) = NiPoint3_ZERO;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + buffer) + 0x14) = NiPoint3_ZERO_y;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + buffer) + 0x18) = NiPoint3_ZERO_z;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover
@@ -7187,11 +7187,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload(CombatPtr* arObjectPtr, void* arEvent)
 {
     AutoSetCurrentCombatBehaviorThread setCurrentThread;
-    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, owner->pPointer);
-    CombatBehaviorGunReload_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, arObjectPtr->pPointer);
+    CombatBehaviorGunReload_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&setCurrentThread);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload
@@ -7628,14 +7628,14 @@ struct BehaviorContext
 
 struct SuppressiveFireChargeNode
 {
-	void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorGunSuppressiveFireCharge(BehaviorContext* a_context);
+	void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorGunSuppressiveFireCharge(BehaviorContext* apThread);
 };
 
-void SuppressiveFireChargeNode::CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorGunSuppressiveFireCharge(BehaviorContext* a_context)
+void SuppressiveFireChargeNode::CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorGunSuppressiveFireCharge(BehaviorContext* apThread)
 {
-	NodeObject* object = (NodeObject*)(a_context->Stack_pBuffer + a_context->uiStackPosition);
+	NodeObject* object = (NodeObject*)(apThread->Stack_pBuffer + apThread->uiStackPosition);
 	object->CombatBehaviorGunSuppressiveFireCharge_Exit();
-	a_context->Stack_uiSize -= sizeof(NodeObject);
+	apThread->Stack_uiSize -= sizeof(NodeObject);
 }
 
 // @f4 0x140897a00  game/ai/combat/CombatBehaviorContext.inl:35
@@ -8943,7 +8943,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFireC
 
 // @f4 0x140898ce0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextGun {
-// addr: 0x140886780
+// addr: 0x140898ce0
 // src: reasoned name
 
 extern "C" {
@@ -9569,11 +9569,11 @@ void CombatBehaviorContextGun_Update(void* argument);  // the call made with the
 
 // src: reasoned name (one instance of a template; the first parameter is unused). Installs the given state object
 // for this thread, calls 0x14088e990 with the argument and puts the previous state back.
-void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextGun(void* owner, CombatBehaviorThread* state, void* argument)
+void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextGun(void* owner, CombatBehaviorThread* apThread, void* apContext)
 {
     CombatBehaviorThread* saved = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorController_pCurrentThread = state;
-    CombatBehaviorContextGun_Update(argument);
+    CombatBehaviorController_pCurrentThread = apThread;
+    CombatBehaviorContextGun_Update(apContext);
     CombatBehaviorController_pCurrentThread = saved;
 }
 
@@ -9982,12 +9982,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGun()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGun
 
 // @f4 0x142bc53c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -7,10 +7,10 @@
 
 void BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSGetTimeStepModifier(void* apThis)
+void finishLoadedObjectBSGetTimeStepModifier(void* p)
 {
-	if (apThis)
-		BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df13c0  Havok/behavior/custom/classes/reflections/BSGetTimeStepModifierReflection.cpp:105

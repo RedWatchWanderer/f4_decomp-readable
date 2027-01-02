@@ -11,8 +11,8 @@
 
 // @f4 0x141b1f5f0  bscore/HeapBlocks.cpp:25
 // src: REASONED initializes selected object fields from the argument and defaults.
-void InitializeFieldsFromArgumentAt0And10And18And8(HeapBlock* fields, uint64_t value) {
-    fields->uiMemSize = value;
+void InitializeFieldsFromArgumentAt0And10And18And8(HeapBlock* fields, uint64_t aiSize) {
+    fields->uiMemSize = aiSize;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(fields) + 16) = 0;
     fields->pNextFree = nullptr;
     fields->pPrevious = nullptr;
@@ -27,9 +27,9 @@ public:
     uint64_t pNextFree;
 };
 
-void HeapBlock_InitAsFree(Slot* obj, uint64_t value)
+void HeapBlock_InitAsFree(Slot* obj, uint64_t aiSize)
 {
-    obj->uiMemSize = value | 0x4000000000000000ULL;
+    obj->uiMemSize = aiSize | 0x4000000000000000ULL;
     obj->FreeOrUsed = 0;
     obj->pNextFree = 0;
     obj->pPrevious = 0;
@@ -189,12 +189,12 @@ extern bool RebalanceAfterRemove_LeftRight(HeapBlockFreeHead **, HeapBlockFreeHe
 extern bool RebalanceAfterRemove_RightLeft(HeapBlockFreeHead **, HeapBlockFreeHead *&, HeapBlockFreeHead *&);
 
 // src: MemoryHeap teardown removes a free block from its list or tree.
-void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
-  if ((entry->flags & (3ull << 62)) != (3ull << 62)) {
-    entry->unlink();
+void HeapBlockFreeHead_TreeRemove(FreeListBlock *apRemoveBlock) {
+  if ((apRemoveBlock->flags & (3ull << 62)) != (3ull << 62)) {
+    apRemoveBlock->unlink();
     return;
   }
-  HeapBlockFreeHead *block = static_cast<HeapBlockFreeHead *>(entry);
+  HeapBlockFreeHead *block = static_cast<HeapBlockFreeHead *>(apRemoveBlock);
   HeapBlockFreeHead **pptreeRoot = block->ppRoot;
   if (block->pNextFree) {
     ReplaceTreeNode(pptreeRoot, block, static_cast<HeapBlockFreeHead *>(block->pNextFree));
@@ -286,7 +286,7 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
 class HeapBlockFreeHead {
 public:
     // Finds the smallest block whose key is at least `key`.  src: PC_PDB_2019 0x141b1f9f0
-    static HeapBlockFreeHead* TreeSearch(HeapBlockFreeHead* node, uint64_t key);
+    static HeapBlockFreeHead* TreeSearch(HeapBlockFreeHead* apTreeRoot, uint64_t auiMinimumSize);
 
     uint64_t uiMemSize;            // +0x00
     uint8_t m_pad008[0x20];
@@ -295,28 +295,28 @@ public:
 };
 
 // Best-fit lookup: the smallest key at or above `key`.
-HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* node, uint64_t key)
+HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* apTreeRoot, uint64_t auiMinimumSize)
 {
     HeapBlockFreeHead* found = 0;
     uint64_t best = (uint64_t)-1;
 
-    while (node)
+    while (apTreeRoot)
     {
-        if (best == key)
+        if (best == auiMinimumSize)
             break;
 
-        uint64_t k = node->uiMemSize & 0x1fffffffffffffffULL;
+        uint64_t k = apTreeRoot->uiMemSize & 0x1fffffffffffffffULL;
 
-        if (key <= k && k < best)
+        if (auiMinimumSize <= k && k < best)
         {
-            found = node;
+            found = apTreeRoot;
             best = k;
         }
 
-        if (key < k)
-            node = node->pLeftChild;
-        else if (key > k)
-            node = node->pRightChild;
+        if (auiMinimumSize < k)
+            apTreeRoot = apTreeRoot->pLeftChild;
+        else if (auiMinimumSize > k)
+            apTreeRoot = apTreeRoot->pRightChild;
     }
 
     return found;

@@ -1298,11 +1298,11 @@ struct BGSImpactData {
     uint64_t pDecalTextureSet;
     uint64_t pDecalTextureSet2;
     void* pSound1;
-    void SetSound1(BGSSoundDescriptorForm* value);
+    void SetSound1(BGSSoundDescriptorForm* apSound);
 };
 
-void BGSImpactData::SetSound1(BGSSoundDescriptorForm* value) {
-    pSound1 = value;
+void BGSImpactData::SetSound1(BGSSoundDescriptorForm* apSound) {
+    pSound1 = apSound;
 }
 
 // @f4 0x1404ac6f0  shared/tesforms/gameplay/BGSImpactData.h:232

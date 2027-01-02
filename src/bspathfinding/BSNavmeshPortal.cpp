@@ -158,19 +158,19 @@ struct Vtbl {
     void* unk30;
 };
 
-extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** obj)
+extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** arStream)
 {
-    Vtbl* v = *obj;
-    reinterpret_cast<void(*)(void*, uint16_t)>(v->unk30)(obj, self->iOwningTriangleIndex);
+    Vtbl* v = *arStream;
+    reinterpret_cast<void(*)(void*, uint16_t)>(v->unk30)(arStream, self->iOwningTriangleIndex);
     void* p = self->spDoor;
     if (p != nullptr) {
         int r = reinterpret_cast<BSPathingDoor*>(p)->GetType();
-        reinterpret_cast<void(*)(void*, int)>((*obj)->unk20)(obj, r);
+        reinterpret_cast<void(*)(void*, int)>((*arStream)->unk20)(arStream, r);
         void* p2 = self->spDoor;
-        reinterpret_cast<BSPathingDoor*>(p2)->Write(*reinterpret_cast<BSPathingStreamWrite*>(obj));
+        reinterpret_cast<BSPathingDoor*>(p2)->Write(*reinterpret_cast<BSPathingStreamWrite*>(arStream));
         return;
     }
-    reinterpret_cast<void(*)(void*, int)>((*obj)->unk20)(obj, 0);
+    reinterpret_cast<void(*)(void*, int)>((*arStream)->unk20)(arStream, 0);
 }
 
 // @f4 0x1425100e0  bspathfinding/BSNavmeshPortal.cpp:115

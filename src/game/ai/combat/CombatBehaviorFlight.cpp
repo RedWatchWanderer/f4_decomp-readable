@@ -90,10 +90,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorFlight_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorFlight_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -107,25 +107,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorFlight_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatBehaviorFlight_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatBehaviorFlight_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatBehaviorFlight_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14114e990  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorFlight_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorFlight_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -2962,7 +2962,7 @@ struct Arg1;
 
 struct CombatBehaviorStack
 {
-	Arg1 CombatBehaviorStack_Allocate_CombatBehaviorLand_float(Arg2* apArg2);
+	Arg1 CombatBehaviorStack_Allocate_CombatBehaviorLand_float(Arg2* arData1);
 	unsigned __int64 pBuffer;
 	char pad08[0x4];
 	unsigned int uiSize;
@@ -8357,16 +8357,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorGroundAttack>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorGroundAttack>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorGroundAttack))) CombatBehaviorGroundAttack;
-    thread->GetObject<CombatBehaviorGroundAttack>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorGroundAttack))) CombatBehaviorGroundAttack;
+    apThread->GetObject<CombatBehaviorGroundAttack>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGroundAttack_Enter
 
@@ -8705,9 +8705,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Exit(void* owner, C
 // @f4 0x141159fb0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 extern void CombatBehaviorStack_Deallocate_CombatBehaviorFlyingAttack(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_Exit(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_Exit(void*, void* apThread)
 {
-    CombatBehaviorStack_Deallocate_CombatBehaviorFlyingAttack(value);
+    CombatBehaviorStack_Deallocate_CombatBehaviorFlyingAttack(apThread);
 }
 
 // @f4 0x141159fc0  game/ai/combat/CombatBehaviorTreeNode.inl:25
@@ -8812,10 +8812,10 @@ struct CombatBehaviorThread {
 extern int32_t CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
 void CombatBehaviorHover_Exit(void* item) throw();
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit(void* unused, CombatBehaviorThread* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit(void* unused, CombatBehaviorThread* apThread)
 {
-    CombatBehaviorHover_Exit(stack->Stack_pBuffer + stack->uiStackPosition);
-    Element* e = (Element*)(stack->Stack_pBuffer + (stack->Stack_uiSize - 0x20));
+    CombatBehaviorHover_Exit(apThread->Stack_pBuffer + apThread->uiStackPosition);
+    Element* e = (Element*)(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x20));
     NiRefObject* second = e->second;
     if (second) {
         uint32_t remaining = _InterlockedDecrement((long*)&second->m_uiRefCount);
@@ -8829,7 +8829,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit(void* unused, Com
             first->DeleteThis();
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
-    stack->Stack_uiSize -= 0x20;
+    apThread->Stack_uiSize -= 0x20;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Exit
 
@@ -9072,8 +9072,8 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::CombatBehaviorTree
 
 // @f4 0x14115a250  bscore/BSTArray.inl:481
 // src: PDB 1.10.155 name BSTArray::GetAt; description (ours): returns the address of the indexed entry in the referenced array.
-const uint32_t* BSTArray_NiPoint3_BSScrapArrayAllocator_GetAt(const uint32_t* const* fields, uint32_t index) {
-    return fields[1] + static_cast<size_t>(index) * 3;
+const uint32_t* BSTArray_NiPoint3_BSScrapArrayAllocator_GetAt(const uint32_t* const* fields, uint32_t aiIndex) {
+    return fields[1] + static_cast<size_t>(aiIndex) * 3;
 }
 
 // @f4 0x14115a260  game/ai/combat/CombatBehaviorTreeNode.h:231
@@ -10007,16 +10007,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObjectBase {
 public:
-    void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer);
+    void LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // Loads the node: makes its behavior object on top of the thread's stack and lets it read its saved state.
 // src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorGroundAttack))) CombatBehaviorGroundAttack;
-    thread->GetObject<CombatBehaviorGroundAttack>()->LoadGame(buffer);
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorGroundAttack))) CombatBehaviorGroundAttack;
+    apThread->GetObject<CombatBehaviorGroundAttack>()->LoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_LoadGame
 
@@ -11050,9 +11050,9 @@ public:
 };
 
 // src: PDB 1.10.155
-void DiveBombPathController::Update(CombatPath* path)
+void DiveBombPathController::Update(CombatPath* apPath)
 {
-    uint32_t actorHandle = path->hActor;
+    uint32_t actorHandle = apPath->hActor;
     CombatHandlePtr_Actor spactor;
     spactor.spObject = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(actorHandle, spactor);
@@ -11068,7 +11068,7 @@ void DiveBombPathController::Update(CombatPath* path)
         float fdistanceSquared = CombatUtilities::CalculateDistanceSquared(actorObject, targetObject);
         if (fCombatDiveBombSlowDownDistance_uValue_str * fCombatDiveBombSlowDownDistance_uValue_str > fdistanceSquared)
             state = 1;
-        path->SetSpeed(state);
+        apPath->SetSpeed(state);
     }
     if (targetObject)
     {

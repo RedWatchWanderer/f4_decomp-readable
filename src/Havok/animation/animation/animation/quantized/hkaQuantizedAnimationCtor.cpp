@@ -522,19 +522,19 @@ void hkaQuantizedAnimationBuilder::appendData(const void* data, int size)
 // @f4 0x141faa030  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:753
 void hkaQuantizedAnimationBuilder_appendData_int(void*, void*, int);
 
-void hkaQuantizedAnimationBuilder_appendData_ushort(void* apArg1, void* apArg2)
+void hkaQuantizedAnimationBuilder_appendData_ushort(void* apArg1, void* value)
 {
-    hkaQuantizedAnimationBuilder_appendData_int(apArg1, apArg2, 2);
+    hkaQuantizedAnimationBuilder_appendData_int(apArg1, value, 2);
 }
 
 // @f4 0x141faa050  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:584
 void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(void*, int);
 void hkaQuantizedAnimationBuilder_appendData_int(void*, void*, int);
 
-void hkaQuantizedAnimationBuilder_appendData_uint(void* apArg1, void* apArg2)
+void hkaQuantizedAnimationBuilder_appendData_uint(void* apArg1, void* val)
 {
     hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(apArg1, 4);
-    hkaQuantizedAnimationBuilder_appendData_int(apArg1, apArg2, 4);
+    hkaQuantizedAnimationBuilder_appendData_int(apArg1, val, 4);
 }
 
 // @f4 0x141faa090  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:758
@@ -687,11 +687,11 @@ struct hkArray_hkaQuantizedAnimationBuilder_StaticRotation {
 void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* out, StaticRotation* entry);
 void hkaQuantizedAnimationBuilder_appendData_ushort(void* writer, void* field);
 
-void hkaQuantizedAnimationBuilder_appendValues_StaticRotation(hkaQuantizedAnimationBuilder* writer, hkArray_hkaQuantizedAnimationBuilder_StaticRotation* list)
+void hkaQuantizedAnimationBuilder_appendValues_StaticRotation(hkaQuantizedAnimationBuilder* writer, hkArray_hkaQuantizedAnimationBuilder_StaticRotation* data)
 {
-    for (int i = 0; i < list->m_size; ++i) {
+    for (int i = 0; i < data->m_size; ++i) {
         uint8_t buffer[8];
-        hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, &list->m_data[i]);
+        hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, &data->m_data[i]);
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer);
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer + 2);
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer + 4);
@@ -830,10 +830,10 @@ struct Writer;
 void hkaQuantizedAnimationBuilder_quantizeQuaternion(void*,SourceEntry*);
 void hkaQuantizedAnimationBuilder_appendData_ushort(void*,void*);
 
-void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, hkArray_hkaQuantizedAnimationBuilder_DynamicRotation* list, const hkQuaternionf* base)
+void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, hkArray_hkaQuantizedAnimationBuilder_DynamicRotation* data, const hkQuaternionf* base)
 {
-    for (int i = 0; i < list->m_size; ++i) {
-        uint16_t index = list->m_data[i].m_trackElement;
+    for (int i = 0; i < data->m_size; ++i) {
+        uint16_t index = data->m_data[i].m_trackElement;
         uint8_t buffer[8];
         hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, (SourceEntry*)(&base[index]));
         hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer);
@@ -877,9 +877,9 @@ hkUint16 hkaQuantizedAnimationBuilder::quantize16(float value, const Range& rang
 // @f4 0x141faa6a0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:902
 void hkaSignedQuaternion_packSignedQuaternion48(void*, void*);
 
-void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* apArg1, void* apArg2)
+void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* dst, void* src)
 {
-    hkaSignedQuaternion_packSignedQuaternion48(apArg2, apArg1);
+    hkaSignedQuaternion_packSignedQuaternion48(src, dst);
 }
 
 // @f4 0x141faa6b0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187

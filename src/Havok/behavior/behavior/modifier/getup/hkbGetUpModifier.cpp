@@ -104,17 +104,17 @@ void hkbGetUpModifier_activate(hkbGetUpModifier* object, const hkbContext& conte
 class hkbGetUpModifier
 {
 public:
-    virtual void update(const hkbContext& context, float deltaTime);
+    virtual void update(const hkbContext& context, float timestep);
 
     unsigned char m_reserved00[0x78];
     float         m_timeSinceBegin;     // +0x80
     float         m_timeStep;   // +0x84
 };
 
-void hkbGetUpModifier::update(const hkbContext& context, float deltaTime)
+void hkbGetUpModifier::update(const hkbContext& context, float timestep)
 {
-    m_timeSinceBegin += deltaTime;
-    m_timeStep += deltaTime;
+    m_timeSinceBegin += timestep;
+    m_timeStep += timestep;
 }
 
 // @f4 0x141ede4e0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:267
@@ -203,14 +203,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbGetUpModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbGetUpModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141edee10

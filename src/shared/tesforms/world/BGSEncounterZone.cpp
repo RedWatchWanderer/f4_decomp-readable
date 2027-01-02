@@ -30,10 +30,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSEncounterZone_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSEncounterZone_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -47,25 +47,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSEncounterZone_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSEncounterZone_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSEncounterZone_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSEncounterZone_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140372700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSEncounterZone_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSEncounterZone_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -808,16 +808,16 @@ public:
     ENCOUNTER_ZONE_GAME_DATA GameData;
 };
 
-void BGSEncounterZone::LoadGame(BGSLoadFormBuffer* buffer)
+void BGSEncounterZone::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESForm::LoadGame(buffer);
-    if (buffer->IsChangeBitSet(1))   // kEncounterZoneFlags
+    TESForm::LoadGame(apLoadGameBuffer);
+    if (apLoadGameBuffer->IsChangeBitSet(1))   // kEncounterZoneFlags
     {
         uint8_t zoneFlags = 0;
-        buffer->BGSLoadGameBuffer_LoadDataEndian(&zoneFlags, sizeof(zoneFlags), 1);
+        apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&zoneFlags, sizeof(zoneFlags), 1);
     }
-    if (buffer->iChangeFlags & kEncounterZoneGameData)
-        buffer->BGSLoadGameBuffer_LoadDataEndian(&GameData, sizeof(GameData), 1);
+    if (apLoadGameBuffer->iChangeFlags & kEncounterZoneGameData)
+        apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&GameData, sizeof(GameData), 1);
 }
 }   // namespace ns_BGSEncounterZone_LoadGame
 

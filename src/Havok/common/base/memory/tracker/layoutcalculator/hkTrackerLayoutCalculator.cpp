@@ -771,21 +771,21 @@ extern uint64_t hkMemoryTracker_findClassDefinition_hkSubString(uint64_t, uint64
 extern uint64_t hkMemoryTracker_findClassDefinition_char(uint64_t, uint64_t);
 extern uint64_t hkMemoryTracker_getInstance(void);
 
-uint8_t * hkTrackerLayoutCalculator_isDerived(uint64_t argument1,uint8_t *argument2,uint64_t argument3,uint64_t argument4)
+uint8_t * hkTrackerLayoutCalculator_isDerived(uint64_t argument1,uint8_t *argument2,uint64_t type,uint64_t baseClass)
 {
   int64_t value3;
   uint8_t buffer18 [16];
 
-  char *value1 = (char *)hkSubString_operator_eq(argument3, (uint64_t)(buffer18), argument4);
+  char *value1 = (char *)hkSubString_operator_eq(type, (uint64_t)(buffer18), baseClass);
   if (*value1 != '\0') {
     *argument2 = 1;
     return argument2;
   }
   uint64_t instance = hkMemoryTracker_getInstance();
-  for (value3 = hkMemoryTracker_findClassDefinition_hkSubString(instance, argument3);
+  for (value3 = hkMemoryTracker_findClassDefinition_hkSubString(instance, type);
       (value3 != 0 && (value3 = *(int64_t *)(value3 + 0x20), value3 != 0));
       value3 = hkMemoryTracker_findClassDefinition_char(instance, (uint64_t)(value3))) {
-    value1 = (char *)hkSubString_operator_eq_char(argument4, (uint64_t)(buffer18), (uint64_t)(value3));
+    value1 = (char *)hkSubString_operator_eq_char(baseClass, (uint64_t)(buffer18), (uint64_t)(value3));
     if (*value1 != '\0') {
       *argument2 = 1;
       return argument2;
@@ -1132,24 +1132,24 @@ void hkStringBuf_append(void* str, const char* text, int length);
 void hkStringBuf_appendPrintf(void* str, const char* format, int value);
 int hkString_strLen(const char* str);
 
-void concatMemberName(void* str, int value, void* source)
+void concatMemberName(void* name, int memberIndex, void* buf)
 {
-    int length = *reinterpret_cast<int*>(reinterpret_cast<char*>(source) + 8) - 1;
+    int length = *reinterpret_cast<int*>(reinterpret_cast<char*>(buf) + 8) - 1;
     if (length > 0)
-        hkStringBuf_append(source, ".", -1);
+        hkStringBuf_append(buf, ".", -1);
 
-    const char* text = static_cast<const char*>(str);
+    const char* text = static_cast<const char*>(name);
     if (text != 0)
     {
         int textLength = hkString_strLen(text);
         const char* end = text + textLength - 1;
         while (end >= text && *end != ':')
             --end;
-        hkStringBuf_append(source, end + 1, -1);
+        hkStringBuf_append(buf, end + 1, -1);
     }
     else
     {
-        hkStringBuf_appendPrintf(source, "_unknown%i", value);
+        hkStringBuf_appendPrintf(buf, "_unknown%i", memberIndex);
     }
 }
 
@@ -1651,14 +1651,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerArrayLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerArrayLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfa60  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerEnumLayoutHandler.h:23
@@ -1666,14 +1666,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerEnumLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerEnumLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfab0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerFlagsLayoutHandler.h:23
@@ -1681,14 +1681,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerFlagsLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerFlagsLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfb00  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.h:39
@@ -1696,14 +1696,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerJobQueueDynamicDataLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerJobQueueDynamicDataLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfb50  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.h:22
@@ -1711,14 +1711,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerJobQueueLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerJobQueueLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfba0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:107
@@ -1726,14 +1726,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerLayoutCalculator_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerLayoutCalculator_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfbf0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:90
@@ -1741,14 +1741,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfc40  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPadSpuLayoutHandler.h:18
@@ -1756,14 +1756,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerPadSpuLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerPadSpuLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfc90  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPointerMapLayoutHandler.h:18
@@ -1771,14 +1771,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerPointerMapLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerPointerMapLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfce0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerQueueLayoutHandler.h:18
@@ -1786,14 +1786,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerQueueLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerQueueLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfd30  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerRefPtrLayoutHandler.h:18
@@ -1801,14 +1801,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerRefPtrLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerRefPtrLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfd80  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerSetLayoutHandler.h:18
@@ -1816,14 +1816,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerSetLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerSetLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfdd0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringMapLayoutHandler.h:18
@@ -1831,14 +1831,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerStringMapLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerStringMapLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfe20  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringPtrLayoutHandler.h:18
@@ -1846,14 +1846,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerStringPtrLayoutHandler_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerStringPtrLayoutHandler_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abfe70  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:19
@@ -1861,14 +1861,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerTypeLayout_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerTypeLayout_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abff00
@@ -2312,7 +2312,7 @@ template void hkArrayBase<hkTrackerLayoutBlock const*>::_append(hkMemoryAllocato
 
 // @f4 0x141ac0560  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141ac0560
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -2340,7 +2340,7 @@ void hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate(ValueBuffer* 
 
 // @f4 0x141ac05c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141ac05c0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -2576,9 +2576,9 @@ struct Object2
 
 int hkMapBase_findKey_uint64(void*, void*, void*);
 
-void* hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* apArg3)
+void* hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* key)
 {
-    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->m_map_m_hashMod);
+    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->m_map_m_hashMod);
     return apArg2;
 }
 

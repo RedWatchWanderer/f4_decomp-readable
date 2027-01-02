@@ -49,23 +49,23 @@ void BSCoreMessage_DoWarning()
 }
 
 // @f4 0x141b15d80  bscore/BSCoreMessage.cpp:351
-void BSCoreMessage_Warning(const char* apFormat, ...)
+void BSCoreMessage_Warning(const char* apMessage, ...)
 {
 }
 
 // @f4 0x141b15da0  bscore/BSCoreMessage.cpp:371
 // BSCoreMessage_Warning_WARNING_TYPES: a variadic function that does nothing with its arguments.  src: reasoned name (placeholder kept)
-void BSCoreMessage_Warning_WARNING_TYPES(void* first, void* second, ...)
+void BSCoreMessage_Warning_WARNING_TYPES(void* aeContext, void* apMessage, ...)
 {
 }
 
 // @f4 0x141b15dc0  bscore/BSCoreMessage.cpp:391
-void BSCoreMessage_Assert(const char* apFormat, ...)
+void BSCoreMessage_Assert(const char* apMessage, ...)
 {
 }
 
 // @f4 0x141b15de0  bscore/BSCoreMessage.cpp:412
-void BSCoreMessage_Assert_uint(int a, int b, int c, ...)
+void BSCoreMessage_Assert_uint(int apFileName, int aiLineNumber, int apMessage, ...)
 {
 }
 
@@ -76,38 +76,38 @@ void BSCoreMessage_DoAssert(const char* apFileName, unsigned int aiLineNumber, c
 }
 
 // @f4 0x141b15e00  bscore/BSCoreMessage.cpp:433
-void BSCoreMessage_Error(const char* apFormat, ...)
+void BSCoreMessage_Error(const char* apMessage, ...)
 {
 }
 
 // @f4 0x141b15e20  bscore/BSCoreMessage.cpp:461
-void BSCoreMessage_MemWarning(const char* apFormat, ...)
+void BSCoreMessage_MemWarning(const char* apMessage, ...)
 {
 }
 
 // @f4 0x141b15e40  bscore/BSCoreMessage.cpp:480
-void BSCoreMessage_ProgramFlow(const char* apFormat, ...)
+void BSCoreMessage_ProgramFlow(const char* apMessage, ...)
 {
 }
 
 // @f4 0x141b15e60  bscore/BSCoreMessage.cpp:541
-void BSCoreMessage_InitializationFlow(const char* apFormat, ...)
+void BSCoreMessage_InitializationFlow(const char* apMessage, ...)
 {
 }
 
 // @f4 0x141b15e80  bscore/BSCoreMessage.cpp:564
-void BSCoreMessage_CrashTrace(const char* apFormat, ...)
+void BSCoreMessage_CrashTrace(const char* apMessage, ...)
 {
 }
 
 // @f4 0x141b15ea0  bscore/BSCoreMessage.cpp:587
-void BSCoreMessage_DebugString(const char* apFormat, ...)
+void BSCoreMessage_DebugString(const char* apMessage, ...)
 {
 }
 
 // @f4 0x141b15ec0  bscore/BSCoreMessage.cpp:517
 // Reasoned: a logging function compiled out (its arguments are ignored).
-void BSCoreMessage_Message(void* context, const char* format, ...)
+void BSCoreMessage_Message(void* aType, const char* apMessage, ...)
 {
 }
 
@@ -154,9 +154,9 @@ void BSCoreMessage_SetConvertNewlineMessages(uint8_t abSet)
 extern __declspec(thread) unsigned int BSCoreMessage_sCurrentWarningContext;
 
 // src: reasoned; stores the thread-local value. Name unknown.
-void BSCoreMessage_SetWarningContext(unsigned int value)
+void BSCoreMessage_SetWarningContext(unsigned int aeWarningContext)
 {
-    BSCoreMessage_sCurrentWarningContext = value;
+    BSCoreMessage_sCurrentWarningContext = aeWarningContext;
 }
 
 // @f4 0x141b15f70  bscore/BSCoreMessage.cpp:641
@@ -206,11 +206,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSCoreMessage_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BSCoreMessage_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<BSCoreMessage::Event>*,BSTEventSink<BSCoreMessage::Event>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -224,11 +224,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSCoreMessage_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSCoreMessage_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->pBuffer[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }

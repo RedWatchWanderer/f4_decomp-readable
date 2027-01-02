@@ -366,7 +366,7 @@ private:
     VU value;
 };
 
-// src: PDB 1.10.155 (class, the error type with its constructor, ThrowUninitializedError (the map's name for the call the PDB names ThrowTypeError)); the members are gaps
+// src: PDB 1.10.155 (class, the error type with its constructor, ThrowTypeError (the map's name for the call the PDB names ThrowTypeError)); the members are gaps
 class VM
 {
 public:
@@ -386,7 +386,7 @@ public:
         ASString Message;
     };
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 
 private:
     unsigned char unknown000[0x2d0];
@@ -508,7 +508,7 @@ void Transform::getRelativeMatrix3D(SPtr<Matrix3D>& result, fl_display::DisplayO
 {
     if (!relativeTo)
     {
-        return GetVM().ThrowUninitializedError(VM::Error(VM::eNullPointerError, GetVM()));
+        return GetVM().ThrowTypeError(VM::Error(VM::eNullPointerError, GetVM()));
     }
 
     if (!relativeTo->pDispObj.pObject)

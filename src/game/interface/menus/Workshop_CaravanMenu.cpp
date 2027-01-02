@@ -1068,10 +1068,10 @@ struct std_unique_ptr_operator_assign_ExamineMenu_Struct {
     void* _Myptr;
 };
 
-extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_operator_assign_Workshop_CaravanMenu(std_unique_ptr_operator_assign_ExamineMenu_Struct* self, void** other)
+extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_operator_assign_Workshop_CaravanMenu(std_unique_ptr_operator_assign_ExamineMenu_Struct* self, void** _Right)
 {
-    void* incoming = *other;
-    *other = nullptr;
+    void* incoming = *_Right;
+    *_Right = nullptr;
     void* current = self->_Myptr;
     if (incoming != current) {
         if (current != nullptr) {
@@ -1252,12 +1252,12 @@ struct ItemArray
 };
 
 // BSTArray_ForEach_lambda_48aeedab: walks the array until the predicate reports a failure.
-int BSTArray_ForEach_lambda_48aeedab(ItemArray* items, void* context)
+int BSTArray_ForEach_lambda_48aeedab(ItemArray* items, void* functor)
 {
     int32_t* it = items->begin();
     int32_t* end = items->end();
     int result = 1;
-    while (it != end && (result = Workshop_CaravanMenu_lambda_48aeedab_operator_call(context, it)) == 1)
+    while (it != end && (result = Workshop_CaravanMenu_lambda_48aeedab_operator_call(functor, it)) == 1)
         ++it;
     return result;
 }
@@ -1553,12 +1553,12 @@ extern "C" bool Workshop_IsWorkshopActi(TESObjectREFR* target);
 extern "C" ValueList_3710* Workshop_QAllWorkshopsArray();
 extern "C" int Workshop_CaravanMenu_lambda_b3fdab52_operator_call(CallArgs_3710* args, unsigned* value);
 
-void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, LambdaArg_3710 arFunc)
+void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* arData, LambdaArg_3710 arFunc)
 {
     unsigned state = BSUntypedPointerHandle_21_5_hNull;
     BSPointerHandleSmartPointer spscriptNPCRef;
     spscriptNPCRef.m_pObject = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->hScriptRef, &spscriptNPCRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&arData->hScriptRef, &spscriptNPCRef);
     TESObjectREFR* target = spscriptNPCRef.m_pObject;
 
     void* pNPCAssignedWS = nullptr;
@@ -1578,7 +1578,7 @@ void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, Lam
     }
 
     CallArgs_3710 lambda;
-    lambda.arData = manager;
+    lambda.arData = arData;
     lambda.pNPCAssignedWSLoc = &pNPCAssignedWSLoc;
     lambda.arhComparisonWorkshop = &state;
     lambda.arFunc = &arFunc.count;
@@ -1586,7 +1586,7 @@ void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, Lam
 
     if (Workshop_IsWorkshopActi(spscriptNPCRef.m_pObject))
     {
-        state = manager->hScriptRef;
+        state = arData->hScriptRef;
     }
 
     ValueListSpan_3710* list = (ValueListSpan_3710*)Workshop_QAllWorkshopsArray();

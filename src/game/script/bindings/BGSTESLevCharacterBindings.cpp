@@ -17,7 +17,7 @@
 #include "NewOverloads.h"
 
 // @f4 0x1413f2200  shared/formcomponents/TESLeveledList.h:263
-void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* _AiFormID) { *self = _AiFormID; return self; }
 
 // @f4 0x1413f2210  shared/formcomponents/TESLeveledList.h:263
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -159,9 +159,9 @@ struct Holder {
 };
 
 // Reports entry 46 as "LeveledActor".  src: STRING "LeveledActor"
-void GameScript_BindTESLevCharacterTypeToScript(Holder* holder)
+void GameScript_BindTESLevCharacterTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(46, "LeveledActor");
+    apVM->pPtr->RegisterObjectType(46, "LeveledActor");
 }
 
 // @f4 0x1413f24c0  game/script/bindings/BGSTESLevCharacterBindings.cpp:53
@@ -504,14 +504,14 @@ bool NativeFunction2::BSScript_NativeFunction2_HasStub_TESLevCharacter()
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESLevCharacter
 
 // @f4 0x1413f2a10  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESLevCharacter_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESLevCharacter_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESLevCharacter_IsValid()
 {
     return vtable != 0;
 }

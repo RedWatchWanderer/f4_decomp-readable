@@ -268,13 +268,13 @@ struct LockedUpdater {
     BSSpinLock TaskletsCompleteQueueLock;
     uint8_t TaskletsCompleteQueue_pBuffer[8];
 
-    void SendMessageTo(void* arg);
+    void SendMessageTo(void* aMsg);
 };
 
 // Acquires member spin-lock and updates subobject via BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add.
-void LockedUpdater::SendMessageTo(void* arg) {
+void LockedUpdater::SendMessageTo(void* aMsg) {
     AutoLock guard(&TaskletsCompleteQueueLock);
-    BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(TaskletsCompleteQueue_pBuffer, arg);
+    BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(TaskletsCompleteQueue_pBuffer, aMsg);
 }
 
 // @f4 0x1424ab070  bscore/BSTScatterTable.h:1666

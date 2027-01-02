@@ -833,20 +833,20 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-void __fastcall GameScript_CombatEventHandler_ForceReleaseObject(CombatEventHandler* self, void* arg) {
+void __fastcall GameScript_CombatEventHandler_ForceReleaseObject(CombatEventHandler* self, void* aObject) {
     {
         LockGuard guard(&self->HitLock);
-        void* a = arg;
+        void* a = aObject;
         BSTScatterTableBase_ConditionalRemoveImpl_lambda_0435c71e(self->sub_38, &a);
     }
     {
         LockGuard guard(&self->MagicEffectApplyLock);
-        void* a = arg;
+        void* a = aObject;
         BSTScatterTableBase_ConditionalRemoveImpl_lambda_f8aa3e0c(self->sub_70, &a);
     }
     {
         LockGuard guard(&self->RadiationDamageLock);
-        void* a = arg;
+        void* a = aObject;
         BSTScatterTableBase_ConditionalRemoveImpl_lambda_889af603(&self->sub_a8, &a);
     }
 }

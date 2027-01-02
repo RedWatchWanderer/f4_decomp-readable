@@ -434,7 +434,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkProcessFactory_ProcessIdPair_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkProcessFactory_ProcessIdPair_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -442,7 +442,7 @@ HashSlot* hkArrayBase_hkProcessFactory_ProcessIdPair_reserve(HashTable* table, H
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x18);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 0x18);
     }
     else
     {

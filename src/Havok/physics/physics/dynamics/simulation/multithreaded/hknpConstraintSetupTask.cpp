@@ -221,9 +221,9 @@ void hknpPrepareConstraintsTask::process()
 // @f4 0x1418fd680  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.cpp:29
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void hknpPrepareConstraintsTask_getName(void* apArg1, void* apArg2)
+void hknpPrepareConstraintsTask_getName(void* apArg1, void* nameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Prepare Constraints");
+    hkStringBuf_operator_assign_char(nameOut, "Prepare Constraints");
 }
 
 // @f4 0x1418fd6a0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.cpp:66
@@ -502,14 +502,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpBuildConstraintJacobiansTask_operator_delete(GameObject* object, uint64_t index)
+void hknpBuildConstraintJacobiansTask_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418fdae0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.h:29
@@ -517,14 +517,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpPrepareConstraintsTask_operator_delete(GameObject* object, uint64_t index)
+void hknpPrepareConstraintsTask_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418fdb50

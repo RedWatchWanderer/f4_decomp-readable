@@ -244,8 +244,8 @@ struct BGSChangeFlags {
     }
 };
 
-bool BGSChangeFlags_ReduceToForcedChanges(BGSChangeFlags* flagsPtr, TESForm* form) {
-    int32_t eformType = form->cFormType;
+bool BGSChangeFlags_ReduceToForcedChanges(BGSChangeFlags* flagsPtr, TESForm* apForm) {
+    int32_t eformType = apForm->cFormType;
     uint32_t newFlags = 0;
     bool bcreated = false;
     switch (eformType) {
@@ -259,10 +259,10 @@ bool BGSChangeFlags_ReduceToForcedChanges(BGSChangeFlags* flagsPtr, TESForm* for
     case 0x47:
     case 0x48:
     case 0x49:
-        if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(form->iFormID)) {
+        if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(apForm->iFormID)) {
             bcreated = true;
         }
-        if (ForwardObjectToGlobalManager(form)) {
+        if (ForwardObjectToGlobalManager(apForm)) {
             if (flagsPtr->HasBit(28)) {
                 newFlags |= 0x10000000u;
             }
@@ -324,9 +324,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSChangeFlags_lambda_bc4bdd05_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* handle)
+bool BGSChangeFlags_lambda_bc4bdd05_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);

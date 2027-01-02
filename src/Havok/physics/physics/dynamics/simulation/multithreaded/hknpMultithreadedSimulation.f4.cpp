@@ -270,7 +270,7 @@ class hknpPrepare2ndRoundNarrowPhaseTask : public hkTask
 public:
     hknpPrepare2ndRoundNarrowPhaseTask(hknpSimulationContext& simulationContext, hkBlockStream<hknpBodyIdPair>& newPairs,
         hknpConstraintAtomSolverSetup::ConstraintStates* states, hknpConstraintAtomSolverSetup::ConstraintGroups* groups);
-    void setOutputTasks(hknpNarrowPhaseTask* narrowPhaseTask, hknpNarrowPhaseTask* secondRoundNarrowPhaseTask);
+    void setOutputTasks(hknpNarrowPhaseTask* secondRoundNarrowPhaseTask, hknpNarrowPhaseTask* secondRoundNarrowPhasePpuOnlyTask);
     virtual void process();
 
     hkUint8 m_data[0x60 - 0x10];

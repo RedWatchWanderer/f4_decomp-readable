@@ -611,11 +611,11 @@ uint32_t PathingRequestFly_GetClassType();
 bool PathBuilderFlight_BuildFlightPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler, const CountedRef& aspRequest, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool bret;
-    if (request.object != 0 && request.object->GetType() == PathingRequestFly_GetClassType()) {
-        BSPathingRequest* object = request.object;
+    if (aspRequest.object != 0 && aspRequest.object->GetType() == PathingRequestFly_GetClassType()) {
+        BSPathingRequest* object = aspRequest.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
@@ -675,11 +675,11 @@ uint32_t PathingRequestFlyAction_GetClassType();
 bool PathBuilderFlight_BuildFlightActionPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* handler, const CountedRef& aspRequest, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool bret;
-    if (request.object != 0 && request.object->GetType() == PathingRequestFlyAction_GetClassType()) {
-        BSPathingRequest* object = request.object;
+    if (aspRequest.object != 0 && aspRequest.object->GetType() == PathingRequestFlyAction_GetClassType()) {
+        BSPathingRequest* object = aspRequest.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
@@ -739,11 +739,11 @@ uint32_t PathingRequestFlyHover_GetClassType();
 bool PathBuilderFlight_BuildFlightHoverPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* handler, const CountedRef& aspRequest, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool bret;
-    if (request.object != 0 && request.object->GetType() == PathingRequestFlyHover_GetClassType()) {
-        BSPathingRequest* object = request.object;
+    if (aspRequest.object != 0 && aspRequest.object->GetType() == PathingRequestFlyHover_GetClassType()) {
+        BSPathingRequest* object = aspRequest.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
@@ -803,11 +803,11 @@ uint32_t PathingRequestFlyLand_GetClassType();
 bool PathBuilderFlight_BuildFlightLandPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* handler, const CountedRef& aspRequest, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool bret;
-    if (request.object != 0 && request.object->GetType() == PathingRequestFlyLand_GetClassType()) {
-        BSPathingRequest* object = request.object;
+    if (aspRequest.object != 0 && aspRequest.object->GetType() == PathingRequestFlyLand_GetClassType()) {
+        BSPathingRequest* object = aspRequest.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
@@ -867,11 +867,11 @@ uint32_t PathingRequestFlyOrbit_GetClassType();
 bool PathBuilderFlight_BuildFlightOrbitPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* handler, const CountedRef& aspRequest, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool bret;
-    if (request.object != 0 && request.object->GetType() == PathingRequestFlyOrbit_GetClassType()) {
-        BSPathingRequest* object = request.object;
+    if (aspRequest.object != 0 && aspRequest.object->GetType() == PathingRequestFlyOrbit_GetClassType()) {
+        BSPathingRequest* object = aspRequest.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
@@ -931,11 +931,11 @@ uint32_t PathingRequestFlyTakeOff_GetClassType();
 bool PathBuilderFlight_BuildFlightTakeOffPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* handler, const CountedRef& aspRequest, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool bret;
-    if (request.object != 0 && request.object->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
-        BSPathingRequest* object = request.object;
+    if (aspRequest.object != 0 && aspRequest.object->GetType() == PathingRequestFlyTakeOff_GetClassType()) {
+        BSPathingRequest* object = aspRequest.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));

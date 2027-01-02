@@ -9,7 +9,7 @@
 
 class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame {
 public:
-    virtual void getReferenceFrame(float time, hkQsTransformf& frame) const;
+    virtual void getReferenceFrame(float timeR, hkQsTransformf& motionOut) const;
     virtual void getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransformf& delta,
                                         float cropStart, float cropEnd) const;
     virtual float getDuration() const;
@@ -32,9 +32,9 @@ static hkSimdFloat32 SampleReciprocal(hkSimdFloat32 value)
 }
 
 // src: PDB 1.10.155
-void hkaDefaultAnimatedReferenceFrame::getReferenceFrame(float time, hkQsTransformf& frame) const
+void hkaDefaultAnimatedReferenceFrame::getReferenceFrame(float timeR, hkQsTransformf& motionOut) const
 {
-    const hkSimdFloat32 timestamp = hkSimdFloat32::fromFloat(time);
+    const hkSimdFloat32 timestamp = hkSimdFloat32::fromFloat(timeR);
     const int count = m_referenceFrameSamples.getSize();
     const hkSimdFloat32 duration = hkSimdFloat32::fromFloat(m_duration);
     const hkSimdFloat32 interval = SampleReciprocal(hkSimdFloat32::fromInt32(count - 1)) * duration;
@@ -55,9 +55,9 @@ void hkaDefaultAnimatedReferenceFrame::getReferenceFrame(float time, hkQsTransfo
         }
         sample.setInterpolate(m_referenceFrameSamples[index], m_referenceFrameSamples[index + 1], fraction);
     }
-    frame.setTranslation(sample);
-    frame.m_rotation.setAxisAngle(m_up, sample.getComponent<3>());
-    frame.setScale(g_vectorfConstants_3_m128_f32_0);
+    motionOut.setTranslation(sample);
+    motionOut.m_rotation.setAxisAngle(m_up, sample.getComponent<3>());
+    motionOut.setScale(g_vectorfConstants_3_m128_f32_0);
 }
 
 // @f4 0x141f9f2b0  Havok/animation/animation/motion/default/hkaDefaultAnimatedReferenceFrame.cpp:30

@@ -59,10 +59,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureTree_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureTree_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -76,25 +76,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureTree_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureTree_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureTree_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureTree_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140705760  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureTree_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureTree_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -708,15 +708,15 @@ struct BGSProcedureTreeProcedure_Process_Item
 // Reasoned: a visitor: passes its value (0x10) and the item to the item's handler.
 struct BGSProcedureTreeProcedure_Process_Visitor
 {
-    void BGSProcedureTreeProcedure_Process(BGSProcedureTreeProcedure_Process_Item* const* item);
+    void BGSProcedureTreeProcedure_Process(BGSProcedureTreeProcedure_Process_Item* const* arContext);
 
     uint8_t unk00[0x10];
     void*   value; // 0x10
 };
 
-void BGSProcedureTreeProcedure_Process_Visitor::BGSProcedureTreeProcedure_Process(BGSProcedureTreeProcedure_Process_Item* const* item)
+void BGSProcedureTreeProcedure_Process_Visitor::BGSProcedureTreeProcedure_Process(BGSProcedureTreeProcedure_Process_Item* const* arContext)
 {
-    (*item)->rVisitor->Visit(value, (void*)item);
+    (*arContext)->rVisitor->Visit(value, (void*)arContext);
 }
 
 // @f4 0x140705cd0  shared/ai/BGSProcedureTree.cpp:256
@@ -1687,22 +1687,22 @@ struct BehaviorGroup : BehaviorNode
     size_t capacity;
     uint32_t ChildrenA_iSize;
 
-    void BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visitor);
+    void BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* arVisitor);
 };
 
-void BehaviorGroup::BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* visitor)
+void BehaviorGroup::BGSProcedureTreeBranch_ReceiveVisitor(BehaviorVisitor* arVisitor)
 {
-    visitor->dispatch->VisitTreeNode(visitor, this);
+    arVisitor->dispatch->VisitTreeNode(arVisitor, this);
     const uint32_t ichildrenCount = ChildrenA_iSize;
     for (uint32_t i = 0; i < ichildrenCount; ++i)
     {
-        if (visitor->dispatch->shouldStop(visitor))
+        if (arVisitor->dispatch->shouldStop(arVisitor))
             break;
 
         BehaviorNode* child = ChildrenA_pBuffer[i];
-        child->dispatch->visit(child, visitor);
+        child->dispatch->visit(child, arVisitor);
     }
-    visitor->dispatch->EndVisitTreeNode(visitor, this);
+    arVisitor->dispatch->EndVisitTreeNode(arVisitor, this);
 }
 
 // @f4 0x140706600  shared/ai/BGSProcedureTree.cpp:635
@@ -3795,7 +3795,7 @@ extern "C" void BGSProcedureTreeRandomExecState_InitLoadGame(BGSProcedureTreeRan
 }   // namespace ns_BGSProcedureTreeRandomExecState_InitLoadGame
 
 // @f4 0x140707ee0  game/ai/AIProcess.h:1380
-void* BGSProcedureTree_lambda_0cd2f973_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSProcedureTree_lambda_0cd2f973_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140707ef0  game/ai/AIProcess.h:1380
 namespace ns_BGSProcedureTree_lambda_0cd2f973_operator_call {
@@ -4130,20 +4130,20 @@ void TaskQueueInterface_QueueAddFollower(TaskQueueInterface* queue, uint32_t* fi
 bool Actor_IsFollowing_2(Actor* actor, Actor* other);
 void AIProcess_SetFollowTarget(AIProcess* ai, uint32_t* value);
 
-void ApplyFlagOverrides(BGSProcessContext* holder, IProcedureTreeItem* package)
+void ApplyFlagOverrides(BGSProcessContext* arContext, IProcedureTreeItem* apProcedureItem)
 {
-    BGSProcessParams* inner = holder->rParams;
+    BGSProcessParams* inner = arContext->rParams;
     ActorPackage* rpack = inner->rActorPackage;
     Actor* ractor = inner->rProcessingActor;
     AIProcess* pproc = ractor->pCurrentProcess;
 
-    ActorPackage_ApplyFlagOverrides(rpack, package->GetFlagOverrides());
+    ActorPackage_ApplyFlagOverrides(rpack, apProcedureItem->GetFlagOverrides());
 
     if (pproc)
     {
         if (TESPackage_QInterruptOverrideType(rpack->pPackage) == PIO_COMBAT)
         {
-            if (package->CanHaveFlagOverrides() && !package->GetCombatProcedure())
+            if (apProcedureItem->CanHaveFlagOverrides() && !apProcedureItem->GetCombatProcedure())
                 rpack->iModifiedPackageFlag |= 0x100000;
         }
 
@@ -4151,7 +4151,7 @@ void ApplyFlagOverrides(BGSProcessContext* holder, IProcedureTreeItem* package)
 
         if (!Actor_IsInActiveCombat(ractor))
         {
-            if (((uint8_t)(rpack->iModifiedPackageFlag >> 13) & 1) && package->GetAllowPreferredSpeed())
+            if (((uint8_t)(rpack->iModifiedPackageFlag >> 13) & 1) && apProcedureItem->GetAllowPreferredSpeed())
                 AIProcess_SetActorsAnimation(pproc, ractor, 0x41, true);
             if (((uint8_t)(rpack->iModifiedPackageFlag >> 21) & 1) && (ractor->unk134 & 0xe) == 6)
                 ractor->DrawWeaponMagicHands(0);
@@ -4172,7 +4172,7 @@ void ApplyFlagOverrides(BGSProcessContext* holder, IProcedureTreeItem* package)
             uint32_t value = hPlayer.unk00;
             AIProcess_SetFollowTarget(pproc, &value);
         }
-        else if (package->GetFlagOverrides() && (package->GetFlagOverrides()->flags & 0x10))
+        else if (apProcedureItem->GetFlagOverrides() && (apProcedureItem->GetFlagOverrides()->flags & 0x10))
         {
             if (Actor_IsFollowing_2(ractor, followed))
             {
@@ -4463,12 +4463,12 @@ void AllocateSufficient_IProcedureTreeItem_BSTArrayHeapAllocator(PointerArray* a
 
 // @f4 0x140708820  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 4 + 0] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 4 + 0] == *arValue) {
             result = i;
         }
     }
@@ -4581,7 +4581,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -4608,7 +4608,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x1407088f0
 template <>
-unsigned int FindFirstGreaterEqualSorted<BGSProcedureTreeSimultaneousExecState::ChildInfo, ArrayQuickSortFunctor<BGSProcedureTreeSimultaneousExecState::ChildInfo>, BSTArrayHeapAllocator, BGSProcedureTreeSimultaneousExecState::ChildInfo>(const BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>& arArray, const BGSProcedureTreeSimultaneousExecState::ChildInfo& arKey, const ArrayQuickSortFunctor<BGSProcedureTreeSimultaneousExecState::ChildInfo>& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted<BGSProcedureTreeSimultaneousExecState::ChildInfo, ArrayQuickSortFunctor<BGSProcedureTreeSimultaneousExecState::ChildInfo>, BSTArrayHeapAllocator, BGSProcedureTreeSimultaneousExecState::ChildInfo>(const BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>& arArray, const BGSProcedureTreeSimultaneousExecState::ChildInfo& arValue, const ArrayQuickSortFunctor<BGSProcedureTreeSimultaneousExecState::ChildInfo>& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iFound = -1;
@@ -4619,7 +4619,7 @@ unsigned int FindFirstGreaterEqualSorted<BGSProcedureTreeSimultaneousExecState::
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, iFound, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, iFound, arbFoundExact);
         if (iFound != -1)
             uiResult = iFound;
         else
@@ -4927,14 +4927,14 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureTree_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const BSFixedString* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureTree_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const BSFixedString* aKey)
 {
     ScatterEntry24* presult = NULL;
-    if (entries) {
-        ScatterEntry24* pentry = SlotFor(table, entries, hash);
+    if (apTable) {
+        ScatterEntry24* pentry = SlotFor(table, apTable, aHashValue);
         if (pentry && pentry->pNext) {
             do {
-                if (pentry->Key == reinterpret_cast<uint64_t>(key->pData)) {
+                if (pentry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
                     presult = pentry;
                     break;
                 }
@@ -5131,7 +5131,7 @@ void* BGSProcessParams_QVisitor(BGSProcessParams* self) {
 }
 
 // @f4 0x1407091c0  bscore/BSTArray.inl:1040
-void BSTArray_Remove_BGSProcedureTreeSimultaneousExecState(void* storage, uint32_t first, uint32_t count)
+void BSTArray_Remove_BGSProcedureTreeSimultaneousExecState(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5139,13 +5139,13 @@ void BSTArray_Remove_BGSProcedureTreeSimultaneousExecState(void* storage, uint32
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 16);
+        array->elements.size -= aiHowMany;
     }
 }
 

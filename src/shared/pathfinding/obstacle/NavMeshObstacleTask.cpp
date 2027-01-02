@@ -37,10 +37,10 @@ struct ObstacleTaskCapture {
     const void* newEntry;          // captured resource-entry pointer
 };
 
-ObstacleTaskCapture* NavMeshObstacleTask_lambda_3763db3e_ctor(ObstacleTaskCapture* self, const void* sourceHandleList, const void* newEntry)
+ObstacleTaskCapture* NavMeshObstacleTask_lambda_3763db3e_ctor(ObstacleTaskCapture* self, const void* _ArHandle, const void* _Pres)
 {
-    self->sourceHandleList = sourceHandleList;
-    self->newEntry = newEntry;
+    self->sourceHandleList = _ArHandle;
+    self->newEntry = _Pres;
     return self;
 }
 
@@ -54,16 +54,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool NavMeshObstacleTask_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool NavMeshObstacleTask_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::NavMeshObstacleTask_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::NavMeshObstacleTask_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -290,14 +290,14 @@ struct ObstacleTaskData {
     RefCountedObject* spSrcMesh;
 };
 
-bool ObstacleTaskData_GetSrcNavMesh(ObstacleTaskData* source, RefCountedObject** target)
+bool ObstacleTaskData_GetSrcNavMesh(ObstacleTaskData* source, RefCountedObject** aRetNavMeshPtr)
 {
     RefCountedObject* incoming = source->spSrcMesh;
     if (incoming != 0) {
-        RefCountedObject* previous = *target;
+        RefCountedObject* previous = *aRetNavMeshPtr;
         if (incoming != previous) {
             _InterlockedIncrement(&incoming->uiRefCount);
-            *target = incoming;
+            *aRetNavMeshPtr = incoming;
             if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
                 delete previous;
         }
@@ -324,16 +324,16 @@ struct Holder
     RefObject* spNewNavMesh;
 };
 
-bool ObstacleTaskData_GetNewNavMesh(Holder* object, Slot* slot)
+bool ObstacleTaskData_GetNewNavMesh(Holder* object, Slot* aRetNavMeshPtr)
 {
     RefObject* next = object->spNewNavMesh;
     if (next != NULL)
     {
-        RefObject* previous = slot->pPtr;
+        RefObject* previous = aRetNavMeshPtr->pPtr;
         if (next != previous)
         {
             _InterlockedIncrement(&next->uiRefCount);
-            slot->pPtr = next;
+            aRetNavMeshPtr->pPtr = next;
             if (previous != NULL)
             {
                 if (_InterlockedDecrement(&previous->uiRefCount) == 0)
@@ -1260,12 +1260,12 @@ void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleTask()
 }
 
 // @f4 0x142bbdeb0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

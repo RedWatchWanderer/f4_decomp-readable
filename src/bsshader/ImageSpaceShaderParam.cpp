@@ -155,23 +155,23 @@ struct ImageSpaceShaderParam_SetVertexConstant_Object
     float* pfVertexConstantGroup;
 };
 
-void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam_SetVertexConstant_Object* object, int index, float first, float second, float third, float fourth)
+void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam_SetVertexConstant_Object* object, int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3)
 {
-    float* slot = &object->pfVertexConstantGroup[index * 4];
-    slot[0] = first;
-    slot[1] = second;
-    slot[2] = third;
-    slot[3] = fourth;
+    float* slot = &object->pfVertexConstantGroup[aiIndex * 4];
+    slot[0] = afVal0;
+    slot[1] = afVal1;
+    slot[2] = afVal2;
+    slot[3] = afVal3;
 }
 
 // @f4 0x14282c420  bsshader/ImageSpaceShaderParam.cpp:76
 struct Record { uint32_t tag; float x; float y; float z; };
 struct Container { char header[0x40]; uint32_t* pfPixelConstantGroup; };
-void ImageSpaceShaderParam_SetPixelConstant(Container* container, int index, const Record* source)
+void ImageSpaceShaderParam_SetPixelConstant(Container* container, int aiIndex, const Record* apfVal)
 {
  uint32_t* base = container->pfPixelConstantGroup;
- float fx=source->x; float fy=source->y; float fz=source->z; uint32_t tag=source->tag; index=index*4;
- Record* dst=(Record*)&base[index];
+ float fx=apfVal->x; float fy=apfVal->y; float fz=apfVal->z; uint32_t tag=apfVal->tag; aiIndex=aiIndex*4;
+ Record* dst=(Record*)&base[aiIndex];
  dst->tag=tag; dst->x=fx; dst->y=fy; dst->z=fz;
 }
 
@@ -182,14 +182,14 @@ struct ImageSpaceShaderParam_SetPixelConstant_2_Object
     float* pfPixelConstantGroup;
 };
 
-void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam_SetPixelConstant_2_Object* object, int index, float first, float second, float third, float fourth)
+void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam_SetPixelConstant_2_Object* object, int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3)
 {
-    int64_t offset = index * 4;
+    int64_t offset = aiIndex * 4;
     float* values = object->pfPixelConstantGroup;
-    values[offset] = first;
-    values[offset + 1] = second;
-    values[offset + 2] = third;
-    values[offset + 3] = fourth;
+    values[offset] = afVal0;
+    values[offset + 1] = afVal1;
+    values[offset + 2] = afVal2;
+    values[offset + 3] = afVal3;
 }
 
 // @f4 0x14282c4a0  bsshader/ImageSpaceShaderParam.cpp:111
@@ -608,12 +608,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiTexture_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_NiTexture_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {

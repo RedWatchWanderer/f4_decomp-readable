@@ -544,15 +544,15 @@ bool BGSHeadPart::IsPlayable() const
 // Reasoned: sets or clears flag 1 of the byte at 0x70.
 struct BGSHeadPart_SetPlayable_Object
 {
-    void BGSHeadPart_SetPlayable(bool on);
+    void BGSHeadPart_SetPlayable(bool abVal);
 
     uint8_t unk00[0x70];
     uint8_t cFlags; // 0x70
 };
 
-void BGSHeadPart_SetPlayable_Object::BGSHeadPart_SetPlayable(bool on)
+void BGSHeadPart_SetPlayable_Object::BGSHeadPart_SetPlayable(bool abVal)
 {
-    if (on)
+    if (abVal)
         cFlags |= 1;
     else
         cFlags &= ~1;
@@ -648,9 +648,9 @@ void BGSHeadPart::CopyExtraPartsTo(BSTArray<BGSHeadPart*,BSTArrayHeapAllocator>&
 
 // @f4 0x140566cd0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSHeadPart_lambda_a6354578_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSHeadPart_lambda_a6354578_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -660,10 +660,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSHeadPart_lambda_a6354578_operator_call(const uint32_t& key, void* const& item)
+bool BGSHeadPart_lambda_a6354578_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -686,9 +686,9 @@ bool BGSHeadPart_lambda_c28c0bbe_operator_call(uint32_t* key, layout::BSResource
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSHeadPart_lambda_db72b0e8_operator_call(void*, void* entry)
+bool BGSHeadPart_lambda_db72b0e8_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1139,9 +1139,9 @@ void* ConcreteFormFactory_BGSHeadPart_15_GetFormName(ConcreteFormFactory_BGSHead
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_GetFormName
 
 // @f4 0x140567630  bscore/BSTArray.inl:865
-int64_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }

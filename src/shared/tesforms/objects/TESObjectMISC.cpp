@@ -927,17 +927,17 @@ struct Owner {
     char unknown000[0xc8];
     Member member;
 
-    void TESObjectMISC_LoadGame(BGSLoadFormBuffer* arg);
+    void TESObjectMISC_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 void TESForm_LoadGame(Owner* owner, BGSLoadFormBuffer* arg);
 void TESValueForm_LoadGame(Member* member, BGSLoadFormBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::TESObjectMISC_LoadGame(BGSLoadFormBuffer* arg)
+void Owner::TESObjectMISC_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESForm_LoadGame(this, arg);
-    TESValueForm_LoadGame(&member, arg);
+    TESForm_LoadGame(this, apLoadGameBuffer);
+    TESValueForm_LoadGame(&member, apLoadGameBuffer);
 }
 
 // @f4 0x140344dd0  shared/tesforms/objects/TESObjectMISC.cpp:217
@@ -1263,7 +1263,7 @@ extern "C" void* GetComponentsMISC(TESForm* apForm, uint32_t auiType)
 }   // namespace ns_GetComponentsMISC
 
 // @f4 0x140344fe0  shared/tesforms/objects/TESObjectMISC.cpp:269
-void* TESObjectMISC_lambda_caf8147c_ctor(void** self, void* value) { *self = value; return self; }
+void* TESObjectMISC_lambda_caf8147c_ctor(void** self, void* _Ivalue) { *self = _Ivalue; return self; }
 
 // @f4 0x140344ff0  shared/tesforms/objects/TESObjectMISC.cpp:264
 uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t self, uint64_t apForm, uint64_t auiCount)
@@ -1283,9 +1283,9 @@ uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t self, uint64_t apF
 
 // @f4 0x140345020  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESObjectMISC_lambda_baf34b6d_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESObjectMISC_lambda_baf34b6d_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1373,9 +1373,9 @@ bool TESObjectMISC_lambda_7d4c0776_helper_func_cdecl(ManagedObject* const& aHand
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESObjectMISC_lambda_d29d5df3_operator_call(void*, void* entry)
+bool TESObjectMISC_lambda_d29d5df3_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

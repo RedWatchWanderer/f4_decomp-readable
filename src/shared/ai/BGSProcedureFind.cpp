@@ -58,10 +58,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureFind_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureFind_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -75,25 +75,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureFind_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureFind_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureFind_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureFind_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406d1ab0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureFind_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureFind_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -746,7 +746,7 @@ void Owner::BGSProcedureFindExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGame
 }
 
 // @f4 0x1406d2af0  game/ai/AIProcess.h:1380
-void* BGSProcedureFind_lambda_7b1fdf4f_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSProcedureFind_lambda_7b1fdf4f_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x1406d2b00  game/ai/AIProcess.h:1380
 namespace ns_BGSProcedureFind_lambda_7b1fdf4f_operator_call {
@@ -1218,16 +1218,16 @@ struct Collection {
     char items[0x20];             // 58
     ReadWriteLock RWLock;  // 78
 
-    void BGSInventoryList_ForEach_ValidateAndAddToObjectListFunctor(void* argument);
+    void BGSInventoryList_ForEach_ValidateAndAddToObjectListFunctor(void* arFunctor);
 };
 // Work on the items with `argument`.
 void BSTArray_ForEach_ValidateAndAddToObjectListFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_ValidateAndAddToObjectListFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_ValidateAndAddToObjectListFunctor(void* argument)
+void Collection::BGSInventoryList_ForEach_ValidateAndAddToObjectListFunctor(void* arFunctor)
 {
     ReadLockGuard guard(&RWLock);
-    BSTArray_ForEach_ValidateAndAddToObjectListFunctor(items, argument);
+    BSTArray_ForEach_ValidateAndAddToObjectListFunctor(items, arFunctor);
 }
 
 // @f4 0x1406d33f0  shared/formcomponents/TESContainer.h:183
@@ -1719,8 +1719,8 @@ extern "C" {
     extern void* kProcedureFindParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFindParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFindParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureFindParamTypes_0_pTypeCheck[index];
 }
 
@@ -2369,12 +2369,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureFind()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureFind
 
 // @f4 0x142bb9bf0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -202,11 +202,11 @@ struct Arg1
 void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
 
-void BSBoneSwitchGenerator_activate(Object* apThis, Arg1* apArg1)
+void BSBoneSwitchGenerator_activate(Object* apThis, Arg1* context)
 {
 	Local8 kLocal8;
 	hkStringPtr_ctor(&kLocal8);
-	apThis->isValid(apArg1->m_character, &kLocal8);
+	apThis->isValid(context->m_character, &kLocal8);
 	hkStringPtr_dtor(&kLocal8);
 }
 
@@ -344,10 +344,10 @@ struct Arg2
 void hkbGeneratorOutputUtils_copyGeneratorOutput(unsigned __int64, unsigned __int64);
 void BSBoneSwitchGeneratorUtils_generateInternal(unsigned __int64, Arg2*, unsigned __int64);
 
-void BSBoneSwitchGenerator_generate(unsigned __int64 auiArg0, void*, Arg2* apArg2, unsigned __int64 auiArg3)
+void BSBoneSwitchGenerator_generate(unsigned __int64 auiArg0, void*, Arg2* apActiveChildrenOutput, unsigned __int64 arOutput)
 {
-	hkbGeneratorOutputUtils_copyGeneratorOutput(apArg2->u0, auiArg3);
-	BSBoneSwitchGeneratorUtils_generateInternal(auiArg0, apArg2, auiArg3);
+	hkbGeneratorOutputUtils_copyGeneratorOutput(apActiveChildrenOutput->u0, arOutput);
+	BSBoneSwitchGeneratorUtils_generateInternal(auiArg0, apActiveChildrenOutput, arOutput);
 }
 
 // @f4 0x141f5edb0  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:213

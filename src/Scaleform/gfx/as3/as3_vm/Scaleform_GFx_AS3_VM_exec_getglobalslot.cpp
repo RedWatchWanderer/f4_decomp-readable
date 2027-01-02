@@ -697,8 +697,6 @@ namespace Scaleform
                 AS3Builtin_valueOf = 25
             };
 
-            class StringManager;
-
 
             // src: PC_PDB_2019 0x14207dae0 (function name)
             // @f4-second-body 0x14207dae0

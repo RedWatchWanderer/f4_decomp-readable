@@ -152,14 +152,14 @@ struct SignedHolder {
     int8_t m_currentGear;
 };
 
-uint8_t* hknpVehicleDefaultTransmission_calcIsReversing(uint8_t* unused, uint8_t* out, FlagHolder* holder, SignedHolder* signedHolder)
+uint8_t* hknpVehicleDefaultTransmission_calcIsReversing(uint8_t* unused, uint8_t* out, FlagHolder* vehicle, SignedHolder* transmissionOut)
 {
-    if (holder->m_tryingToReverse == 0) {
+    if (vehicle->m_tryingToReverse == 0) {
         *out = 0;
         return out;
     }
 
-    if (signedHolder->m_currentGear > 0) {
+    if (transmissionOut->m_currentGear > 0) {
         *out = 0;
         return out;
     }
@@ -262,16 +262,16 @@ struct Data
 };
 
 
-float hknpVehicleDefaultTransmission_getCurrentRatio(Data* data, void* unused, hknpVehicleTransmission::TransmissionOutput* param)
+float hknpVehicleDefaultTransmission_getCurrentRatio(Data* data, void* vehicle, hknpVehicleTransmission::TransmissionOutput* transmissionOut)
 {
-    if (param->m_isReversing != 0)
+    if (transmissionOut->m_isReversing != 0)
     {
         float v = data->m_reverseGearRatio;
         v = -v;
         return v * data->m_primaryTransmissionRatio;
     }
 
-    int index = param->m_currentGear;
+    int index = transmissionOut->m_currentGear;
     return data->m_gearsRatio_m_data[index] * data->m_primaryTransmissionRatio;
 }
 

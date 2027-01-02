@@ -192,9 +192,9 @@ struct Object
     uint32_t unknown014;
 };
 
-bool RefrInteraction_operator_eq(Object* object, Object* const& source)
+bool RefrInteraction_operator_eq(Object* object, Object* const& arspInteraction)
 {
-    Object* other = source;
+    Object* other = arspInteraction;
     return object->unknown010_field == other->unknown010_field
         && object->unknown014 == other->unknown014
         && object->QInteractMethod() == other->QInteractMethod();
@@ -1241,9 +1241,9 @@ struct ReferenceAttachment
 
 bool TESObjectREFR_GetInteraction(TESObjectREFR* reference, ReferenceAttachment** attachment);
 
-void RefrInteraction_Sync(TESObjectREFR* reference)
+void RefrInteraction_Sync(TESObjectREFR* arRef)
 {
-    ExtraDataList* extras = reference->spExtraList;
+    ExtraDataList* extras = arRef->spExtraList;
     ExtraDataReadScope scope;
     scope.Enter(extras->ExtraRWLock);
     const bool present = BaseExtraList_HasExtra(&extras->ExtraData, EXTRA_ACTOR_INTERACTION);
@@ -1252,7 +1252,7 @@ void RefrInteraction_Sync(TESObjectREFR* reference)
     if (present)
     {
         ReferenceAttachment* attachment = 0;
-        if (TESObjectREFR_GetInteraction(reference, &attachment))
+        if (TESObjectREFR_GetInteraction(arRef, &attachment))
             attachment->Update();
         if (attachment)
             attachment->Release();
@@ -1312,9 +1312,9 @@ extern "C" void* TESObjectREFR_GetInteractionExtra();
 extern "C" void BSSpinLock_Lock(BSSpinLock* manager, uint32_t flags);
 extern "C" void BSTArray_ForEach_lambda_e333792d(void* obj, void* arg);
 
-void RefrInteraction_ClearAllInteractions(void* arg)
+void RefrInteraction_ClearAllInteractions(void* arRef)
 {
-    void* saved = arg;
+    void* saved = arRef;
     void* obj = TESObjectREFR_GetInteractionExtra();
     if (obj != nullptr)
     {
@@ -2692,12 +2692,12 @@ void init_bhkConvert_vHk2BSScaleSC_RefrInteraction()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_RefrInteraction
 
 // @f4 0x142be4c10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

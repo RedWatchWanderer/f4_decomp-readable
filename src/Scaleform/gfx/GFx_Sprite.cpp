@@ -15,22 +15,22 @@
 // @f4 0x14226af00  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_GFx_Resource_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_GFx_Resource_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
 // @f4 0x14226af40  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_GFx_Resource_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_GFx_Resource_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 

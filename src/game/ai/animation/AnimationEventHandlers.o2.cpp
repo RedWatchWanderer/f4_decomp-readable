@@ -19,11 +19,9 @@ class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<KillMoveEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76d20  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76d70  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76dc0  bssystem/bstfactory.h:205
@@ -31,31 +29,24 @@ class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76e10  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76e60  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76eb0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76f00  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76f50  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76fa0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f76ff0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77040  bssystem/bstfactory.h:205
@@ -63,31 +54,24 @@ class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77090  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f770e0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77130  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77180  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PipboyBootSequenceHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f771d0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77220  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77270  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f772c0  bssystem/bstfactory.h:205
@@ -95,59 +79,45 @@ class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77310  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77360  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f773b0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77400  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77450  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f774a0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f774f0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77540  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77590  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f775e0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77630  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77680  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f776d0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77720  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77770  bssystem/bstfactory.h:205
@@ -155,51 +125,39 @@ class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f777c0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77810  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77860  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f778b0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77900  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77950  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f779a0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f779f0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77a40  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77a90  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77ae0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77b30  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77b80  bssystem/bstfactory.h:205
@@ -207,31 +165,24 @@ class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<UncullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77bd0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77c20  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77c70  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77cc0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77d10  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77d60  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77db0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77e00  bssystem/bstfactory.h:205
@@ -239,31 +190,24 @@ class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77e50  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77ea0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77ef0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77f40  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77f90  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f77fe0  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f78030  bssystem/bstfactory.h:205
-class Actor;
 template AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x140f78980  bscore/BSTScatterTable.h:1611

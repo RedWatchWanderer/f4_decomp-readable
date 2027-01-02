@@ -704,9 +704,9 @@ struct Obj {
 
 extern "C" bool XPChangeData_operator_eq(void* p, void* arg);
 
-bool HUDNotificationsModel_IsExperienceMeterDoneShowingSyncedXP(Obj* self, void* arg) {
+bool HUDNotificationsModel_IsExperienceMeterDoneShowingSyncedXP(Obj* self, void* arXPChangeData) {
     LockGuard guard(&self->ExperienceArenaLock);
-    if (self->ExperienceDisplayTimer_IsActive && self->ExperienceDisplayTimer_TimeRemaining == 0.0f && (!self->ExperienceUpdatesA_Size || !XPChangeData_operator_eq(self->ExperienceUpdatesA_pCurrHeadPos, arg))) {
+    if (self->ExperienceDisplayTimer_IsActive && self->ExperienceDisplayTimer_TimeRemaining == 0.0f && (!self->ExperienceUpdatesA_Size || !XPChangeData_operator_eq(self->ExperienceUpdatesA_pCurrHeadPos, arXPChangeData))) {
         return true;
     }
     return false;

@@ -47,10 +47,10 @@ void cleanupLoadedObjecthkMultipleVertexBufferLockedElement()
 // @f4 0x141df0be0  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:235
 void hkMultipleVertexBuffer_ctor(void* apThis);
 
-void finishLoadedObjecthkMultipleVertexBuffer(void* apThis)
+void finishLoadedObjecthkMultipleVertexBuffer(void* p)
 {
-	if (apThis)
-		hkMultipleVertexBuffer_ctor(apThis);
+	if (p)
+		hkMultipleVertexBuffer_ctor(p);
 }
 
 // @f4 0x141df0c00  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:241

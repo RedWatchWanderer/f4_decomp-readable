@@ -2032,26 +2032,26 @@ struct Output
     float m_suspensionScalingFactor;
 };
 
-void hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit(void* unused, Input* input, uint8_t index, Output* out)
+void hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit(void* unused, Input* vehicle, uint8_t wheelNum, Output* cdInfo)
 {
-    float value = input->m_suspension->m_wheelParams_m_data[index].m_length;
-    BoneRecord* bone = &input->m_wheelsInfo_m_data[index];
+    float value = vehicle->m_suspension->m_wheelParams_m_data[wheelNum].m_length;
+    BoneRecord* bone = &vehicle->m_wheelsInfo_m_data[wheelNum];
 
-    out->m_contactBodyId = 0x7fffffff;
-    out->m_currentSuspensionLength = value;
-    out->m_suspensionClosingSpeed = 0;
-    out->m_contactPoint_m_position = bone->unk40;
+    cdInfo->m_contactBodyId = 0x7fffffff;
+    cdInfo->m_currentSuspensionLength = value;
+    cdInfo->m_suspensionClosingSpeed = 0;
+    cdInfo->m_contactPoint_m_position = bone->unk40;
 
     __m128 zero = _mm_setzero_ps();
     __m128i bits = _mm_insert_epi16(_mm_castps_si128(zero), 0x8000, 1);
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(bits, 0));
     __m128 negated = _mm_xor_ps(signMask, bone->m_suspensionDirectionWs);
-    __m128 swapped = _mm_unpackhi_ps(negated, (&out->m_contactPoint_m_separatingNormal)[0]);
-    out->m_contactPoint_m_separatingNormal = _mm_shuffle_ps(negated, swapped, 0xC4);
+    __m128 swapped = _mm_unpackhi_ps(negated, (&cdInfo->m_contactPoint_m_separatingNormal)[0]);
+    cdInfo->m_contactPoint_m_separatingNormal = _mm_shuffle_ps(negated, swapped, 0xC4);
 
-    out->m_contactFriction = 0;
-    out->m_suspensionScalingFactor = 1.0f;
-    out->m_contactPoint_m_separatingNormal.m128_f32[3] = value;
+    cdInfo->m_contactFriction = 0;
+    cdInfo->m_suspensionScalingFactor = 1.0f;
+    cdInfo->m_contactPoint_m_separatingNormal.m128_f32[3] = value;
 }
 
 // @f4 0x141f9daa0  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:16

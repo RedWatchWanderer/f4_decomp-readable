@@ -77,10 +77,10 @@ template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 
 void hkaMeshBinding_ctor(void* apThis);
 
-void finishLoadedObjecthkaMeshBinding(void* apThis)
+void finishLoadedObjecthkaMeshBinding(void* p)
 {
-	if (apThis)
-		hkaMeshBinding_ctor(apThis);
+	if (p)
+		hkaMeshBinding_ctor(p);
 }
 
 // @f4 0x1419b3a40  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:134

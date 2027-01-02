@@ -420,8 +420,6 @@ public:
     virtual ~hknpRefWorldCinfo();
     hknpWorldCinfo m_info;
 };
-class hknpMotion;
-class hkBlockStreamAllocator;
 template<> struct hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>
 {
     hkArray<hkFreeListArrayElement<hknpMaterial>,hkContainerHeapAllocator> m_elements;
@@ -1643,13 +1641,13 @@ struct hknpPhysicsSceneData {
     uint8_t unk00[0x10];
     Segment** m_systemDatas_m_data;
     int32_t m_systemDatas_m_size;
-    Segment* getBodySystem(layout::hknpBodyId* offset) const;
+    Segment* getBodySystem(layout::hknpBodyId* bodyId) const;
 };
 
-Segment*hknpPhysicsSceneData::getBodySystem(layout::hknpBodyId* offset) const
+Segment*hknpPhysicsSceneData::getBodySystem(layout::hknpBodyId* bodyId) const
 {
     int64_t count = m_systemDatas_m_size;
-    int32_t target = offset->m_value;
+    int32_t target = bodyId->m_value;
     int32_t base = 0;
     int64_t i = 0;
     if (count > 0) {
@@ -1659,7 +1657,7 @@ Segment*hknpPhysicsSceneData::getBodySystem(layout::hknpBodyId* offset) const
             int32_t relative = target - base;
             int32_t length = segment->length;
             if (relative >= 0 && relative < length) {
-                offset->m_value = relative;
+                bodyId->m_value = relative;
                 return segment;
             }
             ++i;
@@ -1830,14 +1828,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpPhysicsSceneData_operator_delete(GameObject* object, uint64_t index)
+void hknpPhysicsSceneData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f941b0

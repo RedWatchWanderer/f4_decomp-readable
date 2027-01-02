@@ -169,13 +169,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x141c7d600
-BSStripPSysData::BSStripPSysData(unsigned short maxParticles, bool hasColors, unsigned short maxSegments,
-                               float pointLifetime, float pointInterval, bool connectParticles)
-    : NiPSysData(maxParticles, hasColors, false), fStartCapSize(pointLifetime), fEndCapSize(pointInterval),
-      fPointAge(0.0f), usMaxPointCount(maxSegments + 1), bDoZPrePass(connectParticles)
+BSStripPSysData::BSStripPSysData(unsigned short ausMaxNumParticles, bool abHasColors, unsigned short ausMaxNumSegments,
+                               float afStartCapSize, float afEndCapSize, bool abDoZPrePass)
+    : NiPSysData(ausMaxNumParticles, abHasColors, false), fStartCapSize(afStartCapSize), fEndCapSize(afEndCapSize),
+      fPointAge(0.0f), usMaxPointCount(ausMaxNumSegments + 1), bDoZPrePass(abDoZPrePass)
 {
-    pStripList = static_cast<Strip*>(NiMalloc(maxParticles * sizeof(Strip)));
-    for (unsigned short index = 0; index < maxParticles; ++index) {
+    pStripList = static_cast<Strip*>(NiMalloc(ausMaxNumParticles * sizeof(Strip)));
+    for (unsigned short index = 0; index < ausMaxNumParticles; ++index) {
         pStripList[index].pPointList = static_cast<StripPoint*>(NiMalloc(usMaxPointCount * sizeof(StripPoint)));
         pStripList[index].usPointCount = 0;
         pStripList[index].usHighestPointCount = 0;

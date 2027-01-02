@@ -90,12 +90,12 @@ struct Object
 
 void BSMultiBoundShape_CopyMembers();
 
-void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* pDest)
 {
 	BSMultiBoundShape_CopyMembers();
-	apArg1->SetCenter(&apThis->k18);
+	pDest->SetCenter(&apThis->k18);
 	unsigned int u242 = apThis->Radius;
-	apArg1->Radius = u242;
+	pDest->Radius = u242;
 }
 
 // @f4 0x141cc7360  bsmain/BSMultiBoundSphere.cpp:74
@@ -120,11 +120,11 @@ struct Obj {
     float Radius;
 };
 
-extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, NiStream* arg)
+extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, NiStream* arStream)
 {
     BSMultiBoundShape_LoadBinary(self);
-    NiPoint3_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x18, arg);
-    layout::NiBinaryStream* stream = reinterpret_cast<layout::NiBinaryStream*>(arg->m_pkIstr);
+    NiPoint3_LoadBinary(reinterpret_cast<uint8_t*>(self) + 0x18, arStream);
+    layout::NiBinaryStream* stream = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkIstr);
     VTable* vtbl = *reinterpret_cast<VTable**>(stream);
     uint64_t written = vtbl->DoRead(stream, reinterpret_cast<uint8_t*>(self) + 0x24, 4);
     stream->m_uiAbsoluteCurrentPos += written;
@@ -296,13 +296,13 @@ struct Dest {
     float unk0c;
 };
 
-extern "C" void BSMultiBoundSphere_GetNiBound(Src* self, Dest* dest)
+extern "C" void BSMultiBoundSphere_GetNiBound(Src* self, Dest* aBound)
 {
     float a = self->Radius;
-    dest->m_kCenter_x = self->Center_x;
-    dest->m_kCenter_y = self->Center_y;
-    dest->m_kCenter_z = self->Center_z;
-    dest->unk0c = a;
+    aBound->m_kCenter_x = self->Center_x;
+    aBound->m_kCenter_y = self->Center_y;
+    aBound->m_kCenter_z = self->Center_z;
+    aBound->unk0c = a;
 }
 
 // @f4 0x141cc7960  bsmain/BSMultiBoundSphere.cpp:391

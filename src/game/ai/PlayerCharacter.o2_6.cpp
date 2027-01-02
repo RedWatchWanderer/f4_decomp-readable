@@ -175,7 +175,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_4ea82291a2181d5a203713a4308bb5a7_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_4ea82291(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_4ea82291(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -193,7 +193,7 @@ struct Work4ea82291 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_4ea82291<Work4ea82291>(Work4ea82291& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_4ea82291<Work4ea82291>(Work4ea82291& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -212,7 +212,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_4ea82291<Work4e
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -353,7 +353,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_6b9492dc7005263e9b5b90d83ef81fbc_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_CrimeGoldStruct(F& functor);
+    void BSTScatterTableBase_ForEachImpl_CrimeGoldStruct(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -371,7 +371,7 @@ struct Work6b9492dc {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_CrimeGoldStruct<Work6b9492dc>(Work6b9492dc& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_CrimeGoldStruct<Work6b9492dc>(Work6b9492dc& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -390,7 +390,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_CrimeGoldStruct<Work6b
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -934,13 +934,13 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
 // @f4 0x140ed0bf0  game/ai/Actor.h:2283
 extern "C" void ActorMagicCaster_AdjustLight(void* obj, void* arg);
 
-extern "C" void Actor_ForEachMagicCaster_AdjustFirstPersonLightMagicCasterVisitor(void* self, void* arg)
+extern "C" void Actor_ForEachMagicCaster_AdjustFirstPersonLightMagicCasterVisitor(void* self, void* visitor)
 {
     void** slot = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x3c8);
     for (uint32_t i = 0; i < 4; ++i) {
         void* obj = slot[i];
         if (obj != nullptr) {
-            ActorMagicCaster_AdjustLight(obj, arg);
+            ActorMagicCaster_AdjustLight(obj, visitor);
         }
     }
 }
@@ -978,9 +978,9 @@ void ForwardValue(AIProcess* pReceiver, void* pValue)
 void AIProcess_ForEachEquippedItem_lambda_65b6c220(void* owner, uint8_t kind, void* argument);   // the general form
 
 // src: the function's name is not known. AIProcess_ForEachEquippedItem_lambda_65b6c220 with kind 0x2B and the address of a pointer to the second argument.
-void AIProcess_ForEachMuzzleFlash_lambda_53935fb6(void* owner, void* value)
+void AIProcess_ForEachMuzzleFlash_lambda_53935fb6(void* owner, void* arFunctor)
 {
-    void* copy = value;
+    void* copy = arFunctor;
     void* pointer = &copy;
     AIProcess_ForEachEquippedItem_lambda_65b6c220(owner, 0x2b, &pointer);
 }

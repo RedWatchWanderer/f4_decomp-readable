@@ -785,14 +785,14 @@ struct Node {
 
 extern "C" Node ImageScanlineConvertTable;
 
-extern "C" void* Scaleform_Render_GetImageConvertFunc(uint32_t a, uint32_t b)
+extern "C" void* Scaleform_Render_GetImageConvertFunc(uint32_t destFormat, uint32_t sourceFormat)
 {
-    if (a == b) {
+    if (destFormat == sourceFormat) {
         return &Scaleform_Render_ImageBase_CopyScanlineDefault;
     }
     Node* node = &ImageScanlineConvertTable;
     while (node->key != 0) {
-        if (node->key == b && node->value == a) {
+        if (node->key == sourceFormat && node->value == destFormat) {
             return node->func;
         }
         node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
@@ -802,13 +802,13 @@ extern "C" void* Scaleform_Render_GetImageConvertFunc(uint32_t a, uint32_t b)
 
 // @f4 0x142322d10  Scaleform/render/Render_TextureUtil.cpp:26
 // Scaleform_Render_GetImageFormatRescaleType: maps a value onto a small category number.  src: reasoned name (placeholder kept)
-int Scaleform_Render_GetImageFormatRescaleType(int value)
+int Scaleform_Render_GetImageFormatRescaleType(int format)
 {
-    if (value > 0) {
-        if (value > 2) {
-            if (value > 4) {
-                if (value == 9)
-                    return value - 5;
+    if (format > 0) {
+        if (format > 2) {
+            if (format > 4) {
+                if (format == 9)
+                    return format - 5;
             } else {
                 return Scaleform::Render::ResizeRgbToRgb;
             }
@@ -852,12 +852,12 @@ void Image_CopyScanline24_Extend_RGB_ABGR(unsigned char* pd, const unsigned char
 }   // namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_ABGR
 
 // @f4 0x142322da0  Scaleform/render/Render_TextureUtil.cpp:357
-void Scaleform_Render_Image_CopyScanline24_Extend_RGB_ARGB(uint8_t* dst, const uint8_t* src, size_t count)
+void Scaleform_Render_Image_CopyScanline24_Extend_RGB_ARGB(uint8_t* dst, const uint8_t* src, size_t size)
 {
-    if (count == 0) return;
+    if (size == 0) return;
     const uint8_t* s = src + 2;
     uint8_t* d = dst + 2;
-    size_t n = (count - 1) / 3 + 1;
+    size_t n = (size - 1) / 3 + 1;
     do {
         d[-2] = 0xff;
         d[-1] = s[-2];
@@ -869,9 +869,9 @@ void Scaleform_Render_Image_CopyScanline24_Extend_RGB_ARGB(uint8_t* dst, const u
 }
 
 // @f4 0x142322e00  Scaleform/render/Render_TextureUtil.cpp:297
-void Scaleform_Render_Image_CopyScanline32_RGBA_ARGB(unsigned char* dst, const unsigned char* src, size_t n)
+void Scaleform_Render_Image_CopyScanline32_RGBA_ARGB(unsigned char* dst, const unsigned char* src, size_t size)
 {
-    for (size_t i = 0; i < n; i += 4)
+    for (size_t i = 0; i < size; i += 4)
     {
         dst[0] = src[3];
         dst[1] = src[0];
@@ -883,14 +883,14 @@ void Scaleform_Render_Image_CopyScanline32_RGBA_ARGB(unsigned char* dst, const u
 }
 
 // @f4 0x142322e50  Scaleform/render/Render_TextureUtil.cpp:388
-void Scaleform_Render_Image_CopyScanline32_Retract_ARGB_RGB(uint8_t* dest, const uint8_t* src, uint64_t count)
+void Scaleform_Render_Image_CopyScanline32_Retract_ARGB_RGB(uint8_t* dest, const uint8_t* src, uint64_t size)
 {
-    if (count == 0)
+    if (size == 0)
         return;
 
     uint8_t* d = dest + 2;
     const uint8_t* s = src + 2;
-    uint64_t groups = (count - 1) / 3 + 1;
+    uint64_t groups = (size - 1) / 3 + 1;
 
     do
     {
@@ -906,9 +906,9 @@ void Scaleform_Render_Image_CopyScanline32_Retract_ARGB_RGB(uint8_t* dest, const
 // Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB: converts BGRA pixels to RGB: a_byteCount output bytes (3 per pixel) are
 // produced from 4-byte source pixels with the colour order reversed.
 
-void Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB(unsigned char* a_out, const unsigned char* a_in, unsigned long long a_byteCount)
+void Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB(unsigned char* a_out, const unsigned char* a_in, unsigned long long size)
 {
-    for (unsigned long long i = 0; i < a_byteCount; i += 3) {
+    for (unsigned long long i = 0; i < size; i += 3) {
         a_out[0] = a_in[2];
         a_out[1] = a_in[1];
         a_out[2] = a_in[0];
@@ -918,14 +918,14 @@ void Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB(unsigned char* a_out
 }
 
 // @f4 0x142322f10  Scaleform/render/Render_TextureUtil.cpp:378
-void Scaleform_Render_Image_CopyScanline32_Retract_RGBA_RGB(uint8_t* dest, const uint8_t* src, uint64_t count)
+void Scaleform_Render_Image_CopyScanline32_Retract_RGBA_RGB(uint8_t* dest, const uint8_t* src, uint64_t size)
 {
-    if (count == 0)
+    if (size == 0)
         return;
 
     uint8_t* out = dest + 2;
     const uint8_t* in = src + 2;
-    uint64_t groups = (count - 1) / 3 + 1;
+    uint64_t groups = (size - 1) / 3 + 1;
 
     do
     {

@@ -58,9 +58,9 @@ void BSDFDecals_Compute_CompileShaders()
 
 // @f4 0x1428603c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSDFDecals_Compute_lambda_83ea7b8e_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSDFDecals_Compute_lambda_83ea7b8e_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -100,9 +100,9 @@ bool BSDFDecals_Compute_lambda_83ea7b8e_operator_call(const WorkSubmission* subm
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSDFDecals_Compute_lambda_1d13599e_operator_call(void*, void** handle)
+bool BSDFDecals_Compute_lambda_1d13599e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

@@ -580,8 +580,6 @@ struct Object;
 struct BSTBTreePolicy;
 struct Object3;
 
-struct Object;
-
 struct BSTBTreePolicy
 {
     uint32_t uiActiveEntry;
@@ -7540,12 +7538,12 @@ public:
     };
 
     virtual void v0();
-    virtual int ProcessEvent(Message* msg);
+    virtual int ProcessEvent(Message* arEvent);
 };
 
-int PlayerSleepWaitMovementControllerAdapter::ProcessEvent(Message* msg)
+int PlayerSleepWaitMovementControllerAdapter::ProcessEvent(Message* arEvent)
 {
-    int type = msg->type;
+    int type = arEvent->type;
     if (type == 1)
     {
         SwitchToUnloadedSetControllerFunctor functor;

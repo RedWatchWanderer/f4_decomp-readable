@@ -568,18 +568,18 @@ extern "C" float fLethalRads_uValue_str;
 extern "C" float fRadiationHealthMin_uValue_str;
 extern "C" float fRadiationHealthCurve_uValue_str;
 
-extern "C" float AiFormulas_AVDeriveRadHealthMax(void* self)
+extern "C" float AiFormulas_AVDeriveRadHealthMax(void* apOwner)
 {
     void* mgr = BSTSingletonImplicit_ActorValue_QInstance();
-    void** vtbl = *reinterpret_cast<void***>(self);
-    float fbaseMaxHealth = reinterpret_cast<float(*)(void*, void*)>(vtbl[2])(self, ((ActorValue*)mgr)->pHEALTH);
+    void** vtbl = *reinterpret_cast<void***>(apOwner);
+    float fbaseMaxHealth = reinterpret_cast<float(*)(void*, void*)>(vtbl[2])(apOwner, ((ActorValue*)mgr)->pHEALTH);
 
     mgr = BSTSingletonImplicit_ActorValue_QInstance();
-    vtbl = *reinterpret_cast<void***>(self);
-    float v = reinterpret_cast<float(*)(void*, void*)>(vtbl[1])(self, ((ActorValue*)mgr)->pRADS);
+    vtbl = *reinterpret_cast<void***>(apOwner);
+    float v = reinterpret_cast<float(*)(void*, void*)>(vtbl[1])(apOwner, ((ActorValue*)mgr)->pRADS);
 
     float local = v;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_RADS_FOR_RAD_HEALTH_MAX, reinterpret_cast<uint8_t*>(self) - 0x58, &local);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_RADS_FOR_RAD_HEALTH_MAX, reinterpret_cast<uint8_t*>(apOwner) - 0x58, &local);
 
     float hundred = fLethalRads_uValue_str;
     float t = (hundred - local) / hundred;
@@ -693,22 +693,22 @@ struct FollowerEntries {
 extern void BSTArrayInternal_SwapElements(void *left, void *right, void *temporary,
                           unsigned itemSize);
 
-unsigned ArrayPartitionRecursive_FollowerDist(FollowerEntries &array, const FollowerOrder &order,
-                       unsigned first, unsigned end) {
-  unsigned left = first;
-  const FollowerEntry &pivot = array[first];
+unsigned ArrayPartitionRecursive_FollowerDist(FollowerEntries &arArray, const FollowerOrder &arFunctor,
+                       unsigned aiLowIndex, unsigned aiHighIndex) {
+  unsigned left = aiLowIndex;
+  const FollowerEntry &pivot = arArray[aiLowIndex];
   FollowerEntry temporary;
-  unsigned last = end;
+  unsigned last = aiHighIndex;
   while (left < last) {
-    while (left < last && order(array[last], pivot))
+    while (left < last && arFunctor(arArray[last], pivot))
       --last;
-    while (left < last && !order(array[left], pivot))
+    while (left < last && !arFunctor(arArray[left], pivot))
       ++left;
     if (left < last)
-      BSTArrayInternal_SwapElements(&array[left], &array[last], &temporary,
+      BSTArrayInternal_SwapElements(&arArray[left], &arArray[last], &temporary,
                     sizeof(temporary));
   }
-  BSTArrayInternal_SwapElements(&array[first], &array[last], &temporary,
+  BSTArrayInternal_SwapElements(&arArray[aiLowIndex], &arArray[last], &temporary,
                 sizeof(temporary));
   return last;
 }

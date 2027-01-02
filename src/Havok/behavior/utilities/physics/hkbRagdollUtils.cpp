@@ -411,11 +411,11 @@ void hkbRagdollUtils::setPoseAndVelocitiesModelSpace(hkbPhysicsInterface* physic
 // src: PDB 1.10.155 name hkbRagdollUtils::getApproxCurrentPoseWorldSpace.
 // src: PC_PDB_2019 0x1418a8360
 void* FUN_GetBones(void*); void hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(void*,void*,int,void*,float);
-void hkbRagdollUtils_getApproxCurrentPoseWorldSpace(void* physics, void* ragdoll, void* out, int outSize, float t);
-void hkbRagdollUtils_getApproxCurrentPoseWorldSpace(void* physics, void* ragdoll, void* out, int outSize, float t)
+void hkbRagdollUtils_getApproxCurrentPoseWorldSpace(void* physicsInterface, void* ragdollInterface, void* poseWorldSpaceOut, int poseOutSize, float timeRemainder);
+void hkbRagdollUtils_getApproxCurrentPoseWorldSpace(void* physicsInterface, void* ragdollInterface, void* poseWorldSpaceOut, int poseOutSize, float timeRemainder)
 {
-     void* sk=(void *)((hkbRagdollInterface *)ragdoll)->getSkeleton(); short n=*(short*)((char*)sk+0x30);
-    for(int i=0;i<n;i++){ hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(physics,ragdoll,i,(char*)out+i*0x30,t); }
+     void* sk=(void *)((hkbRagdollInterface *)ragdollInterface)->getSkeleton(); short n=*(short*)((char*)sk+0x30);
+    for(int i=0;i<n;i++){ hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(physicsInterface,ragdollInterface,i,(char*)poseWorldSpaceOut+i*0x30,timeRemainder); }
 }
 
 // @f4 0x1418a83f0  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:356
@@ -448,19 +448,19 @@ struct Context {
     uint64_t m_worldFromModel;
 };
 
-void hkbRagdollUtils_driveControllerToPose(Source* source, void* setup, void* instanceSetup, Context* context,
-                   uint8_t flag, uint64_t currentWeights, uint64_t currentWeightsSize, float f, uint64_t poseLocal, uint64_t poseLocalSize,
-                   uint64_t worldFromModel, Target** out)
+void hkbRagdollUtils_driveControllerToPose(Source* physicsInterface, void* setup, void* instanceSetup, Context* data,
+                   uint8_t createController, uint64_t currentWeights, uint64_t currentWeightsSize, float deltaTime, uint64_t poseLocal, uint64_t poseLocalSize,
+                   uint64_t worldFromModel, Target** persistentControllerInOut)
 {
-    if (flag)
-        *out = source->createRagdollController();
+    if (createController)
+        *persistentControllerInOut = physicsInterface->createRagdollController();
 
-    if (*out != 0)
+    if (*persistentControllerInOut != 0)
     {
-        context->m_boneWeights = currentWeights;
-        context->m_poseLocalSpace = poseLocal;
-        context->m_worldFromModel = worldFromModel;
-        (*out)->driveToPose(context, f);
+        data->m_boneWeights = currentWeights;
+        data->m_poseLocalSpace = poseLocal;
+        data->m_worldFromModel = worldFromModel;
+        (*persistentControllerInOut)->driveToPose(data, deltaTime);
     }
 }
 

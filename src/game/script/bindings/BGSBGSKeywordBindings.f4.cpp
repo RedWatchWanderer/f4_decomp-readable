@@ -308,22 +308,22 @@ struct VMHolder {
 
 // Registers BGSKeyword native functions with the Papyrus virtual machine.
 // src: reasoned name
-void BindBGSKeywordToScript(VMHolder* holder) {
+void BindBGSKeywordToScript(VMHolder* apVM) {
     AutoTag guard(0x17);
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
-        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR(obj0, "SendStoryEvent", "Keyword", &GameScript_mem_Keyword_SendStoryEvent, holder));
+        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR(obj0, "SendStoryEvent", "Keyword", &GameScript_mem_Keyword_SendStoryEvent, apVM));
     } else {
         obj0 = 0;
     }
-    holder->pPtr->BindNativeMethod(obj0);
+    apVM->pPtr->BindNativeMethod(obj0);
     NativeLatentFn* obj1 = reinterpret_cast<NativeLatentFn*>(operator new(0x58));
     if (obj1) {
-        new (obj1) NativeLatentFn("SendStoryEventAndWait", "Keyword", &GameScript_latentMem_Keyword_SendStoryEventAndWait, holder, 5);
+        new (obj1) NativeLatentFn("SendStoryEventAndWait", "Keyword", &GameScript_latentMem_Keyword_SendStoryEventAndWait, apVM, 5);
     } else {
         obj1 = 0;
     }
-    holder->pPtr->BindNativeMethod(obj1);
+    apVM->pPtr->BindNativeMethod(obj1);
 }
 
 // @f4 0x1413a8920  bsscript/bsscriptnativefunctionimpl.inl:56

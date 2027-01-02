@@ -95,9 +95,9 @@ int BGSCharacterTint_GetEntryType(int aeSlot)
 
 // @f4 0x1402a4580  shared/tesforms/character/BGSCharacterTint.cpp:84
 // Compares two 32-bit keys for equality.
-bool BGSCharacterTint_CheckTypes(unsigned int left, unsigned int right)
+bool BGSCharacterTint_CheckTypes(unsigned int aeType1, unsigned int aeType2)
 {
-    return left == right;
+    return aeType1 == aeType2;
 }
 
 // @f4 0x1402a4590  shared/tesforms/character/BGSCharacterTint.cpp:62
@@ -434,12 +434,12 @@ struct Visitor {
 
 // Rebuilds the owner's collection from the given one.
 // src: reasoned name
-void BGSCharacterTint_Entries_MakeContiguous(void* self, void* container)
+void BGSCharacterTint_Entries_MakeContiguous(void* self, void* apGroups)
 {
-    if (container == NULL)
+    if (apGroups == NULL)
         return;
 
-    void* created = BGSCharacterTint_Entries_GetFirstEntryForSlot(self, container, BGSCharacterTint::Slot_Brow);
+    void* created = BGSCharacterTint_Entries_GetFirstEntryForSlot(self, apGroups, BGSCharacterTint::Slot_Brow);
     bool flag = created != NULL;
 
     Visitor visitor;
@@ -447,18 +447,18 @@ void BGSCharacterTint_Entries_MakeContiguous(void* self, void* container)
     visitor.flag = &flag;
 
     void* wrapper = &visitor;
-    BSTArray_ForEach_lambda_c2be6e5a(container, &wrapper);
-    BGSCharacterTint_Entries_Sort(self, container);
+    BSTArray_ForEach_lambda_c2be6e5a(apGroups, &wrapper);
+    BGSCharacterTint_Entries_Sort(self, apGroups);
 }
 }   // namespace ns_BGSCharacterTint_Entries_MakeContiguous
 
 // @f4 0x1402a4950  shared/tesforms/character/BGSCharacterTint.cpp:414
 void BSTArray_ConditionalRemove_lambda_40579570(void*, void*, int);
 
-void BGSCharacterTint_Entries_MakeMinimal(void* apArg1, void* apArg2)
+void BGSCharacterTint_Entries_MakeMinimal(void* apArg1, void* apTemplate)
 {
     void* first = apArg1;
-    apArg1 = (void*)&apArg2;
+    apArg1 = (void*)&apTemplate;
     BSTArray_ConditionalRemove_lambda_40579570(first, &apArg1, 0);
 }
 
@@ -1367,16 +1367,16 @@ struct Cls_1402a5950 {
     uint16_t usSwatchID;
 };
 
-extern "C" void BGSCharacterTint_PaletteEntry_CopyData(Cls_1402a5950* self, Cls_1402a5950* other)
+extern "C" void BGSCharacterTint_PaletteEntry_CopyData(Cls_1402a5950* self, Cls_1402a5950* arCopy)
 {
-    reinterpret_cast<BGSCharacterTint::Entry*>(other)->GetType();
+    reinterpret_cast<BGSCharacterTint::Entry*>(arCopy)->GetType();
     reinterpret_cast<BGSCharacterTint::PaletteEntry*>(self)->GetType();
-    self->cTintingValue = other->cTintingValue;
-    uint32_t ebx = reinterpret_cast<BGSCharacterTint::Entry*>(other)->GetType();
+    self->cTintingValue = arCopy->cTintingValue;
+    uint32_t ebx = reinterpret_cast<BGSCharacterTint::Entry*>(arCopy)->GetType();
     uint32_t eax = reinterpret_cast<BGSCharacterTint::PaletteEntry*>(self)->GetType();
     if (eax == ebx) {
-        self->uiTintingColor = other->uiTintingColor;
-        self->usSwatchID = other->usSwatchID;
+        self->uiTintingColor = arCopy->uiTintingColor;
+        self->usSwatchID = arCopy->usSwatchID;
     }
 }
 
@@ -1497,14 +1497,14 @@ struct BGSCharacterTint_PaletteEntry
     SubPayload_1402a5b60 usSwatchID;
 };
 
-void BGSCharacterTint_PaletteEntry_LoadFromImpl(BGSCharacterTint_PaletteEntry* payload, BSStreamer_ScrapStreamer* cursor)
+void BGSCharacterTint_PaletteEntry_LoadFromImpl(BGSCharacterTint_PaletteEntry* payload, BSStreamer_ScrapStreamer* arStreamer)
 {
     for (int i = 0; i < 4; ++i)
-        payload->uiTintingColor[i] = *cursor->pLoc++;
+        payload->uiTintingColor[i] = *arStreamer->pLoc++;
 
     SubPayload_1402a5b60* tail = &payload->usSwatchID;
-    tail->first = *cursor->pLoc++;
-    tail->second = *cursor->pLoc++;
+    tail->first = *arStreamer->pLoc++;
+    tail->second = *arStreamer->pLoc++;
 }
 
 // @f4 0x1402a5bd0  shared/tesforms/character/BGSCharacterTint.cpp:297
@@ -2190,7 +2190,7 @@ namespace ns_BGSCharacterTint_Template_Palette_CopyData {
 extern "C" void BSFixedStringCS_operator_assign(void* dst, void* src);
 extern "C" void TESCondition_Copy(void* dst, void* src, uint32_t a);
 extern "C" void BSFixedString_operator_assign(void* dst, void* src);
-extern "C" void BSTArray_CopyTo_BGSCharacterTint(void* dst, void* src);
+extern "C" void BSTArray_CopyTo_BGSCharacterTint(void* self, void* arDestArray);
 
 struct Cls {
     uint8_t unk00[8];
@@ -3525,15 +3525,15 @@ struct RecordArray {
 
 void BSTArray_ForEach_Template_Group(RecordArray* array, DestroyFunctor* functor);
 
-void ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator(RecordArray* array, bool abFreeMemory)
+void ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator(RecordArray* arArray, bool abFreeMemory)
 {
     DestroyFunctor functor;
-    BSTArray_ForEach_Template_Group(array, &functor);
-    if (array->heap.data) {
+    BSTArray_ForEach_Template_Group(arArray, &functor);
+    if (arArray->heap.data) {
         if (abFreeMemory) {
-            array->heap.Deallocate();
+            arArray->heap.Deallocate();
         }
-        array->base.size = 0;
+        arArray->base.size = 0;
     }
 }
 }   // namespace ns_ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator
@@ -3764,11 +3764,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_Entry(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_Entry(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BGSCharacterTint::Entry*,BGSCharacterTint::Entry*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -4667,21 +4667,21 @@ BSContainer::ForEachResult TintGroupArray::BSTArray_ForEach_lambda_e19177ee(cons
 }   // namespace ns_BSTArray_ForEach_lambda_e19177ee
 
 // @f4 0x1402a8f50  shared/tesforms/character/BGSCharacterTint.h:219
-// addr: 0x1402a9010
+// addr: 0x1402a8f50
 // src: reasoned name
 
 extern "C" void BSTArray_ForEach_lambda_e19177ee(void*, void*);
 
-void BGSCharacterTint_Template_Groups_ForEachEntry_lambda_7d5d05b2(void* a, void* b)
+void BGSCharacterTint_Template_Groups_ForEachEntry_lambda_7d5d05b2(void* a, void* t)
 {
     void* first = a;
-    void* value = b;
+    void* value = t;
     BSTArray_ForEach_lambda_e19177ee(first, &value);
 }
 
 // @f4 0x1402a8fe0  shared/tesforms/character/BGSCharacterTint.h:219
 namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_81981a6f {
-// addr: 0x1402a9010
+// addr: 0x1402a8fe0
 // src: reasoned name
 
 extern "C" void BSTArray_ForEach_lambda_14051744(void*, void*);
@@ -6057,7 +6057,7 @@ namespace BGSCharacterTint { class Entry; }
 template void BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1402ab0f0  bscore/BSTArray.inl:1040
-void BSTArray_Remove_BGSCharacterTint(void* storage, uint32_t first, uint32_t count)
+void BSTArray_Remove_BGSCharacterTint(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -6065,13 +6065,13 @@ void BSTArray_Remove_BGSCharacterTint(void* storage, uint32_t first, uint32_t co
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 24);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 24);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -6154,7 +6154,7 @@ Iter NodeArray::BSTArray_RemoveAt_BGSCharacterTint(const VoltIter& aWhere)
 
 // @f4 0x1402ab2b0  shared/tesforms/character/BGSCharacterTint.h:65
 // src: PDB 1.10.155 name BGSCharacterTint::Entries::RemoveAt; description (ours): from the item movement and count update.
-void BGSCharacterTint_Entries_RemoveAt(uint8_t* fields, uint32_t first) {
+void BGSCharacterTint_Entries_RemoveAt(uint8_t* fields, uint32_t auiIndex) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
@@ -6162,7 +6162,7 @@ void BGSCharacterTint_Entries_RemoveAt(uint8_t* fields, uint32_t first) {
         if (heap->data) entries->size = 0;
         return;
     }
-    entries->MoveItems(heap->data, first, first + 1, oldCount - first - 1, 8);
+    entries->MoveItems(heap->data, auiIndex, auiIndex + 1, oldCount - auiIndex - 1, 8);
     --entries->size;
 }
 

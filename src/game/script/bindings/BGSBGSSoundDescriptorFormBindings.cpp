@@ -28,10 +28,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -51,16 +51,16 @@ void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*NotifyFn)();
 
-bool BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_operator_call(HandleOwner* owner, RefHandle* other)
+bool BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_operator_call(HandleOwner* owner, RefHandle* arEntry)
 {
     NotifyFn otherFn = &BSTSmartPointerPrivate_IfHelperDummy;
     NotifyFn pendingFn = otherFn;
     if (!owner->pending->hHandle)
         pendingFn = nullptr;
-    if (!other->hHandle)
+    if (!arEntry->hHandle)
         otherFn = nullptr;
     if (otherFn == pendingFn)
-        owner->current->hHandle = other;
+        owner->current->hHandle = arEntry;
     return owner->current->hHandle == nullptr;
 }
 
@@ -585,9 +585,9 @@ struct Holder {
 };
 
 // Reports entry 132 as "Sound".  src: STRING "Sound"
-void GameScript_BindBGSSoundDescriptorFormTypeToScript(Holder* holder)
+void GameScript_BindBGSSoundDescriptorFormTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(132, "Sound");
+    apVM->pPtr->RegisterObjectType(132, "Sound");
 }
 
 // @f4 0x14144d980  game/script/bindings/BGSBGSSoundDescriptorFormBindings.cpp:148

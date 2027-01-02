@@ -1737,11 +1737,11 @@ void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Render_DICommandQueue_ExecuteNextCapture(void*, void*);
 void Scaleform_Render_DICommandQueue_updateCPUModifiedImagesRT(void*);
 
-void Scaleform_Render_DICommandQueue_OnNextCapture(void* apArg1, void* apArg2)
+void Scaleform_Render_DICommandQueue_OnNextCapture(void* apArg1, void* pnotify)
 {
-    Scaleform_RefCountImpl_AddRef(apArg1, apArg2);
+    Scaleform_RefCountImpl_AddRef(apArg1, pnotify);
     Scaleform_Render_DICommandQueue_updateCPUModifiedImagesRT(apArg1);
-    Scaleform_Render_DICommandQueue_ExecuteNextCapture(apArg1, apArg2);
+    Scaleform_Render_DICommandQueue_ExecuteNextCapture(apArg1, pnotify);
     Scaleform_RefCountImpl_Release(apArg1);
 }
 
@@ -2034,13 +2034,13 @@ struct Owner {
     uint32_t Offset;
 };
 
-Source* Scaleform_Render_DIQueuePage_destroyAndGetNext(Owner* owner, Source* source)
+Source* Scaleform_Render_DIQueuePage_destroyAndGetNext(Owner* owner, Source* prevCommand)
 {
-    uint32_t size = source->GetSize();
-    uint8_t* end = (uint8_t*)source + size;
+    uint32_t size = prevCommand->GetSize();
+    uint8_t* end = (uint8_t*)prevCommand + size;
     uint8_t* limit = owner->Buffer + owner->Offset;
     uint8_t* result = end >= limit ? 0 : end;
-    source->~Source();
+    prevCommand->~Source();
     return (Source*)result;
 }
 
@@ -2091,7 +2091,7 @@ public:
 // src: reasoned - the record after a_record in the packed buffer, or null at the end.
 struct RecordBuffer
 {
-	BufferRecord* Scaleform_Render_DIQueuePage_getNext(BufferRecord* a_record) const;
+	BufferRecord* Scaleform_Render_DIQueuePage_getNext(BufferRecord* prevCommand) const;
 
 	uint64_t unk000;         // 000
 	uint64_t unk008;         // 008
@@ -2099,9 +2099,9 @@ struct RecordBuffer
 	uint32_t Offset;           // 200
 };
 
-BufferRecord* RecordBuffer::Scaleform_Render_DIQueuePage_getNext(BufferRecord* a_record) const
+BufferRecord* RecordBuffer::Scaleform_Render_DIQueuePage_getNext(BufferRecord* prevCommand) const
 {
-	char* next = reinterpret_cast<char*>(a_record) + a_record->GetSize();
+	char* next = reinterpret_cast<char*>(prevCommand) + prevCommand->GetSize();
 	return next >= Buffer + Offset ? 0 : reinterpret_cast<BufferRecord*>(next);
 }
 

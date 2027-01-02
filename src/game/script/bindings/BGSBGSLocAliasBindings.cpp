@@ -151,9 +151,9 @@ struct Holder {
 };
 
 // Reports entry 162 as "LocationAlias".  src: STRING "LocationAlias"
-void GameScript_BindBGSLocAliasTypeToScript(Holder* holder)
+void GameScript_BindBGSLocAliasTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(162, "LocationAlias");
+    apVM->pPtr->RegisterObjectType(162, "LocationAlias");
 }
 
 // @f4 0x1413a97c0  game/script/bindings/BGSBGSLocAliasBindings.cpp:82
@@ -848,14 +848,14 @@ bool BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_HasStub(BSScript_Nati
 }   // namespace ns_BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_HasStub
 
 // @f4 0x1413aa410  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSLocAlias_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSLocAlias_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSLocAlias_IsValid()
 {
     return vtable != 0;
 }

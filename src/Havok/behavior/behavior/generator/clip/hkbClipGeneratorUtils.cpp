@@ -219,7 +219,7 @@ public:
 
 class hkbClipGeneratorUtils {
 public:
-    static void generateWeightedFloatSlots(int numFloatSlots, float* floatSlotValues, int numCharacterFloatSlots, const hkaAnimationBinding& binding, float weight, float* characterFloatSlotValues);
+    static void generateWeightedFloatSlots(int numFloatTracks, float* floatTracks, int numFloatSlots, const hkaAnimationBinding& binding, float weight, float* floatSlotsOut);
 };
 
 void hkbClipGeneratorUtils::generateWeightedFloatSlots(int numFloatTracks, float* floatTracks, int numFloatSlots, const hkaAnimationBinding& binding, float weight, float* floatSlotsOut) {

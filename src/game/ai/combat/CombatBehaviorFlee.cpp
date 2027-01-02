@@ -120,16 +120,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatBehaviorFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatBehaviorFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatBehaviorFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -5256,19 +5256,19 @@ CombatBlackboardKeyView_AITimeStamp* CombatBlackboardKey_BSTTuple_TESObjectREFR_
 
 // @f4 0x1411439a0  game/ai/combat/CombatBlackboard.h:54
 namespace ns_CombatBlackboardMember_ctor_BSTTuple {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatBlackboardMember_vftable_BSTTuple[];
 
-struct CombatInventoryItem {
+struct CombatBlackboardMember {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBlackboardMember_ctor_BSTTuple();
+    CombatBlackboardMember* CombatBlackboardMember_ctor_BSTTuple();
 };
 // Base class constructor.
-void CombatBlackboardMemberBase_ctor(CombatInventoryItem* item);
+void CombatBlackboardMemberBase_ctor(CombatBlackboardMember* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBlackboardMember_ctor_BSTTuple()
+// Constructor.
+CombatBlackboardMember* CombatBlackboardMember::CombatBlackboardMember_ctor_BSTTuple()
 {
     CombatBlackboardMemberBase_ctor(this);
     vftable = CombatBlackboardMember_vftable_BSTTuple;
@@ -9284,16 +9284,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorHide>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorHide>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorHide))) CombatBehaviorHide;
-    thread->GetObject<CombatBehaviorHide>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorHide))) CombatBehaviorHide;
+    apThread->GetObject<CombatBehaviorHide>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorHide_Enter
 

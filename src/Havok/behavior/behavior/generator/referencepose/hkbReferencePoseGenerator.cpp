@@ -169,13 +169,13 @@ struct hkbReferencePoseGenerator {
 
 void hkbReferencePoseGeneratorUtils_generateInternal(const char* data, void* value, uint32_t flags);
 
-void hkbReferencePoseGenerator_generate(hkbReferencePoseGenerator* first, Holder** second)
+void hkbReferencePoseGenerator_generate(hkbReferencePoseGenerator* first, Holder** context)
 {
     Chain* chain = first->chain;
     if (!chain)
-        chain = (*second)->branch->chain;
+        chain = (*context)->branch->chain;
 
-    Holder* holder = *second;
+    Holder* holder = *context;
     uint32_t flags = chain->unk30;
     void* value = chain->unk38;
     Table30* table = holder->table;

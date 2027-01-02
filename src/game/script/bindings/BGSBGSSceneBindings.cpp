@@ -188,9 +188,9 @@ void GameScript_mem_Scene_Stop(void*, void*, BGSScene* apSelf)
 // @f4 0x1413b5a70  game/script/bindings/BGSBGSSceneBindings.cpp:62
 // src: STRING "Scene" (the script object type name it passes); reasoned name. It forwards the type id 0x7E and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSSceneTypeToScript(void** owner)
+void GameScript_BindBGSSceneTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x7E, "Scene");
 }
 
@@ -1346,14 +1346,14 @@ bool BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub(BSScript_Native
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub
 
 // @f4 0x1413b6fc0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSScene_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSScene_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSScene_IsValid()
 {
     return vtable != 0;
 }

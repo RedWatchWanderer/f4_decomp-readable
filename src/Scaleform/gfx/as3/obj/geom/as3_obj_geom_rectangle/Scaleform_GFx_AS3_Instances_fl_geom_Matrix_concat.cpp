@@ -210,9 +210,9 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                // the map names this call ThrowUninitializedError (the PDB: ThrowTypeError); the shared map's name is what the
+                // the map names this call ThrowTypeError (the PDB: ThrowTypeError); the shared map's name is what the
                 // checker binds
-                void ThrowUninitializedError(const Error& e);
+                void ThrowTypeError(const Error& e);
 
             private:
                 unsigned char unknown000[0x2d0];
@@ -301,7 +301,7 @@ namespace Scaleform
                     {
                         if (!m)
                         {
-                            return (GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM())));
+                            return (GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM())));
                         }
                         Matrix2DDouble current = GetMatrix();
                         current.Append(m->GetMatrix());

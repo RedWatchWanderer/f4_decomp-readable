@@ -14,10 +14,10 @@
 
 void hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpConstraintCollisionFilter(void* apThis)
+void finishLoadedObjecthknpConstraintCollisionFilter(void* p)
 {
-	if (apThis)
-		hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141e05a10  Havok/physics/physics/classes/reflections/hknpConstraintCollisionFilterReflection.cpp:76

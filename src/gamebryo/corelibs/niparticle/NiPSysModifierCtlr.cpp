@@ -403,15 +403,15 @@ static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t
 
 // Points the object's owner at the object registered for it, or at itself.
 // src: RTTI (NiPSysModifierCtlr vtable slot 32), reasoned name
-void NiPSysModifierCtlr_ProcessClone(NiPSysModifierCtlr* object, HashTable* table)
+void NiPSysModifierCtlr_ProcessClone(NiPSysModifierCtlr* object, HashTable* kCloning)
 {
-    NiSingleInterpController_ProcessClone(object, table);
+    NiSingleInterpController_ProcessClone(object, kCloning);
 
     uint32_t hash;
     uint64_t value = 0;
     BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)object, 0);
 
-    HashEntry* entry = HashTable_Find(table, (uint64_t)object, hash);
+    HashEntry* entry = HashTable_Find(kCloning, (uint64_t)object, hash);
     if (entry != 0)
         value = entry->value;
 
@@ -419,7 +419,7 @@ void NiPSysModifierCtlr_ProcessClone(NiPSysModifierCtlr* object, HashTable* tabl
     if (object->linked != 0 && owner->linked != 0) {
         uint64_t ownerKey = (uint64_t)object->owner;
         BSCRC32_GenerateCRC_uint64(&hash, ownerKey, 0);
-        HashEntry* ownerEntry = HashTable_Find(table, ownerKey, hash);
+        HashEntry* ownerEntry = HashTable_Find(kCloning, ownerKey, hash);
         if (ownerEntry != 0)
             value = ownerEntry->value;
         owner->owner = (NiPSysModifierCtlr*)value;

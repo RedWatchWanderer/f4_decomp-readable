@@ -408,9 +408,9 @@ void hkpRagdollConstraintData_setMotor(hkpRagdollConstraintData* apArg1, int ind
 // @f4 0x141930290  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:310
 void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
-void hkpRagdollConstraintData_setTwistMotor(void* apArg1, void* apArg2)
+void hkpRagdollConstraintData_setTwistMotor(void* apArg1, void* motor)
 {
-    hkpRagdollConstraintData_setMotor(apArg1, hkpRagdollConstraintData_MotorIndex::MOTOR_TWIST, apArg2);
+    hkpRagdollConstraintData_setMotor(apArg1, hkpRagdollConstraintData_MotorIndex::MOTOR_TWIST, motor);
 }
 
 // @f4 0x1419302a0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:289
@@ -435,9 +435,9 @@ void* hkpRagdollConstraintData::getTwistMotor()
 // @f4 0x1419302b0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:333
 void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
-void hkpRagdollConstraintData_setPlaneMotor(void* apArg1, void* apArg2)
+void hkpRagdollConstraintData_setPlaneMotor(void* apArg1, void* motor)
 {
-    hkpRagdollConstraintData_setMotor(apArg1, hkpRagdollConstraintData_MotorIndex::MOTOR_PLANE, apArg2);
+    hkpRagdollConstraintData_setMotor(apArg1, hkpRagdollConstraintData_MotorIndex::MOTOR_PLANE, motor);
 }
 
 // @f4 0x1419302d0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:328
@@ -462,9 +462,9 @@ void* hkpRagdollConstraintData::getPlaneMotor()
 // @f4 0x1419302e0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:322
 void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
-void hkpRagdollConstraintData_setConeMotor(void* apArg1, void* apArg2)
+void hkpRagdollConstraintData_setConeMotor(void* apArg1, void* motor)
 {
-    hkpRagdollConstraintData_setMotor(apArg1, hkpRagdollConstraintData_MotorIndex::MOTOR_CONE, apArg2);
+    hkpRagdollConstraintData_setMotor(apArg1, hkpRagdollConstraintData_MotorIndex::MOTOR_CONE, motor);
 }
 
 // @f4 0x141930300  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:316
@@ -831,11 +831,11 @@ struct State
     float m_atoms_m_ballSocket_m_inertiaStabilizationFactor;
 };
 
-uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, uint32_t* counter, float value)
+uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, uint32_t* counter, float inertiaStabilizationFactorIn)
 {
     float high = 1.0f;
     float low = 0.0f;
-    float current = value;
+    float current = inertiaStabilizationFactorIn;
 
     *counter = 0;
 
@@ -1029,14 +1029,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkpRagdollConstraintData_operator_delete(GameObject* object, uint64_t index)
+void hkpRagdollConstraintData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141930770

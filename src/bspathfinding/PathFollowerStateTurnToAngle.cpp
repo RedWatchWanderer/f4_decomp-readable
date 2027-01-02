@@ -80,16 +80,16 @@ void PathFollowerStateTurnToAngle_dtor(DispatchObject* self)
 
 // @f4 0x142569fd0  bspathfinding/PathFollowerStateTurnToAngle.cpp:45
 // Copies the seven 32-bit values of the source record into the target from offset 0x8 on.
-void PathFollowerStateTurnToAngle_Init(char* target, const uint32_t* source)
+void PathFollowerStateTurnToAngle_Init(char* target, const uint32_t* arFaceTarget)
 {
     uint32_t* fields = reinterpret_cast<uint32_t*>(target + 8);
-    fields[0] = source[0];
-    fields[4] = source[4];
-    fields[1] = source[1];
-    fields[2] = source[2];
-    fields[3] = source[3];
-    fields[5] = source[5];
-    fields[6] = source[6];
+    fields[0] = arFaceTarget[0];
+    fields[4] = arFaceTarget[4];
+    fields[1] = arFaceTarget[1];
+    fields[2] = arFaceTarget[2];
+    fields[3] = arFaceTarget[3];
+    fields[5] = arFaceTarget[5];
+    fields[6] = arFaceTarget[6];
 }
 
 // @f4 0x14256a000  bspathfinding/PathFollowerStateTurnToAngle.cpp:57

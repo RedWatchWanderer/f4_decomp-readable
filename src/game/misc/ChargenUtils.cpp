@@ -1421,26 +1421,26 @@ struct BGSChargenUtils {
     uint8_t pad0e0[0x438];
     bool bNeedsFullUpdate;                      // 518
 
-    void BGSChargenUtils_SetHeadPart(int slot, uint32_t index);
+    void BGSChargenUtils_SetHeadPart(int aeType, uint32_t auiIndex);
 };
 
 // Put choice `index` of the slot's list on the NPC (or the race default), and record the change.
-void BGSChargenUtils::BGSChargenUtils_SetHeadPart(int slot, uint32_t auiIndex)
+void BGSChargenUtils::BGSChargenUtils_SetHeadPart(int aeType, uint32_t auiIndex)
 {
-    BGSHeadPart* poldPart = TESNPC_GetHeadPart_2(pTargetNPC, slot);
+    BGSHeadPart* poldPart = TESNPC_GetHeadPart_2(pTargetNPC, aeType);
     if (poldPart != NULL)
     {
         TESNPC_RemoveHeadPart(pTargetNPC, poldPart, true);
     }
     BGSHeadPart* pnewPart = NULL;
-    if (auiIndex < choices[slot].size)
+    if (auiIndex < choices[aeType].size)
     {
-        pnewPart = choices[slot].data[auiIndex];
+        pnewPart = choices[aeType].data[auiIndex];
     }
     if (pnewPart == NULL)
     {
         TESRace* race = pTargetNPC->pFormRace;
-        pnewPart = TESRace_GetDefaultHeadPart(race, pTargetNPC->GetSex(), slot);
+        pnewPart = TESRace_GetDefaultHeadPart(race, pTargetNPC->GetSex(), aeType);
     }
     if (pnewPart != NULL)
     {
@@ -1449,7 +1449,7 @@ void BGSChargenUtils::BGSChargenUtils_SetHeadPart(int slot, uint32_t auiIndex)
     if (poldPart != pnewPart)
     {
         pTargetNPC->AddChange(0x800);
-        if (slot == 2)
+        if (aeType == 2)
         {
             void* manager = TaskQueueInterface_pInstance;
             Handle handle;
@@ -4065,16 +4065,16 @@ struct BGSChargenUtils_GetSkinToneColor_Data
 // Reasoned: the value of an entry of the data (0x350), none when out of range.
 struct BGSChargenUtils_GetSkinToneColor_Object
 {
-    void* BGSChargenUtils_GetSkinToneColor(uint32_t index) const;
+    void* BGSChargenUtils_GetSkinToneColor(uint32_t auiIndex) const;
 
     uint8_t             unk00[0x350];
     BGSChargenUtils_GetSkinToneColor_Data* pSkinToneCustomizationPalette; // 0x350
 };
 
-void* BGSChargenUtils_GetSkinToneColor_Object::BGSChargenUtils_GetSkinToneColor(uint32_t index) const
+void* BGSChargenUtils_GetSkinToneColor_Object::BGSChargenUtils_GetSkinToneColor(uint32_t auiIndex) const
 {
-    if (pSkinToneCustomizationPalette && index < pSkinToneCustomizationPalette->ColorValuesA_iSize)
-        return pSkinToneCustomizationPalette->ColorValuesA_pBuffer[index].pColor;
+    if (pSkinToneCustomizationPalette && auiIndex < pSkinToneCustomizationPalette->ColorValuesA_iSize)
+        return pSkinToneCustomizationPalette->ColorValuesA_pBuffer[auiIndex].pColor;
     return NULL;
 }
 
@@ -9143,7 +9143,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_a826d9467652dd06118a827192ed2c7d_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_a826d946(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_a826d946(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -9161,7 +9161,7 @@ struct Worka826d946 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_a826d946<Worka826d946>(Worka826d946& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_a826d946<Worka826d946>(Worka826d946& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -9180,7 +9180,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_a826d946<Worka8
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -9860,11 +9860,11 @@ inline BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* Find(BSTScatt
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -9875,11 +9875,11 @@ bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_NoOpPreviousValueFunct
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* freeEntry = BSTScatterTableKernel_GetNewEntry_LooksMenuEvent(table, entries);
+                BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* freeEntry = BSTScatterTableKernel_GetNewEntry_LooksMenuEvent(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -11735,7 +11735,7 @@ extern void* BSResource_REntryCache_Acquire_lambda_bca97883(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BSTextureDB(BSResource_EntryDBBase* owner, void* arNameID, void** output, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_BSTextureDB(BSResource_EntryDBBase* owner, void* arNameID, void** arpEntry, bool abCreateIfNotExist)
 {
     void* pentry;
     if (abCreateIfNotExist) {
@@ -11752,7 +11752,7 @@ bool BSResource_EntryDBBase_GetEntry_BSTextureDB(BSResource_EntryDBBase* owner, 
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.pPtr);
         }
     }
-    *output = pentry;
+    *arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSTextureDB
@@ -12039,10 +12039,10 @@ struct TESRace_QAvailableHairColors_Data {
     void* unk20;
 };
 
-extern "C" void* TESRace_QAvailableHairColors(TESRace_QAvailableHairColors_Struct* self, int32_t index)
+extern "C" void* TESRace_QAvailableHairColors(TESRace_QAvailableHairColors_Struct* self, int32_t aeSex)
 {
     void** array = self->unk698;
-    void* ptr = array[index];
+    void* ptr = array[aeSex];
 
     if (ptr != nullptr)
     {
@@ -12427,13 +12427,13 @@ template BSTDefaultScatterTable<unsigned int, BGSCharacterTint::Template::Group 
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSChargenUtils {
 extern char BSTScatterTableKernel_deadbeef_BGSChargenUtils;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BGSChargenUtils() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSChargenUtils() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BGSChargenUtils() const
 {
     return &BSTScatterTableKernel_deadbeef_BGSChargenUtils;
 }
@@ -12443,13 +12443,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BG
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_LooksMenuEvent {
 extern char BSTScatterTableKernel_deadbeef_LooksMenuEvent;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_LooksMenuEvent() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_LooksMenuEvent() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_LooksMenuEvent() const
 {
     return &BSTScatterTableKernel_deadbeef_LooksMenuEvent;
 }
@@ -13162,20 +13162,20 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_LooksMenuEvent_EventType_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* apTable, uint32_t auiHashValue, const SetEntry* apEntry)
 {
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+    SetEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
     if (!phead->next) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    SetEntry* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    SetEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = phead->next;
@@ -13504,12 +13504,12 @@ void init_bhkConvert_vHk2BSScaleSC_ChargenUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ChargenUtils
 
 // @f4 0x142bd7550
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

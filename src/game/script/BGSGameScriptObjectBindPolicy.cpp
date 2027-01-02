@@ -69,10 +69,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSGameScriptObjectBindPolicy_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSGameScriptObjectBindPolicy_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -86,10 +86,10 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSGameScriptObjectBindPolicy_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSGameScriptObjectBindPolicy_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
@@ -2245,11 +2245,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_uint64_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_uint64_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<unsigned __int64,unsigned __int64>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2594,7 +2594,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_6431ab121f50d37dcf41edb9deea62fc_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_6431ab12(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_6431ab12(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -2612,7 +2612,7 @@ struct Work6431ab12 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_6431ab12<Work6431ab12>(Work6431ab12& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_6431ab12<Work6431ab12>(Work6431ab12& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -2631,7 +2631,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_6431ab12<Work64
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -2768,7 +2768,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<GameScript::`anonymous_namespace'::ConvertPropertyFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_ConvertPropertyFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_ConvertPropertyFunctor(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -2790,7 +2790,7 @@ struct ConvertPropertyFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void PropertyTable::BSTScatterTableBase_ForEachImpl_ConvertPropertyFunctor<GameScript::ConvertPropertyFunctor>(GameScript::ConvertPropertyFunctor& functor)
+void PropertyTable::BSTScatterTableBase_ForEachImpl_ConvertPropertyFunctor<GameScript::ConvertPropertyFunctor>(GameScript::ConvertPropertyFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -2809,7 +2809,7 @@ void PropertyTable::BSTScatterTableBase_ForEachImpl_ConvertPropertyFunctor<GameS
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -6632,15 +6632,15 @@ struct UniqueIDCompareFunctor {
     const void* const* vtable;
     uint16_t usTargetID;         // +0x08
 
-    bool CompareData(const BGSInventoryItem::Stack& stack) const;
+    bool CompareData(const BGSInventoryItem::Stack& aStack) const;
 };
 
 // True when the stack's extra data carries this functor's unique id.
-bool UniqueIDCompareFunctor::CompareData(const BGSInventoryItem::Stack& stack) const
+bool UniqueIDCompareFunctor::CompareData(const BGSInventoryItem::Stack& aStack) const
 {
     uint16_t stackID = 0;
     uint32_t baseID = 0;
-    stack.spExtra->GetUniqueID(stackID, baseID);
+    aStack.spExtra->GetUniqueID(stackID, baseID);
     return stackID == usTargetID;
 }
 
@@ -7591,9 +7591,9 @@ int GameScript_ConvertPropertyFunctor_QNonConvertedProperties(const UnknownRecor
 
 // @f4 0x141325c40  bsscript/BSScriptBoundScript.h:172
 // src: PDB 1.10.155 name BSScript::BoundScript::QProperty; description (ours): returns a 32-byte record address after a 24-byte prefix.
-unsigned char* BSScript_BoundScript_QProperty(unsigned char* base, unsigned int index)
+unsigned char* BSScript_BoundScript_QProperty(unsigned char* base, unsigned int auiIndex)
 {
-    return base + (static_cast<unsigned __int64>(index) * 32 + 24);
+    return base + (static_cast<unsigned __int64>(auiIndex) * 32 + 24);
 }
 
 // @f4 0x141325c50  bsscript/BSScriptBoundScript.h:166
@@ -7679,13 +7679,13 @@ void* BSTScatterTableKernel_QTerminatorAddr_SimpleValue()
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_Variable {
 extern char BSTScatterTableKernel_deadbeef_Variable;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_Variable() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Variable() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_Variable() const
 {
     return &BSTScatterTableKernel_deadbeef_Variable;
 }
@@ -8007,12 +8007,12 @@ struct Source {
 };
 
 // Resolve a source's code, then dispatch the command with the caller's value.
-void BSTHashMapBase_RemoveAt_ObjectBindPolicy(Container* container, Source* aKey, void* value) {
+void BSTHashMapBase_RemoveAt_ObjectBindPolicy(Container* container, Source* aKey, void* aValue) {
     CommandRecord* cmd = &container->command;
     int code;
     BSCRC32_GenerateCRC_uint64(&code, aKey->key, 0);
 
-    __declspec(align(16)) void* result = value;
+    __declspec(align(16)) void* result = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy(cmd, cmd->target, code, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_ObjectBindPolicy
@@ -8044,15 +8044,15 @@ struct Table
 	void*    entries;  // 20
 
 	void BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_ObjectBindPolicy(void* const& a_key, void* a_value);
+	void BSTScatterTableBase_RemoveAtImpl_ObjectBindPolicy(void* const& aKey, void* aValue);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_ObjectBindPolicy(void* const& aKey, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_ObjectBindPolicy(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
 	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
+	void* value = aValue;
 	t->BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy(t->entries, hash, aKey, value);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_ObjectBindPolicy
@@ -8094,20 +8094,20 @@ inline BSTScatterTableEntry_BSFixedString_BSScript_Variable* GetFreeEntry(BSTSca
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameScriptObjectBindPolicy_2(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BSScript_Variable* entries, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_BSScript_Variable* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameScriptObjectBindPolicy_2(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BSScript_Variable* apTable, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_BSScript_Variable* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry_BSFixedString_BSScript_Variable* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry_BSFixedString_BSScript_Variable* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry_BSFixedString_BSScript_Variable* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry_BSFixedString_BSScript_Variable* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry_BSFixedString_BSScript_Variable* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry_BSFixedString_BSScript_Variable* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;

@@ -4460,9 +4460,9 @@ bool VATSMenu_lambda_b94130d2_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool VATSMenu_lambda_2dd6820a_operator_call(void*, void** handle)
+bool VATSMenu_lambda_2dd6820a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -5534,7 +5534,7 @@ struct FunctionBase {
     uint8_t unk08[0x18];
 };
 
-void BSGFxFunctionBase_ctor(void* function, VatsCallbackTarget* target, void* arg1, void* arg2);
+void BSGFxFunctionBase_ctor(void* function, VatsCallbackTarget* arOwner, void* arFuncName, void* arFlashTarget);
 
 // A member function of an object, called back later.  src: RTTI (class key)
 template <class T>
@@ -6088,11 +6088,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_VATSMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_VATSMenu(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<NiPointer<TESObjectREFR>,NiPointer<TESObjectREFR> >& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7110,16 +7110,16 @@ struct InventoryEntries {
         return iterator;
     }
 
-    int BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& visitor);
+    int BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& functor);
 };
 
-int InventoryEntries::BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& visitor)
+int InventoryEntries::BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& functor)
 {
     int result = 1;
     InventoryEntry* entry = GetIterator(0);
     InventoryEntry* end = GetIterator(count);
     while (entry != end) {
-        result = visitor.VATSMenu_lambda_cd0547c1_operator_call(entry);
+        result = functor.VATSMenu_lambda_cd0547c1_operator_call(entry);
         if (result != 1)
             break;
         ++entry;
@@ -12548,12 +12548,12 @@ struct Deletable
 	virtual ~Deletable();
 };
 
-void std_unique_ptr_reset_VATSMenuPrivate(Deletable** apThis, Deletable* apObject)
+void std_unique_ptr_reset_VATSMenuPrivate(Deletable** apThis, Deletable* _Ptr)
 {
-	if (apObject != *apThis)
+	if (_Ptr != *apThis)
 	{
 		if (*apThis)
 			delete (*apThis);
-		*apThis = apObject;
+		*apThis = _Ptr;
 	}
 }

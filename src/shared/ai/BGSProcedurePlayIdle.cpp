@@ -47,10 +47,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedurePlayIdle_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedurePlayIdle_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -87,13 +87,13 @@ bool Holder::BGSProcedurePlayIdle_lambda_3763db3e_operator_call(BSModelDB_Handle
 struct Value32 {
     uint32_t value;
 
-    Value32& BGSProcedurePlayIdle_lambda_3917b636_ctor(const Value32& other);
+    Value32& BGSProcedurePlayIdle_lambda_3917b636_ctor(const Value32& _AeNewPriority);
 };
 
 // Copies the value from another wrapper and returns this one.
-Value32& Value32::BGSProcedurePlayIdle_lambda_3917b636_ctor(const Value32& other)
+Value32& Value32::BGSProcedurePlayIdle_lambda_3917b636_ctor(const Value32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -357,12 +357,12 @@ struct Inner
 class Caller
 {
 public:
-    void BGSProcedurePlayIdleExecState_CleanUp(BGSProcedureCleanUpContext* arg2);
+    void BGSProcedurePlayIdleExecState_CleanUp(BGSProcedureCleanUpContext* arContext);
 };
 
-void Caller::BGSProcedurePlayIdleExecState_CleanUp(BGSProcedureCleanUpContext* self)
+void Caller::BGSProcedurePlayIdleExecState_CleanUp(BGSProcedureCleanUpContext* arContext)
 {
-    Inner* ractor = reinterpret_cast<Inner*>(self->rActor);
+    Inner* ractor = reinterpret_cast<Inner*>(arContext->rActor);
     void* pproc = ractor->pCurrentProcess;
     if (!pproc)
         return;
@@ -480,7 +480,7 @@ void BGSProcedurePlayIdleExecState_InitLoadGame()
 }
 
 // @f4 0x140013400  game/ai/AIProcess.h:1380
-void* BGSProcedurePlayIdle_lambda_45e52a22_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSProcedurePlayIdle_lambda_45e52a22_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140013410  game/ai/AIProcess.h:1380
 namespace ns_BGSProcedurePlayIdle_lambda_45e52a22_operator_call {
@@ -661,9 +661,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BGSProcedurePlayIdle_lambda_efb08c9a_operator_call(void* context, void* const& item)
+bool BGSProcedurePlayIdle_lambda_efb08c9a_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1658,9 +1658,9 @@ struct Record
     unsigned int unk2cc;
     unsigned int m_uFlags;
 };
-bool Actor_GetBit(const Record* record, unsigned int mask)
+bool Actor_GetBit(const Record* record, unsigned int uMask)
 {
-    return (record->m_uFlags & mask) != 0;
+    return (record->m_uFlags & uMask) != 0;
 }
 
 // @f4 0x1400146c0  shared/ai/IPackageData.h:148
@@ -1768,9 +1768,9 @@ template bool BSTArray<unsigned int, BSScrapArrayAllocator>::InitialSetup(unsign
 // @f4 0x140014820  shared/ai/BGSProcedure.h:342
 extern void* kProcedurePlayIdleParamTypes[];
 
-void* BGSProcedureTyped_QExpectedParamName_kProcedurePlayIdleParamTypes(unsigned int, unsigned int index)
+void* BGSProcedureTyped_QExpectedParamName_kProcedurePlayIdleParamTypes(unsigned int, unsigned int iparamIndex)
 {
-    return kProcedurePlayIdleParamTypes[(uint64_t)index * 3];
+    return kProcedurePlayIdleParamTypes[(uint64_t)iparamIndex * 3];
 }
 
 // @f4 0x140014840  shared/ai/BGSProcedure.h:336
@@ -2382,12 +2382,12 @@ struct CountedEntry {
     uint64_t field_8;
 };
 
-extern CountedEntry BSTSingletonSDMBase_pinstanceS_Pathing;
+extern CountedEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Walks the table backwards from its end, releasing each object reference.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedurePlayIdle() {
     int index = 0x1fffff;
-    CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    CountedEntry* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; index >= 0; --index) {
         --cursor;
         NiRefObject* object = cursor->object;

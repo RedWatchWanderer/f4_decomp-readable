@@ -419,13 +419,13 @@ typedef int (*Evaluation)(TESObjectREFR*);
 struct PipboyWorkshopData {
     unsigned char header[0xe0];
     PropertyIndex<Evaluation> RatingUpdateFunctions;
-    void UpdateWorkshopRatings(PipboyObject& root, TESObjectREFR& record);
+    void UpdateWorkshopRatings(PipboyObject& arWorkshopEntry, TESObjectREFR& arWorkshop);
 };
 extern unsigned PipboyArray_GetSize(PipboyArray* array);
 extern BSFixedString PipboyWorkshopData_WorkshopDataListKeySC, PipboyWorkshopData_TextKeySC, PipboyWorkshopData_RatingKeySC, PipboyWorkshopData_RaiderKeySC;
 extern void* MapMarkerRaider_DO_pForm;
 
-void PipboyWorkshopData::UpdateWorkshopRatings(PipboyObject& arWorkshopEntry, TESObjectREFR& record) {
+void PipboyWorkshopData::UpdateWorkshopRatings(PipboyObject& arWorkshopEntry, TESObjectREFR& arWorkshop) {
     PipboyArray* list = arWorkshopEntry.get<PipboyArray>(PipboyWorkshopData_WorkshopDataListKeySC);
     unsigned count = PipboyArray_GetSize(list);
     int overallWorkshopRating = 0;
@@ -438,7 +438,7 @@ void PipboyWorkshopData::UpdateWorkshopRatings(PipboyObject& arWorkshopEntry, TE
         bool found = RatingUpdateFunctions.find(key, evaluate);
         BSFixedStringCS_dtor(&key);
         if (found) {
-            int rateValue = evaluate(&record);
+            int rateValue = evaluate(&arWorkshop);
             item->get<PipboyScalar<int> >(PipboyWorkshopData_RatingKeySC)->set(rateValue);
             if (rateValue < 0)
                 overallWorkshopRating = -1;
@@ -446,7 +446,7 @@ void PipboyWorkshopData::UpdateWorkshopRatings(PipboyObject& arWorkshopEntry, TE
     }
     void* keyword = MapMarkerRaider_DO_pForm;
     PipboyScalar<bool>* flag = arWorkshopEntry.get<PipboyScalar<bool> >(PipboyWorkshopData_RaiderKeySC);
-    flag->set(record.keywords.HasKeyword(keyword, 0) != 0);
+    flag->set(arWorkshop.keywords.HasKeyword(keyword, 0) != 0);
     arWorkshopEntry.get<PipboyScalar<int> >(PipboyWorkshopData_RatingKeySC)->set(overallWorkshopRating);
 }
 }   // namespace ns_PipboyWorkshopData_UpdateWorkshopRatings

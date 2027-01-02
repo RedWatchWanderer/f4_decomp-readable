@@ -41,7 +41,7 @@ struct TESImageSpaceModifier {
     NiFloatInterpolator* hdr[9][2]; NiFloatInterpolator* unusedHdr[16]; NiFloatInterpolator* cinema[3][2]; NiFloatInterpolator* unusedCinema[2];
     NiFloatInterpolator *BlurInterpolator, *DoubleInterpolator, *tint, *fade, *RadialBlurStrengthInterpolator, *RadialBlurRampupInterpolator, *RadialBlurStartInterpolator, *RadialBlurRampDownInterpolator, *RadialBlurDownStartInterpolator;
     NiFloatInterpolator *DepthOfFieldStrengthInterpolator, *DepthOfFieldDistanceInterpolator, *DepthOfFieldRangeInterpolator, *DepthOfFieldVignetteRadiusInterpolator, *DepthOfFieldVignetteStrengthInterpolator, *MotionBlurStrengthInterpolator;
-    void Apply(float elapsed, float weight, NiAVObject* camera);
+    void Apply(float afAge, float afStrength, NiAVObject* apTarget);
 };
 struct Effects {
     Tint fade; float blur, doubleVision, radialStrength, rampUp, startRadius, rampDown, downStart;
@@ -77,7 +77,7 @@ inline void SampleTint(NiFloatInterpolator* track, float time, float weight, Col
 
 // Samples the two image-space modifier layers and applies their weighted camera effects.
 // src: reasoned from the HDR, tint, radial blur and focus tracks
-void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarget) {
+void TESImageSpaceModifier::Apply(float afAge, float afStrength, NiAVObject* apTarget) {
     if (Data_bAnimatable) {
         afAge /= Data_fDuration;
         if (afAge > 1.0f) afAge = 1.0f;
@@ -100,8 +100,8 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
     }
     Color colval = {0.0f, 0.0f, 0.0f, 0.0f};
     Effects kmodData;
-    SampleTint(tint, afAge, weight, colval, kbaseData[0].tint);
-    SampleTint(fade, afAge, weight, colval, kmodData.fade);
+    SampleTint(tint, afAge, afStrength, colval, kbaseData[0].tint);
+    SampleTint(fade, afAge, afStrength, colval, kmodData.fade);
     float fblurval, fdoubleval, fradialblurstr, fradialblurrampup, fradialblurstart, fradialblurrampdown, fradialblurdownstart;
     float fdofstrength, fdofdistance, fdofrange, fdofvignetteradius, fdofvignettestrength, fmbstr;
     NiFloatInterpolator::Sample(this->BlurInterpolator, afAge, fblurval);
@@ -117,10 +117,10 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
     NiFloatInterpolator::Sample(this->DepthOfFieldVignetteRadiusInterpolator, afAge, fdofvignetteradius);
     NiFloatInterpolator::Sample(this->DepthOfFieldVignetteStrengthInterpolator, afAge, fdofvignettestrength);
     NiFloatInterpolator::Sample(this->MotionBlurStrengthInterpolator, afAge, fmbstr);
-    fblurval *= weight;
+    fblurval *= afStrength;
     BSClamp(fblurval, 0.0f, 7.0f);
     kmodData.blur = fblurval;
-    kmodData.doubleVision = fdoubleval * weight;
+    kmodData.doubleVision = fdoubleval * afStrength;
     Point kcenter = this->Data_RadialBlurCenter;
     if (Data_bUseTargetForRadialBlur && apTarget) {
         apTarget->methods->UpdateWorldBound(apTarget);
@@ -129,7 +129,7 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
         Point middle = {0.5f, 0.5f};
         kcenter = middle;
     }
-    kmodData.radialStrength = fradialblurstr * weight;
+    kmodData.radialStrength = fradialblurstr * afStrength;
     kmodData.rampUp = fradialblurrampup;
     kmodData.startRadius = fradialblurstart;
     kmodData.rampDown = fradialblurrampdown;
@@ -149,14 +149,14 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
         kcenter = bottom;
         fdofstrength = 0.0f;
     }
-    kmodData.focusStrength = fdofstrength * weight;
+    kmodData.focusStrength = fdofstrength * afStrength;
     kmodData.flags = static_cast<float>(Data_ucDepthOfFieldMode);
     kmodData.focus.x = kcenter.x;
     kmodData.focus.y = kcenter.y;
     kmodData.focusDistance = fdofvignetteradius;
     kmodData.focusRange = fdofvignettestrength;
     kmodData.focusRadius = fmbstr;
-    ImageSpaceManager_ApplyModifier(ImageSpaceManager_pInstance, &kbaseData[0], &kbaseData[1], &kmodData, weight);
+    ImageSpaceManager_ApplyModifier(ImageSpaceManager_pInstance, &kbaseData[0], &kbaseData[1], &kmodData, afStrength);
 }
 
 // @f4 0x14039be20  gamebryo/corelibs/nimain/NiColor.inl:178

@@ -383,7 +383,7 @@ void BSGFxDisplayObjectScopedUpdate::AlignVertical(VERTICAL_ALIGNMENT eAlignment
 struct ProgressValue
 {
 	void BSGFxDisplayObjectScopedUpdate_SetAlpha(float a_value);  // apply
-	float BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float a_delta);
+	float BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float fDelta);
 
 	uint64_t RefDisplayObject;  // 00
 	uint64_t unk08;  // 08
@@ -395,9 +395,9 @@ struct ProgressValue
 	double BeginningDisplayInfo_Alpha;    // 38
 };
 
-float ProgressValue::BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float a_delta)
+float ProgressValue::BSGFxDisplayObjectScopedUpdate_ModifyAlpha(float fDelta)
 {
-	float result = (float)BeginningDisplayInfo_Alpha + a_delta;
+	float result = (float)BeginningDisplayInfo_Alpha + fDelta;
 	float clamped;
 	if (result > 100.0f)
 		clamped = 100.0f;

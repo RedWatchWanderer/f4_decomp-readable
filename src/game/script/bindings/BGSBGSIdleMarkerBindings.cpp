@@ -8,9 +8,9 @@
 // @f4 0x1412c7860  game/script/bindings/BGSBGSIdleMarkerBindings.cpp:18
 // src: STRING "IdleMarker" (the script object type name it passes); reasoned name. It forwards the type id 0x31 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSIdleMarkerTypeToScript(layout::BSTSmartPointer_IVirtualMachine* owner)
+void GameScript_BindBGSIdleMarkerTypeToScript(layout::BSTSmartPointer_IVirtualMachine* apVM)
 {
-    void* vm = owner->pPtr;
+    void* vm = apVM->pPtr;
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x31, "IdleMarker");
 }

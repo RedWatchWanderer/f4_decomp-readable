@@ -69,13 +69,13 @@ struct Tree
 
     void std_Tree_Erase_Tset_traits_basic_string(TreeNode* node);
     TreeIterator std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(TreeIterator position);
-    TreeIterator std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIterator first, TreeIterator last);
+    TreeIterator std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIterator _First, TreeIterator _Last);
 };
 
 // Erases the range [first, last) of a tree and returns the iterator after it.
-TreeIterator Tree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIterator first, TreeIterator last)
+TreeIterator Tree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIterator _First, TreeIterator _Last)
 {
-    if (first.node == _Myhead->_Left && last.node == _Myhead)
+    if (_First.node == _Myhead->_Left && _Last.node == _Myhead)
     {
         std_Tree_Erase_Tset_traits_basic_string(_Myhead->_Parent);
         _Myhead->_Parent = _Myhead;
@@ -84,9 +84,9 @@ TreeIterator Tree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIter
         _Mysize = 0;
         return TreeIterator(_Myhead->_Left);
     }
-    while (first != last)
-        std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(first++);
-    return first;
+    while (_First != _Last)
+        std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2(_First++);
+    return _First;
 }
 
 // @f4 0x1414955a0  VC/xtree:1323

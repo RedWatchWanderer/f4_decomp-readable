@@ -326,19 +326,19 @@ NiTriShape::NiTriShape(uint16_t usVertices, NiGeometryData::TPtrAllocation<NiPoi
 
 // @f4 0x141bca440  gamebryo/corelibs/nimain/NiTriShape.cpp:100
 namespace ns_NiTriShape_ctor_NiTriShapeData {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const NiTriShape_vftable[];
 
-struct CombatInventoryItem {
+struct NiTriShape {
     const void* const* vftable;
 
-    CombatInventoryItem* NiTriShape_ctor_NiTriShapeData();
+    NiTriShape* NiTriShape_ctor_NiTriShapeData();
 };
 // Base class constructor.
-void NiTriBasedGeom_ctor_NiTriBasedGeomData(CombatInventoryItem* item);
+void NiTriBasedGeom_ctor_NiTriBasedGeomData(NiTriShape* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiTriShape_ctor_NiTriShapeData()
+// Constructor.
+NiTriShape* NiTriShape::NiTriShape_ctor_NiTriShapeData()
 {
     NiTriBasedGeom_ctor_NiTriBasedGeomData(this);
     vftable = NiTriShape_vftable;

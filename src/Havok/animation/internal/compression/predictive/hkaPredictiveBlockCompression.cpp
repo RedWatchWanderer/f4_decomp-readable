@@ -478,13 +478,13 @@ namespace hkaPredictiveBlockCompression
 }   // namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock
 
 // @f4 0x142015aa0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:145
-bool hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(int value, int numBits)
+bool hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(int value, int bitlen)
 {
-    if (numBits == 0)
+    if (bitlen == 0)
     {
         return value == 0;
     }
-    int shiftedValue = value >> (numBits - 1);
+    int shiftedValue = value >> (bitlen - 1);
     return shiftedValue == -1 || shiftedValue == 0;
 }
 
@@ -551,25 +551,25 @@ void hkaPredictiveBlockCompression::ScalarEncoder::writeBits(unsigned char* data
 // @f4 0x142015d50  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:237
 uint32_t hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(const uint16_t* source, int count, char** output);
 
-void hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock(const uint16_t* source, int count, char** output, uint8_t* result)
+void hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock(const uint16_t* data, int nitems, char** out, uint8_t* sizebyte)
 {
     uint32_t first;
     uint32_t second;
-    if (count > 8)
+    if (nitems > 8)
     {
-        first = hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(source, 8, output);
-        second = hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(source + 8, count - 8, output);
+        first = hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(data, 8, out);
+        second = hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(data + 8, nitems - 8, out);
     }
     else
     {
-        first = hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(source, count, output);
-        **output = 0;
-        ++*output;
+        first = hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(data, nitems, out);
+        **out = 0;
+        ++*out;
         second = 1;
     }
     uint8_t high = (uint8_t)(first - 1);
     uint8_t low = (uint8_t)(second - 1);
-    *result = (uint8_t)((high << 4) | low);
+    *sizebyte = (uint8_t)((high << 4) | low);
 }
 
 // @f4 0x142015e20  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:795

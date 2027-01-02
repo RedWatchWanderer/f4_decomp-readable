@@ -275,12 +275,12 @@ struct hkbContext {
 extern const uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 
 // Reacts to a matching event id: resets the first state and sets the output flag, or marks the second state.
-void BSLookAtModifier_handleEvent(BSLookAtModifier* modifier, hkbContext* output, const uint32_t* eventId)
+void BSLookAtModifier_handleEvent(BSLookAtModifier* modifier, hkbContext* context, const uint32_t* eventId)
 {
     if (modifier->m_restoreDefaultRefPosEventId != 0xffffffff && modifier->m_restoreDefaultRefPosEventId == *eventId) {
         modifier->m_buseCustomRefPose = 0;
         modifier->m_refPoseGain = 0;
-        output->m_eventTriggeredTransition |= hkbContextConstants_cEventChangedNodeStateFlagC;
+        context->m_eventTriggeredTransition |= hkbContextConstants_cEventChangedNodeStateFlagC;
         return;
     }
     if (modifier->m_snapToTargetEventId != 0xffffffff && modifier->m_snapToTargetEventId == *eventId) {

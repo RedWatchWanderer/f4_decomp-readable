@@ -295,13 +295,13 @@ extern "C" float IMovementState_DenormalizeSpeed(void* apActor, float aValue);
 
 // Returns the jump's current value through the result pointer.
 // src: reasoned name (MovementMessageJump virtual, vtable slot 10)
-bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* msg, float* result)
+bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* arUpdateData, float* arOutPrepareData)
 {
     (void)self;
 
-    IMovementValue* valueSource = *(IMovementValue**)((char*)msg->spRequest + 0x100);
+    IMovementValue* valueSource = *(IMovementValue**)((char*)arUpdateData->spRequest + 0x100);
     float fmaxSpeed = valueSource->GetMaxSpeed();
-    *result = IMovementState_DenormalizeSpeed(msg->rMovementState, fmaxSpeed);
+    *arOutPrepareData = IMovementState_DenormalizeSpeed(arUpdateData->rMovementState, fmaxSpeed);
     return true;
 }
 

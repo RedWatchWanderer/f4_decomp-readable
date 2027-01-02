@@ -203,7 +203,7 @@ struct Object
     int32_t m_inputTrianglesSubset_m_size;
 };
 
-uint8_t* hclBoneSpaceMeshMeshDeformOperator_spuSupported(Object* object, uint8_t* result, Array* array)
+uint8_t* hclBoneSpaceMeshMeshDeformOperator_spuSupported(Object* object, uint8_t* result, Array* clothInstance)
 {
     int32_t count = object->m_inputTrianglesSubset_m_size;
     if (count > 0x400)
@@ -212,7 +212,7 @@ uint8_t* hclBoneSpaceMeshMeshDeformOperator_spuSupported(Object* object, uint8_t
         return result;
     }
     int64_t index = object->m_inputBufferIdx;
-    Item* item = array->m_buffers_m_data[index];
+    Item* item = clothInstance->m_buffers_m_data[index];
     if (item->m_positions_m_numElements > 0x400)
     {
         *result = 0;

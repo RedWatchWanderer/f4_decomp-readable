@@ -2053,24 +2053,24 @@ uint32_t TESIdleForm::TESIdleForm_GetSequence() const
 // Reasoned: sets or clears flag bits in the byte at 0x2a.
 struct TESIdleForm_SetFlag_Object
 {
-    void TESIdleForm_SetFlag(uint8_t mask, bool on);
+    void TESIdleForm_SetFlag(uint8_t aiFlag, bool abVal);
 
     uint8_t unk00[0x2a];
     uint8_t data_cFlags; // 0x2a
 };
 
-void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
+void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t aiFlag, bool abVal)
 {
-    if (on)
-        data_cFlags |= mask;
+    if (abVal)
+        data_cFlags |= aiFlag;
     else
-        data_cFlags &= ~mask;
+        data_cFlags &= ~aiFlag;
 }
 
 // @f4 0x1405a9e70  shared/tesforms/character/TESIdleForm.h:137
 // src: PDB 1.10.155 name TESIdleForm::SetLooseIdle; description (ours): sets or clears one field bit according to the requested state.
-void TESIdleForm_SetLooseIdle(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESIdleForm_SetLooseIdle(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags |= 0x1;
     } else {
         reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags &= ~0x1;

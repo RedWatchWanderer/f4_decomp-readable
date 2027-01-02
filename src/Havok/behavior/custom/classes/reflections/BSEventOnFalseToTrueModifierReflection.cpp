@@ -7,10 +7,10 @@
 
 void BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSEventOnFalseToTrueModifier(void* apThis)
+void finishLoadedObjectBSEventOnFalseToTrueModifier(void* p)
 {
-	if (apThis)
-		BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1350  Havok/behavior/custom/classes/reflections/BSEventOnFalseToTrueModifierReflection.cpp:205

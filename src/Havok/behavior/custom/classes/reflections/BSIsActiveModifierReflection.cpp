@@ -7,10 +7,10 @@
 
 void BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSIsActiveModifier(void* apThis)
+void finishLoadedObjectBSIsActiveModifier(void* p)
 {
-	if (apThis)
-		BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df16d0  Havok/behavior/custom/classes/reflections/BSIsActiveModifierReflection.cpp:231

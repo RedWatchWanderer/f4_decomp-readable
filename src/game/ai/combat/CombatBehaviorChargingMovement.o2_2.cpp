@@ -336,7 +336,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_Comb
 
 // @f4 0x14086ee40  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement {
-// addr: 0x14088c6a0
+// addr: 0x14086ee40
 // src: reasoned from PC_PDB_2019 0x14088c6a0 (CombatBehaviorTreeConditionalNode grenade expression Enter)
 
 struct ValueEntry
@@ -437,7 +437,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_Comb
 
 // @f4 0x14086eee0  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2 {
-// addr: 0x14088c6a0
+// addr: 0x14086eee0
 // src: reasoned from PC_PDB_2019 0x14088c6a0 (CombatBehaviorTreeConditionalNode grenade expression Enter)
 
 struct ValueEntry
@@ -1339,16 +1339,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorRepeat>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorRepeat>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorRepeat))) CombatBehaviorRepeat;
-    thread->GetObject<CombatBehaviorRepeat>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorRepeat))) CombatBehaviorRepeat;
+    apThread->GetObject<CombatBehaviorRepeat>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_Enter
 
@@ -1657,11 +1657,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorChargePast(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorChargePast(CombatPtr* arObjectPtr, void* arEvent)
 {
     ObjectCallGuard guard;
-    AutoSetCurrentCombatBehaviorThread_ctor(&guard, owner->pPointer);
-    CombatBehaviorChargePast_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&guard, arObjectPtr->pPointer);
+    CombatBehaviorChargePast_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&guard);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorChargePast
@@ -1686,11 +1686,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextChargingMovement(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextChargingMovement(CombatPtr* arObjectPtr, void* arEvent)
 {
     ObjectCallGuard guard;
-    AutoSetCurrentCombatBehaviorThread_ctor(&guard, owner->pPointer);
-    CombatBehaviorContextChargingMovement_ProcessEvent_CombatActorHitEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&guard, arObjectPtr->pPointer);
+    CombatBehaviorContextChargingMovement_ProcessEvent_CombatActorHitEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&guard);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextChargingMovement
@@ -1715,11 +1715,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatMeleeAttackEvent(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatMeleeAttackEvent(CombatPtr* arObjectPtr, void* arEvent)
 {
     ObjectCallGuard guard;
-    AutoSetCurrentCombatBehaviorThread_ctor(&guard, owner->pPointer);
-    CombatBehaviorContextChargingMovement_ProcessEvent_CombatMeleeAttackEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&guard, arObjectPtr->pPointer);
+    CombatBehaviorContextChargingMovement_ProcessEvent_CombatMeleeAttackEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&guard);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatMeleeAttackEvent
@@ -1744,11 +1744,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorFlipDynamicObject(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorFlipDynamicObject(CombatPtr* arObjectPtr, void* arEvent)
 {
     ObjectCallGuard guard;
-    AutoSetCurrentCombatBehaviorThread_ctor(&guard, owner->pPointer);
-    CombatBehaviorFlipDynamicObject_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&guard, arObjectPtr->pPointer);
+    CombatBehaviorFlipDynamicObject_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&guard);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorFlipDynamicObject
@@ -1773,11 +1773,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSideswipe(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSideswipe(CombatPtr* arObjectPtr, void* arEvent)
 {
     ObjectCallGuard guard;
-    AutoSetCurrentCombatBehaviorThread_ctor(&guard, owner->pPointer);
-    CombatBehaviorSideswipe_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&guard, arObjectPtr->pPointer);
+    CombatBehaviorSideswipe_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&guard);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSideswipe
@@ -1802,11 +1802,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSprintAway(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSprintAway(CombatPtr* arObjectPtr, void* arEvent)
 {
     ObjectCallGuard guard;
-    AutoSetCurrentCombatBehaviorThread_ctor(&guard, owner->pPointer);
-    CombatBehaviorSprintAway_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&guard, arObjectPtr->pPointer);
+    CombatBehaviorSprintAway_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&guard);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSprintAway
@@ -1912,9 +1912,9 @@ void CombatBehaviorTreeNodeObjectBase::ShrinkChildCount(layout::CombatBehaviorTh
 // @f4 0x14086fe80  game/ai/combat/CombatBehaviorTreeNode.inl:25
 extern void CombatBehaviorStack_Deallocate_CombatBehaviorDynamicSelector(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorDynamicSelector(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorDynamicSelector(void*, void* apThread)
 {
-    CombatBehaviorStack_Deallocate_CombatBehaviorDynamicSelector(value);
+    CombatBehaviorStack_Deallocate_CombatBehaviorDynamicSelector(apThread);
 }
 
 // @f4 0x14086fe90  game/ai/combat/CombatBehaviorTreeNode.inl:25
@@ -2004,16 +2004,16 @@ struct Object4
     int m8; // +0x8
 };
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Exit(void* apArg1, CombatBehaviorThread* apArg2)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Exit(void* apArg1, CombatBehaviorThread* apThread)
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg2->Stack_pBuffer + ((unsigned __int64)(unsigned int)(apArg2->Stack_uiSize - 0x28)));
+    Object2* sub = (Object2*)((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)(apThread->Stack_uiSize - 0x28)));
     if (sub->m8 != 0)
     {
         NiRefObject* value2 = sub->m8;
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1(apArg2);
+            value2->vf1(apThread);
         }
     }
     if (sub->m0 != 0)
@@ -2024,7 +2024,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Exit(void* apArg1, C
             value3->vf1();
         }
     }
-    apArg2->Stack_uiSize += -0x28;
+    apThread->Stack_uiSize += -0x28;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Exit
 
@@ -2230,9 +2230,9 @@ void CombatBehaviorTreeNodeObjectBase::Exit(CombatBehaviorThread* apThread)
 // Virtual slot 3 of the combat idle behavior node
 // (?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorIdle, from the game's own type information).
 // Lowers the 32-bit state word at offset 0xC of the node's state by 8.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Exit(void* a, layout::CombatBehaviorThread* b)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Exit(void* a, layout::CombatBehaviorThread* apThread)
 {
-    b->Stack.uiSize -= 8;
+    apThread->Stack.uiSize -= 8;
 }
 
 // @f4 0x1408700d0  game/ai/combat/CombatBehaviorTreeNode.inl:25
@@ -2440,10 +2440,10 @@ struct ByteStack30 {
 };
 
 // src: reasoned name (one instance of a stack pop template). Destroys the top 0x30-byte element and pops it.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Exit(void* unused, ByteStack30* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Exit(void* unused, ByteStack30* apThread)
 {
-    reinterpret_cast<StackElement30*>(stack->Stack_pBuffer + (stack->Stack_uiSize - 0x30))->CombatBehaviorWithdraw_dtor();
-    stack->Stack_uiSize -= 0x30;
+    reinterpret_cast<StackElement30*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x30))->CombatBehaviorWithdraw_dtor();
+    apThread->Stack_uiSize -= 0x30;
 }
 
 // @f4 0x140870210  game/ai/combat/CombatBehaviorContext.inl:35
@@ -2581,7 +2581,7 @@ struct BTreeMap
 
 // Looks up key in a B-tree map (84 sorted entries and 85 children per node).
 // On a hit, stores the entry's value and returns true.
-bool BSTBTreePolicy_GetAtImpl_CombatNavmeshSearchNode(const BTreeMap* map, const uint64_t& key, uint64_t& value)
+bool BSTBTreePolicy_GetAtImpl_CombatNavmeshSearchNode(const BTreeMap* map, const uint64_t& arKey, uint64_t& arValue)
 {
     if (map->pRoot)
     {
@@ -2595,14 +2595,14 @@ bool BSTBTreePolicy_GetAtImpl_CombatNavmeshSearchNode(const BTreeMap* map, const
             while (lo < hi)
             {
                 uint32_t mid = (lo + hi) >> 1;
-                if (key <= node->Entries[mid].First)
+                if (arKey <= node->Entries[mid].First)
                     hi = mid;
                 else
                     lo = mid + 1;
             }
-            if (hi < count && node->Entries[hi].First == key)
+            if (hi < count && node->Entries[hi].First == arKey)
             {
-                value = node->Entries[hi].Second;
+                arValue = node->Entries[hi].Second;
                 found = true;
                 break;
             }
@@ -3617,7 +3617,6 @@ char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovemen
 // @f4 0x1408725e0  game/ai/combat/CombatBehavior.h:59
 
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
-struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
@@ -3678,9 +3677,9 @@ float CombatPathingGoalPolicy_GetHeuristic()
 template unsigned int BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::GetIndex(BSTArrayIterator<CombatDelegateBase>);
 
 // @f4 0x1408728f0  bscore/BSTArray.inl:865
-int64_t BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -4046,18 +4045,18 @@ struct CombatSharedPath {
     uint32_t GetCachedValue() const { return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x90); }
 
     bool CombatPath_GetPathDistance_float(uint32_t& value);
-    bool CombatSharedPathT_CombatPath_GetPathDistance(uint32_t& value);
+    bool CombatSharedPathT_CombatPath_GetPathDistance(uint32_t& arfPathDistance);
 };
 
 // Returns the cached value while the shared path has entries, otherwise asks the base path.
-bool CombatSharedPath::CombatSharedPathT_CombatPath_GetPathDistance(uint32_t& value)
+bool CombatSharedPath::CombatSharedPathT_CombatPath_GetPathDistance(uint32_t& arfPathDistance)
 {
     bool result = true;
     PathData* shared = GetShared();
     if (shared && shared->GetCount() != 0) {
-        value = GetCachedValue();
+        arfPathDistance = GetCachedValue();
     } else {
-        result = CombatPath_GetPathDistance_float(value);
+        result = CombatPath_GetPathDistance_float(arfPathDistance);
     }
     return result;
 }
@@ -6427,15 +6426,15 @@ struct Store
     uint64_t values[84];
 };
 
-void BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode(Store* destination, uint32_t destinationIndex, const Store* source, uint32_t sourceIndex,
-                   uint32_t count)
+void BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode(Store* apDestNode, uint32_t auiDestIndex, const Store* apSourceNode, uint32_t auiSourceIndex,
+                   uint32_t auiCount)
 {
-    if (count)
+    if (auiCount)
     {
-        memcpy_s(&destination->Entries[destinationIndex], count * sizeof(Slot), &source->Entries[sourceIndex],
-                 count * sizeof(Slot));
-        memcpy_s(&destination->values[destinationIndex], count * sizeof(uint64_t), &source->values[sourceIndex],
-                 count * sizeof(uint64_t));
+        memcpy_s(&apDestNode->Entries[auiDestIndex], auiCount * sizeof(Slot), &apSourceNode->Entries[auiSourceIndex],
+                 auiCount * sizeof(Slot));
+        memcpy_s(&apDestNode->values[auiDestIndex], auiCount * sizeof(uint64_t), &apSourceNode->values[auiSourceIndex],
+                 auiCount * sizeof(uint64_t));
     }
 }
 
@@ -7148,9 +7147,9 @@ bool RandomBoolChance(float afPercent)
 // @f4 0x14087a550  bssystem/bstfactory.h:100
 void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint64_t* next, uint64_t value, uint64_t* count);
 
-bool BSTFactoryManager_RegisterFactory_CombatObjectBase(uint64_t* object, uint64_t source, uint64_t count)
+bool BSTFactoryManager_RegisterFactory_CombatObjectBase(uint64_t* object, uint64_t arName, uint64_t apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(object + 1, source, &count);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(object + 1, arName, &apFactory);
     return true;
 }
 
@@ -7216,7 +7215,7 @@ template void BSTDefaultScatterTable<unsigned int, BSTTuple<unsigned char, bool>
 template void BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14087aaa0  bscore/BSTArray.inl:1040
-void BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -7224,13 +7223,13 @@ void BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_Remove(void*
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 8);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -7328,18 +7327,18 @@ BSTArrayIterator_CombatProblematicTargets_Target PointerArray::BSTArray_RemoveFa
 }   // namespace ns_BSTArray_RemoveFast_CombatProblematicTargets_Target_BSTArrayIterator
 
 // @f4 0x14087ad40  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_CombatProblematicTargets_Target_uint(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_CombatProblematicTargets_Target_uint(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x14087ada0  bscore/BSTArray.h:588

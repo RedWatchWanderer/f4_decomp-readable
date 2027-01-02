@@ -67,13 +67,13 @@ struct Rotation {
 };
 
 // Copies the rotation into `count` consecutive slots (placement copies; null slots are skipped).
-void hkArrayUtil_constructWithCopy_BonePenetration(Rotation* slot, int count, const Rotation* value)
+void hkArrayUtil_constructWithCopy_BonePenetration(Rotation* slot, int count, const Rotation* tcopy)
 {
     int64_t left = count;
     if (count > 0) {
         do {
             if (slot) {
-                *slot = *value;
+                *slot = *tcopy;
             }
             ++slot;
         } while (--left);
@@ -82,7 +82,7 @@ void hkArrayUtil_constructWithCopy_BonePenetration(Rotation* slot, int count, co
 
 // @f4 0x141e1a270  Havok/common/base/container/array/hkArrayUtil.inl:33
 // Copies one source value into a run of destination slots.  src: reasoned name
-void hkArrayUtil_constructWithCopy_BonePenetrationStatus(uint32_t* puiDst, int32_t iCount, const uint32_t* puiSrc)
+void hkArrayUtil_constructWithCopy_BonePenetrationStatus(uint32_t* puiDst, int32_t iCount, const uint32_t* tcopy)
 {
     int64_t iLeft = iCount;
     if (iLeft > 0)
@@ -90,7 +90,7 @@ void hkArrayUtil_constructWithCopy_BonePenetrationStatus(uint32_t* puiDst, int32
         do
         {
             if (puiDst != NULL)
-                *puiDst = *puiSrc;
+                *puiDst = *tcopy;
             ++puiDst;
         } while (--iLeft != 0);
     }
@@ -103,15 +103,15 @@ void hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector()
 }
 
 // @f4 0x141e1a2a0  Havok/common/base/types/hkBaseTypes.h:57
-void* hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetration(void* self, long long off)
+void* hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetration(void* base, long long offset)
 {
-    return (char*)self + off;
+    return (char*)base + offset;
 }
 
 // @f4 0x141e1a2b0  Havok/common/base/types/hkBaseTypes.h:57
-void* hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetrationStatus(void* self, long long off)
+void* hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetrationStatus(void* base, long long offset)
 {
-    return (char*)self + off;
+    return (char*)base + offset;
 }
 
 // @f4 0x141e1a2c0  Havok/common/base/container/array/hkarray.h:308
@@ -331,10 +331,10 @@ struct EntryArray
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack(EntryArray* array, void* alloc, const Object* entry)
 {
     if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x30);
+        hkArrayUtil_reserveMore(alloc, array, 0x30);
 
     Object* slot = array->data + array->m_size;
     if (slot != 0)

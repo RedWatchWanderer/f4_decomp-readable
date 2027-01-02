@@ -129,17 +129,17 @@ struct Type2_f0
 	unsigned __int64 u10;
 };
 
-unsigned char PromptMenu_ShouldHandleEvent(PromptMenu* apThis, Arg1* apArg1)
+unsigned char PromptMenu_ShouldHandleEvent(PromptMenu* apThis, Arg1* apEvent)
 {
 	if (apThis->u51)
 	{
 	if (apThis->pf0)
 	{
-	unsigned char r0 = apArg1->HasIDCode();
+	unsigned char r0 = apEvent->HasIDCode();
 	if (r0)
 	{
 	Type2_f0* pf02 = apThis->pf0;
-	if (apArg1->u28 == apThis->pf0->u10)
+	if (apEvent->u28 == apThis->pf0->u10)
 	{
 	return 1;
 	}
@@ -153,11 +153,11 @@ unsigned char PromptMenu_ShouldHandleEvent(PromptMenu* apThis, Arg1* apArg1)
 extern "C" void* InterfaceStrings_QPromptMenu(void* self);
 extern "C" void PromptMenu_UpdateVisibility(void* self);
 
-extern "C" int PromptMenu_ProcessEvent(void* self, void** other)
+extern "C" int PromptMenu_ProcessEvent(void* self, void** arEvent)
 {
     void* p = InterfaceStrings_QPromptMenu(self);
     void* value = *reinterpret_cast<void**>(p);
-    if (*other != value) {
+    if (*arEvent != value) {
         PromptMenu_UpdateVisibility(reinterpret_cast<uint8_t*>(self) - 0xE0);
     }
     return Continue;
@@ -362,17 +362,17 @@ void PromptMenuData_dtor(char* self)
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_IPromptMenuRequest(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_IPromptMenuRequest(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_IPromptMenuRequest(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_IPromptMenuRequest(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }
@@ -558,11 +558,11 @@ struct LockedLatch_28_20 {
 
 // src: reasoned name (one instance of a template). Under the lock, reads the latch and clears it when the mode is 1;
 // returns what it was.
-bool BSTValueEventSink_SaveLoadMessageStringEvent_GetEventReceived(LockedLatch_28_20* owner, int32_t mode)
+bool BSTValueEventSink_SaveLoadMessageStringEvent_GetEventReceived(LockedLatch_28_20* owner, int32_t eActionFlag)
 {
     BSAutoSpinLock locker(&owner->DataLock);
     bool latched = owner->EventDataStruct_EventReceived;
-    if (mode == 1) {
+    if (eActionFlag == 1) {
         owner->EventDataStruct_EventReceived = false;
     }
     return latched;

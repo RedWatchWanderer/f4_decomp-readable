@@ -1155,7 +1155,7 @@ struct SubscriberList {
     CRITICAL_SECTION m_buffersCriticalSection;
 };
 
-void hclWorld_returnBuffer(SubscriberList* list, void* target)
+void hclWorld_returnBuffer(SubscriberList* list, void* buffer)
 {
     EnterCriticalSection(&list->m_buffersCriticalSection);
     int64_t count = list->m_buffers_m_size;
@@ -1164,7 +1164,7 @@ void hclWorld_returnBuffer(SubscriberList* list, void* target)
     if (count > 0) {
         void** entry = list->m_buffers_m_data;
         do {
-            if (*entry == target) {
+            if (*entry == buffer) {
                 list->m_bufferInUse_m_data[(int64_t)index] = 0;
                 break;
             }
@@ -1606,15 +1606,15 @@ void hclWorldListener::hclWorldListener_dtor()
 }   // namespace ns_hclWorldListener_dtor
 
 // @f4 0x141dd0b40  Havok/cloth/cloth/world/hclWorld.cpp:38
-int popClothJob(void* unused1, void* unused2, const void* source, void* destination)
+int popClothJob(void* queue, void* data, const void* jobIn, void* jobOut)
 {
-    memcpy(destination, source, 0x100);
+    memcpy(jobOut, jobIn, 0x100);
     return hkJobQueue_JobPopFuncResult::POP_QUEUE_ENTRY;
 }
 
 // @f4 0x141dd0be0  Havok/cloth/cloth/world/hclWorld.cpp:44
 // Same code as 0x142302720 (matched). Original: _finishClothJob
-int finishClothJob(void* self) { return hkJobQueue_JobCreationStatus::NO_JOB_CREATED; }
+int finishClothJob(void* queue) { return hkJobQueue_JobCreationStatus::NO_JOB_CREATED; }
 
 // @f4 0x141dd0d70  Havok/common/base/algorithm/sort/hkSort.inl:92
 // src: PDB 1.10.155
@@ -1928,15 +1928,15 @@ struct UnkClass {
     uint64_t unk00;
     uint32_t unk08;
 
-    void hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t value, uint32_t flags);
+    void hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t processJobFuncs, uint32_t numProcessJobFuncs);
 };
 
 static_assert(offsetof(UnkClass, unk08) == 0x8, "");
 
 // Sets the record's two fields.
-void UnkClass::hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t value, uint32_t flags) {
-    unk00 = value;
-    unk08 = flags;
+void UnkClass::hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t processJobFuncs, uint32_t numProcessJobFuncs) {
+    unk00 = processJobFuncs;
+    unk08 = numProcessJobFuncs;
 }
 
 // @f4 0x141dd1b20  Havok/cloth/cloth/world/hclWorldListener.h:42

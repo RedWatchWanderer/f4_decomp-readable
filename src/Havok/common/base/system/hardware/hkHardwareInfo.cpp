@@ -165,15 +165,15 @@ void* hkHardwareInfocreate()
 }   // namespace ns_hkHardwareInfocreate
 
 // @f4 0x141891b40  Havok/common/base/system/hardware/hkHardwareInfo.cpp:43
-int get_cpuid(int leaf, unsigned int* eaxOut, unsigned int* ebxOut, unsigned int* ecxOut, unsigned int* edxOut)
+int get_cpuid(int level, unsigned int* eax, unsigned int* ebx, unsigned int* ecx, unsigned int* edx)
 {
     int cpuInfo[4];
     memset(cpuInfo, 0, sizeof(cpuInfo));
-    __cpuid(cpuInfo, leaf);
-    *eaxOut = cpuInfo[0];
-    *ebxOut = cpuInfo[1];
-    *ecxOut = cpuInfo[2];
-    *edxOut = cpuInfo[3];
+    __cpuid(cpuInfo, level);
+    *eax = cpuInfo[0];
+    *ebx = cpuInfo[1];
+    *ecx = cpuInfo[2];
+    *edx = cpuInfo[3];
     return cpuInfo[0];
 }
 
@@ -205,14 +205,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkHardwareInfo_operator_delete(GameObject* object, uint64_t index)
+void hkHardwareInfo_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141891c30

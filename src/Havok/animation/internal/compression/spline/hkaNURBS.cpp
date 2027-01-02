@@ -634,7 +634,7 @@ struct KnotArray {
 };
 
 // hkaNURBS::BasisFuns  // src: PC_PDB_2019 0x141fc3090
-void hkaNURBS_BasisFuns(int span, float parameter, int degree,
+void hkaNURBS_BasisFuns(int span, float u, int degree,
                    const KnotArray& knots, float* basis)
 {
     float right[4];
@@ -642,8 +642,8 @@ void hkaNURBS_BasisFuns(int span, float parameter, int degree,
 
     basis[0] = 1.0f;
     for (int order = 1; order <= degree; ++order) {
-        left[order] = parameter - knots.m_data[span - order + 1];
-        right[order] = knots.m_data[span + order] - parameter;
+        left[order] = u - knots.m_data[span - order + 1];
+        right[order] = knots.m_data[span + order] - u;
         float saved = 0.0f;
         for (int j = 0; j < order; ++j) {
             const float temp = basis[j] / (right[j + 1] + left[order - j]);
@@ -1045,16 +1045,16 @@ struct FloatArrayHolder {
     float* m_data;
 };
 
-int32_t hkaNURBS_MaxIndex(FloatArrayHolder* holder, int32_t count)
+int32_t hkaNURBS_MaxIndex(FloatArrayHolder* arr, int32_t len)
 {
-    if (count <= 0)
+    if (len <= 0)
         return -1;
 
-    float* values = holder->m_data;
+    float* values = arr->m_data;
     float best = values[0];
     int32_t bestIndex = 0;
 
-    for (int32_t i = 1; i < count; ++i) {
+    for (int32_t i = 1; i < len; ++i) {
         if (values[i] > best) {
             best = values[i];
             bestIndex = i;
@@ -1067,18 +1067,18 @@ int32_t hkaNURBS_MaxIndex(FloatArrayHolder* holder, int32_t count)
 // @f4 0x141fc7090  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1862
 void hkaNURBS_Point_operator_mul(unsigned __int64, unsigned __int64, float);
 
-unsigned __int64 operator_mul_hkaNURBS(unsigned __int64 auiArg0, float afArg1, unsigned __int64 auiArg2)
+unsigned __int64 operator_mul_hkaNURBS(unsigned __int64 auiArg0, float d, unsigned __int64 p)
 {
-	hkaNURBS_Point_operator_mul(auiArg2, auiArg0, afArg1);
+	hkaNURBS_Point_operator_mul(p, auiArg0, d);
 	return auiArg0;
 }
 
 // @f4 0x141fc70c0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1867
 void hkaNURBS_Point_operator_div(unsigned __int64, unsigned __int64, float);
 
-unsigned __int64 operator_div(unsigned __int64 auiArg0, float afArg1, unsigned __int64 auiArg2)
+unsigned __int64 operator_div(unsigned __int64 auiArg0, float d, unsigned __int64 p)
 {
-	hkaNURBS_Point_operator_div(auiArg2, auiArg0, afArg1);
+	hkaNURBS_Point_operator_div(p, auiArg0, d);
 	return auiArg0;
 }
 
@@ -1549,10 +1549,10 @@ FloatMatrix* MatrixSolver::hkaSparseLSQMatrix_float_operator_mul(FloatMatrix* so
 void hkaMatrix_float_ctor_hkaNURBS(void*, void*, void*);
 void hkaMatrix_float_operator_sub_assign(void*, void*);
 
-void* hkaMatrix_float_operator_sub(void* apArg1, void* apArg2, void* apArg3)
+void* hkaMatrix_float_operator_sub(void* apArg1, void* apArg2, void* A)
 {
-    hkaMatrix_float_ctor_hkaNURBS(apArg2, apArg1, apArg3);
-    hkaMatrix_float_operator_sub_assign(apArg2, apArg3);
+    hkaMatrix_float_ctor_hkaNURBS(apArg2, apArg1, A);
+    hkaMatrix_float_operator_sub_assign(apArg2, A);
     return apArg2;
 }
 
@@ -1747,13 +1747,13 @@ void hkaSparseLSQMatrix_float_MultiplyAdd(const SparseMatrix* coefficients, Floa
                   const FloatMatrix* input, FloatMatrix* intermediate);
 
 void hkaSparseLSQMatrix_float_Multiply(const SparseMatrix* coefficients, FloatMatrix* result,
-                  const FloatMatrix* input, FloatMatrix* intermediate)
+                  const FloatMatrix* input, FloatMatrix* scratch)
 {
     {
         const float zero = 0.0f;
         hkaMatrix_float_SetAll(result, zero);
     }
-    return hkaSparseLSQMatrix_float_MultiplyAdd(coefficients, result, input, intermediate);
+    return hkaSparseLSQMatrix_float_MultiplyAdd(coefficients, result, input, scratch);
 }
 
 // @f4 0x141fc7b40  Havok/animation/internal/compression/spline/hkasparselsqmatrix.h:138
@@ -2039,15 +2039,15 @@ struct ArrayStorage
     uint32_t m_size;
     int32_t m_capacityAndFlags;
 
-    void hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator* allocator);
+    void hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator* alloc);
 };
 
-void ArrayStorage::hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator* allocator)
+void ArrayStorage::hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator* alloc)
 {
     const int32_t capacity = m_capacityAndFlags;
     m_size = 0;
     if (capacity >= 0)
-        allocator->bufFree(m_data, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 16);
+        alloc->bufFree(m_data, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 16);
     m_data = 0;
     m_capacityAndFlags = INT32_MIN;
 }

@@ -78,13 +78,13 @@ void AnimationStanceDataSingleton_KillSDM()
 namespace ns_AnimationStanceDataSingleton_GetStanceDataTypeName {
 extern char AnimationStanceDBDataNameSC;
 
-class BGSProcedureRangeExecState
+class AnimationStanceDataSingleton
 {
 public:
     const void* AnimationStanceDataSingleton_GetStanceDataTypeName() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationStanceDataSingleton_GetStanceDataTypeName() const
+const void* AnimationStanceDataSingleton::AnimationStanceDataSingleton_GetStanceDataTypeName() const
 {
     return &AnimationStanceDBDataNameSC;
 }
@@ -586,14 +586,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const BSTSmartPointer_IAnimationStanceData* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_IAnimationStanceData* aValue);
 };
 
 // src: PC_PDB_2019 0x1416abc60
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_IAnimationStanceData* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_IAnimationStanceData* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -609,11 +609,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_IAnimationStanceData(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_IAnimationStanceData(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -1709,13 +1709,13 @@ void BSTScatterTableKernel_NoOpFunctor_IAnimationStanceData_4()
 namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationStanceDataHelperSingleton;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationStanceDataHelperSingleton;
 }

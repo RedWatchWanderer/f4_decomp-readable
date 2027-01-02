@@ -144,18 +144,18 @@ void hkBinaryPackfileWriter::writeClassName(SaveContext& context, const hkClass&
 
 extern char hkContainerHeapAllocator_s_alloc[];
 
-extern "C" int padUp(hkStreamWriter* self, int alignment, uint8_t fillChar) {
+extern "C" int padUp(hkStreamWriter* w, int pad, uint8_t padData) {
     int written = 0;
-    int pos = self->tell();
+    int pos = w->tell();
 
     hkMemoryAllocator& alloc = *reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
     hkInplaceArray<char, 32> buf;
-    buf._setSize(alloc, alignment, fillChar);
+    buf._setSize(alloc, pad, padData);
 
-    int rem = pos & (alignment - 1);
+    int rem = pos & (pad - 1);
     if (rem != 0) {
-        written = alignment - rem;
-        self->write(buf.begin(), written);
+        written = pad - rem;
+        w->write(buf.begin(), written);
     }
 
     buf._clearAndDeallocate(alloc);
@@ -596,12 +596,12 @@ struct StreamWriter {
 
 extern void* hkSubStreamWriter_vftable;
 
-StreamWriter* hkSubStreamWriter_ctor(StreamWriter* writer, void* stream)
+StreamWriter* hkSubStreamWriter_ctor(StreamWriter* writer, void* child)
 {
     writer->m_memSizeAndRefCount = 0xffff0001;
-    writer->m_childStream = stream;
+    writer->m_childStream = child;
     writer->vtable = &hkSubStreamWriter_vftable;
-    writer->m_startOffset = ((hkStreamWriter *)stream)->tell();
+    writer->m_startOffset = ((hkStreamWriter *)child)->tell();
     return writer;
 }
 
@@ -686,7 +686,7 @@ template class hkArray<hkRelocationInfo, hkContainerHeapAllocator>;
 
 // @f4 0x1417e1750  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_32_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1417e1750
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -800,14 +800,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkBinaryPackfileWriter_operator_delete(GameObject* object, uint64_t index)
+void hkBinaryPackfileWriter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417e1920  Havok/common/serialize/serialize/hkRelocationInfo.h:19
@@ -831,14 +831,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkSubStreamWriter_operator_delete(GameObject* object, uint64_t index)
+void hkSubStreamWriter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417e1a10
@@ -1531,9 +1531,9 @@ template hkResult hkPointerMap<void const *, int, hkContainerHeapAllocator>::get
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkStringMap_unsigned_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t hkStringMap_unsigned_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t key)
 {
-  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(key));
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
@@ -1633,12 +1633,12 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 // @f4 0x1417e2590  Havok/common/base/system/io/writer/substream/hkSubStreamWriter.h:58
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkSubStreamWriter_seek(int64_t argument1,uint64_t argument2,uint64_t argument3,int argument4)
+uint64_t hkSubStreamWriter_seek(int64_t argument1,uint64_t argument2,uint64_t offset,int whence)
 {
-  if (argument4 == 0) {
-    argument3 = (uint64_t)(uint32_t)((int)argument3 + *(int *)(argument1 + 0x18));
+  if (whence == 0) {
+    offset = (uint64_t)(uint32_t)((int)offset + *(int *)(argument1 + 0x18));
   }
-  ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x10) + 0x40)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(argument3));
+  ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x10) + 0x40)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(offset));
   return argument2;
 }
 

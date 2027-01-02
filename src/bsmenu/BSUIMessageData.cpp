@@ -599,7 +599,7 @@ public:
 
 class UIMessageQueue {
 public:
-    template <class T> void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, std::unique_ptr<T>& data);
+    template <class T> void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& aspMessage);
 
 private:
     void* queueState;
@@ -608,10 +608,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x14204fee0
-template <> void UIMessageQueue::AddMessage<BSUIScaleformData>(const BSFixedString& menu, UI_MESSAGE_TYPE type,
-                                                               std::unique_ptr<BSUIScaleformData>& data) {
+template <> void UIMessageQueue::AddMessage<BSUIScaleformData>(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType,
+                                                               std::unique_ptr<BSUIScaleformData>& aspMessage) {
     BSAutoLock<BSSpinLock> guard(lock);
-    data->SetMenuAndType(menu, type);
-    messages.PushBack(std::unique_ptr<UIMessage>(data.release()));
+    aspMessage->SetMenuAndType(arMenu, aeType);
+    messages.PushBack(std::unique_ptr<UIMessage>(aspMessage.release()));
 }
 }   // namespace ns_UIMessageQueue_AddMessage_BSUIScaleformData

@@ -28,10 +28,10 @@ hkbManualSelectorTransitionEffectInternalState* hkbManualSelectorTransitionEffec
 // Copies one byte of the source object's state out into the caller's record.
 // Neither layout is modelled here, so the two bytes are reached by their offsets.
 
-void hkbManualSelectorTransitionEffect_getInternalState(void* apSource, void* apDest)
+void hkbManualSelectorTransitionEffect_getInternalState(void* apSource, void* internalStateOut)
 {
 	unsigned char uValue = ((fields::hkbManualSelectorTransitionEffect *)apSource)->m_currentTransitionEffectIndex;
-	*(unsigned char*)((char*)apDest + 0x10) = uValue;
+	*(unsigned char*)((char*)internalStateOut + 0x10) = uValue;
 }
 
 // @f4 0x141fd2b50  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.cpp:28
@@ -47,9 +47,9 @@ struct hkbManualSelectorTransitionEffect
     uint8_t m_currentTransitionEffectIndex;
 };
 
-void hkbManualSelectorTransitionEffect_setInternalState(hkbManualSelectorTransitionEffect* dest, Source* source)
+void hkbManualSelectorTransitionEffect_setInternalState(hkbManualSelectorTransitionEffect* dest, Source* internalStateIn)
 {
-    dest->m_currentTransitionEffectIndex = source->value;
+    dest->m_currentTransitionEffectIndex = internalStateIn->value;
 }
 
 // @f4 0x141fd2b60  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.h:26

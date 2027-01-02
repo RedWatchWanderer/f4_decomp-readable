@@ -664,61 +664,61 @@ struct CircleIntersections {
 bool BSNavmeshMath_CircleLineIntersection(const Sphere &, const Segment &,
                    CircleIntersections &);
 
-bool BSNavmeshMath_CircleSegmentIntersection(const Sphere &circle, const Segment &segment,
-                   CircleIntersections &hits) {
-  bool bret = BSNavmeshMath_CircleLineIntersection(circle, segment, hits);
+bool BSNavmeshMath_CircleSegmentIntersection(const Sphere &arCircle, const Segment &arSegment,
+                   CircleIntersections &arResults) {
+  bool bret = BSNavmeshMath_CircleLineIntersection(arCircle, arSegment, arResults);
   if (bret) {
-    CirclePoint delta = segment.Start;
-    delta += -circle.Center;
-    if (hits.eType == Tangent) {
-      bret = hits.Results[0].fSegmentParam >= -0.001f &&
-            !(hits.Results[0].fSegmentParam > 1.001f);
+    CirclePoint delta = arSegment.Start;
+    delta += -arCircle.Center;
+    if (arResults.eType == Tangent) {
+      bret = arResults.Results[0].fSegmentParam >= -0.001f &&
+            !(arResults.Results[0].fSegmentParam > 1.001f);
       if (bret) {
-        if (hits.Results[0].fSegmentParam >= 0.001f &&
-            !(hits.Results[0].fSegmentParam > 0.999f))
-          hits.Results[0].eType = Interior;
+        if (arResults.Results[0].fSegmentParam >= 0.001f &&
+            !(arResults.Results[0].fSegmentParam > 0.999f))
+          arResults.Results[0].eType = Interior;
         else
-          hits.Results[0].eType = Endpoint;
+          arResults.Results[0].eType = Endpoint;
       } else
-        hits.eType = NoContact;
+        arResults.eType = NoContact;
     } else {
-      bool first = hits.Results[0].fSegmentParam >= -0.001f &&
-                   !(hits.Results[0].fSegmentParam > 1.001f);
-      bool bsecondGood = hits.Results[1].fSegmentParam >= -0.001f &&
-                    !(hits.Results[1].fSegmentParam > 1.001f);
+      bool first = arResults.Results[0].fSegmentParam >= -0.001f &&
+                   !(arResults.Results[0].fSegmentParam > 1.001f);
+      bool bsecondGood = arResults.Results[1].fSegmentParam >= -0.001f &&
+                    !(arResults.Results[1].fSegmentParam > 1.001f);
       bret = first || bsecondGood;
       if (first && bsecondGood) {
-        hits.eType = TwoCrossings;
-        if (hits.Results[0].fSegmentParam >= 0.001f &&
-            !(hits.Results[0].fSegmentParam > 0.999f))
-          hits.Results[0].eType = Interior;
+        arResults.eType = TwoCrossings;
+        if (arResults.Results[0].fSegmentParam >= 0.001f &&
+            !(arResults.Results[0].fSegmentParam > 0.999f))
+          arResults.Results[0].eType = Interior;
         else
-          hits.Results[0].eType = Endpoint;
-        if (hits.Results[1].fSegmentParam >= 0.001f &&
-            !(hits.Results[1].fSegmentParam > 0.999f))
-          hits.Results[1].eType = Interior;
+          arResults.Results[0].eType = Endpoint;
+        if (arResults.Results[1].fSegmentParam >= 0.001f &&
+            !(arResults.Results[1].fSegmentParam > 0.999f))
+          arResults.Results[1].eType = Interior;
         else
-          hits.Results[1].eType = Endpoint;
+          arResults.Results[1].eType = Endpoint;
       } else if (first) {
-        hits.eType = FirstOnly;
-        if (hits.Results[0].fSegmentParam >= 0.001f &&
-            !(hits.Results[0].fSegmentParam > 0.999f))
-          hits.Results[0].eType = Interior;
+        arResults.eType = FirstOnly;
+        if (arResults.Results[0].fSegmentParam >= 0.001f &&
+            !(arResults.Results[0].fSegmentParam > 0.999f))
+          arResults.Results[0].eType = Interior;
         else
-          hits.Results[0].eType = Endpoint;
+          arResults.Results[0].eType = Endpoint;
       } else if (bsecondGood) {
-        hits.eType = SecondOnly;
-        hits.Results[0].CircleParam[0] = hits.Results[1].CircleParam[0];
-        hits.Results[0].CircleParam[1] = hits.Results[1].CircleParam[1];
-        hits.Results[0].fSegmentParam = hits.Results[1].fSegmentParam;
-        if (hits.Results[0].fSegmentParam >= 0.001f &&
-            !(hits.Results[0].fSegmentParam > 0.999f))
-          hits.Results[0].eType = Interior;
+        arResults.eType = SecondOnly;
+        arResults.Results[0].CircleParam[0] = arResults.Results[1].CircleParam[0];
+        arResults.Results[0].CircleParam[1] = arResults.Results[1].CircleParam[1];
+        arResults.Results[0].fSegmentParam = arResults.Results[1].fSegmentParam;
+        if (arResults.Results[0].fSegmentParam >= 0.001f &&
+            !(arResults.Results[0].fSegmentParam > 0.999f))
+          arResults.Results[0].eType = Interior;
         else
-          hits.Results[0].eType = Endpoint;
+          arResults.Results[0].eType = Endpoint;
       } else {
-        hits.eType = delta.y * delta.y + delta.x * delta.x <
-                            circle.fRadius * circle.fRadius
+        arResults.eType = delta.y * delta.y + delta.x * delta.x <
+                            arCircle.fRadius * arCircle.fRadius
                         ? Enclosed
                         : NoContact;
       }

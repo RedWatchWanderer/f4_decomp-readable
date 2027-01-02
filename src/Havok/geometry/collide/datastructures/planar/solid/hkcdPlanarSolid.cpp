@@ -1601,14 +1601,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkcdPlanarSolid_operator_delete(GameObject* object, uint64_t index)
+void hkcdPlanarSolid_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f32620  Havok/common/base/types/hkrefptr.inl:109
@@ -1765,7 +1765,7 @@ template void hkArrayBase<ns_hkArrayBase_hkcdBspImpl_Job_clearAndDeallocate::Job
 
 // @f4 0x141f32ad0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdBspImpl_MatPoly_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141f32ad0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -3159,15 +3159,15 @@ struct StackEntry {
 };
 }
 
-void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, hkcdBspImpl::StackEntry* out) {
+void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, hkcdBspImpl::StackEntry* entryOut) {
     int sz = arr->getSize();
-    out->m_isLeftChild = (*arr)[sz - 2] & 0x80000000u;
-    out->m_parentNodeId = (*arr)[sz - 1];
-    out->m_numPolygonIds = (*arr)[sz - 2] & 0x7fffffffu;
-    out->m_numPlaneIds = (*arr)[sz - 3];
-    out->m_polygonIds = &(*arr)[sz - out->m_numPolygonIds - 3];
-    out->m_planeIds = &(*arr)[sz - out->m_numPolygonIds - out->m_numPlaneIds - 3];
-    arr->setSize(sz - out->m_numPolygonIds - out->m_numPlaneIds - 3);
+    entryOut->m_isLeftChild = (*arr)[sz - 2] & 0x80000000u;
+    entryOut->m_parentNodeId = (*arr)[sz - 1];
+    entryOut->m_numPolygonIds = (*arr)[sz - 2] & 0x7fffffffu;
+    entryOut->m_numPlaneIds = (*arr)[sz - 3];
+    entryOut->m_polygonIds = &(*arr)[sz - entryOut->m_numPolygonIds - 3];
+    entryOut->m_planeIds = &(*arr)[sz - entryOut->m_numPolygonIds - entryOut->m_numPlaneIds - 3];
+    arr->setSize(sz - entryOut->m_numPolygonIds - entryOut->m_numPlaneIds - 3);
 }
 
 // @f4 0x141f33fe0  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:326

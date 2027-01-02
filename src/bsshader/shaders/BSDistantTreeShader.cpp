@@ -230,7 +230,7 @@ void BSDistantTreeShader_GetTechniqueName(void* unused, uint32_t auiTechniqueID,
 
 // @f4 0x142889c00  bsshader/shaders/BSDistantTreeShader.cpp:253
 // Returns argument 1 unchanged.
-int BSDistantTreeShader_GetTechniqueID(int value) { return value; }
+int BSDistantTreeShader_GetTechniqueID(int auiPass) { return auiPass; }
 
 // @f4 0x142889c10  bsshader/shaders/BSDistantTreeShader.cpp:63
 void BSShader_DeleteShaders();
@@ -242,9 +242,9 @@ void BSDistantTreeShader_Shutdown(void)
 
 // @f4 0x142889c20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSDistantTreeShader_lambda_3060215c_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSDistantTreeShader_lambda_3060215c_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

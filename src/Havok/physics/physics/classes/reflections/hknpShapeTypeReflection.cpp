@@ -57,9 +57,9 @@ void init_hknpCollisionDispatchTypeClass()
 // @f4 0x142ae1ce0  Havok/physics/physics/classes/reflections/hknpShapeTypeReflection.cpp:143
 extern char hknpShapeTypeClass;
 extern char hknpShapeTypeEnums;
-void hkClass_ctor(void *registry, const char *name, void *parent, int count, void *data,
-                   int flags, void *items, int itemCount, void *attributes, int attributeCount,
-                   void *defaults, void *interfaces, int version, int reserved);
+void hkClass_ctor(void *registry, const char *className, void *parentClass, int objectSizeInBytes, void *implementedInterfaces,
+                   int numImplementedInterfaces, void *declaredEnums, int numDeclaredEnums, void *members, int numMembers,
+                   void *defaults, void *attrs, int flags, int version);
 
 void init_hknpShapeTypeClass()
 {

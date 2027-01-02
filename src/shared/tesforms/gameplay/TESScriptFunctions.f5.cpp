@@ -1224,7 +1224,7 @@ struct FindTriangleForLocationFilter
 
 struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocationFilter
 {
-    FindTriangleForLocationTraversableFilter(unsigned char ucTraversalFlags, float fMinHeight, float fMaxHeight);
+    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
     ~FindTriangleForLocationTraversableFilter() {}
 };
 

@@ -61,10 +61,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESIdleManager_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESIdleManager_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -78,25 +78,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESIdleManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESIdleManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESIdleManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESIdleManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1405a9f70  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESIdleManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESIdleManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1344,7 +1344,7 @@ void FilePathUtilities_SplitPath(__int64, __int64, __int64);
 void FilePathUtilities_SplitExt(__int64, __int64, __int64);
 void FilePathUtilities_NormPath(__int64, __int64, unsigned char);
 
-void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 obj, __int64 ap3d, __int64 arOutName)
+void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 apInDir, __int64 ap3d, __int64 arOutName)
 {
     struct Locals {
         __int64 first;
@@ -1505,8 +1505,8 @@ void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 obj, __int64 ap3d
     __int64 item713;
     BSFixedString_operator_assign_2(arOutName, BSFixedString_ctor_char((__int64)&value3, 0));
     BSFixedString_dtor((__int64)&value3);
-    if (obj != 0) {
-        if (*(unsigned char*)obj != 0) {
+    if (apInDir != 0) {
+        if (*(unsigned char*)apInDir != 0) {
             filename.item71 = 0;
             filename.item72 = (unsigned int)0;
             filename.item108 = 0;
@@ -1517,11 +1517,11 @@ void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 obj, __int64 ap3d
             filename.item146 = (unsigned int)0;
             if (ap3d != 0) {
                 BSFixedString_ctor((__int64)&value3);
-                AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(ap3d, obj, (__int64)&value3);
+                AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(ap3d, apInDir, (__int64)&value3);
                 FilePathUtilities_SplitPath(BSFixedString_QString((__int64)&value3), (__int64)&filename.item75, (__int64)&filename);
                 BSFixedString_dtor((__int64)&value3);
             } else {
-                FilePathUtilities_SplitPath(obj, (__int64)&filename.item75, (__int64)&filename);
+                FilePathUtilities_SplitPath(apInDir, (__int64)&filename.item75, (__int64)&filename);
                 item342 = filename.item34;
                 FilePathUtilities_SplitExt(item342 != 0 ? item342 : (__int64)"", (__int64)&filename, (__int64)&filename.item112);
                 BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign((__int64)&filename, (__int64)".hkx");
@@ -1736,9 +1736,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESIdleManager_lambda_f68f9d9b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool TESIdleManager_lambda_f68f9d9b_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -2011,15 +2011,15 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_eb0f7f22
 
 // @f4 0x1405ac590  bscore/bstarrayalg.h:197
-int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_IDLE_ANIM_ROOT(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<IDLE_ANIM_ROOT*,IDLE_ANIM_ROOT*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -2056,10 +2056,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESIdleForm(BSTPointerArray* array, void* const* key, uint32_t startIndex, const ArrayEqualFunctor<TESIdleForm*,TESIdleForm*>& arFunctor) {
+int32_t Find_TESIdleForm(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<TESIdleForm*,TESIdleForm*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3332,10 +3332,10 @@ struct LookupTable
     uint32_t m_uiHashSize;
 };
 
-uint32_t BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_KeyToHashIndex(LookupTable* object, const char* text)
+uint32_t BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_KeyToHashIndex(LookupTable* object, const char* apKey)
 {
     uint32_t hash = 0;
-    for (const char* current = text; *current; ++current)
+    for (const char* current = apKey; *current; ++current)
         hash = hash * 33 + (char)tolower(*current);
     return hash % object->m_uiHashSize;
 }

@@ -44,11 +44,11 @@ Scaleform::Render::Cxform::Cxform()
 }   // namespace ns_Scaleform_Render_Cxform_ctor
 
 // @f4 0x1421ad9c0  Scaleform/render/Render_CxForm.cpp:136
-uint8_t Scaleform_Render_Cxform_operator_eq(layout::Render_Cxform* argument1,layout::Render_Cxform* argument2)
+uint8_t Scaleform_Render_Cxform_operator_eq(layout::Render_Cxform* argument1,layout::Render_Cxform* x)
 {
-  if (((((argument1->M[0][0] == argument2->M[0][0]) && (argument1->M[0][1] == argument2->M[0][1])) && (argument1->M[0][2] == argument2->M[0][2])) &&
-      (argument1->M[0][3] == argument2->M[0][3] && (argument1->M[1][0] == argument2->M[1][0]))) &&
-     (argument1->M[1][1] == argument2->M[1][1] && (argument1->M[1][2] == argument2->M[1][2] && (argument1->M[1][3] == argument2->M[1][3])))) {
+  if (((((argument1->M[0][0] == x->M[0][0]) && (argument1->M[0][1] == x->M[0][1])) && (argument1->M[0][2] == x->M[0][2])) &&
+      (argument1->M[0][3] == x->M[0][3] && (argument1->M[1][0] == x->M[1][0]))) &&
+     (argument1->M[1][1] == x->M[1][1] && (argument1->M[1][2] == x->M[1][2] && (argument1->M[1][3] == x->M[1][3])))) {
     return 1;
   }
   return 0;
@@ -441,13 +441,13 @@ struct Matrix4
     __m128 row1;
 };
 
-void Scaleform_Render_Cxform_SetToAppend(Matrix4* result, const Matrix4* a, const Matrix4* b)
+void Scaleform_Render_Cxform_SetToAppend(Matrix4* result, const Matrix4* c0, const Matrix4* c1)
 {
-    __m128 xmm2 = a->row1;
-    __m128 xmm0 = a->row0;
-    __m128 xmm3 = b->row1;
-    xmm2 = _mm_mul_ps(xmm2, b->row0);
-    xmm0 = _mm_mul_ps(xmm0, b->row0);
+    __m128 xmm2 = c0->row1;
+    __m128 xmm0 = c0->row0;
+    __m128 xmm3 = c1->row1;
+    xmm2 = _mm_mul_ps(xmm2, c1->row0);
+    xmm0 = _mm_mul_ps(xmm0, c1->row0);
     result->row0 = xmm0;
     xmm3 = _mm_add_ps(xmm3, xmm2);
     result->row1 = xmm3;

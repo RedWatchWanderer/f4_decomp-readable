@@ -347,14 +347,14 @@ struct hkbTwistModifier
     uint16_t m_endBoneIndex;
 };
 
-void hkbTwistModifier_getBonesForChain(hkbTwistModifier* source, uint16_t* outLow, uint16_t* outHigh)
+void hkbTwistModifier_getBonesForChain(hkbTwistModifier* source, uint16_t* rootwardBoneIdx, uint16_t* leafwardBoneIdx)
 {
-    *outLow = source->m_startBoneIndex;
-    *outHigh = source->m_endBoneIndex;
-    if ((int16_t)*outLow > (int16_t)*outHigh)
+    *rootwardBoneIdx = source->m_startBoneIndex;
+    *leafwardBoneIdx = source->m_endBoneIndex;
+    if ((int16_t)*rootwardBoneIdx > (int16_t)*leafwardBoneIdx)
     {
-        *outLow = source->m_endBoneIndex;
-        *outHigh = source->m_startBoneIndex;
+        *rootwardBoneIdx = source->m_endBoneIndex;
+        *leafwardBoneIdx = source->m_startBoneIndex;
     }
 }
 
@@ -505,14 +505,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbTwistModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbTwistModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ef6d20

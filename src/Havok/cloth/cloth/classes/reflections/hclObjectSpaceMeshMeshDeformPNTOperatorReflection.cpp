@@ -176,11 +176,11 @@ struct hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Buffe
 };
 
 // Releases the buffer's storage when it is heap-owned and resets it to the empty state.
-void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate(hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Buffer* buffer, hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Allocator* allocator)
+void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate(hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Buffer* buffer, hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Allocator* alloc)
 {
     buffer->m_size = 0;
     if (buffer->m_capacityAndFlags >= 0) {
-        allocator->bufFree(buffer->m_data, (buffer->m_capacityAndFlags & 0x3fffffff) * 0x180);
+        alloc->bufFree(buffer->m_data, (buffer->m_capacityAndFlags & 0x3fffffff) * 0x180);
     }
     buffer->m_data = 0;
     buffer->m_capacityAndFlags = 0x80000000;
@@ -200,11 +200,11 @@ public:
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hclObjectSpaceDeformer::LocalBlockUnpackedPNT>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hclObjectSpaceDeformer::LocalBlockUnpackedPNT>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclObjectSpaceDeformer::LocalBlockUnpackedPNT)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclObjectSpaceDeformer::LocalBlockUnpackedPNT)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;

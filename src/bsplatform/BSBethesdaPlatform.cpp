@@ -2593,7 +2593,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579350  VC/functional:516
@@ -2602,7 +2601,6 @@ namespace BSPlatform {
     class BSEntitlement;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579380  VC/functional:516
@@ -2611,7 +2609,6 @@ namespace BSPlatform {
     class BSLegalDocument;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425793b0  VC/functional:516
@@ -2620,7 +2617,6 @@ namespace BSPlatform {
     class BSUserContent;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425793e0  VC/functional:516
@@ -2725,7 +2721,6 @@ namespace BSPlatform {
     enum BNetResult : int;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x142579640  VC/functional:637
@@ -2734,7 +2729,6 @@ namespace BSPlatform {
     class BSEntitlement;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x142579690
@@ -3322,12 +3316,12 @@ TreeIterator& TreeIterator::operator--()
 class BGSProcedureRangeCreator
 {
 public:
-    void std_default_delete_BSStorage_operator_call(BGSProcedureRange* procedure);
+    void std_default_delete_BSStorage_operator_call(BGSProcedureRange* _Ptr);
 };
 
-void BGSProcedureRangeCreator::std_default_delete_BSStorage_operator_call(BGSProcedureRange* procedure)
+void BGSProcedureRangeCreator::std_default_delete_BSStorage_operator_call(BGSProcedureRange* _Ptr)
 {
-    delete procedure;
+    delete _Ptr;
 }
 
 // @f4 0x142579e20  VC/xstddef:179
@@ -3341,7 +3335,7 @@ bool std_less_unsigned_int64_operator_call(void* a_unused, const unsigned __int6
 
 // @f4 0x142579e30
 namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar_deleting_dtor {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const bnet_BaseCallback_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -3351,7 +3345,7 @@ struct EventSink {
     EventSink* bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar_deleting_dtor(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = bnet_BaseCallback_vftable;
@@ -3664,9 +3658,9 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_129_0(void* self, const
 // @f4 0x14257a7d0  bscore/win32/bscoreutils_win32.inl:233
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int CodePage, unsigned long dwFlags, const wchar_t* lpWideCharStr, int cchWideChar, char* lpMultiByteStr, int cbMultiByte, const char* lpDefaultChar, int* lpUsedDefaultChar);
 
-extern "C" int BSWideToMultiByteChar(const wchar_t* lpWideCharStr, char* lpMultiByteStr, int cbMultiByte)
+extern "C" int BSWideToMultiByteChar(const wchar_t* apWideCharC, char* apMultiByteChar, int auiMultiByteSize)
 {
-    return WideCharToMultiByte(0xFDE9, 0, lpWideCharStr, -1, lpMultiByteStr, cbMultiByte, nullptr, nullptr);
+    return WideCharToMultiByte(0xFDE9, 0, apWideCharC, -1, apMultiByteChar, auiMultiByteSize, nullptr, nullptr);
 }
 
 // @f4 0x14257a830  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:112
@@ -4807,9 +4801,9 @@ struct PayloadHolderH {
 };
 
 // Returns the address of the node's pointer block.
-void** std_Tree_val_Parent_uint64(PayloadHolderH* self)
+void** std_Tree_val_Parent_uint64(PayloadHolderH* _Pnode)
 {
-    return &self->_Parent;
+    return &_Pnode->_Parent;
 }
 
 // @f4 0x14257b8d0  VC/functional:516
@@ -5116,7 +5110,7 @@ void std__Tree::std_Tree_Rrotate_uint64(std__Tree_node* _Wherenode)
 // Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
 class RefPtrHandle {
 public:
-    void std_Func_class_Set_BSExternalServerStatusInfo(void* object);
+    void std_Func_class_Set_BSExternalServerStatusInfo(void* _Ptr);
 
     void* unk00;
     void* unk08;
@@ -5125,8 +5119,8 @@ public:
 };
 
 // Stores the object pointer without taking a reference.
-void RefPtrHandle::std_Func_class_Set_BSExternalServerStatusInfo(void* object) {
-    _Impl = object;
+void RefPtrHandle::std_Func_class_Set_BSExternalServerStatusInfo(void* _Ptr) {
+    _Impl = _Ptr;
 }
 
 // @f4 0x14257bd30  VC/functional:516
@@ -5139,9 +5133,9 @@ struct PayloadHolderI {
 };
 
 // Stores a new payload pointer in the node.
-void std_Func_class_Set_uint(PayloadHolderI* self, void* value)
+void std_Func_class_Set_uint(PayloadHolderI* self, void* _Ptr)
 {
-    self->_Impl = value;
+    self->_Impl = _Ptr;
 }
 
 // @f4 0x14257bd40  VC/functional:516
@@ -5171,9 +5165,9 @@ struct PayloadHolderK {
 };
 
 // Stores a new payload pointer in the node.
-void std_Func_class_Set_BSTArray_BSCreation(PayloadHolderK* self, void* value)
+void std_Func_class_Set_BSTArray_BSCreation(PayloadHolderK* self, void* _Ptr)
 {
-    self->_Impl = value;
+    self->_Impl = _Ptr;
 }
 
 // @f4 0x14257bd60  VC/functional:516
@@ -5300,7 +5294,6 @@ namespace BSPlatform {
     enum BNetResult : int;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257be40  VC/functional:516
@@ -5342,7 +5335,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bea0  VC/functional:516
@@ -5351,7 +5343,6 @@ namespace BSPlatform {
     class BSEntitlement;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bed0  VC/functional:516
@@ -5360,7 +5351,6 @@ namespace BSPlatform {
     class BSLegalDocument;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf00  VC/functional:516
@@ -5369,7 +5359,6 @@ namespace BSPlatform {
     class BSUserContent;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf30  VC/functional:516

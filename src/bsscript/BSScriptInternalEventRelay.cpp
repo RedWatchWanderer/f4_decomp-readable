@@ -408,17 +408,17 @@ struct KeySetOwner
     KeySet keys;
 };
 
-int BSScript_Internal_EventRelay_RemoveObjectFunctor_operator_call(const void* const& key, void* unused, KeySetOwner*& owner, bool& empty)
+int BSScript_Internal_EventRelay_RemoveObjectFunctor_operator_call(const void* const& key, void* unused, KeySetOwner*& apTargetList, bool& arbRemove)
 {
-    empty = owner == 0;
-    if (!empty)
+    arbRemove = apTargetList == 0;
+    if (!arbRemove)
     {
-        KeySetOwner* current = owner;
+        KeySetOwner* current = apTargetList;
         uint32_t crc;
         BSCRC32_GenerateCRC_uint64(crc, key, 0);
         RemoveHint hint;
         current->keys.BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(current->keys.entries, crc, key, hint);
-        empty = owner->keys.size() == 0;
+        arbRemove = apTargetList->keys.size() == 0;
     }
     return BSContainer::Continue;
 }
@@ -1252,10 +1252,10 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lamb
 void std_Func_class_Do_alloc_lambda_52f4adbe(void* result, void* source, void* extra);
 
 // Builds the result from the fourth argument and a scratch value in the third argument's slot.
-void* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe(void* result, void* unused1, void* unused2, void* source)
+void* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_52f4adbe(void* result, void* unused1, void* _Ax, void* _Func)
 {
     char scratch;
-    std_Func_class_Do_alloc_lambda_52f4adbe(result, source, &scratch);
+    std_Func_class_Do_alloc_lambda_52f4adbe(result, _Func, &scratch);
     return result;
 }
 
@@ -1917,14 +1917,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, const BSTSmartPointer_BSScript_Internal_EventRelay_TargetList* value);
+    bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_BSScript_Internal_EventRelay_TargetList* aValue);
 };
 
 // src: PC_PDB_2019 0x14133c5b0
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_BSScript_Internal_EventRelay_TargetList* aValue) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_BSScript_Internal_EventRelay_TargetList* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -1940,11 +1940,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(BSTSca
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TargetList(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TargetList(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_EventRelay((ScatterEntry*)freeEntry, (ScatterEntry*)entry->pNext, (const FixedStr*)aKey, aValue);
                         entry->pNext = freeEntry;
@@ -2105,10 +2105,10 @@ extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
 
-void** BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_ctor(void** apThis, void* apValue)
+void** BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_ctor(void** apThis, void* aFunctor)
 {
 	BSScript_ICachedErrorMessage_ctor(apThis);
-	apThis[1] = apValue;
+	apThis[1] = aFunctor;
 	*apThis = BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable;
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
@@ -2196,10 +2196,10 @@ struct BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList {
     uint64_t pNext;          // 0x10
 };
 
-BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* BSTScatterTableEntry_operator_assign_TargetList(BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* self, const BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* src) {
-    self->Key.BSFixedString_operator_assign(src->Key);
-    self->Value.BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(src->Value);
-    self->pNext = src->pNext;
+BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* BSTScatterTableEntry_operator_assign_TargetList(BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* self, const BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* aRhs) {
+    self->Key.BSFixedString_operator_assign(aRhs->Key);
+    self->Value.BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(aRhs->Value);
+    self->pNext = aRhs->pNext;
     return self;
 }
 
@@ -2799,10 +2799,10 @@ struct ScriptArrayCallbackImpl5 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_52f4adbee5e1ab1b20c95afc65b99ad1>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl5* ThreadScrapFunction_52f4adbe_Copy(const ScriptArrayCallbackImpl5* impl, void* where)
+ScriptArrayCallbackImpl5* ThreadScrapFunction_52f4adbe_Copy(const ScriptArrayCallbackImpl5* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(where);
+    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl5*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl5)));
     }
@@ -2933,10 +2933,10 @@ struct ScriptArrayCallbackImpl5 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_52f4adbee5e1ab1b20c95afc65b99ad1>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl5* ThreadScrapFunction_52f4adbe_Move(const ScriptArrayCallbackImpl5* impl, void* where)
+ScriptArrayCallbackImpl5* ThreadScrapFunction_52f4adbe_Move(const ScriptArrayCallbackImpl5* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(where);
+    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl5*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl5)));
     }

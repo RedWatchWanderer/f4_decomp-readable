@@ -225,7 +225,7 @@ public:
     virtual void Slot26();
     virtual void Slot27(CulledObject* object);  // slot 27
 
-    void BSGeometryListCullingProcess_AppendNonAccum(CulledObject* object);
+    void BSGeometryListCullingProcess_AppendNonAccum(CulledObject* arVisible);
 
     uint8_t unk008[0x1a0 - 8];
     CulledObjectArray pObjectA;  // 1A0 the collected objects
@@ -233,14 +233,14 @@ public:
 
 // src: RTTI (slot 28 of BSGeometryListCullingProcess's vtable). Objects that
 // answer slot 8 go to slot 27 with that answer; the rest are appended to the list at +0x1A0.
-void GeometryListCullingView::BSGeometryListCullingProcess_AppendNonAccum(CulledObject* object)
+void GeometryListCullingView::BSGeometryListCullingProcess_AppendNonAccum(CulledObject* arVisible)
 {
-    CulledObject* pgeom = object->IsGeometry();
+    CulledObject* pgeom = arVisible->IsGeometry();
     if (pgeom) {
         Slot27(pgeom);
         return;
     }
-    pObjectA.PushBack(object);
+    pObjectA.PushBack(arVisible);
 }
 
 // @f4 0x142977e80  bsmain/BSGeometryListCullingProcess.cpp:97
@@ -345,16 +345,16 @@ struct GroupedItemList {
 };
 
 // src: reasoned name (walks the items in order, opening and closing each group around the items it spans)
-void BSGeometryListCullingProcess_RegisterCollectedGeometry(GroupedItemList* list, NiAccumulator* visitor)
+void BSGeometryListCullingProcess_RegisterCollectedGeometry(GroupedItemList* list, NiAccumulator* apAccumulator)
 {
     uint32_t uicurAlphaGroup = 0;
     for (uint32_t igeom = 0; igeom < list->itemCount.size; ++igeom) {
         if (uicurAlphaGroup < list->groupCount.size && igeom == static_cast<uint32_t*>(list->groupBegin.data)[uicurAlphaGroup]) {
-            visitor->StartGroupingAlphas(static_cast<void**>(list->groups.data)[uicurAlphaGroup], static_cast<uint8_t*>(list->groupFlags.data)[uicurAlphaGroup]);
+            apAccumulator->StartGroupingAlphas(static_cast<void**>(list->groups.data)[uicurAlphaGroup], static_cast<uint8_t*>(list->groupFlags.data)[uicurAlphaGroup]);
         }
-        visitor->RegisterObject(static_cast<void**>(list->items.data)[igeom]);
+        apAccumulator->RegisterObject(static_cast<void**>(list->items.data)[igeom]);
         if (uicurAlphaGroup < list->groupCount.size && igeom == static_cast<uint32_t*>(list->groupEnd.data)[uicurAlphaGroup]) {
-            visitor->StopGroupingAlphas();
+            apAccumulator->StopGroupingAlphas();
             ++uicurAlphaGroup;
         }
     }

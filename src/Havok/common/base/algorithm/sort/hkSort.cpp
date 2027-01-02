@@ -13,16 +13,16 @@ struct ListNode {
     ListNode* next;
 };
 
-ListNode* hkAlgorithm_sortList(ListNode* list) {
-    if (!list) {
+ListNode* hkAlgorithm_sortList(ListNode* headPtr) {
+    if (!headPtr) {
         return nullptr;
     }
     int insize = 1;
     for (;;) {
-        ListNode* p = list;
+        ListNode* p = headPtr;
         int nmerges = 0;
-        list = nullptr;
-        ListNode** tail = &list;
+        headPtr = nullptr;
+        ListNode** tail = &headPtr;
         while (p) {
             ++nmerges;
             ListNode* q = p;
@@ -62,7 +62,7 @@ ListNode* hkAlgorithm_sortList(ListNode* list) {
         }
         *tail = nullptr;
         if (nmerges <= 1) {
-            return list;
+            return headPtr;
         }
         insize *= 2;
     }

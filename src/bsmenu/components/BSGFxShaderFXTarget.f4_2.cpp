@@ -48,10 +48,10 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpS
 void BSTEventSource_ApplyColorUpdateEvent_Notify(EventSinkList* sinks, ApplyColorUpdateEvent* flag);
 
 
-void BSGFxShaderFXTarget::SetGameColors(const GameColorData& settings)
+void BSGFxShaderFXTarget::SetGameColors(const GameColorData& arGameColors)
 {
     ApplyColorUpdateEvent flag = ApplyColorUpdateEvent();
-    BSGFxShaderFXTarget_GameColors = settings;
+    BSGFxShaderFXTarget_GameColors = arGameColors;
     BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* source = BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
     if (!source) {
         source = new (BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent) BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);

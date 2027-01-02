@@ -1356,9 +1356,9 @@ void GetRendererVectors(BSShaderResourceManager* manager, NiPoint3& arUp, NiPoin
 
 // @f4 0x1428e1a50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSShaderResourceManager_lambda_ebb22b8b_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShaderResourceManager_lambda_ebb22b8b_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1451,8 +1451,8 @@ inline CopyHelper::CopyHelper(BSMeshLODTriShape* self, void* helper, void* mesh,
     BSTriShape_ctor_uint64(self, mesh, helper, aux, count);
 }
 
-BSMeshLODTriShape::BSMeshLODTriShape(const BSMeshLODTriShape& other)
-    : CopyHelper(this, BSGeometry_GetVertexDesc(&other), other.mesh, other.aux, other.count)
+BSMeshLODTriShape::BSMeshLODTriShape(const BSMeshLODTriShape& apTrishape)
+    : CopyHelper(this, BSGeometry_GetVertexDesc(&apTrishape), apTrishape.mesh, apTrishape.aux, apTrishape.count)
 {
     renderState = 5;
     flags |= 0x1000;

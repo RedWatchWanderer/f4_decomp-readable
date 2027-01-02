@@ -303,11 +303,11 @@ struct Char { char pad[0x30]; void* p30; char pad2[0x40]; void* p78; };
 struct Mod { char pad[0x60]; float m_axisOfRotation[4]; void predictiveModify(const Ctx&, Out&, float); };
 
 // src: PC_PDB_2019 0x141ef2840
-void Mod::predictiveModify(const Ctx& ctx, Out& out, float t)
+void Mod::predictiveModify(const Ctx& context, Out& inOut, float timeOffset)
 {
-    Char* ch = (Char*)ctx.m_character;
-    Helper* h1 = (Helper*)out.m_tracks;
-    float tsave = t;
+    Char* ch = (Char*)context.m_character;
+    Helper* h1 = (Helper*)inOut.m_tracks;
+    float tsave = timeOffset;
     short o1 = h1->off;
     void** pp = *(void***)((char*)ch + 0x30);
     Helper* h2 = (Helper*)*pp;
@@ -376,14 +376,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbRotateCharacterModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbRotateCharacterModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ef2950

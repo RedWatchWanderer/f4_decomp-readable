@@ -104,11 +104,11 @@ Menu* TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu(Argume
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the TitleSequenceMenu creator with the UI, creating the UI on first use.  src: STRING "TitleSequenceMenu"
-Registration* TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TitleSequenceMenu", TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TitleSequenceMenu", TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 

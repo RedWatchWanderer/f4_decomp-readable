@@ -136,7 +136,7 @@ void NiStepRotKey_FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
 
 struct Float4Value
 {
-    void NiQuaternion_ctor(float a_x, float a_y, float a_z, float a_w);
+    void NiQuaternion_ctor(float w, float x, float y, float z);
 
     float m_fW;
     float m_fX;
