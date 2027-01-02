@@ -55,15 +55,6 @@ enum PACKAGE_OBJECT_TYPE
     POTYPE_SHOUT = 0x1C
 };
 
-// src: PC_PDB_2019 0x140e33a70
-namespace BSContainer
-{
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
-}
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
@@ -225,7 +216,7 @@ void AIProcess_BuildMultiTargetObjectList(AIProcess* process, Actor* apActor, TE
                 const InventoryIterator end(last);
                 for (; item != end; ++item)
                 {
-                    if (buildList(*item) != BSContainer::kContinue)
+                    if (buildList(*item) != BSContainer::Continue)
                         break;
                 }
             }

@@ -19,10 +19,6 @@ class TESActorBase;
 class BGSInventoryItem;
 class TESObjectREFR;
 
-namespace BSContainer
-{
-    enum ForEachResult { kStop, kContinue };
-}
 
 enum PACKAGE_OBJECT_TYPE {};
 
@@ -378,7 +374,7 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
         BSTArrayPrivate::BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Iter pEnd = pList->DataA.end();
         for (; pItem != pEnd; ++pItem)
         {
-            if (addIf(*pItem) != BSContainer::kContinue)
+            if (addIf(*pItem) != BSContainer::Continue)
                 break;
         }
     }

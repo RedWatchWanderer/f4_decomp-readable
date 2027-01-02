@@ -1077,8 +1077,8 @@ BSContainer::ForEachResult ContainerObjectLambda::BGSProcedureFind_lambda_c4051f
     if (apContObj)
     {
         BGSInventoryItem& rItem = ritem;
-        const unsigned int uiCount = apContObj->uiCount;
-        rItem.pObject = apContObj->pObject;
+        const unsigned int uiCount = apContObj->i_count;
+        rItem.pObject = apContObj->pObj;
         if (rItem.pStackData)
             rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
         eResult = arFunctor(ritem);

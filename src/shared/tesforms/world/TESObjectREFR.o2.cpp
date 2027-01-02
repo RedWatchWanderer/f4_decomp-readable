@@ -12553,8 +12553,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.spStackData)
                 rItem.spStackData->uiCount = uiCount < 1 ? 1 : uiCount;
             eResult = Functor(rScratchItem);

@@ -3,8 +3,6 @@
 // Not declared, because a type in it has no shared header: QueueHavokMotionChange.
 #pragma once
 #include "f4_common.h"
-#include "BSPointerHandle.h"
-#include "BSUntypedPointerHandle_21_5.h"
 #include "enums/BIPED_PART.h"
 #include "enums/COL_LAYER.h"
 #include "shared/BGSObjectInstanceT.h"
@@ -13,8 +11,10 @@
 #include "enums/DEFAULT_OBJECT.h"
 
 template <class T> class NiPointer;
+template<class T0, class T1> class BSPointerHandle;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template<int V0, int V1> class BSUntypedPointerHandle;
 class ActiveEffect;
 class Actor;
 class ActorValueInfo;

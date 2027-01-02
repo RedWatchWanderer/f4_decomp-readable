@@ -2661,8 +2661,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.pStackData)
                 rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
             eResult = rVisitor(rScratchItem);

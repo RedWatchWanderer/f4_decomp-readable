@@ -8360,8 +8360,8 @@ BSContainer::ForEachResult ContainerObjectLambda::BGSActorBindings_lambda_16c8da
     if (apContObj)
     {
         BGSInventoryItem& rItem = ritem;
-        const unsigned int uiCount = apContObj->uiCount;
-        rItem.pObject = apContObj->pObject;
+        const unsigned int uiCount = apContObj->i_count;
+        rItem.pObject = apContObj->pObj;
         if (rItem.pStackData)
             rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
         eResult = rFunctor(ritem);
@@ -9482,8 +9482,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.pStackData)
                 rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
             eResult = rFunctor(rScratchItem);

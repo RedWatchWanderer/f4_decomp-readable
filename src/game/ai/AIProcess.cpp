@@ -6633,8 +6633,8 @@ struct ContainerVisitor
         if (pObject)
         {
             BGSInventoryItem* item = pItem;
-            uint32_t count = pObject->uiCount;
-            item->pObject = pObject->pObject;
+            uint32_t count = pObject->i_count;
+            item->pObject = pObject->pObj;
             Stack* stack = item->spStackData;
             if (stack)
             {

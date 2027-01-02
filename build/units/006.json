@@ -20602,6 +20602,7 @@
 "symbols":{
 "??$CreateElement@VPipboyObject@ns_PipboyInventoryData_BaseAddItemCardInfoEntry@@@PipboyArray@ns_PipboyInventoryData_BaseAddItemCardInfoEntry@@QEAAAEAVPipboyObject@1@XZ":"0x140c152f0",
 "??$CreateMember@VBSFixedStringCS@ns_PipboyInventoryData_BaseAddItemCardInfoEntry@@@PipboyObject@ns_PipboyInventoryData_BaseAddItemCardInfoEntry@@QEAAAEAV?$PipboyPrimitiveValue@VBSFixedStringCS@ns_PipboyInventoryData_BaseAddItemCardInfoEntry@@@1@AEBVBSFixedString@@AEBVBSFixedStringCS@1@@Z":"0x140c156a0",
+"??0BGSInventoryItem@@QEAA@PEAVTESBoundObject@@PEAVExtraDataList@@I@Z":"0x1401a5db0",
 "??0BGSObjectInstance@ns_PipboyInventoryData_lambda_ecc0a0cc_operator_call@@QEAA@PEAVTESForm@@PEAVTBO_InstanceData@1@@Z":"0x1402f7b50",
 "??0BGSObjectInstance@ns_PipboyInventoryData_lambda_ecc0a0cc_operator_call@@QEAA@PEAVTESForm@@PEAVTBO_InstanceData@@@Z":"0x1402f7b50",
 "??0BGSObjectInstance@ns_PipboyInventoryUtils_GetEquipState@@QEAA@PEAVTESForm@1@PEAVTBO_InstanceData@1@@Z":"0x1402f7b50",
@@ -20624,6 +20625,7 @@
 "??0PipboyValue@ns_PipboyInventoryData_lambda_7659d2c7_operator_call@@QEAA@_K@Z":"0x140c47ac0",
 "??0PipboyValue_ctor_@ns_PipboyInventoryData_InitializeItem@@QEAA@PEAVPipboyObject@1@@Z":"0x140c47ac0",
 "??0PipboyValue_ctor_@ns_PipboyInventoryData_Populate@@QEAA@PEAVPipboyObject@1@@Z":"0x140c47ac0",
+"??1BGSInventoryItem@@QEAA@XZ":"0x1401a5f50",
 "??1BSFixedString@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString@ns_PipboyInventoryData_ClearAllItemsOnSection@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString@ns_PipboyInventoryData_ProcessEvent_FavoriteMgr_Events@@QEAA@XZ":"0x141b41e60",
@@ -198187,7 +198189,7 @@
 },
 {
 "address":"0x141393000",
-"symbol":"?BGSActorBindings_lambda_16c8da74_operator_call@ContainerObjectLambda@ns_BGSActorBindings_lambda_16c8da74_operator_call@@QEBA?AW4ForEachResult@BSContainer@2@PEBUContainerObject@@@Z",
+"symbol":"?BGSActorBindings_lambda_16c8da74_operator_call@ContainerObjectLambda@ns_BGSActorBindings_lambda_16c8da74_operator_call@@QEBA?AW4ForEachResult@BSContainer@2@PEBVContainerObject@@@Z",
 "size":149
 },
 {

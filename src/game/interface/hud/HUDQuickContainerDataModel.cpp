@@ -6585,9 +6585,7 @@ extern "C" {
 DroppedItemList* ExtraDataList_GetDroppedItemList(void* extraDataList);
 __declspec(noalias) void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(unsigned int* handle, BSPointerHandleSmartPointer* out);
 bool ExtraDataList_GetIsPlayableDroppedWeapon(TESObjectREFR* object);
-void BGSInventoryItem_ctor_ExtraDataList(void* item, void* form, void* extraList, unsigned int count);
 void TESObjectREFR_AddTemporaryInventoryItem(void* container, void* item);
-void BGSInventoryItem_dtor(void* item);
 void BSSimpleList_RemoveAll(void* list, void* unused1, void* unused2);
 }
 
@@ -6616,11 +6614,9 @@ void ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(void* thisPtr, const DropI
                     unsigned char questFlag = (unsigned char)((formFlags >> 5) & 1);
                     if (batteryFlag == 0 && questFlag == 0)
                     {
-                        BGSInventoryItem item;
-                        BGSInventoryItem_ctor_ExtraDataList(&item, object->data_pObjectReference, object->spExtraList, 1);
+                        BGSInventoryItem item((::TESBoundObject*)object->data_pObjectReference, (::ExtraDataList*)object->spExtraList, 1);
                         TESObjectREFR_AddTemporaryInventoryItem(arFunc->arContainer, &item);
                         *arFunc->addedTempItem = true;
-                        BGSInventoryItem_dtor(&item);
                     }
                 }
 

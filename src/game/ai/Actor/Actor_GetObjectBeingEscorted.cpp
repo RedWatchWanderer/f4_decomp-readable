@@ -98,9 +98,6 @@ public:
   char packageData[0x40 - sizeof(TESForm)];
   PackageTarget *pPackTarg;
 };
-namespace BSContainer {
-enum ForEachResult : int { Continue = 1 };
-}
 struct GetObjectbyPackObjTypeFunctor {
   BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
   int ePackObjType;

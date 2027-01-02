@@ -5846,9 +5846,9 @@ uint32_t TESContainer::ForEachContainerObject(const Func& arFunc)
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         ContainerObject* obj = pContainerObjectsA[i];
         if (obj) {
-            uint32_t count = obj->uiCount;
+            uint32_t count = obj->i_count;
             BGSInventoryItem* item = arFunc.ritem;
-            item->pObject = obj->pObject;
+            item->pObject = obj->pObj;
             Stack* stack = item->spStackData;
             if (stack) {
                 stack->uiCount = count < 1 ? 1 : count;

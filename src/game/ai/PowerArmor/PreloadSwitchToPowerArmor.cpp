@@ -35,14 +35,6 @@ enum ENUM_LOD_MULT
     LOD_MULT_NONE = 0
 };
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
-}
 
 namespace BGSBodyPartDefs
 {
@@ -89,7 +81,7 @@ template <class T, class Allocator, class F>
 void ForEachElement(const BSTArray<T, Allocator>& array, F& functor)   // src: reasoned
 {
     for (const T& element : array) {
-        if (functor(element) != BSContainer::FER_CONTINUE)
+        if (functor(element) != BSContainer::Continue)
             break;
     }
 }
@@ -127,22 +119,11 @@ class BSTSmartPointerGamebryoRefCount
 {
 public:
     static void Acquire(T* apObject) { apObject->IncRefCount(); }
-    static void Release(T* apObject) { apObject->DecRefCount(); }
-};
-
-template <class T, template <class> class RefManager>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : pPtr(0) {}
-    ~BSTSmartPointer()
+    static void Release(T* apObject)
     {
-        T* pObject = pPtr;
-        if (pObject)
-            RefManager<T>::Release(pObject);
+        if (apObject)
+            apObject->DecRefCount();
     }
-
-    T* pPtr;
 };
 
 template <class T>
@@ -152,8 +133,8 @@ public:
     BSAutoQueuedResourceCollection(QueuedFile* apParent, IO_TASK_PRIORITY aePriority) : pParent(apParent), ePriority(aePriority) {}
     virtual ~BSAutoQueuedResourceCollection()
     {
-        if (spCollection.pPtr)
-            spCollection.pPtr->QueueMe();
+        if (spCollection.GetPtr())
+            spCollection->QueueMe();
     }
 
     BSTSmartPointer<T, BSTSmartPointerGamebryoRefCount> spCollection;

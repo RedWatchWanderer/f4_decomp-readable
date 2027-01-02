@@ -7776,8 +7776,8 @@ BSContainer::ForEachResult ContainerObjectLambda::Actor_Magic_lambda_8b17b3ff_op
     if (apContObj)
     {
         BGSInventoryItem& rItem = ritem;
-        const unsigned int uiCount = apContObj->uiCount;
-        rItem.pObject = apContObj->pObject;
+        const unsigned int uiCount = apContObj->i_count;
+        rItem.pObject = apContObj->pObj;
         if (rItem.pStackData)
             rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
         const FindEquippedExtraVisitor kVisitor = { rFunctor };

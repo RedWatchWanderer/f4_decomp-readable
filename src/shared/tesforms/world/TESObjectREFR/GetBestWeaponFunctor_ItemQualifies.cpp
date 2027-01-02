@@ -42,10 +42,6 @@ enum WEAPON_TYPE
     WEAPON_NONE = -1
 };
 
-enum BIPED_OBJECT
-{
-    BO_NONE = -1
-};
 
 template <>
 class BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>
@@ -340,16 +336,6 @@ class TESNPC : public TESActorBase, public TESRaceForm
 {
 };
 
-// src: PDB 1.10.155
-namespace BSContainer
-{
-enum ForEachResult
-{
-    Stop,
-    Continue,
-    SkipChildren
-};
-}
 
 class InventoryScoringFunctor
 {

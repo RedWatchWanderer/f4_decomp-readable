@@ -7,14 +7,6 @@
 #include "NiPointer.h"
 #include "types/TESContainer.h"
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
-}
 
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
