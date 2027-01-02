@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <string.h>
@@ -101,6 +103,8 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "types/VATSMenu.h"
+#include "BSTSmartPointer.h"
+#include "shared/bscoremath.h"
 #include "types/TESObjectCELL.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
@@ -2142,13 +2146,7 @@ void VATSMenuPrivate::VatsMenuObj::CycleTarget(bool abDirection)
 {
     int32_t index = (abDirection ? 1 : -1) + uiHeadingTargetIndex;
     int32_t count = TargetsA_iSize;
-    if (count > 0)
-    {
-        if (index < 0)
-            index = count - ((-1 - index) % count) - 1;
-        else if (index >= count)
-            index %= count;
-    }
+    BSWrap(index, 0, count);
     VATSMenuPrivate_VatsMenuObj_SetMenuState(this, ::VATSMenuPrivate::STATE_TARGET_SELECT);
     VATSMenuPrivate_VatsMenuObj_SelectTarget(this, (unsigned int)index);
 }
@@ -3697,12 +3695,6 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 public:
     BGSObjectInstanceT() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
-};
-
-class BGSEquipIndex {
-public:
-    BGSEquipIndex() : uiIndex(0xffffffff) {}
-    unsigned uiIndex;
 };
 
 class Actor : public TESObjectREFR {
@@ -7422,10 +7414,6 @@ class BGSObjectInstanceT : public BGSObjectInstance {
 public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance((TESForm*)apObject, apInstanceData) {}
 };
-class BGSEquipIndex {
-public:
-        unsigned uiIndex;
-};
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {
 };
@@ -7458,7 +7446,7 @@ struct lambda_eef387d645cbda73c6cac67e00eaf5b4 {
             return;
         if ((!arPart.pData || arPart.pData->eAVType != 5) && !*pbFlag)
             return;
-        if ((*ppActor)->GetDismembered((BGSBodyPartDefs::LIMB_ENUM)arPart.eLimb))
+        if ((*ppActor)->GetDismembered((::BGSBodyPartDefs::LIMB_ENUM)arPart.eLimb))
             return;
         bool bEquipped = arPart.eLimb == 0x11 ?
             (*ppActor)->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0)).uiIndex != 0xffffffffu : true;
@@ -9309,10 +9297,8 @@ layout::BSTSmartPointer_VATSCommand* BSTSmartPointer_operator_assign_VATSCommand
 
 // @f4 0x140be4830  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu_2 {
-struct VATSCommand
-{
-    long uiRefCount;
-};
+struct VATSCommand : public BSIntrusiveRefCounted
+{};
 
 struct BSTSmartPointer_VATSCommand
 {
@@ -9326,9 +9312,7 @@ BSTSmartPointer_VATSCommand* BSTSmartPointer_operator_assign_VATSCommand_BSTSmar
     VATSCommand* ptmp = self->pPtr;
     if (apRhs != ptmp)
     {
-        if (apRhs != NULL)
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        self->pPtr = apRhs;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<VATSCommand>::Acquire(apRhs);
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptmp);
     }
     return self;

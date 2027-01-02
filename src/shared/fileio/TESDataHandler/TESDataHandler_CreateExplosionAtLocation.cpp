@@ -86,14 +86,7 @@ public:
     unsigned char unknown040[0x290];
 };
 
-// src: PDB 1.10.155 (class, the size, 0xf0, and the member at its offset)
-class TESObjectCELL : public TESForm
-{
-public:
-    unsigned char unknown020[0x20];
-    unsigned short sCellFlags;  // 40
-    unsigned char unknown042[0xae];
-};
+class TESObjectCELL;
 
 // src: PDB 1.10.155 (class, method GetWorldSpace, the size, 0x138)
 class TES

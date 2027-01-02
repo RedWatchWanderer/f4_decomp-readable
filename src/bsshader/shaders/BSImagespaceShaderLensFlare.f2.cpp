@@ -4,6 +4,7 @@
 #include <math.h>
 #include "shared/BSTArrayIterator.h"
 #include "types/ImageSpaceShaderParam.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142818b80  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:412
 namespace ns_BSImagespaceShaderLensFlare_SetupVisLightData {
@@ -378,11 +379,9 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
         if (!bSun) {
             float distance = dir.Length();
             float t = distance - nilight->m_kSpec_r * plensflare->FadeDistRadiusScale;
-            if (!(t > 0.0f))
-                t = 0.0f;
+            t = BSMAX(t, 0.0f);
             t /= fLensFlareFalloffRange_uValue_str;
-            if (!(t < 1.0f))
-                t = 1.0f;
+            t = BSMIN(t, 1.0f);
             float fade = 1.0f - t;
             fAlpha = fade;
             if (apLight->kShape == 6) {

@@ -141,12 +141,7 @@ class TESObject : public TESForm
 {
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char pad_020[0x48];
-};
+class TESBoundObject;
 
 // src: PDB 1.10.155 (bases, virtual slots 74 to 140 with their parameters (overload pairs in descending slot order),
 // GetObjectReference, the member it reads; the size, 0x110)
@@ -281,14 +276,6 @@ namespace BSVisit
         SkipChildren = 2
     };
 }
-
-// src: PDB 1.10.155 (members)
-class NiRTTI
-{
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 template <class T>
 class NiTNewInterface;

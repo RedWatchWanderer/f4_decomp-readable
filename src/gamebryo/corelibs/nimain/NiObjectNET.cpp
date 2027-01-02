@@ -22,6 +22,7 @@
 #include "NiExtraData.h"
 #include "layout/NiPointer_NiTimeController.h"
 #include "shared/NiBinaryStream.h"
+#include "NiPointer.h"
 
 // @f4 0x141b974b0  gamebryo/corelibs/nimain/NiObjectNET.cpp:347
 namespace ns_NiObjectNET_LoadBinary {
@@ -55,19 +56,14 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-struct NiTimeController
-{
-    virtual void v0();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
+struct NiTimeController : public NiRefObject {};
 
 
 struct NiStream;
 struct NiObjectNET
 {
     char pad00[0x18];
-    NiTimeController* m_spControllers;    // 0x18
+    NiPointer<NiTimeController> m_spControllers;    // 0x18
     NiExtraDataContainer* pExtra;     // 0x20
 };
 
@@ -91,15 +87,7 @@ void NiObjectNET_LinkObject(NiObjectNET* self, NiStream* kStream)
         NiExtraDataContainer_LinkObject(self->pExtra, kStream, uiSize);
     }
     NiTimeController* newObj = NiStream_GetObjectFromLinkID(kStream);
-    NiTimeController* old = self->m_spControllers;
-    if (old != newObj)
-    {
-        if (newObj)
-            _InterlockedIncrement(&newObj->m_uiRefCount);
-        self->m_spControllers = newObj;
-        if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    self->m_spControllers = newObj;
 }
 }   // namespace ns_NiObjectNET_LinkObject
 
@@ -709,16 +697,12 @@ void NiObjectNET::NiObjectNET_PrependController(NiTimeController* pkControl, voi
 // @f4 0x141b97bf0  gamebryo/corelibs/nimain/NiObjectNET.cpp:277
 namespace ns_NiObjectNET_SetControllers {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiTimeController {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiTimeController : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct NiObjectNET {
     char unknown000[0x18];
-    NiTimeController* m_spControllers;
+    NiPointer<NiTimeController> m_spControllers;
 
     void NiObjectNET_SetControllers(NiTimeController* other);
 };
@@ -726,14 +710,7 @@ struct NiObjectNET {
 // Takes a reference to the new object and releases the old one.
 void NiObjectNET::NiObjectNET_SetControllers(NiTimeController* pkControl)
 {
-    NiTimeController* old = m_spControllers;
-    if (old != pkControl) {
-        if (pkControl)
-            _InterlockedIncrement(&pkControl->m_uiRefCount);
-        m_spControllers = pkControl;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    m_spControllers = pkControl;
 }
 }   // namespace ns_NiObjectNET_SetControllers
 

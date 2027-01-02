@@ -28,6 +28,7 @@
 #include "types/PipboyRadioController.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140c20210  game/interface/PipboyManager.cpp:1092
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -432,10 +433,7 @@ void PipboyManager::SetInputGraphVariables() {
     BSTPoint2_float_BSTPointDefaultOps_float direction = unitDirection(axis);
     angle =
         (atan2f(direction.x, direction.y) - -3.14159274f) * 0.159154937f + 0.5f;
-    if (angle > 1.0f)
-      angle = fmodf(angle, 1.0f);
-    else if (angle < 0.0f)
-      angle = fmodf(angle, 1.0f) + 1.0f;
+    BSWrap(angle, 0.0f, 1.0f);
     IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer->graph, strZeroToOneAngle, angle);
   }
 }

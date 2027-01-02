@@ -767,11 +767,6 @@ struct Items
 	char data[0x20];
 };
 
-struct BGSSoundTagComponent
-{
-	char data[0x8];
-};
-
 struct TESBoundObject
 {
 	void** pVtable;

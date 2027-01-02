@@ -838,7 +838,7 @@ public:
     virtual uint64_t Get18();                       // 0x18
 };
 
-struct Key { void* value; };
+struct Key;
 
 void GameScript_Profiler_CreateLogEntry(void* a, uint64_t b, uint32_t c, uint32_t d, BSScript::Variable* var,
                    uint64_t e, uint64_t f, uint64_t g, Key** h);

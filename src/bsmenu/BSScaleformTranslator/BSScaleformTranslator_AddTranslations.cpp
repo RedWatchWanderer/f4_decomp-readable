@@ -10,6 +10,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/BSStreamParserData.h"
 #include "types/BSTranslator.h"
+#include "shared/bscoremath.h"
 
 // src: PC_PDB_2019 0x140042ee0 (the parameter aSize)
 
@@ -45,11 +46,6 @@ unsigned __int64 DynamicMemoryManagementPol<T, MAXLEN>::Allocate(unsigned __int6
 }
 
 // src: PDB 1.10.155 (the engine's minimum helper for this type: its name and the parameters auiA and auiB)
-inline unsigned __int64 BSMIN(unsigned __int64 auiA, unsigned __int64 auiB)
-{
-    return auiA < auiB ? auiA : auiB;
-}
-
 // src: PDB 1.10.155 (class template, its base, members and methods)
 template <class T, int MAXLEN, template <class, int> class MemoryPolicy>
 class BSStringT : private MemoryPolicy<T, MAXLEN>

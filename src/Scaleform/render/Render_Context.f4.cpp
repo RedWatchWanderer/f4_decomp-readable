@@ -1771,12 +1771,7 @@ extern Scaleform::GlobalHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform { namespace Render { namespace ContextImpl {
 
-class EntryData {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void CopyTo(void* pdest) const;
-};
+class EntryData;
 
 class EntryChange;
 
@@ -1823,30 +1818,9 @@ struct EntryPage : public ListNode<EntryPage> {
     Entry Entries[PageEntryCount];
 };
 
-class EntryRef {
-    EntryPage* pPage;
-    unsigned Index;
-public:
-    EntryRef(const Entry* pentry)
-    {
-        pPage = (EntryPage*)(((UPInt)pentry) & ~(UPInt)(0x1000 - 1));
-        Index = unsigned(pentry - &pPage->Entries[0]);
-    }
-    EntryPage* GetEntryPage() const { return pPage; }
-    unsigned GetIndex() const { return Index; }
-    SnapshotPage* GetDisplaySnapshotPage() const { return pPage->pDisplaySnapshotPage; }
-};
-
 template<class C, int ItemsPerPage> class PagedItemBuffer {
 public:
-    struct Page {
-        Page* pNext;
-        unsigned Count;
-        C Items[ItemsPerPage];
-        Page* GetNextPage() const { return pNext; }
-        unsigned GetSize() const { return Count; }
-        C& GetItem(unsigned index) { return Items[index]; }
-    };
+    struct Page;
     Page* pPages;
     Page* pLast;
     Page* GetFirstPage() const { return pPages; }

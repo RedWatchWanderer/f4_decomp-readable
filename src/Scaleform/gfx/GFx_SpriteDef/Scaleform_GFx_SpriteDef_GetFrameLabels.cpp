@@ -59,12 +59,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -146,16 +141,7 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -202,9 +188,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -339,9 +323,7 @@ namespace Scaleform { namespace GFx {
 class ResourceId
 {
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -395,15 +377,6 @@ public:
     inline ConstIterator   End() const          { return mHash.End();   }
 };
 }
-namespace Scaleform {
-namespace GFx {
-class ExecuteTag
-{
-};
-class GFxPlaceObjectBase : public ExecuteTag
-{
-};
-}}
 namespace Scaleform { namespace GFx {
 class SpriteDef : public TimelineIODef
 {

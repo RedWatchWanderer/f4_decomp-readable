@@ -9,53 +9,17 @@
 
 // @f4 0x141799030  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_dtor {
-// src: PC_PDB_2019 0x140060630 (twin 0x141799030)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct OptimizeStruct
+{
+    char unknown[0x20];
 };
-
-extern "C" void* hkContainerTempAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[4];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_dtor
+template hkArray<ns_hkArray_OptimizeStruct_hkContainerTempAllocator_dtor::OptimizeStruct, hkContainerTempAllocator>::~hkArray();
+
 
 // @f4 0x141799090  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141799090)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -347,7 +311,6 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
 struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {

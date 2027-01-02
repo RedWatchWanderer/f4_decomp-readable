@@ -18,7 +18,6 @@
 
 #include <DirectXMath.h>
 #include "types/BSPathingAvoidNode.h"
-#include "types/BSNavmesh.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/IAITarget.h"
 #include "types/IVisitProcedures.h"

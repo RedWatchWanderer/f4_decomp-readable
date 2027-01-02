@@ -20,6 +20,7 @@
 #include "types/NiCamera.h"
 #include "types/PlayerControls.h"
 #include "types/bhkWorld.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1412523e0  game/ai/camera/ThirdPersonState.cpp:1161
 namespace ns_ThirdPersonState_HandleEvent {
@@ -391,12 +392,7 @@ void ThirdPersonState::UpdateOffsets()
                 fCurrentYaw = fTargetYaw - fChaseMaxAngle_Rad;
         }
 
-        if (f2PI >= 0.0f) {
-            if (fCurrentYaw > f2PI)
-                fCurrentYaw = fmodf(fCurrentYaw, f2PI);
-            else if (fCurrentYaw < 0.0f)
-                fCurrentYaw = fmodf(fCurrentYaw, f2PI) + f2PI;
-        }
+        BSWrap(fCurrentYaw, 0.0f, f2PI);
     }
 
     if (CurrentShoulderOffset != TargetShoulderOffset) {
@@ -597,10 +593,7 @@ void ThirdPersonState::SearchForClosestCollisionPoint(NiPoint3& arCasterOrigin, 
     float cameraYawDiff = fCurrentYaw - fSearchLastCameraYaw;
     cameraYawDiff = WrapAngle(cameraYawDiff, -3.1415927f, 3.1415927f);
     float fYawBlend = fabsf(cameraYawDiff) * 30.0f;
-    if (fYawBlend > 1.0f)
-        fYawBlend = 1.0f;
-    else if (fYawBlend < 0.0f)
-        fYawBlend = 0.0f;
+    BSClamp(fYawBlend, 0.0f, 1.0f);
     const float fBlendSpeed = ((1.0f - fYawBlend) * 120.0f + fYawBlend * 400.0f) * appTimer_fDelta;
     if (arClosestDistance < fSearchDistanceBlend) {
         const float fMin = fSearchDistanceBlend - fBlendSpeed;

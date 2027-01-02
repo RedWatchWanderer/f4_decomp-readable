@@ -152,7 +152,7 @@ class Event {
 public:
     enum EventType { MouseMove = 1 };  // src: PDB 1.10.155
 };
-class MouseEvent : public Event {};
+class MouseEvent;
 }  // namespace GFx
 }  // namespace Scaleform
 

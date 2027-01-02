@@ -238,9 +238,7 @@ struct MovementData
 {
 };
 
-struct MovementHandlerOutputDataSmallDelta : MovementData
-{
-};
+struct MovementHandlerOutputDataSmallDelta;
 
 struct MovementTweenerAgentOutputData
 {

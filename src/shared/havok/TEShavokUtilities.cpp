@@ -307,7 +307,7 @@ void* TESObjectREFR_FindReferenceFor3D(void* obj);
 
 struct hknpBodyId { uint32_t m_value; };
 struct bhkNPCollisionObject { uint8_t pad[0x10]; void* m_pkSceneObject; };
-struct TESObjectREFR { uint32_t pad; };
+class TESObjectREFR;
 
 TESObjectREFR* TESHavokUtilities_FindBodyIdRef(void* arWorld, hknpBodyId aBodyId)
 {
@@ -1813,11 +1813,6 @@ struct hknpCollisionQuery {
     hknpQueryFilterData m_filterData;          // 0x08
     hkUint8 m_levelOfDetail;                   // 0x18
     hkUint8 m_pad19[7];                        // 0x19
-};
-
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
 };
 
 class hknpBody {
@@ -3473,29 +3468,7 @@ struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDisc
 {
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    hkUint32 m_memSizeAndRefCount;
-};
-
-class hkLocalFrame : public hkReferencedObject
-{
-};
-
 class hknpCharacterProxy;
-
-struct hknpCharacterProxyProperty
-{
-    hknpCharacterProxy* m_proxyController;
-};
-
-struct hkSimplePropertyValue
-{
-    hkUint64 m_data;
-};
 
 class hknpBody;
 class hknpWorld;
@@ -3940,29 +3913,7 @@ struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDisc
 {
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    hkUint32 m_memSizeAndRefCount;
-};
-
-class hkLocalFrame : public hkReferencedObject
-{
-};
-
 class hknpCharacterProxy;
-
-struct hknpCharacterProxyProperty
-{
-    hknpCharacterProxy* m_proxyController;
-};
-
-struct hkSimplePropertyValue
-{
-    hkUint64 m_data;
-};
 
 class hknpBody;
 class hknpWorld;

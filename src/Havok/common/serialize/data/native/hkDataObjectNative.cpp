@@ -144,8 +144,7 @@ struct hkClassNameRegistry {
     virtual hkClass* getClassByName(void* arg);
 };
 
-struct hkClass {
-};
+class hkClass;
 
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -2288,10 +2287,6 @@ struct hkHalf {
 
 struct hkClassMemberAccessor {
     uint8_t unk00[0x10];
-};
-
-struct hkVariantDataUtil {
-    static void setReal(hkClassMember::Type type, void* data, float value);
 };
 
 class hkDataObjectNative_7da8e0 : public hkDataObjectImpl {

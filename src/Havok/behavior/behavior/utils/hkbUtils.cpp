@@ -344,9 +344,7 @@ struct hkbNodeInfo
 
 struct hkbNodeInfo;
 
-struct Object : hkArray<hkbNodeInfo*, hkContainerHeapAllocator>
-{
-};
+struct Object;
 
 struct ParentSlot
 {

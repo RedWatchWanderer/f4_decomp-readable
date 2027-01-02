@@ -496,27 +496,7 @@ struct TraitBool {
 };
 }
 
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    template <class T>
-    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
-    {
-        for (int i = count - 1; i >= 0; i--) {
-            elements[i].~T();
-        }
-    }
-};
-
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
+class hkMemoryAllocator;
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -611,27 +591,7 @@ struct TraitBool {
 };
 }
 
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    template <class T>
-    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
-    {
-        for (int i = count - 1; i >= 0; i--) {
-            elements[i].~T();
-        }
-    }
-};
-
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
+class hkMemoryAllocator;
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>

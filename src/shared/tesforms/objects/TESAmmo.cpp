@@ -1184,12 +1184,6 @@ float TESAmmo_GetDesirability_Object::TESAmmo_GetDesirability() const
 
 // @f4 0x14030d350  shared/tesforms/objects/TESAmmo.cpp:90
 namespace ns_TESAmmo_ClearData {
-struct TESModel {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void ClearDataComponent();
-};
 struct TESAmmo {
     char m_pad_0[0x180];
     TESModel ShellCasing;

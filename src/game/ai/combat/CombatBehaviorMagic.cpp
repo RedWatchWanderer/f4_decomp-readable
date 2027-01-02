@@ -924,13 +924,6 @@ struct CombatBehaviorStack
     }
 };
 
-// src: PC_PDB_2019 (the behavior tree's current context; its controller at 0x68)
-struct CombatBehaviorController
-{
-    char cData[0x68];
-    CombatController* pCombatController;          // 0x68
-};
-
 // src: PC_PDB_2019 (CombatBehaviorThread: the context stack at 0x128, the current index at 0x130, the tree context at 0x158)
 class CombatBehaviorThread
 {
@@ -2124,9 +2117,6 @@ void* CombatBehaviorTree_AddValueNode_MagicSystem_CastingType(void* apThis)
 
 // @f4 0x141161a30  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextMagic {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -2249,24 +2239,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -2392,24 +2365,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -3589,33 +3545,14 @@ void CombatStaticBlackboardMemberArray_dtor_CombatBehaviorContextMagic(Arr* self
 }   // namespace ns_CombatStaticBlackboardMemberArray_dtor_CombatBehaviorContextMagic
 
 // @f4 0x141162da0  gamebryo/corelibs/nimain/nismartpointer.h:155
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
+namespace ns_NiPointer_CombatMagicCaster_operator_assign {
+// Only the counted base of the class matters here.
+class CombatMagicCaster : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatMagicCaster_operator_assign
+template NiPointer<ns_NiPointer_CombatMagicCaster_operator_assign::CombatMagicCaster>&
+    NiPointer<ns_NiPointer_CombatMagicCaster_operator_assign::CombatMagicCaster>::operator=(
+        ns_NiPointer_CombatMagicCaster_operator_assign::CombatMagicCaster*);
 
-struct ObjectPointer
-{
-    RefCountedObject* object;
-
-    ObjectPointer& NiPointer_CombatMagicCaster_operator_assign(RefCountedObject* apObject);
-};
-
-ObjectPointer& ObjectPointer::NiPointer_CombatMagicCaster_operator_assign(RefCountedObject* apObject)
-{
-    RefCountedObject* ptmp = object;
-    if (ptmp != apObject)
-    {
-        if (apObject)
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        object = apObject;
-        if (ptmp && !_InterlockedDecrement(&ptmp->m_uiRefCount))
-            ptmp->DeleteThis();
-    }
-    return *this;
-}
 
 // @f4 0x141162e00
 namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorContextMagic {

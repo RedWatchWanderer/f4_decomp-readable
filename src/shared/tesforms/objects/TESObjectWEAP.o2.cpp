@@ -342,10 +342,6 @@ float BGSProjectile_GetExplosionTimer(const layout::BGSProjectile* self)
 
 // @f4 0x140359800  shared/tesforms/objects/TESObjectWEAP.h:711
 namespace ns_TESObjectWEAP_GetFiringRumbleDuration {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0x14.  src: reasoned name
 struct RangedData {
@@ -370,10 +366,6 @@ float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleDuration() const
 
 // @f4 0x140359820  shared/tesforms/objects/TESObjectWEAP.h:701
 namespace ns_TESObjectWEAP_GetFiringRumbleLeftMotorStrength {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0xc.  src: reasoned name
 struct RangedData {
@@ -409,10 +401,6 @@ int TESObjectWEAP::GetFiringRumblePeriod() { return WeaponData_pRangedData ? *(i
 
 // @f4 0x140359860  shared/tesforms/objects/TESObjectWEAP.h:706
 namespace ns_TESObjectWEAP_GetFiringRumbleRightMotorStrength {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0x10.  src: reasoned name
 struct RangedData {

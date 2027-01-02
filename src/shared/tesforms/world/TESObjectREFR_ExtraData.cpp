@@ -81,6 +81,7 @@
 #include "layout/bhkNPCollisionObject.h"
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
+#include "types/BSXFlags.h"
 
 namespace TESObjectACTIDefs { struct RadioReceiverData; }
 
@@ -1230,17 +1231,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const throw();
-
-    BSExtraData* pHead;
-    void* ppTail;
-    void* pFlags;
-};
 
 // src: PC_PDB_2019 (ExtraDataList: the base list at 0x8, its lock at 0x20)
 class ExtraDataList
@@ -6566,19 +6556,6 @@ class NiRTTI;
 class NiTimeController;
 class NiExtraData;
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode() throw();
-
-    char pad08[0x08];
-};
-
 class NiObjectNET : public NiObject {
 public:
     NiTimeController* GetController(const NiRTTI* apRTTI) const throw();
@@ -7676,39 +7653,8 @@ template BSTDefaultScrapScatterTable<unsigned int, bool>::TableBase::~BSTScatter
 template BSTDefaultScrapScatterTable<TESObjectREFR*, bool>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1404861c0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSXFlags {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSXFlags>& NiPointer<BSXFlags>::operator=(BSXFlags*);
 
-struct RefCell42a {
-    BSXFlags* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSXFlags_operator_assign(RefCell42a* self, BSXFlags* apObject)
-{
-    BSXFlags* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140486250
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESObjectREFR_ExtraData {

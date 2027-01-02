@@ -3362,43 +3362,8 @@ template BSTArray<ns_BSTArray_dtor_BSClothUtils::DeformationBone, BSTArrayHeapAl
 template BSTArray<NiPoint3A, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141db1f30  Havok/common/base/container/array/hkarray.inl:533
-namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_dtor {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
+template hkArray<unsigned short, hkContainerTempAllocator>::~hkArray();
 
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-
-struct hkArray_unsigned_short_hkContainerTempAllocator {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-const int CAPACITY_MASK = 0x3FFFFFFF;
-const int DONT_DEALLOCATE_FLAG = (int)0x80000000;
-
-void hkArray_unsigned_short_hkContainerTempAllocator_dtor(hkArray_unsigned_short_hkContainerTempAllocator* array)
-{
-    int capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-
-    if (capacityAndFlags >= 0)
-    {
-        int numBytes = (capacityAndFlags & CAPACITY_MASK) * 2;
-        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(array->m_data, numBytes);
-    }
-
-    array->m_data = 0;
-    array->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_dtor
 
 // @f4 0x141db1f90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclTransformSetUsage {
@@ -3805,11 +3770,6 @@ struct Matcher
 {
     void* ptransformSetSkel;
     char* text;
-};
-
-struct Target
-{
-    void** slot;
 };
 
 int hkStringPtr_getLength(void* stringBase);
@@ -4493,11 +4453,7 @@ namespace ns_BSClothUtils_BSTriShapeBuffer_notifyBeginAccess {
 extern const __m128 g_vectorfConstants_35_m128_f32_0;
 
 
-struct hclBufferUsage
-{
-    unsigned char m_perComponentFlags[4];
-    bool m_trianglesRead;
-};
+struct hclBufferUsage;
 
 
 hkQsTransformf& NI2HKNS(hkQsTransformf& out, const NiTransform& in);

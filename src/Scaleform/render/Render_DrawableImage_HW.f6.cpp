@@ -24,11 +24,6 @@ public:
 };
 }}
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -124,7 +119,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall Alloc(UPInt size)                                       { return Scaleform_Memory_pGlobalHeap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -451,9 +446,7 @@ class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 class TextureManager;
 class HAL;
 class Renderer2D;
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform {
 template<class T, class Allocator> class ArrayUnsafeBase

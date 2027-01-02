@@ -112,6 +112,7 @@
 #include "types/BSTriShape.h"
 #include "BSTObjectArena.h"
 #include "types/BSMultiBoundNode.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -581,10 +582,7 @@ public:
     void RemoveNonPersistentCellData();
 };
 
-struct EXTERIOR_DATA
-{
-    ~EXTERIOR_DATA();
-};
+struct EXTERIOR_DATA;
 
 void EXTERIOR_DATA_dtor(EXTERIOR_DATA* data);
 
@@ -2289,11 +2287,7 @@ struct INTERIOR_DATA
     unsigned int uiLightingTemplateInheritanceFlags; // 58
 };
 
-// src: PDB 1.10.155
-struct BGSLightingTemplate
-{
-    char gap0[0x20];                                 // 00
-};
+class BGSLightingTemplate;
 
 // src: PDB 1.10.155
 struct TESObjectCELL
@@ -3122,10 +3116,7 @@ struct Lookup50 {
     uint8_t flags58;
 };
 
-struct BGSLightingTemplate {
-    uint8_t unk00[0x30];
-    float Data_fFogFar;
-};
+class BGSLightingTemplate;
 
 float BGSLightingTemplate_GetDataFogFarPlane(BGSLightingTemplate* obj);
 
@@ -8354,25 +8345,6 @@ struct NiAVObject
     float fPreviousMaxA;             // 0x1b4  // src: PDB 1.10.155
 };
 
-// BSHandleRefObject  // src: PDB 1.10.155
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject() {}
-    virtual void DeleteThis() {}
-    unsigned int m_uiRefCount;       // 0x08
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
 // TESObjectREFR (partial)  // src: PDB 1.10.155
 struct TESObjectREFR
 {
@@ -9695,11 +9667,6 @@ public:
       pLock->UnlockWrite();
   }
 };
-class BaseExtraList {
-public:
-  bool RemoveExtra(unsigned char);
-  char list[0x18];
-};
 struct ExtraDataList {
   unsigned long long refs;
   BaseExtraList ExtraData;
@@ -9707,15 +9674,6 @@ struct ExtraDataList {
   bool RemoveExtra(unsigned char type) {
     BSAutoWriteLock guard(ExtraRWLock);
     return ExtraData.RemoveExtra(type);
-  }
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
   }
 };
 class LOADED_REF_DATA;
@@ -10081,13 +10039,6 @@ unsigned int TESObjectCELL::FindTeleportDoorsForLocation(const NiPoint3 &arLocat
 
 // @f4 0x1403bafb0  shared/tesforms/world/TESObjectCELL.cpp:6966
 namespace ns_TESObjectCELL_GetCOCPlacementInfo {
-
-// The sub-object the reference's position is read from.  src: PDB 1.10.155 (name)
-struct EXTERIOR_DATA {
-    uint8_t m_pad00[0x1c];
-    float fWorldX;  // +0x1c
-    float fWorldY;  // +0x20
-};
 
 // The reference whose world position and rotation are produced.  src: reasoned name
 struct TESObjectCELL {
@@ -10801,7 +10752,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             fscaleRegion = MaximumWeight(fscaleRegion, ftemp);
             pcurrentRPL = pcurrentRPL->GetNext();
         }
-        if(fcurrentScale >= fscaleRegion) fcurrentScale=fscaleRegion;
+        fcurrentScale = BSMIN(fcurrentScale, fscaleRegion);
         pcurrent = pcurrent->GetNext();
     }
     if (!(fcurrentScale >= 0.0f))
@@ -16874,11 +16825,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -19070,9 +19016,7 @@ struct NiTimeController {
     struct NiAVObject* targetObject;
 };
 
-struct NiObjectNET {
-    uint8_t unk00[0x10];
-};
+class NiObjectNET;
 
 struct CollisionObject {
     uint8_t unk00[0x20];
@@ -19165,18 +19109,6 @@ public:
             float w;
         };
     };
-};
-
-class BSHandleRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            ((void(__fastcall*)(BSHandleRefObject*))m_vtable[1])(this);
-    }
-
-    void** m_vtable;
-    volatile long m_uiRefCount;
 };
 
 class TESObjectREFR {
@@ -20452,20 +20384,12 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class NiRTTI;
 class NiSwitchNode;
 class BSFadeNode;
 
 // Slot names follow which classes override them in the vtables
 // (NiNode: IsNode, NiSwitchNode: IsSwitchNode, BSFadeNode: IsFadeNode at 0x30).
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {

@@ -410,7 +410,7 @@ struct Functor {
 };
 
 void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* pObj) {
-    LocalBSTArray* pArray = (LocalBSTArray*)((char*)pThis + 0x140);
+    LocalBSTArray* pArray = (LocalBSTArray*)&((BSMasterParticleSystem*)pThis)->lEmitterObjList;
     uint32_t foundIdx = 0xFFFFFFFF;
     uint32_t size = pArray->m_o10;
     for (uint32_t i = 0; i < size; ++i) {

@@ -59,12 +59,10 @@ template<class T, class Accessor> class List2
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -88,9 +86,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -631,9 +626,7 @@ public:
 class KeyboardState : public RefCountBase<KeyboardState, Stat_Default_Mem>
 {
 public:
-    class IListener
-    {
-    };
+    class IListener;
 protected:
     IListener*          pListener;
     class KeyQueue
@@ -778,11 +771,6 @@ typedef Matrix4x4<float>    Matrix4F;
 namespace Scaleform { namespace Render {
 template <typename T> T TwipsToPixels(T x) ;
 template <> inline float  TwipsToPixels(float x)  { return x * 0.05f; }
-}}
-namespace Scaleform { namespace Render {
-class Cxform
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -944,10 +932,6 @@ namespace Scaleform { namespace Render {
 class MeshProvider
 {
 };
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -961,9 +945,7 @@ class Value : public ListNode<Value>
 {
     friend class MovieImpl;
 protected:
-    class ObjectInterface : public NewOverrideBase<StatMV_Other_Mem>
-    {
-    };
+    class ObjectInterface;
 };
 class ExternalInterface : public State
 {
@@ -981,9 +963,7 @@ public:
         SM_NoBorder
     };
 };
-class ExternalLibPtr
-{
-};
+class ExternalLibPtr;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -994,9 +974,6 @@ namespace GFx {
 using Render::FilterSet;
 class FontManager;
 class DrawingContext;
-class AvmDisplayObjBase
-{
-};
 class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
                           public LogBase<DisplayObjectBase>
 {

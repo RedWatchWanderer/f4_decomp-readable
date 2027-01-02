@@ -15,6 +15,7 @@
 #include "shared/CapsuleShape.h"
 #include "shared/PointShape.h"
 #include "shared/SphereShape.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1408c4e60  game/ai/combat/CombatMathUtilities.cpp:98
 namespace ns_CombatMathUtilities_CheckIntersection_Line_AABB {
@@ -493,10 +494,10 @@ bool CalculateIntersection(const Line& arLine, const Sphere& arSphere, float& ar
     float fdistSquared = fdot * fdot - fC;
     if (fdistSquared >= 0.0f) {
         float fdist = sqrtf(fdistSquared);
-        fdist = fdist > 0.0001f ? fdist : 0.0001f;
+        fdist = BSMAX(fdist, 0.0001f);
         float fsquaredLengthInverse = 1.0f / arLine.fSquaredLength;
         float fT1 = (fdot - fdist) * fsquaredLengthInverse;
-        arfIntersection1 = fT1 > -FLT_MAX ? fT1 : -FLT_MAX;
+        arfIntersection1 = BSMAX(fT1, -FLT_MAX);
         float fT2 = (fdist + fdot) * fsquaredLengthInverse;
         arfIntersection2 = fT2 < FLT_MAX ? fT2 : FLT_MAX;
         return true;
@@ -552,7 +553,7 @@ bool CombatMathUtilities::CalculateIntersection(const LineSegment& arSegment, co
         float fdotNorm = fsquaredLengthInverse * fdot;
 
         float fNear = fdotNorm - fRoot;
-        arfIntersection1 = fNear > 0.0f ? fNear : 0.0f;
+        arfIntersection1 = BSMAX(fNear, 0.0f);
         float fFar = fdotNorm + fRoot;
         arfIntersection2 = fFar < 1.0f ? fFar : 1.0f;
         bIntersects = true;
@@ -832,11 +833,9 @@ bool CalculateIntersection(const LineSegment& arSegment, const HalfSpace& arHalf
         if (fintersection1 > fMaxT || fintersection2 < 0.0f)
             return false;
 
-        if (fintersection1 <= 0.0f)
-            fintersection1 = 0.0f;
+        fintersection1 = BSMAX(fintersection1, 0.0f);
         arfIntersection1 = fintersection1;
-        if (fintersection2 >= fMaxT)
-            fintersection2 = fMaxT;
+        fintersection2 = BSMIN(fintersection2, fMaxT);
         arfIntersection2 = fintersection2;
         return true;
     }
@@ -877,10 +876,10 @@ bool Calculate2DIntersection(LineSegment const& arSegment, Sphere const& arSpher
         float fRoot = std::sqrt(fDisc);
         float fdotNorm = fdot * fInvA;
         float fT1 = fdotNorm - fRoot;
-        if (fT1 <= 0.0f) fT1 = 0.0f;
+        fT1 = BSMAX(fT1, 0.0f);
         arfIntersection1 = fT1;
         float fT2 = fdotNorm + fRoot;
-        if (fT2 >= 1.0f) fT2 = 1.0f;
+        fT2 = BSMIN(fT2, 1.0f);
         arfIntersection2 = fT2;
         return true;
     }
@@ -1170,8 +1169,8 @@ bool CombatMathUtilities_CalculateIntersectionInternal(const LineSegment* arSegm
             const float fintersection1 = (arAABB->Min[uiaxis] - arSegment->Start[uiaxis]) * fvectorInverse;
             const float fintersection2 = (arAABB->Max[uiaxis] - arSegment->Start[uiaxis]) * fvectorInverse;
             const float entry = fintersection1 < fintersection2 ? fintersection1 : fintersection2;
-            *arfIntersection1 = *arfIntersection1 > entry ? *arfIntersection1 : entry;
-            const float exit = fintersection1 > fintersection2 ? fintersection1 : fintersection2;
+            *arfIntersection1 = BSMAX(*arfIntersection1, entry);
+            const float exit = BSMAX(fintersection1, fintersection2);
             *arfIntersection2 = !(*arfIntersection2 >= exit) ? *arfIntersection2 : exit;
             bresult = *arfIntersection2 >= *arfIntersection1;
         }
@@ -39086,14 +39085,7 @@ public:
     float fLength;
 };
 
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
-    float fLength;
-};
+class Cone;
 
 class HalfSpace : public ShapeT<HalfSpace> {
 public:
@@ -39102,12 +39094,7 @@ public:
     NiPoint3 PointOnPlane;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -39715,12 +39702,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -39837,12 +39819,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -40081,12 +40058,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -40203,12 +40175,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -40325,12 +40292,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -41019,12 +40981,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {

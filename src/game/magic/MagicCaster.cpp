@@ -2504,7 +2504,6 @@ class MagicItem;
 namespace MagicSystem {
 enum CannotCastReason : int;
 enum CastingSource : int;
-enum SoundID { ESSID_DRAWSHEATHE_LPM, ESSID_CHARGE, ESSID_READY_LOOP, ESSID_RELEASE, ESSID_CAST_LOOP, ESSID_HIT, ESSID_COUNT };
 }
 
 
@@ -4388,16 +4387,6 @@ enum ForEachResult { Stop, Continue, SkipChildren };
 namespace MagicSystem {
 enum SoundID { ESSID_DRAWSHEATHE_LPM, ESSID_CHARGE, ESSID_READY_LOOP, ESSID_RELEASE, ESSID_CAST_LOOP, ESSID_HIT, ESSID_COUNT };
 }
-
-class BSSoundHandle
-{
-public:
-    bool Stop();
-
-    unsigned int iSoundID;   // 0x0
-    bool bAssumeSuccess;     // 0x4
-    unsigned char eState;    // 0x5
-};
 
 class MagicCaster
 {

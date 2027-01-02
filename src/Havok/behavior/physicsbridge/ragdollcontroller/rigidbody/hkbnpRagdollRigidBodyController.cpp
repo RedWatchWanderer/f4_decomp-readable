@@ -208,12 +208,6 @@ void hknpRagdollKeyFrameHierarchyController::hknpRagdollKeyFrameHierarchyControl
 namespace ns_hknpRagdollKeyFrameHierarchyController_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct hkMemoryAllocator
-{
-    virtual void Unknown00();
-    virtual void blockAlloc(uint32_t value);   // 0x08
-};
-
 struct ThreadData
 {
     char pad00[0x58];
@@ -270,15 +264,6 @@ typedef unsigned long long hkUlong;
 typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
 
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)

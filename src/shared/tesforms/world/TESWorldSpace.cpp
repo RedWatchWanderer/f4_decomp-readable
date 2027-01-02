@@ -81,6 +81,7 @@
 #include "BSScrapArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140490160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -4542,7 +4543,7 @@ unsigned int TESWorldSpace::GetDefaultLevelForCell(int aX, int aY) const
         const unsigned short level = pPlayer->GetLevel();
         const float scaled = (float)level * scale;
         const unsigned int scaledLevel = (unsigned int)(__int64)scaled;
-        result = scaledLevel > 1u ? scaledLevel : 1u;
+        result = BSMAX(scaledLevel, 1u);
     }
 done:
     return result;
@@ -4590,9 +4591,7 @@ private:
 
 class TESWorldSpace {
 public:
-	struct OFFSET_DATA {
-		uint8_t _opaque[1];
-	};
+	struct OFFSET_DATA;
 
 protected:
 	OFFSET_DATA* GetOffsetData(TESFile* apFile);

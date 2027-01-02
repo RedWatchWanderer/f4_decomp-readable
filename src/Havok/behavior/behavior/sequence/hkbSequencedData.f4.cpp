@@ -152,41 +152,6 @@ public:
     T* m_pntr;
 };
 
-class hkbVariableBindingSet : public hkReferencedObject {
-};
-// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
-class hkbBindable : public hkReferencedObject {
-public:
-    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
-    uint8_t m_cachedBindables[0x10];                       // +18
-    bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanged;                               // +29
-};
-// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
-class hkbNode : public hkbBindable {
-protected:
-    // src: PC_PDB_2019 (bound name)
-    hkbNode(const hkbNode& other);
-public:
-    uint64_t m_userData;    // +30
-    const char* m_name;     // +38
-    uint8_t pad40[0x10];
-};
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    HK_FORCE_INLINE hkVector4f() {}
-    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
-    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    __m128 m_quad;
-};
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
 class hkArray {
@@ -229,16 +194,7 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
-class hkbEventPayload : public hkReferencedObject {
-};
+class hkbEventPayload;
 class hkbEventSender;
 // An event.  src: modding community (Buffout 4 PDB)
 class hkbEventBase {
@@ -429,41 +385,6 @@ public:
     T* m_pntr;
 };
 
-class hkbVariableBindingSet : public hkReferencedObject {
-};
-// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
-class hkbBindable : public hkReferencedObject {
-public:
-    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
-    uint8_t m_cachedBindables[0x10];                       // +18
-    bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanged;                               // +29
-};
-// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
-class hkbNode : public hkbBindable {
-protected:
-    // src: PC_PDB_2019 (bound name)
-    hkbNode(const hkbNode& other);
-public:
-    uint64_t m_userData;    // +30
-    const char* m_name;     // +38
-    uint8_t pad40[0x10];
-};
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    HK_FORCE_INLINE hkVector4f() {}
-    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
-    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    __m128 m_quad;
-};
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
 class hkArray {
@@ -506,30 +427,7 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
-class hkbEventPayload : public hkReferencedObject {
-};
 class hkbEventSender;
-// An event.  src: modding community (Buffout 4 PDB)
-class hkbEventBase {
-public:
-    HK_FORCE_INLINE hkbEventBase(const hkbEventBase& e) : m_id(e.m_id), m_payload(e.m_payload) {}
-    int m_id;
-    hkbEventPayload* m_payload;
-};
-// An event with the object that sent it.  src: modding community (Buffout 4 PDB)
-class hkbEvent : public hkbEventBase {
-public:
-    HK_FORCE_INLINE hkbEvent(const hkbEvent& e) : hkbEventBase(e), m_sender(e.m_sender) {}
-    hkbEventSender* m_sender;
-};
 // Sequenced data: values played back over time.  src: PC_PDB_2019 (class name)
 class hkbSequencedData : public hkReferencedObject {
 public:

@@ -67,12 +67,6 @@ public:
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
 };
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
-};
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
 class BGSModelMaterialSwap : public BaseFormComponent {
 public:
@@ -107,22 +101,8 @@ public:
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // A form's icon.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
 class TESIcon : public BaseFormComponent {
@@ -612,22 +592,6 @@ struct NiNode
     virtual void AttachChild(NiNode* child, bool firstAvail) {}  // slot 58, +0x1d0
 };
 
-
-// TESModel  // src: PDB 1.10.155
-struct TESModel : BaseFormComponent
-{
-    virtual const char* GetModel() { return nullptr; }  // slot 7, +0x38
-
-    const char* cModel;         // BSFixedString
-    void* pTexturesA;
-    void* pMaterialsA;
-    void* pAddons;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-};
 
 // BGSModelMaterialSwap  // src: PDB 1.10.155
 

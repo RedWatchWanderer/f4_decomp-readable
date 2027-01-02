@@ -274,42 +274,6 @@ void SaveBinary(NiMultiTargetTransformController* controller, NiStream& kStream)
 
 // @f4 0x141c1c3e0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:367
 namespace ns_NiMultiTargetTransformController_IsEqual {
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual bool IsEqual(NiAVObject* other);
-};
 
 // src: RTTI (.?AVNiMultiTargetTransformController@@) seen through the members this function compares; a separate
 // stand-in name because another function of this file declares the class for its update loop.
@@ -660,72 +624,6 @@ NiBlendTransformInterpolator* NiMultiTargetTransformController::NiMultiTargetTra
 namespace ns_NiMultiTargetTransformController_GuaranteeTimeRange {
 // src: reasoned. One interpolator held inline by the controller (72 bytes); vtable slot 53 updates it with the time
 // and weight the controller was given.
-class NiBlendTransformInterpolator {
-public:
-    virtual ~NiBlendTransformInterpolator();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();
-    virtual void Collapse();
-    virtual void GuaranteeTimeRange(float time, float weight);
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* m_pkInterpArray;
-    NiInterpolator* m_pkSingleInterpolator;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-};
 
 // src: RTTI (.?AVNiMultiTargetTransformController@@); fields from this function
 class NiMultiTargetTransformController {

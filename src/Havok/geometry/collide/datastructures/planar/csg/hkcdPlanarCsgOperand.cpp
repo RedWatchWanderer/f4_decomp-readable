@@ -776,10 +776,10 @@ extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
 uint64_t * hkcdConvexCellsCollection_ctor(uint64_t *self)
 {
-  *(uint32_t *)(self + 1) = 0xffff0001;
+  ((fields::hkcdConvexCellsCollection*)self)->m_memSizeAndRefCount = 0xffff0001;
   *(uint32_t *)&((fields::hkcdConvexCellsCollection *)self)->m_storage_m_capacityAndFlags = 0x80000000;
   self[2] = 0;
-  *(uint32_t *)(self + 3) = 0;
+  ((fields::hkcdConvexCellsCollection*)self)->m_storage_m_size = 0;
   *self = reinterpret_cast<uint64_t>(hkcdConvexCellsCollection_vftable);
   hkcdPlanarGeometryPrimitives_Collection_28_clear();
   return self;
@@ -1587,13 +1587,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1616,13 +1609,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1647,13 +1633,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1676,13 +1655,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1728,13 +1700,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1757,13 +1722,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2960,7 +2918,7 @@ template hkResult hkArrayBase<hkRefPtr<hkcdPlanarSolid> >::_reserve(hkMemoryAllo
 
 // @f4 0x141f03120  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hkHandle_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -2995,7 +2953,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141f03180  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hkcdPlanarGeometryPrimitives {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

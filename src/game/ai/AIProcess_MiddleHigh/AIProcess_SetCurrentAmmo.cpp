@@ -23,12 +23,6 @@ class PlayerCharacter;
 class NiAVObject;
 namespace BSContainer { enum ForEachResult : int; }
 
-// src: PDB 1.10.155
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_LOW = 5
-};
 
 // src: PDB 1.10.155
 class IOTask

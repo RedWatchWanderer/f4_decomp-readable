@@ -1323,12 +1323,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceSuccess_LoadGame(void* 
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHide_LoadGame {
 extern float AITimer_fTimer;
 
-struct Object {
-    uint8_t* data;
-    uint32_t unk08;
-    uint32_t size;
-};
-
 struct Container {
     uint8_t* Stack_pBuffer;
     uint32_t Stack_uiBufferSize;
@@ -2355,10 +2349,7 @@ template class CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoa
 
 // @f4 0x14114ceb0  game/ai/combat/combatpathingrequestgeneric.inl:73
 namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFlee {
-struct Object
-{
-    void* unk00;
-};
+struct Object;
 
 void CombatPathingRequest_LoadGame(Object* self);
 void CombatPathingGoalPolicyRetreat_LoadGame(void* self, void* arg);
@@ -3458,10 +3449,7 @@ void CombatPathT::CombatPathT_SaveGame_CombatPathingGoalPolicyFlee_CombatPathDes
 
 // @f4 0x14114dae0  game/ai/combat/combatpathingrequestgeneric.inl:62
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee {
-struct Object
-{
-    void* unk00;
-};
+struct Object;
 
 void CombatPathingRequest_SaveGame(Object* self);
 void CombatPathingGoalPolicyRetreat_SaveGame(void* self, void* arg);
@@ -3555,7 +3543,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -3781,7 +3769,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }

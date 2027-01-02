@@ -1,5 +1,7 @@
 // Functions of shared/facegen/BSFaceGenManager in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -49,6 +51,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406784e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
@@ -850,11 +854,6 @@ void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* se
 
 // @f4 0x14067a470  shared/facegen/BSFaceGenManager.cpp:806
 namespace ns_BSFaceGenManager_PendingCustomizationData_operator_assign {
-struct NiRefObject {
-    virtual ~NiRefObject() {}
-    virtual void DeleteThis() {}
-    uint32_t m_uiRefCount; // +8
-};
 
 struct IOTask {
     virtual ~IOTask() {}
@@ -868,7 +867,7 @@ struct CopyPart {
 
 struct BSFaceGenManager_PendingCustomizationData {
     uint64_t pNPC;     // +0
-    NiRefObject* spGeom;   // +8
+    NiPointer<NiRefObject> spGeom;   // +8
     IOTask* spPendingHeadData;   // +0x10
     uint64_t pOnFinish; // +0x18
     uint64_t pOnFinishData; // +0x20
@@ -884,16 +883,7 @@ extern void BSTSmartPointer_operator_assign_BSFaceGenManager(CopyPart* dst, cons
 BSFaceGenManager_PendingCustomizationData* BSFaceGenManager_PendingCustomizationData_operator_assign(BSFaceGenManager_PendingCustomizationData* self, const BSFaceGenManager_PendingCustomizationData* arRhs)
 {
     self->pNPC = arRhs->pNPC;
-    NiRefObject* oldA = self->spGeom;
-    NiRefObject* newA = arRhs->spGeom;
-    if (oldA != newA) {
-        if (newA) _InterlockedIncrement((long*)&newA->m_uiRefCount);
-        self->spGeom = newA;
-        if (oldA) {
-            uint32_t remaining = _InterlockedDecrement((long*)&oldA->m_uiRefCount);
-            if (remaining == 0) oldA->DeleteThis();
-        }
-    }
+    self->spGeom = arRhs->spGeom;
     IOTask* oldB = self->spPendingHeadData;
     IOTask* newB = arRhs->spPendingHeadData;
     if (oldB != newB) {
@@ -1058,11 +1048,6 @@ struct UpdateVisitor {
 };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(NiAVObject* apRoot, UpdateVisitor& arVisitor);
-
-struct BSFaceGenPendingHeadData {
-    uint8_t unk00[0x83];
-    bool bCustomizationPending;
-};
 
 class BSFaceGenManager {
 public:
@@ -2933,9 +2918,7 @@ void BSFaceGenDB_TRI_QueuedHandles_dtor(QueuedHandles* self)
 
 // @f4 0x14067d260  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenManager {
-struct BSFaceGenUtils_FaceGenData {
-    uint32_t uiRefCount;
-};
+struct BSFaceGenUtils_FaceGenData : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSFaceGenUtils_FaceGenData {
     BSFaceGenUtils_FaceGenData* pPtr;
@@ -2949,9 +2932,7 @@ BSTSmartPointer_BSFaceGenUtils_FaceGenData* BSTSmartPointer_operator_assign_BSFa
     BSFaceGenUtils_FaceGenData* incoming = aRhs->pPtr;
     BSFaceGenUtils_FaceGenData* ptmp = handle->pPtr;
     if (incoming != ptmp) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSFaceGenUtils_FaceGenData>::Acquire(incoming);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BSFaceGenUtils_FaceGenData_dtor(ptmp);
             MemoryManager::Instance().Deallocate(ptmp, false);
@@ -3020,77 +3001,17 @@ BSTSmartPointer* BSTSmartPointer::BSTSmartPointer_operator_assign_TRI_QueuedHand
 
 // @f4 0x14067d390  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSFaceGenModel {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSFaceGenModel* NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(NiPointer_BSFaceGenModel* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class BSFaceGenModel : public NiRefObject {};
 }   // namespace ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager
+template NiPointer<ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager::BSFaceGenModel>&
+    NiPointer<ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager::BSFaceGenModel>::operator=(
+        ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager::BSFaceGenModel*);
+
 
 // @f4 0x14067d3d0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSFaceGenNiNode_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSFaceGenNiNode>& NiPointer<BSFaceGenNiNode>::operator=(BSFaceGenNiNode*);
 
-struct NiPointer_BSFaceGenNiNode {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSFaceGenNiNode* NiPointer_BSFaceGenNiNode_operator_assign(NiPointer_BSFaceGenNiNode* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSFaceGenNiNode_operator_assign
 
 // @f4 0x14067d410  gamebryo/corelibs/nimain/nismartpointer.h:143
 struct RefCounted

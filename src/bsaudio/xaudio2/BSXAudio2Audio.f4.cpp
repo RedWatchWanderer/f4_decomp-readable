@@ -26,14 +26,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 namespace BSResource {
 
-struct FileID {
-    uint32_t uiFile;
-    uint32_t uiExt;
-};
-
-struct ID : public FileID {
-    uint32_t uiDir;
-};
+struct ID;
 
 } // namespace BSResource
 

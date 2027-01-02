@@ -105,6 +105,7 @@
 #include "types/BSLeafAnimNode.h"
 #include "types/BSTriShape.h"
 #include "BSTObjectArena.h"
+#include "types/BSPortalGraph.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2651,9 +2652,7 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_82343323 {
 
 struct NiAVObject;
 
-struct SearchData {
-    char unused[0x10];
-};
+struct SearchData;
 
 // Object stored at Node+0x100.  Its vtable entry at +0xc8 is the probe below.
 struct NiObject {
@@ -5327,13 +5326,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree(void* object, unsigned int size);
-};
-
 struct ThreadData
 {
     uint8_t unknown000[0x58];
@@ -5460,60 +5452,12 @@ BSTSmartPointer_BSPrecomputedVisibility_CellVisibilityData* BSTSmartPointer_oper
 }   // namespace ns_BSTSmartPointer_operator_assign_TESObjectCELL
 
 // @f4 0x1403d5ee0  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL {
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
-}   // namespace ns_NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL
+template NiPointer<BSMultiBoundNode>& NiPointer<BSMultiBoundNode>::operator=(const NiPointer<BSMultiBoundNode>&);
+
 
 // @f4 0x1403d5f20  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSPortalGraph_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSPortalGraph>& NiPointer<BSPortalGraph>::operator=(BSPortalGraph*);
 
-struct NiPointer_BSPortalGraph {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSPortalGraph* NiPointer_BSPortalGraph_operator_assign(NiPointer_BSPortalGraph* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSPortalGraph_operator_assign
 
 // @f4 0x1403d5f70  bsresource/BSResourceEntryDB.h:353
 namespace ns_BSResource_RHandleType_operator_assign_BSPrecomputedVisibility {

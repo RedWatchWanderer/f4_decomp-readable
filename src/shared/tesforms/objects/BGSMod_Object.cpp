@@ -71,6 +71,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "fields/TESObjectMISC.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1258,24 +1259,6 @@ struct TESDescription : BaseFormComponent
     char pad08[0x10];
 };
 
-struct TESModel : BaseFormComponent
-{
-    BSFixedString cModel;             // 08
-    void* pTexturesA;                 // 10
-    void* pMaterialsA;                // 18
-    void* pAddonsA;                   // 20
-    unsigned char uiNumTextures;      // 28
-    unsigned char uiNumTexturesSRGB;  // 29
-    unsigned char uiNumAddons;        // 2A
-    unsigned char NumMaterials;       // 2B
-    unsigned char cFlags;             // 2C
-
-    virtual const char* GetModel() const;        // 07
-    virtual void SetModel(const char* a_model);  // 08
-    virtual void* GetAsModelMaterialSwap();      // 09
-};
-
-
 template <unsigned int N>
 struct FixedLengthMemoryManagementPol
 {
@@ -1354,24 +1337,6 @@ namespace ns_BGSMod_Attachment_Mod_GetFirstPersonModel {
 struct TESFullName : BaseFormComponent
 {
     char pad08[0x08];
-};
-
-
-struct TESModel : BaseFormComponent
-{
-    BSFixedString cModel;             // 08
-    void* pTexturesA;                 // 10
-    void* pMaterialsA;                // 18
-    void* pAddonsA;                   // 20
-    unsigned char uiNumTextures;      // 28
-    unsigned char uiNumTexturesSRGB;  // 29
-    unsigned char uiNumAddons;        // 2A
-    unsigned char NumMaterials;       // 2B
-    unsigned char cFlags;             // 2C
-
-    virtual const char* GetModel() const;        // 07
-    virtual void SetModel(const char* a_model);  // 08
-    virtual void* GetAsModelMaterialSwap();      // 09
 };
 
 
@@ -3220,7 +3185,7 @@ uint32_t ModChanceEvaluator::BGSMod_Object_lambda_92c7de05_operator_call(BGSKeyw
                 }
                 else
                 {
-                    *uichance = (*uichance > auiChance) ? *uichance : auiChance;
+                    *uichance = BSMAX(*uichance, auiChance);
                 }
             }
             else if (*apParentMod != nullptr && (*apParentMod)->keywords.HasKeyword(apKey))
@@ -3232,7 +3197,7 @@ uint32_t ModChanceEvaluator::BGSMod_Object_lambda_92c7de05_operator_call(BGSKeyw
                 }
                 else
                 {
-                    *uichance = (*uichance > remaining) ? *uichance : remaining;
+                    *uichance = BSMAX(*uichance, remaining);
                 }
             }
         }

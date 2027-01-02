@@ -234,9 +234,7 @@ namespace ns_BGSIdleCollection_GetIdlesForActor {
 class Actor;
 class TESObjectREFR;
 
-struct TESIdleForm {
-    char dummy;
-};
+class TESIdleForm;
 
 struct LocalActor {
     char dummy;

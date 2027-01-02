@@ -80,6 +80,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "types/CombatInventoryResourceManager.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct FindEquippedItemFunctor;
@@ -859,12 +860,7 @@ class BGSSaveFormBuffer;
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(void* self, uint32_t count);
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_e5e79c06(void* self, void* out);
 
-struct CombatInventoryItemDataMap {
-    uint8_t unk00[8];
-    uint32_t unk08;
-    uint32_t Map_uiSize;
-    uint32_t Map_uiFree;
-};
+class CombatInventoryItemDataMap;
 
 extern "C" void CombatInventoryItemDataMap_SaveGame(CombatInventoryItemDataMap* self, void* apSaveGameBuffer)
 {
@@ -1757,12 +1753,6 @@ class CombatInventory;
 extern "C" void* CombatInventory_FindCurrentMaximumRangeItem(void* arg1, int32_t arg2);
 
 // src: reasoned name
-struct Object
-{
-    void** m_pVtable;  // 0x00
-};
-
-// src: reasoned name
 
 // src: reasoned name — reads the value from the looked-up object, or zero.
 float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategory)
@@ -2551,15 +2541,6 @@ bool CombatInventory::AddItem(const BGSObjectInstance &arItem) {
 // @f4 0x141041930  game/ai/combat/CombatInventory.cpp:702
 namespace ns_CombatInventory_AddInventoryItem {
 class TESFileArray;
-struct TESForm
-{
-    const void* const* vtable;  // 00
-    TESFileArray* SourceFiles;  // 08
-    uint32_t iFormFlags;  // 10
-    uint32_t iFormID;  // 14
-    uint16_t sInGameFormFlags;  // 18
-    uint8_t cFormType;  // 1A
-};
 
 struct BGSInventoryItem
 {
@@ -3397,7 +3378,7 @@ float Owner::GetLargestValue(int32_t aeCategory)
         CombatInventoryItem* pitem = lists[aeCategory][i];
         if (CombatInventory_IsItemValid(pitem)) {
             float value = pitem->GetMaxRange();
-            largest = value < largest ? largest : value;
+            largest = BSMAX(largest, value);
         }
     }
     return largest;
@@ -3721,9 +3702,7 @@ struct Vtbl {
     bool (*GetResource)(void* self, void* a, void* b);
 };
 
-struct CombatInventoryItem {
-    void* vtbl;
-};
+class CombatInventoryItem;
 
 struct CombatInventoryItemResource {
     void* pActorValue;
@@ -5872,9 +5851,9 @@ uint32_t TESContainer::ForEachContainerObject(const Func& arFunc)
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         ContainerObject* obj = pContainerObjectsA[i];
         if (obj) {
-            uint32_t count = obj->uiCount;
+            uint32_t count = obj->i_count;
             BGSInventoryItem* item = arFunc.ritem;
-            item->pObject = obj->pObject;
+            item->pObject = obj->pObj;
             Stack* stack = item->spStackData;
             if (stack) {
                 stack->uiCount = count < 1 ? 1 : count;
@@ -8417,39 +8396,14 @@ void CombatSortedInventoryItemArray::CombatSortedInventoryItemArray_dtor()
 }   // namespace ns_CombatSortedInventoryItemArray_dtor
 
 // @f4 0x14104a790  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_CombatInventoryItem_operator_assign {
+// Only the counted base of the class matters here.
+class CombatInventoryItem : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatInventoryItem_operator_assign
+template NiPointer<ns_NiPointer_CombatInventoryItem_operator_assign::CombatInventoryItem>&
+    NiPointer<ns_NiPointer_CombatInventoryItem_operator_assign::CombatInventoryItem>::operator=(
+        ns_NiPointer_CombatInventoryItem_operator_assign::CombatInventoryItem*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatInventoryItem_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x14104a980  bscore/bsthashmap.h:435
 namespace ns_BSTHashMapBase_CopyKV_operator_call_BGSObjectInstance {
@@ -9768,11 +9722,7 @@ extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase* apBase, const BST
                               void* apData, unsigned int auiCapacity, unsigned int auiIndex,
                               unsigned int auiItemSize);
 
-class CombatInventoryItem
-{
-public:
-    uint8_t unk000[0x38];
-};
+class CombatInventoryItem;
 
 class CombatSortedInventoryItemArray
 {

@@ -34,6 +34,7 @@
 #include "types/CombatDelegateBase.h"
 #include "types/CombatEventSource.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410f7a60  game/ai/combat/CombatBehaviorCloseMovement.cpp:187
 namespace ns_CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged {
@@ -999,11 +1000,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyTu
     const CombatNavmeshSearchNode& parentNode = apParentNode->kNode;
     NiPoint3 diff = parentNode.Location - arNode.Location;
     float fCost = kSearchPolicy.CalculateCost(parentNode, arNode, arLink, diff.Length());
-    if (fCost > 1073741824.0f) {
-        fCost = 1073741824.0f;
-    } else if (fCost < 0.0f) {
-        fCost = 0.0f;
-    }
+    BSClamp(fCost, 0.0f, 1073741824.0f);
     float fParentCost = apParentNode->fCost;
     uint32_t uikey = (arNode.pNavMesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
@@ -1137,11 +1134,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicySt
     const CombatNavmeshSearchNode& parentNode = apParentNode->kNode;
     NiPoint3 diff = parentNode.Location - arNode.Location;
     float fCost = kSearchPolicy.CalculateCost(parentNode, arNode, arLink, diff.Length());
-    if (fCost > 1073741824.0f) {
-        fCost = 1073741824.0f;
-    } else if (fCost < 0.0f) {
-        fCost = 0.0f;
-    }
+    BSClamp(fCost, 0.0f, 1073741824.0f);
     float fParentCost = apParentNode->fCost;
     uint32_t uikey = (arNode.pNavMesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);

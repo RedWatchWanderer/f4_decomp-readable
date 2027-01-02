@@ -68,10 +68,6 @@ public:
     hkUint64 m_unk28;
 };
 
-class hkcdVertex : public hkVector4
-{
-};
-
 template <typename T>
 class hkRelArray
 {

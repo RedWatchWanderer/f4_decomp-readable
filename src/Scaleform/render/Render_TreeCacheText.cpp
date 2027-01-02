@@ -487,12 +487,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -521,9 +516,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -729,9 +721,6 @@ namespace Scaleform { namespace Render {
 class StateData
 {
 };
-class State : public StateData
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
@@ -778,9 +767,7 @@ private:
 namespace Scaleform { namespace Render {
 class TreeCacheRoot;
 typedef void* SortKeyData;
-struct SortKeyInterface
-{
-};
+struct SortKeyInterface;
 class SortKey
 {
 protected:

@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/gameplay/TESConditionFunctions in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include <intrin.h>
@@ -44,6 +47,8 @@
 #include "layout/EquippedItem.h"
 #include "layout/PlayerCharacter.h"
 #include <functional>
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -1933,13 +1938,12 @@ namespace BSScript {
 template std::_Func_class<enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1404dd3b0  VC/functional:637
-namespace BSContainer {
-    enum ForEachResult : int;
-}
-namespace BSScript {
-    class Object;
-}
-template std::function<enum BSContainer::ForEachResult(BSScript::Object *)>::~function(void);
+namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor {
+namespace BSContainer { enum ForEachResult {}; }
+namespace BSScript { class Object; }
+}   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor
+template std::function<ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor::BSContainer::ForEachResult(ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor::BSScript::Object*)>::~function();
+
 
 // @f4 0x1404dd410
 namespace ns_FindAliasWithScript_dtor {
@@ -2014,37 +2018,14 @@ void BSScript_Object_operator_delete(void* apMem)
 
 // @f4 0x1404dd520  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct RefCounted : public BSIntrusiveRefCounted {
     virtual ~RefCounted();
-    long uiRefCount;  // 08
 };
 
-// NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    RefCounted* pPtr;
+template const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&);
 
-    SmartPointer* BSTSmartPointer_operator_assign_TESConditionFunctions(const SmartPointer& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_TESConditionFunctions(const SmartPointer& other)
-{
-    RefCounted* newObject = other.pPtr;
-    RefCounted* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 
 // @f4 0x1404dd700  shared/tesforms/gameplay/TESConditionFunctions.cpp:1570
 namespace ns_CheckIfItemIsEquippedFunctor_operator_call {
@@ -2249,9 +2230,7 @@ int ObjectTally::GetItemCountFunctor_operator_call_BGSInventoryItem(TrackedObjec
 // @f4 0x1404dd900  shared/tesforms/gameplay/TESConditionFunctions.cpp:1443
 namespace ns_GetItemCountFunctor_operator_call_TESForm {
 
-struct Item {
-    void* vtbl;
-};
+struct Item;
 
 struct Container {
     void* DataA_pScrapHeap;

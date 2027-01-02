@@ -219,15 +219,6 @@ public:
 
 class ActorValueInfo;
 
-// src: PDB 1.10.155 (base, the member at its offset)
-class ActorValue : public BSTSingletonImplicit<ActorValue>
-{
-public:
-    uint8_t unknown000[0x370];
-    ActorValueInfo* pRESOURCE_BED; // 0x370
-};
-
-
 namespace PowerUtils
 {
     class PowerGrid;

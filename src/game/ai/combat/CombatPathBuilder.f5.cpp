@@ -21,6 +21,9 @@
 #include "shared/BSPrecisionTimer.h"
 #include "types/CombatNavmeshSearchNode.h"
 #include "types/BSPathingCell.h"
+#include "types/BSNavmeshEdgeLocation.h"
+#include "types/BSPathingSolution.h"
+#include "types/CombatUtilities.h"
 
 // @f4 0x1411e3cf0  game/ai/combat/CombatPathBuilder.cpp:619
 namespace ns_CombatPathBuilder_FindCloseLocation_BSScrapArray {
@@ -51,17 +54,6 @@ public:
     unsigned char uiClientData;
 };
 
-// 0x28 bytes; the navmesh, triangle and point are what this function passes to BSPathingLocation (names are guesses).
-struct BSNavmeshEdgeLocation {
-    const BSNavmeshInfo* pNavMesh;
-    unsigned short usTriangle;
-    uint16_t uiUnknown0A;   // meaning unknown
-    uint32_t uiUnknown0C;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    NiPoint3 Location;
-};
-
-
 template <class T>
 class BSTArrayConstIterator {
 public:
@@ -86,60 +78,6 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-
-// 0x20 bytes; only the float at +4 is read here (passed as the first height to the pathing distance).
-struct BSPathingActorAttributes {
-    uint32_t uiUnknown00;   // meaning unknown
-    float fUnknown04;       // meaning unknown; used as the actor's height
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
-
-// Field offsets are from the PDB; the members before ActorAttributes are not used here.
-class BSPathingRequest : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSPathingRequest();
-
-    uint64_t uiUnknown10, uiUnknown18, Start_Location_pNavMesh, Start_Location_pNavMeshes, Start_Location_spCell, uiUnknown38;   // Start
-    uint64_t uiUnknown40, uiUnknown48, uiUnknown50, uiUnknown58, uiUnknown60, Goal_Location_pNavMesh;   // Start, Goal
-    uint64_t Goal_Location_pNavMeshes, Goal_Location_spCell, uiUnknown80, uiUnknown88, uiUnknown90, Restrictions_spAvoidNodeArray;   // Goal
-    uint64_t uiUnknownA0, uiUnknownA8, uiUnknownB0, uiUnknownB8;   // Restrictions, SearchParameters
-    BSPathingActorAttributes ActorAttributes;
-    uint64_t uiUnknownE0, uiUnknownE8, uiUnknownF0, uiUnknownF8;   // ActorAvoidanceParameters
-    uint64_t spDefaultParameters;   // spDefaultParameters
-    uint64_t uiUnknown108, uiUnknown110, uiUnknown118;   // MeanderSettings
-    uint64_t OptionalStartArray_pBuffer, uiUnknown128, uiUnknown130;   // OptionalStartArray
-    uint64_t uiUnknown138;   // the three path idle flags
-};
-
-// Field names and offsets are from the PDB; the members before fTargetHeight are not used here.
-class CombatPathingRequest : public BSPathingRequest {
-public:
-    uint32_t hActor;   // hActor
-    int32_t Flags;     // Flags
-    float fTargetHeight;
-};
-
-// Field names and offsets are from the PDB.
-class BSPathingSolution : public BSIntrusiveRefCounted {
-public:
-    uint64_t uiUnknown08;   // VirtualPathingNodes capacity
-    uint64_t uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28, uiUnknown30, uiUnknown38, uiUnknown40;
-    uint64_t uiUnknown48, uiUnknown50, uiUnknown58, uiUnknown60, uiUnknown68, uiUnknown70, uiUnknown78;
-    uint64_t uiUnknown80;   // VirtualPathingNodes size
-    int iFirstLoadedVirtualNodeIndex;
-    int iLastLoadedVirtualNodeIndex;
-    uint64_t CurrentPathingNodes_pBuffer, uiUnknown98, uiUnknownA0;   // CurrentPathingNodes
-    float fGoalRadius;
-    bool bIncompletePath;
-    bool bRequestGoalUnused;
-};
-
-class CombatUtilities {
-public:
-    static float CalculatePathingDistanceSquared(const NiPoint3& arFrom, const NiPoint3& arTo, float afFromHeight, float afToHeight);
-};
 
 class CombatPathBuilder : public IPathBuilder {
 public:
@@ -166,8 +104,8 @@ bool CombatPathBuilder::FindCloseLocation(const NiPoint3& arLocation, float afRa
         if (fDistance < fclosestLocationDistanceSquared) {
             float fGoalHeight = spSolution->bRequestGoalUnused ? real_41200000 : spRequest->fTargetHeight;
             if (CombatUtilities::CalculatePathingDistanceSquared(rEdge.Location, arLocation,
-                    spRequest->ActorAttributes.fUnknown04, fGoalHeight) < afRadius * afRadius) {
-                arCloseLocation = BSPathingLocation(rEdge.Location, rEdge.pNavMesh, rEdge.usTriangle);
+                    spRequest->ActorAttributes.fHeight, fGoalHeight) < afRadius * afRadius) {
+                arCloseLocation = BSPathingLocation(rEdge.Location, rEdge.pNavMeshInfo, rEdge.usTriangle);
                 fclosestLocationDistanceSquared = fDistance;
             }
         }

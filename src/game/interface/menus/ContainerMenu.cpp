@@ -6,7 +6,6 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
-#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
@@ -344,7 +343,7 @@ void ContainerMenu::AddTempFusionCore()
         void* value11 = 0;
         if (pfusionObject != 0)
         {
-            void* memory = operator new(0 + 0x28);
+            void* memory = MemoryManager::Instance().Allocate(0 + 0x28, 0, false);
             void* spnewExtra = 0;
             if (memory != 0)
             {
@@ -1941,7 +1940,7 @@ void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target*
                 (&plist->handle)[0] = (&next->handle)[0];
                 (&next->next)[0] = 0;
                 BSSimpleList_RemoveAll(next, 0, 0);
-                operator delete(next);
+                MemoryManager::Instance().Deallocate(next, false);
             }
             else
             {
@@ -2449,7 +2448,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, v
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_48(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = operator new(0xb0);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_48
@@ -2751,7 +2750,7 @@ void* ScalarDeletingDestructor(nsContainerMenu::CanPickPocketAliasChecker* objec
 {
     object->nsContainerMenu::CanPickPocketAliasChecker::~CanPickPocketAliasChecker();
     if (flags & 1) {
-        operator delete(object);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2772,7 +2771,7 @@ void* IMessageBoxCallback::nsContainerMenu_ConfirmTakeAllTheThingsCallback_scala
 {
 	this->IMessageBoxCallback::~IMessageBoxCallback();
 	if (flags & 1) {
-		operator delete(this);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2819,7 +2818,7 @@ void* IUIMessageData::OpenContainerMenuMessage_scalar_deleting_dtor(unsigned int
 {
 	this->IUIMessageData::~IUIMessageData();
 	if (flags & 1) {
-		operator delete(this);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

@@ -838,7 +838,6 @@ void CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 
 // @f4 0x14112bd60  game/ai/combat/combatpathingrequestgeneric.inl:14
 namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyDistract {
-struct CombatPathingSearchPolicyDistract { char pad00[0x58]; };   // the members used here
 
 // src: PC_PDB_2019 0x14112bd60 (declaration types; members are read and written at byte offsets)
 
@@ -9253,14 +9252,6 @@ public:
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
 };
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
-
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
 public:
@@ -10327,7 +10318,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -10586,7 +10577,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -10807,7 +10798,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyD
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyTunnel {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavMesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -10815,7 +10805,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -11045,7 +11035,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPol
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyStandard {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavMesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -11053,7 +11042,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }

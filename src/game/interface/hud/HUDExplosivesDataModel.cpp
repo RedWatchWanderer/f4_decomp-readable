@@ -29,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ExplosiveIndicatorResultEvent;
@@ -2268,7 +2269,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2276,10 +2276,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveI
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExplosiveIndicatorResultEvent
@@ -2328,7 +2325,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2336,10 +2332,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent >
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ProcessEvent

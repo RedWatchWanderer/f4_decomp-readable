@@ -326,10 +326,6 @@ namespace Scaleform
 {
     namespace GFx
     {
-        // src: PDB 1.10.155 (class Movie)
-        class Movie
-        {
-        };
 
         // src: PDB 1.10.155 (class Value: the script value; the destructor releases an object value)
         class Value

@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "enums/Movement_SPEED_DIRECTION.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424cb880  bspathfinding/IMovementState.cpp:172
 
@@ -40,11 +41,7 @@ bool IMovementState::GetCurrentWalkRunPercent(float& arfRetWalkPercent, float& a
         NiPoint3 movementEuler;
         GetEulerAngles(movementEuler);
 
-        if (movementEuler.z > 5.4977875f) {
-            movementEuler.z = fmodf(movementEuler.z - -0.7853982f, 6.2831855f) - 0.7853982f;
-        } else if (movementEuler.z < -0.7853982f) {
-            movementEuler.z = fmodf(movementEuler.z - -0.7853982f, 6.2831855f) + 5.4977875f;
-        }
+        BSWrap(movementEuler.z, -0.7853982f, 5.4977875f);
 
         float speed = GetMovementSpeed();
         Movement::SPEED_DIRECTION dir;

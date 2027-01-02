@@ -63,10 +63,7 @@ namespace Umbra
         Vector3 mx;
     };
 
-    struct Quad
-    {
-        Vector3 corners[4];
-    };
+    struct Quad;
 
     bool intersect(const AABB& box, const Quad& quad);
 

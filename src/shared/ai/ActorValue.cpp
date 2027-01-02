@@ -3013,14 +3013,23 @@ class ActorValueInfo;
 template std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1406a1210  VC/functional:637
+namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor {
 class ActorValueOwner;
 class ActorValueInfo;
-template std::function<float(ActorValueOwner const *,ActorValueInfo const &)>::~function(void);
+}   // namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor
+template std::function<float(const ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor::ActorValueOwner*,
+    const ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor::ActorValueInfo&)>::~function();
+
 
 // @f4 0x1406a1260  VC/functional:637
+namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor {
 class Actor;
 class ActorValueInfo;
-template std::function<void(Actor *,ActorValueInfo const &,float,float,Actor *)>::~function(void);
+}   // namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor
+template std::function<void(ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor::Actor*,
+    const ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor::ActorValueInfo&, float,
+    float, ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor::Actor*)>::~function();
+
 
 // @f4 0x1406a12b0  VC/functional:652
 class FuncImpl

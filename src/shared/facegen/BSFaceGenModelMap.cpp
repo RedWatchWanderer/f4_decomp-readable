@@ -28,6 +28,7 @@
 #include "NiRefObject.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "types/BSFaceGenModel.h"
 
 // @f4 0x14067fe20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModelMap_lambda_3917b636_operator_call {
@@ -793,40 +794,18 @@ BSTScatterTableEntry& BSTScatterTableEntry::BSTScatterTableEntry_operator_assign
 }   // namespace ns_BSTScatterTableEntry_operator_assign_BSFaceGenModelMap
 
 // @f4 0x140681530  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenModelMap {
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSFaceGenModel_operator_assign_BSFaceGenModelMap(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
-}   // namespace ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenModelMap
+template NiPointer<BSFaceGenModel>& NiPointer<BSFaceGenModel>::operator=(const NiPointer<BSFaceGenModel>&);
+
 
 // @f4 0x140681570  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSFaceGenModelMap_Entry_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_BSFaceGenModelMap_Entry_operator_assign {
+// Only the counted base of the class matters here.
+namespace BSFaceGenModelMap { class Entry : public NiRefObject {}; }
+}   // namespace ns_NiPointer_BSFaceGenModelMap_Entry_operator_assign
+template NiPointer<ns_NiPointer_BSFaceGenModelMap_Entry_operator_assign::BSFaceGenModelMap::Entry>&
+    NiPointer<ns_NiPointer_BSFaceGenModelMap_Entry_operator_assign::BSFaceGenModelMap::Entry>::operator=(
+        const NiPointer<ns_NiPointer_BSFaceGenModelMap_Entry_operator_assign::BSFaceGenModelMap::Entry>&);
+
 
 // @f4 0x140681610
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap {

@@ -2318,14 +2318,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -3736,8 +3728,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

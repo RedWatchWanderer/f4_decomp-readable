@@ -65,12 +65,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -108,9 +103,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -349,9 +341,6 @@ namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class StateData
-{
-};
-class State : public StateData
 {
 };
 }}

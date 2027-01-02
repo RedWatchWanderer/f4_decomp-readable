@@ -1085,14 +1085,6 @@ struct BSTSmallArrayHeapAllocator {
     BSTArrayExtendedBuffer ExtendedBuffer;
 };
 
-// A forced or forbidden navmesh flag with the cost of every outcome.  src: PDB 1.10.155
-struct FlagCosts {
-    uint32_t uiFlag;
-    float fHasFlagCost;
-    float fDoesntHaveFlagCost;
-    float fChangedFlagCost;
-};
-
 // The inline four-entry flag cost array of a filter set.  src: PDB 1.10.155
 struct FlagCostsArray : BSTSmallArrayHeapAllocator, BSTArrayBase {
 };
@@ -1646,13 +1638,6 @@ struct Object2
 {
     uint8_t pad0[0x90];
     unsigned char m90;
-};
-
-struct Entry
-{
-    void* m0;
-    uint32_t pad8[0x8];
-    uint8_t m10[0x10];
 };
 
 struct NiPoint3

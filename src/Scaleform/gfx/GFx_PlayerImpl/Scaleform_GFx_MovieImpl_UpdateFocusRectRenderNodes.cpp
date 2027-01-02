@@ -130,7 +130,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -161,9 +161,6 @@ class RefCountImpl : public RefCountImplCore
 public:
      void    AddRef();
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -700,9 +697,7 @@ public:
 class KeyboardState : public RefCountBase<KeyboardState, Stat_Default_Mem>
 {
 public:
-    class IListener
-    {
-    };
+    class IListener;
 protected:
     IListener*          pListener;
     class KeyQueue
@@ -1079,9 +1074,6 @@ namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
 {
 public:
-    class NodeData : public Context::EntryData
-    {
-    };
 };
 class TreeContainer : public TreeNode
 {

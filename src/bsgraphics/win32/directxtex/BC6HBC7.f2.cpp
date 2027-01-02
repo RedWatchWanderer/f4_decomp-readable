@@ -72,9 +72,7 @@ float DirectX_D3DX_BC6H_MapColorsQuantized(const DirectX::D3DX_BC6H* encoder, co
 namespace ns_DirectX_D3DX_BC6H_OptimizeOne {
 // DirectX::D3DX_BC6H::OptimizeOne  // src: PDB 1.10.155
 
-struct EncodeParams  // src: PDB 1.10.155
-{
-};
+struct EncodeParams;
 
 struct INTColor  // src: PDB 1.10.155
 {

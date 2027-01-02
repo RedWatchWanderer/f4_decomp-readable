@@ -1,8 +1,5 @@
 #include "f4_common.h"
-// Add only the missing nonvirtual member declaration to the shared layout.
-#define bPredestroyed bPredestroyed; bool CheckEnableParentLoop()
 #include "TESObjectREFR.h"
-#undef bPredestroyed
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "Setting.h"

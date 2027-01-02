@@ -36,6 +36,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "BSTObjectArena.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3231,7 +3232,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent >* BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3239,10 +3239,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent 
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent) {
-        BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ProcessEvent
@@ -3291,7 +3288,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowHUDMessageEvent >* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3299,10 +3295,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowHUDMessageEvent >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent) {
-        BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowHUDMessageEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ProcessEvent

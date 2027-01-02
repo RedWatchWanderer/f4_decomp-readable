@@ -1,6 +1,9 @@
 // Functions of game/script/BGSGameVM in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
 #include <intrin.h>
@@ -2395,80 +2398,6 @@ namespace BSScript
         };
     }
 
-    // an error message built only when it is shown
-    class ICachedErrorMessage
-    {
-    public:
-        ICachedErrorMessage();
-        virtual ~ICachedErrorMessage();
-        virtual void GetErrorMsg(BSFixedString& arMessage) const = 0;
-    };
-
-    class IVirtualMachine : public BSIntrusiveRefCounted
-    {
-    public:
-        virtual ~IVirtualMachine();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual void Unk06();
-        virtual void Unk07();
-        virtual void Unk08();
-        virtual void Unk09();
-        virtual void Unk0A();
-        virtual void Unk0B();
-        virtual void Unk0C();
-        virtual void Unk0D();
-        virtual void Unk0E();
-        virtual void Unk0F();
-        virtual void Unk10();
-        virtual void Unk11();
-        virtual void Unk12();
-        virtual void Unk13();
-        virtual void Unk14();
-        virtual void Unk15();
-        virtual void Unk16();
-        virtual void Unk17();
-        virtual void Unk18();
-        virtual void Unk19();
-        virtual void Unk1A();
-        virtual void Unk1B();
-        virtual void Unk1C();
-        virtual void Unk1D();
-        virtual void Unk1E();
-        virtual void Unk1F();
-        virtual void Unk20();
-        virtual void Unk21();
-        virtual void Unk22();
-        virtual void Unk23();
-        virtual void Unk24();
-        virtual void Unk25();
-        virtual void Unk26();
-        virtual void Unk27();
-        virtual void Unk28();
-        virtual void Unk29();
-        virtual void Unk2A();
-        virtual void Unk2B();
-        virtual bool DispatchStaticCall(const BSFixedString& arClassName, const BSFixedString& arFunctionName, const BSTThreadScrapFunction<bool(BSScrapArray<Variable>&)>& arArgs, const BSTSmartPointer<IStackCallbackFunctor>& arCallback);    // 0x2c
-        virtual void Unk2D();
-        virtual void Unk2E();
-        virtual void Unk2F();
-        virtual void Unk30();
-        virtual void Unk31();
-        virtual void Unk32();
-        virtual void Unk33();
-        virtual void Unk34();
-        virtual void Unk35();
-        virtual void Unk36();
-        virtual void GetSavePatcherInterface();
-        virtual void RegisterForLogEvent();
-        virtual void UnregisterForLogEvent();
-        virtual void RegisterForStatsEvent();
-        virtual void UnregisterForStatsEvent();
-        virtual void PostError(const ICachedErrorMessage& arMessage, uint32_t auiStackID, ErrorLogger::Severity aeSeverity);    // 0x3c
-    };
 }
 
 // a spin lock as the callback adapters build it
@@ -3755,14 +3684,8 @@ class MenuEventHandler {
 public:
   void DropAllRunningData();
 };
-class SleepEventHandler {
-public:
-  void DropAllRunningData();
-};
-class TeleportEventHandler {
-public:
-  void DropAllRunningData();
-};
+class SleepEventHandler;
+class TeleportEventHandler;
 class TimerEventHandler {
 public:
   void DropAllRunningData();
@@ -6262,7 +6185,6 @@ int32_t Find_BSTEventSink_GameScript_StatsEvent(BSTArray_BSTEventSink_GameScript
 
 // @f4 0x141379e90  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_EffectEventRelayFunctor {
-struct Target { virtual void v0(); };
 
 struct IObjectHandlePolicy {
     virtual void v0(); virtual void v1(); virtual void GetHandleType(); virtual void IsHandleLoaded();
@@ -8011,9 +7933,7 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
 extern "C" uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-struct ErrorLogger {
-    uint8_t unk00[0x10];
-};
+struct ErrorLogger;
 
 struct Msg {
     void* vftable;
@@ -10921,38 +10841,13 @@ void ScriptFoundCallback_dtor(void** object)
 // @f4 0x14137f1c0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BGSGameVM {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct DelayFunctor {
+struct DelayFunctor : public BSIntrusiveRefCounted {
     virtual ~DelayFunctor();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_GameScript_DelayFunctor {
-    DelayFunctor* pPtr;
-
-    BSTSmartPointer_GameScript_DelayFunctor* BSTSmartPointer_operator_assign_BGSGameVM(const BSTSmartPointer_GameScript_DelayFunctor& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_GameScript_DelayFunctor* BSTSmartPointer_GameScript_DelayFunctor::BSTSmartPointer_operator_assign_BGSGameVM(const BSTSmartPointer_GameScript_DelayFunctor& aRhs)
-{
-    DelayFunctor* newObject = aRhs.pPtr;
-    DelayFunctor* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSGameVM
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSGameVM::DelayFunctor, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSGameVM::DelayFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSGameVM::DelayFunctor, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14137f430  VC/functional:515
 namespace ns_std_Func_class_operator_call_BGSGameVM {

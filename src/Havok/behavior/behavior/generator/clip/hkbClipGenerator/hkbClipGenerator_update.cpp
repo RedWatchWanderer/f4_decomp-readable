@@ -18,9 +18,6 @@ public:
     unsigned m_time0, m_time1;
     __forceinline void setTime() throw() { m_time0 = static_cast<unsigned>(__rdtsc()); }
   };
-  struct TimerBeginListCommand : public TimerCommand {
-    const char *m_nameOfFirstSplit;
-  };
   static __forceinline hkMonitorStream &getInstance() throw() {
     return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
   }

@@ -197,14 +197,7 @@ struct hkcdStaticMeshSection : public hkcdStaticTree::Tree<hkcdStaticTree::Dynam
 	__forceinline int getNumDataRuns() const { return m_dataRuns & 0xff; }
 };
 
-struct hknpCompressedMeshShapeTree
-{
-	hkArray<hkcdStaticTree::Codec3Axis4> m_nodes;
-	hkAabb m_domain;
-	int m_numPrimitiveKeys;
-	int m_bitsPerKey;
-	hkUint32 m_maxKeyValue;
-};
+struct hknpCompressedMeshShapeTree;
 
 struct hknpCollisionQueryType
 {

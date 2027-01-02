@@ -27,6 +27,7 @@
 #include "types/BSNavmeshTriangleDoorPortal.h"
 #include "types/BSNavmeshClosedDoorInfo.h"
 #include "types/BSNavmeshCoverEdge.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424b06b0  bspathfinding/BSNavmesh.cpp:1189
 namespace ns_BSNavmesh_ComputeLogicalBounds {
@@ -72,11 +73,11 @@ bool BSNavmesh::ComputeLogicalBounds(NiPoint3& arRetMin, NiPoint3& arRetMax) {
                 NiPoint3 v; v.x = loc.x; v.y = loc.y; v.z = loc.z;
                 float top = (tri.fCeiling == 3.402823466e+38f) ? 3.402823466e+38f : tri.fCeiling + v.z;
                 if (!(v.x >= min.x)) min.x = v.x;
-                if (!(v.y >= min.y)) min.y = v.y;
-                if (!(v.z >= min.z)) min.z = v.z;
+                min.y = BSMIN(v.y, min.y);
+                min.z = BSMIN(v.z, min.z);
                 if (v.x > max.x) max.x = v.x;
-                if (v.y > max.y) max.y = v.y;
-                if (top > max.z) max.z = top;
+                max.y = BSMAX(v.y, max.y);
+                max.z = BSMAX(top, max.z);
             }
         }
         arRetMin.x = min.x; arRetMin.y = min.y; arRetMin.z = min.z;

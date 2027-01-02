@@ -257,11 +257,7 @@ struct TreeSeg
     uint16_t    HeadBytes;
 };
 
-class AllocLite
-{
-public:
-    void Free(TreeSeg* seg, void* ptr, UPInt size, UPInt alignSize);
-};
+class AllocLite;
 
 } // HeapPT
 

@@ -789,11 +789,6 @@ class SysAllocPaged : public SysAllocBase
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
@@ -828,7 +823,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -842,9 +837,6 @@ protected:
     int    RefCount;
 public:
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -1558,11 +1550,6 @@ public:
             pObject->Release();
         }
     }
-};
-
-class RefCountNTSImpl {
-public:
-    void Release() const;
 };
 
 namespace GFx {

@@ -1,5 +1,8 @@
 // Functions of bsaudio/BSAudioManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -73,6 +76,9 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
@@ -1413,7 +1419,7 @@ void BSAudioManager::BSAudioManager_Play(uint32_t auiSoundID)
 namespace ns_BSAudioManager_PlayAfter {
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
-struct BSSoundMessage {};
+class BSSoundMessage;
 struct SoundMessageList {
     void PushBack(BSSoundMessage* cmd);
 };
@@ -3872,20 +3878,6 @@ struct SyncedPlaybackManager {
     uint32_t reserved;
 };
 
-// Stand-in for the object referenced by the field at offset 0x70 of Subject.
-// The call in the target uses vtable slot 8 (offset 0x40).  src: vtable layout
-struct BSISoundCategory {
-    virtual void slot0() = 0;
-    virtual void Matches() = 0;
-    virtual void GetCategoryVolume() = 0;
-    virtual void SetCategoryVolume() = 0;
-    virtual void GetCategoryFrequency() = 0;
-    virtual void SetCategoryFrequency() = 0;
-    virtual void GetCategoryAttenuation() = 0;
-    virtual void SetCategoryAttenuation() = 0;
-    virtual bool CategoryPaused() = 0;
-};
-
 // The second argument of the target.  vtable slot 14 (offset 0x70) is invoked.
 // src: call site / vtable layout
 struct BSGameSound {
@@ -4312,7 +4304,7 @@ void ApplyResolutionToGameSound(
                 (unsigned int)((float)ucstatAttnVar * 100.0f));
             unsigned int maximum = 0xffffu;
             unsigned int value = random + usstatAttn;
-            usstatAttn = (unsigned short)((value < maximum) ? value : maximum);
+            usstatAttn = (unsigned short)(BSMIN(value, maximum));
         }
         apSound->ucFreqVariance = arResolution.pPlayback->GetPriority();
         apSound->usDistanceAttenuation = usstatAttn;
@@ -5341,9 +5333,8 @@ int BSAudioManager_lambda_9a9c7dad_helper_func_cdecl(void* unused, Sound* apSnd)
 namespace ns_BSAudioManager_lambda_12d2e65b_operator_call {
 struct BSSoundMessage { char pad[0x38]; uint32_t uiID; };
 struct Inner { void* p; };
-struct Context { Inner* inner; };
 struct List { char data[8]; };
-struct BSGameSound { char data[8]; };
+class BSGameSound;
 
 bool BSGameSound_IsInCategory(BSGameSound* obj, Inner* inner, int flags);
 BSSoundMessage* BSAudioManager_GetFreeMessage(List* list, void* key);
@@ -13405,8 +13396,7 @@ extern "C" void** BSTSmartPointer_operator_assign_CategoryFadeDesc_BSTSmartPoint
 namespace ns_BSTSmartPointer_operator_assign_BSAudioManager {
 extern uint8_t BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils;
 
-struct SharedBlock {
-    int32_t uiRefCount;
+struct SharedBlock : public BSIntrusiveRefCounted {
     int32_t field_04;
     int32_t field_08;
     int32_t field_0c;
@@ -13421,9 +13411,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BSAudioManager(SharedBlock** self,
     SharedBlock* block = *aRhs;
     SharedBlock* ptmp = *self;
     if (block != ptmp) {
-        if (block)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
-        *self = block;
+        *self = BSTSmartPointerIntrusiveRefCount<SharedBlock>::Acquire(block);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BSTScatterTableBase_KillTable_BSISoundCategoryUtils(ptmp->payload, &BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
             MemoryManager::Instance().Deallocate(ptmp, false);
@@ -13436,9 +13424,8 @@ SharedBlock** BSTSmartPointer_operator_assign_BSAudioManager(SharedBlock** self,
 // @f4 0x141adf6c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSAudioManager_2 {
 struct SharedPayload;
-struct SharedContents
+struct SharedContents : public BSIntrusiveRefCounted
 {
-    volatile long references;
     uint32_t flags;
     void* allocator;
 
@@ -13461,10 +13448,8 @@ SharedPointer* BSTSmartPointer_operator_assign_BSAudioManager_2(SharedPointer* p
     SharedContents* ptmp = pointer->pPtr;
     if (apRhs != ptmp)
     {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->references);
-        pointer->pPtr = apRhs;
-        if (ptmp && !_InterlockedDecrement(&ptmp->references))
+        pointer->pPtr = BSTSmartPointerIntrusiveRefCount<SharedContents>::Acquire(apRhs);
+        if (ptmp && !ptmp->DecRef())
         {
             BSTScatterTableBase_KillTable_BSISoundCategoryUtils(ptmp->GetPayload(), BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
             MemoryManager::Instance().Deallocate(ptmp, false);
@@ -13476,10 +13461,8 @@ SharedPointer* BSTSmartPointer_operator_assign_BSAudioManager_2(SharedPointer* p
 
 // @f4 0x141adf740  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_SyncedSeekInfo_BSTSmartPointerIntrusiveRefCount_BSAudioManager {
-struct RefObject
-{
-    long uiRefCount;
-};
+struct RefObject : public BSIntrusiveRefCounted
+{};
 
 struct RefPointer
 {
@@ -13494,12 +13477,10 @@ RefPointer* BSTSmartPointer_operator_assign_SyncedSeekInfo_BSTSmartPointerIntrus
     RefObject* ptmp = target->pPtr;
     if (newPointer != ptmp)
     {
-        if (newPointer != NULL)
-            _InterlockedIncrement(&newPointer->uiRefCount);
-        target->pPtr = newPointer;
+        target->pPtr = BSTSmartPointerIntrusiveRefCount<RefObject>::Acquire(newPointer);
         if (ptmp != NULL)
         {
-            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            if (ptmp->DecRef() == 0)
                 SyncedSeekInfo_scalar_deleting_dtor(ptmp, 1);
         }
     }
@@ -14187,11 +14168,7 @@ DataOwner* BSTSmallArray_unsigned_int_2_scalar_deleting_dtor(DataOwner* object, 
 
 // @f4 0x141ae0a70
 namespace ns_AudioLoadForPlaybackTask_scalar_deleting_dtor {
-// A queued audio load task; only its vtable slot is touched here.  src: RTTI
-struct AudioLoadTask
-{
-    void* m_pVtable;  // +0x00
-};
+struct AudioLoadTask;
 
 extern "C" unsigned char AudioLoadTask_vftable[];   // ??_7AudioLoadTask@?A0xc58fb183@@6B@
 extern "C" volatile long AudioLoadTask_uiTaskCount;     // live task count

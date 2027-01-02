@@ -236,12 +236,6 @@ namespace UIUtils {
 }
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params& params);
-    virtual void MapCodeObjectFunctions();
-};
 
 
 // The base of the crafting menus.  src: PC_PDB_2019 (class name); virtual names src: PC_PDB_2019 (the vtables) where

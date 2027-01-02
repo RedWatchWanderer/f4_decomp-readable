@@ -1890,18 +1890,6 @@ public:
     bool bUnknown08;  // meaning unknown
 };
 
-namespace Scaleform
-{
-class RefCountVImpl
-{
-public:
-    virtual ~RefCountVImpl();
-
-    unsigned long uiUnknown08;  // meaning unknown
-};
-}
-
-
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
 protected:
@@ -1930,14 +1918,6 @@ public:
     const NiPoint3& GetWeight() const;
     static bool ConvertWeightToTriangleCoord(NiPoint2& arCoord, const NiPoint3& arWeight);
     static float GetBodyMorphOffsetFromTriangleCoord(NiPoint2& arCoord);
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-
-    bool SetGraphVariable(const BSFixedString& arName, float afValue);
 };
 
 struct BSActiveGraphIfInactiveEvent;

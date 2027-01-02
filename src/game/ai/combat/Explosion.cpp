@@ -2210,18 +2210,11 @@ void Explosion::UpdateAudioLifetime()
 // @f4 0x140fafe70  game/ai/combat/Explosion.cpp:2013
 namespace ns_Explosion_DetachLight {
 // A reference-counted scene object (refcount after the vtable, deleted through DeleteThis).
-class NiLight
-{
-public:
-    virtual ~NiLight();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-};
+class NiLight : public NiRefObject {};
 
 struct Explosion {
     uint8_t unknown000[0x588];
-    NiLight* spLight;
+    NiPointer<NiLight> spLight;
     void DetachLight();
 };
 
@@ -2233,13 +2226,7 @@ void Explosion::DetachLight()
 {
     if (spLight) {
         ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, spLight);
-        NiLight* object = spLight;
-        if (object) {
-            spLight = nullptr;
-            if (_InterlockedDecrement(&object->m_uiRefCount) == 0) {
-                object->DeleteThis();
-            }
-        }
+        spLight = nullptr;
     }
 }
 }   // namespace ns_Explosion_DetachLight
@@ -3349,11 +3336,6 @@ struct hknpCollisionQuery {
     hknpQueryFilterData m_filterData;          // 0x08
     hkUint8 m_levelOfDetail;                   // 0x18
     hkUint8 m_pad19[7];                        // 0x19
-};
-
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
 };
 
 class hknpBody {
@@ -6607,12 +6589,7 @@ BSPointerHandle __fastcall CreateHandle(Explosion* apPtr) {
 namespace ns_BSTBTreePolicy_DeleteNode_hknpBodyId {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* self);
 
-struct Node {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
+struct Node;
 
 struct BSTBTreePolicy {
     uint64_t pScrapHeap;

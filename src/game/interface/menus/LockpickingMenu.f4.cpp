@@ -797,9 +797,7 @@ public:
     uint8_t formType;  // 1A
 };
 
-class TESBoundObject : public TESForm
-{
-};
+class TESBoundObject;
 
 
 struct REFR_LOCK

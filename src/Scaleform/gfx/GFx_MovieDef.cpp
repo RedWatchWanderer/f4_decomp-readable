@@ -1369,11 +1369,7 @@ void* Scaleform_HashSetBase_GetAlt_ResourceHandle(Container* self)
 
 // @f4 0x1421edf70  Scaleform/kernel/sf_stringhash.h:245
 namespace ns_Scaleform_StringHashLH_GetAlt_uint_NoCaseKey {
-// The key passed to the alternate-hash lookup: one pointer to a string.
-struct NoCaseKey
-{
-    const void* pStr;  // 00
-};
+struct NoCaseKey;
 
 // A hash node, 32 bytes: the value at +8.
 struct HashNode
@@ -6396,10 +6392,6 @@ namespace Scaleform
             char Data[1];
         };
 
-        struct NoCaseHashFunctor
-        {
-        };
-
         ~String() { GetData()->Release(); }
         DataDesc* GetData() const { return (DataDesc*)(HeapTypeBits & ~(UPInt)3); }
 
@@ -10469,11 +10461,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* criti
 
 namespace Scaleform {
 
-class String
-{
-public:
-    void* pData;
-};
+class String;
 
 // Windows CRITICAL_SECTION wrapper.
 class Lock
@@ -10686,9 +10674,7 @@ extern "C" {
 namespace Scaleform {
 namespace GFx {
 
-struct MovieDefImpl {
-    char reserved[64];
-};
+class MovieDefImpl;
 
 struct MoviePtr {
     MovieDefImpl* object;
@@ -11195,10 +11181,6 @@ namespace Scaleform
             UPInt Size;
             int RefCount;
             char Data[1];
-        };
-
-        struct NoCaseHashFunctor
-        {
         };
 
         ~String() { GetData()->Release(); }
@@ -14133,9 +14115,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -14202,17 +14181,12 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -14287,13 +14261,7 @@ class RefCountNTSImplCore
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -14642,11 +14610,6 @@ namespace Scaleform { namespace Render {
     {
     };
 }}
-namespace Scaleform { namespace Render {
-class Cxform
-{
-};
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;
@@ -14709,16 +14672,12 @@ class ResourceKey
 {
 public:
     typedef void*   KeyHandle;
-    class KeyInterface
-    {
-    };
+    class KeyInterface;
 protected:
     KeyInterface* pKeyInterface;
     KeyHandle     hKeyData;
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -14766,12 +14725,6 @@ class StringHashLH
 }
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
-class FileOpenerBase : public State
-{
-};
 class StateBag : public FileTypeConstants
 {
 protected:
@@ -14833,11 +14786,6 @@ class Context
 {
 };
 }}}
-namespace Scaleform { namespace Render {
-class StateData
-{
-};
-}}
 namespace Scaleform {
 namespace GFx {
 class MovieDef : public Resource, public StateBag
@@ -14860,9 +14808,7 @@ struct FrameBindData
 };
 class DataAllocator
 {
-    struct Block
-    {
-    };
+    struct Block;
     UByte*          pCurrent;
     UPInt           BytesLeft;
     Block*          pAllocations;
@@ -15264,7 +15210,7 @@ Scaleform_GFx_CharPosInfoFlags* Scaleform_GFx_GFxPlaceObjectUnpacked_GetFlags(Sc
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetFontData {
 // src: PC_PDB_2019 0x1421f9e70
 namespace Scaleform {
-namespace Render { struct Font { char unk00[56]; }; }
+namespace Render { class Font; }
 namespace GFx { struct ResourceId { volatile unsigned long Id; }; }
 }
 struct Scaleform_GFx_FontDataUseNode {

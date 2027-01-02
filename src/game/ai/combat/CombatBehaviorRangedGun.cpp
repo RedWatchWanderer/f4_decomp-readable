@@ -3605,9 +3605,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextGun(void* apThis)
 
 // @f4 0x140893fd0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextGun {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;

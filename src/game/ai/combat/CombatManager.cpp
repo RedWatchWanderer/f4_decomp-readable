@@ -55,6 +55,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "fields/CombatManager.h"
+#include "shared/bscoremath.h"
 #include "fields/CombatGroup.h"
 
 // @f4 0x141083fd0  bsmain/BSModelDB.h:365
@@ -751,12 +752,11 @@ float CombatManager::GetTargetLostPercentage(Actor* apTarget) const
         if (pgroup && !pgroup->GetTargetLost(apTarget))
         {
             float fgroupLastKnownTime = pgroup->GetTargetLastKnownTime(apTarget);
-            if (flastKnownTime >= fgroupLastKnownTime)
-                flastKnownTime = fgroupLastKnownTime;
+            flastKnownTime = BSMIN(flastKnownTime, fgroupLastKnownTime);
         }
     }
     float fResult = flastKnownTime / fCombatDetectionLostTimeLimit_uValue_str;
-    return fResult >= 1.0f ? 1.0f : fResult;
+    return BSMIN(fResult, 1.0f);
 }
 }   // namespace ns_CombatManager_GetTargetLostPercentage
 
@@ -786,8 +786,7 @@ float CombatManager::GetStealthPoints(Actor* apTarget)
         if (pgroup != nullptr)
         {
             float fgroupStealthPoints = pgroup->GetTargetStealthPoints(apTarget);
-            if (fstealthPoints >= fgroupStealthPoints)
-                fstealthPoints = fgroupStealthPoints;
+            fstealthPoints = BSMIN(fstealthPoints, fgroupStealthPoints);
         }
     }
     return fstealthPoints;
@@ -1173,10 +1172,7 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
 };
 
-struct TargetEntry {
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > handle;
-    char pad[0xd0 - 4];
-};
+class TargetEntry;
 
 struct TargetArray {
     char pad0[8];
@@ -1554,8 +1550,7 @@ unsigned int CombatManager_lambda_0170166f_operator_call(Object* apThis, unsigne
 
 // @f4 0x141087420  game/ai/combat/CombatManager.cpp:643
 namespace ns_CalculatePlayerCombatStrength {
-class CombatGroup {
-};
+class CombatGroup;
 
 struct MemberStrengthCapture {
     const bool& rbDetectedOnly;

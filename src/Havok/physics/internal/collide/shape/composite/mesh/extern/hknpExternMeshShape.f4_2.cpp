@@ -76,12 +76,6 @@ struct hkcdSimdTree : hkBaseObject
 		}
 	};
 
-	struct LeafCollector
-	{
-		virtual ~LeafCollector();
-		virtual void addLeaves(const unsigned int* leaves, int numLeaves);
-	};
-
 	hkArray<Node, hkContainerHeapAllocator> m_nodes;
 
 	template <typename QUERY>

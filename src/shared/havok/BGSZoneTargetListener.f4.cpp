@@ -72,19 +72,6 @@ typedef hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant> hknpMotionI
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> hknpMaterialIdBase;
 
 // src: PDB 1.10.155 (class and members)
-struct hknpMaterialId : public hknpMaterialIdBase
-{
-    enum Preset
-    {
-        INVALID = 0xffff,
-        PRESET_DEFAULT = 0
-    };
-
-    hknpMaterialId() {}
-    hknpMaterialId(Preset aePreset) : hknpMaterialIdBase(aePreset) {}
-};
-
-// src: PDB 1.10.155 (class and members)
 struct hknpCollisionResult
 {
     struct BodyInfo

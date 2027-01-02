@@ -690,7 +690,6 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 
 struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct BoundScript {long uiRefCount;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){return MemoryManager::Instance().Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
-struct Source {char fields[0x10];unsigned packed;char unknown[4];char entries;};
 struct BSTSmartPointer_BSScript_BoundScript {BoundScript* pPtr;void BSScript_BoundScript_Create(void*,unsigned,unsigned,void*);};
 void BSTSmartPointer_BSScript_BoundScript::BSScript_BoundScript_Create(void* asType,unsigned aeDiffType,unsigned auiPropCount,void* apValues){Context scope(0x16);BoundScript* result=new(auiPropCount) BoundScript(asType,aeDiffType,auiPropCount,apValues);BoundScript* old=pPtr;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);pPtr=result;if(old&&!_InterlockedDecrement(&old->uiRefCount))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Create_uint

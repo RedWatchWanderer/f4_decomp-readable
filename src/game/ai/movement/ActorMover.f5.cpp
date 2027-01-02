@@ -42,6 +42,7 @@
 #include "types/BSPathingRestrictions.h"
 #include "types/TESRace.h"
 #include "types/BGSKeyword.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140f1ff70  game/ai/movement/ActorMover.cpp:397
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -323,10 +324,7 @@ bool ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, float afAngleToleranc
 	if (deltaToTarget.x != 0.0f || deltaToTarget.y != 0.0f)
 	{
 		float fdelta = pActor->GetHeading() - deltaToTarget.GetZAngleFromVector();
-		if (fdelta > 3.14159274f)
-			fdelta = fmodf(fdelta - -3.14159274f, 6.28318548f) - 3.14159274f;
-		else if (fdelta < -3.14159274f)
-			fdelta = fmodf(fdelta - -3.14159274f, 6.28318548f) + 3.14159274f;
+		BSWrap(fdelta, -3.14159274f, 3.14159274f);
 
 		if (fabsf(fdelta) > afAngleTolerance)
 		{

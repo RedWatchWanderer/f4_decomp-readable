@@ -6824,16 +6824,7 @@ template hkArrayBase<ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray::hkaSkel
 
 // @f4 0x141649ae0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkStringPtr_copyFromArray {
-// Allocator interface used by the array below.
-class hkMemoryAllocator {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void* Allocate(uint32_t* size);
-    virtual void Free(void* data, uint32_t size);
-    virtual void* Reallocate(void* data, uint32_t oldSize, uint32_t* size);
-};
+class hkMemoryAllocator;
 
 // Status returned by the array growth helper.
 struct hkResult {

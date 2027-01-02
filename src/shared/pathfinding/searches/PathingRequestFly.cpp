@@ -463,9 +463,7 @@ namespace ns_AutoRegisterFactory_ctor_PathingRequestFly {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_PathingRequestFly[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00

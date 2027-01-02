@@ -71,6 +71,8 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTScrapHashMap.h"
+#include "NiPointer.h"
+#include "types/ShaderReferenceEffect.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace SpeechChallengeSucceeded { struct Event; }
@@ -1745,10 +1747,7 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_505fc073 {
 // addr: 0x140ed5070
 // src: public symbol name, PC_PDB_2019 0x140ed5070
 
-struct bhkNPCollisionObject
-{
-    virtual void v00();
-};
+class bhkNPCollisionObject;
 
 struct Lambda
 {
@@ -1765,10 +1764,6 @@ struct NiAVObject
     virtual void GetRTTI();
     virtual void v03();
     virtual Node* IsNode();
-};
-
-struct Node : NiAVObject
-{
 };
 
 struct Obj
@@ -3983,39 +3978,8 @@ void PlayerCharacter_operator_delete(void* ptr)
 }   // namespace ns_PlayerCharacter_operator_delete
 
 // @f4 0x140edc9f0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct ShaderReferenceEffect {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<ShaderReferenceEffect>& NiPointer<ShaderReferenceEffect>::operator=(ShaderReferenceEffect*);
 
-struct RefCell42a {
-    ShaderReferenceEffect* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ShaderReferenceEffect_operator_assign(RefCell42a* self, ShaderReferenceEffect* apObject)
-{
-    ShaderReferenceEffect* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140edcac0
 namespace ns_PLAYER_TARGET_LOC_operator_assign {

@@ -948,9 +948,7 @@ bool BSPathingStreamWrite_Write_BSNavmeshInfo(BSPathingStreamWrite* object, BSTA
 
 // @f4 0x142516b90  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
-struct BSPathingStreamWrite {
-    void** vtable;
-};
+class BSPathingStreamWrite;
 
 struct BSTArray_BSNavmeshInfo_ptr {
     uint8_t unk00[0x10];

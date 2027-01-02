@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTSmartPointer.h"
 
 namespace GameScript { class SingleActorArgument; }
 namespace GameScript { class SingleObjectRefrHandleArgument; }
@@ -2770,9 +2771,7 @@ struct TopicInfoEventArguments
     SpeakerObject* spSpeaker;
 };
 
-struct FunctionBase
-{
-};
+struct FunctionBase;
 
 // std::function constructor for topic-info event arguments.  // src: PDB 1.10.155
 FunctionBase* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_TopicInfoEventArguments(FunctionBase* self, int allocatorTag, void* _Ax, TopicInfoEventArguments* _Func)
@@ -3769,10 +3768,7 @@ struct BSTThreadScrapSTLAllocator {
 }
 
 namespace GameScript {
-struct SingleActorArgument {
-    void* pArg;
-    void* rVM;
-};
+class SingleActorArgument;
 }
 
 struct std__Func_class {
@@ -4325,10 +4321,7 @@ struct BSTThreadScrapSTLAllocator {
 }
 
 namespace GameScript {
-struct SingleActorArgument {
-    void* pArg;
-    void* rVM;
-};
+class SingleActorArgument;
 }
 
 struct std__Func_class {

@@ -2462,12 +2462,7 @@ void BSTBTreePolicy_ClearImpl_uint_BSTScrapSet(void* self, bool abFreeMemory)
 namespace ns_BSTBTreePolicy_DeleteNode_uint_BSTScrapSet {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* self);
 
-struct Node {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
+struct Node;
 
 struct BSTBTreePolicy {
     uint64_t pScrapHeap;

@@ -131,12 +131,6 @@ namespace ns_TESObjectCELL_UnqueueAttachChild {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern void* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 
-class Object
-{
-public:
-    virtual void Slot0();
-};
-
 void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* manager, void* object);
 
 struct Scope
@@ -1854,11 +1848,6 @@ class TESFileArray;
 
 enum ENUM_FORM_ID {
     ACHR_ID = 0x41
-};
-
-
-class BSFixedStringCS {
-    BSStringPool::Entry* pData;
 };
 
 

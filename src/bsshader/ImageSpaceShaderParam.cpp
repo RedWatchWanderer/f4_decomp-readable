@@ -343,11 +343,7 @@ template NiTPrimitiveArray<BSGraphics::TextureFilterMode>::NiTPrimitiveArray(uin
 namespace ns_NiPointer_NiTexture_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {

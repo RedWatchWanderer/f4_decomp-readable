@@ -293,25 +293,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 
 }
 
@@ -1357,11 +1339,7 @@ namespace Scaleform
     extern const void* Scaleform_LongFormatter_vftable_Formatter;   // LongFormatter
     extern const void* Scaleform_LongFormatter_vftable_String;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    class MsgFormat;
 
     class Formatter
     {
@@ -1460,11 +1438,7 @@ namespace Scaleform
     extern const void* Scaleform_LongFormatter_vftable_Formatter;   // LongFormatter
     extern const void* Scaleform_LongFormatter_vftable_String;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    class MsgFormat;
 
     class Formatter
     {
@@ -1877,11 +1851,7 @@ namespace Scaleform
     extern const void* Scaleform_LongFormatter_vftable_Formatter;   // LongFormatter
     extern const void* Scaleform_LongFormatter_vftable_String;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    class MsgFormat;
 
     class Formatter
     {
@@ -2060,11 +2030,7 @@ namespace Scaleform
     extern const void* Scaleform_LongFormatter_vftable_Formatter;   // LongFormatter
     extern const void* Scaleform_LongFormatter_vftable_String;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    class MsgFormat;
 
     class Formatter
     {
@@ -4090,9 +4056,7 @@ namespace Scaleform {
 class FormatterFactory
 {
 };
-class LocaleProvider : public FormatterFactory
-{
-};
+class LocaleProvider;
 class MsgFormat : String::InitStruct
 {
 public:
@@ -4958,13 +4922,7 @@ public:
     virtual ~FmtResource() {};
 
 public:
-    struct TAttrs
-    {
-        TAttrs() : Num(0), Attrs(0) {}
-
-        unsigned Num;
-        UPInt*   Attrs;
-    };
+    struct TAttrs;
 
 public:
     virtual unsigned Reflect(const TAttrs*& attrs) const;
@@ -6685,9 +6643,7 @@ class FmtResource
 public:
     virtual ~FmtResource() ;
 public:
-    struct TAttrs
-    {
-    };
+    struct TAttrs;
 public:
     virtual unsigned Reflect(const TAttrs*& attrs) const;
 };
@@ -7143,9 +7099,7 @@ class MsgFormat;
 class FmtResource
 {
 public:
-    struct TAttrs
-    {
-    };
+    struct TAttrs;
 public:
     virtual unsigned Reflect(const TAttrs*& attrs) const;
 };
@@ -7271,26 +7225,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -7940,26 +7875,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -8232,9 +8148,6 @@ namespace Scaleform {
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-class FmtResource
-{
-};
 class NumericBase
 {
 protected:

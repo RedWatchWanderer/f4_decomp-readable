@@ -134,11 +134,7 @@ extern "C" void CombatObjectT_LoadGame_CombatObject(void* p);
 // The path builder.  src: traced callee
 extern "C" void CombatMathUtilities_Load_ShapeCollection(void* a1, void* a2);
 
-// The pathing search area.  src: RTTI (CombatPathingSearchArea)
-struct CombatPathingSearchArea {
-    uint8_t m_pad000[0x10];
-    uint8_t m_field10[4];   // +0x10
-};
+class CombatPathingSearchArea;
 
 // Builds the path from the search area.  src: reasoned name
 void CombatPathingSearchArea_LoadGame(CombatPathingSearchArea* self, BGSLoadGameBuffer* apLoadGameBuffer)
@@ -6670,7 +6666,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -6909,7 +6905,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }

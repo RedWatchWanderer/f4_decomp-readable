@@ -5973,8 +5973,11 @@ void std_Func_impl_dtor_ExtraDataList(FuncImplStandIn* object) {
 }   // namespace ns_std_Func_impl_dtor_ExtraDataList
 
 // @f4 0x14142c720  VC/functional:637
+namespace ns_std_function_void_cdecl_ExtraDataList_dtor {
 class ExtraDataList;
-template std::function<void(ExtraDataList &)>::~function(void);
+}   // namespace ns_std_function_void_cdecl_ExtraDataList_dtor
+template std::function<void(ns_std_function_void_cdecl_ExtraDataList_dtor::ExtraDataList&)>::~function();
+
 
 // @f4 0x14142c770
 namespace ns_GameScript_AddItemFunctor_dtor {
@@ -11363,9 +11366,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -12230,9 +12231,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 

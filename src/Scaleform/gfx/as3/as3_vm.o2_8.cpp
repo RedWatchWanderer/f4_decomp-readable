@@ -2311,10 +2311,6 @@ namespace Scaleform
 {
     namespace GFx
     {
-        struct ASStringHashFunctor
-        {
-            UPInt operator()(const ASString& str) const { return str.pNode->HashFlags; }
-        };
 
         namespace AS3
         {
@@ -2411,10 +2407,6 @@ namespace Scaleform
             public:
                 struct Key
                 {
-                    struct HashFunctor
-                    {
-                        UPInt operator()(const Key& key) const { return key.pNs->GetHash() ^ (key.Name.pNode->HashFlags & 0x00FFFFFF); }
-                    };
 
                     ASString Name;
                     SPtr<const Instances::fl::Namespace> pNs;
@@ -3066,13 +3058,6 @@ namespace Scaleform
             unsigned int Size;
         };
 
-        class ASString
-        {
-        public:
-            ~ASString() { pNode->Release(); }
-
-            ASStringNode* pNode;
-        };
     }
 }
 

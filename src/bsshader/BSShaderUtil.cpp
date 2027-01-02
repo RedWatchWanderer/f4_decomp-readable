@@ -784,11 +784,6 @@ class BSFadeNode;
 // Vtable of the local visitor class SetTexturesCanDegrade builds (derived from BSShaderProperty::ForEachVisitor).
 extern const void* BSShaderUtil_SetTexturesCanDegrade_functor_vftable[];
 
-class BSShaderProperty {
-public:
-    class ForEachVisitor;
-};
-
 // Image of the stack visitor: vtable plus the flag it applies to every texture.
 struct CanDegradeVisitor {
     const void* const* vtable;

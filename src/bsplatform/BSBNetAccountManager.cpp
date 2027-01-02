@@ -2202,12 +2202,6 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bool_BSBNetAccoun
 // bnet's allocation function.
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
-namespace bnet_std {
-struct void_t
-{
-};
-}
-
 namespace bnet {
 
 class HttpResponseInfo;
@@ -3693,12 +3687,6 @@ namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bool_BSBNetAccountManage
 // bnet's allocation function.
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
-namespace bnet_std {
-struct void_t
-{
-};
-}
-
 namespace bnet {
 
 class HttpResponseInfo;
@@ -3747,20 +3735,7 @@ public:
     static __forceinline T* New(A1 arg1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(arg1); }
 };
 
-class UniquePtrFactory
-{
-public:
-    template <class T>
-    static UniquePtr<T> Create(T* p);
-};
 }
-
-class CallbackFactory
-{
-public:
-    template <class T, class A1>
-    static UniquePtr<T> Create(A1 a1);
-};
 
 }
 
@@ -8337,10 +8312,12 @@ void std_Func_class_dtor_BSBNetAccountManager(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_BSBNetAccountManager
 
 // @f4 0x1425be180  VC/functional:637
-namespace BSPlatform {
-    enum BNetResult : int;
-}
-template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,char const *,char const *)>::~function(void);
+namespace ns_std_function_dtor_BSPlatform_char {
+namespace BSPlatform { enum BNetResult : int; }
+}   // namespace ns_std_function_dtor_BSPlatform_char
+template std::function<void(ns_std_function_dtor_BSPlatform_char::BSPlatform::BNetResult, unsigned __int64,
+    const char*, const char*)>::~function();
+
 
 // @f4 0x1425be1d0  VC/vector:899
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_dtor {
@@ -9489,7 +9466,7 @@ void* BSPlatform_BSEntitlement_scalar_deleting_dtor(void* self, int flags)
 
 // @f4 0x1425bf3d0
 namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor {
-extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct ExternalAuthInfo{void* vtable;void* field8;Buffer m_payload_m_dynamicBuffer;~ExternalAuthInfo(){vtable=bnet_ExternalAuthInfo_vftable;}ExternalAuthInfo* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};ExternalAuthInfo* ExternalAuthInfo::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~ExternalAuthInfo();if(flags&1){operator delete(this);}return this;}
+extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct ExternalAuthInfo{void* vtable;void* field8;Buffer m_payload_m_dynamicBuffer;~ExternalAuthInfo(){vtable=bnet_ExternalAuthInfo_vftable;}ExternalAuthInfo* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};ExternalAuthInfo* ExternalAuthInfo::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~ExternalAuthInfo();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor
 
 // @f4 0x1425bf460

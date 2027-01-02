@@ -27,6 +27,7 @@
 #include "enums/BSContainer.h"
 #include "types/Sky.h"
 #include "types/BSPortalGraphEntry.h"
+#include "NiRefObject.h"
 
 // @f4 0x140840b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorldCameraMode_lambda_3917b636_operator_call {
@@ -637,24 +638,13 @@ void UpdateFrameTimer()
 
 // @f4 0x1408411a0  game/ai/camera/WorldCameraMode.cpp:418
 
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
+struct RefCounted : public NiRefObject {};
 
-extern RefCounted* WorldCameraMode_spCloudLayer;
+extern NiPointer<RefCounted> WorldCameraMode_spCloudLayer;
 
 void WorldCameraMode::KillSDM()
 {
-	RefCounted* pObject = WorldCameraMode_spCloudLayer;
-	if (pObject)
-	{
-		WorldCameraMode_spCloudLayer = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	WorldCameraMode_spCloudLayer = 0;
 }
 
 
@@ -757,13 +747,6 @@ void WorldCameraMode_SetCloudsVisible(bool abVisible)
 
 // @f4 0x140841230  game/ai/camera/WorldCameraMode.cpp:215
 namespace ns_WorldCameraMode_DetermineMapWorld {
-// src: PC_PDB_2019 (BGSTerrainManager: whether its map terrain is ready at 0x3d, name assumed)
-class BGSTerrainManager
-{
-public:
-    char cData00[0x3d];
-    bool bHasLOD;   // 0x3d
-};
 
 // src: PC_PDB_2019 (TESWorldSpace)
 class TESWorldSpace
@@ -1355,10 +1338,7 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-struct CullCellNodeFunctor
-{
-    char data[8];
-};
+struct CullCellNodeFunctor;
 
 class TESObjectCELL
 {

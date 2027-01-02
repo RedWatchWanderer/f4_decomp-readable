@@ -11,6 +11,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiBSplineFloatInterpolator.h"
 #include "shared/NiBinaryStream.h"
+#include "NiPointer.h"
 
 // @f4 0x141c38640  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:144
 namespace ns_NiBSplineFloatInterpolator_CopyMembers {
@@ -289,16 +290,11 @@ bool NiBSplineFloatInterpolator_IsFloatValueSupported(const NiBSplineCompFloatIn
 }
 
 // @f4 0x141c389e0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:105
-class Data_141c389e0 {
-public:
-    virtual void Slot00();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;  // 08
-};
+class Data_141c389e0 : public NiRefObject {};
 
 struct Interpolator_141c389e0 {
     char unk00[0x20];
-    Data_141c389e0* m_spData;   // 20
+    NiPointer<Data_141c389e0> m_spData;   // 20
     char unk28[8];
     float m_fFloatValue;            // 30
     unsigned int m_kFloatCPHandle;     // 34
@@ -312,9 +308,6 @@ void NiBSplineFloatInterpolator_SetPoseValue(Interpolator_141c389e0* interpolato
     if (data) {
         interpolator->m_kFloatCPHandle = 0xffff;
         interpolator->m_spData = 0;
-        if (_InterlockedDecrement(&data->m_uiRefCount) == 0) {
-            data->DeleteThis();
-        }
     }
 }
 

@@ -76,17 +76,12 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -387,9 +382,7 @@ class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 {
 };
 class HAL;
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform {
 template<class T, class Allocator> class ArrayUnsafeBase
@@ -432,9 +425,6 @@ enum TextLayerType
     TextLayer_Mask,
     TextLayer_Shapes_Masked,
     TextLayer_Underline_Masked
-};
-struct GlyphParam
-{
 };
 }}
 namespace Scaleform { namespace Render {
@@ -1420,7 +1410,7 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 { return Scaleform_Memory_pGlobalHeap; }
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1446,9 +1436,6 @@ class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -3128,7 +3115,7 @@ class Memory
 public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 ;
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -4195,7 +4182,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4518,9 +4505,7 @@ class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 {
 };
 class HAL;
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform {
 template<class T, class Allocator> class ArrayUnsafeBase

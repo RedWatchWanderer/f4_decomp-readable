@@ -2068,13 +2068,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2351,11 +2344,7 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -2480,7 +2469,7 @@ template hkResult hkArrayBase<hkcdPlanarGeometryPredicates::Orientation>::_reser
 
 // @f4 0x141f17fb0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_VertexIdDiscriminant {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -3136,10 +3125,7 @@ void hkcdPlanarGeometryPrimitives_Collection_Block_setFree(hkcdPlanarGeometryPri
 
 // @f4 0x141f1faa0  Havok/common/base/math/largeint/sse/hkssesimdint128.inl:40
 namespace ns_hkSimdInt_128_setFromUint64 {
-struct Object {
-    uint64_t first;
-    uint64_t second;
-};
+struct Object;
 
 void hkSimdInt_128_setFromUint64(Object* out, uint64_t value)
 {

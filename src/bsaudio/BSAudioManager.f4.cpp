@@ -1741,13 +1741,6 @@ public:
   }
 };
 
-class BSAudioDataSrcBase {
-public:
-  virtual ~BSAudioDataSrcBase();
-  virtual unsigned GetStorageSize() const;
-  virtual unsigned GetDurationMS() const;
-  unsigned uiRefCount, uiFlags;
-};
 class BSGameSound {
 public:
   virtual void OutputModelChangedImpl();
@@ -3503,10 +3496,7 @@ namespace ns_BSAudioManager_UpdateMultisounds {
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {
 public:
-  struct Page {
-    T entries[N];
-    Page *next;
-  };
+  struct Page;
   Page *pHead;
   Page **ppTail;
   Page *pCurr;

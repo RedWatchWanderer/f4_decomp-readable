@@ -800,10 +800,6 @@ namespace Scaleform
         {
         };
 
-        struct PixelFilterRGB24toRGBA32
-        {
-        };
-
         class ImageFilterLut;
 
         template <class TPixelFilter>

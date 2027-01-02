@@ -541,11 +541,6 @@ void CombatInventoryItem_SaveGame(CombatInventoryItem* item, BGSSaveFormBuffer* 
 namespace ns_CombatInventoryItem_LoadGame {
 struct CombatInventoryItem;
 
-struct BGSObjectInstance
-{
-	char data[0x10];
-};
-
 struct Member20_Object
 {
 	char data[0x4];
@@ -1760,22 +1755,6 @@ Result1* CombatInventoryItemRanged_Clone(CombatInventoryItemRanged* apThis)
 
 // @f4 0x14104eb90  game/ai/combat/CombatInventoryItem.cpp:451
 namespace ns_CombatInventoryItemRanged_CheckBusy {
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char pad08[0x18];
-};
-
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    BGSEquipIndex GetEquipIndex(const BGSEquipSlot* apSlot) const;
-};
-
 
 template <class T>
 class NiPointer
@@ -3842,7 +3821,7 @@ float CombatInventoryItemMagic_CalculateScoreMult(CombatController* apCombatCont
 
 // @f4 0x1410504f0  game/ai/combat/CombatInventoryItem.cpp:721
 namespace ns_CombatInventoryItemMagic_GetMagic {
-struct CombatInventoryItemMagic { char pad00[0x10]; };
+class CombatInventoryItemMagic;
 struct TBO_InstanceData;
 struct BGSObjectInstance { void* pObject; TBO_InstanceData* spInstanceData; };
 struct TBO_InstanceData { virtual void DeleteThis(uint32_t flags); int32_t uiRefCount; };

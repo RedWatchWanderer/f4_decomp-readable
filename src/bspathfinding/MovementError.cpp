@@ -15,6 +15,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "types/MovementErrorTracker.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 // @f4 0x14256a6c0  bspathfinding/MovementError.cpp:37
 namespace ns_MovementErrorTracker_ctor {
@@ -127,7 +128,7 @@ void MovementErrorTracker::Reset(const NiPoint3& arCurrentLocation, float afTime
 {
     if (Frames.data)
         Frames.size = 0;
-    fTimeWindow = afTimeWindow > 2.0f ? afTimeWindow : 2.0f;
+    fTimeWindow = BSMAX(afTimeWindow, 2.0f);
     const uint16_t frameCount = static_cast<uint16_t>(fTimeWindow * 30.0f);
     Frames.Reserve(frameCount);
     ErrorBufferSize = frameCount;
@@ -672,9 +673,7 @@ namespace ns_BSPathingStream_Trait_Read_MovementErrorFrame {
 extern "C" void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void MovementErrorFrame_Read(void* item, void* arg);
 
-struct BSPathingStreamRead {
-    void* vtable;
-};
+class BSPathingStreamRead;
 
 struct BSTArray_MovementErrorFrame {
     void* pBuffer;

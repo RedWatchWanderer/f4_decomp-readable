@@ -175,11 +175,7 @@ private:
 // src: reasoned names for the combat event delegate table
 template <class Key, class Value>
 class BSTHashMap {
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* next;
-    };
+    struct Entry;
 
     uint64_t generation;
     uint32_t size;
@@ -189,13 +185,6 @@ class BSTHashMap {
     const Entry* sentinel;
     void* allocator;
     Entry* entries;
-};
-
-class CombatEventSource {
-    BSTHashMap<unsigned, CombatDelegateBase*> delegateMap;
-    BSSpinLock eventLock;
-    unsigned dispatchDepth;
-    bool delegatesChanged;
 };
 
 template <class T>

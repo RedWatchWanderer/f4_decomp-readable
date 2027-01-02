@@ -592,18 +592,6 @@ public:
     hkArray<unsigned char,hkContainerHeapAllocator> m_data;   // 0x98
     int m_endian;   // 0xa8
 };
-class hkaAnnotationTrack
-{
-public:
-    struct Annotation;
-    struct Annotation
-    {
-        float m_time;   // 0x0
-        hkStringPtr m_text;   // 0x8
-    };
-    hkStringPtr m_trackName;   // 0x0
-    hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
-};
 class hkaCompression
 {
 public:

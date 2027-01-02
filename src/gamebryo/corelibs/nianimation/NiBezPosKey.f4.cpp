@@ -7,13 +7,7 @@
 
 // @f4 0x141c4b6d0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:244
 namespace ns_NiBezPosKey_CreateFromStream {
-class NiStream {
-public:
-    virtual ~NiStream();
-    char pad08[0x390];
-    NiBinaryStream* m_pkIstr;
-    NiBinaryStream* m_pkOstr;
-};
+class NiStream;
 
 template <class T>
 inline void NiStreamLoadBinary(NiStream& stream, T& value)

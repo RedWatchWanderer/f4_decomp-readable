@@ -107,7 +107,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -445,9 +445,7 @@ enum StatMovieView
 };
 }}
 namespace Scaleform { namespace GFx {
-struct ASStringNode
-{
-};
+struct ASStringNode;
 }}
 namespace Scaleform
 {
@@ -851,9 +849,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 class Slots
 {
 };
-class Traits : public GASRefCountBase, public Slots
-{
-};
+class Traits;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

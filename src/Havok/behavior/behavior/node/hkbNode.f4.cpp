@@ -31,10 +31,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // The allocators of one thread.  src: modding community (Buffout 4 PDB)
@@ -153,11 +149,6 @@ public:
     HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
     HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
     __m128 m_quad;
-};
-// A rotation.  src: modding community (Buffout 4 PDB)
-class hkQuaternionf {
-public:
-    hkVector4f m_vec;
 };
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <class T> struct hkIsPodType<T*> { typedef hkTypeIsPod type; };

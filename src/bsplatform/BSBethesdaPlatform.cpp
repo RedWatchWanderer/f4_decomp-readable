@@ -5630,7 +5630,6 @@ TreeIterator std__Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaP
 // @f4 0x14257c4b0  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 struct std__Tree_node{std__Tree_node* _Left;std__Tree_node* _Parent;std__Tree_node* _Right;char _Color;char _Isnil;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
 struct std__Tree{

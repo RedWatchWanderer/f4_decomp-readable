@@ -599,10 +599,6 @@ namespace ns_BSTArray_ForEach_GatherKeysFunctor {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// src: RTTI (TESBoundObject)
-class TESBoundObject : public TESForm {
-};
-
 // An object and its stacks.  src: PC_PDB_2019 (BGSInventoryItem)
 class BGSInventoryItem {
 public:

@@ -73,10 +73,7 @@ void* hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess(hkMemoryAllocator* all
 
 // @f4 0x141a90400  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap {
-struct StringMap
-{
-    uint8_t unk00[0x10];
-};
+struct StringMap;
 
 void hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(StringMap* item);
 
@@ -258,13 +255,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

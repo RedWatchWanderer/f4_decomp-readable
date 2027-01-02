@@ -22,27 +22,17 @@
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "types/CombatPathingGoalPolicyMultiGoal.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmesh.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/StaticAvoidNode.h"
 
 // @f4 0x1411f0ab0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSFastNavmeshTriLocation {
 
-class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
-
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
 template<class T> class CombatFlagsT { T value; };
-class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
-    float fDistance;
-    unsigned short usUserData;
-    unsigned char ucGoalIndex;
-    CombatFlagsT<char> Flags;
-};
 
 template<class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
@@ -171,15 +161,6 @@ enum ForEachResult
 };
 } // namespace BSContainer
 
-class BSNavmeshInfo;
-
-// src: PDB 1.10.155 (members, the size, 0x14)
-struct StaticAvoidNode
-{
-    NiPoint3 Location;
-    float fRadius;
-    unsigned int uiFlags;
-};
 
 // src: PDB 1.10.155 (the captured members and their kinds, the call operator and its parameter)
 struct lambda_e9f2ec19a750afb90d69d68b2b6cd245
@@ -637,10 +618,6 @@ struct PathTriangle {
   }
   PathTriangle(const PathTriangle &p) : mesh(p.mesh), triangle(p.triangle) {}
 };
-struct BSFastNavmeshEdgeHandle {
-  PathTriangle surface;
-  unsigned iEdgeIndex;
-};
 struct CombatNavmeshSearchNode {
   PathTriangle surface;
   NiPoint3 position;
@@ -740,26 +717,12 @@ namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_Comba
 
 extern float fCombatPathingAddNodeMaxCost_uValue_str;
 
-struct BSNavmesh
-{
-    virtual void Unk00();
-    virtual int QNavmeshID();
-};
-
 struct CombatNavmeshSearchNode
 {
     BSNavmesh* pNavMesh;
     unsigned short usTriangle;
     char pad0a[6];
     float x, y, z;
-};
-
-struct BSFastNavmeshEdgeHandle
-{
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-    char pad0a[6];
-    unsigned int iEdgeIndex;
 };
 
 struct Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel
@@ -811,10 +774,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_CombatPathing
         cost = policy->defaultCost;
     else
         cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, parentNode, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
-        cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (!(cost >= 0.0f))
-        cost = 0.0f;
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float base = apParentNode->fCost;
     unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);
@@ -839,26 +799,12 @@ namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_Comba
 
 extern float fCombatPathingAddNodeMaxCost_uValue_str;
 
-struct BSNavmesh
-{
-    virtual void Unk00();
-    virtual int QNavmeshID();
-};
-
 struct CombatNavmeshSearchNode
 {
     BSNavmesh* pNavMesh;
     unsigned short usTriangle;
     char pad0a[6];
     float x, y, z;
-};
-
-struct BSFastNavmeshEdgeHandle
-{
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-    char pad0a[6];
-    unsigned int iEdgeIndex;
 };
 
 struct Node_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard
@@ -906,10 +852,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_CombatPathing
     float dz = parentNode->z - arNode->z;
     Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard* policy = &self->policy;
     float cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, parentNode, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
-        cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (!(cost >= 0.0f))
-        cost = 0.0f;
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float base = apParentNode->fCost;
     unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);
@@ -1237,10 +1180,6 @@ struct PathTriangle {
     return *this;
   }
 };
-struct BSFastNavmeshEdgeHandle {
-  PathTriangle surface;
-  unsigned iEdgeIndex;
-};
 struct CombatNavmeshSearchNode {
   PathTriangle surface;
   PathPoint position;
@@ -1404,6 +1343,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
 
 // @f4 0x1411f58b0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1585,9 +1525,6 @@ public:
   CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation &,
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
-};
-class CombatPathingGoalPolicyMultiGoal : public CombatPathingGoalPolicy {
-  BSFastNavmeshTriLocation GoalLocation;
 };
 class CombatPathingSearchPolicyStandard {
 public:
@@ -1741,6 +1678,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1411f5ea0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1922,9 +1860,6 @@ public:
   CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation &,
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
-};
-class CombatPathingGoalPolicyMultiGoal : public CombatPathingGoalPolicy {
-  BSFastNavmeshTriLocation GoalLocation;
 };
 class CombatPathingSearchPolicyStandard {
 public:

@@ -1384,11 +1384,7 @@ namespace ns_bhkCharacterController_SetPosition_NiPoint3A {
 extern __m128 vBS2HkScaleSC_bhkCharacterController;   // vBS2HkScaleSC
 extern __m128 DirectX_g_XMMask3;
 
-class NiPoint3A : public NiPoint3
-{
-public:
-    float w;
-};
+class NiPoint3A;
 
 class hkVector4f
 {
@@ -2589,9 +2585,6 @@ namespace ns_bhkCharacterController_MoveImmobile {
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 
-struct NiPoint3A {
-    float x, y, z, alignment;
-};
 struct MoveData {
     NiPoint3A Angle, Displacement;
     float fTime, fCurrMoveSpeed;
@@ -2882,16 +2875,12 @@ extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* 
 // @f4 0x141d9a850  bshavok/bhkCharacterController.cpp:2459
 namespace ns_bhkCharacterController_SetSupportBody {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct bhkNPCollisionObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct bhkNPCollisionObject : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x390];
-    bhkNPCollisionObject* spSupportBody;
+    NiPointer<bhkNPCollisionObject> spSupportBody;
 
     void bhkCharacterController_SetSupportBody(bhkNPCollisionObject* other);
 };
@@ -2899,14 +2888,7 @@ struct bhkCharacterController {
 // Takes a reference to the new object and releases the old one.
 void bhkCharacterController::bhkCharacterController_SetSupportBody(bhkNPCollisionObject* apSupportBody)
 {
-    bhkNPCollisionObject* old = spSupportBody;
-    if (old != apSupportBody) {
-        if (apSupportBody)
-            _InterlockedIncrement(&apSupportBody->m_uiRefCount);
-        spSupportBody = apSupportBody;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spSupportBody = apSupportBody;
 }
 }   // namespace ns_bhkCharacterController_SetSupportBody
 
@@ -2925,16 +2907,12 @@ bhkNPCollisionObject* bhkCharacterController::GetSupportBody() { return spSuppor
 // @f4 0x141d9a8a0  bshavok/bhkCharacterController.cpp:2471
 namespace ns_bhkCharacterController_SetBumpedBody {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct bhkNPCollisionObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct bhkNPCollisionObject : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a0];
-    bhkNPCollisionObject* spBumpedBody;
+    NiPointer<bhkNPCollisionObject> spBumpedBody;
 
     void bhkCharacterController_SetBumpedBody(bhkNPCollisionObject* other);
 };
@@ -2942,14 +2920,7 @@ struct bhkCharacterController {
 // Takes a reference to the new object and releases the old one.
 void bhkCharacterController::bhkCharacterController_SetBumpedBody(bhkNPCollisionObject* apBumpedBody)
 {
-    bhkNPCollisionObject* old = spBumpedBody;
-    if (old != apBumpedBody) {
-        if (apBumpedBody)
-            _InterlockedIncrement(&apBumpedBody->m_uiRefCount);
-        spBumpedBody = apBumpedBody;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spBumpedBody = apBumpedBody;
 }
 }   // namespace ns_bhkCharacterController_SetBumpedBody
 
@@ -2968,16 +2939,12 @@ bhkNPCollisionObject* bhkCharacterController::GetBumpedBody() { return spBumpedB
 // @f4 0x141d9a8f0  bshavok/bhkCharacterController.cpp:2483
 namespace ns_bhkCharacterController_SetBumpedCharacterController {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct bhkNPCollisionObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct bhkNPCollisionObject : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a8];
-    bhkNPCollisionObject* spBumpedCharCollisionObject;
+    NiPointer<bhkNPCollisionObject> spBumpedCharCollisionObject;
 
     void bhkCharacterController_SetBumpedCharacterController(bhkNPCollisionObject* other);
 };
@@ -2985,14 +2952,7 @@ struct bhkCharacterController {
 // Takes a reference to the new object and releases the old one.
 void bhkCharacterController::bhkCharacterController_SetBumpedCharacterController(bhkNPCollisionObject* apCollisionObj)
 {
-    bhkNPCollisionObject* old = spBumpedCharCollisionObject;
-    if (old != apCollisionObj) {
-        if (apCollisionObj)
-            _InterlockedIncrement(&apCollisionObj->m_uiRefCount);
-        spBumpedCharCollisionObject = apCollisionObj;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spBumpedCharCollisionObject = apCollisionObj;
 }
 }   // namespace ns_bhkCharacterController_SetBumpedCharacterController
 
@@ -4503,11 +4463,6 @@ struct hknpCollisionQuery {
     hknpQueryFilterData m_filterData;          // 0x08
     hkUint8 m_levelOfDetail;                   // 0x18
     hkUint8 m_pad19[7];                        // 0x19
-};
-
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
 };
 
 class hknpBody {
@@ -6617,14 +6572,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
 class hkMemoryAllocator
 {
 public:
@@ -6651,28 +6598,6 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -6703,14 +6628,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
 class hkMemoryAllocator
 {
 public:
@@ -6737,28 +6654,6 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -6813,14 +6708,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
 class hkMemoryAllocator
 {
 public:
@@ -6847,28 +6734,6 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -7353,14 +7218,6 @@ class hkReferencedObject : public hkBaseObject
 public:
     uint16_t m_referenceCount;
     uint16_t m_memSizeAndFlags;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
 };
 
 struct hkMemoryRouter {

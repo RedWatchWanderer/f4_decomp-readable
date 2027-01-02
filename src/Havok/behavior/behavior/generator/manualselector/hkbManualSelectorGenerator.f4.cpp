@@ -33,10 +33,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // The allocators of one thread.  src: modding community (Buffout 4 PDB)
@@ -177,28 +173,6 @@ public:
     const char* m_name;     // +38
     uint8_t pad40[0x10];
 };
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
-};
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    HK_FORCE_INLINE hkVector4f() {}
-    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
-    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    __m128 m_quad;
-};
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
 class hkArray {
@@ -259,23 +233,7 @@ public:
     hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
-class hkbEventPayload : public hkReferencedObject {
-};
 class hkbEventSender;
-// An event.  src: modding community (Buffout 4 PDB)
-class hkbEventBase {
-public:
-    enum SystemEventIds { EVENT_ID_NULL = -1 };
-    HK_FORCE_INLINE hkbEventBase(int id) : m_id(id) {}
-    int m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
-// An event with the object that sent it.  src: modding community (Buffout 4 PDB)
-class hkbEvent : public hkbEventBase {
-public:
-    HK_FORCE_INLINE hkbEvent() : hkbEventBase(EVENT_ID_NULL), m_sender(0) {}
-    hkbEventSender* m_sender;
-};
 class hkbCustomIdSelector : public hkReferencedObject {
 };
 // Havok's hash map from pointer-sized keys.  src: modding community (Buffout 4 PDB)
@@ -458,13 +416,6 @@ public:
     uint64_t m_userData;    // +30
     const char* m_name;     // +38
     uint8_t pad40[0x10];
-};
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;

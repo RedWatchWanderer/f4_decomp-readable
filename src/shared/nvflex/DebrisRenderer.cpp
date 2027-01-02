@@ -23,6 +23,7 @@
 #include "layout/NiTObjectArray_NiAVObject.h"
 #include "NiPointer.h"
 #include "BSTScatterTable.h"
+#include "NiRefObject.h"
 
 // @f4 0x140266160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -871,21 +872,14 @@ void BSTScatterTableBase_dtor_DebrisNode(BSTScatterTableBase* apThis)
 }   // namespace ns_BSTScatterTableBase_dtor_DebrisNode
 
 // @f4 0x140267390  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NVFlex_DebrisNode_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisNode : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisNode_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisNode_operator_assign::NVFlex::DebrisNode>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisNode_operator_assign::NVFlex::DebrisNode>::operator=(
+        const NiPointer<ns_NiPointer_NVFlex_DebrisNode_operator_assign::NVFlex::DebrisNode>&);
+
 
 // @f4 0x1402673d0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at

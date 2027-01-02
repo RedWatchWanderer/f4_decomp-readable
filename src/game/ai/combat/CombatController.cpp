@@ -105,6 +105,7 @@
 #include "layout/NiPointer_Actor.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1369,16 +1370,12 @@ void CombatController::RemoveTargetSelector(void* apTargetSelector)
 // @f4 0x14089ea20  game/ai/combat/CombatController.cpp:903
 namespace ns_CombatController_SetDefaultTargetSelector {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct CombatTargetSelector {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct CombatTargetSelector : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x118];
-    CombatTargetSelector* spDefaultTargetSelector;
+    NiPointer<CombatTargetSelector> spDefaultTargetSelector;
 
     void CombatController_SetDefaultTargetSelector(CombatTargetSelector* other);
 };
@@ -1386,14 +1383,7 @@ struct CombatController {
 // Takes a reference to the new object and releases the old one.
 void CombatController::CombatController_SetDefaultTargetSelector(CombatTargetSelector* apTargetSelector)
 {
-    CombatTargetSelector* old = spDefaultTargetSelector;
-    if (old != apTargetSelector) {
-        if (apTargetSelector)
-            _InterlockedIncrement(&apTargetSelector->m_uiRefCount);
-        spDefaultTargetSelector = apTargetSelector;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spDefaultTargetSelector = apTargetSelector;
 }
 }   // namespace ns_CombatController_SetDefaultTargetSelector
 
@@ -3376,7 +3366,7 @@ bool CombatController::PreferSecondDirection(const NiPoint3& arDirection1,
         CombatCluster_GetPosition(pcluster, attackerPosition, reference->position);
         const float absY = _mm_cvtss_f32(_mm_and_ps(_mm_load_ss(&attackerPosition.y), xmm_7fffffff7fffffff7fffffff7fffffff));
         const float absX = _mm_cvtss_f32(_mm_and_ps(_mm_load_ss(&attackerPosition.x), xmm_7fffffff7fffffff7fffffff7fffffff));
-        if ((absX > absY ? absX : absY) > fCombatClusterChooseDirectionThreshold_uValue_str)
+        if ((BSMAX(absX, absY)) > fCombatClusterChooseDirectionThreshold_uValue_str)
         {
             __m128 originPosition;
             originPosition.m128_f32[0] = pcluster->position.x;
@@ -8229,105 +8219,33 @@ void CombatEventSource_dtor(void* apArg1)
 
 // @f4 0x1408a7b30  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatArea_operator_assign_CombatController {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatArea_operator_assign_CombatController(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatArea : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatArea_operator_assign_CombatController
+template NiPointer<ns_NiPointer_CombatArea_operator_assign_CombatController::CombatArea>&
+    NiPointer<ns_NiPointer_CombatArea_operator_assign_CombatController::CombatArea>::operator=(
+        ns_NiPointer_CombatArea_operator_assign_CombatController::CombatArea*);
+
 
 // @f4 0x1408a7b70  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatObject_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatObject_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatObject : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatObject_operator_assign
+template NiPointer<ns_NiPointer_CombatObject_operator_assign::CombatObject>&
+    NiPointer<ns_NiPointer_CombatObject_operator_assign::CombatObject>::operator=(
+        ns_NiPointer_CombatObject_operator_assign::CombatObject*);
+
 
 // @f4 0x1408a7bb0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatTargetSelector_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatTargetSelector_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatTargetSelector : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatTargetSelector_operator_assign
+template NiPointer<ns_NiPointer_CombatTargetSelector_operator_assign::CombatTargetSelector>&
+    NiPointer<ns_NiPointer_CombatTargetSelector_operator_assign::CombatTargetSelector>::operator=(
+        ns_NiPointer_CombatTargetSelector_operator_assign::CombatTargetSelector*);
+
 
 // @f4 0x1408a7fb0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_BSTSmallArray {

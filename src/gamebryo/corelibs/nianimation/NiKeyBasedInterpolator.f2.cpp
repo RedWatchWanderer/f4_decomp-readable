@@ -3,6 +3,7 @@
 #include <float.h>
 #include <cmath>
 #include <math.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x141c2cd80  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:183
 // src: PC_PDB_2019 (class names)
@@ -134,7 +135,7 @@ void NiKeyBasedInterpolator::GetActiveTimeRangeImpl(float& fBeginKeyTime, float&
             }
         }
         fBeginKeyTime = channelBegin < fBeginKeyTime ? channelBegin : fBeginKeyTime;
-        arEnd = channelEnd > arEnd ? channelEnd : arEnd;
+        arEnd = BSMAX(channelEnd, arEnd);
     }
 }
 

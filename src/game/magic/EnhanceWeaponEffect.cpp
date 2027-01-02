@@ -1796,15 +1796,7 @@ struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
-{
-    uint8_t pad0[0x40];
-    void* m40;
-    uint8_t pad48[0x70];
-    void* mb8;
-    uint8_t padc0[0x60];
-    void* m120;
-};
+struct Object;
 
 struct ActorInventoryEvent
 {

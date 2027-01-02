@@ -2,6 +2,9 @@
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -63,6 +66,8 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "fields/ShadowSceneNode.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -568,11 +573,6 @@ void BSResource_Entry_dtor_NiTexture(TargetObject* self) {
 namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
-
 struct IVirtualMachine
 {
     virtual void unknown000(int value);
@@ -598,11 +598,6 @@ void std_Callable_base_SetPapyrusVarFunctor_0_dtor(Object* object)
 namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
-
 struct IVirtualMachine
 {
     virtual void unknown000(int value);
@@ -625,29 +620,169 @@ void std_Callable_obj_SetPapyrusVarFunctor_0_dtor(Object* object)
 }   // namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_dtor
 
 // @f4 0x14054a870  VC/functional:516
-namespace BSContainer {
-    enum ForEachResult : int;
+namespace ns_std_Func_class_dtor_BSContainer_uint {
+// Private stand-in (Q5 debt): block released through its vft slot 4.
+struct OwnedBlock239D {
+    virtual void open();     // 0x00
+    virtual void close();    // 0x08
+    virtual void sync();     // 0x10
+    virtual void query();    // 0x18
+    virtual void releaseOwner(bool keep);   // 0x20
+    unsigned long long f08;
+    unsigned long long f10;
+    unsigned long long back;  // 0x18 — owner link, cleared after release
+    unsigned long long f20;
+};
+
+struct std__Func_class {
+    char pad0000[0x18];
+    OwnedBlock239D* _Impl;    // 0x18
+};
+
+// Gives up the owned block: ask it to release itself (it keeps its own
+// memory when it is not the owner record), then detach it from this owner.
+void std_Func_class_dtor_BSContainer_uint(std__Func_class* self)
+{
+    OwnedBlock239D* block = self->_Impl;
+
+    if (block != NULL) {
+        block->releaseOwner(block != static_cast<const void*>(self));
+        self->_Impl = NULL;
+    }
 }
-template std::_Func_class<enum BSContainer::ForEachResult,unsigned int,float,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
+}   // namespace ns_std_Func_class_dtor_BSContainer_uint
 
 // @f4 0x14054a8a0  VC/functional:515
-namespace Interface3D {
-    class Renderer;
+namespace ns_std_Func_class_dtor_Interface3D {
+// Private stand-in (Q5 debt): block released through its vft slot 4.
+struct OwnedBlock239D {
+    virtual void open();     // 0x00
+    virtual void close();    // 0x08
+    virtual void sync();     // 0x10
+    virtual void query();    // 0x18
+    virtual void _Delete_this(bool keep);   // 0x20
+    unsigned long long f08;
+    unsigned long long f10;
+    unsigned long long back;  // 0x18 — owner link, cleared after release
+    unsigned long long f20;
+};
+
+struct std__Func_class {
+    char pad0000[0x18];
+    OwnedBlock239D* _Impl;    // 0x18
+};
+
+// Gives up the owned block: ask it to release itself (it keeps its own
+// memory when it is not the owner record), then detach it from this owner.
+void std_Func_class_dtor_Interface3D(std__Func_class* self)
+{
+    OwnedBlock239D* block = self->_Impl;
+
+    if (block != NULL) {
+        block->_Delete_this(block != static_cast<const void*>(self));
+        self->_Impl = NULL;
+    }
 }
-template std::_Func_class<void,Interface3D::Renderer *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
+}   // namespace ns_std_Func_class_dtor_Interface3D
 
 // @f4 0x14054a8d0  VC/functional:516
-template std::_Func_class<void,char const *,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
+namespace ns_std_Func_class_dtor_char {
+// Private stand-in (Q5 debt): block released through its vft slot 4.
+struct OwnedBlock239D {
+    virtual void open();     // 0x00
+    virtual void close();    // 0x08
+    virtual void sync();     // 0x10
+    virtual void query();    // 0x18
+    virtual void releaseOwner(bool keep);   // 0x20
+    unsigned long long f08;
+    unsigned long long f10;
+    unsigned long long back;  // 0x18 — owner link, cleared after release
+    unsigned long long f20;
+};
+
+struct std__Func_class {
+    char pad0000[0x18];
+    OwnedBlock239D* _Impl;    // 0x18
+};
+
+// Gives up the owned block: ask it to release itself (it keeps its own
+// memory when it is not the owner record), then detach it from this owner.
+void std_Func_class_dtor_char(std__Func_class* self)
+{
+    OwnedBlock239D* block = self->_Impl;
+
+    if (block != NULL) {
+        block->releaseOwner(block != static_cast<const void*>(self));
+        self->_Impl = NULL;
+    }
+}
+}   // namespace ns_std_Func_class_dtor_char
 
 // @f4 0x14054a900  VC/functional:514
-template std::_Func_class<void,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
+namespace ns_std_Func_class_dtor_TESScriptFunctions_Console {
+// Private stand-in (Q5 debt): block released through its vft slot 4.
+struct OwnedBlock239D {
+    virtual void open();     // 0x00
+    virtual void close();    // 0x08
+    virtual void sync();     // 0x10
+    virtual void query();    // 0x18
+    virtual void _Delete_this(bool keep);   // 0x20
+    unsigned long long f08;
+    unsigned long long f10;
+    unsigned long long back;  // 0x18 — owner link, cleared after release
+    unsigned long long f20;
+};
+
+struct std__Func_class {
+    char pad0000[0x18];
+    OwnedBlock239D* _Impl;    // 0x18
+};
+
+// Gives up the owned block: ask it to release itself (it keeps its own
+// memory when it is not the owner record), then detach it from this owner.
+void std_Func_class_dtor_TESScriptFunctions_Console(std__Func_class* self)
+{
+    OwnedBlock239D* block = self->_Impl;
+
+    if (block != NULL) {
+        block->_Delete_this(block != static_cast<const void*>(self));
+        self->_Impl = NULL;
+    }
+}
+}   // namespace ns_std_Func_class_dtor_TESScriptFunctions_Console
 
 // @f4 0x14054a930  VC/functional:515
-template<class T0> class BSScrapArray;
-namespace BSScript {
-    class Variable;
+namespace ns_std_Func_class_dtor_BSScrapArray {
+// Private stand-in (Q5 debt): block released through its vft slot 4.
+struct OwnedBlock239D {
+    virtual void open();     // 0x00
+    virtual void close();    // 0x08
+    virtual void sync();     // 0x10
+    virtual void query();    // 0x18
+    virtual void _Delete_this(bool keep);   // 0x20
+    unsigned long long f08;
+    unsigned long long f10;
+    unsigned long long back;  // 0x18 — owner link, cleared after release
+    unsigned long long f20;
+};
+
+struct std__Func_class {
+    char pad0000[0x18];
+    OwnedBlock239D* _Impl;    // 0x18
+};
+
+// Gives up the owned block: ask it to release itself (it keeps its own
+// memory when it is not the owner record), then detach it from this owner.
+void std_Func_class_dtor_BSScrapArray(std__Func_class* self)
+{
+    OwnedBlock239D* block = self->_Impl;
+
+    if (block != NULL) {
+        block->_Delete_this(block != static_cast<const void*>(self));
+        self->_Impl = NULL;
+    }
 }
-template std::_Func_class<bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
+}   // namespace ns_std_Func_class_dtor_BSScrapArray
 
 // @f4 0x14054aab0  VC/functional:239
 namespace ns_std_Func_impl_dtor_SetPapyrusVarFunctor {
@@ -725,29 +860,56 @@ extern "C" void std_basic_stringstream_char_std_char_traits_char_std_allocator_c
 }   // namespace ns_std_basic_stringstream_char_std_char_traits_char_std_allocator_char_dtor
 
 // @f4 0x14054aba0  VC/functional:637
-namespace BSContainer {
-    enum ForEachResult : int;
-}
-template std::function<enum BSContainer::ForEachResult(unsigned int,float)>::~function(void);
+namespace ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor {
+namespace BSContainer { enum ForEachResult {}; }
+}   // namespace ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor
+template std::function<ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor::BSContainer::ForEachResult(unsigned int,
+    float)>::~function();
+
 
 // @f4 0x14054abf0  VC/functional:637
-namespace Interface3D {
-    class Renderer;
-}
-template std::function<void(Interface3D::Renderer *)>::~function(void);
+namespace ns_std_function_void_cdecl_Interface3D_Renderer_dtor {
+namespace Interface3D { class Renderer; }
+}   // namespace ns_std_function_void_cdecl_Interface3D_Renderer_dtor
+template std::function<void(ns_std_function_void_cdecl_Interface3D_Renderer_dtor::Interface3D::Renderer*)>::~function();
+
 
 // @f4 0x14054ac40  VC/functional:637
-template std::function<void(char const *,char const *)>::~function(void);
+template std::function<void(const char*, const char*)>::~function();
+
 
 // @f4 0x14054ac90  VC/functional:637
-template std::function<void(void)>::~function(void);
+template std::function<void(void)>::~function();
+
 
 // @f4 0x14054ace0  VC/functional:637
-template<class T0> class BSScrapArray;
-namespace BSScript {
-    class Variable;
+namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_dtor {
+struct std_function_bool_BSScrapArray_BSScript_Variable
+{
+    void *unk00;
+    void *unk08;
+    void *unk10;
+    RefStub *_Impl;
+
+    // src: reasoned name - releases the stored reference twice, clearing it after each release.
+    void std_function_bool_cdecl_BSScrapArray_BSScript_Variable_dtor();
+};
+
+void std_function_bool_BSScrapArray_BSScript_Variable::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_dtor()
+{
+    RefStub *held = this->_Impl;
+    if (held != 0) {
+        held->Release(held != (RefStub *)this);
+        this->_Impl = 0;
+    }
+
+    held = this->_Impl;
+    if (held != 0) {
+        held->Release(held != (RefStub *)this);
+        this->_Impl = 0;
+    }
 }
-template std::function<bool(BSScrapArray<BSScript::Variable> &)>::~function(void);
+}   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_dtor
 
 // @f4 0x14054ad80  bsmain/BSStream.h:132
 namespace ns_BSStream_dtor {
@@ -915,11 +1077,6 @@ extern "C" void BSScript_PropertyTypeInfo_dtor(PropertyTypeInfo* self)
 namespace ns_SetPapyrusVarFunctor_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
-
 struct IVirtualMachine
 {
     virtual void unknown000(int value);
@@ -1043,11 +1200,10 @@ namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScrip
 class ScrapHeap;
 
 // src: reasoned name. A heap object with an intrusive reference count at +0.
-class BSScript_PropertyGroupInfo {
+class BSScript_PropertyGroupInfo : public BSIntrusiveRefCounted {
 public:
     void BSScript_PropertyGroupInfo_dtor();  // tears the object down before its memory is freed
 
-    volatile long uiRefCount;  // 00
 };
 
 // src: modding community (BSTSmartPointer with an intrusive count: assignment takes the new reference first)
@@ -1065,11 +1221,8 @@ BSTSmartPointer_BSScript_PropertyGroupInfo& BSTSmartPointer_BSScript_PropertyGro
     BSScript_PropertyGroupInfo* incoming = aRhs.pPtr;
     BSScript_PropertyGroupInfo* ptmp = pPtr;
     if (incoming != ptmp) {
-        if (incoming) {
-            _InterlockedIncrement(&incoming->uiRefCount);
-        }
-        pPtr = incoming;
-        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+        pPtr = BSTSmartPointerIntrusiveRefCount<BSScript_PropertyGroupInfo>::Acquire(incoming);
+        if (ptmp && ptmp->DecRef() == 0) {
             ptmp->BSScript_PropertyGroupInfo_dtor();
             MemoryManager::Instance().Deallocate(ptmp, false);
         }
@@ -4015,8 +4168,8 @@ namespace ns_BSScript_TypeTraits_BSFixedString_CreateVarFromValue_TESScriptFunct
 // src: PC_PDB_2019 0x14054e570
 void BSScript_Variable_FromString(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
-struct IVirtualMachine { uint8_t pad; };
+class BSFixedString;
+struct IVirtualMachine;
 
 union TypeWord
 {
@@ -4102,8 +4255,8 @@ namespace ns_BSScript_TypeTraits_BSFixedString_CreateVarFromValue_TESScriptFunct
 // src: PC_PDB_2019 0x14054e570
 void BSScript_Variable_FromString(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
-struct IVirtualMachine { uint8_t pad; };
+class BSFixedString;
+struct IVirtualMachine;
 
 union TypeWord
 {

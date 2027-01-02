@@ -115,13 +115,7 @@ class MagicTarget
 {
 public:
   struct AddTargetData;
-  struct SpellDispelData
-  {
-    const MagicItem* pSpell;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
-    BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> spActiveEffect;
-    MagicTarget::SpellDispelData* pNext;
-  };
+  struct SpellDispelData;
   virtual ~MagicTarget();
   virtual bool AddTarget(MagicTarget::AddTargetData& arData);
   virtual TESObjectREFR* GetTargetStatsObject();

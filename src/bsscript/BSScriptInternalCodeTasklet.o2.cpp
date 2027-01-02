@@ -1118,9 +1118,7 @@ struct Self {
     Str sCachedValue;
 };
 
-struct BSFixedString {
-    Str str;
-};
+class BSFixedString;
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg(Self* self, BSFixedString* arMessage)
 {

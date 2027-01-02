@@ -21,6 +21,7 @@
 #include "types/BSAudioManager.h"
 #include "enums/BSResource.h"
 #include "enums/BSXAudio2DataSrc_AsyncOpenState.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141af5810  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:719
 namespace ns_BSXAudio2DataSrc_ReleaseStreamPacket {
@@ -161,14 +162,7 @@ namespace BSResource
 
 namespace BSExternalAudioIO
 {
-    // src: PDB 1.10.155 (base class, members at their offsets, the size, 0x18)
-    struct ExternalLoad : public BSIntrusiveRefCounted
-    {
-        unsigned int uiBufferSize;
-        unsigned int uiSourceSize;
-        unsigned int uiStreamOffset;
-        void* pBuffer;
-    };
+    struct ExternalLoad;
 }
 
 
@@ -258,17 +252,7 @@ public:
         unsigned char* pbBuffer;
     };
 
-    struct StreamPacket : public BSIntrusiveRefCounted
-    {
-        unsigned int uiPlaybackBufferUtilization;
-        unsigned int uiDataOffset;
-        unsigned int uiFlags;
-        unsigned int uiReleasesQueued;
-        unsigned int uiSubmitOrdinal;
-        unsigned int pDPDSPackets[70];
-        unsigned char pPlaybackBuffer[65536];
-        unsigned char unknown10130[0x28];
-    };
+    struct StreamPacket;
 
     BSXAudio2DataSrc(const BSXAudio2DataSrc&);
     BSXAudio2DataSrc();
@@ -574,8 +558,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(const BSResource::ID& arFileID)
             if (uiSize > BSAudioManager_QInstance()->uiStreamingThreshold) {
                 if (finder.uiFoundExt == BSXAudio2DataSrc_MusExt_AudID_uiExt || finder.uiFoundExt == BSXAudio2DataSrc_WavExt_AudID_uiExt) {
                     uint32_t uiMax = finder.uiFoundExt == BSXAudio2DataSrc_MusExt_AudID_uiExt ? uiSize / 2500 + 0x30080 : 0x30000;
-                    if (uiMax < uiSize)
-                        uiSize = uiMax;
+                    uiSize = BSMIN(uiMax, uiSize);
                 }
             }
             if (uiSize < spstream->uiTotalSize) {
@@ -829,8 +812,7 @@ bool BSXAudio2DataSrc::DoStartAsyncOpen(const BSResource::ID& arFileID)
                 if (finder.uiFoundExt == BSXAudio2DataSrc_MusExt_AudID_uiExt || finder.uiFoundExt == BSXAudio2DataSrc_WavExt_AudID_uiExt)
                 {
                     const uint32_t uiCap = finder.uiFoundExt == BSXAudio2DataSrc_MusExt_AudID_uiExt ? uireadSize / 2500 + 0x30080 : 0x30000;
-                    if (uiCap < uireadSize)
-                        uireadSize = uiCap;
+                    uireadSize = BSMIN(uiCap, uireadSize);
                 }
             }
 

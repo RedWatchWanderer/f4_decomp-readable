@@ -4598,11 +4598,6 @@ void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::BSTArray_dtor_BGSProc
 
 // @f4 0x1406b93e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_IProcedureTreeExecState {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 struct Entry {
     BSFixedString key;

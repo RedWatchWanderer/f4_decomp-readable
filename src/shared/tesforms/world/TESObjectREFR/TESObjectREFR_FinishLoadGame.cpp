@@ -57,10 +57,6 @@ class BGSInventoryList
   public:
     void FinishLoadGame(BGSLoadFormBuffer*);
 };
-enum OBJECT_ACTION
-{
-    OpenAction = 4
-};
 class BGSOpenCloseForm
 {
   public:
@@ -258,7 +254,7 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
                 close = !close;
             if (close)
             {
-                TESObjectREFR_ClearAction(self, OpenAction);
+                TESObjectREFR_ClearAction(self, OBJECT_ACTION_OPEN);
                 self->spExtraList.pPtr->SetLastFinishedSequence(BGSOpenCloseForm_CloseStringSC.QString());
                 if (NiControllerManager* pmanager =
                         NiControllerManager::GetNiControllerManager(TESObjectREFR_Get3D(self)))
@@ -272,7 +268,7 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
             }
             else
             {
-                TESObjectREFR_SetAction(self, OpenAction);
+                TESObjectREFR_SetAction(self, OBJECT_ACTION_OPEN);
                 self->spExtraList.pPtr->SetLastFinishedSequence(BGSOpenCloseForm_OpenStringSC.QString());
                 if (NiControllerManager* pmanager =
                         NiControllerManager::GetNiControllerManager(TESObjectREFR_Get3D(self)))

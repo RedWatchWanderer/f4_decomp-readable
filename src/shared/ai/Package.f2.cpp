@@ -9,6 +9,7 @@
 #include "enums/PACK_LOC_TYPE.h"
 #include "enums/PROCESS_TYPE.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14071a940  shared/ai/Package.cpp:6530
 namespace ns_TESPackage_GetLocationRadius {
@@ -73,10 +74,8 @@ uint32_t TESPackage::GetLocationRadius(Actor* apActor)
                 NiPoint3 dimensions = pbound->GetBoundMax();
                 dimensions -= pbound->GetBoundMin();
                 float smallest = dimensions.x;
-                if (smallest >= dimensions.y)
-                    smallest = dimensions.y;
-                if (smallest >= dimensions.z)
-                    smallest = dimensions.z;
+                smallest = BSMIN(smallest, dimensions.y);
+                smallest = BSMIN(smallest, dimensions.z);
                 return (uint32_t)(smallest * 0.5f);
             }
         }

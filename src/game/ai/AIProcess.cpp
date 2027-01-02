@@ -6633,8 +6633,8 @@ struct ContainerVisitor
         if (pObject)
         {
             BGSInventoryItem* item = pItem;
-            uint32_t count = pObject->uiCount;
-            item->pObject = pObject->pObject;
+            uint32_t count = pObject->i_count;
+            item->pObject = pObject->pObj;
             Stack* stack = item->spStackData;
             if (stack)
             {
@@ -7154,39 +7154,8 @@ void ObjectstoAcquire_dtor(ObjectstoAcquire* self)
 }   // namespace ns_ObjectstoAcquire_dtor
 
 // @f4 0x140e338c0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<EquippedItemData>& NiPointer<EquippedItemData>::operator=(EquippedItemData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_EquippedItemData_operator_assign_AIProcess(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140e33960  game/ai/AIProcess.cpp:1888
 #pragma push_macro("LocalMemoryManager")

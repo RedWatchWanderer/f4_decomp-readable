@@ -16,6 +16,7 @@
 #include "types/bhkWorld.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSNavmeshTriangle.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424d8b40  bspathfinding/BSDynamicNavmesh.cpp:2558
 namespace ns_DynamicNavmesh_UpdateNavmeshZBoundsForXYRange {
@@ -356,10 +357,9 @@ float ValidPortalLink::CalculateScore()
                 else
                 {
                     float fLengthScore = 256.0f - fLengthDelta;
-                    if (fLengthScore < 0.0f)
-                        fLengthScore = 0.0f;
+                    fLengthScore = BSMAX(0.0f, fLengthScore);
                     float fDistanceScore = 64.0f - fDistance;
-                    Score = fAlignment * 512.0f + fLengthScore + (fDistanceScore < 0.0f ? 0.0f : fDistanceScore);
+                    Score = fAlignment * 512.0f + fLengthScore + (BSMAX(0.0f, fDistanceScore));
                 }
             }
         }

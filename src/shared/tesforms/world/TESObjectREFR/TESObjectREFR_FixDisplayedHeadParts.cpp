@@ -173,7 +173,6 @@ public:
   __forceinline BGSInventoryItem *end() { return DataA_iSize == 0 ? 0 : DataA_pBuffer + DataA_iSize; }
 };
 
-enum BIPED_OBJECT {};
 static inline unsigned int BipedObjectMask(BIPED_OBJECT aeObject) {
   unsigned int uiMask = 0;
   if (static_cast<unsigned int>(aeObject) <= 31)
@@ -202,9 +201,6 @@ public:
 };
 } // namespace HeadPart
 
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM { kHead = 1 };
-}
 class BGSBodyPart {
 public:
   static void HideShowMeatcap(NiAVObject *apObj, unsigned int aiShowIndex, unsigned int aiShowSubindex,
@@ -433,7 +429,7 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
   if (pmeatcapPart) {
     NiAVObject *pobj = BSUtilities::GetObjectByName(p3D, pmeatcapPart->cFormEditorID, true, true);
     BGSBodyPartData *pbpd = pNPC->pFormRace->GetBodyPartData();
-    BGSBodyPart *pHeadPart = pbpd ? pbpd->GetBodyPart(BGSBodyPartDefs::kHead) : 0;
+    BGSBodyPart *pHeadPart = pbpd ? pbpd->GetBodyPart(BGSBodyPartDefs::LIMB_HEAD_1) : 0;
     if (pobj && pHeadPart)
       BGSBodyPart::HideShowMeatcap(pobj, pHeadPart->Data_cGeometrySegmentIndex, 0, true, false);
   }

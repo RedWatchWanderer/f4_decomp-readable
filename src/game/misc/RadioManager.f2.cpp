@@ -327,15 +327,6 @@ public:
     BGSSoundDescriptor* pImpl;  // 28
 };
 
-// src: PDB 1.10.155 (class TESFullName: the form component base, the size, 0x10; the name string is one gap)
-class TESFullName : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x8];
-};
-
-
-
 // src: PC_PDB_2019 0x141ac8360 (SetOutputModel), 0x141ac8310 (SetSoundCategory),
 // 0x141ac8150 (IsPlaying), 0x141ac81a0 (IsPaused), 0x141ac8450 (SetVolume),
 // 0x141ac89f0 (FadeInPlay), 0x141ac8a60 (FadeOutAndRelease); src: PDB 1.10.155 (members; IsValid under its placeholder)

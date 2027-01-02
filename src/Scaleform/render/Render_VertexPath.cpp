@@ -116,9 +116,7 @@ namespace Scaleform {
 typedef unsigned char       UInt8;
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:

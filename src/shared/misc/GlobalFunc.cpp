@@ -41,6 +41,7 @@
 #include "TESForm.h"
 #include <memory>
 #include <string>
+#include "types/NiAVObjectPalette.h"
 
 // @f4 0x1401ce9f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1985,9 +1986,7 @@ int ResetParticleSystems(Self* apGeom)
 
 // @f4 0x1401d0700  shared/misc/GlobalFunc.cpp:1496
 namespace ns_GlobalFunc_lambda_fd467079_operator_call {
-struct Value {
-    uint64_t data[24];
-};
+struct Value;
 
 struct Reader {
     uint64_t data[24];
@@ -3029,39 +3028,8 @@ void Json_Reader_dtor(Reader* self)
 }   // namespace ns_Json_Reader_dtor
 
 // @f4 0x1401d1720  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiAVObjectPalette {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiAVObjectPalette>& NiPointer<NiAVObjectPalette>::operator=(NiAVObjectPalette*);
 
-struct RefCell42a {
-    NiAVObjectPalette* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, NiAVObjectPalette* apObject)
-{
-    NiAVObjectPalette* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1401d17b0  shared/misc/GlobalFunc.cpp:1371
 namespace ns_CullChildMarkersFunctor_operator_call_GlobalFunc {
@@ -3678,36 +3646,18 @@ extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t bAlpha)
 }
 
 // @f4 0x1401d1d60  bsshader/shaders/BSEffectShaderData.h:79
-struct NiTexture
-{
-    virtual void unk00();
-    virtual void DeleteThis() = 0;
-
-    long m_uiRefCount;
-    uint32_t unk0c;
-};
+struct NiTexture : public NiRefObject {};
 
 struct RefHolder1d1d60
 {
     uint64_t unk00;
     uint64_t pNodeFilterFunction;
-    NiTexture* spBaseTexture;
+    NiPointer<NiTexture> spBaseTexture;
 };
 
 void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, NiTexture* apTex)
 {
-    NiTexture* previous = holder->spBaseTexture;
-
-    if (previous != apTex)
-    {
-        if (apTex != nullptr)
-            _InterlockedIncrement(&apTex->m_uiRefCount);
-
-        holder->spBaseTexture = apTex;
-
-        if (previous != nullptr && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->DeleteThis();
-    }
+    holder->spBaseTexture = apTex;
 }
 
 // @f4 0x1401d1d90  gamebryo/corelibs/nimain/niflags.h:43

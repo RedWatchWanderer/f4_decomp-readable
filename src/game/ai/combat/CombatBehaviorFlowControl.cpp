@@ -607,11 +607,7 @@ bool IndexChildSelector_Validate(CombatBehaviorTreeNode* apNode)
 namespace ns_RandomChoiceChildSelector_SelectChild {
 extern "C" float BSRandom_Float0To1();
 
-// src: reasoned name
-struct CombatBehaviorTreeNode
-{
-    void** m_pVtable;  // 0x00
-};
+class CombatBehaviorTreeNode;
 
 // src: reasoned name
 typedef float (*VFunc)(void* self);

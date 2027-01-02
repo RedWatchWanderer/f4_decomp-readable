@@ -30,6 +30,7 @@
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 #include "enums/BSContainer.h"
 #include "types/CombatNavmeshSearch.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141092190  game/ai/combat/CombatTargetMap.cpp:94
 namespace ns_CombatTargetLocation_CheckPoint {
@@ -1175,7 +1176,7 @@ void CombatPathingGoalPolicyFindTargetLocation::Setup(
         search = spTargetLocationSearch;
         float fradius =
             search->fDistance - prequest->ActorAttributes_fRadius + fCombatTargetLocationAvoidNodeRadiusOffset_uValue_str;
-        fradius = fradius > 10.0f ? fradius : 10.0f;
+        fradius = BSMAX(fradius, 10.0f);
         BSPathingAvoidNode node;
         node.Point1 = search->TargetLocation;
         node.fRadius = fradius;
@@ -1800,10 +1801,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_Comb
         cost = policy->defaultCost;
     else
         cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, parentNode, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
-        cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (!(cost >= 0.0f))
-        cost = 0.0f;
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float base = apParentNode->fCost;
     unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);
@@ -1896,10 +1894,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_Comb
     float dz = parentNode->z - arNode->z;
     Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard* policy = &self->policy;
     float cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, parentNode, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
-        cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (!(cost >= 0.0f))
-        cost = 0.0f;
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float base = apParentNode->fCost;
     unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);
@@ -2432,6 +2427,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
 
 // @f4 0x14109ee10  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2771,6 +2767,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x14109f400  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;

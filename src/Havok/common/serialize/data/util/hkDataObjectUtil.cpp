@@ -807,13 +807,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -836,13 +829,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1764,13 +1750,7 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
+class hkMemoryAllocator;
 
 namespace hkMath
 {
@@ -1895,13 +1875,7 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
+class hkMemoryAllocator;
 
 namespace hkMath
 {
@@ -2306,11 +2280,7 @@ class hkMapBase
 public:
     typedef Dummy* Iterator;
 
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     hkBool32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
 
@@ -2523,13 +2493,7 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
+class hkMemoryAllocator;
 
 namespace hkMath
 {
@@ -2662,11 +2626,7 @@ template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
 {
 public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     VAL getWithDefault(KEY key, VAL def) const;
 
@@ -2777,13 +2737,7 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
+class hkMemoryAllocator;
 
 namespace hkMath
 {
@@ -3261,11 +3215,7 @@ public:
     hkResult remove(KEY key);
 
 protected:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     Pair* m_elem;
     int m_numElems;
@@ -3496,10 +3446,7 @@ namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectU
 // Reserves map space by doubling a starting capacity of eight until it covers twice
 // the requested element count, then resizes the table through the helper.
 
-struct hkMemoryAllocator
-{
-    char unused[8];
-};
+class hkMemoryAllocator;
 
 struct Map
 {
@@ -3529,13 +3476,7 @@ namespace ns_hkMapBase_reserve_hkDataObject_Handle_hkMapOperations_hkDataObjectU
 // hkMapBase: open-addressing hash map; reserve grows the table so that it can hold the
 // requested number of elements without rehashing.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void  blockFree(void* p) = 0;
-};
+class hkMemoryAllocator;
 
 struct hkResult
 {
@@ -3561,11 +3502,7 @@ template <typename KEY, typename VALUE, typename OPS>
 class hkMapBase
 {
 public:
-    struct Pair
-    {
-        KEY   m_key;
-        VALUE m_value;
-    };
+    struct Pair;
 
     void reserve(hkMemoryAllocator& alloc, int numElements);
 
@@ -4021,11 +3958,6 @@ class hkTypeInfoRegistry;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*imp_TlsGetValue)(uint32_t index);
 
-struct hkMemoryAllocator {
-    virtual void* LocalUnk00();
-    virtual void* blockAlloc(uint32_t size);
-};
-
 struct ThreadData {
     uint8_t unk00[0x58];
     hkMemoryAllocator* allocator;
@@ -4163,11 +4095,7 @@ class hkMapBase
 public:
     typedef Dummy* Iterator;
 
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     hkBool32 tryInsert(hkMemoryAllocator& alloc, KEY key, VAL val, hkResult& res);
 
@@ -4229,11 +4157,7 @@ public:
         DONT_DEALLOCATE_FLAG = 0x80000000
     };
 
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     hkBool32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
 

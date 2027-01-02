@@ -123,14 +123,6 @@ public:
     virtual ~TESFullName();
     BGSLocalizedString fullName;   // +08
 };
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
 // A form with keywords.  src: PC_PDB_2019 (class name)
@@ -3699,34 +3691,9 @@ unsigned __int64 field50;
 unsigned __int64 PreviewTransform_pTransform;
 unsigned __int64 SoundTagComponent;
 void TESBoundAnimObject_ctor();TESBoundAnimObject(){TESBoundAnimObject_ctor();}};
-struct __declspec(novtable) BGSModelMaterialSwap:BaseFormComponent {virtual ~BGSModelMaterialSwap();
-unsigned __int64 cModel_pData;
-unsigned __int64 pTexturesA;
-unsigned __int64 pMaterialsA;
-unsigned __int64 pAddonsA;
-unsigned __int64 field28;
-unsigned __int64 pSwapForm;
-unsigned __int64 field38;
-void BGSModelMaterialSwap_ctor();BGSModelMaterialSwap(){BGSModelMaterialSwap_ctor();}};
-struct __declspec(novtable) TESIcon:BaseFormComponent {virtual ~TESIcon();
-unsigned __int64 TextureName_pData;
-void TESIcon_ctor();TESIcon(){TESIcon_ctor();}};
-struct __declspec(novtable) BGSMessageIcon:BaseFormComponent {virtual ~BGSMessageIcon();
-unsigned __int64 field8;
-unsigned __int64 Icon_TextureName_pData;
-void BGSMessageIcon_ctor();BGSMessageIcon(){BGSMessageIcon_ctor();}};
-struct __declspec(novtable) TESWeightForm:BaseFormComponent {virtual ~TESWeightForm();
-unsigned __int64 field8;
-void TESWeightForm_ctor();TESWeightForm(){TESWeightForm_ctor();}};
-struct __declspec(novtable) TESValueForm:BaseFormComponent {virtual ~TESValueForm();
-unsigned __int64 field8;
-void TESValueForm_ctor();TESValueForm(){TESValueForm_ctor();}};
 struct __declspec(novtable) BGSDestructibleObjectForm:BaseFormComponent {virtual ~BGSDestructibleObjectForm();
 unsigned __int64 pData;
 void BGSDestructibleObjectForm_ctor();BGSDestructibleObjectForm(){BGSDestructibleObjectForm_ctor();}};
-struct __declspec(novtable) BGSEquipType:BaseFormComponent {virtual ~BGSEquipType();
-unsigned __int64 pEquipSlot;
-void BGSEquipType_ctor();BGSEquipType(){BGSEquipType_ctor();}};
 struct BGSPropertySheet:BaseFormComponent {virtual ~BGSPropertySheet();void* field8;BGSPropertySheet():field8(0){}};
 struct __declspec(novtable) IKeywordFormBase {virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const;virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>&,const TBO_InstanceData*)const;};
 // BGSKeywordForm is a vptr-prefix view, not a complete class-size declaration.

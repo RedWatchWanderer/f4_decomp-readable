@@ -27,6 +27,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -1710,7 +1711,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1718,10 +1718,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent >::P
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ProcessEvent

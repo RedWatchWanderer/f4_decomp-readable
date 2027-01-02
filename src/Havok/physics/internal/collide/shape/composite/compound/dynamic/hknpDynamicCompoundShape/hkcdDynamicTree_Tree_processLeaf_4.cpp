@@ -278,10 +278,6 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
     };
 
-    struct Slot {
-        hkUint32 m_index;
-    };
-
     template <typename VISITOR>
     void processLeaf(VISITOR& visitor, const NodeContext& leaf) const;
 };

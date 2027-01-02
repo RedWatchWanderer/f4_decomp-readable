@@ -478,18 +478,7 @@ class TESBoundObject;
 // src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
 class BGSInventoryItem {
 public:
-    class Stack {
-    public:
-        enum {
-            kFlag_EquippedMask = 7
-        };
-
-        uint8_t unk00[0x10];
-        Stack* spNextStack;
-        ExtraDataList* spExtra;
-        unsigned int uiCount;
-        uint8_t cFlags;
-    };
+    class Stack;
 
     unsigned int SumStackCounts() const;
 
@@ -1679,8 +1668,11 @@ class BSFixedString;
 template std::_Func_class<void,BSFixedString &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1405159b0  VC/functional:637
+namespace ns_std_function_void_cdecl_BSFixedString_dtor {
 class BSFixedString;
-template std::function<void(BSFixedString &)>::~function(void);
+}   // namespace ns_std_function_void_cdecl_BSFixedString_dtor
+template std::function<void(ns_std_function_void_cdecl_BSFixedString_dtor::BSFixedString&)>::~function();
+
 
 // @f4 0x140515a00
 namespace ns_BSScrapNavmeshInfoPath_dtor {

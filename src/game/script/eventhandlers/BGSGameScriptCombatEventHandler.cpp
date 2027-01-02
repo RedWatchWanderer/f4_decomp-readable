@@ -62,6 +62,7 @@
 #include "layout/BSTSmartPointer_HitRegistrationList.h"
 #include "layout/BSTSmartPointer_Object.h"
 #include <functional>
+#include "BSTSmartPointer.h"
 
 class BGSProjectile;
 
@@ -2227,8 +2228,8 @@ bool GameScript_HitFilterSet_CheckFilterAndRemove(NativeThunk* thunk, void* apCa
 namespace ns_GameScript_HitFilterSet_Save {
 namespace BSScript
 {
-    struct IVMSaveLoadInterface { virtual void Slot00(); };
-    struct IHandleReaderWriter { virtual void Slot00(); };
+    class IVMSaveLoadInterface;
+    struct IHandleReaderWriter;
 }
 
 struct StreamBuffer
@@ -2480,10 +2481,7 @@ struct SourcePointer
     }
 };
 
-struct Manager
-{
-    uint8_t unk00;
-};
+struct Manager;
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_GameVM;
 
@@ -5353,9 +5351,6 @@ struct Args {
     uint32_t* aeBashHitFilter;
     uint32_t* aeBlockHitFilter;
     uint8_t* abMatchFilter;
-};
-
-struct Target {
 };
 
 extern "C" void GameScript_AddToMapAndCall_HitFilterSet(void* target, void* fn, void** args);
@@ -13583,11 +13578,7 @@ public:
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 typedef BSTSmartPointer<HitFilterSet, BSTSmartPointerIntrusiveRefCount> HitFilterSetPtr;
 
-// src: PC_PDB_2019 (GameScript::SortBySaveIDFunctor; SaveMap does not use it)
-struct SortBySaveIDFunctor
-{
-    const BSScript::IVMSaveLoadInterface* saveLoad;
-};
+class SortBySaveIDFunctor;
 
 // The key-save lambda: writes the key object's save ID.  src: PC_PDB_2019 (<lambda_d3ac920323600563096ad98bae52a445>)
 struct lambda_d3ac920323600563096ad98bae52a445
@@ -13848,11 +13839,7 @@ public:
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 typedef BSTSmartPointer<MagicEffectApplyFilterSet, BSTSmartPointerIntrusiveRefCount> MagicEffectApplyFilterSetPtr;
 
-// src: PC_PDB_2019 (GameScript::SortBySaveIDFunctor; SaveMap does not use it)
-struct SortBySaveIDFunctor
-{
-    const BSScript::IVMSaveLoadInterface* saveLoad;
-};
+class SortBySaveIDFunctor;
 
 // The key-save lambda: writes the key object's save ID.  src: PC_PDB_2019 (<lambda_a93e9d24ccf3292806f50092f1fb0717>)
 struct lambda_a93e9d24ccf3292806f50092f1fb0717

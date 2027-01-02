@@ -330,11 +330,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
-
 // src: PDB 1.10.155 (the SaveGame overload for a buffer and an owner's handle; the size, 0x10)
 class BGSObjectInstance
 {
@@ -1508,14 +1503,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -1727,7 +1714,6 @@ namespace ns_CombatBehaviorFindObject_FindWeapons {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1867,10 +1853,6 @@ class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-class IPostAnimationChannelUpdateFunctor {
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
@@ -2390,14 +2372,6 @@ public:
     BSTArray<CombatBehaviorThread*> CurrentThreadStack;
     CombatBehaviorThread* pDefaultThread;
     CombatController* pCombatController;
-};
-
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -3532,12 +3506,6 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    CombatBehaviorStack stack;
-};
-
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
 // src: reasoned (the data size at +0x18)
 template <class Blackboard>
@@ -4557,7 +4525,6 @@ public:
 };
 
 class CombatObject : public NiRefObject {};
-class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

@@ -538,14 +538,6 @@ public:
     BSTHashMap<unsigned int, BSTTuple<unsigned char, bool> > NodeMap;   // +0x028
 };
 
-class CombatPathDestination
-{
-};
-
-class CombatPathDestinationLocation
-{
-};
-
 // src: PC_PDB_2019 CombatPathDestinationRef  (game/ai/combat/combatpath.h)
 class CombatPathDestinationRef
 {

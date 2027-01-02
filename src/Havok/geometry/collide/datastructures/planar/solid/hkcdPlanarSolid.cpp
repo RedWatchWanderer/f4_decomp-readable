@@ -1553,13 +1553,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2614,7 +2607,7 @@ namespace ns_hkcdPlanarSolid_NodeStorage_compact {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 class hkArrayUtil { public: static void _reduce(hkMemoryAllocator& a, void* arr, int elemSize, char* defaultVal, int n); };
-struct Node { char b[0x1c]; };
+struct Node;
 struct hkcdPlanarSolid {
   struct NodeStorage {
     virtual void v0();

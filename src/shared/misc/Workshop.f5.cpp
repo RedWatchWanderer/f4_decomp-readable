@@ -356,13 +356,8 @@ __forceinline void RemoveLinkedChild(TESObjectREFR &arRefr) {
 }
 
 namespace Workshop {
-struct ContextData {
-  char pad[0x10];
-};
-class ExtraData {
-public:
-  char pad[0x10];
-};
+struct ContextData;
+class ExtraData;
 void FinishDestroyItem(const ContextData &arContext, RefrPointer &arspRefr, bool aRemovingAttachedWire);
 } // namespace Workshop
 extern void Workshop_ExtraData_RemoveItem(Workshop::ExtraData *self, TESObjectREFR &arRefr);

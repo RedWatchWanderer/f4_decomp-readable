@@ -6781,8 +6781,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 namespace ns_bnet_VerifyLinkRequest_scalar_deleting_dtor {
 void FreeDefaultAlignedAllocation(void* a_ptr);
 
-namespace bnet_std { struct void_t {}; }
-
 namespace bnet
 {
 	class HttpResponseInfo;

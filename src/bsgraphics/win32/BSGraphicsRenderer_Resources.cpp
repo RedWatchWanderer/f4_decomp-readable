@@ -16,6 +16,7 @@
 #include "layout/BSGraphics_RendererData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "shared/NiBinaryStream.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141d35ac0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:85
 namespace ns_BSGraphics_Renderer_SetTextureLoadLevel {
@@ -34,23 +35,7 @@ namespace ns_BSGraphics_Renderer_ReadStreamingTextureData {
 
 namespace BSTextureStreamer
 {
-    struct Stream
-    {
-        void* pStreamDetail;                       // 0x00
-        const void* pChunkA;                       // 0x08
-        const unsigned int* puiUncompressedSizesA; // 0x10
-        void* pPreload;                            // 0x18
-        void* pRead;                               // 0x20
-        void* pEventFlag;                          // 0x28
-        void* pShadowBuffer;                       // 0x30
-        unsigned int uiShadowBufferSize;           // 0x38
-        unsigned int uiShadowAvail;                // 0x3c
-        unsigned int uiChunkCount;                 // 0x40
-        unsigned int uiCurrentChunk;               // 0x44
-        unsigned int uiCurrentMip;                 // 0x48
-        unsigned int uiFirstAvailChunk;            // 0x4c
-        unsigned int uiLastAvailChunk;             // 0x50
-    };
+    struct Stream;
 
     void GetAvailableMipsFromStream(const Stream& arStream, unsigned int& aruiFirstMip, unsigned int& aruiLastMip);
     void GetChunkUncompressedSizesFromStream(const Stream& arStream, const unsigned int*& arpSizes, unsigned int& aruiChunkCount);
@@ -793,9 +778,6 @@ bool BSGraphics_Renderer_TextureUpgrade(void* a_context, FlaggedObject* apTextur
 // @f4 0x141d36410  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1233
 namespace ns_BSGraphics_Renderer_StreamingTextureUpgrade {
 namespace BSResource {
-struct ID {
-  unsigned file, ext, dir;
-};
 } // namespace BSResource
 namespace BSTextureStreamer {
 struct ChunkDesc {
@@ -1059,9 +1041,9 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
         unsigned int rowSize, numRows;
         if (compressed) {
             unsigned int w = 0;
-            if (uiw) { w = (uiw + 3) >> 2; if (w < minimum) w = minimum; }
+            if (uiw) { w = (uiw + 3) >> 2; w = BSMAX(minimum, w); }
             unsigned int h = 0;
-            if (uih) { h = (uih + 3) >> 2; if (h < minimum) h = minimum; }
+            if (uih) { h = (uih + 3) >> 2; h = BSMAX(minimum, h); }
             rowSize = w * blockSize;
             numRows = h;
         } else {
@@ -1660,11 +1642,6 @@ void BSGraphics::UnregisterD3DTexture(ID3D11Texture2D* apTexture)
 
 // @f4 0x141d37190  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:753
 namespace ns_BSGraphics_LoadTextureData {
-struct IUnknown {
-  virtual long QueryInterface(const void *iid, void **object) = 0;
-  virtual unsigned long AddRef() = 0;
-  virtual unsigned long Release() = 0;
-};
 struct ID3D11Texture2D : IUnknown {};
 struct ID3D11ShaderResourceView : IUnknown {};
 enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN };
@@ -1737,7 +1714,7 @@ struct Renderer {
   void Unlock();
 };
 } // namespace BSGraphics
-struct BSD3DResourceCreator {};
+class BSD3DResourceCreator;
 struct RendererData {
   void *pShadowState;
   BSD3DResourceCreator *D3DResourceCreator;

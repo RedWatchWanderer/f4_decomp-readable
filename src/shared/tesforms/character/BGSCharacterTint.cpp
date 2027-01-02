@@ -805,10 +805,7 @@ namespace BGSCharacterTint {
     namespace Template {
         class Group;
 
-        class Groups {
-        public:
-            BSTArray<Group*, BSTArrayHeapAllocator> GroupsA;
-        };
+        class Groups;
     }
 
     struct SaveEntryFunctor {

@@ -2133,8 +2133,7 @@ public:
     NiPoint3 location;
 };
 
-class TESWorldSpace : public TESForm {
-};
+class TESWorldSpace;
 
 class TESObjectCELL : public TESForm {
 public:

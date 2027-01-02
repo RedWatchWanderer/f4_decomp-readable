@@ -33,6 +33,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140f62670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call {
@@ -1349,29 +1350,6 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 
 // @f4 0x140f63e00  game/ai/animation/ActorAnimationChannels.cpp:732
 namespace ns_PlayerControllerYSmoothedChannel_Actor_float_GetCurrentMovementDelta {
-// src: PC_PDB_2019 (IAnimationGraphManagerHolder: the bool graph variable getter is slot 17)
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual void unresolved_vfunc_1();
-    virtual void unresolved_vfunc_2();
-    virtual void unresolved_vfunc_3();
-    virtual void unresolved_vfunc_4();
-    virtual void unresolved_vfunc_5();
-    virtual void unresolved_vfunc_6();
-    virtual void unresolved_vfunc_7();
-    virtual void unresolved_vfunc_8();
-    virtual void unresolved_vfunc_9();
-    virtual void unresolved_vfunc_10();
-    virtual void unresolved_vfunc_11();
-    virtual void unresolved_vfunc_12();
-    virtual void unresolved_vfunc_13();
-    virtual void unresolved_vfunc_14();
-    virtual void unresolved_vfunc_15();
-    virtual void unresolved_vfunc_16();
-    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool& arOut) const;   // slot 17 (+0x88)
-};
 
 // src: PC_PDB_2019 (TESObjectREFR: the bases before its IAnimationGraphManagerHolder, 0x48 bytes)
 class TESObjectREFRHead
@@ -1440,10 +1418,7 @@ V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arAct
         if (NiAbs(fcontrollerYSpeed) > 1.0f)
         {
             freturnVal = fcontrollerYSpeed + this->kValue;
-            if (freturnVal > 180.0f)
-                freturnVal = 180.0f;
-            else if (!(freturnVal >= -180.0f))
-                freturnVal = -180.0f;
+            BSClamp(freturnVal, -180.0f, 180.0f);
         }
     }
     return freturnVal;

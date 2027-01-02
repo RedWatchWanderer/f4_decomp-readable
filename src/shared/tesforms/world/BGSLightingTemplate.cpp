@@ -966,10 +966,6 @@ ConcreteFormFactory<BGSLightingTemplate, 112>::ConcreteFormFactory(const char* n
 
 // @f4 0x140379610  shared/tesforms/world/TESObjectCELL.h:288
 namespace ns_INTERIOR_DATA_ctor {
-struct BGSDirectionalAmbientLightingColors
-{
-	char data[0x20];
-};
 
 #pragma pack(push, 1)
 struct INTERIOR_DATA

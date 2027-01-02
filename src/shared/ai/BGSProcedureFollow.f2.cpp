@@ -13,6 +13,7 @@
 #include "types/BGSProcessContext.h"
 #include "IMovementState.h"
 #include "shared/IAIWorldLocation.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1406de620  shared/ai/BGSProcedureFollow.cpp:1650
 namespace ns_BGSProcedureFollowExecState_ProcessLow {
@@ -512,7 +513,7 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
         const MotionMethods* const& methods = *reinterpret_cast<const MotionMethods* const*>(&motion);
         float speedC = methods->DoGetMovementSpeed(&motion);
         float required = aMinDistance / aTimeDelta;
-        speedC = speedC > required ? speedC : required;
+        speedC = BSMAX(speedC, required);
         if (speedC >= 5.0f)
         {
             __declspec(align(16)) NiPoint3A rotationalSpeed(NiPoint3::ZERO);

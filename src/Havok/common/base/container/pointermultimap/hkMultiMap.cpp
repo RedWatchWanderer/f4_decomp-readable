@@ -807,13 +807,7 @@ class Dummy;
 
 
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
+class hkMemoryAllocator;
 
 namespace hkMath
 {
@@ -1419,11 +1413,7 @@ template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
 {
 public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     typedef class Dummy* Iterator;
 
@@ -1805,11 +1795,7 @@ template <typename KEY, typename VALUE, typename OPS, typename ALLOC>
 class hkMultiMap
 {
 public:
-    struct Pair
-    {
-        KEY m_key;
-        VALUE m_value;
-    };
+    struct Pair;
 
     void reserve(int numElements);
 

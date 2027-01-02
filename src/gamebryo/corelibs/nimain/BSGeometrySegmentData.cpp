@@ -28,6 +28,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b9a610  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1155
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
@@ -51,7 +52,7 @@ void BSGeometrySegmentFlagData_EnableAll(__int64 self)
     __int64 v_lh0;
     v1004 = self + (__int64)48;
     __int64 v1020;
-    if (*(__int64*)((char*)(v1004)) == *(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC) {
+    if ((__int64)((BSFixedString*)v1004)->pData == *(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC) {
         BSFixedString_operator_assign(v1004, (__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC);
         Help_1(v1019, self, v1020, v_lh0);
         BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226(v1019, v1020);
@@ -2544,11 +2545,7 @@ struct BSGeometrySegmentData
         unsigned char ucDisabledCount;   // 0x10
     };
 
-    struct DrawData
-    {
-        unsigned int uiStartIndex;    // 0x00
-        unsigned int uiNumPrimitives; // 0x04
-    };
+    struct DrawData;
 
     char niObjectBase[0x10];                          // 0x00 NiObject
     BSGeometrySegmentSharedData* spSharedData;        // 0x10
@@ -2734,7 +2731,7 @@ void BSGeometrySegmentData::AddRangeToDrawData(uint32_t auiStartIndex, uint32_t 
                 if (uinewStartPrimitive >= drawStart && uinewEndPrimitive <= drawEnd) {
                     return;
                 }
-                const uint32_t firstIndex = draw.uiStartIndex < auiStartIndex ? draw.uiStartIndex : auiStartIndex;
+                const uint32_t firstIndex = BSMIN(draw.uiStartIndex, auiStartIndex);
                 const uint32_t last = uinewEndPrimitive > drawEnd ? uinewEndPrimitive : drawEnd;
                 draw.uiStartIndex = firstIndex;
                 draw.uiNumPrimitives = last - firstIndex / 3;
@@ -3144,13 +3141,6 @@ struct Segment
     uint32_t uiChildCount;
     uint8_t ucDisabledCount;
 };
-struct BSGeometrySegmentSharedData
-{
-    void* allocator;
-    void* SSFFileName;
-    uint64_t countAndCapacity;
-    uint32_t* pSegmentStarts;
-};
 struct BSGeometrySegmentData
 {
     void* allocator;
@@ -3209,12 +3199,6 @@ struct BSGeometrySegmentData_Segment
     uint32_t uiChildCount;
     uint8_t ucDisabledCount;
     uint8_t reserved1[3];
-};
-
-struct BSGeometrySegmentSharedData
-{
-    uint8_t reserved[0x18];
-    uint32_t* pSegmentStarts; // first record of each group
 };
 
 struct BSGeometrySegmentData
@@ -3975,11 +3959,6 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ca1f0a0e {
 struct Segment {
   unsigned uiFirstIndex, uiTriangles, uiParent, uiChildren;
   unsigned char ucDisabledCount;
-};
-
-struct BSGeometrySegmentSharedData {
-  void *pMetadata[3];
-  unsigned *pSegmentStarts;
 };
 
 struct BSGeometrySegmentData {

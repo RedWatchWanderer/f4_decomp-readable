@@ -49,12 +49,6 @@ public:
     class Codec3Axis4;
     class Codec3Axis6;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-    };
-
     class DynamicStorage6
     {
     public:

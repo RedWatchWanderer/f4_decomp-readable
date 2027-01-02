@@ -118,7 +118,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -132,9 +132,6 @@ protected:
     int    RefCount;
 public:
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -249,9 +246,7 @@ namespace Scaleform { namespace GFx {
 class ResourceId
 {
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -272,9 +267,7 @@ namespace GFx {
 }
 }
 namespace Scaleform { namespace Render {
-struct ShapePosInfo
-{
-};
+struct ShapePosInfo;
 enum ShapePathType
 {
     Shape_NewPath  = 1,
@@ -289,9 +282,7 @@ enum PathEdgeType
     Edge_EndPath = 0,
     Edge_MaxCoord = 6
 };
-struct FillStyleType
-{
-};
+struct FillStyleType;
 struct StrokeStyleType
 {
 };

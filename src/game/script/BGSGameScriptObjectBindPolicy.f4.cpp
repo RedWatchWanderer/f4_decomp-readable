@@ -1577,10 +1577,7 @@ public:
     volatile long iRefCount;
     BSFixedString sClassName;
 };
-struct IHandleReaderWriter
-{
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 }
 
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
@@ -2198,15 +2195,7 @@ namespace BSScript
 
 namespace BSScript
 {
-    // src: PDB 1.10.155 (struct, the virtual functions with their parameters)
-    struct IHandleReaderWriter
-    {
-        virtual ~IHandleReaderWriter();
-        virtual unsigned short GetHandleVersion() const = 0;
-        virtual bool WriteHandle(BSStorage& akStorage, unsigned __int64 auiHandle) const = 0;
-        virtual bool ReadHandle(const BSStorage& akStorage, unsigned __int64& auiHandle) const = 0;
-        virtual bool ReadHandleNoRemap(const BSStorage& akStorage, unsigned __int64& auiHandle) const = 0;
-    };
+    struct IHandleReaderWriter;
 }
 
 namespace GameScript

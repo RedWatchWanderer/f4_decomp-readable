@@ -41,6 +41,7 @@
 #include "types/NiStream.h"
 #include "NiRefObject.h"
 #include "BSTScatterTable.h"
+#include "NiPointer.h"
 
 // @f4 0x141b94990  gamebryo/corelibs/nimain/NiObject.cpp:150
 namespace ns_NiObject_CreateClone {
@@ -911,31 +912,14 @@ ConstructedObject* DeepCopyStream_ctor(ConstructedObject* object)
 }   // namespace ns_DeepCopyStream_ctor
 
 // @f4 0x141b954b0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiObject>& NiPointer<NiObject>::operator=(const NiPointer<NiObject>&);
+
 
 // @f4 0x141b95520
 namespace ns_NiPointer_NiObject_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {

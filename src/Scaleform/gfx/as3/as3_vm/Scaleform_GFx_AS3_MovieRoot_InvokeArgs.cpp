@@ -933,10 +933,7 @@ public:
 };
 namespace Instances
 {
-// src: PDB 1.10.155 (class)
-class Function : public Object
-{
-};
+class Function;
 namespace fl
 {
 // src: PDB 1.10.155 (class)
@@ -1304,9 +1301,6 @@ public:
     unsigned char unknown040[0x20];
     Ptr<GFx::DisplayObject> pDispObj;
     unsigned char unknown068[8];
-};
-class DisplayObjectContainer : public DisplayObject
-{
 };
 }
 }

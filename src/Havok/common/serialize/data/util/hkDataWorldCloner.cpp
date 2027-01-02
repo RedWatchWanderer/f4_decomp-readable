@@ -1148,11 +1148,7 @@ class hkMapBase
 public:
     typedef Dummy* Iterator;
 
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL def);
 
@@ -1363,7 +1359,7 @@ template <typename K, typename V, typename Ops>
 class hkMapBase
 {
 public:
-    struct Pair { K key; V value; };
+    struct Pair;
     Dummy* findKey(hkDataObject_Handle key) const;
     hkBool hasKey(hkDataObject_Handle key) const;
 
@@ -1443,13 +1439,7 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
+class hkMemoryAllocator;
 
 namespace hkMath
 {
@@ -1630,11 +1620,7 @@ public:
         DONT_DEALLOCATE_FLAG = 0x80000000
     };
 
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     hkBool32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
 

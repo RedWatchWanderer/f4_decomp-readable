@@ -1331,8 +1331,7 @@ namespace BSScript {
         void Cleanup();
     };
 
-    class IVirtualMachine : public BSIntrusiveRefCounted {
-    };
+    class IVirtualMachine;
 }
 
 class TESFileArray;

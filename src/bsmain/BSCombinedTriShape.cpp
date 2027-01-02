@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiRefObject.h"
@@ -35,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSStaticArray_unsigned_int.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 // @f4 0x141cff910  bsmain/BSCombinedTriShape.cpp:57
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
@@ -643,12 +646,6 @@ struct NiBound
 extern "C" void NiBound_Update_BSGeometry(NiBound& self, const NiBound& local, const NiTransform& transform);
 extern "C" void NiBound_Merge(NiBound& self, const NiBound* other);
 
-struct NiAVObject
-{
-    uint8_t pad[0x70];
-    NiTransform m_kWorld;
-};
-
 struct WorldData
 {
     uint8_t pad[0xc0];
@@ -1225,9 +1222,7 @@ BSCombinedTriShape::TextureFileNameArray::~TextureFileNameArray()
 
 // @f4 0x141d01960  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape {
-struct BSCombinedTriShape_TextureFileNameArray {
-    uint32_t uiRefCount;
-};
+struct BSCombinedTriShape_TextureFileNameArray : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray {
     BSCombinedTriShape_TextureFileNameArray* pPtr;
@@ -1241,9 +1236,7 @@ BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray* BSTSmartPointer_operato
     BSCombinedTriShape_TextureFileNameArray* incoming = aRhs->pPtr;
     BSCombinedTriShape_TextureFileNameArray* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSCombinedTriShape_TextureFileNameArray>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSCombinedTriShape_TextureFileNameArray_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);
@@ -1281,58 +1274,24 @@ void** BSTSmartPointer_operator_assign_BSCombinedTriShape_2(void** self, long* r
 }
 
 // @f4 0x141d01a50  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign {
+// Only the counted base of the class matters here.
+namespace BSTextureArray { class StaticTexture : public NiRefObject {}; }
+}   // namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign
+template NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign::BSTextureArray::StaticTexture>&
+    NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign::BSTextureArray::StaticTexture>::operator=(
+        const NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign::BSTextureArray::StaticTexture>&);
+
 
 // @f4 0x141d01a90  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSTextureArray_StaticTexture {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSTextureArray_StaticTexture* NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2(NiPointer_BSTextureArray_StaticTexture* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+namespace BSTextureArray { class StaticTexture : public NiRefObject {}; }
 }   // namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2
+template NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2::BSTextureArray::StaticTexture>&
+    NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2::BSTextureArray::StaticTexture>::operator=(
+        ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2::BSTextureArray::StaticTexture*);
+
 
 // @f4 0x141d01ad0
 namespace vector_record {

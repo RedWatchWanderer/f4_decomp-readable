@@ -4,6 +4,7 @@
 #pragma once
 #include "f4_common.h"
 
+template<class T0> class BSScrapArray;
 class BGSKeyword;
 class TBO_InstanceData;
 // shared/formcomponents/ikeywordformbase.h:20  (size 0x8)
@@ -13,5 +14,5 @@ public:
     // virtual functions in vftable order (the overrides and new slots of this class)
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword *, const TBO_InstanceData *) const;
-    virtual void CollectAllKeywords(void *, const TBO_InstanceData *) const;   // BSScrapArray<BGSKeyword const *> &
+    virtual void CollectAllKeywords(BSScrapArray<BGSKeyword const *> &, const TBO_InstanceData *) const;
 };

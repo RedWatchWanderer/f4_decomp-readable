@@ -198,14 +198,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class, member)
-class HUDModeType
-{
-private:
-    BSFixedString ModeString;
-};
-
-
 // src: PC_PDB_2019 0x140a22a70 (the constructor); src: PDB 1.10.155 (base, size)
 class HUDComponentBase : public BSGFxShaderFXTarget
 {

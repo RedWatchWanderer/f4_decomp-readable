@@ -352,25 +352,10 @@ public:
   hkArray<hkaBone> m_bones;
   hkArray<hkQsTransformf> m_referencePose;
 };
-class hkaSkeletonUtils {
-public:
-  static void getModelSpaceScale(const hkaSkeleton &, const hkQsTransformf *,
-                                 int, hkVector4f &);
-};
 struct hknpActivationBehavior {
   enum Enum { ZERO_VELOCITY_THRESHOLD, ACTIVATE };
 };
-struct hknpWorld {
-  void setBodyTransform(hknpBodyId, const hkTransformf &, hknpActivationBehavior::Enum);
-  void setBodyLinearVelocity(hknpBodyId, const hkVector4f &);
-  void setBodyAngularVelocity(hknpBodyId, const hkVector4f &);
-  char m_header[16];
-  struct BodyManager {
-    hknpWorld *m_world;
-    void *m_motionManager;
-    hkArray<hknpBody> m_bodies;
-  } m_bodyManager;
-};
+class hknpWorld;
 class hknpPhysicsSystemData;
 class hknpRagdoll : public hkReferencedObject {
 public:
@@ -422,11 +407,6 @@ public:
   hkArray<short> m_parentIndices;
   hkArray<hkaBone> m_bones;
   hkArray<hkQsTransformf> m_referencePose;
-};
-class hkaSkeletonUtils {
-public:
-  static void getModelSpaceScale(const hkaSkeleton &, const hkQsTransformf *,
-                                 int, hkVector4f &);
 };
 struct hknpActivationBehavior {
   enum Enum { ZERO_VELOCITY_THRESHOLD, ACTIVATE };

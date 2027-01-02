@@ -348,15 +348,6 @@ struct hkMatrix4f {
     }
 };
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint8 m_unk0D;
-    hkUint16 m_unk0E;
-    hkUint64 m_unk10;
-};
-
 struct hclTriangleBuffer {
     void* m_data;
     hkUint64 m_unk08;
@@ -378,10 +369,7 @@ public:
 
 class hclGatherSomeVerticesOperator : public hclOperator {
 public:
-    struct VertexPair {
-        hkUint16 m_indexInput;
-        hkUint16 m_indexOutput;
-    };
+    struct VertexPair;
 
     VertexPair* m_vertexPairs_m_data;
     hkInt32 m_vertexPairs_m_size;

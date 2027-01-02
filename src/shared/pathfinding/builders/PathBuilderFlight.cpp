@@ -1399,11 +1399,7 @@ struct BSTListNode_PathBuilderFlight_ActionPathData
     BSTListNode_PathBuilderFlight_ActionPathData* pPrev;       // 0x08
 };
 
-// An entry of the list.  src: reasoned name
-struct ActionPathData
-{
-    BSTListNode_PathBuilderFlight_ActionPathData m_kNode;        // 0x00
-};
+struct ActionPathData;
 
 // The list head holder.  src: reasoned name
 struct BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator

@@ -3927,12 +3927,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3951,9 +3946,6 @@ class ConstructorMov
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -4201,14 +4193,6 @@ class Matrix4x4 : public Matrix4x4Data<T>
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-class ViewMatrix3DState : public State
-{
-};
-class ProjectionMatrix3DState : public State
-{
-};
-}}
-namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
 {
 public:
@@ -4255,9 +4239,7 @@ enum TransformFlags
     TF_Cxform_NeedCull_CullCxform = TF_Cxform | TF_NeedCull | TF_CullCxform,
     TF_Matrix_Cxform_NeedCull_CullCxform = TF_Matrix_Cxform | TF_NeedCull | TF_CullCxform
 };
-struct TransformArgs
-{
-};
+struct TransformArgs;
 // Put the vptr before the list links without inheriting the bounds'
 // 16-byte alignment for the vptr itself.
 struct CacheNodeVptr { virtual ~CacheNodeVptr(); };
@@ -4396,12 +4378,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4422,13 +4399,7 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 template<class Base, int StatType>
@@ -4609,9 +4580,6 @@ namespace Scaleform { namespace Render {
 }}
 namespace Scaleform { namespace Render {
 class StateData
-{
-};
-class State : public StateData
 {
 };
 }}

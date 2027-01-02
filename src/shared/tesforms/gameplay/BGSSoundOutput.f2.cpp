@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <stdint.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x1404c0240  shared/tesforms/gameplay/BGSSoundOutput.cpp:313
 namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve {
@@ -239,8 +240,7 @@ void SetupDoubleFade(BGSSoundOutput::DynamicAttenuationCharacteristics::DataType
 {
     float threshold = 2.0f;
     float value = afMax - afMin;
-    if (value <= threshold)
-        value = threshold;
+    value = BSMAX(value, threshold);
     value *= 0.5f;
 
     BGSSoundOutput::DynamicAttenuationCharacteristics::DataType* data = &arNewData;

@@ -23,6 +23,7 @@
 #include "types/TESClimate.h"
 #include "types/Sky.h"
 #include "types/TESWeather.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14064bf20  shared/sky/Sky.cpp:3199
 namespace ns_SkySound_Play {
@@ -638,9 +639,7 @@ struct TESWeather {
     uint8_t weatherFlags;
 };
 
-struct TESRegion {
-    uint64_t unk00;
-};
+class TESRegion;
 
 struct TESRegionListNode {
     TESRegion* region;
@@ -2058,8 +2057,7 @@ void Sky::SetColor(NiColor& aColor, COLOR_BLEND* apColorBlend, float afAddFlash)
         aColor.b = 0.0f;
     aColor.Clamp();
 
-    if (afAddFlash > 1.0f)
-        afAddFlash = 1.0f;
+    afAddFlash = BSMIN(1.0f, afAddFlash);
     if (afAddFlash > 0.0f)
     {
         aColor.r += afAddFlash;
@@ -2069,20 +2067,11 @@ void Sky::SetColor(NiColor& aColor, COLOR_BLEND* apColorBlend, float afAddFlash)
         {
             const float fScale = 1.0f / 255.0f;
             const float fMaxR = pCurrentWeather->kLightningColor.r * fScale;
-            if (aColor.r > fMaxR)
-                aColor.r = fMaxR;
-            else if (aColor.r < 0.0f)
-                aColor.r = 0.0f;
+            BSClamp(aColor.r, 0.0f, fMaxR);
             const float fMaxG = pCurrentWeather->kLightningColor.g * fScale;
-            if (aColor.g > fMaxG)
-                aColor.g = fMaxG;
-            else if (aColor.g < 0.0f)
-                aColor.g = 0.0f;
+            BSClamp(aColor.g, 0.0f, fMaxG);
             const float fMaxB = pCurrentWeather->kLightningColor.b * fScale;
-            if (aColor.b > fMaxB)
-                aColor.b = fMaxB;
-            else if (aColor.b < 0.0f)
-                aColor.b = 0.0f;
+            BSClamp(aColor.b, 0.0f, fMaxB);
             return;
         }
     }
@@ -2436,15 +2425,6 @@ enum ForEachResult {
 };
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
-
 template <class T>
 class NiPointer {
 public:
@@ -2791,7 +2771,7 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
         if (fDistance < fFadeStart) {
             float fFadeLength = fSkyStaticFadeLength.uValue.f;
             float fFade = fDistance - (fFadeStart - fFadeLength);
-            fFade = fFade > 0.0f ? fFade : 0.0f;
+            fFade = BSMAX(fFade, 0.0f);
             falpha *= fFade / fFadeLength;
         }
         if (!GetFlag(22) || (falpha > 0.0f && falpha < 1.0f)) {
@@ -2848,10 +2828,7 @@ float Sky::GetCurrentWeatherDuration() const
     if (pCurrentClimate && pCurrentWeather)
     {
         float fadjustedVolatility = (float)pCurrentClimate->ucData_4 * pCurrentWeather->fVolatilityMult;
-        if (fadjustedVolatility > 255.0f)
-            fadjustedVolatility = 255.0f;
-        else if (fadjustedVolatility < 0.0f)
-            fadjustedVolatility = 0.0f;
+        BSClamp (fadjustedVolatility, 0.0f, 255.0f);
 
         fduration = (fWeatherDurationMax_uValue_str - fWeatherDurationMin_uValue_str) * (255.0f - fadjustedVolatility) * 0.003921569f + fWeatherDurationMin_uValue_str;
     }

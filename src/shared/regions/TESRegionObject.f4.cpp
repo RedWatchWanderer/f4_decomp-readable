@@ -4,7 +4,7 @@
 #include "NewOverloads.h"
 
 // @f4 0x140294920  shared/regions/TESRegionObject.cpp:97
-struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
+
 inline void* Allocate(size_t n){return operator new(n);}
 struct Form{void* TESForm_GetFile(int);};struct TESRegionDataManager{virtual void Unknown();virtual Form* Current();};
 struct Handler{

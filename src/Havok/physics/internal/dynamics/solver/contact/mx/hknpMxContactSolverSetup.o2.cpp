@@ -1559,8 +1559,6 @@ public:
     struct Block;
 };
 
-struct hknpMotionIdBaseDiscriminant {};
-struct hknpMotionPropertiesIdBaseDiscriminant {};
 struct hknpMaterialIdBaseDiscriminant {};
 struct hknpSolverIdDiscriminant {};
 
@@ -1573,18 +1571,6 @@ class hknpConstraintSolver;
 class hknpCollisionDetector;
 class hknpCollisionFilter;
 
-
-struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
-{
-    __forceinline hknpMotionId() {}
-    explicit __forceinline hknpMotionId(int value) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(value) {}
-};
-
-struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
-{
-    __forceinline hknpMotionPropertiesId() {}
-    explicit __forceinline hknpMotionPropertiesId(int value) : hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>(value) {}
-};
 
 struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
 {
@@ -3052,26 +3038,12 @@ public:
 };
 
 namespace hkBlockStreamBase { struct Block; }
-struct hknpMotionIdBaseDiscriminant {};
-struct hknpMotionPropertiesIdBaseDiscriminant {};
 struct hknpMaterialIdBaseDiscriminant {};
 struct hknpSolverIdDiscriminant {};
 
 class hknpShape;
 class hknpModifierManager;
 
-
-struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
-{
-    __forceinline hknpMotionId() {}
-    explicit __forceinline hknpMotionId(int value) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(value) {}
-};
-
-struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
-{
-    __forceinline hknpMotionPropertiesId() {}
-    explicit __forceinline hknpMotionPropertiesId(int value) : hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>(value) {}
-};
 
 struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
 {
@@ -4303,26 +4275,12 @@ public:
 };
 
 namespace hkBlockStreamBase { struct Block; }
-struct hknpMotionIdBaseDiscriminant {};
-struct hknpMotionPropertiesIdBaseDiscriminant {};
 struct hknpMaterialIdBaseDiscriminant {};
 struct hknpSolverIdDiscriminant {};
 
 class hknpShape;
 class hknpModifierManager;
 
-
-struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
-{
-    __forceinline hknpMotionId() {}
-    explicit __forceinline hknpMotionId(int value) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(value) {}
-};
-
-struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
-{
-    __forceinline hknpMotionPropertiesId() {}
-    explicit __forceinline hknpMotionPropertiesId(int value) : hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>(value) {}
-};
 
 struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
 {

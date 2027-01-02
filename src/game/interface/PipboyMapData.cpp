@@ -74,6 +74,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTHashMap.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct PlayerUpdateEvent;
@@ -4922,10 +4923,12 @@ template std::_Func_class<bool,float,float,std::_Nil,std::_Nil,std::_Nil,std::_N
 template std::_Func_class<bool,bool,bool,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140c2cfe0  VC/functional:637
-template std::function<bool(unsigned char,unsigned char)>::~function(void);
+template std::function<bool(unsigned char, unsigned char)>::~function();
+
 
 // @f4 0x140c2d030  VC/functional:637
-template std::function<bool(float,float)>::~function(void);
+template std::function<bool(float, float)>::~function();
+
 
 // @f4 0x140c2d080  VC/functional:637
 template std::function<bool(bool,bool)>::~function(void);
@@ -5714,7 +5717,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerUpdateEvent >* BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5722,10 +5724,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerUpdateEvent >::ProcessEve
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent

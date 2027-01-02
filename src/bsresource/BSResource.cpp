@@ -3744,7 +3744,7 @@ void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, 
 
 // @f4 0x141b812f0
 namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor {
-extern void* BSResource_LocationTraverser_vftable[];struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* rID;void* rTargetID;void* hW;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(hW);vtable=BSResource_LocationTraverser_vftable;if(flags&1){operator delete(this);}return this;}
+extern void* BSResource_LocationTraverser_vftable[];void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* rID;void* rTargetID;void* hW;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(hW);vtable=BSResource_LocationTraverser_vftable;if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor
 
 // @f4 0x141b81360

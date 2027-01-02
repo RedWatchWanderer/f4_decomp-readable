@@ -493,10 +493,6 @@ const char* NiFloatsExtraDataController::GetCtlrID() {
 
 // @f4 0x141c3b100  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:36
 namespace ns_NiFloatsExtraDataPoint3Controller_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct NiFloatsExtraDataPoint3Controller
 {

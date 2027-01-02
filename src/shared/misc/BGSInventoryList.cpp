@@ -464,18 +464,7 @@ namespace BGSInventoryListEvent { struct Event; }
 class BGSInventoryItem
 {
 public:
-	// src: PC_PDB_2019 (BGSInventoryItem::Stack: vtable, ref count, next stack at 0x10, extra list at 0x18, count at 0x20).
-	class Stack
-	{
-	public:
-		virtual ~Stack();
-
-		uint32_t uiRefCount;
-		Stack* spNextStack;
-		ExtraDataList* spExtra;
-		uint32_t uiCount;
-		uint16_t usFlags;
-	};
+	class Stack;
 
 	TESBoundObject* pObject;
 	Stack* spStackData;
@@ -1529,12 +1518,6 @@ namespace ns_BGSInventoryList_lambda_7e8b8629_operator_call {
 extern const unsigned char BGSInventoryItem_HasExtraDataFunctor_vftable[];  // BGSInventoryItem::HasExtraDataFunctor vtable
 extern const unsigned char ModTimeLeftFunctor_vftable[];  // ModTimeLeftFunctor vtable
 extern unsigned BSUntypedPointerHandle_21_5_hNull;                // BSUntypedPointerHandle<21,5>::hNull
-
-struct TESBoundObject
-{
-    unsigned char pad[0x1A];
-    unsigned char cFormType;  // src: PDB 1.10.155
-};
 
 struct BGSInventoryItem
 {

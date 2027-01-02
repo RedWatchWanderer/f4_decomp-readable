@@ -130,7 +130,6 @@ public:
 class hclStandardLinkConstraintSetMx {
 public:
     struct Batch {};
-    struct Single {};
 
     virtual void apply(hclSimClothInstance* simClothInstance, hclClothInstance const* clothInstance, int index, float constraintStiffness, bool preserveVelocity) const;
 

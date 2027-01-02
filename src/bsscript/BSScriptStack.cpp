@@ -420,7 +420,6 @@ bool BSScript_StackFrame_InitFrame(StackFrame &frame, const ScriptPtr<IFunction>
 namespace ns_BSScript_Stack_ctor {
 // plain data here: this function runs the constructors or destructors itself
 struct BSTArrayBase { uint32_t size; };
-class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 // src: PC_PDB_2019 0x142703960 (BSScript/BSScriptStack.cpp)
 // BSScript::Stack::Stack: an empty script stack with its page policy, profiler, id, type, completion callback and the
 // object to unbind when it finishes.
@@ -2056,11 +2055,13 @@ namespace BSScript {
 template std::_Func_class<bool,BSFixedString const &,BSScript::TypeInfo &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1427089a0  VC/functional:637
+namespace ns_std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor {
 class BSFixedString;
-namespace BSScript {
-    class TypeInfo;
-}
-template std::function<bool(BSFixedString const &,BSScript::TypeInfo &)>::~function(void);
+namespace BSScript { class TypeInfo; }
+}   // namespace ns_std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor
+template std::function<bool(const ns_std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor::BSFixedString&,
+    ns_std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor::BSScript::TypeInfo&)>::~function();
+
 
 // @f4 0x1427089f0
 namespace ns_BSScript_UnlinkedTypes_Function_dtor {

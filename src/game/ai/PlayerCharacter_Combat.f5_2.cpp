@@ -38,6 +38,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BSInputDeviceManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140efb120  game/ai/PlayerCharacter_Combat.cpp:1746
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -921,7 +922,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
         if (arAngleDeltaRad == NiPoint3::ZERO)
         {
             float fremaining = PlayerMagnetismUtil_fZeroInputFalloffSec - appTimer_fRealTimeDelta;
-            PlayerMagnetismUtil_fZeroInputFalloffSec = fremaining >= 0.0f ? fremaining : 0.0f;
+            PlayerMagnetismUtil_fZeroInputFalloffSec = BSMAX(0.0f, fremaining);
         }
         else
         {

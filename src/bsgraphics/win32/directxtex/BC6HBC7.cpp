@@ -1319,13 +1319,7 @@ public:
     void Decode(HDRColorA* pOut) const;
 
 private:
-    struct EncodeParams
-    {
-        uint8_t uMode;
-        LDREndPntPair aEndPts[64][3];
-        LDRColorA aLDRPixels[16];
-        const HDRColorA* const aHDRPixels;
-    };
+    struct EncodeParams;
 
     static uint8_t Unquantize(uint8_t comp, size_t uPrec)
     {

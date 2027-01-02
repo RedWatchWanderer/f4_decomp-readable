@@ -647,9 +647,6 @@ public:
     {
     };
 
-    class Reader : public hkBlockStreamBase::Reader
-    {
-    };
 };
 
 template <typename T>
@@ -1169,12 +1166,6 @@ public:
         int m_numElements;
     };
 
-    class __declspec(align(16)) LinkedRange : public Range
-    {
-    public:
-        LinkedRange* m_next;
-    };
-
     class Stream
     {
     public:
@@ -1287,9 +1278,6 @@ public:
     {
     };
 
-    class Reader : public hkBlockStreamBase::Reader
-    {
-    };
 };
 
 template <typename T>

@@ -2091,12 +2091,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -2211,12 +2206,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -2253,9 +2244,6 @@ enum FenceType
     FenceType_Vertex,
     FenceType_Fragment
 };
-class FenceImpl
-{
-};
 class Fence
 {
 };
@@ -2263,9 +2251,7 @@ class Fence
 namespace Scaleform { namespace Render {
 struct GlyphNode;
 struct GlyphBand;
-class GlyphEvictNotifier
-{
-};
+class GlyphEvictNotifier;
 struct TextNotifier : public ListNode<TextNotifier>
 {
 };
@@ -3246,10 +3232,7 @@ namespace Scaleform
     {
     public:
         struct PageType;
-        struct NodeType
-        {
-            NodeType* pNext;
-        };
+        struct NodeType;
 
         void Free(Item* element)
         {
@@ -3627,12 +3610,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -3708,12 +3686,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -4870,12 +4844,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -4941,12 +4910,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 public:
     T* Alloc(const T& v);
 private:
@@ -4996,9 +4961,6 @@ enum FenceType
 {
     FenceType_Vertex,
     FenceType_Fragment
-};
-class FenceImpl
-{
 };
 class Fence
 {

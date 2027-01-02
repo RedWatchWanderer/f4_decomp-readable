@@ -315,11 +315,6 @@ struct hkpConstraintAtom {
     HK_FORCE_INLINE hkpConstraintAtom(AtomType type) : m_type(type) {}
     hkEnum<AtomType, unsigned short> m_type;
 };
-struct __declspec(align(16)) hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkpSetLocalTransformsConstraintAtom() : hkpConstraintAtom(TYPE_SET_LOCAL_TRANSFORMS) {}
-    hkTransformf m_transformA;       // +10
-    hkTransformf m_transformB;       // +50
-};
 struct hkpSetupStabilizationAtom : public hkpConstraintAtom {
     HK_FORCE_INLINE hkpSetupStabilizationAtom() : hkpConstraintAtom(TYPE_SETUP_STABILIZATION)
     {

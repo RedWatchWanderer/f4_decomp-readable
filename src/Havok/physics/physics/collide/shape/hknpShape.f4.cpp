@@ -34,11 +34,7 @@ namespace ns_hknpShape_getSupportingFace {
 
 
 namespace hkcdGsk {
-struct Cache
-{
-    uint8_t m_vertexIds[4];
-    uint8_t m_dimAb;
-};
+struct Cache;
 }
 
 class hknpShape

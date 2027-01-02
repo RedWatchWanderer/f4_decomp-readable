@@ -16,6 +16,7 @@
 #include <math.h>
 #include "NiObjectNET.h"
 #include "shared/NiQuaternion.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c3e760  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:96
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -359,7 +360,7 @@ void NiLookAtInterpolator_GetActiveTimeRangeImpl(NiLookAtInterpolator* owner, fl
             NiInterpolator_GetActiveTimeRange(bound, &curBegin, &curEnd, 0);
 
             *minimum = MinValue(*minimum, curBegin);
-            *maximum = curEnd > *maximum ? curEnd : *maximum;
+            *maximum = BSMAX(curEnd, *maximum);
 
             long count0 = _InterlockedDecrement(&bound->m_uiRefCount);
             if (count0 == 0)

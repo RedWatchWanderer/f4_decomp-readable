@@ -105,7 +105,7 @@ struct UnboxArgV3 : UnboxArgV2 {
     }
 };
 
-struct ThunkInfo {};
+struct ThunkInfo;
 
 struct ThunkFunc3 {
     static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -242,10 +242,7 @@ public:
     bool HandleException;
 };
 
-struct ThunkInfo
-{
-    uint64_t data[6];
-};
+struct ThunkInfo;
 
 template <class A1, class A2>
 struct DefArgs2
@@ -948,7 +945,7 @@ namespace NumberUtil {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 
 class CheckResult {
 public:
@@ -1881,7 +1878,7 @@ struct UnboxArgV3 : UnboxArgV2 {
     }
 };
 
-struct ThunkInfo {};
+struct ThunkInfo;
 
 struct ThunkFunc3 {
     static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -2324,14 +2321,6 @@ double NaN();
 
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -2382,14 +2371,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -2516,14 +2498,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -2574,14 +2548,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -2908,14 +2875,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -3099,14 +3058,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_vec_Vector_double {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
@@ -3297,14 +3248,6 @@ double NaN();
 
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -3494,14 +3437,6 @@ double NaN();
 
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -3686,14 +3621,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -3877,14 +3804,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_Point {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {

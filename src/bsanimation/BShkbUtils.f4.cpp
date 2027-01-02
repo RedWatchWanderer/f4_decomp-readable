@@ -811,11 +811,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class NiObjectNET : public NiObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
-};
-
 class NiAVObject : public NiObjectNET {
 };
 

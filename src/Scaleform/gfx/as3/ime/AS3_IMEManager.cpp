@@ -624,10 +624,7 @@ struct ASStringNode
   unsigned int RefCount;
 };
 
-struct ASString
-{
-  ASStringNode* node;
-};
+struct ASString;
 
 struct Namespace
 {

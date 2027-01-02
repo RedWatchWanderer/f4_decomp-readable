@@ -468,14 +468,7 @@ public:
 class BGSInventoryItem;
 class ContainerItemExtra;
 
-// src: PDB 1.10.155 (members); a private stand-in until include/ has it
-class ContainerObject
-{
-public:
-    int i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
+class ContainerObject;
 
 // src: PDB 1.10.155 (base, the virtual destructor, members, ForEachContainerObject and its parameter); a private stand-in
 // until include/ has it

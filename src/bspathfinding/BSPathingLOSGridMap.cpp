@@ -1404,9 +1404,7 @@ namespace ns_BSPathingStreamRead_Read_BSPathingLOSGridCell {
 extern "C" void BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void BSPathingStream_Trait_BSPathingLOSGridCell_Read(void* self, void* item);
 
-struct BSPathingStreamRead {
-    void** vtable;
-};
+class BSPathingStreamRead;
 
 struct BSTArray_BSPathingLOSGridCell_ptr {
     void** pBuffer;

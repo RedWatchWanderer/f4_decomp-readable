@@ -126,10 +126,6 @@ uint64_t getVtablehclSimClothData()
 
 // @f4 0x141e00300  Havok/cloth/cloth/simcloth/hclSimClothData.h:384
 namespace ns_hclSimClothData_ctor_hkFinishLoadedObjectFlag {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hclSimClothData
 {

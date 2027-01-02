@@ -81,36 +81,6 @@ struct hkcdSimdTree {
 namespace hkcdSimdTreeUtils {
 namespace Build {
 
-struct GetLeafAabbFromAabbs {
-    const hkAabb* m_aabbs;
-
-    __forceinline void operator()(hkUint32 leafIdx, hkAabb* __restrict aabb) const
-    {
-        *aabb = m_aabbs[leafIdx];
-    }
-};
-
-struct GetLeafAabbFromAabbs16 {
-    const hkIntSpaceUtil m_intSpace;
-    const hkUint8* m_aabbs;
-    const int m_stride;
-
-    __forceinline void operator()(hkUint32 leafIdx, hkAabb* __restrict aabb) const
-    {
-        const hkAabb16* aabb16 = reinterpret_cast<const hkAabb16*>(m_aabbs + leafIdx * static_cast<hkUint32>(m_stride));
-        m_intSpace.restoreAabb(*aabb16, *aabb);
-    }
-};
-
-struct GetLeafAabbFromICustomRefit {
-    const hkcdSimdTree::ICustomRefit* m_customRefit;
-
-    __forceinline void operator()(hkUint32 leafIdx, hkAabb* __restrict aabb) const
-    {
-        m_customRefit->getLeafAabb(leafIdx, aabb);
-    }
-};
-
 struct GetLeafAabbFromSpheres {
     const hkVector4f* m_spheres;
 
@@ -341,36 +311,6 @@ struct hkcdSimdTree {
 
 namespace hkcdSimdTreeUtils {
 namespace Build {
-
-struct GetLeafAabbFromAabbs {
-    const hkAabb* m_aabbs;
-
-    __forceinline void operator()(hkUint32 leafIdx, hkAabb* __restrict aabb) const
-    {
-        *aabb = m_aabbs[leafIdx];
-    }
-};
-
-struct GetLeafAabbFromAabbs16 {
-    const hkIntSpaceUtil m_intSpace;
-    const hkUint8* m_aabbs;
-    const int m_stride;
-
-    __forceinline void operator()(hkUint32 leafIdx, hkAabb* __restrict aabb) const
-    {
-        const hkAabb16* aabb16 = reinterpret_cast<const hkAabb16*>(m_aabbs + leafIdx * static_cast<hkUint32>(m_stride));
-        m_intSpace.restoreAabb(*aabb16, *aabb);
-    }
-};
-
-struct GetLeafAabbFromICustomRefit {
-    const hkcdSimdTree::ICustomRefit* m_customRefit;
-
-    __forceinline void operator()(hkUint32 leafIdx, hkAabb* __restrict aabb) const
-    {
-        m_customRefit->getLeafAabb(leafIdx, aabb);
-    }
-};
 
 struct GetLeafAabbFromSpheres {
     const hkVector4f* m_spheres;

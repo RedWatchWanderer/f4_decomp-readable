@@ -16,6 +16,7 @@
 #include "shared/Member18_Object.h"
 #include "shared/BSEventFlag.h"
 #include "types/BSResource_LocationTraverser.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b83b20  bsresource/BSResourceLooseFiles.cpp:37
 namespace ns_BSResource_EnableSignalOnPrefetch {
@@ -2578,12 +2579,7 @@ uint32_t LooseFileStream::DoOpen()
 
 // @f4 0x141b86250  bsresource/BSResourceLooseFiles.cpp:636
 namespace ns_BSResource_LooseFileAsyncStream_DoPrefetchAt {
-// The base object with the byte flag at .tls+0x9d8.  src: reasoned name
-struct LooseFileAsyncStream {
-    char pad00[0x30];  // +0x000
-    char sub30[0x70];  // +0x030
-    char fieldA0[1];   // +0x0a0
-};
+struct LooseFileAsyncStream;
 
 // Runs the base read on the stream's sub-object.  src: reasoned name
 extern "C" bool BSSystemFileStreamer_RequestAt(void* self, void* destination, void* argument1,
@@ -2741,7 +2737,7 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoRead(void* apBuffer, uint64
         result = kSuccess;
         if (streamID != invalidID && BSSystemFileStreamer::ReadAt(&file, id, apBuffer, auiBytes, uiPosition,
                 auiRead, 0, true, 0) == ::BSSystemFile::EC_NONE) {
-            auiRead = auiRead < auiBytes ? auiRead : auiBytes;
+            auiRead = BSMIN(auiRead, auiBytes);
         } else {
             BSSystemFile::ErrorCode error = file.DoRead(apBuffer, auiBytes, auiRead);
             file.uiFlags = (file.uiFlags & 0x80000000u) | error;

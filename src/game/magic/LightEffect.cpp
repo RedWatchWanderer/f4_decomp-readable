@@ -853,10 +853,7 @@ struct BSPointerHandle {
     uint32_t iBits;
 };
 
-struct MagicItem {
-    virtual void V000();
-    char pad[1];
-};
+class MagicItem;
 
 struct MagicItemVtbl {
     void* slots[0x6b];

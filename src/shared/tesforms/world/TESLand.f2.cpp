@@ -292,11 +292,6 @@ struct AllocContextScope {
     }
 };
 
-struct hkMemoryAllocator {
-    virtual void VFunc00() = 0;
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-};
-
 struct hkMemoryRouter {
     uint64_t unk00;
     uint64_t m_stack_m_impl;

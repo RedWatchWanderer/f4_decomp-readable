@@ -300,45 +300,7 @@ public:
     hkRefPtr<hkcdPlanarGeometry> m_cells;   // 0x18
     hkRefPtr<hkcdPlanarGeometry> m_mesh;   // 0x20
 };
-// Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree2d.h:17  (size 0x30)
-class hkcdConvexCellsTree2D : public hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon,hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>,hkcdPlanarGeometry>
-{
-public:
-    typedef hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> CellId;
-    hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> m_supportPlaneId;   // 0x28
-    typedef hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> PlaneId;
-    // 2014 SDK hkcdConvexCellsTree2D.inl:12-45
-    __forceinline void splitCell(hkcdPlanarSolid* solid, CellId cellId, PlaneId splitPlaneId, CellId& insideCellIdOut, CellId& outsideCellIdOut)
-    {
-        const hkcdPlanarGeometryPredicates::Orientation orientation = m_cells->classify(cellId, splitPlaneId);
-        switch (orientation)
-        {
-        case hkcdPlanarGeometryPredicates::BEHIND:
-            {
-                insideCellIdOut = cellId;
-                outsideCellIdOut = CellId::invalid();
-            }
-            break;
-        case hkcdPlanarGeometryPredicates::IN_FRONT_OF:
-            {
-                insideCellIdOut = CellId::invalid();
-                outsideCellIdOut = cellId;
-            }
-            break;
-        case hkcdPlanarGeometryPredicates::ON_PLANE:
-            {
-                insideCellIdOut = CellId::invalid();
-                outsideCellIdOut = CellId::invalid();
-            }
-            break;
-        default:
-            {
-                m_cells->split(cellId, splitPlaneId, insideCellIdOut, outsideCellIdOut);
-            }
-            break;
-        }
-    }
-};
+class hkcdConvexCellsTree2D;
 // Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h:21  (size 0x40)
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {
@@ -365,30 +327,6 @@ struct hkcdBspBooleanImpl : public hkcdPlanarGeometryBooleanUtil::BooleanState
         const unsigned int opCode = (op == hkcdPlanarGeometryBooleanUtil::OP_UNION) ? 0xFFE4D5C7 : 0xFFEAE4E3;
         return (hkcdPlanarSolid::NodeTypes)((opCode >> labelCode) & 3);
     }
-    // Havok/geometry/collide/datastructures/planar/csg/hkcdplanargeometrybooleanutil.cpp:55  (size 0x18)
-    struct StackEntry
-    {
-        enum { IDX_TREE_A_BIT = hkcdPlanarGeometryPrimitives::FLIPPED_PLANE_BIT, IS_RIGHT_CHILD_BIT = IDX_TREE_A_BIT + 1, COMPUTE_RESULT_A = IS_RIGHT_CHILD_BIT + 1, COMPUTE_RESULT_B = COMPUTE_RESULT_A + 1 };
-        __forceinline void set(hkcdPlanarSolid::NodeId nodeIdA, hkcdPlanarSolid::NodeId nodeIdB, hkcdPlanarSolid::NodeId parentNodeIdA, hkcdPlanarSolid::NodeId parentNodeIdB, int idxTreeA, int childIdx, int computeResultA, int computeResultB, hkcdConvexCellsCollection::CellId regionId)
-        {
-            m_nodeIdA = nodeIdA.valueUnchecked();
-            m_nodeIdB = nodeIdB.valueUnchecked();
-            m_parentNodeIdA = parentNodeIdA.valueUnchecked();
-            m_parentNodeIdB = parentNodeIdB.valueUnchecked();
-            m_regionId = regionId.valueUnchecked();
-            m_flags = (idxTreeA << IDX_TREE_A_BIT) | (childIdx << IS_RIGHT_CHILD_BIT) | (computeResultA << COMPUTE_RESULT_A) | (computeResultB << COMPUTE_RESULT_B);
-        }
-        inline hkcdPlanarSolid::NodeId getNodeIdA() const { return hkcdPlanarSolid::NodeId(m_nodeIdA); }
-        inline hkcdPlanarSolid::NodeId getNodeIdB() const { return hkcdPlanarSolid::NodeId(m_nodeIdB); }
-        inline hkcdPlanarSolid::NodeId getParentNodeIdA() const { return hkcdPlanarSolid::NodeId(m_parentNodeIdA); }
-        inline hkcdPlanarSolid::NodeId getParentNodeIdB() const { return hkcdPlanarSolid::NodeId(m_parentNodeIdB); }
-        unsigned int m_nodeIdA;   // 0x0
-        unsigned int m_nodeIdB;   // 0x4
-        unsigned int m_parentNodeIdA;   // 0x8
-        unsigned int m_parentNodeIdB;   // 0xc
-        unsigned int m_regionId;   // 0x10
-        unsigned int m_flags;   // 0x14
-    };
 protected:
 public:
     hkRefPtr<hkcdPlanarCsgOperand const > m_operandToMerge;   // 0x0

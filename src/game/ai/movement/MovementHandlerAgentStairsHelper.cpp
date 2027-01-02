@@ -275,10 +275,7 @@ struct Actor
     uint32_t id;                        // 0x41c
 };
 
-struct Target
-{
-    char pad00;
-};
+struct Target;
 
 Actor* Actor_GetCharController(Target* target);
 bool bhkUtilFunctions_GetMaterialIsStairs(uint32_t id);

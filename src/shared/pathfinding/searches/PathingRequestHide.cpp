@@ -210,11 +210,6 @@ namespace ns_PathingRequestHide_Write {
 struct PathingRequestHide;
 class BSPathingStreamWrite;
 
-struct BSPathingLocation
-{
-	char data[0x30];
-};
-
 struct PathingRequestHide
 {
 	char pad00[0x140];

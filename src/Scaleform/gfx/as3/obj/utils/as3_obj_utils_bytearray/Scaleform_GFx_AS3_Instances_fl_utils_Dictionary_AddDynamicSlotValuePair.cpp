@@ -54,12 +54,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -330,12 +325,6 @@ class HashLH
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -389,15 +378,7 @@ enum StatMovieView
 };
 }}
 namespace Scaleform { namespace GFx {
-struct ASStringNode
-{
-};
-struct ASStringNodeHolder
-{
-};
-class ASConstString : protected ASStringNodeHolder
-{
-};
+struct ASStringNode;
 }}
 namespace Scaleform
 {
@@ -732,9 +713,6 @@ public:
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class Multiname
-{
-};
 class Object : public GASRefCountBase
 {
 public:
@@ -746,9 +724,7 @@ public:
     };
     typedef HashLH<DynAttrsKey, Value, DynAttrsKey::HashFunctor> DynAttrsType;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;

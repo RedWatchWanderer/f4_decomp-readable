@@ -8174,10 +8174,7 @@ void CombatBehaviorIdle_ctor(void* element, float value);
 void CombatBehaviorIdle_LoadGame(void* pointer, void* source);
 
 
-struct Element
-{
-    float unknown000;
-};
+struct Element;
 
 struct CombatBehaviorThread
 {
@@ -9634,20 +9631,6 @@ public:
 
     NiPointer<CombatChargingSearchData> spSearchData;
 };
-
-// Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
-class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    CombatPathingRequest* pRequest;
-    bool bBackwardSearch;
-    bool bLargeActor;
-    bool bCanWalk;
-    bool bCanSwim;
-    bool bCanFloat;
-};
-
 
 // A combat pathing request with a goal policy and a search policy.  src: PC_PDB_2019 CombatPathingRequestGeneric
 template <class GoalPolicy, class SearchPolicy>
@@ -11823,14 +11806,6 @@ class CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer
 public:
     // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Save  // src: modding community (Buffout 4 PDB)
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
-};
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI

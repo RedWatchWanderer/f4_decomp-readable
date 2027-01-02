@@ -651,12 +651,7 @@ struct SpawnData {
     bool bIgnoreRadiusCheck;
 };
 
-class EffectItem {
-public:
-    uint64_t uiUnknown00;
-    uint64_t uiUnknown08;
-    EffectSetting* pEffectSetting;
-};
+class EffectItem;
 
 
 class ActiveEffectReferenceEffectController {

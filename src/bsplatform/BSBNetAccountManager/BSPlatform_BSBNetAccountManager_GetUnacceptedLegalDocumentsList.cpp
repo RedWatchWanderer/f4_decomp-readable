@@ -34,16 +34,6 @@ public:
     uint8_t pad[0x40];
     ~BSLegalDocument();
 };
-class BSEntitlement {
-public:
-    uint8_t pad[0x30];
-    ~BSEntitlement();
-};
-class BSUserContent {
-public:
-    enum AbuseType { kAbuse_Default = 0 };
-    void Clear();
-};
 
 typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSLegalDocument, BSTArrayHeapAllocator>&)> LocalFn;
 } // namespace BSPlatform

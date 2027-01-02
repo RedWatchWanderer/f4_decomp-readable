@@ -1016,10 +1016,6 @@ struct AtomicOpsRawBase
 {
     struct ReleaseSync {  };
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
-};
 struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
 {
     typedef LONG64      T;
@@ -1147,7 +1143,7 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 { return Scaleform_Memory_pGlobalHeap; }
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -1158,9 +1154,6 @@ protected:
 public:
     inline RefCountImplCore() : RefCount(1) { }
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -1235,11 +1228,6 @@ enum GStatRenderer
         StatRender_MatrixPool_Mem,
         StatRender_Text_Mem,
         StatRender_Font_Mem
-};
-}
-namespace Scaleform {
-class FileConstants
-{
 };
 }
 namespace Scaleform { namespace Render {
@@ -1588,25 +1576,15 @@ typedef UInt8               UByte;
 typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
 }
-namespace Scaleform { namespace Render {
-class Color
-{
-};
-}}
 namespace Scaleform {
 struct AtomicOpsRawBase
 {
-    struct FullSync {  };
 };
 struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
 {
     typedef LONG T;
     typedef T* InterlockTPtr;
     inline static T     ExchangeAdd_NoSync(T* p, T val)         { return _InterlockedExchangeAdd((InterlockTPtr)p, val); }
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG64      T;
 };
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
@@ -1735,7 +1713,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase

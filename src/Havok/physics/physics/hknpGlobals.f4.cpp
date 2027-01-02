@@ -275,14 +275,6 @@ public:
 
 };
 
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
-
 // Havok's four-float vector.  src: modding community (Buffout 4 PDB)
 class hkVector4f {
 public:

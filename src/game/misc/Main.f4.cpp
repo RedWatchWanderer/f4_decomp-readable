@@ -41,6 +41,7 @@
 #include "types/PlayerRegionState.h"
 #include "types/ShadowSceneNode.h"
 #include "types/HUDSubtitleDisplayEvent.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140d36e50  game/misc/Main.cpp:10141
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1902,7 +1903,6 @@ extern Main* appMain;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern unsigned int uESMPageCacheMaxPageCount_uValue_str;
 extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern MovementNavmeshBoundsManager* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
 extern NiNode* BSParticleSystemManager_spInstance;
@@ -2001,10 +2001,7 @@ void Main::PerformGameReset()
 		BreakableFXManager::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->ClearData();
 		EffectSettingCollection::Reset();
-		if (BSTSingletonSDMBase_pinstanceS_GameVM) {
-			BSTSingletonSDMBase_pinstanceS_GameVM->~GameVM();
-			BSTSingletonSDMBase_pinstanceS_GameVM = 0;
-		}
+		BSTSingletonSDM<GameVM, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseAllTES(true);
 		BSSystemFileStreamer::UncacheAll(true);
 		TESPageCache* pCache = appMain->pPageCache;
@@ -2015,14 +2012,8 @@ void Main::PerformGameReset()
 		if (uESMPageCacheMaxPageCount_uValue_str != 0) {
 			appMain->pPageCache = new TESPageCache(uESMPageCacheMaxPageCount_uValue_str);
 		}
-		if (BSTSingletonSDMBase_pinstanceS_DynamicNavmesh) {
-			BSTSingletonSDMBase_pinstanceS_DynamicNavmesh->~DynamicNavmesh();
-			BSTSingletonSDMBase_pinstanceS_DynamicNavmesh = 0;
-		}
-		if (BSTSingletonSDMBase_pinstanceS_Calendar) {
-			BSTSingletonSDMBase_pinstanceS_Calendar->~Calendar();
-			BSTSingletonSDMBase_pinstanceS_Calendar = 0;
-		}
+		BSTSingletonSDM<DynamicNavmesh, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+		BSTSingletonSDM<Calendar, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESWaterSystem->DisableWaterSystem(true, true);
 		BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager->RemoveAllPendingOperations();
 		BSParticleSystemManager_spInstance->DetachAllChildren();

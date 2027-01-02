@@ -351,22 +351,7 @@ Result hclTransformSetUsageTracker::hclTransformSetUsageTracker_isFullyWritten(i
 }   // namespace ns_hclTransformSetUsageTracker_isFullyWritten
 
 // @f4 0x141fb1bb0  Havok/common/base/container/array/hkArrayUtil.inl:15
-struct Element
-{
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint64_t unk2c;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
-};
+struct Element;
 
 void hkArrayUtil_construct_hclTransformSetUsageTracker(Element* elements, int count)
 {

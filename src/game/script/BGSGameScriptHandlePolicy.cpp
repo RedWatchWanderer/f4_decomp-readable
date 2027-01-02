@@ -60,6 +60,8 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x1412e1cc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -113,15 +115,6 @@ bool BGSGameScriptHandlePolicy_lambda_4b841932_operator_call(void* context, Entr
 // @f4 0x1412e1d60  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct BGSBaseAlias {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void UpdateFromExternalAlias();          // 0x30
-};
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, BGSBaseAlias* apAlias)
@@ -136,15 +129,6 @@ int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, BGSBaseA
 // @f4 0x1412e1d90  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct BGSBaseAlias {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void UpdateFromExternalAlias();          // 0x30
-};
 
 // Closes the object when it exists; always reports success.
 int BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl(BGSBaseAlias* apAlias)
@@ -1785,11 +1769,6 @@ struct Object {
     void* pCurrentObj;   // +0x08
 };
 
-// The source argument whose first pointer is stored.  src: PDB 1.10.155 (name)
-struct BGSInventoryItem {
-    void* pObject;   // +0x00
-};
-
 extern "C" void BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor(BGSInventoryItem* arg, Object* self);
 
 // Stores the argument's pointer and reports whether the object's own is clear.
@@ -2112,11 +2091,6 @@ struct BGSInventoryItem {
 struct VisitState {
     void* pFoundRef;
     int eResult;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    void* pObj;
 };
 
 void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(BGSInventoryItem* cursor, VisitState* state);
@@ -2662,8 +2636,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.pStackData)
                 rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
             eResult = rVisitor(rScratchItem);
@@ -2703,7 +2677,6 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     void* pObject;
     Stack* spStackData;
@@ -2712,11 +2685,6 @@ struct BGSInventoryItem {
 struct FindRefrObjVisitor {
     uint64_t pFoundRef;
     int32_t eResult;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    TESBoundObject* pObj;
 };
 
 struct Context {

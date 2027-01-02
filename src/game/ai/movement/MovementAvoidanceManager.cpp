@@ -113,7 +113,6 @@ public:
     MovementAvoidanceManager();
     virtual ~MovementAvoidanceManager();
 
-    struct AvoidanceData { char pad[0x10]; };
     struct Actors : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
     {
         Actors() throw() {}

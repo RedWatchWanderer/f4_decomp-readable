@@ -12,6 +12,7 @@
 #include "types/NiParticleInfo.h"
 #include "shared/NiColorA.h"
 #include "NiPoint3.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c72920  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:233
 namespace ns_NiPSysGravityFieldModifier_IsEqual {
@@ -436,8 +437,7 @@ void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, flo
     for (unsigned short us = 0; us < pkData.activeCount; ++us) {
         NiParticleInfo &pkCurrentParticle = pkData.particles[us];
         float delta = fTime - pkCurrentParticle.m_fLastUpdate;
-        if (delta < 0.0f)
-            delta = 0.0f;
+        delta = BSMAX(0.0f, delta);
         if (delta != 0.0f) {
             const NiPoint3 scratch = force * delta;
             pkCurrentParticle.m_kVelocity =

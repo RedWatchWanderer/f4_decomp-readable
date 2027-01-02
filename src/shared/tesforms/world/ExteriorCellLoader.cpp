@@ -50,6 +50,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "fields/TESObjectCELL.h"
 
 // @f4 0x140391250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -501,7 +502,7 @@ void CellLoaderTask_PostProcess(CellLoaderTask* self)
 {
     void* object = self->CellData_pCell;
     if (object) {
-        uint32_t bits = *(uint32_t*)((char*)object + 0x10);
+        uint32_t bits = ((fields::TESObjectCELL*)object)->iFormFlags;
         bool flagged = ((bits >> 4) & 1) != 0;
         if (flagged) {
             if (ModelLoader_IsFileQueuedForCell(BSTSingletonSDMBase_pinstanceS_ModelLoader, object, 1)) {

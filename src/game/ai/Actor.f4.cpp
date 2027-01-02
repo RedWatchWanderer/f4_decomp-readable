@@ -87,6 +87,7 @@
 #include "types/ActionInput.h"
 #include "types/MovementMessageFreezeDirection.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d6ddb0  game/ai/Actor.cpp:1262
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -6390,8 +6391,6 @@ class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
-
 class TESBoundObject;
 
 struct OBJ_REFR
@@ -10439,11 +10438,7 @@ public:
   bool GetFlag(unsigned bit) const { return (uiFlags >> bit) & 1; }
 };
 
-class AIProcess {
-public:
-  char data[0xdf];
-  unsigned char ucProcessLevel;
-};
+class AIProcess;
 
 class Calendar;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -16847,14 +16842,6 @@ namespace BSResource
     class IEntryDB
     {
     public:
-        class PostFlushNotify
-        {
-        public:
-            virtual ~PostFlushNotify();
-
-        private:
-            uint8_t unknown008[0x10];
-        };
 
     private:
         uint8_t unknown000[0x100];
@@ -20207,18 +20194,12 @@ void Actor::Actor_SetLooking(float afAngle)
         if (state >= 3 && state <= 4)
             fmaxLookingDown = fSittingMaxLookingDown.uValue.f * DEG_1_Actor;
     }
-    if (afAngle > fmaxLookingDown)
-        afAngle = fmaxLookingDown;
-    else if (!(afAngle >= maxUp))
-        afAngle = maxUp;
+    BSClamp(afAngle, maxUp, fmaxLookingDown);
     if (this == TESObjectREFR_pPlayerRefr)
     {
         float playerDown = -(fPlayerMaxLookDown.uValue.f * DEG_TO_RAD_Actor);
         float playerUp = -(fPlayerMaxLookUp.uValue.f * DEG_TO_RAD_Actor);
-        if (afAngle > playerDown)
-            afAngle = playerDown;
-        else if (!(afAngle >= playerUp))
-            afAngle = playerUp;
+        BSClamp(afAngle, playerUp, playerDown);
     }
     TESObjectREFR_SetAngleOnReferenceX(afAngle);
     if (this == TESObjectREFR_pPlayerRefr || (sprider.m_pObject && sprider.m_pObject == pPlayer))
@@ -24228,7 +24209,6 @@ void Actor::AddFactionMajorCrime(int aiNum)
 namespace ns_Actor_GetFactionFightReaction_TESFaction {
 class ExtraDataList;
 class TESFaction;
-class TESForm { unsigned char formData[0x20]; };
 
 enum FIGHT_REACTION {
     FIGHT_REACTION_NEUTRAL = 0,
@@ -24795,13 +24775,6 @@ public:
   }
   char flagsAndID[0x1a - 8];
   unsigned char cFormType;
-};
-struct TESFullName {
-  struct Methods {
-    void *baseMethods[8];
-    const char *(*GetFullName)(const TESFullName *);
-  } *methods;
-  const char *GetFullName() const { return methods->GetFullName(this); }
 };
 class TESFaction : public TESForm {
 public:
@@ -27684,11 +27657,6 @@ private:
 class BSFixedString;
 extern "C" const BSFixedString IMovementQueryPathFollowing_TypeString;
 
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
-
 class IMovementQueryPathFollowing : public IMovementInterface {
 public:
     virtual bool IsFinished() const = 0;
@@ -28300,12 +28268,6 @@ public:
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;
-};
-
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-    void* pad08;
 };
 
 class MovementMessageWarpToLocation : public MovementMessage {
@@ -29093,7 +29055,6 @@ public:
 
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 class IAnimationGraphManagerHolder
 {
@@ -32321,7 +32282,6 @@ void Actor::RemoveTorch(BGSEquipIndex aEquipIndex)
 // @f4 0x140dbb400  game/ai/Actor.cpp:7576
 namespace ns_Actor_ConstructAnimationGraph {
 extern __declspec(thread) int etMemContextS;
-struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct Config{char fields[0x1a0];unsigned flags;bool HasFlag()const{return(flags>>7)&1;}};struct Provider{char fields[0x1b8];Config* config;};

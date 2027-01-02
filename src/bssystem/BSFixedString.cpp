@@ -1707,11 +1707,7 @@ extern "C" void* memset(void*, int, size_t);
 extern "C" int atexit(void (*)());
 
 namespace A0xa4725341 {
-class BucketTable
-{
-public:
-    uint8_t buckets[0x80000];
-};
+class BucketTable;
 }
 
 namespace {

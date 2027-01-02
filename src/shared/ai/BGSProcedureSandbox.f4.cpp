@@ -48,10 +48,6 @@ public:
     void SetTargeted(bool abVal);
 };
 
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
-
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
 class NiPointer {
@@ -468,48 +464,6 @@ public:
     bool bPredestroyed;
 };
 
-// The actor's state interface (an Actor base at +0x128).  src: PC_PDB_2019 ActorState
-class ActorState {
-public:
-    virtual void Unk000();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles();
-    virtual void DoGetMovementSpeed();
-    virtual void DoGetAnimationSpeed();
-    virtual void DoGetCurrentSpeed();
-    virtual void DoGetRotationSpeed();
-    virtual void DoGetMovementRotation();
-    virtual void DoGetCurrentMaxSpeeds();
-    virtual void DoGetMovementRadius();
-    virtual void DoGetMovementWidth();
-    virtual void DoGetMovementLength();
-    virtual void DoGetMovementHeight();
-    virtual void DoGetMovementPitch();
-    virtual void DoGetLookingHeight();
-    virtual void DoGetPathingRadius();
-    virtual void DoMakeDefaultMovementParameters();
-    virtual void DoGetDefaultMovementParameters();
-    virtual void DoGetFlightAngleGain();
-    virtual void DoGetCharacterState();
-    virtual void DoGetUseVelocityObstacles();
-    virtual void DoGetCollisionFilter();
-    virtual void DoCanRotate();
-    virtual void DoUpdatePathingRequest();
-    virtual void DoGetFaceTargetSource();
-    virtual void DoGetFaceTargetAllowRoll();
-    virtual void DoShouldDecelerateToStop();
-    virtual void DoGetMaxAngles();
-    virtual void DoGetLookingLocation();
-    virtual void DoGetSprinting();
-    virtual void DoIsHovering();
-    virtual void SetWeaponMagicDrawn();
-    virtual void SetWeaponState();
-    virtual void DoSetSitSleepState();
-    virtual int DoGetSitSleepState() const;
-};
-
 // src: PC_PDB_2019 Actor (stand-in: only the state base is used here)
 class Actor : public TESObjectREFR {
 public:
@@ -922,24 +876,6 @@ struct BSReadWriteLock {
     volatile uint32_t lockCount;
 };
 
-// A value that is -1 until set.  src: reasoned (the first parameter is built by its own constructor)
-struct NiPoint3 {
-    NiPoint3() : value(-1.0f) {}
-    float value;
-};
-// The speeds and rotation rates an actor moves with (-1: the default).  src: PC_PDB_2019 (class name); layout src:
-// reasoned
-class MovementParameters : public BSIntrusiveRefCounted {
-public:
-    MovementParameters() : speedRun(-1.0f), speedSprint(-1.0f), speedSneak(-1.0f),
-                           rotateWalk(-1.0f), rotateRun(-1.0f), rotateSprint(-1.0f) {}
-    virtual ~MovementParameters();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
-    uint32_t padC;
-    NiPoint3 speedWalk;
-    float speedRun, speedSprint, speedSneak, rotateWalk, rotateRun, rotateSprint;
-};
 // An actor's queue of pathing messages, with its lock.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
 

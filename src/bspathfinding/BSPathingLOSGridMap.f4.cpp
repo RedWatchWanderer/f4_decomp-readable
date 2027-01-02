@@ -23,6 +23,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "enums/BSContainer.h"
 #include "BSTObjectArena.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x14251b6d0  bspathfinding/BSPathingLOSGridMap.cpp:529
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
@@ -544,18 +545,10 @@ bool BSPathingLOSGridMap::Setup(const MeshArena &aNavMeshes) {
 namespace ns_BSPathingLOSGrid_Setup_BSTSmartPointer {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
-class BSPathingStreamWrite;
 
-class BSNavmesh;
 BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh* navMesh);
 
 // src: PC_PDB_2019 0x1424b6fa0
-class BSNavmesh {
-public:
-    uint32_t GetGridCellCount() const;
-    BSNavmeshInfo* QNavmeshInfo() { return BSNavmesh_QNavmeshInfo(this); }
-};
 
 // src: PC_PDB_2019 0x14251c1c0
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1146,12 +1139,6 @@ struct FlagArray
 {
     BSTArrayHeapAllocator allocator;   // 0x00
     BSTArrayBase base;                 // 0x10
-};
-
-struct BSPathingLocation
-{
-    char pad00[0x28];
-    uint16_t usTriangle;                 // 0x28
 };
 
 struct Source;

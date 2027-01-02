@@ -13,6 +13,7 @@
 #include "types/BGSDistantTreeBlock.h"
 #include "types/BSBitFieldHeapAllocator.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "fields/BGSTerrainNode.h"
 
 // @f4 0x1407cb1a0  shared/distantterrain/BGSTerrainVisibilityData.cpp:21
 void* BGSTerrainVisibilityData_ctor_BSBitField(void** self, void* pVisibilityBits) { *self = pVisibilityBits; return self; }
@@ -184,7 +185,7 @@ void BGSTerrainVisibilityData::BGSTerrainVisibilityData_SetVisible(BGSTerrainNod
 {
     BSBitField* vis = pVisData;
     if (vis) {
-        uint32_t nodeID = *(uint32_t*)((char*)apNode + 0x44);
+        uint32_t nodeID = ((fields::BGSTerrainNode*)apNode)->uiNodeNumber;
         uint32_t index = nodeID >> 5;
         uint32_t bit = nodeID & 0x1f;
         if (index < vis->uiArraySize) {

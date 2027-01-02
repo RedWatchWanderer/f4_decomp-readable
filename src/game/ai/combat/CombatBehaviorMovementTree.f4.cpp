@@ -567,7 +567,6 @@ typedef CombatBehaviorTreeNode_ctor_ TreeNode;
 class CombatBehaviorTree {
 public:
     class CombatBehaviorAttacker {};
-    class CombatBehaviorTarget {};
 };
 
 class CombatBehaviorWaitForCondition;

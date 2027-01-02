@@ -128,7 +128,6 @@ struct BSTSmartPointer_BSScript_ObjectTypeInfo {
     }
 };
 struct Variable { VarType type; uint64_t uiValue; };
-struct TESObjectREFR { uint8_t pad00[0x14]; uint32_t iFormID; };
 struct RefrOrInventoryObj { void* pRef; TESObjectREFR* pContainer; uint16_t usUniqueID; };
 struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

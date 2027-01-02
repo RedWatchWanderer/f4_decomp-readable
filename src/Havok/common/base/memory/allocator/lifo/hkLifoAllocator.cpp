@@ -39,14 +39,6 @@ struct hkMemoryAllocator
     virtual void* blockAlloc(uint32_t size);
 };
 
-struct Range
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 struct Implementation
 {
     uint64_t m_nonLifoFrees_m_data;

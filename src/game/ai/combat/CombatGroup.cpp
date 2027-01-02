@@ -100,6 +100,7 @@
 #include "BSTObjectArena.h"
 #include "shared/BSTTuple3.h"
 #include "types/CombatSearchDoor.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141023eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -802,13 +803,6 @@ namespace ns_CombatMember_MergeData {
 // src: public symbol PC_PDB_2019 0x141024980
 // CombatMember::MergeData(arCombatMember)
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-};
 
 class CombatMember {
 public:
@@ -816,7 +810,7 @@ public:
     float fWeightedDPS;
     float fCombatStrength;
     uint32_t Flags;
-    NiRefObject* spCluster;
+    NiPointer<NiRefObject> spCluster;
 public:
     void MergeData(CombatMember* op);
 };
@@ -827,17 +821,7 @@ void CombatMember::MergeData(CombatMember* arCombatMember) {
     fWeightedDPS = fWeightedDPS > a ? fWeightedDPS : a;
     float b = o.fCombatStrength;
     fCombatStrength = fCombatStrength > b ? fCombatStrength : b;
-    NiRefObject* old = spCluster;
-    NiRefObject* nw = o.spCluster;
-    if (old != nw) {
-        if (nw) _InterlockedIncrement(&nw->m_uiRefCount);
-        spCluster = nw;
-        if (old) {
-            long count = _InterlockedDecrement(&old->m_uiRefCount);
-            if (count == 0)
-                old->DeleteThis();
-        }
-    }
+    spCluster = o.spCluster;
     Flags = o.Flags;
 }
 }   // namespace ns_CombatMember_MergeData
@@ -2838,13 +2822,6 @@ private:
     float fTimeStamp;
 };
 
-class CombatActor {
-    BSPointerHandle<Actor> actorHandle;
-    float damagePerSecond;
-    float combatStrength;
-    int flags;
-};
-
 class CombatTarget : public CombatActor {
 public:
     DetectionLevels DetectionLevel;
@@ -3226,8 +3203,7 @@ void CombatGroup::NotifyMemberAttacked(Actor* apMember, Actor* apAttacker)
 
     float* pT = &pcombatTarget->fStealthPoints;
     float fTimer = *pT;
-    if (fTimer >= fCombatStealthPointAttackedMaxValue_uValue_str)
-        fTimer = fCombatStealthPointAttackedMaxValue_uValue_str;
+    fTimer = BSMIN(fTimer, fCombatStealthPointAttackedMaxValue_uValue_str);
     *pT = fTimer;
 
     if (uiSearchCount > 0) {
@@ -8020,10 +7996,7 @@ typedef uint64_t code_t(...);
 struct Object;
 struct CombatHandlePtr_Actor;
 
-struct Object
-{
-    void* clusterHeadingVector; // +0x0
-};
+struct Object;
 
 struct CombatHandlePtr_Actor
 {
@@ -14595,95 +14568,29 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_CombatGroup(RefObject* other)
 }
 
 // @f4 0x1410396c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatCluster_operator_assign_CombatGroup(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatCluster_operator_assign {
+// Only the counted base of the class matters here.
+class CombatCluster : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatCluster_operator_assign
+template NiPointer<ns_NiPointer_CombatCluster_operator_assign::CombatCluster>&
+    NiPointer<ns_NiPointer_CombatCluster_operator_assign::CombatCluster>::operator=(
+        const NiPointer<ns_NiPointer_CombatCluster_operator_assign::CombatCluster>&);
+
 
 // @f4 0x141039700  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatCluster_operator_assign_CombatGroup_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_CombatCluster {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_CombatCluster* NiPointer_CombatCluster_operator_assign_CombatGroup_2(NiPointer_CombatCluster* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatCluster : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatCluster_operator_assign_CombatGroup_2
+template NiPointer<ns_NiPointer_CombatCluster_operator_assign_CombatGroup_2::CombatCluster>&
+    NiPointer<ns_NiPointer_CombatCluster_operator_assign_CombatGroup_2::CombatCluster>::operator=(
+        ns_NiPointer_CombatCluster_operator_assign_CombatGroup_2::CombatCluster*);
+
 
 // @f4 0x141039740  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_CombatGroupDetectionListener_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<CombatGroupDetectionListener>&
+    NiPointer<CombatGroupDetectionListener>::operator=(CombatGroupDetectionListener*);
 
-struct NiPointer_CombatGroupDetectionListener {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_CombatGroupDetectionListener* NiPointer_CombatGroupDetectionListener_operator_assign(NiPointer_CombatGroupDetectionListener* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_CombatGroupDetectionListener_operator_assign
 
 // @f4 0x141039810
 namespace ns_CombatTarget_operator_assign {

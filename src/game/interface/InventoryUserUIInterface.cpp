@@ -3809,11 +3809,6 @@ int InventoryUserUIInterface_lambda_f530f1fc_operator_call(Object4* apArg1, Effe
 
 // @f4 0x140af2c00  game/interface/InventoryUserUIInterface.cpp:1176
 namespace ns_InventoryUserUIInterface_lambda_232f0e82_operator_call {
-struct TESBoundObject
-{
-    uint8_t unk00[0x1A];
-    uint8_t cFormType; // 0x1A
-};
 
 struct Item
 {
@@ -3844,11 +3839,6 @@ uint32_t Visitor::InventoryUserUIInterface_lambda_232f0e82_operator_call(Item* a
 
 // @f4 0x140af2c70  game/interface/InventoryUserUIInterface.cpp:1228
 namespace ns_InventoryUserUIInterface_lambda_18b00a79_operator_call {
-
-struct TESBoundObject {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct BGSInventoryItem {
     TESBoundObject* pObject;
@@ -5178,11 +5168,6 @@ struct TESBoundObject
 {
     uint8_t unk00[0x1a];
     uint8_t cFormType;
-};
-
-struct Object
-{
-    TESBoundObject* vtable;
 };
 
 int BGSInventoryItem_GetEquippedStackID(void* object);
@@ -6738,7 +6723,7 @@ public:
     unsigned int iSize;
 };
 
-namespace InventoryUserUIUtils { class ItemSorter { public: char data[0xa0]; }; }
+namespace InventoryUserUIUtils { class ItemSorter; }
 
 
 struct RemoveLambda { };

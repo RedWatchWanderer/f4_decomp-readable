@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/pathing/PathingCell in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -24,6 +27,8 @@
 #include "enums/BSCRC32.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140776160  shared/pathfinding/pathing/PathingCell.cpp:38
 namespace ns_PathingCell_ctor {
@@ -636,24 +641,20 @@ bool PathingCell_lambda_8f4dbfb6_helper_func_cdecl(void* const& aHandle)
 }   // namespace ns_PathingCell_lambda_8f4dbfb6_helper_func_cdecl
 
 // @f4 0x140776970  bssystem/BSTSmartPointer.h:224
-struct RefCounted {
+struct RefCounted : public BSIntrusiveRefCounted {
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
     virtual void Release(int flags);
-    long uiRefCount;
 };
 
 extern "C" RefCounted** BSTSmartPointer_operator_assign_BSPathingSpace(RefCounted** self, RefCounted** src)
 {
     RefCounted* incoming = *src;
     RefCounted* ptmp = *self;
-    if (incoming != nullptr) {
-        _InterlockedIncrement(&incoming->uiRefCount);
-    }
-    *self = incoming;
+    *self = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(incoming);
     if (ptmp != nullptr) {
-        if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+        if (ptmp->DecRef() == 0) {
             ptmp->Release(1);
         }
     }

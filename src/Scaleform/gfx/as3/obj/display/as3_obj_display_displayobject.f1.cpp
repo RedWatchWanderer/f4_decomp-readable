@@ -270,7 +270,7 @@ public:
 };
 
 namespace AS3 {
-class Value { public: char data[0x20]; };
+class Value;
 namespace Instances {
 namespace fl_geom { class Matrix { public: Render::Matrix2x4<float> GetMatrixF() const; }; }
 namespace fl_display {
@@ -1107,10 +1107,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -1173,12 +1169,10 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1386,9 +1380,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+struct ASStringNode;
 }}
 namespace Scaleform
 {
@@ -1615,11 +1607,6 @@ typedef Matrix4x4<float>    Matrix4F;
 namespace Scaleform { namespace Render {
 template <typename T> T PixelsToTwips(T x) { return T((x) * T(20.)); }
 }}
-namespace Scaleform { namespace Render {
-class Cxform
-{
-};
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;
@@ -1672,11 +1659,6 @@ private:
         Object* VObj;
         const Traits* pTraits;
     };
-    struct VStruct
-    {
-        V1U _1;
-        V2U _2;
-    };
 };
 template <int Stat> class RefCountCollector;
 }}}
@@ -1713,15 +1695,6 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasCode : public HasTraits
-{
-};
-}}}}
 namespace Scaleform {
 template<class T> class AutoPtr
 {
@@ -1745,9 +1718,7 @@ public:
 public:
     virtual void ForEachChild_GC(Collector* prcc, GcOp op) const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -1826,9 +1797,6 @@ class MovieDefImpl;
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 protected:
@@ -1907,9 +1875,7 @@ class Value
 {
     friend class MovieImpl;
 protected:
-    class ObjectInterface : public NewOverrideBase<StatMV_Other_Mem>
-    {
-    };
+    class ObjectInterface;
 };
 typedef Render::DisplayHandle<Render::TreeRoot> MovieDisplayHandle;
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
@@ -1958,15 +1924,9 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, Stat
 public:
     typedef Matrix2F                    Matrix;
     typedef Render::BlendMode           BlendType;
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
+    struct IndirectTransformDataType;
+    struct PerspectiveDataType;
 protected:
     enum FlagMasks
     {

@@ -41,10 +41,6 @@ private:
 
 class TESBoundObject;
 
-namespace BSContainer
-{
-    enum ForEachResult { kStop, kContinue };
-}
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -78,7 +74,7 @@ public:
     {
         BSAutoReadLock lock(&RWLock);
         for (typename BSTArray<BGSInventoryItem>::iterator item = DataA.begin(), end = DataA.end(); item != end; ++item) {
-            if (visitor(*item) != BSContainer::kContinue)
+            if (visitor(*item) != BSContainer::Continue)
                 break;
         }
     }

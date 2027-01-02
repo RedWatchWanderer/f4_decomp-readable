@@ -4,6 +4,8 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
@@ -71,6 +73,9 @@
 #include "BSTScatterTable.h"
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14160e020  bsanimation/AnimationClipDataSingleton.cpp:92
 // src: PDB 1.10.155 name AnimationClipDataSingletonUtils::GetAnimationOffsetDataRelativePath.
@@ -2126,7 +2131,7 @@ void BSLinearInterpolate(const BSTInterpolatorData_NiPoint3 *arData, float afTim
     bool bdataIsZeroBased = arData->startsAtZero();
     float low = !bdataIsZeroBased ? arData->timeAt(0) : 0.0f;
     float high = arData->lastTime();
-    afTime = afTime > high ? high : (afTime >= low ? afTime : low);
+    BSClamp(afTime, low, high);
     bool bfound = false;
     unsigned uifirstGreater = 0;
     float ffirstGreaterTime = 0;
@@ -2180,9 +2185,7 @@ public:
     unsigned int uiSize;
 };
 
-struct SlerpCalculationPolicy
-{
-};
+struct SlerpCalculationPolicy;
 
 // src: PC_PDB_2019 0x1416131d0
 void BSLinearInterpolate(const BSTInterpolatorData<NiQuaternion>& arData, float afTime, NiQuaternion& arOutData, const SlerpCalculationPolicy& arFunctor)
@@ -2212,10 +2215,7 @@ void BSLinearInterpolate(const BSTInterpolatorData<NiQuaternion>& arData, float 
     else
         last = 0.0f;
 
-    if (time > last)
-        time = last;
-    else if (!(time >= first))
-        time = first;
+    BSClamp(time, first, last);
 
     bool bfound = false;
     unsigned int uifirstGreater = 0;
@@ -5220,10 +5220,8 @@ BSTSmartPointer_BoundAnimationData* BSTSmartPointer_operator_assign_AnimationCli
 namespace ns_BSTSmartPointer_operator_assign_AnimationClipDataSingleton_2 {
 // Intrusive ref-counted smart pointer assignment (refcount at offset 0); frees the old object when its count reaches zero.
 
-struct BoundAnimationData
-{
-    volatile long uiRefCount;
-};
+struct BoundAnimationData : public BSIntrusiveRefCounted
+{};
 
 void BoundAnimationData_dtor(BoundAnimationData* a_object);
 
@@ -5236,10 +5234,7 @@ BSTSmartPointer_BoundAnimationData* BSTSmartPointer_operator_assign_AnimationCli
 {
     BoundAnimationData* old = a_this->pPtr;
     if (apRhs != old) {
-        if (apRhs) {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        a_this->pPtr = apRhs;
+        a_this->pPtr = BSTSmartPointerIntrusiveRefCount<BoundAnimationData>::Acquire(apRhs);
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             BoundAnimationData_dtor(old);
             MemoryManager::Instance().Deallocate(old, false);

@@ -645,22 +645,6 @@ namespace Scaleform
                 unsigned char unknown030[0x10];
             };
 
-            namespace Instances
-            {
-                namespace fl
-                {
-                    // src: PDB 1.10.155 (class, base, members LocalName and Ns, GetLocalName)
-                    class QName : public Object
-                    {
-                    public:
-                        const ASString& GetLocalName() const { return LocalName; }
-
-                        ASString LocalName;
-                        SPtr<Namespace> Ns;
-                    };
-                }
-            }
-
             // The object a value holds, with a reference taken
             inline void Value::AddRefObject() const
             {
@@ -713,10 +697,7 @@ namespace Scaleform
                 AS3Builtin_valueOf = 25
             };
 
-            // src: PDB 1.10.155 (class, base)
-            class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
-            {
-            };
+            class StringManager;
 
 
             // src: PC_PDB_2019 0x14207dae0 (function name)

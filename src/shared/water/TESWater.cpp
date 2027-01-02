@@ -2,6 +2,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "NiBound.h"
@@ -83,6 +86,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiProperty.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "types/BSCubeMapCamera.h"
 
 // @f4 0x1407db450  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1730,7 +1735,7 @@ public:
     BSMultiBound* multiBound;
 };
 
-class BSMultiBoundRoom : public BSMultiBoundNode {};
+class BSMultiBoundRoom;
 
 class NiCullingProcess {
 public:
@@ -2373,57 +2378,6 @@ void TESWaterSystem_RemoveLODWater(TESWaterSystem* a, NiAVObject* apLODWater, Ni
 namespace ns_TESWaterSystem_EnableWaterSystem {
 extern uint8_t BSWaterShaderProperty_bEnabled;
 extern uint8_t TESWaterSystem_bUseWater_uValue_str;
-
-class NiAVObject
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void SetAppCulled(uint32_t);
-};
 
 struct TESWaterObject
 {
@@ -3624,11 +3578,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -4636,19 +4585,6 @@ public:
 };
 
 
-// src: RTTI (BSShaderMaterial)
-class BSShaderMaterial : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSShaderMaterial();
-
-    uint32_t unk0C;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
 // src: RTTI (BSWaterShaderMaterial)
 class BSWaterShaderMaterial : public BSShaderMaterial {
 public:
@@ -5224,205 +5160,44 @@ void DestroyNiTPointerMap_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_Wadi
 
 // @f4 0x1407e3eb0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial {
-struct BSWaterShaderMaterial
+struct BSWaterShaderMaterial : public BSIntrusiveRefCounted
 {
 	virtual ~BSWaterShaderMaterial();
-	long uiRefCount;
 };
-
-BSWaterShaderMaterial** BSTSmartPointer_operator_assign_BSWaterShaderMaterial(BSWaterShaderMaterial** apThis, BSWaterShaderMaterial* apRhs)
-{
-	BSWaterShaderMaterial* ptmp = *apThis;
-	if (apRhs != ptmp)
-	{
-		if (apRhs)
-			_InterlockedIncrement(&apRhs->uiRefCount);
-		*apThis = apRhs;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial::BSWaterShaderMaterial, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial::BSWaterShaderMaterial, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial::BSWaterShaderMaterial*);
 
 // @f4 0x1407e3ef0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSCubeMapCamera_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSCubeMapCamera>& NiPointer<BSCubeMapCamera>::operator=(BSCubeMapCamera*);
 
-struct NiPointer_BSCubeMapCamera {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSCubeMapCamera* NiPointer_BSCubeMapCamera_operator_assign(NiPointer_BSCubeMapCamera* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSCubeMapCamera_operator_assign
 
 // @f4 0x1407e3f30  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterDisplacement_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<TESWaterDisplacement>&
+    NiPointer<TESWaterDisplacement>::operator=(const NiPointer<TESWaterDisplacement>&);
+
 
 // @f4 0x1407e3f70  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_TESWaterDisplacement_operator_assign_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<TESWaterDisplacement>& NiPointer<TESWaterDisplacement>::operator=(TESWaterDisplacement*);
 
-struct NiPointer_TESWaterDisplacement {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement_operator_assign_2(NiPointer_TESWaterDisplacement* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_TESWaterDisplacement_operator_assign_2
 
 // @f4 0x1407e3fb0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<TESWaterNormals>& NiPointer<TESWaterNormals>::operator=(const NiPointer<TESWaterNormals>&);
+
 
 // @f4 0x1407e3ff0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, OwnedRef* apObject) {
-    auto next = apObject;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<TESWaterNormals>& NiPointer<TESWaterNormals>::operator=(TESWaterNormals*);
+
 
 // @f4 0x1407e4030  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterReflections_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<TESWaterReflections>&
+    NiPointer<TESWaterReflections>::operator=(const NiPointer<TESWaterReflections>&);
+
 
 // @f4 0x1407e4070  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_TESWaterReflections_operator_assign_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<TESWaterReflections>& NiPointer<TESWaterReflections>::operator=(TESWaterReflections*);
 
-struct NiPointer_TESWaterReflections {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_TESWaterReflections* NiPointer_TESWaterReflections_operator_assign_2(NiPointer_TESWaterReflections* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_TESWaterReflections_operator_assign_2
 
 // @f4 0x1407e4270  shared/water/TESWater.cpp:962
 namespace ns_DoAddWater_operator_call {

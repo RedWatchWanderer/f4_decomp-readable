@@ -5048,21 +5048,7 @@ struct hknpBody;
 struct hknpShape;
 struct hknpShapeKeyMask;
 
-// src: PDB 1.10.155
-struct hknpShapeQueryInfo
-{
-	hkPadSpu<const hknpBody*> m_body;
-	hkPadSpu<const hknpShape*> m_rootShape;
-	hkPadSpu<const hknpShape*> m_parentShape;
-	unsigned __int64 m_shapeKeyPath;
-	hkPadSpu<const hkTransformf*> m_shapeToWorld;
-	hkPadSpu<const hknpShapeKeyMask*> m_shapeKeyMask;
-	hkPadSpu<float> m_shapeConvexRadius;
-	hkPadSpu<unsigned int> m_shapeIsScaled;
-	hkPadSpu<unsigned int> m_shapeScaleMode;
-	hkVector4f m_shapeScale;
-	hkVector4f m_shapeScaleOffset;
-};
+struct hknpShapeQueryInfo;
 
 struct hknpCollisionQueryContext;
 struct hknpClosestPointsQuery;
@@ -6148,10 +6134,6 @@ struct hkcdStaticMeshTreeBase
     };
 };
 
-struct hknpCompressedMeshShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
-{
-};
-
 struct hkcdTreeQueriesStacks
 {
     struct Dynamic
@@ -6326,10 +6308,6 @@ struct hkcdStaticMeshTreeBase
     struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
     {
     };
-};
-
-struct hknpCompressedMeshShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
-{
 };
 
 struct hkcdTreeQueriesStacks
@@ -7386,13 +7364,6 @@ public:
     };
 };
 
-struct hkcdStaticMeshTreeBase
-{
-    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
-    {
-    };
-};
-
 struct hknpCompressedMeshShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
 {
 };
@@ -7563,13 +7534,6 @@ public:
         {
             const typename STORAGE::Node* m_node;
         };
-    };
-};
-
-struct hkcdStaticMeshTreeBase
-{
-    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
-    {
     };
 };
 
@@ -7981,13 +7945,6 @@ public:
         {
             const typename STORAGE::Node* m_node;
         };
-    };
-};
-
-struct hkcdStaticMeshTreeBase
-{
-    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
-    {
     };
 };
 
@@ -10095,12 +10052,6 @@ struct ShapeCastQuery : ShapeCastQueryBase {};
 struct GetClosestPointsToConvexQueryUnscaled : BaseUnaryQuery {};
 } // namespace hknpCompressedMeshShapeInternals
 
-struct hkcdRay {
-    __m128 m_origin;
-    __m128 m_direction;
-    __m128 m_invDirection;
-};
-
 namespace hkcdTreeQueriesStacks {
 struct Dynamic;
 }
@@ -10261,12 +10212,6 @@ struct ShapeCastQuery : ShapeCastQueryBase {};
 struct ShapeCastQueryUnscaled : BaseUnaryQuery {};
 } // namespace hknpCompressedMeshShapeInternals
 
-struct hkcdRay {
-    __m128 m_origin;
-    __m128 m_direction;
-    __m128 m_invDirection;
-};
-
 namespace hkcdTreeQueriesStacks {
 struct Dynamic;
 }
@@ -10425,12 +10370,6 @@ struct RayCastQuery : RayCastQueryBase {};
 template <int MODE>
 struct ShapeCastQuery : ShapeCastQueryBase {};
 } // namespace hknpCompressedMeshShapeInternals
-
-struct hkcdRay {
-    __m128 m_origin;
-    __m128 m_direction;
-    __m128 m_invDirection;
-};
 
 namespace hkcdTreeQueriesStacks {
 struct Dynamic;
@@ -11405,10 +11344,6 @@ struct hkcdStaticMeshTreeBase
     };
 };
 
-struct hknpCompressedMeshShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
-{
-};
-
 struct hkcdTreeQueriesStacks
 {
     struct Dynamic
@@ -11579,10 +11514,6 @@ struct hkcdStaticMeshTreeBase
     struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
     {
     };
-};
-
-struct hknpCompressedMeshShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
-{
 };
 
 // Private stand-in for the body of RayCastWrapperExternal::processChildren: slab-test the ray against both child
@@ -12004,10 +11935,6 @@ struct hkcdStaticMeshTreeBase
     };
 };
 
-struct hknpCompressedMeshShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
-{
-};
-
 namespace hknpCompressedMeshShapeInternals
 {
     // Private stand-in: only the collector pointer (+0x120) is read here.
@@ -12147,13 +12074,6 @@ public:
         {
             const typename STORAGE::Node* m_node;
         };
-    };
-};
-
-struct hkcdStaticMeshTreeBase
-{
-    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
-    {
     };
 };
 
@@ -12323,13 +12243,6 @@ public:
         {
             const typename STORAGE::Node* m_node;
         };
-    };
-};
-
-struct hkcdStaticMeshTreeBase
-{
-    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
-    {
     };
 };
 
@@ -12740,13 +12653,6 @@ public:
         {
             const typename STORAGE::Node* m_node;
         };
-    };
-};
-
-struct hkcdStaticMeshTreeBase
-{
-    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
-    {
     };
 };
 
@@ -21842,9 +21748,6 @@ uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompres
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryScaled_processNode_hknpCompressedMeshShapeTree {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkcdRay {
-    hkVector4f m_origin, m_direction, m_invDirection;
-};
 struct hknpCompressedMeshShapeTree;
 namespace hkcdStaticTree {
 
@@ -24956,24 +24859,6 @@ struct Tree {
 } // namespace hkcdStaticTree
 
 namespace hknpCompressedMeshShapeInternals {
-struct BaseUnaryQuery {
-    float m_pad0[8];
-    __m128 m_codecLow;
-    __m128 m_codecHigh;
-    const hknpCompressedMeshShapeTree* m_tree;
-    const hkcdStaticMeshTreeBase::Section* m_section;
-    const unsigned int* volatile m_primitives;
-    const unsigned int* m_packedVertices;
-    const unsigned long long* m_dataRunBase;
-    const unsigned short* m_sharedIndices;
-    const unsigned int* m_dataRuns;
-    int m_numShared;
-    int m_sectionIndex;
-    int m_lastIndex;
-    char m_pad1[0xc];
-    int m_bitsShift;
-    const KeyMask* m_mask;
-};
 
 struct AabbOverlapsBase {
     float m_pad0[12];
@@ -25162,24 +25047,6 @@ struct Tree {
 } // namespace hkcdStaticTree
 
 namespace hknpCompressedMeshShapeInternals {
-struct BaseUnaryQuery {
-    float m_pad0[8];
-    __m128 m_codecLow;
-    __m128 m_codecHigh;
-    const hknpCompressedMeshShapeTree* m_tree;
-    const hkcdStaticMeshTreeBase::Section* m_section;
-    const unsigned int* volatile m_primitives;
-    const unsigned int* m_packedVertices;
-    const unsigned long long* m_dataRunBase;
-    const unsigned short* m_sharedIndices;
-    const unsigned int* m_dataRuns;
-    int m_numShared;
-    int m_sectionIndex;
-    int m_lastIndex;
-    char m_pad1[0xc];
-    int m_bitsShift;
-    const KeyMask* m_mask;
-};
 
 struct AabbOverlapsBase {
     float m_pad0[12];
@@ -25369,24 +25236,6 @@ struct Tree {
 } // namespace hkcdStaticTree
 
 namespace hknpCompressedMeshShapeInternals {
-struct BaseUnaryQuery {
-    float m_pad0[8];
-    __m128 m_codecLow;
-    __m128 m_codecHigh;
-    const hknpCompressedMeshShapeTree* m_tree;
-    const hkcdStaticMeshTreeBase::Section* m_section;
-    const unsigned int* volatile m_primitives;
-    const unsigned int* m_packedVertices;
-    const unsigned long long* m_dataRunBase;
-    const unsigned short* m_sharedIndices;
-    const unsigned int* m_dataRuns;
-    int m_numShared;
-    int m_sectionIndex;
-    int m_lastIndex;
-    char m_pad1[0xc];
-    int m_bitsShift;
-    const KeyMask* m_mask;
-};
 
 struct AabbOverlapsBase {
     float m_pad0[12];
@@ -25575,24 +25424,6 @@ struct Tree {
 } // namespace hkcdStaticTree
 
 namespace hknpCompressedMeshShapeInternals {
-struct BaseUnaryQuery {
-    float m_pad0[8];
-    __m128 m_codecLow;
-    __m128 m_codecHigh;
-    const hknpCompressedMeshShapeTree* m_tree;
-    const hkcdStaticMeshTreeBase::Section* m_section;
-    const unsigned int* volatile m_primitives;
-    const unsigned int* m_packedVertices;
-    const unsigned long long* m_dataRunBase;
-    const unsigned short* m_sharedIndices;
-    const unsigned int* m_dataRuns;
-    int m_numShared;
-    int m_sectionIndex;
-    int m_lastIndex;
-    char m_pad1[0xc];
-    int m_bitsShift;
-    const KeyMask* m_mask;
-};
 
 struct AabbOverlapsBase {
     float m_pad0[12];
@@ -32332,9 +32163,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -32549,9 +32378,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -32597,18 +32423,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -34659,9 +34475,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -34876,9 +34690,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -34924,18 +34735,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -36946,9 +36747,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -37163,9 +36962,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -37211,18 +37007,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -38311,9 +38097,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -38528,9 +38312,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -38576,18 +38357,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -42691,9 +42462,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -42908,9 +42677,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -42956,18 +42722,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -44100,9 +43856,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -44317,9 +44071,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -44365,18 +44116,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -45542,9 +45283,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -45759,9 +45498,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -45807,18 +45543,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -47341,9 +47067,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -47558,9 +47282,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -47606,18 +47327,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -51418,14 +51129,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
-
 struct Elem
 {
 	char m_pad[2096];
@@ -51472,14 +51175,6 @@ public:
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 template <typename T, typename A>
 class hkArrayIn
@@ -51716,7 +51411,6 @@ struct hkArrayUtil {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -52904,11 +52598,7 @@ namespace ns_hkcdStaticMeshTreeBase_Section_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-struct ThreadContext
-{
-    uint8_t unk00[0x58];
-    void* unk58;
-};
+struct ThreadContext;
 
 void hkcdStaticMeshTreeBase_Section_operator_delete(void* p)
 {
@@ -53046,13 +52736,6 @@ extern "C" void* const hkcdSimdTree_LeafCollector_vftable[];
 extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" void* (__stdcall *imp_TlsGetValue)(unsigned long);
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
 struct hkMemoryRouter {
     char pad[0x58];
     hkMemoryAllocator* m_heap;
@@ -53077,12 +52760,6 @@ namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkcdStaticMeshTree_BuildGeometryProvider_dtor();
-
-struct hkMemoryAllocator {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void blockFree(void* object, uint32_t size) = 0;
-};
 
 struct ThreadData {
     void* unk00;
@@ -53913,45 +53590,6 @@ namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
 template<typename T>
 class hkRefPtr
 {
@@ -54032,26 +53670,6 @@ class hkVector4f
 {
 public:
     __m128 m_quad;
-};
-
-struct hkBool
-{
-    char m_bool;
-};
-
-class hkbEventPayload : public hkReferencedObject
-{
-};
-
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
-
-class hkbEventProperty : public hkbEventBase
-{
 };
 
 struct hkContainerHeapAllocator
@@ -54356,11 +53974,7 @@ Object* hkArrayBase_expandOne_hkcdStaticMeshTreeBase(hkArrayBase* array, void* a
 
 // @f4 0x1415da560  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hknpCompressedMeshShapeTree {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -54428,11 +54042,7 @@ template MeshSlotPair& hkArrayBase<MeshSlotPair>::_expandOne(hkMemoryAllocator& 
 // @f4 0x1415da5b0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_InternalEdgeSortingStruct_expandOne {
 // src: PC_PDB_2019 0x1415da5b0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -54513,11 +54123,7 @@ template ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_expandOne::Primitive& h
 // @f4 0x1415da6f0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hkcdStaticMeshTree {
 // src: PC_PDB_2019 0x1415da6f0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -55131,7 +54737,7 @@ template void hkArrayBase<ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_setSiz
 
 // @f4 0x1415db760  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_Quad {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -56686,45 +56292,6 @@ namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
 template<typename T>
 class hkRefPtr
 {
@@ -56805,26 +56372,6 @@ class hkVector4f
 {
 public:
     __m128 m_quad;
-};
-
-struct hkBool
-{
-    char m_bool;
-};
-
-class hkbEventPayload : public hkReferencedObject
-{
-};
-
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
-
-class hkbEventProperty : public hkbEventBase
-{
 };
 
 struct hkContainerHeapAllocator

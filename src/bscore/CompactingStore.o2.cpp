@@ -100,11 +100,7 @@ struct BlockHeader
     uint64_t uiSize;        // 0x00
 };
 
-struct FreeBlock : BlockHeader
-{
-    FreeBlock* pLeft;               // 0x08
-    FreeBlock* pRight;              // 0x10
-};
+struct FreeBlock;
 
 struct StoreBlock;
 

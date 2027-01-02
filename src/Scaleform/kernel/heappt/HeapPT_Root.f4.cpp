@@ -708,9 +708,7 @@ protected:
 class SysAllocPaged : public SysAllocBase
 {
 public:
-    struct Info
-    {
-    };
+    struct Info;
     virtual void    GetInfo(Info* i) const = 0;
     virtual void*   Alloc(UPInt size, UPInt align) = 0;
     virtual bool    Free(void* ptr, UPInt size, UPInt align) = 0;
@@ -844,9 +842,7 @@ namespace HeapPT {
 struct BinLNode
 {
 };
-struct BinTNode : BinLNode
-{
-};
+struct BinTNode;
 struct ListBin
 {
     enum { BinSize = 8*sizeof(UPInt) };
@@ -973,10 +969,7 @@ void __declspec(dllimport) LeaveCriticalSection(void* lock);
 
 namespace Scaleform {
 namespace Heap {
-class SegVisitor {
-public:
-    virtual ~SegVisitor() {}
-};
+class SegVisitor;
 } // namespace Heap
 
 namespace HeapPT {

@@ -49,21 +49,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
 
-// src: Havok (hkArrayUtil)
-struct hkArrayUtil
-{
-    template <class T>
-    static HK_FORCE_INLINE void destruct(T* t, int numElements)
-    {
-        for (int i = numElements - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-};
-
-
-
 // src: PC_PDB_2019 (hkaFootstepAnalysisInfoContainer)
 class hkaFootstepAnalysisInfoContainer : public hkReferencedObject
 {

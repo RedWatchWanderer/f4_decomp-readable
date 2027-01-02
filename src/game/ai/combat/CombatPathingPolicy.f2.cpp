@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x1411ec8d0  game/ai/combat/CombatPathingPolicy.cpp:100
 struct PathPoint
@@ -185,9 +186,9 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatPathingSearchP
             angle = angle > -1.0f ? (angle < 1.0f ? acosf(angle) : 0.0f) : 3.14159265358979323846f;
             const float farcLength = avoidNodeSphere.fRadius * angle;
             const float fintersectionPercent =
-                (fintersectionMults.end < 1.0f ? fintersectionMults.end : 1.0f) - (fintersectionMults.start > 0.0f ? fintersectionMults.start : 0.0f);
+                (fintersectionMults.end < 1.0f ? fintersectionMults.end : 1.0f) - (BSMAX(fintersectionMults.start, 0.0f));
             const float detour = fintersectionPercent / (fintersectionMults.end - fintersectionMults.start) * farcLength - fintersectionPercent * afDistance;
-            fcost += (detour > 0.0f ? detour : 0.0f) * favoidNodeCost;
+            fcost += (BSMAX(detour, 0.0f)) * favoidNodeCost;
         }
     }
     if (fcost < real_7f7fffff)

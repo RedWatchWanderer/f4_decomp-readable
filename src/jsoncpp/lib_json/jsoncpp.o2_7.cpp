@@ -203,10 +203,7 @@ namespace ns_Json_StyledWriter_write {
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledWriter::write)
 
 namespace Json {
-class Value {
-private:
-  char opaque_[0x28];
-};
+class Value;
 class Writer {
 public:
   virtual ~Writer();

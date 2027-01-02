@@ -6527,10 +6527,7 @@ inline void operator delete(void*, void*) throw()
 {
 }
 
-namespace bnet_std {
-struct void_t {
-};
-}  // namespace bnet_std
+  // namespace bnet_std
 
 namespace bnet {
 

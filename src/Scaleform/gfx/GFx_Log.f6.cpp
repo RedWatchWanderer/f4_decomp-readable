@@ -275,11 +275,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
@@ -295,13 +290,7 @@ public:
 };
 }
 namespace Scaleform {
-class Memory
-{
-public:
-    static void* __stdcall Alloc(UPInt size, UPInt align)                          ;
-    static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size, UPInt align)                          ;
-};
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -429,15 +418,10 @@ class Formatter : public FmtResource
 class NumericBase
 {
 };
-class DoubleFormatter : public Formatter, public NumericBase, public String::InitStruct
-{
-};
 class FormatterFactory
 {
 };
-class LocaleProvider : public FormatterFactory
-{
-};
+class LocaleProvider;
 class MsgFormat : String::InitStruct
 {
 public:

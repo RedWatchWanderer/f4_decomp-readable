@@ -3205,11 +3205,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -3247,17 +3242,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3393,11 +3378,6 @@ enum GStatRenderer
         StatRender_Font_Mem
 };
 }
-namespace Scaleform { namespace Render {
-class Color
-{
-};
-}}
 namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
@@ -3410,9 +3390,6 @@ class HashSetBase
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class TextFormat : public NewOverrideBase<StatRender_Text_Mem>
-{
-};
 template <typename T>
 struct CachedValue
 {
@@ -3433,9 +3410,7 @@ namespace Scaleform { namespace Render {
 class TextLayout : public RefCountBase<TextLayout, StatRender_Text_Mem>
 {
 public:
-    class Builder
-    {
-    };
+    class Builder;
 };
 }}
 namespace Scaleform {
@@ -3522,11 +3497,6 @@ namespace Scaleform {
 namespace GFx {
 using Render::RectF;
 }}
-namespace Scaleform { namespace Render { namespace Text {
-class WordWrapHelper
-{
-};
-}}}
 namespace Scaleform {
 namespace GFx {
 class State :  public RefCountBase<State, Stat_Default_Mem>
@@ -3631,11 +3601,7 @@ template <typename T> inline const T PMin(const T a, const T b) { return (a < b)
 template <typename T> inline const T PMax(const T a, const T b) { return (b < a) ? a : b; }
 }
 
-class KeyModifiers
-{
-public:
-    UByte States;
-};
+class KeyModifiers;
 
 namespace Render {
 template<typename T>
@@ -3792,11 +3758,7 @@ public:
     const KeyMapEntry* Find(unsigned keyCode, const KeyModifiers& specKeys, KeyState state) const;
 };
 
-class Clipboard
-{
-public:
-    void ReservedC();
-};
+class Clipboard;
 
 namespace Text {
 using Render::RectF;

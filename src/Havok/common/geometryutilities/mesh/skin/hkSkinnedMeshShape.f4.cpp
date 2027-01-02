@@ -151,11 +151,7 @@ class hkSkinnedMeshShape : public hkReferencedObject
 		struct BoneSetIdDiscriminant;
 		typedef hkHandle<hkUint16, 0xFFFF, BoneSetIdDiscriminant> BoneSetId;
 
-		struct BoneSet
-		{
-			hkUint16 m_boneBufferOffset;
-			hkUint16 m_numBones;
-		};
+		struct BoneSet;
 
 		struct BoneSection
 		{
@@ -403,11 +399,7 @@ class hkSkinnedMeshShape : public hkReferencedObject
 		struct BoneSetIdDiscriminant;
 		typedef hkHandle<hkUint16, 0xFFFF, BoneSetIdDiscriminant> BoneSetId;
 
-		struct BoneSet
-		{
-			hkUint16 m_boneBufferOffset;
-			hkUint16 m_numBones;
-		};
+		struct BoneSet;
 
 		struct BoneSection
 		{

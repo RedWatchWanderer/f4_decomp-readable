@@ -1123,12 +1123,6 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;                   // 0x1a
-};
-
 struct Entry
 {
     TESForm* target;       // 0x00

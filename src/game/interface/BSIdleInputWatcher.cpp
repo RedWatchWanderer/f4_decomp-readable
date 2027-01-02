@@ -49,13 +49,13 @@ struct State
 
 int BSIdleInputWatcher_ProcessEvent(State* state, Key* arEvent)
 {
-    void* a = *(void**)InterfaceStrings_QLoadingMenu();
+    void* a = ((BSFixedString*)(InterfaceStrings_QLoadingMenu()))->pData;
     if (arEvent->MenuName != a)
     {
-        void* b = *(void**)InterfaceStrings_QConsole();
+        void* b = ((BSFixedString*)(InterfaceStrings_QConsole()))->pData;
         if (arEvent->MenuName != b)
         {
-            void* c = *(void**)InterfaceStrings_QMainMenu();
+            void* c = ((BSFixedString*)(InterfaceStrings_QMainMenu()))->pData;
             if (arEvent->MenuName != c)
                 return Continue;
         }

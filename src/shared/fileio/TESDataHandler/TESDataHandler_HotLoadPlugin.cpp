@@ -28,6 +28,7 @@
 #include "shared/ArrayEqualFunctor.h"
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryManagerTreeForm.h"
+#include "shared/bscoremath.h"
 
 inline int BSstrcpy(char* apDest, size_t auiSize, const char* apSrc)
 {
@@ -44,12 +45,6 @@ inline int BSstricmp(const char* apStr1, const char* apStr2)
     return _stricmp(apStr1, apStr2);
 }
 
-template <class T>
-inline T BSMIN(T a, T b)
-{
-    return a < b ? a : b;
-}
-
 class GridCellArray;
 class NiAVObject;
 class NiNode;
@@ -61,15 +56,6 @@ class PeriodicUpdateTimer;
 class PlayerCharacter;
 class QueuedPromoteQuestTask;
 
-enum IO_TASK_PRIORITY : int
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5
-};
 
 namespace BSContainer
 {

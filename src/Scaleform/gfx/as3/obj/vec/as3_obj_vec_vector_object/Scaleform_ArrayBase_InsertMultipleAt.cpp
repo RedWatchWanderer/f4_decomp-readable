@@ -54,16 +54,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
-};
-
 template <class C>
 class Ptr
 {
@@ -410,19 +400,6 @@ public:
     VU value;
 };
 
-namespace Instances { namespace fl_events {
-class EventDispatcher
-{
-public:
-    struct Listener
-    {
-        Listener() : Priority(0) {}
-
-        int Priority;
-        Value mFunction;
-    };
-};
-} }
 } }
 
 // src: PC_PDB_2019 0x1422ca7c0

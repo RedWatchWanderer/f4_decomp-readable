@@ -544,11 +544,6 @@ struct hknpBodyId {
     }
 };
 
-struct hkAabb16 {
-    uint16_t m_min[4];
-    uint16_t m_max[4];
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;
@@ -3753,9 +3748,7 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
     const hknpBody* m_body;
 };
 
-struct hknpShapeQueryInfo {
-    uint8_t unk00[0x60];
-};
+struct hknpShapeQueryInfo;
 
 class hknpCollisionQueryDispatcherBase;
 class hknpShapeTagCodec;
@@ -8497,16 +8490,6 @@ struct hknpShapeQueryInfo
     hkVector4f m_shapeScaleOffset;
 };
 
-struct hknpCollisionQueryType
-{
-    enum Enum
-    {
-        UNDEFINED,
-        RAY_CAST,
-        SHAPE_CAST
-    };
-};
-
 class hknpCollisionFilter : public hkReferencedObject
 {
 public:
@@ -9417,15 +9400,6 @@ struct hknpCollisionResult
     int m_hitResult;
 };
 
-class hknpCollisionQueryCollector
-{
-public:
-    virtual ~hknpCollisionQueryCollector();
-    virtual void vf01();
-    virtual void reset() = 0;
-    virtual void addHit(const hknpCollisionResult& hit) = 0;
-};
-
 class hknpCompositeShape : public hknpShape
 {
 public:
@@ -10203,15 +10177,6 @@ struct hknpCollisionResult
     BodyInfo m_hitBodyInfo;
     int m_queryType;
     int m_hitResult;
-};
-
-class hknpCollisionQueryCollector
-{
-public:
-    virtual ~hknpCollisionQueryCollector();
-    virtual void vf01();
-    virtual void reset() = 0;
-    virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
 class hknpCompositeShape : public hknpShape
@@ -11338,16 +11303,6 @@ struct hknpShapeQueryInfo
     hkPadSpu<unsigned int> m_shapeScaleMode;
     hkVector4f m_shapeScale;
     hkVector4f m_shapeScaleOffset;
-};
-
-struct hknpCollisionQueryType
-{
-    enum Enum
-    {
-        UNDEFINED,
-        RAY_CAST,
-        SHAPE_CAST
-    };
 };
 
 class hknpCollisionFilter : public hkReferencedObject
@@ -13485,7 +13440,6 @@ struct hkcdTreeQueriesStacks
 // Physics stubs matching Fallout 4 PDB exact layouts
 struct hknpCollisionQueryType { enum Enum { AABB_OVERLAPS = 5 }; };
 struct hknpCollisionDispatchType { enum Enum {}; };
-struct hknpShapeType { enum Enum {}; };
 class hkRefCountedProperties;
 class hknpShapeKeyMask;
 class hknpCollisionQueryDispatcherBase;
@@ -13512,7 +13466,6 @@ struct hknpMaterialId
 struct hknpCollisionFlags { hkUint32 m_flags; };
 struct hknpMotionId { hkUint32 m_value; };
 struct hknpBodyQualityId { hkUint8 m_value; };
-struct hkAabb16 { hkUint16 m_min[4]; hkUint16 m_max[4]; };
 struct hkcdSimdTree { hkUint64 m_pad[3]; };
 
 template <typename T>
@@ -14134,7 +14087,6 @@ struct hkcdTreeQueriesStacks
 // Physics stubs matching Fallout 4 PDB exact layouts
 struct hknpCollisionQueryType { enum Enum { AABB_OVERLAPS = 5 }; };
 struct hknpCollisionDispatchType { enum Enum {}; };
-struct hknpShapeType { enum Enum {}; };
 class hkRefCountedProperties;
 class hknpShapeKeyMask;
 class hknpCollisionQueryDispatcherBase;
@@ -14161,7 +14113,6 @@ struct hknpMaterialId
 struct hknpCollisionFlags { hkUint32 m_flags; };
 struct hknpMotionId { hkUint32 m_value; };
 struct hknpBodyQualityId { hkUint8 m_value; };
-struct hkAabb16 { hkUint16 m_min[4]; hkUint16 m_max[4]; };
 struct hkcdSimdTree { hkUint64 m_pad[3]; };
 
 template <typename T>
@@ -16211,7 +16162,6 @@ struct hknpCollisionQueryType
 };
 
 struct hknpCollisionDispatchType { enum Enum {}; };
-struct hknpShapeType { enum Enum {}; };
 
 class hknpShape : public hkReferencedObject
 {
@@ -17198,41 +17148,14 @@ template struct hkArray<Elem>;
 
 // @f4 0x14168d810  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_dtor {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x14168d810)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+// hkcdDynamicTree::CodecRawUint
+struct CodecRawUint
+{
+    char unknown[0x30];
 };
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[6];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_dtor::CodecRawUint, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x14168d870  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DynamicStorage32_SAHBin {
@@ -17392,41 +17315,13 @@ template hkArrOut<Elem, hkContainerHeapAllocator>::~hkArrOut();
 
 // @f4 0x14168d9f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkAabb_hkContainerTempAllocator_dtor {
-// src: PC_PDB_2019 0x140060630 (twin 0x14168d9f0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct hkAabb
+{
+    char unknown[0x20];
 };
-
-extern "C" void* hkContainerTempAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[4];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkAabb_hkContainerTempAllocator_dtor
+template hkArray<ns_hkArray_hkAabb_hkContainerTempAllocator_dtor::hkAabb, hkContainerTempAllocator>::~hkArray();
+
 
 // @f4 0x14168da80  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_unsigned_int_64_hkContainerHeapAllocator_dtor {
@@ -17723,13 +17618,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -18268,12 +18156,6 @@ public:
 
 
 
-class hkbEventPayload : public hkReferencedObject
-{
-};
-
-
-
 struct hkContainerHeapAllocator
 {
     struct Allocator : public hkMemoryAllocator
@@ -18304,10 +18186,6 @@ public:
 
 namespace hkcdDynamicTree
 {
-    struct DynamicStorage16
-    {
-        typedef unsigned short Index;
-    };
 
     struct DynamicStorage32
     {
@@ -18351,10 +18229,6 @@ template ns_hkArrayBase_hkcdDynamicTree_CodecRawUint_expandBy::hkcdDynamicTree::
 // @f4 0x14168e780  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_hkcdStaticTree {
 class hkMemoryAllocator;
-
-struct hkContainerHeapAllocator
-{
-};
 
 class hkArrayUtil
 {
@@ -18477,7 +18351,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x14168e890  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_DynamicStorage32_SAHTask {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -18635,45 +18509,6 @@ namespace ns_hkArrayBase_clear_DynamicStorage32_SAHBin {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
 template<typename T>
 class hkRefPtr
 {
@@ -18756,26 +18591,6 @@ public:
     __m128 m_quad;
 };
 
-struct hkBool
-{
-    char m_bool;
-};
-
-class hkbEventPayload : public hkReferencedObject
-{
-};
-
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
-
-class hkbEventProperty : public hkbEventBase
-{
-};
-
 struct hkContainerHeapAllocator
 {
     struct Allocator : public hkMemoryAllocator
@@ -18812,19 +18627,10 @@ public:
 
 namespace hkcdDynamicTree
 {
-    struct DynamicStorage16
-    {
-        typedef unsigned short Index;
-    };
 
     struct DynamicStorage32
     {
         typedef unsigned int Index;
-    };
-
-    struct DynamicStoragePtr
-    {
-        typedef unsigned __int64 Index;
     };
 
     template<typename DynamicStorage32AGE>
@@ -19713,14 +19519,7 @@ public:
 
 namespace hkcdStaticTree
 {
-struct Codec3Axis6
-{
-    __forceinline hkUint32 getData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
-
-    hkUint8 m_xyz[3];
-    hkUint8 m_hiData;
-    hkUint16 m_loData;
-};
+struct Codec3Axis6;
 
 class DynamicStorage6
 {
@@ -20757,13 +20556,6 @@ struct hknpCollisionQuery
     hkPadSpu<const hknpCollisionFilter*> m_filter;
     hknpQueryFilterData m_filterData;
     hkPadSpu<hkUint8> m_levelOfDetail;
-};
-
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
 };
 
 struct hknpShapeCastQuery : hknpCollisionQuery

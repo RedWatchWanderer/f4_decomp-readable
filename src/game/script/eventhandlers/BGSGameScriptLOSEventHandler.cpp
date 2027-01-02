@@ -1,4 +1,7 @@
 // Functions of game/script/eventhandlers/BGSGameScriptLOSEventHandler in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -34,6 +37,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14132fd00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
@@ -840,12 +845,7 @@ bool LOSDirectEventData::Update(bool& arPerformedLOSCheck, const BSScript::IObje
 
 // @f4 0x141331d80  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:563
 namespace ns_GameScript_Internal_LOSDirectEventData_PreSave {
-// The save string table.  src: PC_PDB_2019
-class WritableStringTable
-{
-public:
-    void AddToStringTable(BSFixedString const& str);
-};
+class WritableStringTable;
 
 // The save/load interface.  src: PC_PDB_2019
 class IVMSaveLoadInterface
@@ -891,10 +891,7 @@ void LOSDirectEventData::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) cons
 // @f4 0x141331de0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:575
 namespace ns_GameScript_Internal_LOSDirectEventData_Save {
 
-struct WritableStringTable
-{
-    uint64_t spStringTable;
-};
+struct WritableStringTable;
 
 struct IVMSaveLoadInterface
 {
@@ -3090,26 +3087,14 @@ void GameScript_Internal_LOSEventData_dtor(LOSEventData* self)
 
 // @f4 0x141334dd0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_LOSEventData {
-struct LOSEventData
+struct LOSEventData : public BSIntrusiveRefCounted
 {
 	virtual ~LOSEventData();
-	long uiRefCount;
 };
-
-LOSEventData** BSTSmartPointer_operator_assign_LOSEventData(LOSEventData** apThis, LOSEventData* apRhs)
-{
-	LOSEventData* ptmp = *apThis;
-	if (apRhs != ptmp)
-	{
-		if (apRhs)
-			_InterlockedIncrement(&apRhs->uiRefCount);
-		*apThis = apRhs;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_LOSEventData
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_LOSEventData::LOSEventData, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_LOSEventData::LOSEventData, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_LOSEventData::LOSEventData*);
 
 // @f4 0x141334e10  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler {

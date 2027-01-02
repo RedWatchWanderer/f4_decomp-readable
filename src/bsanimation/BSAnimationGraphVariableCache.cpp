@@ -419,11 +419,7 @@ uint32_t BSTArray_Add_AnimVariableCacheInfo(uint8_t *self,uint8_t *aP0, uint8_t 
 
 // @f4 0x141721a30  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_AnimVariableCacheInfo {
-struct Object
-{
-    void* data;
-    void* unk08;
-};
+struct Object;
 
 void BSFixedString_ctor_2(void* destination, const Object* source);
 

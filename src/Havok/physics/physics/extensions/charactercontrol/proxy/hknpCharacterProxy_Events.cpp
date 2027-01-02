@@ -166,14 +166,10 @@ void hknpCharacterProxyInternals::fireContactAdded(void* contact)
 
 // @f4 0x141a8bfe0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:69
 namespace ns_hknpCharacterProxyInternals_fireContactRemoved {
-struct hknpCharacterProxyListener {
-    void* vtable;
-};
+class hknpCharacterProxyListener;
 
 struct hknpCharacterProxy {
-    struct Contact {
-        char pad_0[64];
-    };
+    struct Contact;
     char pad_0[0x100];
     hknpCharacterProxyListener** m_listeners;
     int m_listener_count;

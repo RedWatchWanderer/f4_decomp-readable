@@ -827,15 +827,6 @@ public:
     uint16_t usUniqueID;
 };
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
-
 }  // namespace GameScript
 
 namespace BSScript {

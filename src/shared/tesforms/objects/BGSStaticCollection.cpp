@@ -1,6 +1,8 @@
 // Functions of shared/tesforms/objects/BGSStaticCollection in the original source (src: PDB 1.10.155).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
@@ -63,6 +65,8 @@
 #include "NiAVObject.h"
 #include "enums/COL_LAYER.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1402fc770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -387,32 +391,6 @@ public:
     float m_colorRemappingIndex;        // 38 MODC
 };
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 // src: symbol map (BGSLocalizedString)
 struct BGSLocalizedString
@@ -3751,31 +3729,13 @@ void std_Func_class_dtor_TESBoundObject(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_TESBoundObject
 
 // @f4 0x140302900  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_TESBoundObject {
+class TESBoundObject;
+namespace BGSStaticCollection { class REF_COL_DATA; }
+}   // namespace ns_std_function_dtor_TESBoundObject
+template std::function<void(ns_std_function_dtor_TESBoundObject::TESBoundObject*,
+    const ns_std_function_dtor_TESBoundObject::BGSStaticCollection::REF_COL_DATA&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_TESBoundObject();
-};
-
-void ObjectStub::std_function_dtor_TESBoundObject()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x140302b10
 namespace ns_BSMeshCombiner_dtor {
@@ -3951,10 +3911,8 @@ void BGSStaticCollection_RootFacade_dtor(RootFacade* self) {
 
 // @f4 0x140302da0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BGSStaticCollection {
-struct BGSStaticCollection_RootFacade_HandleArray
-{
-    long uiRefCount;
-};
+struct BGSStaticCollection_RootFacade_HandleArray : public BSIntrusiveRefCounted
+{};
 
 struct BSTSmartPointer_BGSStaticCollection_RootFacade_HandleArray
 {
@@ -3969,9 +3927,7 @@ BSTSmartPointer_BGSStaticCollection_RootFacade_HandleArray* BSTSmartPointer_oper
     BGSStaticCollection_RootFacade_HandleArray* oldObject = self->pPtr;
     if (newObject != oldObject)
     {
-        if (newObject != NULL)
-            _InterlockedIncrement(&newObject->uiRefCount);
-        self->pPtr = newObject;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<BGSStaticCollection_RootFacade_HandleArray>::Acquire(newObject);
         BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(oldObject);
     }
     return self;

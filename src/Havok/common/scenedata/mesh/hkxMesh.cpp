@@ -545,7 +545,7 @@ template void hkArrayBase<hkRefPtr<hkxMeshSection> >::_clearAndDeallocate(hkMemo
 
 // @f4 0x141a88d60  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkGeometry_Triangle_insertAt {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 
 class hkGeometry {
 public:

@@ -41,10 +41,6 @@ struct AtomicOpsRawBase
 {
     struct ReleaseSync {  };
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
-};
 struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
 {
     typedef LONG64      T;
@@ -153,22 +149,10 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -184,9 +168,6 @@ public:
     inline RefCountImplCore() : RefCount(1) { }
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 public:
@@ -198,9 +179,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -338,9 +316,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -351,18 +327,11 @@ class Mutex : public Waitable, public AcquireInterface
 class WaitCondition
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
-class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
-{
-};
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 enum ImageTarget
@@ -496,9 +465,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -564,9 +531,7 @@ struct EntryListAccessor
 {
 };
 typedef List2<Entry, EntryListAccessor> EntryList;
-class EntryData
-{
-};
+class EntryData;
 class RenderNotify
 {
 public:
@@ -645,9 +610,6 @@ enum FenceType
 {
     FenceType_Vertex,
     FenceType_Fragment
-};
-class FenceImpl
-{
 };
 class Fence
 {

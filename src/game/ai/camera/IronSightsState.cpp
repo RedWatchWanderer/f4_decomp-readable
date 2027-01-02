@@ -87,11 +87,7 @@ struct NiMatrix33
     float m[3][3];
 };
 
-struct Transform
-{
-    NiMatrix33 rotate;
-    NiPoint3 translate;
-};
+struct Transform;
 
 struct Node
 {

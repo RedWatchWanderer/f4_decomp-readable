@@ -105,6 +105,7 @@
 #include "BSTEventSource.inl"
 #include "shared/BSTTuple.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1401ee010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_lambda_3917b636_operator_call {
@@ -7426,10 +7427,7 @@ ForEachResult GridConnectionChecker::Workshop_lambda_929d9fe2_operator_call(cons
 
 // @f4 0x140203b40  shared/misc/Workshop.cpp:3880
 namespace ns_Workshop_lambda_da5f5823_operator_call {
-struct Node {
-    uint64_t Entries[6];
-    Node* children[1];
-};
+struct Node;
 
 struct Root {
     uint8_t pad0[0x10];
@@ -8051,7 +8049,7 @@ void* TerminalUtils_GetTerminalLinkKeyword(TESObjectREFR& arRefr)
     BSTArrayBase_ctor(&keywordA.iSize);
 
     void** vtable = *(void***)&arRefr.keywordSource;
-    reinterpret_cast<IKeywordFormBase*>(&arRefr.keywordSource)->CollectAllKeywords(&keywordA, 0);
+    reinterpret_cast<IKeywordFormBase*>(&arRefr.keywordSource)->CollectAllKeywords(reinterpret_cast<BSScrapArray<BGSKeyword const *>&>(keywordA), 0);
 
     Keyword** begin = (Keyword**)keywordA.pBuffer;
     if (keywordA.iSize == 0)
@@ -8124,15 +8122,6 @@ struct TESObjectCELL;
 struct ActorValueSink;
 
 class TESFileArray;
-struct TESBoundObject
-{
-    const void* vtable;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct SinkStorage
 {
@@ -8210,12 +8199,6 @@ void TerminalUtils_UnlinkFromTerminal(void* arTerminalLink)
 
 // @f4 0x140204b30  shared/misc/Workshop.cpp:4353
 namespace ns_Workshop_lambda_f54552cd_operator_call {
-
-struct TESBoundObject
-{
-    char pad00[0x1A];
-    uint8_t cFormType;
-};
 
 struct TESObjectREFR
 {
@@ -9127,11 +9110,6 @@ unsigned int GetBuildCount(const WorkshopMenuNode &arNode, unsigned int &arStore
 
 // @f4 0x140206e10  shared/misc/Workshop.cpp:9732
 namespace ns_Workshop_CollectLinkedWorkshopContainers {
-struct TESBoundObject
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 struct TESObjectREFR
 {
@@ -10109,14 +10087,7 @@ struct TESWorldSpace;
 
 namespace Workshop
 {
-struct ContextData
-{
-    NiPoint3 LookPos;
-    NiPoint3 LookDir;
-    float fZAngle;
-    TESObjectCELL* pParentCell;
-    TESWorldSpace* pWorldSpace;
-};
+struct ContextData;
 
 void SetAdjustmentMode(ContextData const& arContext, bool abUseAdjust);
 void UpdatePlacementItemTransl(NiPoint3 const& arTransl, ContextData const& arContext);
@@ -13521,11 +13492,7 @@ void Workshop_UpdateItemZRot(bool abClockwiseRotation, float afGain, bool aJump)
         }
     }
 
-    if (afGain > 1.0f) {
-        afGain = 1.0f;
-    } else if (!(afGain >= 0.0f)) {
-        afGain = 0.0f;
-    }
+    BSClamp(afGain, 0.0f, 1.0f);
     if (Workshop_bSnapMode) {
         afGain = 1.0f;
     }

@@ -878,7 +878,7 @@ void PerkAccumulatorFunc::CreatePerkObject(const BGSPerk *apPerk, unsigned auiCu
 // @f4 0x140b39f00  game/interface/menus/LevelUpMenu.cpp:709
 namespace ns_PerkAccumulatorFunc_PopulateItem {
 struct Object { const char* text; };
-struct ObjectInterface {void* methods; void* pMovieRoot;};
+struct ObjectInterface;
 struct Value;
 void Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);

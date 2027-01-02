@@ -16,9 +16,6 @@ typedef unsigned long       UInt32;
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   ;
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -157,7 +154,7 @@ class Memory
 public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -332,9 +329,7 @@ public:
 };
 }
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 template <class T>
@@ -540,9 +535,7 @@ class TextureImage : public Image
 }}
 namespace Scaleform { namespace Render {
 class FontCacheHandle;
-struct TextureGlyph : public RefCountBase<TextureGlyph, Stat_Default_Mem>
-{
-};
+struct TextureGlyph;
 struct GlyphParam
 {
     FontCacheHandle*    pFont;

@@ -448,17 +448,6 @@ public:
 };
 
 
-class TESTexture : public BaseFormComponent
-{
-public:
-    BSFixedString TextureName;
-};
-
-class TESIcon : public TESTexture
-{
-public:
-};
-
 class TESEnchantableForm : public BaseFormComponent
 {
 public:

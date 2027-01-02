@@ -6492,10 +6492,7 @@ void BSTScatterTableBase_dtor_uint64_BSFixedString(void* tablePtr)
 
 // @f4 0x140cf7fc0
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSFixedString_dtor {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 

@@ -15,13 +15,7 @@ public:
     {
         Element* m_next;
     };
-    struct Block
-    {
-        Block* m_next;
-        unsigned char* m_elementsAlloc;
-        unsigned char* m_elements;
-        hk_size_t m_numElements;
-    };
+    struct Block;
 
     __forceinline void* alloc()
     {

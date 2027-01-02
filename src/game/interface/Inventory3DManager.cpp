@@ -2283,10 +2283,7 @@ class BSStringT_char_1 {
 };
 
 
-class TESBoundObject {
- public:
-  virtual ~TESBoundObject();
-};
+class TESBoundObject;
 
 struct TESDescription {
   void Get(BSStringT_char_1* apOut, TESForm* apParent);
@@ -6706,9 +6703,7 @@ extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry* item);         
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSMaterialDB;  // material entry database singleton
 
 
-struct Entry {
-    char pad[0xC];
-};
+struct Entry;
 
 // One bucket of the release queue: a lock, its head and its tail link.
 struct EntryQueue {

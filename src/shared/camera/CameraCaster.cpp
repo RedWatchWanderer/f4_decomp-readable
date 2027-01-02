@@ -1135,11 +1135,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -1728,8 +1723,8 @@ struct hknpShapeCastQueryResult {
     int32_t m_hitBodyInfo_m_shapeCollisionFilterInfo;
 };
 
-struct bhkWorld {};
-struct Camera {};
+class bhkWorld;
+struct Camera;
 struct Global {
     uint8_t unk00[0x40];
     uint32_t flag;
@@ -5049,15 +5044,6 @@ public:
     hkVector4f m_translation;
 };
 
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
-};
-
 namespace
 {
 __forceinline void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<ClosestPointsFunc>& dispatchTable,
@@ -5417,15 +5403,6 @@ public:
     int m_coreShapeSize;
     hkVector4f m_scale;
     hkVector4f m_translation;
-};
-
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
 };
 
 namespace
@@ -6087,12 +6064,6 @@ struct hknpQueryFilterData
     hknpMaterialId m_materialId;
     hkUint32 m_collisionFilterInfo;
     hkUint64 m_userData;
-};
-
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
 };
 
 struct hknpShapeQueryInfo

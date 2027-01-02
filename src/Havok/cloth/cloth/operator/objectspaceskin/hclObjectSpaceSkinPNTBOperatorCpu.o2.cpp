@@ -103,30 +103,6 @@ namespace hclNSObjectSpaceDeformer
 			}
 		};
 
-		struct VertexData
-		{
-			hkVector4f m_blendValue;
-		};
-	};
-
-	struct SIMDComponent : public BaseComponent
-	{
-		const hclVectorBuffer& m_vectorBuffer;
-
-		__forceinline SIMDComponent(const hclVectorBuffer& vecBuf, hkUint16, hkUint16)
-			: m_vectorBuffer(vecBuf)
-		{
-		}
-
-		__forceinline void store(hkUint16 vertexIndex, BaseComponent::BlendData& data) const
-		{
-			const hclVectorBuffer& buffer = m_vectorBuffer;
-			const hkUlong offset = static_cast<hkUlong>(vertexIndex) * buffer.m_stride;
-			hkVector4f* ptr = reinterpret_cast<hkVector4f*>(reinterpret_cast<char*>(buffer.m_bufferStart) + offset);
-			*ptr = data.m_component;
-		}
-
-		__forceinline void nextBatch() {}
 	};
 
 	struct FloatComponent : public BaseComponent

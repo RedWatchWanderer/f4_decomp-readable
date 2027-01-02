@@ -1029,7 +1029,7 @@ class hkReferencedObject {};
 
 class hkgpConvexHull {
 public:
-    struct Vertex {};
+    struct Vertex;
 
 private:
     hkReferencedObject base00;
@@ -7247,13 +7247,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -7936,11 +7929,7 @@ template void hkArrayBase<hkVector4f>::_optimizeCapacity(hkMemoryAllocator&, int
 
 // @f4 0x141825e60  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -8441,7 +8430,6 @@ namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpCo
 struct Item { unsigned char m_data[64]; void* m_pool; };   // the members used here
 struct Pool { char pad00[0xa00]; Item* m_free; char pada08[0x10]; int m_used; };   // the members used here
 struct hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Vertex_32 { Pool* m_firstPool; };   // the members used here
-struct hkVector4f { char pad00[0x10]; };   // the members used here
 struct Vertex   // the members used here
 {
     char pad00[0x8];

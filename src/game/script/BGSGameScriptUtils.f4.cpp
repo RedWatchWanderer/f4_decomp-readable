@@ -1095,10 +1095,6 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
 // @f4 0x14135b850  game/script/BGSGameScriptUtils.cpp:936
 namespace ns_GameScript_CheckDetectionLOSValid {
 
-class PlayerCharacter : public Actor
-{
-};
-
 // The player.
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
@@ -3453,9 +3449,7 @@ class BGSLocation : public TESForm
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSKeyword : public TESForm
-{
-};
+class BGSKeyword;
 
 // BSScript::Internal::CreateVarFromValue<BGSKeyword>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSKeyword(BGSKeyword* apValue, BSScript::IVirtualMachine& arVM);
@@ -3798,10 +3792,6 @@ class BGSLocation : public TESForm
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSKeyword : public TESForm
-{
-};
-
 // BSScript::Internal::CreateVarFromValue<TESForm>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(TESForm* apValue, BSScript::IVirtualMachine& arVM);
 
@@ -3986,10 +3976,6 @@ class BGSLocation : public TESForm
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
-
-class BGSKeyword : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<TESForm>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(TESForm* apValue, BSScript::IVirtualMachine& arVM);
@@ -5244,10 +5230,6 @@ class BGSLocation : public TESForm
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
-
-class BGSKeyword : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<TESForm>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(TESForm* apValue, BSScript::IVirtualMachine& arVM);

@@ -33,6 +33,7 @@
 #include "types/CombatAnimation.h"
 #include "enums/BSContainer.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141011200  game/ai/combat/CombatCoverUtilities.cpp:2747
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {
@@ -1032,10 +1033,7 @@ AStarNode* CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPo
     const NiPoint3 step = parentNode.kPosition - arNode.kPosition;
     float cost = searchPolicy.CalculateCost(parentNode, arNode, arLink,
                                             sqrtf(step.x * step.x + step.y * step.y + step.z * step.z));
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
-        cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (cost < 0.0f)
-        cost = 0.0f;
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     cost = cost * afCostMult + apParentNode->fCost;
 
     const uint32_t key = arNode.GetKey();
@@ -1161,10 +1159,7 @@ void CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFi
     float dy = parentNode.Location.y - arNode.Location.y;
     float dz = parentNode.Location.z - arNode.Location.z;
     float stepCost = GetPolicy().CombatPathingSearchPolicyStandard_CalculateCost(parentNode, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
-    if (stepCost > fCombatPathingAddNodeMaxCost_uValue_str)
-        stepCost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (stepCost < 0.0f)
-        stepCost = 0.0f;
+    BSClamp(stepCost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float cost = stepCost * afCostMult + apParentNode->fCost;
     uint32_t uikey = (arNode.pNavMesh->QNavmeshID() << 16) | arNode.usTriangle;
     float heuristic = GetGoal()->GetHeuristic(arNode.Location);
@@ -2547,21 +2542,6 @@ public:
     bool bCanFloat;
 };
 
-class CombatPathingSearchPolicyCovered : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aCovFields[2];
-};
-
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aChgFields[2];
-};
-
-class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t uiFlankField;
-};
-
 template <class BasePolicy>
 class CombatPathingSearchPolicyTunnel : public BasePolicy {
 public:
@@ -2603,48 +2583,10 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
-
-class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
-public:
-    float fThreatHeading;
-
-    bool CheckAngle(const NiPoint3& arLocation) const;
-};
-
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? 1536.0f
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
 public:
     uint64_t aRetreatFields[9];
     float GetHeuristic(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat {};
-
-class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
-public:
-    NiPoint3 Location;
-    bool bValid;
 };
 
 class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy {
@@ -2881,21 +2823,6 @@ public:
     bool bCanFloat;
 };
 
-class CombatPathingSearchPolicyCovered : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aCovFields[2];
-};
-
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aChgFields[2];
-};
-
-class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t uiFlankField;
-};
-
 template <class BasePolicy>
 class CombatPathingSearchPolicyTunnel : public BasePolicy {
 public:
@@ -2937,48 +2864,10 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
-
-class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
-public:
-    float fThreatHeading;
-
-    bool CheckAngle(const NiPoint3& arLocation) const;
-};
-
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? 1536.0f
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
 public:
     uint64_t aRetreatFields[9];
     float GetHeuristic(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat {};
-
-class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
-public:
-    NiPoint3 Location;
-    bool bValid;
 };
 
 class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy {

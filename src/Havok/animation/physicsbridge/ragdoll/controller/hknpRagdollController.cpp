@@ -153,18 +153,6 @@ public:
     hkRefPtr<hkaSkeleton const > m_skeleton;   // 0x40
     hkArray<int,hkContainerHeapAllocator> m_boneToBodyMap;   // 0x48
 };
-// havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h:22  (size 0x78)
-class hknpPhysicsSystemData : public hkReferencedObject
-{
-public:
-    hkArray<hknpMaterial,hkContainerHeapAllocator> m_materials;   // 0x10
-    hkArray<hknpMotionProperties,hkContainerHeapAllocator> m_motionProperties;   // 0x20
-    hkArray<hknpMotionCinfo,hkContainerHeapAllocator> m_motionCinfos;   // 0x30
-    hkArray<hknpBodyCinfo,hkContainerHeapAllocator> m_bodyCinfos;   // 0x40
-    hkArray<hknpConstraintCinfo,hkContainerHeapAllocator> m_constraintCinfos;   // 0x50
-    hkArray<hkRefPtr<hkReferencedObject const >,hkContainerHeapAllocator> m_referencedObjects;   // 0x60
-    hkStringPtr m_name;   // 0x70
-};
 // havok/source/common/base/container/bitfield/hkbitfield.h:43  (size 0x18)
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {

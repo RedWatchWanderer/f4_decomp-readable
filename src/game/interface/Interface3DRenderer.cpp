@@ -462,16 +462,12 @@ void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
 // @f4 0x140ae5f30  game/interface/Interface3DRenderer.cpp:424
 namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiAVObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiAVObject : public NiRefObject {};
 
 // An object holding a counted pointer at +0x78.  src: reasoned name
 struct Renderer {
     char unknown000[0x78];
-    NiAVObject* spWorldAttachedElementRoot;
+    NiPointer<NiAVObject> spWorldAttachedElementRoot;
 
     void Interface3D_Renderer_MainScreen_SetWorldAttached3D(NiAVObject* other);
 };
@@ -479,14 +475,7 @@ struct Renderer {
 // Takes a reference to the new object and releases the old one.
 void Renderer::Interface3D_Renderer_MainScreen_SetWorldAttached3D(NiAVObject* apRoot3D)
 {
-    NiAVObject* old = spWorldAttachedElementRoot;
-    if (old != apRoot3D) {
-        if (apRoot3D)
-            _InterlockedIncrement(&apRoot3D->m_uiRefCount);
-        spWorldAttachedElementRoot = apRoot3D;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spWorldAttachedElementRoot = apRoot3D;
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D
 
@@ -985,30 +974,18 @@ void Renderer::Offscreen_Set3D(NiAVObject* ap3D)
 
 // @f4 0x140ae64f0  game/interface/Interface3DRenderer.cpp:456
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CountedObject {
-public:
-    virtual ~CountedObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
+class CountedObject : public NiRefObject {};
 
 // src: reasoned name. An object holding a counted reference at +0x88.
 struct HolderAt88 {
     char unk00[0x88];
-    CountedObject* spOffscreenElement;  // 88
+    NiPointer<CountedObject> spOffscreenElement;  // 88
 };
 
 // src: reasoned name (a reset, written out). Forgets the reference at +0x88 and releases it.
 void Interface3D_Renderer_Offscreen_Clear3D(HolderAt88* holder)
 {
-    CountedObject* held = holder->spOffscreenElement;
-    if (held) {
-        holder->spOffscreenElement = 0;
-        if (_InterlockedDecrement(&held->m_uiRefCount) == 0) {
-            held->DeleteThis();
-        }
-    }
+    holder->spOffscreenElement = 0;
 }
 
 // @f4 0x140ae6960  game/interface/Interface3DRenderer.cpp:544
@@ -4699,38 +4676,8 @@ void LightParams::Interface3D_Renderer_LightParams_dtor()
 }   // namespace ns_Interface3D_Renderer_LightParams_dtor
 
 // @f4 0x140aeb9c0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_ShadowSceneNode_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
+template NiPointer<ShadowSceneNode>& NiPointer<ShadowSceneNode>::operator=(ShadowSceneNode*);
 
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_ShadowSceneNode_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
-}   // namespace ns_NiPointer_ShadowSceneNode_operator_assign
 
 // @f4 0x140aebae0  VC/functional:515
 namespace Interface3D {

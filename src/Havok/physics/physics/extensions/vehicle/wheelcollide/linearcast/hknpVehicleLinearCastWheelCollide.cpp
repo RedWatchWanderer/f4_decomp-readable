@@ -14,6 +14,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "fields/hknpVehicleLinearCastWheelCollide.h"
 #include "types/hknpCollisionQueryType.h"
+#include "fields/hknpWorld.h"
 
 // @f4 0x141f9be40  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -932,7 +933,7 @@ hkBool hknpVehicleLinearCastWheelCollide::castSingleWheel(const hknpVehicleInsta
   	query.m_body = body;
 
   	threadSafetyCheck.acquireReadAccess();
-  	hknpShapeTagCodec* shapeTagCodec = *(hknpShapeTagCodec**)(worldBytes + 0x638);
+  	hknpShapeTagCodec* shapeTagCodec = (hknpShapeTagCodec*)((fields::hknpWorld*)worldBytes)->m_shapeTagCodec_m_pntr;
   	threadSafetyCheck.releaseReadAccess();
 
   	shapeTagCodec->overrideInitialFilterData(SHAPE_CAST, query.m_body, wheel.m_shape, &query.m_filterData);
@@ -991,19 +992,6 @@ struct hknpBody {
   hkUint16 m_materialId;
   unsigned char m_qualityAndMotionProperties[22];
   hkUlong m_userData;
-};
-struct hknpMotion {
-  void getPointVelocity(const hkVector4f &, hkVector4f &) const;
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkUint16 m_inverseInertia[4];
-  hknpBodyId m_firstAttachedBodyId;
-  unsigned m_solverId;
-  hkUint16 m_linearVelocityCage[3], m_integrationFactor, m_motionPropertiesId;
-  hkUint16 m_maxLinearAccelerationDistancePerStep, m_maxRotationToPreventTunneling;
-  unsigned char m_cellIndex, m_spaceSplitterWeight;
-  hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
-      m_previousStepAngularVelocity;
 };
 struct hknpMaterialLibrary {
   char m_signals[40];

@@ -4925,16 +4925,6 @@ public:
 
 
 
-// src: PDB 1.10.155 (the projectile fired event: its members)
-class CombatProjectileFiredEvent : public CombatEventT<CombatProjectileFiredEvent>
-{
-public:
-    CombatProjectileFiredEvent(Actor* apAttacker, Projectile* apProjectile) : pAttacker(apAttacker), pProjectile(apProjectile) {}
-    Actor* pAttacker;
-    Projectile* pProjectile;
-};
-
-
 // src: PDB 1.10.155 (the controller: GetAttacker, CheckAim, CheckLocation and its members at their offsets)
 class CombatController : public CombatEventSource
 {
@@ -4958,31 +4948,12 @@ public:
 
 
 
-// src: PDB 1.10.155 (the magic item: its base)
-class MagicItem : public TESForm
-{
-};
-
 namespace MagicSystem
 {
     enum CastingSource
     {
     };
 }
-
-// src: PDB 1.10.155 (the projectile: its base and members at their offsets)
-class Projectile : public TESObjectREFR
-{
-public:
-    uint8_t unknown110[0xb8];
-    MagicItem* pSpell;
-    MagicSystem::CastingSource eCastingSource;
-    uint8_t unknown1d4[0x64];
-    BGSObjectInstanceT<TESObjectWEAP> WeaponSource;
-    uint8_t unknown248[0x8];
-    BGSEquipIndex EquipIndex;
-    uint8_t unknown254[0x1c];
-};
 
 // src: PC_PDB_2019 0x1408a1210
 bool CombatController::CheckLocation(const NiPoint3& arLocation, float afTime, CombatFlagsT<int> aFlags) const

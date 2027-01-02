@@ -26,6 +26,7 @@
 #include "NiRefObject.h"
 #include "types/PlayerCharacter.h"
 #include "Actor.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d360a0  game/misc/Main.cpp:9316
 namespace ns_Main_StartUp {
@@ -1679,7 +1680,7 @@ void Main::OnIdle()
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler)
         BSPlatform_BSBethesdaPlatform_Update(BSTSingletonSDMBase_pinstanceS_BSPlatform);
 
-    Main_OnIdle_UpdateHighActorsArraySorted(this, fMaxFocusShadowMapDistance_uValue_str > fMaxActorVegetationCollisionDistance_uValue_str ? fMaxFocusShadowMapDistance_uValue_str : fMaxActorVegetationCollisionDistance_uValue_str);
+    Main_OnIdle_UpdateHighActorsArraySorted(this, BSMAX(fMaxFocusShadowMapDistance_uValue_str, fMaxActorVegetationCollisionDistance_uValue_str));
     Main_Swap(this);
 
     bool bAIThreadsWereRunning = JobListManager_CheckState(JobListManager::RS_NONE);
@@ -2074,47 +2075,23 @@ void* Main_MenuRootCamera3D() { return ((Obj*)Main_sp3DMenuRoot)->m_v; }
 
 // @f4 0x140d3c710  game/misc/Main.cpp:6833
 namespace ns_Main_FreeMenuRootNode {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_spMenuRoot;
+extern NiPointer<NiRefObject> Main_spMenuRoot;
 
 void Main_FreeMenuRootNode()
 {
-	NiRefObject* pObject = Main_spMenuRoot;
-	if (pObject)
-	{
-		Main_spMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_spMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode
 
 // @f4 0x140d3c740  game/misc/Main.cpp:6828
 namespace ns_Main_FreeMenuRootNode3D {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_sp3DMenuRoot;
+extern NiPointer<NiRefObject> Main_sp3DMenuRoot;
 
 void Main_FreeMenuRootNode3D()
 {
-	NiRefObject* pObject = Main_sp3DMenuRoot;
-	if (pObject)
-	{
-		Main_sp3DMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_sp3DMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode3D
 

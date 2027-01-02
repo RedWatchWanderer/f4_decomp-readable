@@ -1,6 +1,9 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "NiPoint2.h"
@@ -139,6 +142,8 @@
 #include "AITimeStamp.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -1006,12 +1011,6 @@ int AIProcess_High_lambda_a0e9cc4b_operator_call(Target** slot)
 // @f4 0x140e61140  game/ai/AIProcess_High.cpp:6827
 namespace ns_AIProcessPriv_FindDoorsToSendYellAlarm {
 struct TESBoundObject;
-
-struct TESBoundObject
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
-};
 
 unsigned __int64 TESObjectREFR_GetTeleport(TESObjectREFR*, unsigned __int64, unsigned int);
 void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add(unsigned __int64, void*);
@@ -5263,19 +5262,16 @@ int Closure::AIProcess_High_lambda_898fbaca_operator_call(Item* arEquippedItem)
 
 // @f4 0x140e65ae0  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlee {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlee(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
 	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
 		delete ptmp;
 	return apThis;
@@ -8321,64 +8317,18 @@ void SmallArray::BSTSmallArray_DEFAULT_OBJECT_2_dtor()
 
 // @f4 0x140e6a7b0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_AIProcess_High {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_PathingRequestFlee {
-    RefObject* pPtr;
-
-    BSTSmartPointer_PathingRequestFlee* BSTSmartPointer_operator_assign_AIProcess_High(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_PathingRequestFlee* BSTSmartPointer_PathingRequestFlee::BSTSmartPointer_operator_assign_AIProcess_High(RefObject* apRhs)
+struct PathingRequestFlee : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~PathingRequestFlee();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_AIProcess_High
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_High::PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_High::PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_AIProcess_High::PathingRequestFlee*);
 
 // @f4 0x140e6a7f0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_ActorKnowledge_operator_assign_AIProcess_High {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<ActorKnowledge>& NiPointer<ActorKnowledge>::operator=(ActorKnowledge*);
 
-struct NiPointer_ActorKnowledge {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_ActorKnowledge* NiPointer_ActorKnowledge_operator_assign_AIProcess_High(NiPointer_ActorKnowledge* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_ActorKnowledge_operator_assign_AIProcess_High
 
 // @f4 0x140e6a830  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_StandardDetectionListener_operator_assign {

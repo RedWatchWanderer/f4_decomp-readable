@@ -42,6 +42,7 @@
 #include "types/BGSRefAlias.h"
 #include "enums/ContainerMenuMode.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1412668d0  game/interface/menus/ContainerMenu.cpp:1303
 namespace ns_ContainerMenu_ShouldPlantExplosiveWeapon {
@@ -701,10 +702,6 @@ public:
 };
 
 // src: PDB 1.10.155 (bases); private stand-ins until include/ has them
-class TESFullName : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class TESRaceForm : public BaseFormComponent
@@ -755,12 +752,6 @@ class TESDescription : public BaseFormComponent
 };
 
 
-
-// src: PDB 1.10.155 (class, base)
-class TESIcon : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class TESValueForm : public BaseFormComponent
@@ -1177,11 +1168,6 @@ public:
 };
 
 // src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 // src: PC_PDB_2019 0x1402f7b50 (the constructor); src: PDB 1.10.155 (class, members)
 class BGSObjectInstance
 {

@@ -839,7 +839,6 @@ enum ENUM_FORM_ID
 };
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 class TESBoundObject : public TESForm {};
 class MagicItem : public TESBoundObject {};

@@ -4132,9 +4132,7 @@ uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8dff298f(
 
 // @f4 0x140bb26c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_8eacac76 {
-struct Node {
-    uint8_t x;
-};
+struct Node;
 
 int BuildABot_ForEachModSlot_lambda_dc889d73(Node* node, void* arg);
 
@@ -4318,9 +4316,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_9291efe4(ObjectArray* functor)
 
 // @f4 0x140bb2900  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_95a4d168 {
-struct Node {
-    uint8_t data;
-};
+struct Node;
 
 int BuildABot_ForEachModSlot_lambda_7eea1bc8(Node* node, void* arg);
 
@@ -4444,10 +4440,7 @@ struct SegmentedArray;
 struct Arena;
 struct Node;
 
-struct Mod
-{
-    void* keyword;
-};
+struct Mod;
 
 struct Keyword
 {
@@ -5333,10 +5326,7 @@ public:
     unsigned int iFormFlags; // +0x10
 };
 
-// BGSConstructibleObject
-class BGSConstructibleObject : public TESForm {
-public:
-};
+class BGSConstructibleObject;
 
 // WorkbenchMenuBase::ModChoiceData
 struct LocalModChoiceData {

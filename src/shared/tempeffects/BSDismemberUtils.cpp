@@ -3147,9 +3147,7 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96ea360c {
 extern "C" void BSDismember_CalculateBoneOriginOffset_BSGeometry(void* a, void* g);
 
 struct NiNode;
-struct BSGeometry {
-
-};
+class BSGeometry;
 struct NiAVObject {
     virtual void v0();
     virtual void DeleteThis();
@@ -4312,15 +4310,11 @@ void BSTObjectArena_dtor_BSDismember(void* apArg1)
 
 // @f4 0x1402a0300  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_BSSubIndexTriShape_dtor {
-struct BSSubIndexTriShape { void (**vt)(BSSubIndexTriShape*); long m_uiRefCount; };
-struct NiPointer_BSSubIndexTriShape { BSSubIndexTriShape* m_pObject; };
-void NiPointer_BSSubIndexTriShape_dtor(NiPointer_BSSubIndexTriShape* self)
-{
-    BSSubIndexTriShape* o = self->m_pObject;
-    if (o && _InterlockedDecrement(&o->m_uiRefCount) == 0)
-        o->vt[1](o);
-}
+// Only the counted base of the class matters here.
+class BSSubIndexTriShape : public NiRefObject {};
 }   // namespace ns_NiPointer_BSSubIndexTriShape_dtor
+template NiPointer<ns_NiPointer_BSSubIndexTriShape_dtor::BSSubIndexTriShape>::~NiPointer();
+
 
 // @f4 0x1402a0320  VC/functional:148
 namespace ns_std_Func_base_dtor_BSContainer {
@@ -4340,31 +4334,13 @@ class BSFlattenedBoneTree;
 template std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1402a0370  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_BSFlattenedBoneTree {
+namespace BSContainer { enum ForEachResult {}; }
+class BSFlattenedBoneTree;
+}   // namespace ns_std_function_dtor_BSFlattenedBoneTree
+template std::function<ns_std_function_dtor_BSFlattenedBoneTree::BSContainer::ForEachResult(const ns_std_function_dtor_BSFlattenedBoneTree::BSFlattenedBoneTree&,
+    int)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSFlattenedBoneTree();
-};
-
-void ObjectStub::std_function_dtor_BSFlattenedBoneTree()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x1402a03c0  shared/tempeffects/BSDismemberUtils.cpp:675
 namespace ns_BSDismember_ConnectedTRI_dtor {

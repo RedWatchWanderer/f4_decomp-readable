@@ -38,9 +38,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Class {
-    uint8_t data[80];
-};
+struct Class;
 
 struct Pickable {
     Traits* p;
@@ -97,9 +95,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Class {
-    uint8_t data[80];
-};
+struct Class;
 
 struct Pickable {
     Traits* p;
@@ -156,9 +152,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Class {
-    uint8_t data[80];
-};
+struct Class;
 
 struct Pickable {
     Traits* p;
@@ -215,9 +209,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Class {
-    uint8_t data[80];
-};
+struct Class;
 
 struct Pickable {
     Traits* p;
@@ -274,9 +266,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Class {
-    uint8_t data[80];
-};
+struct Class;
 
 struct Pickable {
     Traits* p;
@@ -333,9 +323,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Class {
-    uint8_t data[80];
-};
+struct Class;
 
 struct Pickable {
     Traits* p;
@@ -392,9 +380,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Class {
-    uint8_t data[80];
-};
+struct Class;
 
 struct Pickable {
     Traits* p;

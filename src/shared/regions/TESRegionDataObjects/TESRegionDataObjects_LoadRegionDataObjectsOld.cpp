@@ -30,13 +30,7 @@ class TESRegionObjectList;
 class TESRegionObject
 {
 public:
-    // src: symbol map (TESRegionObject::REGION_OBJECT_FILE_DATA)
-    struct REGION_OBJECT_FILE_DATA
-    {
-        uint32_t m_object;          // 00
-        int16_t m_parentIndex;      // 04
-        uint8_t pad06[0x34 - 0x06];
-    };
+    struct REGION_OBJECT_FILE_DATA;
 
     // src: symbol map (TESRegionObject::REGION_OBJECT_FILE_DATA_OLD)
     struct REGION_OBJECT_FILE_DATA_OLD

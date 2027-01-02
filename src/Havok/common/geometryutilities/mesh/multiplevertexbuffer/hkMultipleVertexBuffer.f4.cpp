@@ -44,64 +44,6 @@ template<> struct hkIsPodType<hkMatrix4f>
 
 
 
-class __declspec(novtable) hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual const hkClass* getClassType() const;
-protected:
-    virtual void deleteThisReferencedObject() const;
-public:
-    union
-    {
-        mutable long m_memSizeAndRefCount;
-        struct
-        {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-
-    __forceinline void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            for (;;)
-            {
-                unsigned int previous = static_cast<unsigned int>(m_memSizeAndRefCount);
-                unsigned int updated = (previous & 0xffff0000u) | ((previous + 1) & 0xffffu);
-                if (_InterlockedCompareExchange(&m_memSizeAndRefCount, updated, previous) == static_cast<long>(previous))
-                    break;
-            }
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            unsigned int updated;
-            for (;;)
-            {
-                unsigned int previous = static_cast<unsigned int>(m_memSizeAndRefCount);
-                updated = (previous & 0xffff0000u) | ((previous - 1) & 0xffffu);
-                if (_InterlockedCompareExchange(&m_memSizeAndRefCount, updated, previous) == static_cast<long>(previous))
-                    break;
-            }
-            if ((updated & 0xffffu) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-};
-
-
-
-
-
-
 class hkMemoryMeshVertexBuffer : public hkMeshVertexBuffer
 {
 public:

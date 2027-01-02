@@ -517,12 +517,6 @@ public:
     CombatBlackboard* pCombatBlackboard;      // 0x58
 };
 
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;                   // 0x1a
-};
-
 class TESBoundObject;
 
 class TESObjectREFR
@@ -3259,56 +3253,24 @@ void UnreachableLocationArray::BSTArray_UnreachableLocation_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141090e40  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatThreat_operator_assign {
+// Only the counted base of the class matters here.
+class CombatThreat : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatThreat_operator_assign
+template NiPointer<ns_NiPointer_CombatThreat_operator_assign::CombatThreat>&
+    NiPointer<ns_NiPointer_CombatThreat_operator_assign::CombatThreat>::operator=(
+        const NiPointer<ns_NiPointer_CombatThreat_operator_assign::CombatThreat>&);
+
 
 // @f4 0x141090e80  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct CombatThreat {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_CombatThreat_operator_assign_2 {
+// Only the counted base of the class matters here.
+class CombatThreat : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatThreat_operator_assign_2
+template NiPointer<ns_NiPointer_CombatThreat_operator_assign_2::CombatThreat>&
+    NiPointer<ns_NiPointer_CombatThreat_operator_assign_2::CombatThreat>::operator=(
+        ns_NiPointer_CombatThreat_operator_assign_2::CombatThreat*);
 
-struct RefCell42a {
-    CombatThreat* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, CombatThreat* apObject)
-{
-    CombatThreat* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141090fc0
 namespace ns_NiPointer_CombatThreat_scalar_deleting_dtor {

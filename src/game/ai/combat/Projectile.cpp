@@ -161,9 +161,6 @@ void InventoryKill_UnregisterSink(Object* apSink)
 namespace ns_Projectile_ImpactCreation_ctor {
 // Minimal stand-ins for engine types not yet modelled in the shared headers.
 // src: Havok Content Tools 2012.1.0
-struct hkVector4f {
-    __m128 m_quad;
-};
 
 struct hknpBodyId {
     unsigned int m_value;
@@ -188,13 +185,9 @@ struct hknpCollisionResult {
     unsigned int m_hitResult;                    // 0x5c
 };
 
-struct hknpRayCastQueryResult {
-    hknpCollisionResult m_result;
-};
+struct hknpRayCastQueryResult;
 
-struct hknpShapeCastQueryResult {
-    hknpCollisionResult m_result;
-};
+struct hknpShapeCastQueryResult;
 
 struct hknpThreadSafetyCheck {
     void acquireReadAccess();                    // 0x1414b2500
@@ -1161,7 +1154,7 @@ bool Projectile_IsBarrierProjectile(const ArrowProjectile*)
 
 // @f4 0x140fcb600  game/ai/combat/Projectile.cpp:971
 namespace ns_Projectile_Kill {
-struct Node { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* Get20(); };
+struct Node;
 struct NiObject { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* IsNode(); };
 
 void BSSoundHandle_ClearFollowedObject(void* p);
@@ -4776,16 +4769,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
-
 // src: PDB 1.10.155 (base, member, both Move overloads and their parameters); a private stand-in until include/ has it
 class Projectile : public TESObjectREFR
 {
@@ -5705,8 +5688,7 @@ void Projectile_OnEnterTrigger(ArrowProjectile* object)
 
 // @f4 0x140fd5210  game/ai/combat/Projectile.cpp:1830
 namespace ns_Projectile_AddInitialVelocity {
-struct TESDataHandler {
-};
+class TESDataHandler;
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* handler, unsigned int formID);
 extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -7045,11 +7027,6 @@ struct hknpCollisionQuery {
     hknpQueryFilterData m_filterData;          // 0x08
     hkUint8 m_levelOfDetail;                   // 0x18
     hkUint8 m_pad19[7];                        // 0x19
-};
-
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
 };
 
 class hknpBody {
@@ -9736,18 +9713,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // A form; its type sits at 0x1a.  src: PC_PDB_2019 (TESForm layout)
 class TESFileArray;
-class TESForm {
-public:
-    void* vtable;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
-class TESBoundObject : public TESForm {
-};
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
 struct Unknown_Allocator {
@@ -9923,7 +9888,7 @@ struct TBO_InstanceData {
     virtual void* GetEnchantmentArray();
 };
 
-struct ExtraDataList {};
+class ExtraDataList;
 
 TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* owner);
 void* ExtraDataList_GetEnchantment(ExtraDataList* owner);

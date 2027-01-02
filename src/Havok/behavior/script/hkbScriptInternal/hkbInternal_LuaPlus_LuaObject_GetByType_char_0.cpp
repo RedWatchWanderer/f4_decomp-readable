@@ -153,9 +153,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }

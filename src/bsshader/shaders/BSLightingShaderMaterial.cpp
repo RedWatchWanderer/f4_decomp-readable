@@ -419,7 +419,6 @@ struct TextureSetMethods {
     const char* (*getPath)(const BSTextureSet*, uint32_t);
 };
 struct BSTextureSet { TextureSetMethods* methods; };
-struct NiColor { float r, g, b; };
 struct BSLightingShaderMaterial {
     unsigned char materialBase[0x38];
     NiColor kSpecularColor;
@@ -507,25 +506,6 @@ void* BSLightingShaderMaterialBase_GetDefault()
 
 // @f4 0x1428266e0  bsshader/shaders/BSLightingShaderMaterial.cpp:827
 namespace ns_BSLightingShaderMaterialBase_ClearTextures {
-// One reference-counted object: vtable at +0x00 (slot 1 is DeleteThis), refcount at +0x08.
-class NiRefObject {
-public:
-    virtual ~NiRefObject() {}
-    virtual void DeleteThis() {}
-
-    void IncRefCount() {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount() {
-        long refCount = _InterlockedDecrement(&m_uiRefCount);
-        if (refCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;  // +0x08
-};
 
 // Owns one reference to a RefObject; assigning null releases the old object.
 template <class T>
@@ -10047,21 +10027,8 @@ void NiStreamSaveBinary_BSGraphics_TextureAddressMode(NiStream* kStream, void* c
 }   // namespace ns_NiStreamSaveBinary_BSGraphics_TextureAddressMode
 
 // @f4 0x14282b870  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSTextureSet>& NiPointer<BSTextureSet>::operator=(const NiPointer<BSTextureSet>&);
+
 
 // @f4 0x14282b8c0
 namespace ns_BSLightingShaderMaterialBase_scalar_deleting_dtor {

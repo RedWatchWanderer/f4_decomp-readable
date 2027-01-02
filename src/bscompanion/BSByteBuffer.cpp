@@ -141,31 +141,8 @@ void BSByteBuffer::ExpandBy(unsigned __int64 aAmount)
 template std::_Func_class<void,unsigned char *,unsigned __int64,unsigned __int64 &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x141b0a9a0  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<void(unsigned char*, unsigned __int64, unsigned __int64&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor();
-};
-
-void ObjectStub::std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x141b0a9f0  VC/functional:516
 // Invokes the stored callable with the two values.

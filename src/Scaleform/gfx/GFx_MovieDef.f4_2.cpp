@@ -112,10 +112,7 @@ class CharacterDef : public Resource {
 // src: PC_PDB_2019 0x14239d820
 class TimelineDef : public CharacterDef {
 protected:
-    struct Frame {
-        ExecuteTag** pTagPtrList;
-        unsigned int TagCount;
-    };
+    struct Frame;
 };
 
 // src: PC_PDB_2019 0x1421f6b10
@@ -310,12 +307,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -365,13 +360,7 @@ class RefCountNTSImplCore
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -446,11 +435,6 @@ enum StatMovieData
       StatMD_Bind_Tks
 };
 }}
-namespace Scaleform {
-class String
-{
-};
-}
 namespace Scaleform {
 template<class C, class HashF>
 class HashsetEntry
@@ -556,16 +540,12 @@ class ResourceKey
 {
 public:
     typedef void*   KeyHandle;
-    class KeyInterface
-    {
-    };
+    class KeyInterface;
 protected:
     KeyInterface* pKeyInterface;
     KeyHandle     hKeyData;
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -711,9 +691,6 @@ namespace GFx {
 }
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 protected:
@@ -723,17 +700,6 @@ protected:
 namespace Scaleform { namespace GFx {
 template<class Derived>
 class LogBase
-{
-};
-}}
-namespace Scaleform {
-namespace GFx {
-struct TagInfo
-{
-};
-}}
-namespace Scaleform { namespace GFx {
-class Task : public RefCountBase<Task, Stat_Default_Mem>
 {
 };
 }}
@@ -767,18 +733,6 @@ class MovieDef : public Resource, public StateBag
 }}
 namespace Scaleform {
 namespace GFx {
-class ImportData
-{
-};
-struct FontDataUseNode
-{
-};
-struct FrameBindData
-{
-};
-class DataAllocator
-{
-};
 class MovieDataDef : public GFx::TimelineDef, public ResourceReport
 {
 public:
@@ -2719,7 +2673,7 @@ class MemoryHeap : public ListNode<MemoryHeap>
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2784,19 +2738,7 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -2857,9 +2799,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -3221,9 +3161,6 @@ namespace GFx {
 }
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 };
@@ -3243,9 +3180,7 @@ class LogBase
 }}
 namespace Scaleform {
 namespace GFx {
-struct TagInfo
-{
-};
+struct TagInfo;
 }}
 namespace Scaleform { namespace GFx {
 typedef void (__stdcall *TagLoaderFunctionType)(LoadProcess*, const TagInfo&);
@@ -3292,9 +3227,7 @@ struct FrameBindData
 };
 class DataAllocator
 {
-    struct Block
-    {
-    };
+    struct Block;
     UByte*          pCurrent;
     UPInt           BytesLeft;
     Block*          pAllocations;
@@ -3624,7 +3557,7 @@ class MemoryHeap : public ListNode<MemoryHeap>
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3709,9 +3642,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -3830,9 +3760,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -4213,9 +4141,7 @@ public:
 }}
 namespace Scaleform {
 namespace GFx {
-struct TagInfo
-{
-};
+struct TagInfo;
 }}
 namespace Scaleform { namespace GFx {
 typedef void (__stdcall *TagLoaderFunctionType)(LoadProcess*, const TagInfo&);
@@ -4278,9 +4204,7 @@ struct FrameBindData
 };
 class DataAllocator
 {
-    struct Block
-    {
-    };
+    struct Block;
     UByte*          pCurrent;
     UPInt           BytesLeft;
     Block*          pAllocations;
@@ -4347,9 +4271,7 @@ public:
         virtual void        SetLoadingInitActionFrame(const Frame& frame, LogState *plog);
     };
 };
-class ExecuteTag
-{
-};
+class ExecuteTag;
 }}
 namespace Scaleform { namespace GFx {
 void    MovieDataDef::LoadTaskData::SetLoadingInitActionFrame(const Frame& frame, LogState *plog)
@@ -4458,7 +4380,7 @@ class MemoryHeap : public ListNode<MemoryHeap>
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4543,9 +4465,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -4664,9 +4583,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -5047,9 +4964,7 @@ public:
 }}
 namespace Scaleform {
 namespace GFx {
-struct TagInfo
-{
-};
+struct TagInfo;
 }}
 namespace Scaleform { namespace GFx {
 typedef void (__stdcall *TagLoaderFunctionType)(LoadProcess*, const TagInfo&);
@@ -5112,9 +5027,7 @@ struct FrameBindData
 };
 class DataAllocator
 {
-    struct Block
-    {
-    };
+    struct Block;
     UByte*          pCurrent;
     UPInt           BytesLeft;
     Block*          pAllocations;
@@ -5179,9 +5092,7 @@ public:
         virtual void        SetLoadingPlaylistFrame(const Frame& frame, LogState *plog);
     };
 };
-class ExecuteTag
-{
-};
+class ExecuteTag;
 }}
 namespace Scaleform { namespace GFx {
 void    MovieDataDef::LoadTaskData::SetLoadingPlaylistFrame(const Frame& frame, LogState *plog)
@@ -6019,11 +5930,6 @@ public:
             pObject->Release();
         }
     }
-};
-
-class RefCountNTSImpl {
-public:
-    void Release() const;
 };
 
 namespace GFx {

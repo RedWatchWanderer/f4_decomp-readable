@@ -26,6 +26,7 @@
 #include "NiAVObject.h"
 #include "types/NiNode.h"
 #include "types/BSBezierCurve.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141cd94a0  bsmain/BSProceduralGeometry.cpp:354
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -594,10 +595,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
         for (unsigned short i = 0; i < iNumVerts; ++i)
         {
             float fT = (pvertsA[i] - arParams.StartPos).Dot(directionVectorC) / fSqrLength;
-            if (fT > 1.0f)
-                fT = 1.0f;
-            else if (fT < 0.0f)
-                fT = 0.0f;
+            BSClamp(fT, 0.0f, 1.0f);
             if (!arParams.bEndDetached)
             {
                 NiPoint3 curvePos = arCurve.GetPosition(fT);

@@ -74,12 +74,6 @@ namespace Scaleform
         C* pObject;
     };
 
-    class String
-    {
-    public:
-        static UPInt BernsteinHashFunctionCIS(const void* pdataIn, UPInt size, UPInt seed = 5381);
-    };
-
     class StringLH
     {
     public:
@@ -189,18 +183,7 @@ namespace Scaleform
             unsigned int Size;
         };
 
-        struct ASStringKey
-        {
-            ASStringKey() {}
-            ASStringKey(const char* pstr, UPInt hashValue, UPInt length)
-                : pStr(pstr), HashValue(hashValue), Length(length)
-            {
-            }
-
-            const char* pStr;
-            UPInt HashValue;
-            UPInt Length;
-        };
+        struct ASStringKey;
 
         template <class C>
         class ASStringNodeHashFunc

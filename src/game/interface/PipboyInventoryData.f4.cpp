@@ -318,9 +318,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_54ba5e51(voi
 void* TESObjectREFR_HasContainer(InventorySources* sources);
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_3689ff35(void* manager, PendingAdd* add);
-void BGSInventoryItem_ctor_ExtraDataList(BGSInventoryItem* handle, void* source, int unk, int flag);
 void PipboyInventoryData_AddItemToData(PipboyInventoryData* data, BGSInventoryItem* handle, int unk1, int unk2);
-void BGSInventoryItem_dtor(BGSInventoryItem* handle);
 void PipboyInventoryData_PopulateComparisonInfoForSection(PipboyInventoryData* data, uint32_t kind);
 void FavoritesManager_PreloadFavoritesGeometry(void* manager);
 
@@ -465,10 +463,8 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
 
     if (UnarmedPlayerWeapon_DO_pForm)
     {
-        BGSInventoryItem tempUnarmed;
-        BGSInventoryItem_ctor_ExtraDataList(&tempUnarmed, UnarmedPlayerWeapon_DO_pForm, 0, 1);
+        BGSInventoryItem tempUnarmed((TESBoundObject*)UnarmedPlayerWeapon_DO_pForm, 0, 1);
         PipboyInventoryData_AddItemToData(data, &tempUnarmed, 0, 0);
-        BGSInventoryItem_dtor(&tempUnarmed);
     }
     PipboyInventoryData_PopulateComparisonInfoForSection(data, WEAP_ID);
     PipboyInventoryData_PopulateComparisonInfoForSection(data, ARMO_ID);
@@ -3273,7 +3269,7 @@ struct BGSComponent {
   char pad[0x68 - 0x18];
   TESFullName fullName;
 };
-struct FavoritesManager {};
+class FavoritesManager;
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData,
                           unsigned aInitialValue);
@@ -4304,9 +4300,7 @@ struct PipboyArray : PipboyValue {
     PipboyPrimitiveUInt32** Elements_pBuffer;
 };
 
-struct PipboyObject {
-    uint64_t unk00;
-};
+class PipboyObject;
 
 namespace InventoryUserUIUtils {
     uint32_t GetNumDamagePositions();

@@ -52,6 +52,7 @@
 #include "BSTArray.inl"
 #include "BSFixedString.h"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -691,29 +692,13 @@ void VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObje
 
 // @f4 0x1401e87b0  shared/misc/VatsEffectControl.cpp:828
 namespace ns_VatsEffectControl_SetCustomCamera {
-struct NiCamera
-{
-    virtual void Unk00();
-    virtual void DeleteThis();
+struct NiCamera : public NiRefObject {};
 
-    long m_uiRefCount;
-};
-
-extern NiCamera* spCustomCamera;
+extern NiPointer<NiCamera> spCustomCamera;
 
 void VatsEffectControl_SetCustomCamera(NiCamera* apCamera)
 {
-    NiCamera* previous = spCustomCamera;
-    if (previous == apCamera)
-        return;
-
-    if (apCamera != 0)
-        _InterlockedIncrement(&apCamera->m_uiRefCount);
-
     spCustomCamera = apCamera;
-
-    if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-        previous->DeleteThis();
 }
 }   // namespace ns_VatsEffectControl_SetCustomCamera
 
@@ -1629,8 +1614,7 @@ int VatsEffectControl_lambda_a800e53e_operator_call(Object* object, BSGeometry* 
             if (psegmentData->bIgnoreSegments == 0)
                 value = psegmentData->uiNumSegments;
             uint32_t* current = object->uimaxSegmentCount;
-            if (*current > value)
-                value = *current;
+            value = BSMAX(*current, value);
             *current = value;
         }
     }
@@ -1721,7 +1705,7 @@ uint32_t VatsEffectControl_lambda_9371c7c0_operator_call(const ShapeKeyVisitor* 
             {
                 const uint32_t entry = BSGeometrySegmentData_GetSubSegmentCount(table, index);
                 uint32_t* largest = visitor->uimaxSubSegmentCount;
-                *largest = *largest > entry ? *largest : entry;
+                *largest = BSMAX(*largest, entry);
             }
         }
     }
@@ -3507,11 +3491,6 @@ extern "C" char BSTScatterTableKernel_deadbeef_uint_BSFixedString[];
 extern "C" void* BSFixedString_ctor(void* result);
 extern "C" void BSGeometrySegmentFlagData_operator_assign(void* self, const void* other);
 
-struct BSFixedString
-{
-    uint8_t m_auPad00[0x40];
-};
-
 struct BSGeometrySegmentFlagData
 {
     uint8_t m_auPad00[0x0c];
@@ -3820,21 +3799,8 @@ void BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor(RefC
 }   // namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor
 
 // @f4 0x1401ec530  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_BSGeometrySegmentData_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<BSGeometrySegmentData>::~NiPointer();
 
-void NiPointer_BSGeometrySegmentData_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace ns_NiPointer_BSGeometrySegmentData_dtor
 
 // @f4 0x1401ec550
 namespace ns_BSGeometrySegmentFlagData_dtor {
@@ -3875,21 +3841,9 @@ uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
 }   // namespace ns_VatsEffectTarget_GeometrySegmentState_dtor
 
 // @f4 0x1401ec5c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSGeometrySegmentData>&
+    NiPointer<BSGeometrySegmentData>::operator=(const NiPointer<BSGeometrySegmentData>&);
+
 
 // @f4 0x1401ec790
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_32 {

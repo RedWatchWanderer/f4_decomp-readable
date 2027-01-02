@@ -1638,7 +1638,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 
 class CheckResult {
 public:
@@ -2678,20 +2678,6 @@ namespace Scaleform
             };
 
             struct ThunkInfo;
-
-            namespace Instances
-            {
-                namespace fl_events
-                {
-                    // stand-in for the dispatcher base
-                    class EventDispatcher
-                    {
-                    public:
-                        void* unk00;
-                    };
-                }
-
-            }
 
             // stand-in for the class object base
             class Class
@@ -4156,14 +4142,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -4253,14 +4232,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -4516,7 +4488,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct TypeInfo { uint64_t qUnused; };
+struct TypeInfo;
 
 class CheckResult {
 public:
@@ -4589,24 +4561,7 @@ struct ObjectTraits {
     virtual bool Coerce(const Value& src, Value& dst);
 };
 
-class VM {
-public:
-    uint64_t qHeader[2];
-    struct StringMgrHolder {
-        uint64_t Builtins[65];
-        ASStringManager* pStringManager;
-    }* StringManagerRef;
-    uint64_t qState[18];
-    uint8_t HandleException;
-    uint8_t bPad[7];
-    uint64_t qMid[37];
-    ObjectTraits* TraitsObject;
-
-    ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pStringManager;
-    }
-    bool IsException() const { return HandleException != 0; }
-};
+class VM;
 
 namespace Impl {
     void CoerceInternal(VM& vm, const TypeInfo& ti, Value& dst, const Value& src);
@@ -4622,17 +4577,7 @@ public:
 class Class { uint64_t qF; };
 
 namespace Instances {
-namespace fl {
-    class Object { uint64_t qF; };
-}
 namespace fl_display {
-    class DisplayObject { uint64_t qF; };
-}
-namespace fl_utils {
-    class ByteArray { uint64_t qF; };
-}
-namespace fl_text {
-    class TextField { uint64_t qF; };
 }
 namespace fl_external {
     class ExtensionContext { uint64_t qF; };
@@ -5935,12 +5880,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    // src: PDB 1.10.155 (class, base)
-                    class Namespace : public GASRefCountBase
-                    {
-                    public:
-                        unsigned char unknown028[0x40];
-                    };
+                    class Namespace;
                 }
             }
 
@@ -5984,21 +5924,7 @@ namespace Scaleform
                 T* pObject;
             };
 
-            // src: PDB 1.10.155 (class, base, members RefCount and pObject, AddRef, Release): the proxy a weak value holds
-            class WeakProxy : public NewOverrideBase<328>
-            {
-            public:
-                void AddRef() const { ++RefCount; }
-
-                void Release() const
-                {
-                    if (--RefCount == 0)
-                        delete this;
-                }
-
-                mutable int RefCount;
-                GASRefCountBase* pObject;
-            };
+            class WeakProxy;
 
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor, DoNotCheck)
             class CheckResult
@@ -6177,10 +6103,7 @@ namespace Scaleform
                 VU value;
             };
 
-            // src: PDB 1.10.155 (class)
-            class StringManager
-            {
-            };
+            class StringManager;
 
             // src: PDB 1.10.155 (class, member StringManagerRef, GetStringManager)
             class VM

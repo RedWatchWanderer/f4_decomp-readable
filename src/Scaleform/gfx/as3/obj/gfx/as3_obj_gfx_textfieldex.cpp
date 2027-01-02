@@ -3542,14 +3542,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -3987,14 +3980,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -4176,14 +4162,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -6395,24 +6374,6 @@ namespace GFx
 {
 class StringManager;
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-
-    unsigned char m_pad_0000[8];            // +0x00
-    StringManager* pManager;                // +0x08
-    unsigned char m_pad_0010[8];            // +0x10
-    int RefCount;                           // +0x18
-};
-
-class StringManager
-{
-public:
-    unsigned char m_pad_0000[0x68];         // +0x00
-    ASStringNode EmptyStringNode;           // +0x68
-};
-
 class ASString
 {
 public:
@@ -6447,11 +6408,6 @@ public:
     VU value;                               // +0x10
 };
 
-struct CheckResult
-{
-    bool Result;                            // +0x00
-};
-
 class VM
 {
 public:
@@ -6475,9 +6431,7 @@ namespace fl_display
 class InteractiveObject
 {
 };
-class DisplayObjectContainer
-{
-};
+class DisplayObjectContainer;
 }
 }
 
@@ -6637,24 +6591,6 @@ namespace GFx
 {
 class StringManager;
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-
-    unsigned char m_pad_0000[8];            // +0x00
-    StringManager* pManager;                // +0x08
-    unsigned char m_pad_0010[8];            // +0x10
-    int RefCount;                           // +0x18
-};
-
-class StringManager
-{
-public:
-    unsigned char m_pad_0000[0x68];         // +0x00
-    ASStringNode EmptyStringNode;           // +0x68
-};
-
 class ASString
 {
 public:
@@ -6715,9 +6651,6 @@ namespace Instances
 namespace fl_display
 {
 class InteractiveObject
-{
-};
-class DisplayObjectContainer
 {
 };
 }
@@ -16811,22 +16744,7 @@ public:
     uint32_t unk6C;
 };
 
-class InteractiveObject : public DisplayObjectBase
-{
-public:
-    enum { Flag_HitTestDisable = 0x800 };
-    bool IsHitTestDisabled() const { return (interactiveFlags & Flag_HitTestDisable) != 0; }
-    void SetHitTestDisable(bool disable)
-    {
-        if (disable)
-            interactiveFlags |= Flag_HitTestDisable;
-        else
-            interactiveFlags &= ~Flag_HitTestDisable;
-    }
-
-    uint64_t unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0;
-    uint32_t interactiveFlags;   // +0xB8
-};
+class InteractiveObject;
 
 namespace AS3 {
 
@@ -17932,14 +17850,7 @@ class MovieImpl;
 namespace AS3 {
 
 class Value;
-class MovieRoot
-{
-public:
-    MovieImpl* GetMovieImpl() const { return movieImpl; }
-
-    uint64_t unk00, unk08;
-    MovieImpl* movieImpl;   // +0x10
-};
+class MovieRoot;
 
 class VM
 {
@@ -18115,10 +18026,7 @@ public:
 
 namespace AS3 {
 
-class Value {
-public:
-    uint64_t unk00[4];
-};
+class Value;
 
 namespace Instances {
 namespace fl_gfx {
@@ -18261,14 +18169,7 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class Value
-{
-public:
-    uint32_t Flags;
-    char pad1[4];
-    char Bonus[8];
-    char value[16];
-};
+class Value;
 
 class Class : public AS3Object
 {
@@ -18647,11 +18548,6 @@ class DisplayObjectBase
 {
 public:
     void SetRendererString(const char* text);
-};
-
-struct ASStringNode
-{
-    const char* pData;
 };
 
 class ASString

@@ -358,17 +358,7 @@ namespace BSModelDB
     // src: PC_PDB_2019
     struct DBTraits
     {
-        struct ArgsType
-        {
-            ENUM_LOD_MULT eLODFadeMult;
-            unsigned int uiLoadLevel;
-            bool bPrepareAfterLoad : 1;
-            bool bFaceGenModel : 1;
-            bool bUseErrorMarker : 1;
-            bool bPerformProcess : 1;
-            bool bCreateFadeNode : 1;
-            bool bLoadTextures : 1;
-        };
+        struct ArgsType;
     };
 }
 
@@ -523,17 +513,7 @@ namespace BSModelDB
 {
     struct DBTraits
     {
-        struct ArgsType
-        {
-            unsigned int eLODFadeMult;
-            unsigned int uiLoadLevel;
-            bool bPrepareAfterLoad : 1;
-            bool bFaceGenModel : 1;
-            bool bUseErrorMarker : 1;
-            bool bPerformProcess : 1;
-            bool bCreateFadeNode : 1;
-            bool bLoadTextures : 1;
-        };
+        struct ArgsType;
     };
 }
 

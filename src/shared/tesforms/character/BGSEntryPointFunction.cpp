@@ -1528,10 +1528,7 @@ extern "C" __declspec(thread) int etMemContextS;
 // The entry-point text builder.  src: traced callee
 extern "C" void BGSLocalizedString_LoadChunk(void* p, void* a2);
 
-// The entry-point function data.  src: RTTI (BGSEntryPointFunctionDataText)
-struct EntryPointData {
-    uint8_t m_pad000[0x18];
-};
+struct EntryPointData;
 
 // Builds the text with the thread-local form type overridden.  src: reasoned name
 bool BGSEntryPointFunctionDataText_LoadImpl(EntryPointData* self, void* apFile)
@@ -2122,10 +2119,6 @@ BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_ctor(BGSEntryPointF
 
 // @f4 0x1405632e0  shared/tesforms/character/BGSEntryPointFunction.h:474
 namespace ns_BGSEntryPointFunctionDataActivateChoice_dtor {
-struct BGSLocalizedString
-{
-	char StringData[0x8];
-};
 
 struct BGSEntryPointFunctionDataActivateChoice
 {
@@ -2175,10 +2168,6 @@ void BGSEntryPointFunctionDataBooleanGraphVariable_dtor(BGSEntryPointFunctionDat
 
 // @f4 0x1405633c0
 namespace ns_BGSEntryPointFunctionDataText_dtor {
-struct BGSLocalizedString
-{
-	char StringData[0x8];
-};
 
 struct BGSEntryPointFunctionDataText
 {
@@ -2346,10 +2335,6 @@ void* BGSEntryPointFunctionDataSpellItem_scalar_deleting_dtor(PolymorphicObject*
 
 // @f4 0x140563690
 namespace ns_BGSEntryPointFunctionDataText_scalar_deleting_dtor {
-struct BGSLocalizedString
-{
-	char StringData[0x8];
-};
 
 struct BGSEntryPointFunctionDataText
 {

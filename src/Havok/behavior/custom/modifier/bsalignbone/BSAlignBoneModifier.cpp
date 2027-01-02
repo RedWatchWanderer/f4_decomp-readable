@@ -184,11 +184,6 @@ struct BSAlignBoneModifier;
 struct Result2;
 class hkMemoryAllocator;
 
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
-
 struct BSAlignBoneModifier
 {
 	char pad00[0xa];

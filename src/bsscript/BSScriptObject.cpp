@@ -1501,31 +1501,11 @@ namespace BSScript {
 template std::_Func_class<bool,BSScript::Object const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1426ee540  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_bool_cdecl_BSScript_Object_dtor {
+namespace BSScript { class Object; }
+}   // namespace ns_std_function_bool_cdecl_BSScript_Object_dtor
+template std::function<bool(const ns_std_function_bool_cdecl_BSScript_Object_dtor::BSScript::Object&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_bool_cdecl_BSScript_Object_dtor();
-};
-
-void ObjectStub::std_function_bool_cdecl_BSScript_Object_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x1426ee5d0
 namespace ns_std_Func_base_scalar_deleting_dtor_bool_Object {

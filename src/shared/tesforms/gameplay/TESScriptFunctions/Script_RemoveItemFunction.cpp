@@ -19,12 +19,6 @@
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
-namespace BSContainer {
-    enum ForEachResult {
-        ForEachResult_Stop = 0,
-        ForEachResult_Continue = 1
-    };
-}
 
 
 template <class T, class A = BSTArrayHeapAllocator>
@@ -322,7 +316,7 @@ bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char
         if (pList) {
             BSAutoReadLock lock(pList->RWLock);
             for (const BGSInventoryItem& item : pList->data) {
-                if (findIt(item) != BSContainer::ForEachResult_Continue)
+                if (findIt(item) != BSContainer::Continue)
                     break;
             }
         } else {

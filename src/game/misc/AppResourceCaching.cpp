@@ -1,6 +1,9 @@
 // Functions of game/misc/AppResourceCaching in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NewOverloads.h"
@@ -32,6 +35,9 @@
 #include "layout/BSTScatterTableBase_ID_unsigned_int.h"
 #include "BSTEventSource.inl"
 #include "BSFixedString.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTSingletonSDM.h"
 
 class BSFixedString;
 namespace BSResource { class Location; }
@@ -201,16 +207,12 @@ void AppResourceCaching_Exit()
 namespace ns_AppResourceCaching_KillSDM {
 class Manager {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~Manager();
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AppResourceCaching_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_AppResourceCaching) {
-        BSTSingletonSDMBase_pinstanceS_AppResourceCaching->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_AppResourceCaching = nullptr;
-    }
+    BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer>::KillSDM();   // AppResourceCaching::Manager
 }
 }   // namespace ns_AppResourceCaching_KillSDM
 
@@ -1177,26 +1179,14 @@ Op::~Op() throw()
 }   // namespace ns_BSResource_CacheDrive_Op_dtor
 
 // @f4 0x140d0e660  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_Task(RefObject* other);
+struct Task : public BSIntrusiveRefCounted
+{
+    virtual ~Task();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_Task(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<Task, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<Task, BSTSmartPointerIntrusiveRefCount>::operator=(Task*);
+
 
 // @f4 0x140d0e704
 namespace ns_AppResourceCaching_Manager_vector_deleting_dtor {

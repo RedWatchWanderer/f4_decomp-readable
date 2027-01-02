@@ -959,10 +959,6 @@ struct hkContainerHeapAllocator {
 };
 // The result of a Havok operation.  src: modding community (Buffout 4 PDB)
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
 protected:
@@ -1630,31 +1626,6 @@ public:
     int m_capacityAndFlags;
 };
 
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
-
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
-
-
-// Havok's one-byte bool.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // Fills of words.  src: modding community (Havok headers)
 namespace hkMemUtil {
 HK_FORCE_INLINE void memSet4(void* dst, const int value, int numWords)
@@ -1909,31 +1880,6 @@ public:
     int m_capacityAndFlags;
 };
 
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
-
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
-
-
-// Havok's one-byte bool.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // Fills of words.  src: modding community (Havok headers)
 namespace hkMemUtil {
 HK_FORCE_INLINE void memSet4(void* dst, const int value, int numWords)
@@ -2077,11 +2023,6 @@ public:
 };
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// A mass and inertia at a place.  src: modding community (Buffout 4 PDB); layout src: reasoned
-class hkMassElement {
-public:
-    unsigned char pad00[0x50];
-};
 
 template hkLocalArray<int>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_int_ctor
@@ -2178,11 +2119,6 @@ public:
 };
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// A mass and inertia at a place.  src: modding community (Buffout 4 PDB); layout src: reasoned
-class hkMassElement {
-public:
-    unsigned char pad00[0x50];
-};
 
 template hkLocalArray<hknpConstraintId>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_ctor_hknpConstraintIdDiscriminant

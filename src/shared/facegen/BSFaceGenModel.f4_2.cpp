@@ -74,19 +74,6 @@ namespace BSFaceGenDB {
     }
 }
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void v5();
-    virtual void v6();
-    virtual const char* GetModel();
-};
-
 class BSFaceGenModelMeshData
 {
 public:

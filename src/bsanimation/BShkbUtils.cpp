@@ -2207,9 +2207,7 @@ public:
 	signed char m_defaultEventMode;
 };
 
-class hkbAssetLoader : public hkReferencedObject
-{
-};
+class hkbAssetLoader;
 
 class hkaSkeleton : public hkReferencedObject
 {
@@ -2298,9 +2296,9 @@ struct hkbProjectStringData : hkReferencedObject
     hkStringPtr m_animationPath;
 };
 
-struct hkbCharacterStringData : hkReferencedObject { };
-struct hkbBehaviorGraph : hkReferencedObject { };
-struct hkaSkeleton : hkReferencedObject { };
+class hkbCharacterStringData;
+class hkbBehaviorGraph;
+class hkaSkeleton;
 
 struct hkbProjectData : hkReferencedObject
 {
@@ -6589,7 +6587,7 @@ public:
 void BSTObjectArena_RemoveHeadPage_BSResourceAssetLoader(void*,bool);
 template<class T,class Allocator,unsigned int Count>class BSTObjectArena:public Allocator {
 public:
-    struct Page {unsigned char Buffer[sizeof(T)*Count];Page* pNext;};
+    struct Page;
     Page* pHead;
     Page** ppTail;
     Page* pCurr;

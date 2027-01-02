@@ -21,6 +21,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14007d200  bsmain/BSModelDB.h:365
 namespace ns_SpellItem_lambda_3763db3e_ctor {
@@ -1255,8 +1256,7 @@ bool SpellItem::GetSkillUsageData(MagicItem::SkillUsageData& arData) const
             if (!this->IsAutoCalc())
             {
                 float fCostOverride = (float)this->GetData()->iCostOverride;
-                if (fcost >= fCostOverride)
-                    fcost = fCostOverride;
+                fcost = BSMIN(fcost, fCostOverride);
             }
 
             arData.fMagnitude = fcost * peffectSetting->data.fSkillUsageMult;
@@ -1489,7 +1489,7 @@ bool SpellItem_IsTwoHanded(char* self)
 namespace ns_SpellItem_InitFromChunk {
 class SpellItem;
 extern "C" void TESFile_GetChunkDataStructStream_SpellItem_Data(void* a, void* b);
-struct TESFile { char pad[0x108]; };
+class TESFile;
 
 void SpellItem_InitFromChunk(SpellItem* a, TESFile* apFile)
 {

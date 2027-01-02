@@ -167,11 +167,7 @@ extern "C" float appTimer_fRealTimeDelta;         // frame time
 
 namespace nsHUDTypes
 {
-    class ObjectiveData
-    {
-    public:
-        char pad00[0x10];
-    };
+    class ObjectiveData;
 }
 
 

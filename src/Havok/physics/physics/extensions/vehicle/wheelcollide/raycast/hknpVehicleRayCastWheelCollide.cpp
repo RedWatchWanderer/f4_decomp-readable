@@ -380,9 +380,6 @@ class hknpVehicleRayCastWheelCollide : public hknpVehicleWheelCollide
 public:
 	virtual void castSingleWheel(hknpVehicleInstance::WheelInfo const & wheelInfo, hknpWorld * const world, hknpCollisionQueryCollector * collector) const;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
 	hkArray<unsigned int,hkContainerHeapAllocator> m_words;
@@ -430,19 +427,6 @@ public:
 	struct PropertyBuffer;
 	struct ScheduledBodyChange;
 	enum ScheduledBodyFlagsEnum {};
-	struct PropertyBuffer
-	{
-		int m_bufferSize;
-		int m_propertySize;
-		hkBitField m_occupancy;
-		void* m_properties;
-	};
-	struct ScheduledBodyChange
-	{
-		hknpBodyId m_bodyId;
-		hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum,unsigned short> m_scheduledBodyFlags;
-		unsigned int m_pendingAddIndex;
-	};
 	hknpWorld* m_world;
 	hknpMotionManager* m_motionManager;
 	hkArray<hknpBody,hkContainerHeapAllocator> m_bodies;
@@ -484,10 +468,6 @@ class hknpMotionManager
 {
 public:
 	struct CellData;
-	struct CellData
-	{
-		hkArray<hknpMotionId,hkContainerHeapAllocator> m_solverIdToMotionId;
-	};
 	hknpBodyManager* m_bodyManager;
 	hkArray<hknpMotion,hkContainerHeapAllocator> m_motions;
 	hkBool m_motionBufferIsUserOwned;
@@ -1786,20 +1766,6 @@ struct hknpBody {
   hkUint16 m_materialId;
   unsigned char m_qualityAndMotionProperties[22];
   hkUlong m_userData;
-};
-struct hknpMotion {
-  void getPointVelocity(const hkVector4f &, hkVector4f &) const;
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkUint16 m_inverseInertia[4];
-  hknpBodyId m_firstAttachedBodyId;
-  unsigned m_solverId;
-  hkUint16 m_linearVelocityCage[3], m_integrationFactor, m_motionPropertiesId;
-  hkUint16 m_maxLinearAccelerationDistancePerStep,
-      m_maxRotationToPreventTunneling;
-  unsigned char m_cellIndex, m_spaceSplitterWeight;
-  hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
-      m_previousStepAngularVelocity;
 };
 struct hknpMaterialLibrary {
   char m_signals[40];

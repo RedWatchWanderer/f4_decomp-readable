@@ -5449,10 +5449,7 @@ void BSTArray<HkxHandleEntry, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFre
 namespace ns_BSScript_TypeTraits_int_CreateVarFromValue {
 namespace BSScript {
 
-class IVirtualMachine {
-public:
-    virtual ~IVirtualMachine();
-};
+class IVirtualMachine;
 
 // The type of a script value.  src: PC_PDB_2019
 class TypeInfo {

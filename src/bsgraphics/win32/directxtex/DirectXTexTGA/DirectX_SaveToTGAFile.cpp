@@ -32,17 +32,6 @@ struct TGA_HEADER {
 
 namespace DirectX {
 
-struct TexMetadata {
-  size_t width;
-  size_t height;
-  size_t depth;
-  size_t arraySize;
-  size_t mipLevels;
-  uint32_t miscFlags;
-  DXGI_FORMAT format;
-  int dimension;
-};
-
 struct Image {
   size_t width;
   size_t height;

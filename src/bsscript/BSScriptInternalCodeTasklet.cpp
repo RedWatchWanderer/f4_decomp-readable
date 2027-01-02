@@ -1020,12 +1020,7 @@ public:
     uint32_t ElementsA_iSize;
 };
 
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
-};
+class ICachedErrorMessage;
 
 class ErrorLogger
 {
@@ -1327,13 +1322,6 @@ public:
     uint32_t ElementsA_iAllocSize;
     uint32_t unk24;
     uint32_t ElementsA_iSize;
-};
-
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
 };
 
 class ErrorLogger
@@ -8697,32 +8685,32 @@ namespace BSScript {
 template std::_Func_class<bool,BSScript::Variable const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1427823d0  VC/functional:637
-namespace BSScript {
-    class Variable;
-}
-template std::function<BSScript::Variable *(BSScript::Variable &)>::~function(void);
+namespace ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor {
+namespace BSScript { class Variable; }
+}   // namespace ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor
+template std::function<ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor::BSScript::Variable*(ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor::BSScript::Variable&)>::~function();
+
 
 // @f4 0x142782420  VC/functional:637
-namespace BSScript {
-    class Variable;
-}
-template std::function<void(BSScript::Variable &)>::~function(void);
+namespace ns_std_function_void_cdecl_BSScript_Variable_dtor {
+namespace BSScript { class Variable; }
+}   // namespace ns_std_function_void_cdecl_BSScript_Variable_dtor
+template std::function<void(ns_std_function_void_cdecl_BSScript_Variable_dtor::BSScript::Variable&)>::~function();
+
 
 // @f4 0x142782470  VC/functional:637
-namespace BSScript {
-    class Variable;
-}
-template std::function<bool(BSScript::Variable const &)>::~function(void);
+namespace ns_std_function_bool_cdecl_BSScript_Variable_dtor {
+namespace BSScript { class Variable; }
+}   // namespace ns_std_function_bool_cdecl_BSScript_Variable_dtor
+template std::function<bool(const ns_std_function_bool_cdecl_BSScript_Variable_dtor::BSScript::Variable&)>::~function();
+
 
 // @f4 0x1427824d0  bsscript/BSScriptInternalCodeTasklet.cpp:54
 namespace ns_BSScript_Internal_ScopedVariableLock_dtor {
 // src: PC_PDB_2019 0x1427824d0
 namespace BSScript
 {
-	struct Variable
-	{
-		void* data[2];
-	};
+	class Variable;
 
 	namespace Internal
 	{

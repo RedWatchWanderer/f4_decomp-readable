@@ -119,6 +119,7 @@
 #include "layout/CombatCoverSearch.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141007f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -2066,11 +2067,7 @@ struct CombatCoverSearch
 };
 
 
-struct CombatPathingSearchArea
-{
-    int8_t pad0[16];
-    unsigned char m10;
-};
+class CombatPathingSearchArea;
 
 struct CombatPathingRequest
 {
@@ -3565,7 +3562,7 @@ struct Actor {
 float Actor::CombatCoverActorUtilities_CalculateActorCoverRadius() {
     float base = Actor_GetForwardLength();
     float scaled = Actor_GetWidth() * 0.5f;
-    return scaled > base ? scaled : base;
+    return BSMAX(scaled, base);
 }
 }   // namespace ns_CombatCoverActorUtilities_CalculateActorCoverRadius
 
@@ -10937,9 +10934,7 @@ namespace ns_AutoRegisterFactory_ctor_CombatEnterCoverPathController {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CombatEnterCoverPathController[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -13620,95 +13615,34 @@ void CoverHeightArray::CoverHeightArray_dtor()
 }   // namespace ns_CoverHeightArray_dtor
 
 // @f4 0x141019870  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatCoverLocation_operator_assign_CombatCoverUtilities(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatCoverLocation_operator_assign {
+// Only the counted base of the class matters here.
+class CombatCoverLocation : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatCoverLocation_operator_assign
+template NiPointer<ns_NiPointer_CombatCoverLocation_operator_assign::CombatCoverLocation>&
+    NiPointer<ns_NiPointer_CombatCoverLocation_operator_assign::CombatCoverLocation>::operator=(
+        const NiPointer<ns_NiPointer_CombatCoverLocation_operator_assign::CombatCoverLocation>&);
+
 
 // @f4 0x1410198b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatPathingDebugData_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_CombatPathingDebugData {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_CombatPathingDebugData* NiPointer_CombatPathingDebugData_operator_assign(NiPointer_CombatPathingDebugData* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatPathingDebugData : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatPathingDebugData_operator_assign
+template NiPointer<ns_NiPointer_CombatPathingDebugData_operator_assign::CombatPathingDebugData>&
+    NiPointer<ns_NiPointer_CombatPathingDebugData_operator_assign::CombatPathingDebugData>::operator=(
+        ns_NiPointer_CombatPathingDebugData_operator_assign::CombatPathingDebugData*);
+
 
 // @f4 0x1410198f0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatPathingTweener_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_CombatPathingTweener {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_CombatPathingTweener* NiPointer_CombatPathingTweener_operator_assign(NiPointer_CombatPathingTweener* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatPathingTweener : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatPathingTweener_operator_assign
+template NiPointer<ns_NiPointer_CombatPathingTweener_operator_assign::CombatPathingTweener>&
+    NiPointer<ns_NiPointer_CombatPathingTweener_operator_assign::CombatPathingTweener>::operator=(
+        ns_NiPointer_CombatPathingTweener_operator_assign::CombatPathingTweener*);
+
 
 // @f4 0x141019930
 namespace ns_CombatPathingGoalPolicyFindCover_operator_assign {

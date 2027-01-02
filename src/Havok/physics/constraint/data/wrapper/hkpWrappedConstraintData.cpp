@@ -169,11 +169,7 @@ public:
 class hkpConstraintData : public hkReferencedObject
 {
 public:
-    struct RuntimeInfo
-    {
-        int m_sizeOfExternalRuntime;
-        int m_numSolverResults;
-    };
+    struct RuntimeInfo;
 
     // The engine's virtual order is fixed ABI: getRuntimeInfo is slot 18 (vtable + 0x90).
     // The hierarchy's engine header is not part of the shared include set, so the slots this

@@ -554,19 +554,7 @@ struct LOADED_CELL_DATA
     unsigned char unknown090[0x218 - 0x90];
 };
 
-// src: PDB 1.10.155 (bases; the size, 0xf0)
-class TESObjectCELL
-{
-public:
-    unsigned char unknown000[0xd0];
-    LOADED_CELL_DATA* pLoadedData;
-    unsigned char unknown0d8[0x18];
-
-    // src: PC_PDB_2019 0x1403b30f0
-    NiNode* Get3D() const;
-
-    void AttachMultiBoundNodes();
-};
+class TESObjectCELL;
 
 // src: PDB 1.10.155 (bases, members pParentCell and pLoadedData; the size, 0x110)
 class TESObjectREFR : public BSHandleRefObject

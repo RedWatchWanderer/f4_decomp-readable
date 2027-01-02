@@ -10,14 +10,7 @@
 namespace ns_hkbProjectAssetManager_dtor {
 // src: PC_PDB_2019 0x14198e6e0
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
+class hkMemoryAllocator;
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -187,7 +180,7 @@ struct hkbUtils {
   };
 };
 
-class hkaSkeleton : public hkReferencedObject {};
+class hkaSkeleton;
 
 class hkbRagdollInterface : public hkReferencedObject {
 public:
@@ -750,10 +743,7 @@ struct hkThreadMemory
 
 class hkbProjectAssetManager
 {
-    struct CharacterInfo
-    {
-        char padding[24];
-    };
+    struct CharacterInfo;
 
     struct AnimationBindingSetInfo
     {

@@ -19,6 +19,7 @@
 #include "shared/BGSTypedItem.h"
 #include "shared/BSPathingRequest.h"
 #include "BSHandleRefObject.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140028070  shared/ai/BGSProcedureStayAway.cpp:259
 namespace ns_BGSProcedureStayAwayExecState_GetClosestAvoidedRef {
@@ -559,7 +560,7 @@ BSPathingAvoidNodeArray *BGSProcedureStayAwayExecState::CreateAvoidNodeArray() {
     }
     const float cost = fAvoidNodeRadius * fAvoidNodeRadius;
     BSPathingAvoidNode avoidNode(ref->data.Location, fAvoidNodeRadius,
-                                 cost > 100.0f ? cost : 100.0f);
+                                 BSMAX(cost, 100.0f));
     nodes->Add(avoidNode);
     ++index;
   }

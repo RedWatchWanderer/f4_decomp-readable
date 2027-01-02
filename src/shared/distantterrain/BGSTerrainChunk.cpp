@@ -54,6 +54,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "NiPoint3.h"
+#include "types/BSLightingShaderProperty.h"
 
 namespace BSResource { struct ID; }
 
@@ -3262,10 +3263,6 @@ struct BSResource_REntryCache {
     uint32_t TableSize;
 };
 
-struct BGSTerrainNode {
-    void* pManager;
-};
-
 struct BGSTerrainChunk {
     BGSTerrainNode* pNode;
 };
@@ -4695,10 +4692,7 @@ extern "C" void BSResource_Streamer_dtor_BGSTerrainChunk(uint8_t* self)
 
 // @f4 0x1407bcd20  bsresource/BSResourceEntryDB.h:442
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB {
-struct Object {
-    uint8_t pad0[0x20];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void BGSBtrDB_DBTraits_ArgsType_dtor(Object* obj);
@@ -4711,39 +4705,8 @@ void BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB(Object* obj)
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB
 
 // @f4 0x1407bcd70  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSLightingShaderProperty {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSLightingShaderProperty>& NiPointer<BSLightingShaderProperty>::operator=(BSLightingShaderProperty*);
 
-struct RefCell42a {
-    BSLightingShaderProperty* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLightingShaderProperty_operator_assign(RefCell42a* self, BSLightingShaderProperty* apObject)
-{
-    BSLightingShaderProperty* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1407bcdb0  bsresource/BSResourceEntryDB.h:353
 namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainChunk {
@@ -6731,10 +6694,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

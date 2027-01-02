@@ -712,10 +712,7 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 // @f4 0x1401e1cc0
 namespace ns_MiscStat_dtor {
-struct MiscStat {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct MiscStat;
 
 void BSFixedString_dtor(MiscStat* obj);
 

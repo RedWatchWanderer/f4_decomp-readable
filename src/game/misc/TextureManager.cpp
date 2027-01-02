@@ -41,6 +41,7 @@
 #include "NiPointer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSResource { class CacheEvent; }
@@ -1797,8 +1798,7 @@ int ProcessObjects::operator()(NiTexture* apTexture)
             else
             {
                 degradeLevel = BSGraphics::gRenderer.GetTextureMaxDegradeLevel(prenderTex);
-                if (wantedDegradeLevel < degradeLevel)
-                    degradeLevel = wantedDegradeLevel;
+                degradeLevel = BSMIN(wantedDegradeLevel, degradeLevel);
             }
 
             const unsigned int flags = apTexture->uiFlags;
@@ -1806,8 +1806,7 @@ int ProcessObjects::operator()(NiTexture* apTexture)
             if (updatePass == TextureUpdateStage_bRoundToggleS)
             {
                 const unsigned int previousDegradeLevel = apTexture->DesiredDegradeLevel;
-                if (previousDegradeLevel < degradeLevel)
-                    degradeLevel = previousDegradeLevel;
+                degradeLevel = BSMIN(previousDegradeLevel, degradeLevel);
             }
 
             const bool inModifyBatch = (flags >> 4) & 1;
@@ -2873,11 +2872,6 @@ extern BSTextureStreamer::TextureModifyBatch *TextureUpdateStage_pCurTextureBatc
 extern volatile unsigned int TextureUpdateStage_uiTextureBatchTag;
 extern unsigned int TextureUpdateStage_uiTextureBatchTagValue;
 
-class TextureUpdateStage {
-public:
-    virtual ~TextureUpdateStage();
-    virtual BSVisitControl Run() = 0;
-};
 class ProcessObjectsDetached : public ProcessObjects {
 private:
     virtual BSVisitControl Run();

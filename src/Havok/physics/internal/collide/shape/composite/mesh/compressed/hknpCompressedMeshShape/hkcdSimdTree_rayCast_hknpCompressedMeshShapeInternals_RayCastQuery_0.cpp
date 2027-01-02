@@ -550,10 +550,6 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
 	hkArray<DataRunType, hkContainerHeapAllocator> m_primitiveDataRuns;
 };
 
-struct hknpCompressedMeshShapeTree : hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>
-{
-};
-
 struct hknpCollisionQueryType
 {
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };

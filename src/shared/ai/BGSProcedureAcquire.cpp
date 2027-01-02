@@ -156,7 +156,7 @@ void BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(execState + 0x18);
     if (value4 != 0) {
         const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(processingActor + 0x300);
+        const uint64_t value7 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(processingActor)->pCurrentProcess);
         if (value7 != 0) {
             BGSProcedureAcquire_ProcessHigh(self, arContext, processingActor);
             return;
@@ -837,20 +837,6 @@ public:
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
-
-// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
-struct PathingStreamSaveGame
-{
-    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
-    void PathingStreamSaveGame_dtor();                                         // destructor
-
-    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSSaveGameBuffer* m_buffer;    // 08
-};
-
-
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState

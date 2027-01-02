@@ -1401,9 +1401,7 @@ struct FileID {
     unsigned int uiExt;
 };
 
-struct ID : public FileID {
-    unsigned int uiDir;
-};
+struct ID;
 }
 
 class BGSSoundOutputBase {

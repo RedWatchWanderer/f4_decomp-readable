@@ -64,7 +64,7 @@ static MemoryHeap* pGlobalHeap;
 static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size) { return heap->Alloc(size); }
 static void* __stdcall AllocAutoHeap(const void* p, UPInt size) { return pGlobalHeap->AllocAutoHeap(p, size, (UPInt)0); }
 static void __stdcall Free(void* p) { pGlobalHeap->Free(p); } };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr; template<int Stat>
 class NewOverrideBase { public:
 void* operator new(UPInt sz, Scaleform::MemoryHeap* heap) { void *p = Scaleform::Memory::AllocInHeap((heap),(sz)); return p; } void operator delete(void *p, Scaleform::MemoryHeap*) ;
@@ -206,7 +206,6 @@ class RefCountImplCore { protected: int RefCount; public:
 virtual ~RefCountImplCore(); };
 class RefCountNTSImplCore { };
 class RefCountImpl : public RefCountImplCore { };
-class RefCountVImpl : public RefCountImplCore { };
 class RefCountNTSImpl : public RefCountNTSImplCore { };
 class RefCountWeakSupportImpl : public RefCountNTSImpl { };
 template<class Base, int StatType>
@@ -307,8 +306,7 @@ AS3Builtin_mouseWheel, AS3Builtin_rollOut,
 AS3Builtin_rollOver, AS3Builtin_keyDown, AS3Builtin_keyUp,
 AS3Builtin_gamePadAnalogChange, AS3Builtin_update, AS3Builtin_status,
 AS3Builtin_textInput, AS3Builtin_change, AS3Builtin_scroll,
-AS3BuiltinConst_Count_ }; class StringManager
-: public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_> { }; }}} namespace Scaleform {
+AS3BuiltinConst_Count_ }; class StringManager; }}} namespace Scaleform {
 enum { Mem_Stat = GFx::StatMV_VM }; }
 namespace Scaleform { namespace GFx { namespace AS3 { class Object; class Class; class VM; class VMAppDomain;
 template<typename T>

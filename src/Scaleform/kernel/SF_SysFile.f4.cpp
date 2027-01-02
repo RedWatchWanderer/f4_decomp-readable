@@ -18,7 +18,7 @@ class RefCountImpl : public RefCountImplCore {};
 
 template <class C, int S> class RefCountBase : public RefCountImpl {};
 
-class File : public RefCountBase<File, 2> {};
+class File;
 
 }
 

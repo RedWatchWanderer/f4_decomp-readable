@@ -104,12 +104,6 @@ IMenu::IMenu()
 // @f4 0x14210ef40  bsmenu/IMenu.cpp:370
 namespace ns_IMenu_RefreshPlatform {
 namespace Scaleform {
-class RefCountVImpl {
-public:
-    virtual ~RefCountVImpl();
-private:
-    long RefCount;
-};
 template<class T> class Ptr { T* pObject; };
 
 namespace GFx {

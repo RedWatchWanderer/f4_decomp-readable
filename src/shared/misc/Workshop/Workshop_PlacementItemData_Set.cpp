@@ -80,7 +80,7 @@ static inline bool CanStore(TESObjectREFR &ref) {
 
 template<class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {
-    struct Page { T values[N]; Page *next; };
+    struct Page;
     Page *pHead, **ppTail, *pCurr, *pAvail;
     T *pCurrAddPos, *pCurrHeadPos;
     unsigned size;

@@ -1132,7 +1132,6 @@ namespace ns_BGSDestructibleObjectForm_FindBlastNodes {
 struct Type{const char* name;Type* parent;};extern Type BSBlastNode_ms_RTTI;extern void* FixedStrings_strRefAttachNode;
 struct Node;
 struct Object{virtual void slot0();virtual void DeleteThis();virtual Type* GetRTTI();virtual void slot3();virtual Node* IsNode();unsigned char base[0x13a];unsigned char low,high;};
-struct Node:Object{};
 struct NiNode{unsigned char base[0x10];void* m_kName;unsigned char middle[0x110];Object** m_kChildren_m_pBase;unsigned short m_kChildren_m_usMaxSize,m_kChildren_m_usSize;};
 struct Result{void BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(Object*);};
 struct BGSDestructibleObjectForm{void BGSDestructibleObjectForm_FindBlastNodes(Object*,unsigned,Result*);};
@@ -1262,7 +1261,6 @@ namespace ns_BGSDestructibleObjectForm_FindDamageStageNodes {
 struct Type{const char* name;Type* parent;};extern Type BSDamageStage_ms_RTTI;extern void* FixedStrings_strRefAttachNode;
 struct Node;
 struct Object{virtual void slot0();virtual void DeleteThis();virtual Type* GetRTTI();virtual void slot3();virtual Node* IsNode();unsigned char base[0x13a];unsigned char low,high;};
-struct Node:Object{};
 struct NiNode{unsigned char base[0x10];void* m_kName;unsigned char middle[0x110];Object** m_kChildren_m_pBase;unsigned short m_kChildren_m_usMaxSize,m_kChildren_m_usSize;};
 struct Result{void BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(Object*);};
 struct BGSDestructibleObjectForm{void BGSDestructibleObjectForm_FindDamageStageNodes(Object*,unsigned,Result*);};

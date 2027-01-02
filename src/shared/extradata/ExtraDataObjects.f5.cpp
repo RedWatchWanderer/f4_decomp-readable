@@ -9,6 +9,7 @@
 #include "NiMatrix3.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x1400c2d90  shared/extradata/ExtraDataObjects.cpp:4996
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -167,14 +168,8 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
             delta.x = fmaxAngleDeltaThisFrame;
         else if (delta.x < low)
             delta.x = low;
-        if (delta.y > fmaxAngleDeltaThisFrame)
-            delta.y = fmaxAngleDeltaThisFrame;
-        else if (delta.y < low)
-            delta.y = low;
-        if (delta.z > fmaxAngleDeltaThisFrame)
-            delta.z = fmaxAngleDeltaThisFrame;
-        else if (delta.z < low)
-            delta.z = low;
+        BSClamp(delta.y, low, fmaxAngleDeltaThisFrame);
+        BSClamp(delta.z, low, fmaxAngleDeltaThisFrame);
         arOutEuler = arCurEuler;
         arOutEuler += delta;
     }

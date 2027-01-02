@@ -50,6 +50,7 @@
 #include "enums/MagicSystem.h"
 #include "types/CombatInventoryItem.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141053a70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatMagicCaster_lambda_3917b636_operator_call {
@@ -504,7 +505,7 @@ void CombatMagicItemData::AddEffect(EffectItem* apEffect, CombatMagicEffectData*
     else
     {
         weight = (float)EffectItem_GetDuration(apEffect);
-        weight = (weight > 1.0f) ? weight : 1.0f;
+        weight = BSMAX(weight, 1.0f);
     }
 
     MagicItem* setting = apEffect->pEffectSetting;
@@ -3779,12 +3780,7 @@ struct MagicItemVtbl
     int(__fastcall *GetDelivery)(const MagicItem *);  // 0x358
 };
 
-// src: PDB 1.10.155
-class MagicItem
-{
-public:
-    MagicItemVtbl *vtable;  // 0x00
-};
+class MagicItem;
 
 // src: reasoned
 struct InventoryItemMagicVtbl
@@ -3850,14 +3846,6 @@ class CombatHandlePtr
 public:
     NiPointer<Actor> spObject;  // 0x00
     Actor *pObject;             // 0x08
-};
-
-// src: PDB 1.10.155
-class CombatMagicCasterTargetEffect : public CombatMagicCaster
-{
-public:
-    static bool CheckShouldEquip(const CombatController *apCombatController,
-                                 const CombatInventoryItemMagic *apMagicItem);
 };
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const BSPointerHandle<Actor> &a_handle, NiPointer<Actor> &a_spObject) throw();
