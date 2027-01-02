@@ -2920,7 +2920,6 @@ template unsigned int BSTScatterTableDefaultHashPolicy<BGSSoundDescriptorForm*>:
 void BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy()
 {
 }
-template void BSTSet<BGSSoundDescriptorForm*>::TableKernel::NoOpFunctor(BGSSoundDescriptorForm* const&, BGSSoundDescriptorForm* const&);
 
 // @f4 0x1402d0740  bscore/BSTArray.inl:367
 unsigned BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_QAllocSize(unsigned* value) {

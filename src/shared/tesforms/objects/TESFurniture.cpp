@@ -4118,8 +4118,6 @@ template void BSTArray<ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAlloc
 void BSTScatterTableKernel_NoOpFunctor_TESFurniture()
 {
 }
-class TESFurniture;
-template void BSTDefaultScatterTable<TESFurniture*, TESContainer*>::TableKernel::NoOpFunctor(TESFurniture* const&, TESContainer* const&);
 
 // @f4 0x14031a0f0  bsmain/BSFurnitureMarker.h:107
 namespace ns_BSFurnitureMarker_QActorMustHaveKeyword {

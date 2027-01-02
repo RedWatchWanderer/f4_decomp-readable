@@ -11531,8 +11531,6 @@ void* PopPointer(BSTLocklessQueue_PtrMultiProdCons* ring)
 void BSTScatterTableKernel_NoOpFunctor_FinalizeDismembermentData()
 {
 }
-struct FinalizeDismembermentData;
-template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, FinalizeDismembermentData*>::TableKernel::NoOpFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, FinalizeDismembermentData* const&);
 
 // @f4 0x1402bf740  bscore/BSTObjectArena.h:66
 template const char* BSTObjectArena<BSTTuple<NiPointer<NiAVObject>, bool>, BSTObjectArenaHeapAlloc, 16>::PageEnd(const BSTObjectArena<BSTTuple<NiPointer<NiAVObject>, bool>, BSTObjectArenaHeapAlloc, 16>::Page*);
