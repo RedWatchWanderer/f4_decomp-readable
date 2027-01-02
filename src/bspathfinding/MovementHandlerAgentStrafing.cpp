@@ -9,7 +9,7 @@
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142548ad0  bspathfinding/MovementHandlerAgentStrafing.cpp:20
 namespace ns_MovementHandlerAgentStrafing_ctor {
@@ -264,7 +264,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentStrafing_Sca
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -287,7 +287,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -310,7 +310,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -334,7 +334,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentStrafing_Scala
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -349,7 +349,7 @@ void* MovementHandlerAgentStrafing_scalar_deleting_dtor(void* object, uint32_t f
 {
     MovementHandlerAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -374,7 +374,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentStrafing* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentStrafing)
 MovementHandlerAgentStrafing* CreateMovementHandlerAgentStrafing()
 {
-    MovementHandlerAgentStrafing* object = static_cast<MovementHandlerAgentStrafing*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentStrafing), 0, false));
+    MovementHandlerAgentStrafing* object = static_cast<MovementHandlerAgentStrafing*>(operator new(sizeof(MovementHandlerAgentStrafing)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentStrafing_vftable_MovementAgent;

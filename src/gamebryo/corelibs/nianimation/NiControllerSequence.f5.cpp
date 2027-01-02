@@ -2,15 +2,12 @@
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiControllerManager.h"
 
 // @f4 0x141c12f40  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:92
 namespace ns_NiControllerSequence_dtor {
 struct NiMemObject {
-  static void operator delete[](void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 class BSFixedString {
 public:

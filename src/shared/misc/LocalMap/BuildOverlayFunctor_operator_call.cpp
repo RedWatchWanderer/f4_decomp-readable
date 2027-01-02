@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiColorA.h"
 #include "types/ScrapHeap.h"
 #include "types/NiUpdateData.h"
@@ -85,7 +86,6 @@ public:
     virtual void ObjectSlot38();
     virtual void ObjectSlot39();
     char namedObjectState[0x28 - 0x10];
-    void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 class PerformOpFunc;
 

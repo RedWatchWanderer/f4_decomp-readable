@@ -26,6 +26,7 @@
 #include "shared/HandleManager.h"
 #include "NiAVObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSLocation.h"
 #include "types/BGSStoryEvent.h"
 #include "types/ScrapHeap.h"
@@ -2044,7 +2045,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -2172,7 +2173,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -495,7 +495,7 @@ void LoadingMenu::SendLoadingText()
         params[2].SetString(loadText.c_str());
         MenuObj.pObjectInterface->Invoke(MenuObj.mValue.pObj, nullptr, "SetLoadingText", params, 3, MenuObj.IsDisplayObject());
         if (pData)
-            MemoryManager::Instance().Deallocate(pData, false);
+            operator delete[](pData);
     }
 
     if (pPlayer)

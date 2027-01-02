@@ -10,7 +10,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <stdint.h>
 #include <cstdint>
@@ -724,7 +724,7 @@ inline void ReleaseObject(Object* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }
@@ -1214,7 +1214,7 @@ void nsWS_Caravan_MessageData_Clear(nsWS_Caravan_MessageData*);
 
 std_unique_ptr_nsWS_Caravan_MessageData* UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData(std_unique_ptr_nsWS_Caravan_MessageData* apThis)
 {
-	nsWS_Caravan_MessageData* r1 = static_cast<nsWS_Caravan_MessageData*>(MemoryManager::Instance().Allocate(0x68, 0, false));
+	nsWS_Caravan_MessageData* r1 = static_cast<nsWS_Caravan_MessageData*>(operator new(0x68));
 	if (r1)
 	{
 	UIMessage_ctor(r1);
@@ -1714,7 +1714,7 @@ extern "C" void nsWS_Caravan_MessageData_dtor(MessageData* self)
 {
     void* ptr = self->strConfirmMessage_pString;
     if (ptr != nullptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete[](ptr);
         self->strConfirmMessage_pString = nullptr;
     }
     RefCounted* rc = static_cast<RefCounted*>(self->spVM);
@@ -1791,7 +1791,7 @@ FXWorkshopCaravanMenu* Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deletin
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1811,7 +1811,7 @@ void* ScalarDeletingDestructor(nsWS_Caravan::MessageData* object, unsigned int f
 {
     nsWS_Caravan_MessageData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

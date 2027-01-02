@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include "shared/IBSTCreator.h"
 #include "types/IMovementParameters.h"
@@ -55,10 +55,6 @@ extern const void* const PathingRequestStopMoving_vftable[];
 
 class PathingRequestStopMoving : public PathingRequest {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     PathingRequestStopMoving()
     {

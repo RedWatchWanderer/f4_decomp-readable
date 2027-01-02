@@ -13,6 +13,7 @@
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c53fc0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:20
 namespace ns_NiTCBRotKey_RegisterLoader {
@@ -276,7 +277,7 @@ void NiTCBRotKey_DeleteArray(void* pkKeyArray)
 {
     if (pkKeyArray) {
         char* block = static_cast<char*>(pkKeyArray) - 4;
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
     }
 }
 }   // namespace ns_NiTCBRotKey_DeleteArray

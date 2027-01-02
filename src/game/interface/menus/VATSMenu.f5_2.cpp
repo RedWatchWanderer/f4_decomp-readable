@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include "Actor.h"
 #include <intrin.h>
@@ -365,8 +365,6 @@ public:
       bool bOffsetPosition;
     };
     FXPartInfo(BSGFxDisplayObject& arParent, const PartInfoInit& arInit);
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
     char padb0[0x218 - 0xb0];
   };
   void SelectPart(unsigned auiPartIndex);

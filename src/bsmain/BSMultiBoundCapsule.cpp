@@ -1,6 +1,7 @@
 // Functions of bsmain/BSMultiBoundCapsule in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -43,11 +44,6 @@ public:
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
     virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint();
     virtual BSMultiBoundCapsule* Clone(void* arg);      // slot 26
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     NiPoint3 PointA;   // 0x18
     NiPoint3 PointB;   // 0x24
@@ -162,7 +158,7 @@ void BSMultiBoundShape_ctor(NiObject*);
 
 NiObject* BSMultiBoundCapsule_CreateObject()
 {
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	NiObject* r1 = static_cast<NiObject*>(operator new(0x38));
 	if (r1)
 	{
 	BSMultiBoundShape_ctor(r1);
@@ -325,7 +321,7 @@ void* DeleteBSMultiBoundCapsule(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

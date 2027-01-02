@@ -8,7 +8,7 @@
 #include "types/BINKTEXTURESET.h"
 #include "types/MovieResource.h"
 #include "types/MoviePlayer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d1d3f0  game/misc/BGSMoviePlayer.cpp:38
 void MoviePlayer_StopCurrentMovie(char*);
@@ -229,7 +229,7 @@ void* DeleteBGSMoviePlayer(void* object, uint32_t flags) {
     MoviePlayer_Shutdown(object);
     MoviePlayer_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

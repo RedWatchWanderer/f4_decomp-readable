@@ -11,7 +11,7 @@
 #include "types/NiStream.h"
 #include "types/BSMultiBoundShape.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141caa600  bsmain/BSMultiBound.cpp:70
 namespace ns_BSMultiBound_CopyMembers {
@@ -460,7 +460,7 @@ Object* BSMultiBound_scalar_deleting_dtor(Object* object, uint32_t flags)
     BSMultiBound_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

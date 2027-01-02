@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 enum ChunkID
 {
@@ -192,7 +192,7 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile)
         } else {
             parent = 0;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(TESRegionObject), 0, false);
+        void* memory = operator new(sizeof(TESRegionObject));
         TESRegionObject* object = memory ? static_cast<TESRegionObject*>(memory)->TESRegionObject_ctor_REGION_OBJECT_FILE_DATA_OLD(parent, &data[i]) : 0;
         objects[i] = object;
         if (object && object->GetObjectA()) {
@@ -208,7 +208,7 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile)
             objects[i] = 0;
         }
     }
-    MemoryManager::Instance().Deallocate(data, false);
-    MemoryManager::Instance().Deallocate(objects, false);
+    operator delete[](data);
+    operator delete[](objects);
     return true;
 }

@@ -1,6 +1,6 @@
 // Functions of bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/TwoPointers.h"
@@ -25,19 +25,19 @@ void BSDFCompositeShaderEnvmapAccumulator_Kill()
 	unsigned __int64 oldSliceInfo = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
 	if (oldSliceInfo)
 	{
-	MemoryManager::Instance().Deallocate((void*)oldSliceInfo, false);
+	operator delete[]((void*)oldSliceInfo);
 	BSDFCompositeShaderEnvmapAccumulator_sliceInfo = 0;
 	}
 	unsigned __int64 oldClaimedSliceInfo = BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
 	if (oldClaimedSliceInfo)
 	{
-	MemoryManager::Instance().Deallocate((void*)oldClaimedSliceInfo, false);
+	operator delete[]((void*)oldClaimedSliceInfo);
 	BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo = 0;
 	}
 	unsigned __int64 v3 = BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
 	if (v3)
 	{
-	MemoryManager::Instance().Deallocate((void*)v3, false);
+	operator delete[]((void*)v3);
 	BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd = 0;
 	}
 }

@@ -19,7 +19,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSExtraData.h"
 #include <new>
@@ -1984,8 +1984,6 @@ class TESContainer
 public:
     TESContainer();
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     char cPad00[0x18];
 };

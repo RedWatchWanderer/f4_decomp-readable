@@ -6,6 +6,7 @@
 #include <new>
 #include "shared/NiQuaternion.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c4f770  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:20
 namespace ns_NiLinRotKey_RegisterLoader {
@@ -112,7 +113,7 @@ void NiLinRotKey_DeleteArray(void* apArg1)
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
 }
 

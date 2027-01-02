@@ -32,7 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14284a840  bsshader/shaders/BSParticleShaderEmitter.cpp:180
 namespace ns_BSParticleShaderEmitter_dtor {
@@ -50,7 +50,7 @@ extern "C" void BSParticleShaderEmitter_dtor(BSParticleShaderEmitter* self)
 {
     void* rdi = self->pTextureAnims;
     self->vtable = &BSParticleShaderEmitter_vftable;
-    MemoryManager::Instance().Deallocate(rdi, false);
+    operator delete[](rdi);
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
@@ -1059,7 +1059,7 @@ void* BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor(void* apArg1
     BSParticleShaderGeometryEmitter_BonePair_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1294,7 +1294,7 @@ void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiNode_Deallocate

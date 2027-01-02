@@ -19,6 +19,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <cstdint>
 #include "shared/AlwaysMatch.h"
@@ -415,7 +416,7 @@ public:
       }
       if (freeMemory) {
         Entry *mem = entries;
-        MemoryManager::Instance().Deallocate(mem, false);
+        ourFree(mem);
         entries = 0;
         capacity = 0;
       }
@@ -5996,7 +5997,7 @@ void HashMap::BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSNavmeshObstac
 		if (abFreeMemory)
 		{
 			BSTScatterTableEntry* entries = m_entries;
-			MemoryManager::Instance().Deallocate(entries, false);
+			ourFree(entries);
 			m_capacity = 0;
 			m_entries = 0;
 		}
@@ -6046,7 +6047,7 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
         }
         if (abFreeMemory != '\0') {
             oldTable = *(uint8_t **)(self + 0x20);
-            MemoryManager::Instance().Deallocate((void *)(oldTable), false);
+            ourFree((void *)(oldTable));
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }
@@ -7117,7 +7118,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_bhkNPCollisionObject_BSNavmes
 			++entry;
 		}
 		Entry* storage = pTable;
-		MemoryManager::Instance().Deallocate(storage, false);
+		ourFree(storage);
 		uiSize = 0;
 		pTable = 0;
 	}
@@ -7463,7 +7464,7 @@ unsigned int DebugTextPrinterFunctor_operator_call_ObstacleTaskData(Object* apTh
 // @f4 0x140762ed0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ObstacleTaskData {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ObstacleTaskData(void** self, uint32_t flags) {
@@ -7478,7 +7479,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ObstacleTaskData(void** self, ui
 // @f4 0x140762f20
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray(void** self, uint32_t flags) {
@@ -7497,7 +7498,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray(
 // @f4 0x140762f90
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSTSetKeyValuePolicy {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -7512,7 +7513,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSTSetKeyVa
 // @f4 0x140762fe0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSNavmeshObstacleData {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSNavmeshObstacleData(void** self, uint32_t flags) {
@@ -7589,7 +7590,7 @@ void* hkSignal2_MemberSlot_scalar_deleting_dtor_NavMeshObstacleManager(hkSlot* s
 // @f4 0x1407630d0
 namespace ns_NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor(layout::NiPointer_BSNavmeshObstacleData* self, uint32_t flags) {
@@ -7610,7 +7611,7 @@ namespace ns_BSNavmeshReferenceObstacleArray_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Count of live reference-counted objects (NiRefObject::ms_uiObjects).
@@ -7917,7 +7918,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSNavmeshObstacleData(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSNavmeshObstacleData
 
@@ -8072,7 +8073,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionOb
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObstacleData {
 void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObstacleData(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObstacleData
 
@@ -8583,9 +8584,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshO
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -8611,7 +8610,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshO
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshObstacleData

@@ -4,7 +4,7 @@
 #include <new>
 #include <windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/EffectSettingData.h"
@@ -1076,7 +1076,7 @@ void* ScalarDeletingDestructor(AccumulatingValueModifierEffect* object, unsigned
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

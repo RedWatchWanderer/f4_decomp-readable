@@ -1,6 +1,7 @@
 // Functions of game/savegame/buffers/BGSUnloadedFormBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d0abd0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:177
@@ -81,7 +82,7 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
     }
 
     char* allocation = Buffer;
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete[](allocation);
     Buffer = 0;
 }
 }   // namespace ns_BGSUnloadedFormBuffer_FillLoadFormBuffer

@@ -1,6 +1,6 @@
 // Functions of game/magic/ReferenceEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <stddef.h>
@@ -1211,10 +1211,6 @@ class ITempEffectFactory
 public:
     virtual ~ITempEffectFactory() throw() {}
 
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 class ReferenceEffect;
@@ -1251,7 +1247,7 @@ void* ScalarDeletingDestructor(ReferenceEffect* object, unsigned int flags)
 {
     ReferenceEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1310,8 +1306,7 @@ public:
 template <>
 // src: PC_PDB_2019 0x140c7cd40
 BSTempEffect* ConcreteTempEffectFactory<ReferenceEffect, 8>::Create() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ReferenceEffect), 0, false);
-    return new (storage) ReferenceEffect;
+    return new ReferenceEffect;
 }
 }   // namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_Create
 

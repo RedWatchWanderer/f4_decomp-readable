@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/HashMap.h"
 #include "shared/PoolEntry.h"
@@ -704,8 +705,6 @@ public:
 		T& operator*() const { return *p; }
 	};
 
-	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
 	~BSTArray()
 	{
 		if (this->data)
@@ -1089,7 +1088,7 @@ int DestroyRecordArray(void* unused, RecordArray* apThing)
         }
         BSTArrayBase_dtor(&apThing->base);
         BSTArrayHeapAllocator_dtor(apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1117,7 +1116,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_BSPrecom
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1126,7 +1125,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_BSPrecom
 // @f4 0x142517180
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshInfo_BSTScatterTableDefaultKVStorage {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshInfo_BSTScatterTableDefaultKVStorage(void** self, uint32_t flags) {
@@ -1145,7 +1144,7 @@ extern uint8_t BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_scalar_deleting_dtor(void** self, uint32_t flags) {

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include "shared/ConstructedObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141482080  bssteam/BSSteamAwardsSystemUtility.cpp:23
 // Base constructor of the object.
@@ -124,7 +124,7 @@ void* BSSteamAwardsSystemUtility_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAwardsSystemUtility_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -465,7 +466,7 @@ BGSAttackDataForm* BGSAttackDataForm_scalar_deleting_dtor(BGSAttackDataForm* for
 {
     form->BGSAttackDataForm::~BGSAttackDataForm();
     if (flags & 1)
-        MemoryManager::Instance().Deallocate(form, false);
+        operator delete(form);
     return form;
 }
 }   // namespace ns_BGSAttackDataForm_scalar_deleting_dtor

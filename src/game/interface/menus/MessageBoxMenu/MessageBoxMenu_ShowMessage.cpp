@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Scaleform_GFx_Value.h"
 #include "types/MenuModeChangeEvent.h"
 
@@ -36,7 +37,7 @@ protected:
     void Free(T* apString)
     {
         if (apString)
-            MemoryManager::Instance().Deallocate(apString, false);
+            operator delete[](apString);
     }
 };
 

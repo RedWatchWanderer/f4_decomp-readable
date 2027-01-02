@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x141c4ba30 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts)
@@ -8,17 +8,6 @@
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-
-// src: PDB 1.10.155 (the game's global array new and delete over the memory manager, and their parameters)
-inline void* operator new[](unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-inline void operator delete[](void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (member, constructor, destructor, GetTime, KeyType and its enumerators, OkayToInsert and its parameters);
 // a new key's time starts at -1, as the game's array construction stores it

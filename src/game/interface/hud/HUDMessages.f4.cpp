@@ -21,7 +21,7 @@
 #include "types/HUDMessageDisplayDataEvent.h"
 #include "Scaleform_GFx_Value.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a3dae0  game/interface/hud/HUDMessages.cpp:28
 #pragma push_macro("SF_INLINE")
@@ -1873,7 +1873,7 @@ void* BSTValueEventSink_HUDMessageDisplayDataEvent_scalar_deleting_dtor(BSTValue
 {
     p->BSTValueEventSink<HUDMessageDisplayDataEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDMessageDisplayDataEvent_scalar_deleting_dtor
@@ -1983,7 +1983,7 @@ void* BSTValueEventSink_HUDQuestVaultBoySwfName_scalar_deleting_dtor(BSTValueEve
 {
     p->BSTValueEventSink<HUDQuestVaultBoySwfName>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDQuestVaultBoySwfName_scalar_deleting_dtor

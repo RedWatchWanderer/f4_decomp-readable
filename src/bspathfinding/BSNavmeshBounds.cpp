@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -378,10 +379,10 @@ namespace ns_BSCompressedNavmeshBounds_dtor {
 void BSCompressedNavmeshBounds_dtor(BSCompressedNavmeshBounds* self)
 {
     void* block = self->pTriangles;
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 
     void* second = self->pVertices;
-    MemoryManager::Instance().Deallocate(second, false);
+    operator delete[](second);
 }
 }   // namespace ns_BSCompressedNavmeshBounds_dtor
 
@@ -457,7 +458,7 @@ void BSCompressedNavmeshBounds_ToBSNavmeshBounds(BSCompressedNavmeshBounds* pack
 namespace ns_BSCompressedNavmeshBounds_CopyTo {
 static inline void* AllocateArray(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new[](size);
 }
 
 struct Element {
@@ -2071,7 +2072,7 @@ void* EditorNavMeshBoundsVertex_scalar_deleting_dtor(EditorNavMeshBoundsVertex* 
 {
     p->EditorNavMeshBoundsVertex::~EditorNavMeshBoundsVertex();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_EditorNavMeshBoundsVertex_scalar_deleting_dtor

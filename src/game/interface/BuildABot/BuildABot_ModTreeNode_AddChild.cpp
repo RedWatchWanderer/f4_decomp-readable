@@ -1,7 +1,7 @@
 // candidate for BuildABot::ModTreeNode::AddChild (BuildABot_ModTreeNode_AddChild)
 #define BSTARRAYHEAP_SPECIAL_MEMBERS            // the kit's opt-in: QBuffer / QAllocSize inline
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include <new>
@@ -78,7 +78,7 @@ ModTreeNode* ModTreeNode::AddChild(const BGSKeyword& arKeyword, unsigned char aI
 {
     ModTreeNode* pchild = nullptr;
     if (!QHasChild(arKeyword, aIndex)) {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(ModTreeNode), 0, false);
+        void* pMemory = operator new(sizeof(ModTreeNode));
         if (pMemory)
             pchild = new (pMemory) ModTreeNode(*this, arKeyword, aIndex, aAddEmptyAvailableEntry);
         ChildrenA.Add(pchild);

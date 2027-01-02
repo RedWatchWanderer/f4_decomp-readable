@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/CreatorObject.h"
@@ -1317,7 +1318,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1327,7 +1328,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementAgentPathFollowerFlight {
 inline void FreeAllocation(void* allocation)
 {
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete(allocation);
 }
 
 extern const void* IBSTCreator_MovementAgent_vftable[];
@@ -1364,7 +1365,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1375,7 +1376,7 @@ namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerFli
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // The deleting destructor releases the creator when the delete flag is set.
@@ -1417,7 +1418,7 @@ void* IMovementQueryFlight::IMovementQueryFlight_scalar_deleting_dtor(unsigned i
 {
 	this->IMovementQueryFlight::~IMovementQueryFlight();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1432,7 +1433,7 @@ void* MovementAgentPathFollowerFlight_scalar_deleting_dtor(void* apArg1, int apA
     MovementAgentPathFollowerFlight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1450,7 +1451,7 @@ MovementAgent* MovementAgentPathFollowerFlight_ctor(void* memory);  // MovementA
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xe0, 0, false);
+    void* memory = operator new(0xe0);
     if (memory) {
         return MovementAgentPathFollowerFlight_ctor(memory);
     }

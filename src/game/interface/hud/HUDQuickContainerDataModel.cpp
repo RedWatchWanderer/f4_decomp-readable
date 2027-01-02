@@ -22,6 +22,7 @@
 #include "BSFixedString.h"
 #include <emmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include "shared/ArrayCount.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
@@ -6644,7 +6645,7 @@ void ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(void* thisPtr, const DropI
                     plist->m_item.iBits = next->m_item.iBits;
                     next->m_pkNext = nullptr;
                     BSSimpleList_RemoveAll(next, nullptr, nullptr);
-                    MemoryManager::Instance().Deallocate(next, false);
+                    operator delete(next);
                 }
                 else
                 {
@@ -11468,7 +11469,7 @@ void ButtonInfo::MultiActivateManager_ButtonInfo_dtor()
         delete r;
     void* mem = TextStr_pString;
     if (mem) {
-        MemoryManager::Instance().Deallocate(mem, false);
+        operator delete[](mem);
         TextStr_pString = 0;
     }
 }
@@ -14328,7 +14329,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_120(void** self, uint32_t flags) {
@@ -14359,7 +14360,7 @@ void* BSTEventSink<ClearQuickContainerEvent>::BSTEventSink_ClearQuickContainerEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14384,7 +14385,7 @@ void* BSTEventSink<OpenContainerMenuEventData>::BSTEventSink_OpenContainerMenuEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14409,7 +14410,7 @@ void* BSTEventSink<TESContainerChangedEvent>::BSTEventSink_TESContainerChangedEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14422,7 +14423,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_BlockPipboyOpeningEvent_vftable
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_BlockPipboyOpeningEvent(void** self, uint32_t flags) {
@@ -14441,7 +14442,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent_vftabl
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_QuickContainerStateEvent(void** self, uint32_t flags) {
@@ -14460,7 +14461,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_RolloverSuppressedEvent_vftable
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_RolloverSuppressedEvent(void** self, uint32_t flags) {
@@ -14491,7 +14492,7 @@ void* BSTEventSink<IsPipboyActiveEvent>::BSTEventSink_IsPipboyActiveEvent_scalar
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14516,7 +14517,7 @@ void* BSTEventSink<MenuModeChangeEvent>::BSTEventSink_MenuModeChangeEvent_scalar
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14541,7 +14542,7 @@ void* BSTEventSink<ViewCasterUpdateEvent>::BSTEventSink_ViewCasterUpdateEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14552,7 +14553,7 @@ namespace ns_BSTTuple_scalar_deleting_dtor_BGSInventoryItem {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Small-array block: one pointer inline (flag bit 31 set), otherwise on the heap.
@@ -14658,7 +14659,7 @@ BSTValueEventSink<IsPipboyActiveEvent>* BSTValueEventSink_IsPipboyActiveEvent_sc
 {
     sink->BSTValueEventSink<IsPipboyActiveEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -14707,7 +14708,7 @@ void* BSTValueEventSink_ViewCasterUpdateEvent_scalar_deleting_dtor(BSTValueEvent
     apArg1->m0 = BSTEventSink_ViewCasterUpdateEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -14722,7 +14723,7 @@ void* BSTValueEventSource_BlockPipboyOpeningEvent_scalar_deleting_dtor(void* apA
     BSTValueEventSource_BlockPipboyOpeningEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -14736,7 +14737,7 @@ void* BSTValueEventSource_QuickContainerStateEvent_scalar_deleting_dtor(void* ap
     BSTValueEventSource_QuickContainerStateEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -14750,7 +14751,7 @@ void* BSTValueEventSource_RolloverSuppressedEvent_scalar_deleting_dtor(void* apA
     BSTValueEventSource_RolloverSuppressedEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -14768,7 +14769,7 @@ void* DeleteEventSourceOfOpenContainerMenuEventData(void* object, uint32_t flags
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14786,7 +14787,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventBlockPipboyOpeningEvent
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_BlockPipboyOpeningEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14804,7 +14805,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventIsPipboyActiveEvent(voi
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14822,7 +14823,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventRolloverSuppressedEvent
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14840,7 +14841,7 @@ void* DeleteEventSourceOfBlockPipboyOpeningEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14873,7 +14874,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_IsPipboyActiveEve
     BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -14891,7 +14892,7 @@ void* DeleteEventSourceOfQuickContainerStateRequiresUpdate(void* object, uint32_
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14908,7 +14909,7 @@ void* DeleteEventSourceOfRolloverSuppressedEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14922,7 +14923,7 @@ void* MultiActivateManager_ButtonInfo_scalar_deleting_dtor(void* apArg1, int apA
     MultiActivateManager_ButtonInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -14937,7 +14938,7 @@ void* HUDQuickContainerDataModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDQuickContainerDataModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -15002,10 +15003,6 @@ public:
 class InventoryUserUIInterfaceEntry
 {
 public:
-    static void operator delete(void* apMemory)
-    {
-        MemoryManager::Instance().Deallocate(apMemory, false);
-    }
 
     void* InventoryUserUIInterfaceEntry_scalar_deleting_dtor(uint32_t auiFlags);
 

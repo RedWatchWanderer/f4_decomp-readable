@@ -6,6 +6,7 @@
 #include <new>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <atomic>
 #include "shared/EntryManager.h"
@@ -671,7 +672,7 @@ extern "C" void* PipboySpecialData_scalar_deleting_dtor(void* p, unsigned int fl
     DeleteCriticalSection((CRITICAL_SECTION*)(self + 0x60));
     ((BSTEventSource<PipboyValueChangedEvent>*)(self + 8))->~BSTEventSource();
     if (f & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }

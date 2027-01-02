@@ -21,6 +21,7 @@
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14286e550  bsshader/visibility/BSDynamicObjectQueryManager.cpp:215
 // mov byte ptr [rip -> BSDynamicObjectQueryManager_Enabled], cl. // src: reasoned name
@@ -67,7 +68,6 @@ namespace BSJobs {
     public:
         ~JobList();
 
-        void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
     };
 }
 

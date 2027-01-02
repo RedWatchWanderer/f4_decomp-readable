@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <stdint.h>
@@ -192,7 +193,7 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform(Arr
     }
 
     void* block = aP1->pFireLocationGridArray;
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
     return iindex;
 }
 }   // namespace ns_BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform
@@ -277,7 +278,7 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* 
         BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3(apArg1, iindex, 1, aP0, arg);
     }
     void* value = aP1->pFireLocationGridArray;
-    MemoryManager::Instance().Deallocate(value, false);
+    operator delete[](value);
     return iindex;
 }
 }   // namespace ns_BSTArray_Add_AnimationStanceFireLocationData_NiPoint3
@@ -415,7 +416,7 @@ class AnimationStanceFireLocationData {
 public:
     ~AnimationStanceFireLocationData() {
         T* grid = pFireLocationGridArray;
-        MemoryManager::Instance().Deallocate(grid, false);
+        operator delete[](grid);
     }
 
     T FireLocation;
@@ -477,7 +478,7 @@ struct AnimationStanceFireLocationData_NiPoint3 {
     StanceGridPoint* pFireLocationGridArray;
     ~AnimationStanceFireLocationData_NiPoint3() {
         void* allocation = pFireLocationGridArray;
-        MemoryManager::Instance().Deallocate(allocation, false);
+        operator delete[](allocation);
     }
 };
 
@@ -1365,7 +1366,7 @@ struct AnimationStanceFireLocationData_AnimationBoneTransform {
 extern "C" void AnimationStanceFireLocationData_AnimationBoneTransform_dtor(AnimationStanceFireLocationData_AnimationBoneTransform* self)
 {
     void* p = self->pFireLocationGridArray;
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete[](p);
 }
 }   // namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_dtor
 
@@ -1374,7 +1375,7 @@ namespace ns_AnimationStanceFireLocationData_NiPoint3_dtor {
 extern "C" void AnimationStanceFireLocationData_NiPoint3_dtor(void* self)
 {
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20);
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete[](ptr);
 }
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_dtor
 
@@ -1502,7 +1503,7 @@ struct BSTTuple {
 void BSTTuple_dtor_AnimationStanceFireLocationData(const BSTTuple* object)
 {
     void* memory = object->Second_pFireLocationGridArray;
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 }   // namespace ns_BSTTuple_dtor_AnimationStanceFireLocationData
 
@@ -1515,7 +1516,7 @@ void* AnimationStanceData_AnimationBoneTransform_scalar_deleting_dtor(void* apAr
     AnimationStanceData_AnimationBoneTransform_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1530,7 +1531,7 @@ void* AnimationStanceData_NiPoint3_scalar_deleting_dtor(void* apArg1, int apArg2
     AnimationStanceData_NiPoint3_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1546,7 +1547,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_AnimationStanceData(void* thisPtr
     *(void**)thisPtr = (void*)IBSTCreator_IAnimationStanceData_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -1571,7 +1572,7 @@ IBSTCreator<IAnimationStanceData>* AutoRegisterCreator_AnimationStanceData_NiPoi
 {
     creator->IBSTCreator<IAnimationStanceData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1596,7 +1597,7 @@ void* IBSTCreator<IAnimationStanceData>::AutoRegisterFactory_scalar_deleting_dto
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1611,8 +1612,6 @@ template <class T>
 struct IBSTCreator
 {
     virtual ~IBSTCreator() {}
-
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     void* AutoRegisterFactory_scalar_deleting_dtor_NiPoint3(uint32_t flags);
 };
@@ -1648,7 +1647,7 @@ IBSTCreator<IAnimationStanceData>* BSTDerivedCreator_AnimationStanceData_Animati
 {
     creator->IBSTCreator<IAnimationStanceData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1673,7 +1672,7 @@ IBSTCreator<IAnimationStanceData>* BSTDerivedCreator_AnimationStanceData_NiPoint
 {
     creator->IBSTCreator<IAnimationStanceData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1714,7 +1713,7 @@ void* BSTTuple_scalar_deleting_dtor_AnimationStanceNodeLocationData_AnimationBon
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1735,7 +1734,7 @@ IBSTCreator<IAnimationStanceData>* IBSTCreator_IAnimationStanceData_ScalarDeleti
 {
     creator->IBSTCreator<IAnimationStanceData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1755,7 +1754,7 @@ void* IAnimationStanceData::IAnimationStanceData_scalar_deleting_dtor(unsigned i
 {
 	this->IAnimationStanceData::~IAnimationStanceData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2186,7 +2185,7 @@ void BSTArray_Clear_AnimationBoneTransform(AllocationArray* array, bool abFreeMe
             size_t remaining = count;
             do {
                 void* allocation = entry->Second_pFireLocationGridArray;
-                MemoryManager::Instance().Deallocate(allocation, false);
+                operator delete[](allocation);
                 ++entry;
             } while (--remaining);
         }
@@ -2275,7 +2274,7 @@ struct BSTDerivedCreator
 template <>
 AnimationStanceData<NiPoint3>* BSTDerivedCreator<AnimationStanceData<NiPoint3>, IAnimationStanceData>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(AnimationStanceData<NiPoint3>), 0, false);
+    void* memory = operator new(sizeof(AnimationStanceData<NiPoint3>));
     if (memory)
     {
         AnimationStanceData<NiPoint3>* data = static_cast<AnimationStanceData<NiPoint3>*>(memory);
@@ -2333,7 +2332,7 @@ template <class T> class AnimationStanceFireLocationData {
 public:
     ~AnimationStanceFireLocationData() {
         T* grid = pFireLocationGridArray;
-        MemoryManager::Instance().Deallocate(grid, false);
+        operator delete[](grid);
     }
 };
 
@@ -2369,9 +2368,6 @@ extern void AnimationStanceDataUtils_TransformData(const AnimationBoneTransform&
 class NiPoint3 {
 public:
     float x, y, z;
-    static void* operator new[](size_t bytes) {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
 };
 struct AnimationBoneTransform {
     float rotation[4];
@@ -2420,9 +2416,6 @@ namespace ns_AnimationStanceFireLocationData_NiPoint3_GenerateData {
 struct NiPoint3 {
   float x, y, z;
 
-  static void *operator new[](size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
   NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
   NiPoint3() {}
   NiPoint3 operator*(float scale) const {
@@ -2872,9 +2865,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IAnimationStanceData(void*
 namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_Init {
 struct AnimationBoneTransform {
     float components[7];
-    static void* operator new[](size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 struct AnimationBoneTransformData;
 namespace AnimationStanceDataUtils {
@@ -2989,7 +2979,7 @@ public:
     }
     ~AnimationStanceFireLocationData() {
         T* grid = pFireLocationGridArray;
-        MemoryManager::Instance().Deallocate(grid, false);
+        operator delete[](grid);
     }
     T FireLocation;
     char GridExtents[2];
@@ -3094,7 +3084,7 @@ public:
     }
     ~AnimationStanceFireLocationData() {
         T* grid = pFireLocationGridArray;
-        MemoryManager::Instance().Deallocate(grid, false);
+        operator delete[](grid);
     }
     T FireLocation;
     char GridExtents[2];
@@ -3189,10 +3179,6 @@ struct AnimationBoneTransform {   // src: PDB 1.10.155 (name and size; fields re
     float translate[3];
     float rotation[4];
 
-    // Array allocations go through the game's memory manager.
-    static void* operator new[](size_t byteCount) {
-        return MemoryManager::Instance().Allocate(byteCount, 0, false);
-    }
 };
 
 template <class T>
@@ -3251,10 +3237,6 @@ struct NiPoint3 {   // src: PDB 1.10.155
     float y;
     float z;
 
-    // Array allocations go through the game's memory manager.
-    static void* operator new[](size_t byteCount) {
-        return MemoryManager::Instance().Allocate(byteCount, 0, false);
-    }
 };
 
 template <class T>

@@ -14,6 +14,7 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/FixedString.h"
 #include "shared/Member10_Object.h"
@@ -4086,7 +4087,7 @@ void* NiControllerSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiControllerSequence_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4102,7 +4103,7 @@ void* NiMultiTargetTransformController_scalar_deleting_dtor(void* apArg1, int ap
     NiMultiTargetTransformController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4135,7 +4136,7 @@ void* NiTextKeyMatch_scalar_deleting_dtor(NiTextKeyMatch* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -2,19 +2,12 @@
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 
 // src: PC_PDB_2019 0x140042ee0 (the parameter aSize)
-inline void* operator new[](size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x140021bd0 (the parameter apPtr)
-inline void operator delete[](void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (the memory context this function uses, with its literal value)
 enum MEM_CONTEXT

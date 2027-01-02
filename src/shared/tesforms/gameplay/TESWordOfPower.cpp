@@ -1,6 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESWordOfPower in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "shared/IFormFactory.h"
@@ -369,7 +369,7 @@ TESWordOfPowerFormFactory* ConcreteObjectFormFactory_TESWordOfPower_ScalarDeleti
     IFormFactory_UnregisterFormFactory(0x7a);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -405,7 +405,7 @@ TESWordOfPower* TESWordOfPower_ScalarDeletingDestructor(TESWordOfPower* object, 
     object->vtableTESFullName = BaseFormComponent_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -444,7 +444,7 @@ void BGSLocalizedString_ctor(void*);
 
 Result1* ConcreteFormFactory_TESWordOfPower_122_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x38));
 	if (r1)
 	{
 	TESForm_ctor(r1);

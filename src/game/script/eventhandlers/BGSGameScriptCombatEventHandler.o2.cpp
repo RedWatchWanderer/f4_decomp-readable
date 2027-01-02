@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
@@ -231,7 +232,7 @@ void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(Table_BSTScatterTabl
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -260,7 +261,7 @@ void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(Table_BSTScatterTabl
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy
@@ -295,7 +296,7 @@ void BSTScatterTableBase_Rehash_HitFilterSet(ScatterTable* table)
 	ScatterEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(ScatterEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(ScatterEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -324,7 +325,7 @@ void BSTScatterTableBase_Rehash_HitFilterSet(ScatterTable* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_HitFilterSet
 
@@ -358,7 +359,7 @@ void BSTScatterTableBase_Rehash_MagicEffectApplyFilterSet(ScatterTable* table)
 	ScatterEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(ScatterEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(ScatterEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -387,7 +388,7 @@ void BSTScatterTableBase_Rehash_MagicEffectApplyFilterSet(ScatterTable* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_MagicEffectApplyFilterSet
 

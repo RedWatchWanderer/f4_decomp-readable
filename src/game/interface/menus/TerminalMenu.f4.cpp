@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -203,8 +204,6 @@ class TerminalRunResultsCallback : public IStackCallbackFunctor
 public:
     TerminalRunResultsCallback() : terminalHandle(0xFFFFFFFF), menu(nullptr) {}
     virtual ~TerminalRunResultsCallback();
-
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     uint32_t terminalHandle;  // 10
     void* menu;               // 18
@@ -1257,7 +1256,7 @@ public:
     static void Free(void* memory)
     {
         if (memory)
-            ::MemoryManager::Instance().Deallocate(memory, false);
+            operator delete[](memory);
     }
 };
 

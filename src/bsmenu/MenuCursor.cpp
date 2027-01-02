@@ -17,7 +17,7 @@
 #include "types/MenuCursor.h"
 #include "types/BSUIScaleformData.h"
 #include "enums/bnet_EventLogType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142113b00  bsmenu/MenuCursor.cpp:34
 namespace ns_MenuCursor_ctor {
@@ -592,10 +592,6 @@ public:
 class MenuCursor : public CursorSingleton
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~MenuCursor() {}
 

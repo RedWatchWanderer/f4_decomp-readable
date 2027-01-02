@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "shared/EffectSetting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/QueuedFile.h"
 #include "NiPointer.h"
 #include "types/BGSKeywordForm.h"
@@ -175,12 +175,6 @@ public:
 
 class EffectItem {
 public:
-  void *operator new(unsigned __int64 aSize) {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-  }
-  void operator delete(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
   EffectItem(EffectSetting *apEffectSetting, float afMagnitude, int aiArea,
              int aiDuration);
   ~EffectItem();

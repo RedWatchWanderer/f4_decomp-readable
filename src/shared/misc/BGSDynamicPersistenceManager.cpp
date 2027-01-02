@@ -32,6 +32,7 @@
 #include "NiPointer.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class T, class Allocator> class BSTArray;
 template <class T> class NiPointer;
@@ -417,7 +418,7 @@ void BGSDynamicPersistenceManager_Destroy()
     if (value != 0) {
         BSTArray_dtor_QueuedPromoteReferencesTask(value);
         BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
     }
     pDynamicPersistenceManager = 0;
 }
@@ -2018,7 +2019,7 @@ NiPointer_QueuedPromoteReferencesTask* NiPointer_QueuedPromoteReferencesTask::Ni
         delete counted;
     }
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2035,7 +2036,7 @@ void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2
     BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2047,7 +2048,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager(void* 
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2066,7 +2067,7 @@ void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t fl
     QueuedPromoteReferencesTask_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

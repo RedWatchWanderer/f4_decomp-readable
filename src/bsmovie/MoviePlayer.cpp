@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
@@ -930,7 +931,7 @@ struct MoviePlayer
 // src: PC_PDB_2019 0x1424846d0
 unsigned long MoviePlayer::MovieLoadingThread(void* apFileName)
 {
-    Movie* pmovie = (Movie*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    Movie* pmovie = (Movie*)operator new(0x38);
     if (pmovie)
         pmovie->Movie::Movie();
     else
@@ -986,10 +987,6 @@ public:
     }
     virtual ~Movie();
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void* apMemory);
 
     bool OpenBink(const PlaybackSettings& arSettings);
@@ -1162,7 +1159,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 
 void BinkFree(void* ptr)
 {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 // @f4 0x142484a40  bscore/BSTGlobalEvent.h:86
@@ -1218,7 +1215,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSAudioUtil::MasterVolumeChangedEven
 {
     object->BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1247,7 +1244,7 @@ void* Movie_scalar_deleting_dtor(Movie* apArg1, int apArg2)
     apArg1->m0 = BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1273,7 +1270,7 @@ void* MoviePlayer_scalar_deleting_dtor(MoviePlayer* apArg1, int apArg2)
     CloseHandle(apArg1->OpenBinkSema);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

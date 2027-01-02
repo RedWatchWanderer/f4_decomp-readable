@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413bf410  game/script/bindings/BGSEnchantmentItemBindings.cpp:27
 
@@ -111,7 +111,6 @@ namespace BSScript
 		public:
 			virtual ~NativeFunctionBase();
 
-			static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			static void operator delete(void*) {}
 
 		protected:

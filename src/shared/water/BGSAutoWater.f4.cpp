@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
@@ -419,7 +420,6 @@ class BSMultiBound : public NiRefObject
 {
 public:
     BSMultiBound();
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     uint8_t unk10[8];
     NiPointer<BSMultiBoundShape> spShape;
 };

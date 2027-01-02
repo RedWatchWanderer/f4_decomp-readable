@@ -1,10 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
-
-inline void operator delete[](void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
+#include "NewOverloads.h"
 
 class BSFixedString
 {

@@ -1,6 +1,7 @@
 // Functions of bsshader/visibility/BSPrecomputedVisibility in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <windows.h>
@@ -228,7 +229,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     uint64_t t0 = pThis->pQueryJobList;
     if (t0 != (uint64_t)0) {
         BSJobs_JobList_dtor((uint8_t*)t0);
-        MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
+        operator delete((uint8_t*)t0);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
@@ -236,15 +237,15 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     uint64_t t1 = pThis->pShadowQueryJobList;
     if (t1 != (uint64_t)0) {
         BSJobs_JobList_dtor((uint8_t*)t1);
-        MemoryManager::Instance().Deallocate((uint8_t*)t1, false);
+        operator delete((uint8_t*)t1);
         v1 = t1;
     } else {
         v1 = (uint64_t)0;
     }
     uint64_t t2 = pThis->pShadowCuller;
-    MemoryManager::Instance().Deallocate((uint8_t*)t2, false);
+    operator delete((uint8_t*)t2);
     uint64_t t3 = pThis->pRainCuller;
-    MemoryManager::Instance().Deallocate((uint8_t*)t3, false);
+    operator delete((uint8_t*)t3);
     if (pThis->pBackgroundQueriesA != (uint64_t)0) {
         BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(pThis->pBackgroundQueriesA, 3);
     }
@@ -252,7 +253,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
         BSPrecomputedVisibility_BackgroundShadowQuery_vector_deleting_dtor(pThis->pBackgroundShadowQueriesA, 3);
     }
     uint64_t t4 = pThis->pUmbraOcclusionBuffer;
-    MemoryManager::Instance().Deallocate((uint8_t*)t4, false);
+    operator delete((uint8_t*)t4);
     uint64_t t5 = pThis->spPendingUmbraTomeCollection;
     if (t5 != (uint64_t)0) {
         interlockedDecrement = _InterlockedDecrement((long*)(uint8_t*)t5);
@@ -507,7 +508,7 @@ void MultiCellVisibilityData::ClearAllData()
             cur = (Object2*)((uint8_t*)cur + 0x10);
         }
         void* value10 = DynamicObjectsA_pTable;
-        MemoryManager::Instance().Deallocate(value10, false);
+        ourFree(value10);
         (&DynamicObjectsA_pTable)[0] = 0;
     }
     (&DynamicObjectsA_uiSize)[0] = 0;

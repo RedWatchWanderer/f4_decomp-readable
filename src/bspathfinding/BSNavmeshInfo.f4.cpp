@@ -8,7 +8,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/BSNavmeshBounds.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14250e890  bspathfinding/BSNavmeshInfo.cpp:200
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -293,15 +293,10 @@ void BSNavmeshInfo::SetBounds(BSNavmeshBounds* apBounds)
 {
     BSCompressedNavmeshBounds* oldBounds = pBounds;
     BSNavmeshBounds* newBounds = apBounds;
-    if (oldBounds)
-    {
-        oldBounds->~BSCompressedNavmeshBounds();
-        MemoryManager::Instance().Deallocate(oldBounds, false);
-    }
+    delete oldBounds;
     if (newBounds)
     {
-        void* mem = MemoryManager::Instance().Allocate(0x30, 0, false);
-        BSCompressedNavmeshBounds* p = new (mem) BSCompressedNavmeshBounds;
+        BSCompressedNavmeshBounds* p = new BSCompressedNavmeshBounds;
         pBounds = p;
         p->FromBSNavmeshBounds(*newBounds);
         uiFlags |= 0x20;

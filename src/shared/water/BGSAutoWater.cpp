@@ -15,7 +15,7 @@
 #include "NiPoint3.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407d1020  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -543,7 +543,7 @@ void BoundBuilder_dtor(BoundBuilder* self)
 // @f4 0x1407d2500
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSMultiBoundAABB_scalar_deleting_dtor(void** self, uint32_t flags) {

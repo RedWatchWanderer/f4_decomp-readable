@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <float.h>
@@ -423,7 +424,6 @@ public:
     struct Node
     {
         Node(T item) : m_item(item), m_pkNext(0) {}
-        void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
         T m_item;       // 00
         Node* m_pkNext;   // 08
@@ -927,7 +927,7 @@ void BSSimpleList_TESGrass_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESGrass_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -976,7 +976,7 @@ Cls* Cls::BSSimpleList_TESGrass_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESGrass_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1006,7 +1006,7 @@ ConcreteFormFactory<TESLandTexture, 23>* ConcreteFormFactory_TESLandTexture_23_s
 {
     object->ConcreteFormFactory<TESLandTexture, 23>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1037,7 +1037,7 @@ ConcreteFormFactory<TESLandTexture, 23>* ConcreteObjectFormFactory_TESLandTextur
 {
     object->ConcreteFormFactory<TESLandTexture, 23>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1070,7 +1070,7 @@ TESLandTexture* TESLandTexture_scalar_deleting_dtor(TESLandTexture* apThis, unsi
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1088,7 +1088,7 @@ struct BSSimpleList_TESGrass_ptr
 
 inline void* AllocateListEntry()
 {
-    return MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESGrass_ptr), 0, false);
+    return operator new(sizeof(BSSimpleList_TESGrass_ptr));
 }
 
 typedef BSSimpleList_TESGrass_ptr* (*CreateEntry)(void* item, void* context);
@@ -1144,7 +1144,7 @@ void BSSimpleList_TESGrass_AddTail(BSSimpleList_TESGrass_ptr* head, ListItem* co
                 pkCur->m_pkNext = apAllocateFn(item, apArg);
                 return;
             }
-            void* storage = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESGrass_ptr), 0, false);
+            void* storage = operator new(sizeof(BSSimpleList_TESGrass_ptr));
             pkCur->m_pkNext = storage ? new (storage) BSSimpleList_TESGrass_ptr(item) : 0;
         }
         else
@@ -1168,10 +1168,6 @@ public:
     virtual void FormSlot0();
     void SetInitialized(bool initialized) throw();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x1A - 0x8];
@@ -1385,7 +1381,7 @@ class TESGrass;
 struct BSSimpleList_TESGrass_ptr { TESGrass* m_item; BSSimpleList_TESGrass_ptr* m_pkNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_TESGrass_RemoveAll(BSSimpleList_TESGrass_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -1448,7 +1444,7 @@ void BSSimpleList_TESGrass_RemoveHead(ItemList* list, NodeCallback apDeallocateF
         else
         {
             BSSimpleList_TESGrass_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else

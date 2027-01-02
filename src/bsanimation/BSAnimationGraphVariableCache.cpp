@@ -20,7 +20,7 @@
 #include "fields/BSAnimationGraphVariableCache.h"
 #include "types/AnimVariableCacheInfo.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141721220  bsanimation/BSAnimationGraphVariableCache.cpp:25
 namespace ns_BSAnimationGraphVariableCacheNS_InitSDM {
@@ -547,7 +547,7 @@ void* AnimVariableCacheInfo_scalar_deleting_dtor(OwnedObject* object, uint32_t f
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

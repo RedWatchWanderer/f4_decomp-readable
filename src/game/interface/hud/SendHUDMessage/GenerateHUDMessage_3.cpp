@@ -1,11 +1,8 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include "BSFixedString.h"
-
-// The engine's global operator new goes through its memory manager.
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 

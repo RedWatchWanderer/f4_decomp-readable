@@ -25,6 +25,7 @@
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1401a5bb0  shared/misc/BGSInventoryItem.cpp:828
 namespace ns_BGSInventoryItem_Stack_InitLoadGame {
@@ -304,8 +305,6 @@ public:
     public:
         Stack(ExtraDataList* apExtra, unsigned int auiCount) : spExtra(apExtra), uiCount(auiCount), usFlags(0) {}
         virtual ~Stack();
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         BSTSmartPointer<Stack> spNextStack;
         BSTSmartPointer<ExtraDataList> spExtra;
         unsigned int uiCount;
@@ -360,7 +359,7 @@ BGSInventoryItem& BGSInventoryItem::GetScratchItem()
 {
     if (!pitem) {
         pitem = new (MemoryManager::Instance().Allocate(sizeof(BGSInventoryItem), 0, false)) BGSInventoryItem(
-            0, new (MemoryManager::Instance().Allocate(sizeof(ExtraDataList), 0, false)) ExtraDataList(), 1);
+            0, new ExtraDataList(), 1);
     }
     return *pitem;
 }
@@ -907,7 +906,7 @@ void LocalFn(BGSInventoryItem_WriteTextExtra* self, void* arg2, BGSInventoryItem
     ExtraDataList* rextralist = arStack->spExtra;
     ExtraTextDisplayData* ptextData = ExtraDataList_GetTextData(rextralist);
     if (!ptextData) {
-        void* mem = MemoryManager::Instance().Allocate(0x48, 0, false);
+        void* mem = operator new(0x48);
         ptextData = mem ? ExtraTextDisplayData_ctor_ExtraDataList(mem) : 0;
         {
             ScopedWriteLock guard(&rextralist->ExtraRWLock);
@@ -1084,7 +1083,7 @@ void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBas
     if (!pextra) {
         if (!bAttach)
             return;
-        pextra = new (MemoryManager::Instance().Allocate(sizeof(BGSObjectInstanceExtra), 0, false)) BGSObjectInstanceExtra();
+        pextra = new BGSObjectInstanceExtra();
         rextralist->AddExtra(pextra);
         if (!pextra)
             return;

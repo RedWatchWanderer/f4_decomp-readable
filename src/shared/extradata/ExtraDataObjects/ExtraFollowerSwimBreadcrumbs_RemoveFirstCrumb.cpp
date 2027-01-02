@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 typedef uint64_t vfunc_t(...);
 
 class ExtraFollowerSwimBreadcrumbs;
@@ -27,7 +27,7 @@ void ExtraFollowerSwimBreadcrumbs::RemoveFirstCrumb()
     MemoryContextScope ctx0(0x5e);
     v2 = *(uint8_t **)(self + 0x30);
     if (v2 != (uint8_t *)0x0) {
-        MemoryManager::Instance().Deallocate((void *)(v2), false);
+        operator delete((void *)(v2));
     }
     this_00 = *(uint8_t **)(self + 0x38);
     if (this_00 != (uint8_t *)0x0) {
@@ -35,7 +35,7 @@ void ExtraFollowerSwimBreadcrumbs::RemoveFirstCrumb()
         *(uint64_t *)(self + 0x30) = *(uint64_t *)this_00;
         *(uint64_t *)(this_00 + 8) = 0;
         BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(this_00,(vfunc_t *)0x0,(uint8_t *)0x0);
-        MemoryManager::Instance().Deallocate((void *)(this_00), false);
+        operator delete((void *)(this_00));
     }
     else {
         *(uint64_t *)(self + 0x30) = 0;

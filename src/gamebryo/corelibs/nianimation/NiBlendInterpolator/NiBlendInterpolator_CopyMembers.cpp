@@ -2,7 +2,7 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiObject.h"
 
@@ -13,12 +13,6 @@ class NiCloningProcess;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-
-// src: PDB 1.10.155 (the game's global array new over the memory manager, and its parameter)
-inline void* operator new[](unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 
 

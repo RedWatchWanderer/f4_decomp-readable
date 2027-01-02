@@ -23,7 +23,7 @@
 #include "shared/FactoryCreator.h"
 #include "shared/StaticObject.h"
 #include "shared/BSPathingRequest.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 #include "shared/BSPathingLockData.h"
 #include "BSFixedString.h"
@@ -1735,7 +1735,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_BSPathingRequest_ScalarDeleti
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1747,7 +1747,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSPathingRequest_BSTSmartP
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -1796,7 +1796,7 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterPathing_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1819,7 +1819,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_BSPathingRequest_ScalarDeleting
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1833,7 +1833,7 @@ void* BSPathingRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1847,7 +1847,7 @@ void* IPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathBuilderTracker_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1861,7 +1861,7 @@ void* NullPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     NullPathBuilderTracker_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2050,7 +2050,7 @@ BSPathingRequest* BSPathingRequest_ctor(void* memory);  // BSPathingRequest's co
 // engine heap for this creator.
 BSPathingRequest* Create(BSTDerivedCreator<BSPathingRequest, BSPathingRequest>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x140, 0, false);
+    void* memory = operator new(0x140);
     if (memory) {
         return BSPathingRequest_ctor(memory);
     }

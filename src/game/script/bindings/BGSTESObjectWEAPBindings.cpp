@@ -20,7 +20,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1414467f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -305,7 +305,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -585,7 +585,7 @@ void* BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_scalar_deleting_dtor(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -604,7 +604,7 @@ ScriptObject* ScriptObject::BSScript_NativeFunction2_scalar_deleting_dtor_TESObj
     BSScript_NF_util_NativeFunctionBase_dtor();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

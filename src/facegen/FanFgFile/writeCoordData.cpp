@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include <vector>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/FutBinaryFileC.h"
 
 
@@ -20,7 +20,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 
 template <>
 inline void std::allocator<short>::deallocate(short* ptr, size_t) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 __forceinline short encodeCoord(float coord) {

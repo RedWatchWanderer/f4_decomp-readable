@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 
 #include <string.h>
@@ -32,7 +33,7 @@ public:
     {
         if (this->pString)
         {
-            MemoryManager::Instance().Deallocate(this->pString, false);
+            operator delete[](this->pString);
         }
     }
     bool Set(const char* apString, uint64_t auiMinSize);

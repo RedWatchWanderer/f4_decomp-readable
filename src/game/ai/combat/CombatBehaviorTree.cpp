@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "shared/ConstructedObject.h"
@@ -253,7 +253,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Take a block from the shared memory manager, starting it on first use.
 inline void* AllocateNode(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // A new root node with the root vtable, or null when the heap is out of memory.
@@ -487,7 +487,7 @@ void CombatBehaviorTreeNode_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CombatBehaviorTreeLinkNode_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -511,7 +511,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeRootNode* object, unsigned int 
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

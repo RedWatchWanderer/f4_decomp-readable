@@ -1,7 +1,7 @@
 // Functions of bsanimation/BSiStateTaggingListenerSingleton in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
@@ -232,7 +232,7 @@ BSiStateTaggingListenerSingleton* DestroySingleton(BSiStateTaggingListenerSingle
     BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton = NULL;
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -248,7 +248,7 @@ void* IiStateTaggingListenerSingleton_scalar_deleting_dtor(void* apArg1, int apA
     IiStateTaggingListenerSingleton_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

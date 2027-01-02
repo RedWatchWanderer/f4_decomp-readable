@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -818,7 +819,7 @@ void BoundScript_Create(BSTSmartPointer_BSScript_BoundScript& arOutResult, const
         ~ScopedContext() { etMemContextS = previous; }
     } scoped(22);
     unsigned int uicount = arCopyFrom.uiPropertyCount;
-    void* mem = MemoryManager::Instance().Allocate((size_t)uicount * 32 + 24, 0, false);
+    void* mem = ourMalloc((size_t)uicount * 32 + 24);
     BoundScript* obj = mem ? BSScript_BoundScript_ctor(mem, asType, aeDiffType, uicount, uicount ? arCopyFrom.properties : 0) : 0;
     BoundScript* old = arOutResult.pPtr;
     if (obj != old) {

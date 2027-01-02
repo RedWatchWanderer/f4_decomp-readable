@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiFloatController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -422,7 +422,7 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
     NiFloatData* newData = 0;
     if (m_spFloatData == 0)
     {
-        NiFloatData* allocated = (NiFloatData*)MemoryManager::Instance().Allocate(0x28, 0, false);
+        NiFloatData* allocated = (NiFloatData*)operator new(0x28);
         if (allocated)
         {
             NiObject_ctor(allocated);

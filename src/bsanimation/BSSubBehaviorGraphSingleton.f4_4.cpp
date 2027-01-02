@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/SubgraphIdentifier.h"
 #include "types/QueuedChildren.h"
@@ -145,8 +145,6 @@ public:
     {
         bWarnOnError = false;
     }
-
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
     NiPointer<BSSubBehaviorGraphSingletonData> spBSSubBehaviorGraphSingletonData;   // 0xe0
 };

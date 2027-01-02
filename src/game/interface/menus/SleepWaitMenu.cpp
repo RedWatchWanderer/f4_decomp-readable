@@ -16,7 +16,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/Form.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/SleepWaitMenu.h"
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
@@ -836,7 +836,7 @@ void* BSTEventSink<BGSAppPausedEvent>::BSTEventSink_BGSAppPausedEvent_scalar_del
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

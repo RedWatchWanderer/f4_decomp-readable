@@ -1,7 +1,7 @@
 // Functions of game/ai/movement/MovementHandlerAgentStairsHelper in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -642,7 +642,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementHandlerAgentStairsHel
 {
     object->AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -691,7 +691,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -758,7 +758,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 {
     object->AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -794,7 +794,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentStairsHelpe
 {
     object->BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -822,7 +822,7 @@ MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper_ScalarDeletin
     object->vtableIMovementHandlerAgent = MovementHandlerAgentStairsHelper_vftable_IMovementHandlerAgent;
     MovementHandlerAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -865,7 +865,7 @@ struct StairsHelperCreator
 MovementHandlerAgentStairsHelper* StairsHelperCreator::Create()
 {
     MovementHandlerAgentStairsHelper* helper =
-        static_cast<MovementHandlerAgentStairsHelper*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentStairsHelper), 0, false));
+        static_cast<MovementHandlerAgentStairsHelper*>(operator new(sizeof(MovementHandlerAgentStairsHelper)));
     if (helper)
     {
         MovementHandlerAgent_ctor(helper);

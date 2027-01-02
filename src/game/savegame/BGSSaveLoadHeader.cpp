@@ -18,6 +18,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140ce8ca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadHeader_lambda_3917b636_operator_call {
@@ -415,7 +416,7 @@ struct BGSSaveLoadFileEntry
 extern "C" void BGSSaveLoadFileEntry_SetLocation(BGSSaveLoadFileEntry* self, void* apString)
 {
     void* old = self->pLocation;
-    MemoryManager::Instance().Deallocate(old, false);
+    operator delete[](old);
     self->pLocation = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetLocation

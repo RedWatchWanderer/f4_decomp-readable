@@ -2,7 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include <stdint.h>
@@ -269,7 +269,7 @@ void TESRegionDataSound::InitItem(TESForm* apRegion)
 // @f4 0x14028fa80  shared/regions/TESRegionDataSound.cpp:192
 namespace ns_TESRegionDataSound_ClearSoundList {
 static inline void HeapFree(void* memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -336,10 +336,6 @@ public:
     TESRegionData(const TESRegionData& other) throw();
     virtual ~TESRegionData();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x10 - 0x8];
@@ -658,7 +654,7 @@ TESRegionDataSound* TESRegionDataSound::TESRegionDataSound_scalar_deleting_dtor(
     BSTArrayHeapAllocator_dtor(&soundsAllocator);
     TESRegionData_dtor(this);
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

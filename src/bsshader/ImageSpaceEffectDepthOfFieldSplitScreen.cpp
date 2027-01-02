@@ -8,7 +8,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 #include "enums/ImageSpaceEffectDepthOfFieldSplitScreen_DepthOfFieldMode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d1810  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:50
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
@@ -226,7 +226,7 @@ void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectDepthOfFieldSplitScreen*,u
 void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectDepthOfFieldSplitScreen*,unsigned,unsigned,unsigned,unsigned,unsigned);
 void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffectDepthOfFieldSplitScreen*,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
 static inline ShaderPass* NewPass() {
-    void* storage = MemoryManager::Instance().Allocate(0x90,0,false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageSpaceEffectDepthOfFieldSplitScreen* effect, ImageSpaceManager* apManager) {
@@ -696,7 +696,7 @@ void* ImageSpaceEffectDepthOfFieldSplitScreen_scalar_deleting_dtor(void* apArg1,
     ImageSpaceEffectDepthOfFieldSplitScreen_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

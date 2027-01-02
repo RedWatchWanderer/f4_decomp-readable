@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
@@ -664,10 +664,6 @@ void NavMeshInfoMap::CheckMap()
     {
         RemoveNavMeshInfo(infosToRemove[i]->NavMeshID);
         NavMeshInfo* pInfo = infosToRemove[i];
-        if (pInfo)
-        {
-            pInfo->~NavMeshInfo();
-            MemoryManager::Instance().Deallocate(pInfo, false);
-        }
+        delete pInfo;
     }
 }

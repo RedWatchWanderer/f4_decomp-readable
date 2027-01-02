@@ -12,6 +12,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413d35c0  game/script/bindings/BGSListFormBindings.cpp:22
 // src: STRING "FormList" (the script object type name it passes); reasoned name. It forwards the type id 0x5E and
@@ -524,7 +525,7 @@ void* BSScript_NativeFunction0_BGSListForm_unsigned_int_scalar_deleting_dtor(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -538,7 +539,7 @@ void* BSScript_NativeFunction0_BGSListForm_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -552,7 +553,7 @@ void BSScript_NF_util_NativeFunctionBase_dtor(ScriptObject* object);
 
 inline void FreeScriptObject(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 ScriptObject* BSScript_NativeFunction1_BGSListForm_int_TESForm_scalar_deleting_dtor(ScriptObject* object, uint32_t flags)
@@ -573,7 +574,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSListForm_TESForm(void* ap
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -587,7 +588,7 @@ void* BSScript_NativeFunction1_BGSListForm_void_TESForm_scalar_deleting_dtor(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -601,7 +602,7 @@ void* BSScript_NativeFunction1_BGSListForm_bool_TESForm_scalar_deleting_dtor(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

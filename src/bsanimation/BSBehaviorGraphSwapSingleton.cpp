@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -187,7 +188,7 @@ void BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_ReleaseAllSubGra
     if (array)
     {
         DestroyManagedArray(array);
-        MemoryManager::Instance().Deallocate(array, false);
+        operator delete(array);
     }
     arAnimationGraph.pSwapData = 0;
 }
@@ -3990,7 +3991,7 @@ void* BSTTuple_hkbBehaviorGraph_SymbolMapCollection_scalar_deleting_dtor(void* a
     SymbolMapCollection_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4005,7 +4006,7 @@ void* CleanupQueue_scalar_deleting_dtor_GlobalTransitionDataQueuePolicy(void* ap
     CleanupQueue_dtor_GlobalTransitionDataQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4056,7 +4057,7 @@ BSBehaviorGraphSwapSingleton* BSBehaviorGraphSwapSingleton_ScalarDeletingDestruc
     IBehaviorGraphSymbolSwapSingleton_dtor(&object->vtableIBehaviorGraphSymbolSwapSingleton);
     IBehaviorGraphSwapSingleton_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4071,7 +4072,7 @@ void* BShkbAnimationGraphSwapData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BShkbAnimationGraphSwapData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4145,7 +4146,7 @@ void* IBehaviorGraphSwapSingleton_scalar_deleting_dtor(void* apArg1, int apArg2)
     IBehaviorGraphSwapSingleton_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4159,7 +4160,7 @@ void* IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor(void* apArg1, int a
     IBehaviorGraphSymbolSwapSingleton_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

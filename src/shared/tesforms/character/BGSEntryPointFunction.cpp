@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
@@ -1120,10 +1120,6 @@ public:
     virtual void ApplyOnAdd();
     virtual BGSEntryPointFunctionData* CheckConvert(unsigned char aucFunction) const;
 
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     BGSPerk* pParent;
     unsigned short ID;
 };
@@ -2169,7 +2165,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable_dtor(BGSEntryPointFunctionDat
     void* owned = self->cVariable_pString;
     if (owned != NULL)
     {
-        MemoryManager::Instance().Deallocate(owned, false);
+        operator delete[](owned);
         self->cVariable_pString = NULL;
     }
 
@@ -2228,7 +2224,7 @@ void* BGSEntryPointFunctionData_scalar_deleting_dtor(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2246,7 +2242,7 @@ void* BGSEntryPointFunctionDataAVAndValue_scalar_deleting_dtor(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2272,7 +2268,7 @@ BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice
 	apThis->pVtable = BGSEntryPointFunctionData_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -2288,7 +2284,7 @@ void* BGSEntryPointFunctionDataBooleanGraphVariable_scalar_deleting_dtor(void* o
     BGSEntryPointFunctionDataBooleanGraphVariable_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2305,7 +2301,7 @@ void* BGSEntryPointFunctionDataLeveledList_scalar_deleting_dtor(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2323,7 +2319,7 @@ void* BGSEntryPointFunctionDataOneValue_scalar_deleting_dtor(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2341,7 +2337,7 @@ void* BGSEntryPointFunctionDataSpellItem_scalar_deleting_dtor(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2370,7 +2366,7 @@ BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_scalar_deleting_dto
 	apThis->pVtable = BGSEntryPointFunctionData_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -2387,7 +2383,7 @@ void* BGSEntryPointFunctionDataTwoValue_scalar_deleting_dtor(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

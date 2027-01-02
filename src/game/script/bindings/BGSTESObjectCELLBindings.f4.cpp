@@ -20,7 +20,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f8740  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectCELLBindings {
@@ -91,7 +91,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -219,7 +219,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

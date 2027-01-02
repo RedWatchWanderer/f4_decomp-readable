@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ContainerItemExtra.h"
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -28,7 +29,6 @@ public:
     TESBoundObject *pObj;
     ContainerItemExtra *pItemExtra;
     ContainerObject() : i_count(1), pObj(0), pItemExtra(0) {}
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 class TESContainer
 {
@@ -64,7 +64,7 @@ ContainerObject *TESContainer::AddObject(CONTAINER_OBJECT_FILE *apCOFile)
         for (unsigned i = 0; i < uiNumContainerObjects; ++i)
             objects[i + 1] = pContainerObjectsA[i];
         ContainerObject **old = pContainerObjectsA;
-        MemoryManager::Instance().Deallocate(old, false);
+        operator delete[](old);
         ++uiNumContainerObjects;
         pContainerObjectsA = objects;
     }

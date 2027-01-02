@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <vector>
 #include "BSTArray.h"
@@ -46,7 +47,7 @@ public:
     {
         if (_Myres >= 16) {
             E* pData = _Bx.pPtr;
-            MemoryManager::Instance().Deallocate(pData, false);
+            operator delete(pData);
         }
     }
     basic_string& assign(const E* apText, uint64_t auiCount);

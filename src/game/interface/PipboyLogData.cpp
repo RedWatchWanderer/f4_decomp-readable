@@ -9,7 +9,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ChainTarget.h"
 #include "shared/EntryManager.h"
 #include "shared/HashEntry.h"
@@ -514,7 +514,7 @@ void* PipboyLogData_scalar_deleting_dtor(PipboyLogData* apArg1, int apArg2)
     BSTEventSource_PipboyValueChangedEvent_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

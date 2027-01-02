@@ -1,6 +1,6 @@
 // Functions of bsplatform/BSModsManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -682,7 +682,7 @@ std_unique_ptr_unsigned_char_0* std_unique_ptr_unsigned_char_0::std_unique_ptr_o
         void* old = _Myptr;
         if (incoming != old)
         {
-            MemoryManager::Instance().Deallocate(old, false);
+            operator delete[](old);
             _Myptr = incoming;
         }
     }
@@ -958,7 +958,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSModsManager(void* apArg1,
     BSPlatform_BSAsyncRequest_dtor_BSModsManager(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -973,7 +973,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSStringT(void* apArg1, int
     BSPlatform_BSAsyncRequest_dtor_BSStringT(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -988,7 +988,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSTArray_BSUserContent(void
     BSPlatform_BSAsyncRequest_dtor_BSTArray_BSUserContent(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1003,7 +1003,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSUserContent(void* apArg1,
     BSPlatform_BSAsyncRequest_dtor_BSUserContent(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1018,7 +1018,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_char(void* apArg1, int apAr
     BSPlatform_BSAsyncRequest_dtor_char(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1043,7 +1043,7 @@ namespace bnet
         this->BaseCallback::~BaseCallback();
         if (flags & 1)
         {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
         return this;
     }
@@ -6120,7 +6120,7 @@ Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager(Object* apThis, voi
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6157,7 +6157,7 @@ Object* std_Func_impl_Copy_BSModsManager_BSUserContent(Object* apThis, void* _Wh
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6196,7 +6196,7 @@ std__Func_impl* std__Func_impl::Copy(void* _Where) const
 {
     if (_Where == NULL)
     {
-        _Where = MemoryManager::Instance().Allocate(sizeof(std__Func_impl), 0, false);
+        _Where = operator new(sizeof(std__Func_impl));
         if (_Where == NULL)
         {
             std::_Xbad_alloc();
@@ -6234,7 +6234,7 @@ Object* std_Func_impl_Copy_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x38, 0, false);
+		_Where = operator new(0x38);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6269,7 +6269,7 @@ Object* std_Func_impl_Copy_BSModsManager_3(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x40, 0, false);
+		_Where = operator new(0x40);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6305,7 +6305,7 @@ Object* std_Func_impl_Copy_Callable_obj_Bind_1_BSModsManager_2(Object* apThis, v
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6331,7 +6331,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6368,7 +6368,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6405,7 +6405,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6442,7 +6442,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6479,7 +6479,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6516,7 +6516,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -7476,7 +7476,7 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager(Object* apThis, voi
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7515,7 +7515,7 @@ void* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_2(std__Func_impl* sel
 {
     if (_Where == nullptr)
     {
-        _Where = (std__Func_impl*)MemoryManager::Instance().Allocate(0x48, 0, false);
+        _Where = (std__Func_impl*)operator new(0x48);
         if (_Where == nullptr)
         {
             std::_Xbad_alloc();
@@ -7554,7 +7554,7 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_3(Object* apThis, v
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7590,7 +7590,7 @@ Object* std_Func_impl_Move_Pmf_wrap_BSModsManager(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x38, 0, false);
+		_Where = operator new(0x38);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7625,7 +7625,7 @@ Object* std_Func_impl_Move_BSModsManager_3(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x40, 0, false);
+		_Where = operator new(0x40);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7661,7 +7661,7 @@ Object* std_Func_impl_Move_Callable_obj_Bind_1_BSModsManager_4(Object* apThis, v
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -8449,7 +8449,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -8476,7 +8476,7 @@ typedef std::aligned_storage<0x48, 8>::type AllocatedEntry;
 
 inline void* Allocate(size_t bytes)
 {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
+    return operator new(bytes);
 }
 
 AllocatedEntry* std_allocator_allocate_Func_impl_Callable_obj_Bind_BSModsManager_2(Allocator*, size_t _Count)
@@ -8515,7 +8515,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -8554,7 +8554,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -8594,7 +8594,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -8635,7 +8635,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -8996,7 +8996,7 @@ void bnet_impl_StdAllocator_construct_FixedString_64(void *allocator, FixedStrin
 namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager {
 void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager
 
@@ -9004,7 +9004,7 @@ void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager(void*, v
 namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2 {
 void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2
 
@@ -9012,7 +9012,7 @@ void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_2(void*,
 namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3 {
 void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3
 
@@ -9020,7 +9020,7 @@ void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_3(void*,
 namespace ns_std_allocator_deallocate_Bind_BSModsManager {
 void std_allocator_deallocate_Bind_BSModsManager(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Bind_BSModsManager
 
@@ -9028,7 +9028,7 @@ void std_allocator_deallocate_Bind_BSModsManager(void*, void* _Ptr, unsigned __i
 namespace ns_std_allocator_deallocate_BSModsManager_3 {
 void std_allocator_deallocate_BSModsManager_3(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_BSModsManager_3
 
@@ -9036,7 +9036,7 @@ void std_allocator_deallocate_BSModsManager_3(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_4 {
 void std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_4(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Func_impl_Callable_obj_Bind_BSModsManager_4
 
@@ -9797,7 +9797,7 @@ extern "C" void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_
 {
     void* old = self->_Myptr;
     if (_Ptr != old) {
-        MemoryManager::Instance().Deallocate(old, false);
+        operator delete[](old);
         self->_Myptr = _Ptr;
     }
 }

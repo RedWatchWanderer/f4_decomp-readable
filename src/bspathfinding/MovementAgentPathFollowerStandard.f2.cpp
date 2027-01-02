@@ -11,6 +11,7 @@
 #include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiTransform.h"
 #include "BSFixedString.h"
@@ -1486,7 +1487,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() throw() {
           fdistanceToGoal, fNextActionSpeed, correct, idleData, correction, required);
       if (picked) {
         void *storage =
-            MemoryManager::Instance().Allocate(sizeof(PathIdleData), 0, false);
+            operator new(sizeof(PathIdleData));
         PathIdleData *idle = storage ? ::new (storage) PathIdleData : 0;
         PathIdleData *previous = spStoredIdle;
         if (idle != previous) {

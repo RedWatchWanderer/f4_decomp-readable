@@ -15,7 +15,7 @@
 #include "types/HUDComponentBase.h"
 #include "types/BSFixedStringCS.h"
 #include "types/ApplyColorUpdateEvent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b34630  game/interface/menus/HUDFlashObjects.cpp:32
 #pragma push_macro("SF_INLINE")
@@ -912,9 +912,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 // size src: reasoned (BSTSmallArrayHeapAllocator<0x118> holds five)
 class BSGFxObject : public GFxValue {
 public:
-    // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -1111,7 +1108,6 @@ public:
     virtual ~BSGFxFunctionBase();
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params& arParams) = 0;
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     char unk08[0x20 - 0x08];

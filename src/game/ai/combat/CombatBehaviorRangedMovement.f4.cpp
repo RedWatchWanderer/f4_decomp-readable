@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -144,7 +145,6 @@ public:
 
 class CombatObject : public NiRefObject {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory);
 };
 
@@ -1755,7 +1755,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(operator new(0x40));
     NodeBase* node;
     if (memory)
     {

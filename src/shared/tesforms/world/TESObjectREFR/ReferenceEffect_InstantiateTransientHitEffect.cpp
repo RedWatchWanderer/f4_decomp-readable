@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
 #include "shared/ReferenceEffectController.h"
@@ -7,18 +7,6 @@
 #include "NiPointer.h"
 #include "types/TESEffectShader.h"
 #include "types/BSTempEffect.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140422180 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, bases and layouts of the stand-in types;

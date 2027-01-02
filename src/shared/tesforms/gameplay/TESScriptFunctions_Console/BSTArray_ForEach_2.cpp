@@ -3,19 +3,13 @@
 // in the caller's smart pointer and prints every other group, remembering whether anything was printed.
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 
 // src: PDB 1.10.155 (function name; class, base, member, method, parameter and enumerator names, the closure's members,
 // layouts)
-
-// src: PDB 1.10.155 (the game's global delete over the memory manager, its parameter)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy (0x140011fe0);
 // the game's code inlines it.

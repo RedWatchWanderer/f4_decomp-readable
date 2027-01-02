@@ -12,6 +12,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
@@ -589,7 +590,7 @@ struct QuestMarker {
 // BSGFxDisplayObject::AddChild<...>  src: PDB 1.10.155
 QuestMarker* BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers(void* parent, BSTArray<QuestMarker*, BSTArrayHeapAllocator>* arArray, const void* arInit)
 {
-    QuestMarker* marker = (QuestMarker*)MemoryManager::Instance().Allocate(0xF8, 0, false);
+    QuestMarker* marker = (QuestMarker*)operator new(0xF8);
     if (marker != nullptr)
     {
         BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(marker, parent, arInit);
@@ -804,7 +805,7 @@ std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* std_unique_ptr_scalar_deleti
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -828,7 +829,7 @@ void* HUDFloatingQuestMarkers_scalar_deleting_dtor(HUDFloatingQuestMarkers* obje
     BSTArray_dtor_HUDFloatingQuestMarkers(object->FloatingQuestMarkersA_pBuffer);
     HUDComponentBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -852,7 +853,7 @@ void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(QuestMarker* obje
     BSFixedStringCS_dtor(object->MajorFrameLabel);
     BSGFxShaderFXTarget_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

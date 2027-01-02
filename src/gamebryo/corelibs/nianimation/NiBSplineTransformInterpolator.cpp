@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <stddef.h>
 #include "NiPoint3.h"
@@ -174,7 +174,7 @@ bool NiBSplineTransformInterpolator::IsEqual(NiBSplineTransformInterpolator* pkO
 // @f4 0x141c395f0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:253
 namespace ns_NiBSplineTransformInterpolator_CreateObject {
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -618,7 +618,7 @@ void* NiBSplineTransformInterpolator_scalar_deleting_dtor(void* apArg1, int apAr
     NiBSplineInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

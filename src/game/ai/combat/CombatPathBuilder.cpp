@@ -10,6 +10,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include "NiPoint3.h"
 #include <type_traits>
@@ -6903,7 +6904,7 @@ void* CombatPathMovementMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
     MovementMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6934,7 +6935,7 @@ void* CheckNavmeshPathFilter::ScalarDeletingDestructor(unsigned int flags)
 {
     this->CheckNavmeshPathFilter::~CheckNavmeshPathFilter();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6949,7 +6950,7 @@ void* CombatNavmeshSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatNavmeshSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6964,7 +6965,7 @@ void* CombatPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6986,7 +6987,7 @@ CombatPathBuilderOpen* CombatPathBuilderOpen_scalar_deleting_dtor(CombatPathBuil
 	CombatPathBuilder_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -7038,7 +7039,7 @@ CombatPathBuilderStandard* CombatPathBuilderStandard::CombatPathBuilderStandard_
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7053,7 +7054,7 @@ void* CombatPathMovementMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7068,7 +7069,7 @@ void* IPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

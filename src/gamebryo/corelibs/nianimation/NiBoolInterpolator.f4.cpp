@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiBoolInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -25,7 +25,6 @@ public:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);
 };
 

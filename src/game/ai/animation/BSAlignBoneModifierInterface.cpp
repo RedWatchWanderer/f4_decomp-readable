@@ -15,7 +15,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "enums/BSContainer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140833290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSAlignBoneModifierInterface_lambda_3917b636_operator_call {
@@ -312,7 +312,7 @@ void* DeleteBSAlignBoneModifierInterface(void* object, uint32_t flags) {
     BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface = nullptr;
     BSIAlignBoneModifierSingleton_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

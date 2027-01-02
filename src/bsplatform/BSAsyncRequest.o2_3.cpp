@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <functional>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <bitset>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/BSStorage.h"
@@ -495,7 +495,7 @@ void BSPlatform_BSAsyncRequest_dtor_BSModsManager(BSUploadRequest*);
 void BSPlatform_BSUploadRequest_dtor(BSUploadRequest* apThis)
 {
 	unsigned __int64 u702 = apThis->upChunkBuffer;
-	MemoryManager::Instance().Deallocate((void*)u702, false);
+	operator delete[]((void*)u702);
 	BSStorage* p602 = apThis->upSource;
 	if (p602)
 	{
@@ -716,7 +716,7 @@ void* BSPlatform_BSDownloadRequest_scalar_deleting_dtor(void* apArg1, int apArg2
     BSPlatform_BSDownloadRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

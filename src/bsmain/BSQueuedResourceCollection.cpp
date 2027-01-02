@@ -10,7 +10,7 @@
 #include "enums/BS_TASK_STATE.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "types/BSQueuedResourceCollectionBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141ca8810  bsmain/BSQueuedResourceCollection.cpp:22
 namespace ns_BSQueuedResourceCollectionBase_ctor {
@@ -626,7 +626,7 @@ void QueuedFile_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSQueuedResourceCollectionBase_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

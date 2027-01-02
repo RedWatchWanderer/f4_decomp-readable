@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -8,12 +8,6 @@
 #include "shared/BSStorage.h"
 #include "BSTEventSink.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 
 struct BSIntrusiveRefCounted

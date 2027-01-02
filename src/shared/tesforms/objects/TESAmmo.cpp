@@ -28,6 +28,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14030c560  bsmain/BSModelDB.h:365
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
@@ -2305,7 +2306,7 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteFormFactory_TESAmmo_44_scalar_deleting
 {
     object->ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2336,7 +2337,7 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteObjectFormFactory_TESAmmo_44_20_1_scal
 {
     object->ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2407,7 +2408,7 @@ TESAmmo* TESAmmo_scalar_deleting_dtor(TESAmmo* object, uint32_t deletionFlags)
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2495,7 +2496,7 @@ TESAmmo* ConcreteFormFactory<TESAmmo, static_cast<ENUM_FORM_ID>(44)>::Create()
     const int initialized = 2;
 
     const size_t formSize = 0x1b0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESAmmo_ctor(storage);
     }

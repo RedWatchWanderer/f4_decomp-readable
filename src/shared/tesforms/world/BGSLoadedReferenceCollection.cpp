@@ -11,6 +11,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "TESObjectREFR.h"
 #include "BSScrapArray.h"
@@ -528,7 +529,7 @@ void BGSLoadedReferenceCollection_Destroy()
     void* value = pLoadedReferenceCollection;
     if (value != 0) {
         BGSLoadedReferenceCollection_dtor(value);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
     }
     pLoadedReferenceCollection = 0;
 }
@@ -2114,7 +2115,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2130,7 +2131,7 @@ void* BGSLoadedReferenceCollection_scalar_deleting_dtor(void* object, uint32_t f
     BGSLoadedReferenceCollection_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2158,7 +2159,7 @@ extern "C" ObjectData* FindObjectIterator_ObjectData_scalar_deleting_dtor(Object
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

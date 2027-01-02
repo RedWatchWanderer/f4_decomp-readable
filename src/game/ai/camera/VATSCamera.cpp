@@ -14,7 +14,7 @@
 #include "NiPointer.h"
 #include "shared/Part.h"
 #include "types/NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14083dc80  game/ai/camera/VATSCamera.cpp:129
 namespace ns_VATSCamera_BaseCamera_InitCameraRoot {
@@ -309,11 +309,6 @@ public:
 
 struct CameraData
 {
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     LookAtCameraState LookAtState;           // 0x000
     BaseState StayAtState;                     // 0x140
     ActorLookCameraState actorLook;     // 0x1b0
@@ -670,7 +665,7 @@ CameraData* CameraData::VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flag
     VATSCamera_LookAtCameraState_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

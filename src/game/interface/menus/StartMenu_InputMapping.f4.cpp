@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSFixedString.h"
@@ -196,12 +197,6 @@ namespace ns_nsStartMenu_InputMapping_DoSendInputMappings {
 
 // src: PC_PDB_2019 0x140bbfa30 (function name, parameters and the locals collector, mouseCollector and kbCollector)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 namespace Scaleform
 {

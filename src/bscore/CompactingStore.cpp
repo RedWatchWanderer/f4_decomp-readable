@@ -7,6 +7,7 @@
 #include <Windows.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include "BSNonReentrantSpinLock.h"
 #include <stddef.h>
@@ -2789,7 +2790,7 @@ extern "C" HandleType* CompactingStore_HandleType_scalar_deleting_dtor(HandleTyp
 {
     self->pStoreBlock = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2802,7 +2803,7 @@ extern uint8_t CompactingStore_MoveCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CompactingStore_MoveCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2821,7 +2822,7 @@ extern uint8_t CompactingStore_MoveCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CompactingStore_NoopMoveCallback_scalar_deleting_dtor(void** self, uint32_t flags) {

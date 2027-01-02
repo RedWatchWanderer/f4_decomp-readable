@@ -9,7 +9,7 @@
 #include "types/BGSStoryManagerTreeForm.h"
 #include "types/BGSQuestObjective.h"
 #include "types/MapMarkerData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a645d0  game/interface/hud/HUDNotificationEvents.cpp:107
 // Builds a HUD notification for a quest: its title is the quest's name with the instance text filled in; an
@@ -31,7 +31,7 @@ public:
     {
         T* p = pString;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            operator delete[](p);
         }
     }
 

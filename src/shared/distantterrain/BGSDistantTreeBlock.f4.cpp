@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -61,7 +62,7 @@ void BGSBttDB_DBTraits_Create(void* arspStream, void* b, ArgsType* arArgs, void*
     char nibinaryStream[48];
     ContextGuard guard(0x53);
     BSResourceNiBinaryStream_ctor_BSTSmartPointer(nibinaryStream, arspStream, (0x9c0) != 0, 0);
-    void* block = MemoryManager::Instance().Allocate(0x88, 0, false);
+    void* block = operator new(0x88);
     if (block)
         block = BGSDistantTreeBlock_ctor(block, arArgs->pNode, arArgs->uiLevel);
     *arpChunk = block;
@@ -321,8 +322,6 @@ public:
     struct TreeGroup
     {
         TreeGroup() {}
-
-        static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
         NiPointer<BSMultiStreamInstanceTriShape> spGeometry;
         BSTArray<InstanceData, BSTArrayHeapAllocator> Instances;
@@ -1246,7 +1245,7 @@ void BGSDistantTreeBlock::AllocateStaticData(TESWorldSpace* apWorld)  // src: PC
             BSResourceNiBinaryStream_ctor_BSTSmartPointer(&nibinaryStream, &spstream, true, false);
             BGSDistantTreeBlock_ReadTypes(&nibinaryStream);
 
-            void* pMem = MemoryManager::Instance().Allocate(0x30, 0, false);
+            void* pMem = operator new(0x30);
             NiAlphaProperty* pAlpha;
             if (pMem != nullptr)
                 pAlpha = new (pMem) NiAlphaProperty;

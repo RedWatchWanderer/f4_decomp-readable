@@ -1,6 +1,6 @@
 // Functions of game/interface/companionapp/commands/FastTravelCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "TESObjectREFR.h"
 
@@ -12,7 +12,7 @@ public:
   ~BSStringT() {
     T *pData = pString;
     if (pData)
-      MemoryManager::Instance().Deallocate(pData, false);
+      operator delete[](pData);
   }
 
   T *pString;
@@ -60,12 +60,6 @@ class PipboyCommandResult {
 public:
   virtual ~PipboyCommandResult();
 
-  static void *operator new(size_t aSize) {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-  }
-  static void operator delete(void *apMemory) {
-    MemoryManager::Instance().Deallocate(apMemory, false);
-  }
 
   const unsigned int uiCommandId;
   const bool bSucceeded;
@@ -109,7 +103,7 @@ const PipboyCommandResult *FastTravelCommand::DoExecute() {
 namespace ns_CheckHardcoreFastTravelCommand_DoExecute {
 inline void FreeHeapMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 
 class BSStringT
@@ -160,7 +154,7 @@ FastTravelCommandResult* CheckHardcoreFastTravelCommand::DoExecute()
     if (!bcanFastTravel)
         fastTravelFailureMessage.Set(sNoFastTravelSurvivalModeOfferToPlaceMarker_uValue_str, 0);
     FastTravelCommandResult* result = 0;
-    void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);
+    void* memory = operator new(0x28);
     if (memory)
         result = static_cast<FastTravelCommandResult*>(memory)->FastTravelCommandResult_ctor(uiId, true, bcanFastTravel, fastTravelFailureMessage);
     return result;

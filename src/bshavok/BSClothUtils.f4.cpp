@@ -21,7 +21,7 @@
 #include "shared/hkBitFieldBase.h"
 #include "types/hclAction.h"
 #include "types/BSDynamicTriShape.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
 
@@ -791,19 +791,19 @@ BSTriShapeBuffer::~BSTriShapeBuffer()
 {
     __m128* buffer0 = pPositionBuffer;
     if (buffer0) {
-        MemoryManager::Instance().Deallocate(buffer0, true);
+        ourMemalignFree(buffer0);
     }
     __m128* buffer1 = pNormalBuffer;
     if (buffer1) {
-        MemoryManager::Instance().Deallocate(buffer1, true);
+        ourMemalignFree(buffer1);
     }
     __m128* buffer2 = pBiNormalBuffer;
     if (buffer2) {
-        MemoryManager::Instance().Deallocate(buffer2, true);
+        ourMemalignFree(buffer2);
     }
     __m128* buffer3 = pTangentBuffer;
     if (buffer3) {
-        MemoryManager::Instance().Deallocate(buffer3, true);
+        ourMemalignFree(buffer3);
     }
 }
 

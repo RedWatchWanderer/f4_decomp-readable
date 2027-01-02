@@ -14,6 +14,7 @@
 #include <stdarg.h>
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
@@ -145,7 +146,7 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
         {
             do
             {
-                void* memory = MemoryManager::Instance().Allocate(0 + 0x40, 0, false);
+                void* memory = operator new(0 + 0x40);
                 void* tESTopic;
                 if (memory != 0)
                 {
@@ -735,7 +736,7 @@ void DialogueItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     lResponses.SetSize(uiCount);
     for (uint32_t i = 0; i < uiCount; ++i) {
         DialogueResponse*& rpResponse = lResponses[i];
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(DialogueResponse), 0, false);
+        void* pMemory = operator new(sizeof(DialogueResponse));
         DialogueResponse* pResponse = pMemory ? static_cast<DialogueResponse*>(pMemory)->DialogueResponse_ctor() : 0;
         rpResponse = pResponse;
         pResponse->LoadGame(apLoadGameBuffer);
@@ -1024,7 +1025,7 @@ uint32_t BSContainer_ArrayElementDeleter_DialogueResponse_operator_call(char* se
     if (apThing != 0) {
         BSFixedString_dtor((apThing + 0x18));
         BSFixedStringCS_dtor(apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1037,7 +1038,7 @@ void BSFixedStringCS_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* DialogueResponse_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

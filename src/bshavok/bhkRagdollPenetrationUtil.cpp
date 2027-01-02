@@ -49,6 +49,7 @@
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141db5330  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -1706,7 +1707,7 @@ void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apA
     bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

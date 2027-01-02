@@ -34,7 +34,7 @@
 #include "enums/BSContainer.h"
 #include "types/hkRefCountedProperties.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14005b720  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -2808,7 +2808,7 @@ NiRefObject** NiPointer_bhkNPCollisionObject_scalar_deleting_dtor(NiRefObject** 
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2855,7 +2855,7 @@ void* DestroyCellHfCollision(void* object, uint32_t flags)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2923,7 +2923,7 @@ NiRefObject* NiRefObject::NiRefObject_scalar_deleting_dtor(int flags)
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

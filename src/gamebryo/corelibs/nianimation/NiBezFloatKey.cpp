@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "types/NiStream.h"
@@ -216,7 +217,7 @@ void NiBezFloatKey_DeleteArray(NiAnimationKey* pkKeyArray)
     if (pkKeyArray != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
 }
 }   // namespace ns_NiBezFloatKey_DeleteArray

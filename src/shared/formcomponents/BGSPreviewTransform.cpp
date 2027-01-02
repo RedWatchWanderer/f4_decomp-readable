@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "types/BGSTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400549e0  shared/formcomponents/BGSPreviewTransform.cpp:35
 class BGSPreviewTransform;
@@ -232,7 +232,7 @@ BaseFormComponent* BGSPreviewTransform_scalar_deleting_dtor(BaseFormComponent* o
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

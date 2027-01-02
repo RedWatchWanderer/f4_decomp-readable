@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <new>
 #include <cstdint>
@@ -2398,7 +2399,7 @@ void* BSTObjectArena_scalar_deleting_dtor_BSPreCulledObjects(void* apArg1, int a
     BSTObjectArena_dtor_BSPreCulledObjects(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2417,7 +2418,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_bool(BSTScatterTableEnt
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apObject, false);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -2436,7 +2437,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTTuple(BSTScatterTa
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apObject, false);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -3076,7 +3077,7 @@ void init_BSPreCulledObjects_IDto3Dmap()
     BSPreCulledObjects_IDto3Dmap_uiFree = size;
     BSPreCulledObjects_IDto3Dmap_uiLastFree = size;
 
-    void* buffer = MemoryManager::Instance().Allocate((uint64_t)size * sizeof(Object), 0, false);
+    void* buffer = ourMalloc((uint64_t)size * sizeof(Object));
     BSPreCulledObjects_IDto3Dmap_pTable = buffer;
     if (buffer != 0) {
         uint32_t remaining = BSPreCulledObjects_IDto3Dmap_uiSize;

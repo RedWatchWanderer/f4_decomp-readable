@@ -5,7 +5,7 @@
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -77,8 +77,6 @@ public:
 class BSExtraData
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     explicit BSExtraData(unsigned char aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData();
@@ -452,7 +450,6 @@ class ExtraRadioReceiver : public BSExtraData {
 public:
     explicit ExtraRadioReceiver(const TESObjectACTIDefs::RadioReceiverData& arData) : BSExtraData(0xc0), data(arData) {}
     virtual ~ExtraRadioReceiver();
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     TESObjectACTIDefs::RadioReceiverData data; // inferred
 };
 
@@ -561,8 +558,6 @@ public:
 class BSExtraData
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     explicit BSExtraData(unsigned char aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData();
@@ -770,8 +765,6 @@ public:
 class BSExtraData
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     explicit BSExtraData(unsigned char aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
     virtual ~BSExtraData();

@@ -59,6 +59,7 @@
 #include "types/SimpleAnimationGraphManagerHolder.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSPrimitive.h"
 #include "types/INSTANCE_FILTER.h"
@@ -850,7 +851,7 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
     bool bvisualExists = '\0';
     ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)((uint8_t *)&bvisualExists), 1, 1);
     if (bvisualExists) {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0xa0, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0xa0)));
         if (this_00 != nullptr) {
             summonCreatureEffect = (int64_t *)SummonPlacementEffect_ctor_SummonCreatureEffect(this_00);
         }

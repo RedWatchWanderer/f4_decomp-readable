@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -116,7 +116,7 @@ void* BSSysInfoSystemUtility::BSSysInfoSystemUtility_scalar_deleting_dtor(unsign
 {
 	this->BSSysInfoSystemUtility::~BSSysInfoSystemUtility();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

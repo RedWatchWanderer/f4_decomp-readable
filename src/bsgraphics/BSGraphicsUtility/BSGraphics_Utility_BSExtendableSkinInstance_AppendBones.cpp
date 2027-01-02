@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -14,12 +14,6 @@
 #include "BSFixedString.h"
 #include "NiObjectNET.h"
 #include "NiPointer.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x141d2f810 (function name, parameter names and the local spolddata)
 // src: PDB 1.10.155 (class, struct, member, method and parameter names, bases, layouts and template arguments of the

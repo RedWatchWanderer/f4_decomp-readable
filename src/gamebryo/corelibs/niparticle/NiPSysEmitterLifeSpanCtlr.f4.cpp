@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c70ec0  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:73
 
@@ -23,7 +23,7 @@ struct AllocationTagScope {
 NiObject* NiPSysEmitterLifeSpanCtlr_CreateObject()
 {
     AllocationTagScope scope(0x3e);
-    NiObject* object = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x60, 0, false));    NiObject* result = 0;
+    NiObject* object = static_cast<NiObject*>(operator new(0x60));    NiObject* result = 0;
     if (object) {
         NiPSysModifierFloatCtlr_ctor(object);
         object->vtable = &NiPSysEmitterLifeSpanCtlr_vftable;

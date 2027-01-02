@@ -1,6 +1,6 @@
 // Functions of game/magic/CureEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -48,8 +48,7 @@ public:
 ActiveEffect* CureEffect::InstantiateCureDisease(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ScopedMemoryContext scope(0x5c);
-    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
-    return memory ? new (memory) CureEffect(apCaster, apSpell, apEffect) : 0;
+    return new CureEffect(apCaster, apSpell, apEffect);
 }
 }   // namespace ns_CureEffect_InstantiateCureDisease
 
@@ -119,7 +118,7 @@ public:
 ActiveEffect* CureEffect::InstantiateCureParalysis(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ScopedMemoryContext context(0x5C);
-    return new (MemoryManager::Instance().Allocate(sizeof(CureEffect), 0, false)) CureEffect(apCaster, apSpell, apEffect, 0x15);
+    return new CureEffect(apCaster, apSpell, apEffect, 0x15);
 }
 }   // namespace ns_CureEffect_InstantiateCureParalysis
 
@@ -189,6 +188,6 @@ public:
 ActiveEffect* CureEffect::InstantiateCurePoison(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ScopedMemoryContext context(0x5C);
-    return new (MemoryManager::Instance().Allocate(sizeof(CureEffect), 0, false)) CureEffect(apCaster, apSpell, apEffect, 5, 0xFFFFFFFF);
+    return new CureEffect(apCaster, apSpell, apEffect, 5, 0xFFFFFFFF);
 }
 }   // namespace ns_CureEffect_InstantiateCurePoison

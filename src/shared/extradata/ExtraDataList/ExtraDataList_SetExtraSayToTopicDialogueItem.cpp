@@ -3,7 +3,7 @@
 #include "types/BGSSoundCategory.h"
 #include "types/BGSSoundOutput.h"
 #include "types/DialogueItem.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ExtraDataList;
 class ExtraDataList {
@@ -48,7 +48,7 @@ void ExtraDataList::SetExtraSayToTopicDialogueItem(::DialogueItem * apItem, ::BG
             *(uint32_t *)(v2 + 0x54) = 0;
         }
         else {
-            this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x68, 0, false)));
+            this_00 = ((uint8_t *)(operator new(0x68)));
             if (this_00 != (uint8_t *)0x0) {
                 v2 = (uint8_t *)ExtraSayToTopicInfo_ctor_DialogueItem(this_00,a1,a2,a3);
             }

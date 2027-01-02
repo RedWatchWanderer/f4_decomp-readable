@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "types/QueuedChildren.h"
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141ca7bd0  bsmain/QueuedFiles.cpp:64
 namespace ns_QueuedFile_ctor {
@@ -144,10 +144,6 @@ public:
     char pad[8];
     Inner pChildrenA;    // 0x08
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 class QueuedFileBase_IOTask_dtor

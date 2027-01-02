@@ -1,7 +1,7 @@
 // Functions of bsaudio/BSSoundMessageContainers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141aee6c0  bsaudio/BSSoundMessageContainers.cpp:131
 // src: Gamebryo (NiPointer)
@@ -61,8 +61,6 @@ struct BSSoundMessage
             spData = 0;
         }
     }
-
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     char cData00[0x20];
     NiPointer<NiRefObject> spData;   // 0x20

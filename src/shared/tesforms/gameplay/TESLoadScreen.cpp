@@ -4,6 +4,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -168,7 +169,7 @@ void TESLoadScreen_ClearData(TESLoadScreen* owner)
         LoadNIFData* owned = owner->pLoadNIFData;
         if (owned) {
             TESModel_dtor(&owned->inner);
-            MemoryManager::Instance().Deallocate(owned, false);
+            operator delete(owned);
         }
         owner->pLoadNIFData = 0;
     }
@@ -335,7 +336,7 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
                 uint32_t uitempint = 0;
                 TESFile_GetChunkData_uint(apFile, &uitempint, 4);
                 if (!pLoadNIFData) {
-                    void* mem = MemoryManager::Instance().Allocate(0x50, 0, false);
+                    void* mem = operator new(0x50);
                     pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
                 pLoadNIFData->pLoadNIF = uitempint;
@@ -343,7 +344,7 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
             break;
         case 0x4d414e4f:
             if (!pLoadNIFData) {
-                    void* mem = MemoryManager::Instance().Allocate(0x50, 0, false);
+                    void* mem = operator new(0x50);
                     pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
             TESFile_GetChunkData_uint(apFile, &pLoadNIFData->pRotationConstraintsA, 4);
@@ -353,7 +354,7 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
                 uint32_t uitempint = 0;
                 TESFile_GetChunkData_uint(apFile, &uitempint, 4);
                 if (!pLoadNIFData) {
-                    void* mem = MemoryManager::Instance().Allocate(0x50, 0, false);
+                    void* mem = operator new(0x50);
                     pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
                 pLoadNIFData->pTransform = uitempint;
@@ -443,8 +444,6 @@ class TESLoadScreen : public TESForm
 public:
     struct LoadNIFData
     {
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
         union
         {
             TESBoundObject* pObject;      // 00
@@ -772,7 +771,7 @@ ConcreteFormFactory<TESLoadScreen, 84>* ConcreteFormFactory_TESLoadScreen_84_sca
 {
     object->ConcreteFormFactory<TESLoadScreen, 84>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -803,7 +802,7 @@ ConcreteFormFactory<TESLoadScreen, 84>* ConcreteObjectFormFactory_TESLoadScreen_
 {
     object->ConcreteFormFactory<TESLoadScreen, 84>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -828,7 +827,7 @@ LoadNIFData* LoadNIFData::TESLoadScreen_LoadNIFData_scalar_deleting_dtor(unsigne
     TESModel_dtor(&CameraPath);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -864,7 +863,7 @@ TESLoadScreen* TESLoadScreen_scalar_deleting_dtor(TESLoadScreen* apThis, unsigne
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -903,7 +902,7 @@ void TESForm_SetInitialized(Result1*, unsigned char);
 
 Result1* ConcreteFormFactory_TESLoadScreen_84_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x38));
 	if (r1)
 	{
 	TESForm_ctor(r1);

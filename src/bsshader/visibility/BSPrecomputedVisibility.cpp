@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -512,7 +513,6 @@ class MultiCellVisibilityData {
 public:
     class TomeCollectionBuildTask : public IOTask {
     public:
-        static void* operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
         static void operator delete(void*) throw() {}
         TomeCollectionBuildTask() throw() : IOTask(IO_TASK_PRIORITY_3, false) {}
         virtual ~TomeCollectionBuildTask();
@@ -961,7 +961,7 @@ void BSPrecomputedVisibility_DoorStateData_ClearData(void)
 
         void* storage = BSPrecomputedVisibility_DoorStateData_pDoors;
 
-        MemoryManager::Instance().Deallocate(storage, false);
+        operator delete(storage);
 
         BSPrecomputedVisibility_DoorStateData_pDoors = NULL;
         BSPrecomputedVisibility_DoorStateData_uiDoorCount = 0;
@@ -2651,7 +2651,7 @@ BackgroundQuery* BSPrecomputedVisibility_BackgroundQuery_ctor(BackgroundQuery* a
 	Umbra_CameraTransform_ctor_2(&apThis->k19000);
 	apThis->pBitMask = 0;
 	apThis->ObjectCount = 0;
-	unsigned __int64 r3 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10800, 0, false);
+	unsigned __int64 r3 = (unsigned __int64)operator new(0x10800);
 	if (r3)
 	{
 	unsigned __int64 r4 = Umbra_OcclusionBuffer_ctor_2(r3);
@@ -2949,7 +2949,7 @@ void Umbra_Query_dtor(BackgroundQuery*);
 void BSPrecomputedVisibility_BackgroundQuery_dtor(BackgroundQuery* apThis)
 {
 	unsigned __int64 u192082 = apThis->pOcclusionBuffer;
-	MemoryManager::Instance().Deallocate((void*)u192082, false);
+	operator delete((void*)u192082);
 	MemoryManager::Instance().Deallocate((void*)(apThis->pBitMask), true);
 	Umbra_Query_dtor(apThis);
 }
@@ -3218,7 +3218,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -3247,7 +3247,7 @@ extern "C" CellVisibilityDataRecord* BSPrecomputedVisibility_CellVisibilityDataR
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3264,7 +3264,7 @@ void* BSPrecomputedVisibility_MultiCellVisibilityData_scalar_deleting_dtor(void*
 {
     BSPrecomputedVisibility_MultiCellVisibilityData_dtor(self, flags);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3275,7 +3275,7 @@ namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjec
 struct PendingDynamicObjectUpdate { layout::NiPointer_NiAVObject spObj; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjectUpdate_scalar_deleting_dtor(PendingDynamicObjectUpdate* self, uint32_t flags) {
@@ -3299,7 +3299,7 @@ void* Umbra_QueryExt_scalar_deleting_dtor(void* apArg1, int apArg2)
     Umbra_Query_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3314,7 +3314,7 @@ void* BSPrecomputedVisibility_TomeCollection_scalar_deleting_dtor(void* apArg1, 
     BSPrecomputedVisibility_TomeCollection_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3329,7 +3329,7 @@ void* Umbra_TomeCollection_scalar_deleting_dtor(void* apArg1, int apArg2)
     Umbra_TomeCollection_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3344,7 +3344,7 @@ void* BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_sc
     BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4071,7 +4071,7 @@ void ReleaseReferencedResourceStorage(TomeCollection* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSPrecomputedVisibility_TomeCollection_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TomeCollection

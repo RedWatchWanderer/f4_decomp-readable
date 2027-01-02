@@ -36,6 +36,7 @@
 #include "types/BSNavmesh.h"
 #include "types/NavMesh.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSContainer.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/DynamicNavmesh.h"
@@ -2317,7 +2318,7 @@ void* DynamicNavmesh_BuildTask_scalar_deleting_dtor(void* apArg1, int apArg2)
     DynamicNavmesh_BuildTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2331,7 +2332,7 @@ void* DynamicNavmesh_BuildThread_scalar_deleting_dtor(void* apArg1, int apArg2)
     DynamicNavmesh_BuildThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2373,7 +2374,7 @@ InjectedNavmeshRecord* DynamicNavmesh_BuildThread_InjectedNavmeshRecord_scalar_d
     ReleaseResource(binding->spParentCell);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(binding, false);
+        operator delete(binding);
     }
     return binding;
 }
@@ -2382,7 +2383,7 @@ InjectedNavmeshRecord* DynamicNavmesh_BuildThread_InjectedNavmeshRecord_scalar_d
 // @f4 0x1424e4580
 namespace ns_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor {
 struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
-struct NavMesh{virtual ~NavMesh();void* SourceFiles;void* field10;void* field18;void* field20;void* field28;long uiRefCount;};struct Part{void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();};struct NavmeshReplacementRecord{void* pInfo;NavMesh* spNewNavmesh;NavMesh* spOriginalNavmesh;Part part;NavmeshReplacementRecord* DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned);};NavmeshReplacementRecord* NavmeshReplacementRecord::DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned flags){part.BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();NavMesh* p=spOriginalNavmesh;if(p&&!_InterlockedDecrement(&p->uiRefCount))delete p;p=spNewNavmesh;if(p&&!_InterlockedDecrement(&p->uiRefCount))delete p;if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+struct NavMesh{virtual ~NavMesh();void* SourceFiles;void* field10;void* field18;void* field20;void* field28;long uiRefCount;};struct Part{void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();};struct NavmeshReplacementRecord{void* pInfo;NavMesh* spNewNavmesh;NavMesh* spOriginalNavmesh;Part part;NavmeshReplacementRecord* DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned);};NavmeshReplacementRecord* NavmeshReplacementRecord::DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor(unsigned flags){part.BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor();NavMesh* p=spOriginalNavmesh;if(p&&!_InterlockedDecrement(&p->uiRefCount))delete p;p=spNewNavmesh;if(p&&!_InterlockedDecrement(&p->uiRefCount))delete p;if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_scalar_deleting_dtor
 
 // @f4 0x1424e4620
@@ -2424,7 +2425,7 @@ void* DynamicNavmesh_OperationRecord_scalar_deleting_dtor(OperationRecord* apArg
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

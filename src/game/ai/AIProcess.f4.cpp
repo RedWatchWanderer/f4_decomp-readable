@@ -14,7 +14,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "Actor.h"
@@ -1946,7 +1946,7 @@ static inline bool Empty(const LocationList &list) {
 static __forceinline void Push(LocationList &list, TESObjectREFR *const &item) {
   TESObjectREFR *newItem = item;
   if (list.m_item) {
-    void *memory = MemoryManager::Instance().Allocate(sizeof(LocationList), 0, false);
+    void *memory = operator new(sizeof(LocationList));
     LocationList *node = new (memory) LocationNode(list.m_item);
     node->m_pkNext = list.m_pkNext;
     list.m_pkNext = node;
@@ -1962,7 +1962,7 @@ static __forceinline TESObjectREFR *Pop(LocationList &list) {
     list.m_item = next->m_item;
     next->m_pkNext = 0;
     BSSimpleList_TESObjectREFR_dtor(next);
-    MemoryManager::Instance().Deallocate(next, false);
+    operator delete(next);
   } else {
     list.m_item = 0;
   }
@@ -2894,16 +2894,6 @@ public:
 class PathingRequest : public BSPathingRequest {
 public:
     PathingRequest();
-
-    static __forceinline void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
 private:
     char followingFlags[0x140 - sizeof(BSPathingRequest)];

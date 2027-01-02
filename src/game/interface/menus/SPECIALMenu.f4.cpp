@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -616,7 +616,7 @@ const char* ActorValueInfo_GetActorValueName(TESForm* form);
 void TESDescription_GetDescription(void* description, BSStringT_char_1* out, TESForm* parent);
 
 static inline void HeapFree(void* mem) {
-    MemoryManager::Instance().Deallocate(mem, false);
+    operator delete[](mem);
 }
 
 struct ActorValueList {
@@ -851,7 +851,6 @@ public:
     virtual ~IMessageBoxCallback();
     virtual void operator()(unsigned char buttonIndex) = 0;
 
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     void operator delete(void* memory);
 };
 

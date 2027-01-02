@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Factory.h"
 #include "shared/FixedString.h"
 #include "shared/PolymorphicObject.h"
@@ -333,7 +333,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlee(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -351,7 +351,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlee(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -369,7 +369,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -393,7 +393,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlee_BSPathingReq
 {
     object->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -407,7 +407,7 @@ void* PathingRequestFlee_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -429,7 +429,7 @@ void PathingRequest_ctor(Result1*);
 
 Result1* BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x148, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x148));
 	if (r1)
 	{
 	PathingRequest_ctor(r1);

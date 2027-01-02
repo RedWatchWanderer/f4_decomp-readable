@@ -42,7 +42,7 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 struct ObjectListValidTargetFunctor;
 
@@ -2282,7 +2282,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataObjectList_ScalarDe
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2306,7 +2306,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataO
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2328,7 +2328,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataObjectList_ScalarDele
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2343,7 +2343,7 @@ void* BGSPackageDataObjectList_scalar_deleting_dtor(void* object, uint32_t flags
     BGSPackageDataObjectList_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2388,7 +2388,7 @@ void* ObjectListItem_scalar_deleting_dtor(ObjectListItem* apArg1, unsigned char 
     apArg1->m0 = IAIWorldLocationHandle_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2460,7 +2460,7 @@ extern "C" void* BGSPackageDataObjectList_ctor(void* self);
 
 extern "C" void* BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create()
 {
-    void* p = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* p = operator new(0x40);
     if (p != nullptr) {
         void* q = BGSPackageDataObjectList_ctor(p);
         if (q != nullptr) {

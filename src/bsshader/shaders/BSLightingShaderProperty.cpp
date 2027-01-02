@@ -46,6 +46,7 @@
 #include "layout/BSShaderAccumulator.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1427cc240  bsshader/shaders/BSLightingShaderProperty.cpp:708
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -1714,7 +1715,7 @@ void* BSLightingShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLightingShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

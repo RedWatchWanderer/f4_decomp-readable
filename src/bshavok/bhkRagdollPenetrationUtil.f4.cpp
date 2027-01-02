@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <new>
@@ -328,12 +329,6 @@ public:
     ConstrainedSystem() : pRoot3d(0), pDetectionUtil(0), bPenetrating(true) {}
     ~ConstrainedSystem();
     void ClearRagdollBodyCollideFlags();
-    static void *operator new(size_t size) {
-      return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-    static void operator delete(void *memory) {
-      MemoryManager::Instance().Deallocate(memory, false);
-    }
   };
 
   bool Initialize(NiAVObject *apRoot, int aiGroup);
@@ -693,7 +688,6 @@ public:
     {
     public:
         ~ConstrainedSystem();
-        void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
     };
 
     void Clear();

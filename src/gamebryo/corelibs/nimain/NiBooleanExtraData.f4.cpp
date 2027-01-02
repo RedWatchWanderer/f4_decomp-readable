@@ -2,14 +2,14 @@
 #include "f4_common.h"
 #include <new>
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd0250  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:26
 namespace ns_NiBooleanExtraData_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies NiBooleanExtraData. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct NiCloningProcess;struct Ctor_NiExtraData_ctor{virtual ~Ctor_NiExtraData_ctor();void* f8;void* f10;Ctor_NiExtraData_ctor();void NiExtraData_CopyMembers(Ctor_NiExtraData_ctor*,NiCloningProcess*);};struct NiBooleanExtraData:Ctor_NiExtraData_ctor{unsigned char value;NiBooleanExtraData():value(0){}virtual ~NiBooleanExtraData();NiBooleanExtraData* CreateClone(NiCloningProcess&);};
-NiBooleanExtraData* NiBooleanExtraData::CreateClone(NiCloningProcess& kCloning){Tag tag(0x3c);void* memory=MemoryManager::Instance().Allocate(sizeof(NiBooleanExtraData),0,false);NiBooleanExtraData* result=memory?new(memory)NiBooleanExtraData:0;NiExtraData_CopyMembers(result,&kCloning);result->value=value;return result;}
+NiBooleanExtraData* NiBooleanExtraData::CreateClone(NiCloningProcess& kCloning){Tag tag(0x3c);void* memory=operator new(sizeof(NiBooleanExtraData));NiBooleanExtraData* result=memory?new(memory)NiBooleanExtraData:0;NiExtraData_CopyMembers(result,&kCloning);result->value=value;return result;}
 }   // namespace ns_NiBooleanExtraData_CreateClone
 
 // @f4 0x141bd0440  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:40
@@ -52,10 +52,6 @@ public:
 NiObject* NiBooleanExtraData::CreateObject()
 {
     MemoryContextScope context(0x3C);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiBooleanExtraData), 0, false);
-    if (memory) {
-        return new (memory) NiBooleanExtraData;
-    }
-    return 0;
+    return new NiBooleanExtraData;
 }
 }   // namespace ns_NiBooleanExtraData_CreateObject

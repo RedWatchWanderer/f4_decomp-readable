@@ -7,7 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
@@ -351,7 +351,6 @@ public:
   hknpPhysicsSystemData* spSystemData;
   hknpPhysicsSystem* spSystemInstance;
   bool ActivateOnAdd;
-  void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   bhkPhysicsSystem(hknpPhysicsSystemData&);
   bool CreateInstance(bhkWorld&, const hkTransformf&);
 };

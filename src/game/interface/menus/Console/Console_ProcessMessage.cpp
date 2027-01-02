@@ -2,7 +2,7 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include "Setting.h"
@@ -11,6 +11,7 @@
 #include "enums/Scaleform_Key.h"
 #include "types/UI.h"
 #include "types/UIMessage.h"
+#include "types/IUIMessageData.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -147,11 +148,6 @@ enum UI_MESSAGE_RESULTS { UIMR_HANDLED = 0, UIMR_IGNORE = 1, UIMR_PASS_ON = 2 };
 class ScriptCompiler;
 class ControlMap;
 
-class IUIMessageData {
-  public:
-    virtual ~IUIMessageData();
-    char pad_0008[0x10];
-};
 class BSUIScaleformData : public IUIMessageData {
   public:
     const Scaleform::GFx::Event *pEvent; // 0x18
@@ -174,7 +170,7 @@ struct StringBuffer {
     char *data;
     ~StringBuffer() {
         if (data)
-            MemoryManager::Instance().Deallocate(data, false);
+            operator delete[](data);
     }
 };
 
@@ -242,7 +238,6 @@ class AutoRumblePause {
     AutoRumblePause();
     ~AutoRumblePause();
     static void *operator new(size_t aSize);
-    static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
     char data;
 };
 } // namespace Rumble

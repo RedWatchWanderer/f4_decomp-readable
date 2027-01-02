@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class BGSHeadPart;
 
@@ -8,16 +8,6 @@ struct TESNPC
 	void CopyHeadPartsFrom(BGSHeadPart* const* apFromHeadPartsA, unsigned int auiFromNumHeadParts,
 			       BGSHeadPart**& apToHeadPartsA, unsigned int& auiToNumHeadParts);
 };
-
-inline void* operator new[](size_t size)
-{
-	return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-inline void operator delete[](void* block)
-{
-	MemoryManager::Instance().Deallocate(block, false);
-}
 
 // TESNPC::CopyHeadPartsFrom  // src: PC_PDB_2019 0x1405b98c0
 void TESNPC::CopyHeadPartsFrom(BGSHeadPart* const* apFromHeadPartsA, unsigned int auiFromNumHeadParts,

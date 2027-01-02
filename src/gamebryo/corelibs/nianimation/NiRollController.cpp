@@ -17,6 +17,7 @@
 #include "types/NiFloatData.h"
 #include "types/NiRTTI.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c44060  gamebryo/corelibs/nianimation/NiRollController.cpp:49
 namespace ns_NiRollController_CreateClone {
@@ -414,7 +415,7 @@ void* NiFloatController_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiFloatController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -430,7 +431,7 @@ void* NiRollController_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiFloatController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -809,10 +810,6 @@ public:
 class VATSCommand
 {
 public:
-    static void operator delete(void* p)
-    {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
 
     void DecRefCount()
     {
@@ -1828,9 +1825,6 @@ public:
   unsigned char bStranger : 1;
   char shotState[14];
   VATSCommand();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy> class BSTSmartPointer {
@@ -4540,8 +4534,6 @@ public:
     // src: PC_PDB_2019 0x140fdf800
     VATSCommand();
 
-    // Commands are allocated from the game heap.
-    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     void operator delete(void* apMemory);
 
     ActionPoints::Action eAction;             // 04

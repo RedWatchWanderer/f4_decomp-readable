@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <memory>
 #include <intrin.h>
@@ -274,7 +274,7 @@ Manager::~Manager() {
   }
   pThreadZStream->Uninitialize();
   void *buffer = pThreadShadowBuffer;
-  MemoryManager::Instance().Deallocate(buffer, false);
+  ourFree(buffer);
   BSResource_UnregisterClearArchiveRegistryEventSink(static_cast<ClearSink *>(this));
   BSResource_UnregisterArchive2RegisteredEvent(static_cast<RegisteredSink *>(this));
   BSResource_UnregisterNameFoundEventSink(static_cast<NameSink *>(this));

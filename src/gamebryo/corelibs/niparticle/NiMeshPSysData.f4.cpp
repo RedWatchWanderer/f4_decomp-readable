@@ -7,6 +7,7 @@
 #include <new>
 #include "shared/NiTNewInterface.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "shared/NiTObjectArray.h"
@@ -21,9 +22,6 @@ namespace ns_NiMeshPSysData_ctor_ushort {
 class NiMemObject {
 public:
   static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void *operator new[](size_t size) throw() {
     return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
@@ -81,9 +79,6 @@ public:
   NiTObjectArray(unsigned int usMaxSize = 0, unsigned int usGrowBy = 1)
       : NiTArray<T, NiTNewInterface<T>>(usMaxSize, usGrowBy) {}
   virtual ~NiTObjectArray();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T>> {

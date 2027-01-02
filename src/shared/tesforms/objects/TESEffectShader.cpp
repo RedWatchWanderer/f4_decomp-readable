@@ -16,6 +16,7 @@
 #include "layout/TESEffectShader.h"
 #include "fields/BSEffectShaderData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14030fe40  bsmain/BSModelDB.h:365
 namespace ns_TESEffectShader_lambda_3763db3e_ctor {
@@ -1462,7 +1463,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteFormFactory_TESEffectShader_88
 {
     object->ConcreteFormFactory<TESEffectShader, 88>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1493,7 +1494,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteObjectFormFactory_TESEffectSha
 {
     object->ConcreteFormFactory<TESEffectShader, 88>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1510,7 +1511,7 @@ void* TESEffectShader_scalar_deleting_dtor(void* object, uint32_t flags)
     TESEffectShader_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1538,7 +1539,7 @@ TESEffectShader* ConcreteFormFactory<TESEffectShader, static_cast<ENUM_FORM_ID>(
     const int initialized = 2;
 
     const size_t formSize = 0x130;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESEffectShader_ctor(storage);
     }

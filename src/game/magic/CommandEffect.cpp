@@ -6,7 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -466,7 +466,7 @@ CommandEffect* CommandEffect_scalar_deleting_dtor(CommandEffect* apThis, unsigne
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

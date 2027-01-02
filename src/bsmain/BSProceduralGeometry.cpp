@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include <new>
 #include "BSScrapArray.h"
@@ -504,9 +505,6 @@ extern void NiGeometryData_DeallocateColors(TPtrAllocation<NiColorA> &);
 extern void MemoryManager_CompactCompactingStore(MemoryManager *);
 struct TriangleIndex {
   unsigned short value;
-  static __forceinline void *operator new[](size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 extern void BSProceduralGeometry_Lightning_CreateBranches(void *, int, unsigned short, unsigned short,
                           unsigned short, unsigned short);

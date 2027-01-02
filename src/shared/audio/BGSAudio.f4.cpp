@@ -9,6 +9,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSKeyword.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14082ffa0  shared/audio/BGSAudio.cpp:103
 namespace ns_PrepareKeywordArray {
@@ -247,11 +248,6 @@ class KeywordStringSearchNode
 public:
     explicit KeywordStringSearchNode(const BGSKeyword* keyword) :
         pKeyword(keyword), uiUnknown20(0) {}
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     unsigned int AddChild(const BGSKeyword* apKeyword);
 

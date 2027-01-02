@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407990d0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSPathingNode {
@@ -147,7 +148,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

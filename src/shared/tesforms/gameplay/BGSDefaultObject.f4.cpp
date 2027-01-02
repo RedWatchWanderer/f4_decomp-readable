@@ -23,6 +23,7 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402d1b70  shared/tesforms/gameplay/BGSDefaultObject.cpp:52
 namespace ns_BGSDefaultObject_ctor {
@@ -78,8 +79,6 @@ void BSTArrayHeapAllocator_ctor(void* allocator);
 template <class T>
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     PointerArray() { BSTArrayHeapAllocator_ctor(static_cast<BSTArrayHeapAllocator*>(this)); BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this)); }
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     uint32_t Add(T item)
     {
         uint32_t currentCapacity = capacity;

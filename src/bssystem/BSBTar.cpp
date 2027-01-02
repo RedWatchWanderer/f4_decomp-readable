@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -246,7 +247,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
 
     if (fileSize != 0 && continueWriting == 0)
     {
-        buffer.p = (uint8_t*)MemoryManager::Instance().Allocate(0xa00000, 0, false);
+        buffer.p = (uint8_t*)operator new[](0xa00000);
         while (fileSize != 0 && continueWriting == 0)
         {
             sizeToRead = 0xa00000;
@@ -260,7 +261,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
             }
             fileSize -= sizeToRead;
         }
-        MemoryManager::Instance().Deallocate(buffer.p, false);
+        operator delete[](buffer.p);
     }
 
     BSSystemFileStorage_dtor(&fileToTar);
@@ -503,14 +504,14 @@ void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_dtor(cons
 {
     void* block = storage->_Myptr;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141b62780  VC/Memory:1169
 namespace ns_std_default_delete_unsigned_char_0_operator_call {
 void std_default_delete_unsigned_char_0_operator_call(void*, void* _Ptr)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete[](_Ptr);
 }
 }   // namespace ns_std_default_delete_unsigned_char_0_operator_call
 
@@ -523,7 +524,7 @@ void* BTar_ArchiveInfo_FileInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -632,6 +633,6 @@ void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_Delete(co
 {
     void* block = storage->_Myptr;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 }   // namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_Delete

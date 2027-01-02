@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BaseFormComponent.h"
 #include "TESForm.h"
@@ -339,7 +339,7 @@ ConcreteFormFactory<BGSMovableStatic, 38>* ConcreteFormFactory_BGSMovableStatic_
 {
     object->ConcreteFormFactory<BGSMovableStatic, 38>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -370,7 +370,7 @@ ConcreteFormFactory<BGSMovableStatic, 38>* ConcreteObjectFormFactory_BGSMovableS
 {
     object->ConcreteFormFactory<BGSMovableStatic, 38>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -387,7 +387,7 @@ void* BGSMovableStatic_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMovableStatic_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -415,7 +415,7 @@ BGSMovableStatic* ConcreteFormFactory<BGSMovableStatic, static_cast<ENUM_FORM_ID
     const int initialized = 2;
 
     const size_t formSize = 0x128;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSMovableStatic_ctor(storage);
     }

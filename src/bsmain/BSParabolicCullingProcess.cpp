@@ -2,7 +2,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiRefObject.h"
@@ -887,7 +887,7 @@ BSParabolicCullingProcess* BSParabolicCullingProcess::BSParabolicCullingProcess_
     BSCullingProcess_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

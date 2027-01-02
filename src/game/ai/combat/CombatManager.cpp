@@ -6,6 +6,7 @@
 #include "AITimer.h"
 #include "AITimeStamp.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <stdint.h>
 #include <new>
@@ -334,9 +335,6 @@ class CombatGroup {
 public:
   ~CombatGroup() throw();
   bool IsEmpty() const throw();
-  static void operator delete(void *apMem) throw() {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
 };
 
 
@@ -2455,7 +2453,7 @@ void* BSTHashMap_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_int64((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2478,7 +2476,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2503,7 +2501,7 @@ void* NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_scalar_deleting_dtor(N
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -2535,7 +2533,7 @@ NiTArray<T, Allocator>::NiTArray(unsigned int destroy) {
     // additional bookkeeping pass over the array.
     NiFree(m_pBase);
     if (destroy & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 
@@ -2551,7 +2549,7 @@ void* CombatCoverMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatCoverMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2566,7 +2564,7 @@ void* CombatDebugManager_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
     BSTSingletonSDMBase_pinstanceS_CombatDebugManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2581,7 +2579,7 @@ void* CombatDialogueManager_scalar_deleting_dtor(void* apArg1, unsigned char apA
     BSTSingletonSDMBase_pinstanceS_CombatDialogueManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2598,7 +2596,7 @@ CombatObject* CombatGroup_scalar_deleting_dtor(CombatObject* object, unsigned fl
     CombatGroup_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2626,7 +2624,7 @@ CombatMagicEffectDataManager* CombatMagicEffectDataManager::CombatMagicEffectDat
     BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2641,7 +2639,7 @@ void* CombatPathManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatPathManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2656,7 +2654,7 @@ void* CombatPositionMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatPositionMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2671,7 +2669,7 @@ void* CombatTargetMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatTargetMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2686,7 +2684,7 @@ void* CombatThreatMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatThreatMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

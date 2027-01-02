@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include <new>
 #include "Setting.h"
@@ -388,7 +389,7 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
     BSTriShape* ptrishape = BSGraphics::Utility::CreateTriShape(triangles, ptrilist, vertices, pVertex, 0, 0, 0, 0,
                                                            0, 0, 0, 0, 0, 0, 0, false);
     NiAlphaProperty* palph =
-        static_cast<NiAlphaProperty*>(MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false));
+        static_cast<NiAlphaProperty*>(operator new(sizeof(NiAlphaProperty)));
     if (palph)
     {
         NiObjectNET_ctor(palph);
@@ -402,7 +403,7 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
     palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
     palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
     ptrishape->methods->AttachProperty(ptrishape, palph);
-    void* storage = MemoryManager::Instance().Allocate(0x88, 0, false);
+    void* storage = operator new(0x88);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     property->SetFlag(3, true);
     property->SetFlag(31, true);
@@ -760,9 +761,6 @@ __forceinline NiBinaryExtraData::NiBinaryExtraData(BSShaderProperty *property) {
   m_pcBinaryData = property;
   vtable = NiBinaryExtraData_vftable;
 }
-static inline void *allocateObject(size_t size) {
-  return MemoryManager::Instance().Allocate(size, 0, false);
-}
 class BSShaderUtil {
 public:
   static void TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
@@ -778,7 +776,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
   if (!pundoextra) {
     if (pprop)
       pprop->inc();
-    pundoextra = new (allocateObject(sizeof(NiBinaryExtraData)))
+    pundoextra = new (operator new(sizeof(NiBinaryExtraData)))
         NiBinaryExtraData(pprop);
     NiObjectNET_AddExtraData(apGeom, UndoTintExtraTag, pundoextra);
     BSShaderProperty *pnewprop;
@@ -795,7 +793,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
       mat.strTextureFilename = BSFixedString(buf);
       BSShaderProperty_SetMaterial(pnewprop, &mat, false);
     } else {
-      pnewprop = new (allocateObject(sizeof(BSLightingShaderProperty)))
+      pnewprop = new (operator new(sizeof(BSLightingShaderProperty)))
           BSLightingShaderProperty;
       if (!pnewprop->material->uiUniqueCode)
         BSShaderProperty_SetMaterial(pnewprop, pnewprop->material, true);
@@ -880,7 +878,7 @@ void BSShaderUtil::AddNoLightingPropertyRecurse(NiAVObject* apObject)
     BSGeometry* pgeom = apObject->IsGeometry();
     if (pgeom && !pgeom->shaderProperty)
     {
-        void* memory = MemoryManager::Instance().Allocate(0x88, 0, false);
+        void* memory = operator new(0x88);
         BSEffectShaderProperty* pshaderProperty = memory ? new (memory) BSEffectShaderProperty() : 0;
         pgeom->AttachProperty((NiShadeProperty*)pshaderProperty);
     }

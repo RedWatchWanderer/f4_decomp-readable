@@ -12,14 +12,9 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 
-// src: PC_PDB_2019 0x140003110: the engine global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 #include <memory>
 #include <string.h>
 #include <intrin.h>

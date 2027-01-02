@@ -9,7 +9,7 @@
 #include "shared/BSSystemFile.h"
 #include "types/NiFile.h"
 #include "layout/NiFile.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b3e8f0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:143
 namespace ns_NiFile_dtor {
@@ -404,7 +404,7 @@ NiFile* NiFile_scalar_deleting_dtor(NiFile* apArg1, int apArg2)
     NiBinaryStream_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

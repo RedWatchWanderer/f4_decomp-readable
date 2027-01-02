@@ -8,7 +8,7 @@
 #include "Actor.h"
 #include "AITimeStamp.h"
 #include "AITimer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/CombatRange.h"
 #include "types/CombatGroup.h"
@@ -251,7 +251,7 @@ extern const float fCombatSearchTakeCoverReactionTime_uValue_str, fCombatSearchT
 extern CombatRange CombatRange_INFINITE_RANGE;
 
 template <class T> inline void *AllocateObject() {
-    return MemoryManager::Instance().Allocate(sizeof(T), 0, false);
+    return operator new(sizeof(T));
 }
 
 class CombatCoverLocation;

@@ -9,7 +9,7 @@
 #include "BSScrapArray.h"
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
@@ -33,8 +33,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lReleaseCount, long* lpPreviousCount);
-
-inline void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 inline long BSAtomicIncrement(volatile long& arValue) { return _InterlockedIncrement(&arValue); }
 inline long BSAtomicDecrement(volatile long& arValue) { return _InterlockedDecrement(&arValue); }

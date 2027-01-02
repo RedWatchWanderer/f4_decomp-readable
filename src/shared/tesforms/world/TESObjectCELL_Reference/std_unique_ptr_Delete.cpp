@@ -1,6 +1,6 @@
 #include <memory>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiNode.h"
 
 extern void BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(void*);
@@ -19,10 +19,6 @@ public:
         BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(&attaches);
         if (node)
             node->DecRefCount();
-    }
-    void operator delete(void* storage)
-    {
-        MemoryManager::Instance().Deallocate(storage, false);
     }
 };
 }

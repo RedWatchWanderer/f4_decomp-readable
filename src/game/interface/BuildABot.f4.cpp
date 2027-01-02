@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <algorithm>
@@ -320,7 +321,6 @@ inline void GeometrySet::Clear() {
 class BSInputEnableLayer {
 public:
   unsigned int DecRef();
-  static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
   unsigned int uiLayerID;
 };
 template <> class BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount> {
@@ -363,7 +363,6 @@ extern void ImageSpaceEffectVatsTarget_ClearOverrideColor();
 namespace BuildABot {
 struct ModTreeNode {
   ~ModTreeNode();
-  static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
 struct PreviewObject {
   virtual ~PreviewObject();
@@ -606,7 +605,6 @@ public:
 	VatsEffectTarget(NiAVObject* apObject);
 	~VatsEffectTarget();
 
-	void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	volatile long uiRefCount;

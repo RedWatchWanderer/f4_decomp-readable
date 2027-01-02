@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "types/NiRTTI.h"
 #include "types/NiInterpolator.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c2b5c0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:48
 void NiBlendInterpolator_LoadBinary();
@@ -188,7 +188,7 @@ void* BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_scalar_dele
 {
 	this->BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

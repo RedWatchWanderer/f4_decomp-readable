@@ -38,6 +38,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -299,7 +300,7 @@ extern "C" void IOManager_ProcessQueue_dtor(ProcessQueue* self)
     IOManager_ProcessQueue_RemoveAll(self);
     void* p = self->pMemoryRoot;
     if (p != nullptr) {
-        MemoryManager::Instance().Deallocate(p, false);
+        ourFree(p);
     }
 }
 }   // namespace ns_IOManager_ProcessQueue_dtor
@@ -668,7 +669,7 @@ void IOManager_dtor(uint8_t *self)
         (*(void (**)(uint64_t *, uint64_t))*thread)(thread,1);
     }
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->pBucketCounts;
-    MemoryManager::Instance().Deallocate((void *)(w_v2.v), false);
+    operator delete[]((void *)(w_v2.v));
     DeleteCriticalSection(self + 0x1398);
     if (*(int64_t *)&((fields::IOManager *)self)->ResourceDBA_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x1380);
@@ -679,7 +680,7 @@ void IOManager_dtor(uint8_t *self)
     ((IOManager::ProcessQueue *)(self + 0x100))->RemoveAll();
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->PostProcessQueue_pMemoryRoot;
     if (w_v2.v != nullptr) {
-        MemoryManager::Instance().Deallocate((void *)(w_v2.v), false);
+        ourFree((void *)(w_v2.v));
     }
     BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor (self + 0x60);
     BSTEventSource_BSTaskManagerWaitAction_dtor(self + 8);
@@ -4246,7 +4247,7 @@ void* IOManager_DBEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4261,7 +4262,7 @@ void* IOManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     IOManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4312,7 +4313,7 @@ void* IOSystemTask::IOSystemTask_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IOSystemTask::~IOSystemTask();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4328,7 +4329,7 @@ void* DeleteIOTask(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = IOTask_vftable;
     _InterlockedDecrement(&IOTask_iTotalIOTaskCount);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

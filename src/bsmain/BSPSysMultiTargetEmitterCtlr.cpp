@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
@@ -454,7 +454,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_scalar_deleting_dtor(
 	NiPSysModifierCtlr_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

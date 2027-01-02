@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <string.h>
@@ -91,7 +92,7 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
             *(uint64_t *)(self + 8) = 0;
         }
         else {
-            uint8_t *mem = ((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false)));
+            uint8_t *mem = ((uint8_t *)(operator new(0x10)));
             if (mem != nullptr) {
                 *(uint64_t *)mem = 0;
                 *(uint32_t *)mem = 0;
@@ -1269,7 +1270,6 @@ public:
     TypeInfo VarType;
     uint64_t uiValue;
 
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
 }

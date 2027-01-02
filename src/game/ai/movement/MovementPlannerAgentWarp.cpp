@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -1207,7 +1207,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementPlannerAgentWarp, BST
 {
     object->AutoRegisterCreator<MovementPlannerAgentWarp, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1256,7 +1256,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPla
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1323,7 +1323,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementPlannerA
 {
     object->AutoRegisterMovementAgentCreator<MovementPlannerAgentWarp>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1359,7 +1359,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementPlannerAgentWarp, Movem
 {
     object->BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1383,7 +1383,7 @@ void* IMovementSetWarp::IMovementSetWarp_scalar_deleting_dtor(unsigned int flags
 {
 	this->IMovementSetWarp::~IMovementSetWarp();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1401,7 +1401,7 @@ void* ScalarDeletingDestructor(MovementPlannerAgentWarp* object, unsigned int fl
 {
     MovementPlannerAgentWarp_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1440,7 +1440,7 @@ MovementPlannerAgentWarp* BSTDerivedCreator<MovementPlannerAgentWarp, MovementAg
     const int initialized = 2;
 
     const size_t objectSize = 0xc8;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return MovementPlannerAgentWarp_ctor(storage);
     }

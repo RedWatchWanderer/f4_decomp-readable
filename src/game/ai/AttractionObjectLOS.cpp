@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -602,7 +602,7 @@ void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*aFun
 		if (abFreeMemory)
 		{
 			BSTScatterTableEntry* entries = m_entries;
-			MemoryManager::Instance().Deallocate(entries, false);
+			ourFree(entries);
 			m_capacity = 0;
 			m_entries = 0;
 		}
@@ -836,7 +836,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() th
             ++entry;
         }
         void* block = pTable;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         uiSize = 0;
         uiFree = 0;
         pTable = 0;
@@ -905,7 +905,7 @@ NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2(NiPoi
 // @f4 0x1408368a0
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOSUtils(void** self, uint32_t flags) {
@@ -946,7 +946,7 @@ NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(Ni
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -970,7 +970,7 @@ CacheEntry* CacheEntry::AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -983,7 +983,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils
 
@@ -1032,7 +1032,7 @@ void BSTArray_NiPointer_AttractionObjectLOSUtils_CacheEntry::BSTArray_Clear_Attr
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils {
 void BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils
 
@@ -1392,9 +1392,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_AttractionObjectLOSUtils() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -1420,7 +1418,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_AttractionObjectLOSUtils() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_AttractionObjectLOSUtils

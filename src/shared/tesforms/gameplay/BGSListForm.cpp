@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stddef.h>
 #include <stdint.h>
@@ -100,11 +101,6 @@ public:
             alloc.Deallocate();
             base.size = 0;
         }
-    }
-
-    static void operator delete(void* p) throw()
-    {
-        MemoryManager::Instance().Deallocate(p, false);
     }
 
     BSTArrayHeapAllocator alloc;
@@ -711,10 +707,6 @@ struct Unknown_Functor {
 
 // A BSTArray<unsigned int> on the heap allocator.
 struct Unknown_IdArray {
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* block);
 
     Unknown_IdArray()
@@ -1121,7 +1113,7 @@ void* BSTArray_unsigned_int_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1145,7 +1137,7 @@ BGSListFormFormFactory* BGSListFormFormFactory_DeletingDestructor(BGSListFormFor
     IFormFactory_UnregisterFormFactory(0x5e);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1163,7 +1155,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSListForm(void* object, uint32_t flags)
     IFormFactory_UnregisterFormFactory(94);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1227,7 +1219,7 @@ BGSListForm* BGSListForm::BGSListForm_scalar_deleting_dtor(uint32_t flags)
     TESForm_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

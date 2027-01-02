@@ -11,7 +11,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140645920  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -313,7 +313,7 @@ void* Clouds_scalar_deleting_dtor(void* object, uint32_t flags)
     Clouds_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

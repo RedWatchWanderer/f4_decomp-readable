@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 
@@ -28,7 +28,6 @@ class BGSDecalGroup {
 public:
     ~BGSDecalGroup();
 
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 };
 
 // src: PC_PDB_2019 (class name)
@@ -36,7 +35,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;

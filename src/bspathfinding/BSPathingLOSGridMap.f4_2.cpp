@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ScrapHeap.h"
 #include "types/BSNavmeshInfo.h"
 
@@ -147,11 +148,6 @@ public:
         pNavMeshInfo = 0;
     }
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     virtual void Slot0();
     virtual void Initialize(void* owner);
 
@@ -198,9 +194,6 @@ public:
   BSPathingLOSGrid() : pNavMeshInfo(0) {}
   virtual ~BSPathingLOSGrid();
   virtual bool Read(BSPathingStreamRead &arStream);
-  static void *operator new(size_t bytes) throw() {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
   GridArray Cells;
   BSNavmeshInfo* pNavMeshInfo;
 };

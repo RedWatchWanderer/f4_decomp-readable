@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "BSSpinLock.h"
@@ -2145,8 +2146,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2254,8 +2253,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2365,7 +2362,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_Create_ClearDestructionFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -2549,7 +2546,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_GameScript_DeleteFunctor_5_Create(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -2629,8 +2626,7 @@ public:
 // Creates a new disable functor and stores it in the given smart pointer.
 void DisableFunctorFactory::GameScript_ConcreteDelayFunctorFactory_Create_DisableFunctor(BSTSmartPointer_GameScript_DelayFunctor& apNewObj) const
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(DisableFunctor), 0, false);
-    apNewObj = memory ? new (memory) DisableFunctor() : 0;
+    apNewObj = new DisableFunctor();
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_DisableFunctor
 
@@ -2690,8 +2686,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2790,8 +2784,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2962,10 +2954,6 @@ public:
     {
     }
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 }
@@ -3051,8 +3039,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3138,7 +3124,7 @@ struct FunctorObj {
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToNearestNavmeshLocFunctor(void* self, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
     (void)self;
-    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    FunctorObj* obj = static_cast<FunctorObj*>(operator new(0x20));
     if (obj) {
         obj->f_8 = 0;
         obj->f_10 = 0;
@@ -3222,7 +3208,7 @@ struct FunctorFactory;
 
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToOwnEditorLocFunctor(FunctorFactory*, BSTSmartPointer_GameScript_DelayFunctor& apNewObj)
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MoveToEditorLocation), 0, false);
+    void* memory = operator new(sizeof(MoveToEditorLocation));
     BSTSmartPointer_GameScript_DelayFunctor temporary(memory ? new (memory) MoveToEditorLocation : 0);
     apNewObj.Swap(temporary);
 }
@@ -3269,7 +3255,7 @@ struct FunctorObj {
 void CreateFunctor(void* self, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
     (void)self;
-    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    FunctorObj* obj = static_cast<FunctorObj*>(operator new(0x20));
     if (obj) {
         obj->f_8 = 0;
         obj->f_10 = 0;
@@ -3343,8 +3329,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3401,7 +3385,7 @@ extern const void* const GameScript_RemoveItemFunctor_vftable[];
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -3719,8 +3703,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3820,8 +3802,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3907,9 +3887,6 @@ struct WaitFor3DFunctorLayout : public DelayFunctorLayout {
     bool bFlag;
     char cPad21[7];
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     WaitFor3DFunctorLayout()
@@ -4015,9 +3992,6 @@ struct WaitForResourceRecalcFunctorLayout : public DelayFunctorLayout {
     bool bFlag;
     char cPad21[7];
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     WaitForResourceRecalcFunctorLayout()

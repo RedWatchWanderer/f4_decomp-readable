@@ -19,7 +19,7 @@
 #include "types/HUDModeType.h"
 #include "types/IUIMessageData.h"
 #include "enums/UserEvents.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b33280  game/interface/menus/GenericMenu.cpp:64
 #pragma push_macro("SF_INLINE")
@@ -333,8 +333,6 @@ class ScriptCompiler {
 public:
     // src: PC_PDB_2019 (bound name)
     ScriptCompiler();
-    // The game's heap.  src: reasoned
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void*) {}
     uint8_t pad00;
 };

@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 
 extern char std_Func_impl_vftable_lambda_929d9fe2;
@@ -23,11 +23,6 @@ struct Callback
     void* space[3];
     Implementation* implementation;
 };
-
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 // Stores a heap copy of a three-pointer closure in a callback wrapper.
 void std_Func_class_Reset_alloc_lambda_929d9fe2(Callback* callback, Closure& _Val)

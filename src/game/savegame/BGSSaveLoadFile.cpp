@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/BGSSaveLoadFileEntry.h"
 #include "shared/BSSystemFile.h"
 #include "types/BGSSaveLoadFile.h"
@@ -39,7 +40,7 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileNam
     holder->unk110 = 0;
     holder->flag = 0;
     if (!pSaveLoadManager->disabled) {
-        void* memory = MemoryManager::Instance().Allocate(0x1b0, 0, false);
+        void* memory = operator new(0x1b0);
         holder->pFile = memory ? BSFile_ctor_char(memory, apFileName, abWrite != 0, aiBufferSize, false) : 0;
     }
     return holder;
@@ -930,13 +931,13 @@ extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEnt
     char* ptr = static_cast<char*>(self->pFileName);
     if (BGSSaveLoadManager_IsSaveFileNameCustom(pSaveLoadManager, ptr)) {
         void* rbx = self->pLocation;
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         int64_t len = -1;
         char* rax = static_cast<char*>(self->pFileName);
         do {
             ++len;
         } while (rax[len] != 0);
-        void* mem = MemoryManager::Instance().Allocate((uint64_t)(len + 1), 0, false);
+        void* mem = operator new[]((uint64_t)(len + 1));
         self->pLocation = mem;
         strcpy_s(static_cast<char*>(mem), (size_t)(len + 1), static_cast<const char*>(self->pFileName));
     }

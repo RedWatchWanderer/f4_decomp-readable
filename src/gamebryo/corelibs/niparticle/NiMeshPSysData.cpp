@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <stddef.h>
 #include <new>
@@ -208,9 +209,6 @@ class NiStream;
 
 class NiMemObject {
 public:
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 template <class T>
@@ -883,7 +881,7 @@ void* NiTArray_scalar_deleting_dtor_NiTObjectArray(NiTArray* self, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -915,7 +913,7 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_NiTObjectArray(NiTPrimitiveArray_Ni
     pThis->__vftable = NiTArray_vftable_NiTObjectArray;
     NiFree_NiMemoryDefines(pThis->m_pBase);
     if ((a2 & 1) != 0) {
-        MemoryManager::Instance().Deallocate(pThis, false);
+        operator delete(pThis);
     }
     return pThis;
 }
@@ -931,7 +929,7 @@ void* NiMeshPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiMeshPSysData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

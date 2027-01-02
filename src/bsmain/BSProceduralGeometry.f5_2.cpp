@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiPoint2.h"
@@ -186,7 +187,6 @@ class BSLightingShaderProperty : public BSShaderProperty
 {
 public:
     BSLightingShaderProperty();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void LoadTextureSet(unsigned int auiIndex);
     void MakeValidForRendering(BSGeometry* apGeometry);

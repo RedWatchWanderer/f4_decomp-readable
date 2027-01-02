@@ -15,7 +15,7 @@
 #include "types/BSSocketError.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -406,7 +406,7 @@ void* BSCompanionSocket_scalar_deleting_dtor(BSCompanionSocket* apArg1, uint32_t
     BSTEventSource_OnCompanionDisconnected_Event_dtor((uint8_t*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

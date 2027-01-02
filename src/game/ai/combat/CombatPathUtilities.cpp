@@ -89,6 +89,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatPathingRequestBuilder.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSPathingSolution.h"
 #include "types/CombatPathingSolution.h"
 #include "types/CombatPathUtilities.h"
@@ -1307,7 +1308,7 @@ BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*
 {
     unsigned char tmp[48];
     NiPoint3 tmp2;
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSPathingSolution* ppath;
     if (memory != 0)
     {
@@ -4297,7 +4298,7 @@ CombatPath* CombatPathT_ctor_CombatPathUtilities_16(void* memory, Actor* source,
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -4399,7 +4400,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestin
 
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 inline bool UseLargeKind(Actor* owner, CombatFlagsT_int64 flags)
@@ -4630,11 +4631,6 @@ static inline bool UsesSharedNode(Actor* owner, CombatFlagsT_int64 flags)
     return owner->pCombatController && owner->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(owner);
 }
 
-static inline void* AllocateNode(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 // Creates the node type the owner and flags call for, and initialises it with the flags.
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
 {
@@ -4643,12 +4639,12 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
     {
         if (UsesSharedNode(apActor, aParameters))
         {
-            void* memory = AllocateNode(0xf8);
+            void* memory = operator new(0xf8);
             ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
-            void* memory = AllocateNode(0xa0);
+            void* memory = operator new(0xa0);
             ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
@@ -4656,12 +4652,12 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
     {
         if (UsesSharedNode(apActor, aParameters))
         {
-            void* memory = AllocateNode(0xc0);
+            void* memory = operator new(0xc0);
             ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
-            void* memory = AllocateNode(0x68);
+            void* memory = operator new(0x68);
             ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
@@ -4717,7 +4713,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestin
 
 static void* AllocateObject(size_t size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationRef(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -4827,7 +4823,7 @@ void CombatPath_ctor(void* memory, Actor* source, CombatFlagsT_int64 flags);
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 static CombatPath* ConstructPath(Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack* path, Actor* source, CombatPathRequestFlyingAttack* target, CombatFlagsT_int64 flags)
@@ -4925,7 +4921,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestina
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(Actor* apActor, void* arRequest, CombatFlagsT_int64 aParameters)
@@ -5012,7 +5008,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestLanding_CombatPathDesti
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5122,7 +5118,7 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 template <unsigned int DestOffset>
@@ -5242,7 +5238,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDes
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5329,7 +5325,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestina
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5417,7 +5413,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
               apActor->pCombatController->pCombatGroup->iSize > 1 &&
               TESObjectREFR_IsCellAttached(apActor) != 0)))
         {
-            void* mem = MemoryManager::Instance().Allocate(0xf8, 0, false);
+            void* mem = operator new(0xf8);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5426,7 +5422,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
         }
         else
         {
-            void* mem = MemoryManager::Instance().Allocate(0xa0, 0, false);
+            void* mem = operator new(0xa0);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5442,7 +5438,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
               apActor->pCombatController->pCombatGroup->iSize > 1 &&
               TESObjectREFR_IsCellAttached(apActor) != 0)))
         {
-            void* mem = MemoryManager::Instance().Allocate(0xc0, 0, false);
+            void* mem = operator new(0xc0);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5451,7 +5447,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
         }
         else
         {
-            void* mem = MemoryManager::Instance().Allocate(0x68, 0, false);
+            void* mem = operator new(0x68);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5518,7 +5514,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDest
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5605,7 +5601,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDest
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5695,7 +5691,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDest
 
 inline void* HandlerAlloc(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 inline bool Actor::UseFullHandler(CombatFlagsT_int64 flags)
@@ -5784,7 +5780,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPath
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5871,7 +5867,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_Comba
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5958,7 +5954,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_Comba
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)

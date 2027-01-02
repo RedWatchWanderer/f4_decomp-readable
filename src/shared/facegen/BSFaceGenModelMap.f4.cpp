@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "BSNonReentrantSpinLock.h"
@@ -180,9 +180,6 @@ class BSFaceGenModelMap {
 public:
     class Entry : public NiRefObject {
     public:
-        static void* operator new(size_t auiSize) {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
 
         Entry(BSFaceGenModel* apModel, uint64_t auiTime)
             : spModel(apModel)
@@ -953,7 +950,7 @@ struct BSTScatterTableEntry {
 // src: PC_PDB_2019
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
 };

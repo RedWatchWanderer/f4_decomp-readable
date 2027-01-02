@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "shared/NiTObjectArray.h"
@@ -209,7 +210,7 @@ void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char
     CompactingStore::Accessor access;
     uint32_t uinumBaseVerts = rTri->GetDiffMorph(access, 0)->uiDestVertCount;
 
-    pWrinkleWeightData = (WrinkleWeightData**)MemoryManager::Instance().Allocate(0x1b0, 0, false);
+    pWrinkleWeightData = (WrinkleWeightData**)operator new[](0x1b0);
 
     for (uint32_t i = 0; i < 0x36; ++i)
         pWrinkleWeightData[i] = 0;

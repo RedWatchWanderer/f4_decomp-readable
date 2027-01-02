@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "shared/DispatchObject.h"
@@ -199,7 +199,7 @@ void* BSWin32GameDataSystemUtility::BSWin32GameDataSystemUtility_scalar_deleting
 {
 	this->BSWin32GameDataSystemUtility::~BSWin32GameDataSystemUtility();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

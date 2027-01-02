@@ -4,7 +4,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142567810  bspathfinding/IPathFollowerState.cpp:28
 namespace ns_IPathFollowerState_ctor {
@@ -181,7 +181,7 @@ void* ICheckEndReachedFunctor::ICheckEndReachedFunctor_scalar_deleting_dtor(unsi
 {
 	this->ICheckEndReachedFunctor::~ICheckEndReachedFunctor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -202,7 +202,7 @@ void* IPathFollowerState::IPathFollowerState_scalar_deleting_dtor(unsigned int f
 {
 	this->IPathFollowerState::~IPathFollowerState();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

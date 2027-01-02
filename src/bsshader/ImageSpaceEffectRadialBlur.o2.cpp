@@ -4,7 +4,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Member40_Object.h"
 
 // @f4 0x142899dc0  bsshader/ImageSpaceEffectRadialBlur.cpp:32
@@ -142,7 +142,7 @@ ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur::ImageSpaceEffectRadialBl
     ImageSpaceEffectRadialBlur_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

@@ -13,7 +13,7 @@
 #include "shared/BGSNamedPackageData.h"
 #include "types/AIWorldLocationContext.h"
 #include "enums/PACK_LOC_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406a9970  shared/ai/BGSPackageData.cpp:65
 namespace ns_BGSPackageDataRefOLD_AllocateLocation {
@@ -391,7 +391,7 @@ LocalBGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_ctor_IPackageD
     self->vtableAIWorldLocationHandle = BGSPackageDataPointerTemplate_vftable;
     self->vtablePackageData = BGSPackageDataPointerTemplate_vftable_2;
     self->Pointer = 0;
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* mem = operator new(0x20);
     self->Pointer = mem ? PackageLocation_ctor(mem) : 0;
     return self;
 }

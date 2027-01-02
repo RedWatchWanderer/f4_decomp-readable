@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedString.h"
 #include "layout/Internal_VDescTable.h"
 #include "layout/NF_util_NativeFunctionBase.h"
@@ -577,7 +577,7 @@ extern uint8_t BSScript_IFunction_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_IFunction_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -623,7 +623,7 @@ void* BSScript_NF_util_NativeFunctionBase_scalar_deleting_dtor(NativeFunctionBas
     apArg1->m0 = BSScript_IFunction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

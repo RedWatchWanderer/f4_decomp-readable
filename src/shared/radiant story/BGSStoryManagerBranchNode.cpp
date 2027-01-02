@@ -5,7 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IFormFactory.h"
 #include "BSTArray.inl"
 
@@ -312,7 +312,7 @@ void* DeleteConcreteFormFactoryOfBGSStoryManagerBranchNode(void* object, uint32_
     IFormFactory_UnregisterFormFactory(116);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -330,7 +330,7 @@ void BGSStoryManagerBranchNode_ctor(void*);
 
 void ConcreteFormFactory_BGSStoryManagerBranchNode_116_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(96, 0, false);
+    void* result = operator new(96);
     if (result != 0) {
         BGSStoryManagerBranchNode_ctor(result);
     }

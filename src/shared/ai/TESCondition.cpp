@@ -1,6 +1,6 @@
 // Functions of shared/ai/TESCondition in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -510,7 +510,7 @@ void TESCondition::Load(TESFile* apFile)
     const uint32_t conditionDataTag = 'ADTC';
     if (apFile && TESFile_GetTESChunk(apFile) == conditionDataTag)
     {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(TESConditionItem), 0, false);
+        void* storage = operator new(sizeof(TESConditionItem));
         TESConditionItem* pCondItem = storage ? TESConditionItem_ctor(storage) : 0;
         TESConditionItem_Load(pCondItem, apFile);
 
@@ -544,7 +544,7 @@ namespace ns_TESCondition_LoadCompact {
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAlloc(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct TESFile;
@@ -607,7 +607,7 @@ void TESCondition_Copy(void** out, Node** apCopy, TESForm* apOwner)
         void** ppTail = out;
         while (pCopyList)
         {
-            void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
+            void* memory = operator new(0x38);
             void* pCondItem = memory ? TESConditionItem_ctor(memory) : 0;
             TESConditionItem_Copy(pCondItem, pCopyList, apOwner);
             *ppTail = pCondItem;
@@ -660,7 +660,7 @@ void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode*
             previous->next = pitem->next;
             TESConditionItem_dtor(pitem);
 
-            MemoryManager::Instance().Deallocate((OwnedObject*)pitem, false);
+            operator delete((OwnedObject*)pitem);
             return;
         }
         previous = pitem;
@@ -744,7 +744,7 @@ void TESCondition::TESCondition_ClearAllConditionItems()
             TESConditionItem* pdel = pitem;
             pitem = pitem->pNext;
             TESConditionItem_dtor(pdel);
-            MemoryManager::Instance().Deallocate(pdel, false);
+            operator delete(pdel);
         } while (pitem);
         pHead = pitem;
     }
@@ -1022,7 +1022,7 @@ void TESCondition::TESCondition_RemoveConditionItem_int(int32_t aiIndex) {
         if (iindex == aiIndex) {
             pphead->pNext = pitem->pNext;
             TESConditionItem_dtor(pitem);
-            MemoryManager::Instance().Deallocate(pitem, false);
+            operator delete(pitem);
             return;
         }
         if (iindex >= aiIndex) {
@@ -1555,7 +1555,7 @@ void* TESConditionItem_scalar_deleting_dtor(void* apArg1, int apArg2)
     TESConditionItem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

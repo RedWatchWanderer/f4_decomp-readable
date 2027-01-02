@@ -23,7 +23,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "types/BSLeafAnimNode.h"
 #include "layout/NiPointer_NiAVObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140346230  shared/tesforms/objects/TESObjectSTAT.cpp:197
 namespace ns_TESObjectSTATData_LoadFrom {
@@ -852,7 +852,7 @@ ConcreteFormFactory<TESObjectSTAT, 36>* ConcreteFormFactory_TESObjectSTAT_36_sca
 {
     object->ConcreteFormFactory<TESObjectSTAT, 36>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -871,7 +871,7 @@ void* DeleteConcreteObjectFormFactoryOfTESObjectSTAT(void* object, uint32_t flag
     IFormFactory_UnregisterFormFactory(36);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -926,7 +926,7 @@ public:
 template <class T, int FORM_TYPE>
 T* ConcreteFormFactory<T, FORM_TYPE>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(T), 0, false);
+    void* memory = operator new(sizeof(T));
     return memory ? TESObjectSTAT_ctor(memory) : 0;
 }
 

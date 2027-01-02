@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace {
 
@@ -72,7 +72,7 @@ void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arLocatio
     LocalResult* result = holder->pActorsGeneratedDetectionEvent;
     if (result == 0)
     {
-        void* mem = MemoryManager::Instance().Allocate(0x18, 0, false);
+        void* mem = operator new(0x18);
         result = mem ? new (mem) LocalResult() : 0;
     }
 

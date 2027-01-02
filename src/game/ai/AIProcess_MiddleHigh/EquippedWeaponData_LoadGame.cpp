@@ -2,7 +2,7 @@
 #include "types/BGSLoadFormData.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/EquippedItem.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -52,7 +52,7 @@ void EquippedWeaponData::LoadGame(::BGSLoadFormBuffer * apLoadGameBuffer, ::Equi
             v4 = *(int64_t *)(*(int64_t *)a2 + 0x220);
         }
         if (v4 != 0) {
-            this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0xa0, 0, false)));
+            this_00 = ((uint8_t *)(operator new(0xa0)));
             if (this_00 != (uint8_t *)0x0) {
                 v3 = ((uint8_t *)(((::BGSLoadFormData *)((uint8_t *)(a1 + 0x28)))->GetActor()));
                 v2 = AimModel_ctor(this_00,v3,(uint8_t *)(v4 + 0x20));

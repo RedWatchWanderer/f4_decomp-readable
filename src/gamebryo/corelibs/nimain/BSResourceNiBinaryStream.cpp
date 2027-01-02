@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/BSResourceNiBinaryStream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
@@ -557,7 +557,7 @@ void* ScalarDeletingDestructor(BSResourceNiBinaryStream* object, unsigned int fl
 {
     BSResourceNiBinaryStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -597,11 +597,6 @@ public:
                     rStream->DoWrite(pBuffer, end - begin, &result);
             }
         }
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor(uint32_t deleteFlags);

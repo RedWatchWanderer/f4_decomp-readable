@@ -12,6 +12,7 @@
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <atomic>
 #include <stdint.h>
@@ -924,7 +925,7 @@ bool Builder::AddShape(unsigned __int64 aVertexDesc, void *apSrc,
   }
   if (unique && !bReadOnly) {
     DataListElem *pelem = static_cast<DataListElem *>(
-        MemoryManager::Instance().Allocate(sizeof(DataListElem) + payloadSize, 0, false));
+        ourMalloc(sizeof(DataListElem) + payloadSize));
     DataListElem **slot = OutputDataA.BSTObjectArena_Reserve_Builder();
     if (slot)
       *slot = pelem;
@@ -1322,7 +1323,7 @@ extern "C" void BSStaticTriShapeDB_lambda_c0639b6d_operator_call(void* a, void* 
     if (pcurr != nullptr) {
         do {
             Node* pnext = pcurr->pNext;
-            MemoryManager::Instance().Deallocate(pcurr, false);
+            ourFree(pcurr);
             pcurr = pnext;
         } while (pcurr != nullptr);
     }
@@ -1341,7 +1342,7 @@ extern "C" void BSStaticTriShapeDB_lambda_c0639b6d_helper_func_cdecl(void* self,
     if (node != nullptr) {
         do {
             Node* next = node->pNext;
-            MemoryManager::Instance().Deallocate(node, false);
+            ourFree(node);
             node = next;
         } while (node != nullptr);
     }
@@ -1563,7 +1564,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            Entry* e = (Entry*)operator new(sizeof(Entry));
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -1645,9 +1646,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -5206,16 +5204,11 @@ struct CsgStream
     void BSStaticTriShapeDB_CsgStream_dtor();
 };
 
-static void FreeMemory(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
-
 void CsgStream::BSStaticTriShapeDB_CsgStream_dtor()
 {
     vtable = BSStaticTriShapeDB_CsgStream_vftable;
-    FreeMemory(pEntries);
-    FreeMemory(pMemoryRoot);
+    ourFree(pEntries);
+    ourFree(pMemoryRoot);
     BSResource::StreamBase* stream = Source;
     if (stream)
         stream->DecRef();
@@ -5714,15 +5707,11 @@ struct QueuedCollection : QueuedFile, PostFlushNotify {
     uint32_t BusyList;
 };
 
-static inline void HeapFree(void* block) {
-    MemoryManager::Instance().Deallocate(block, false);
-}
-
 // Destroys the queued collection and, when asked, returns its memory to the heap.
 QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSStaticTriShapeDB(QueuedCollection* self, unsigned int flags) {
     self->~QueuedCollection();
     if (flags & 1)
-        HeapFree(self);
+        operator delete(self);
     return self;
 }
 }   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSStaticTriShapeDB
@@ -5737,7 +5726,7 @@ void *__fastcall BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_scalar_deleting_
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_dtor(thisPtr);
 	if (flags & 1)
 	{
-		MemoryManager::Instance().Deallocate(thisPtr, false);
+		operator delete(thisPtr);
 	}
 	return thisPtr;
 }
@@ -5752,7 +5741,7 @@ void* BSStaticTriShapeDB_Builder_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSStaticTriShapeDB_Builder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5778,7 +5767,7 @@ void* BSStaticTriShapeDB_CpuBuffer_scalar_deleting_dtor(CpuBuffer* apArg1, int a
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5793,7 +5782,7 @@ void* BSStaticTriShapeDB_CsgStream_scalar_deleting_dtor(void* apArg1, int apArg2
     BSStaticTriShapeDB_CsgStream_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5842,7 +5831,7 @@ Entry* BSStaticTriShapeDB_Index_Entry_scalar_deleting_dtor(Entry* self, uint32_t
     {
         // +0x004e..0x0065: lazy one-time init of the global manager
         // +0x006a..0x0077: free `this` from that manager (r8d=0 => third arg false)
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;                           // +0x007c: mov rax,rbx
 }
@@ -5857,7 +5846,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSStaticTriSha
     BSQueuedResourceCollection_HandleEntry_dtor_BSStaticTriShapeDB(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5891,7 +5880,7 @@ void* BSStaticTriShapeDB_Manager_scalar_deleting_dtor(Manager* apArg1, int apArg
     apArg1->m0 = BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5960,7 +5949,7 @@ QueuedHandles* BSStaticTriShapeDB_QueuedHandles_scalar_deleting_dtor(QueuedHandl
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6701,7 +6690,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void*
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_BSStaticTriShapeDB(void* owner, void* arID)
 {
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(operator new(sizeof(BSResource_Entry)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

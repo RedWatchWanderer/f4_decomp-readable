@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <cstdint>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTValueEvent.h"
 #include "shared/BSTValueEventSourceSingleton.h"
@@ -3362,7 +3362,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_104(void** self, uint32_t flags) {
@@ -3392,7 +3392,7 @@ EventSink* EventSink::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArra
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3405,7 +3405,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount_vft
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CurrentRadiationSourceCount(void** self, uint32_t flags) {
@@ -3423,7 +3423,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_vft
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CurrentRadsDisplayMagnitude(void** self, uint32_t flags) {
@@ -3441,7 +3441,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal_vfta
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CurrentRadsPercentOfLethal(void** self, uint32_t flags) {
@@ -3462,7 +3462,7 @@ void* BSTValueEventSource_CurrentRadiationSourceCount_scalar_deleting_dtor(void*
     BSTValueEventSource_CurrentRadiationSourceCount_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3477,7 +3477,7 @@ void* BSTValueEventSource_CurrentRadsDisplayMagnitude_scalar_deleting_dtor(void*
     BSTValueEventSource_CurrentRadsDisplayMagnitude_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3492,7 +3492,7 @@ void* BSTValueEventSource_CurrentRadsPercentOfLethal_scalar_deleting_dtor(void* 
     BSTValueEventSource_CurrentRadsPercentOfLethal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3510,7 +3510,7 @@ void* DeleteEventSourceOfCurrentRadiationSourceCount(void* object, uint32_t flag
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3528,7 +3528,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadiationSourceC
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3543,7 +3543,7 @@ void* HUDRadiationModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDRadiationModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3575,7 +3575,7 @@ PlayerRadiationDamageData* PlayerRadiationDamageData_scalar_deleting_dtor(Player
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }

@@ -8,7 +8,7 @@
 #include <windows.h>
 #include <Windows.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IMemoryStore.h"
 
 // @f4 0x141b1b910  bscore/BSSmallBlockAllocator.cpp:118
@@ -1423,7 +1423,7 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocator* object, unsigned int flags
 {
     BSSmallBlockAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1445,7 +1445,7 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocatorUtil::UserPoolBase* object, 
 {
     object->BSSmallBlockAllocatorUtil::UserPoolBase::~UserPoolBase();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

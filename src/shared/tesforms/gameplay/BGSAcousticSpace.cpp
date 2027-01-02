@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
@@ -721,7 +721,7 @@ ConcreteFormFactory<BGSAcousticSpace, 19>* ConcreteFormFactory_BGSAcousticSpace_
 {
     object->ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -752,7 +752,7 @@ ConcreteFormFactory<BGSAcousticSpace, 19>* ConcreteObjectFormFactory_BGSAcoustic
 {
     object->ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -777,7 +777,7 @@ void* BGSAcousticSpace::BGSAcousticSpace_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSAcousticSpace::~BGSAcousticSpace();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -831,7 +831,7 @@ public:
 template <>
 BGSAcousticSpace* ConcreteFormFactory<BGSAcousticSpace, 0x13>::DoCreate()
 {
-    BGSAcousticSpace* form = static_cast<BGSAcousticSpace*>(MemoryManager::Instance().Allocate(0x88, 0, false));
+    BGSAcousticSpace* form = static_cast<BGSAcousticSpace*>(operator new(0x88));
     if (form)
     {
         form->TESBoundObject_ctor();

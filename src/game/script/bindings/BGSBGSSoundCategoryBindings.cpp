@@ -12,7 +12,7 @@
 #include "types/BSSoundCategoryHandle.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b78d0  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:27
 namespace ns_GameScript_mem_SoundCategory_Pause {
@@ -300,7 +300,7 @@ void* BSScript_NativeFunction0_BGSSoundCategory_void_scalar_deleting_dtor(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -315,7 +315,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategory(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -9,6 +9,7 @@
 #include "BSSoundHandle.h"
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <atomic>
 #include "BSSimpleList.h"
@@ -317,7 +318,7 @@ void BSSimpleList_ReferenceEffect_dtor(BSSimpleList_ReferenceEffect_ptr* node);
 
 inline void Unknown_Free(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 inline void Unknown_Delete(BSSimpleList_ReferenceEffect_ptr* node)
@@ -2723,7 +2724,7 @@ void ActiveEffectReplaceTagsFunc_dtor(ActiveEffectReplaceTagsFunc* apArg1)
     void* obj = apArg1->cBuffer.pString;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete[](obj);
         apArg1->cBuffer.pString = nullptr;
     }
 }
@@ -3098,7 +3099,7 @@ void* ScalarDeletingDestructor(ActiveEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3116,7 +3117,7 @@ void* ScalarDeletingDestructor(ActiveEffectReferenceEffectController* object, un
 {
     ActiveEffectReferenceEffectController_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3139,7 +3140,7 @@ void* ScalarDeletingDestructor(ActiveEffect::ForEachHitEffectVisitor* object, un
 {
     object->ActiveEffect::ForEachHitEffectVisitor::~ForEachHitEffectVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3168,7 +3169,7 @@ void* ScalarDeletingDestructor(StopHitEffectsVisitor* object, unsigned int flags
 {
     object->StopHitEffectsVisitor::~StopHitEffectsVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3195,7 +3196,7 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, Val
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, context);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;

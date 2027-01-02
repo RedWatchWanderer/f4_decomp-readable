@@ -1,7 +1,7 @@
 // Functions of game/interface/menus/PipboyQuestMenu in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -272,7 +272,7 @@ void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* ar
         void* textValue = loc.oredText;
         if (loc.oredText != 0)
         {
-            MemoryManager::Instance().Deallocate(textValue, false);
+            operator delete[](textValue);
             loc.oredText = 0;
         }
         if (((uint8_t)(loc.tempFlags >> 6) & 1) != 0)
@@ -1230,7 +1230,7 @@ void* ScalarDeletingDestructor(PipboyQuestMenu* object, unsigned int flags)
 {
     object->PipboyQuestMenu::~PipboyQuestMenu();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <xmmintrin.h>
 #include "NiExtraData.h"
@@ -274,7 +275,7 @@ extern "C" void Setting_dtor(Setting* self)
     char* name = self->pKey;
     self->vtable = &Setting_vftable;
     if (name != nullptr && *name == 'S') {
-        MemoryManager::Instance().Deallocate(name, false);
+        operator delete[](name);
     }
 }
 }   // namespace ns_Setting_dtor
@@ -296,7 +297,7 @@ Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
             const size_t ilen = strlen(apString) + 1;
             if (key[0] != 'S' || !existing || ilen > strlen(existing) + 1)
             {
-                char* pstr = static_cast<char*>(MemoryManager::Instance().Allocate(ilen + ikeyLen, 0, false));
+                char* pstr = static_cast<char*>(operator new[](ilen + ikeyLen));
                 if (pstr)
                 {
                     char* cp = pstr + ikeyLen;

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
@@ -498,7 +499,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPathManagerAgentLoadedAr
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -521,7 +522,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -544,7 +545,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -567,7 +568,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPathManagerAgentLoadedArea
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -584,7 +585,7 @@ LoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor_scalar_deleting_dto
 {
     MovementPathManagerAgentLoadedAreaMonitor_dtor(monitor);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(monitor, false);
+        operator delete(monitor);
     }
     return monitor;
 }
@@ -614,7 +615,7 @@ void MovementPathManagerAgent_ctor(MovementPathManagerAgentLoadedAreaMonitor* ob
 // src: RTTI (allocates and constructs a MovementPathManagerAgentLoadedAreaMonitor)
 MovementPathManagerAgentLoadedAreaMonitor* CreateMovementPathManagerAgentLoadedAreaMonitor()
 {
-    MovementPathManagerAgentLoadedAreaMonitor* object = static_cast<MovementPathManagerAgentLoadedAreaMonitor*>(MemoryManager::Instance().Allocate(sizeof(MovementPathManagerAgentLoadedAreaMonitor), 0, false));
+    MovementPathManagerAgentLoadedAreaMonitor* object = static_cast<MovementPathManagerAgentLoadedAreaMonitor*>(operator new(sizeof(MovementPathManagerAgentLoadedAreaMonitor)));
     if (object) {
         MovementPathManagerAgent_ctor(object);
         object->vtable = MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent;

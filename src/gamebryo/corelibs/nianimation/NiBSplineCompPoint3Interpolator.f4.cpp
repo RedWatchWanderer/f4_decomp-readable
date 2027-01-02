@@ -10,7 +10,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c376a0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:127
 
@@ -40,7 +40,6 @@ public:
      }
     virtual ~NiBSplineCompPoint3Interpolator();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
     float m_afCompScalars[2];
 };
 static_assert(sizeof(NiBSplineCompPoint3Interpolator) == 72, "class layout");

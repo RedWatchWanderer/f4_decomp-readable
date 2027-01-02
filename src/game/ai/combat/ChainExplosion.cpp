@@ -19,6 +19,7 @@
 #include "BSTEventSink.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/Projectile.h"
 #include "layout/BSPointerHandle_Projectile.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
@@ -670,7 +671,7 @@ void* BSTEventSink<BeamProjectileImpactEvent>::BSTEventSink_BeamProjectileImpact
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -696,7 +697,7 @@ void* ConcreteExplosionFactory_ChainExplosion_1_scalar_deleting_dtor(Object* apA
     IExplosionFactory_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -708,7 +709,7 @@ extern uint8_t ProcessLists_GetActorsFilter_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ActorTargetCheck_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -743,7 +744,7 @@ void* IExplosionFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
     IExplosionFactory_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "types/TESPackage.h"
 #include "types/TESEscortPackageData.h"
@@ -51,7 +51,7 @@ typedef BSSimpleList<ActorHandle> ActorList;
 static inline void DestroyNode(ActorList* node) {
     node->m_pkNext = 0;
     BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(node, 0, 0);
-    MemoryManager::Instance().Deallocate(node, false);
+    operator delete(node);
 }
 class EscortActorPackageData {
     void* vtable;

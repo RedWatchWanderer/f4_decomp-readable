@@ -11,6 +11,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/StringHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/Main.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
@@ -1020,7 +1021,7 @@ extern __declspec(thread) int32_t etMemContextS; // allocation context of the cu
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -2527,7 +2528,7 @@ CachedErrorMessageImpl_2c634954* CachedErrorMessageImpl_2c634954::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2542,7 +2543,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2557,7 +2558,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BSFixedString_float(void* ap
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2579,7 +2580,7 @@ StaticNativeFunction* StaticNativeFunction::BSScript_NativeFunction1_scalar_dele
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2594,7 +2595,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_int(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2609,7 +2610,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSUtilityBindings(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2624,7 +2625,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2639,7 +2640,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2654,7 +2655,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_bool_BSFix
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2669,7 +2670,7 @@ void* BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2686,7 +2687,7 @@ Obj* BSScript_NativeLatentFunction1_scalar_deleting_dtor_StaticFunctionTag_BSFix
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2702,7 +2703,7 @@ ManagedObject* BSScript_NativeLatentFunction1_scalar_deleting_dtor_StaticFunctio
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2716,7 +2717,7 @@ void* BSScript_NativeLatentFunction3_scalar_deleting_dtor_StaticFunctionTag(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2740,7 +2741,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_322960b9(uint32_
     vftable = std_Func_base_vftable_BSScrapArray;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2753,7 +2754,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_ac92e720(void** self, uint32_t flags) {

@@ -1,7 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <new>
 
@@ -81,7 +81,7 @@ struct EntitlementListLambdaAllocator
 {
     void* allocate(size_t auiCount)
     {
-        void* pMemory = MemoryManager::Instance().Allocate(auiCount * 0x20, 0, false);
+        void* pMemory = operator new(auiCount * 0x20);
         if (pMemory == 0)
             std::_Xbad_alloc();
         return pMemory;

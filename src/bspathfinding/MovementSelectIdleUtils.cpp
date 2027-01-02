@@ -11,7 +11,7 @@
 #include "Setting.h"
 #include "shared/IMovementQueryPathFollowing.h"
 #include "shared/IMovementPlayIdleResult.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3A.h"
 #include "types/MovementCorrection.h"
 #include "types/IdleResultMovementData.h"
@@ -580,7 +580,7 @@ void* IMovementPlayIdleResult::IMovementPlayIdleResult_scalar_deleting_dtor(unsi
 {
 	this->IMovementPlayIdleResult::~IMovementPlayIdleResult();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -601,7 +601,7 @@ void* ISelectIdleFilter::ISelectIdleFilter_scalar_deleting_dtor(unsigned int fla
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -622,7 +622,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToMovementSele
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -643,7 +643,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

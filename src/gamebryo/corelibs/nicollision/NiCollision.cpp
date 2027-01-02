@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiCollision in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -38,7 +38,7 @@ struct NiSphereBV {void* table;int x,y,z;float m_kSphere_m_fRadius;NiSphereBV* N
 extern const Point NiPoint3_ZERO;
 NiSphereBV* NiCollisionConvert_ConvertToSphereBV_Safe(float fRadius,const int* kCenter)
 {
-    void* memory=MemoryManager::Instance().Allocate(24,0,false);
+    void* memory=operator new(24);
     NiSphereBV* pkSphereBV;
     if(memory)
         pkSphereBV=static_cast<NiSphereBV*>(memory)->NiSphereBV_ctor(1.0f,&NiPoint3_ZERO);

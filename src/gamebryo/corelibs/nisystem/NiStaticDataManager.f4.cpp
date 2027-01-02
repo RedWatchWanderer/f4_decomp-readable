@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "types/NiAllocator.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b3fa00  gamebryo/corelibs/nisystem/NiStaticDataManager.cpp:37
 
@@ -48,8 +48,7 @@ void NiStaticDataManager::Init(const NiInitOptions* pkOptions)
     {
         AutoMemContext context(kNetImmerseContext);
         if (!pkOptions && !NiStaticDataManager_ms_pkInitOptions) {
-            void* storage = MemoryManager::Instance().Allocate(sizeof(NiInitOptions), 0, false);
-            pkOptions = storage ? new (storage) NiInitOptions : nullptr;
+            pkOptions = new NiInitOptions;
             NiStaticDataManager_ms_bAutoCreatedInitOptions = true;
         } else {
             if (NiStaticDataManager_ms_pkInitOptions)

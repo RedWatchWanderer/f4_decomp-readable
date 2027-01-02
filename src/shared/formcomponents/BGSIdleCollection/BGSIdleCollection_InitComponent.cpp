@@ -2,20 +2,9 @@
 #include "BaseFormComponent.h"
 #include <string.h>
 #include "TESFileContainer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 extern __declspec(thread) unsigned int etMemContextS;
-
-// The game's global array new/delete: its heap, no failure check.
-inline void* __cdecl operator new[](size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
-
-inline void __cdecl operator delete[](void* pMemory)
-{
-    MemoryManager::Instance().Deallocate(pMemory, false);
-}
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT

@@ -23,7 +23,7 @@
 #include "types/BSSegmentedTriShape.h"
 #include "types/BSSubIndexTriShape.h"
 #include "types/BSTriShape.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c65420  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:114
 namespace ns_NiPSysMeshUpdateModifier_CopyMembers {
@@ -305,10 +305,6 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 private:
     unsigned int m_uiRefCount;
 };

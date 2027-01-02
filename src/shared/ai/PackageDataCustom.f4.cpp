@@ -9,6 +9,7 @@
 #include "types/TESPackage.h"
 #include "shared/BGSPackageDataList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14071ff90  shared/ai/PackageDataCustom.cpp:355
 namespace ns_TESCustomPackageData_ctor_PackageDataCustom {
@@ -111,9 +112,6 @@ public:
     BGSPackageDataNameMap() throw();
     ~BGSPackageDataNameMap() throw();
     void Copy(BGSPackageDataNameMap& arOtherMap) throw();
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* mem) throw() {
         MemoryManager::Instance().Deallocate(mem, false);
     }

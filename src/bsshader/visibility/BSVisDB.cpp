@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <Windows.h>
@@ -101,7 +102,7 @@ void BSPrecomputedVisibility_BSVisDB_DBTraits_Create(
             void* tome = MemoryManager::Instance().Allocate(uisize, 0x10, true);
 
             if (BSIOStreamTraits_Read(&instream.spStream, tome, uisize) == uisize) {
-                void* mem = MemoryManager::Instance().Allocate(0x10, 0, false);
+                void* mem = operator new(0x10);
                 cellVisData = mem != nullptr ? BSPrecomputedVisibility_CellVisibilityData_ctor(mem) : nullptr;
                 BSTSmartPointer_operator_assign_BSVisDB(arpResult, cellVisData);
                 BSPrecomputedVisibility_CellVisibilityData_SetUmbraTome(*arpResult, tome);
@@ -1281,7 +1282,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            Entry* e = (Entry*)operator new(sizeof(Entry));
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -1364,9 +1365,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2667,7 +2665,7 @@ PooledObject* PooledObject::BSResource_EntryDB_scalar_deleting_dtor_BSPrecompute
 {
     BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_dtor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2681,7 +2679,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSPrecomputedVisibilit
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3334,7 +3332,7 @@ ID* BSResource_EntryBase_ctor_BSResourceEntryDB(ID* header, const Triple& coordi
 ExtendedRecord* BSResource_REntryCache_Create_BSPrecomputedVisibility(const void*, const Triple& arID)
 {
     ExtendedRecord* record = static_cast<ExtendedRecord*>(
-        MemoryManager::Instance().Allocate(sizeof(ExtendedRecord), 0, false));
+        operator new(sizeof(ExtendedRecord)));
     if (record)
     {
         BSResource_EntryBase_ctor_BSResourceEntryDB(&record->header, arID);

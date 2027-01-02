@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "Setting.h"
 #include "BSHandleRefObject.h"
@@ -6436,7 +6436,7 @@ void atexit_Workshop_spInputLayer()
         return;
     if (BSInputEnableLayer_DecRef(object) != 0)
         return;
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete(object);
 }
 
 // @f4 0x142b60a20

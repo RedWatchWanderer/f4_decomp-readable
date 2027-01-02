@@ -1,6 +1,6 @@
 // Functions of bsdevices/BSKeyboardDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -224,7 +224,7 @@ Obj* BSKeyboardDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -1,7 +1,7 @@
 // Functions of bsdevices/pc/BSInputDeviceFactory_PC in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ConstructedObject.h"
 #include "enums/INPUT_DEVICE.h"
 
@@ -231,7 +231,7 @@ BSPCKeyboardDevice* BSPCKeyboardDevice_scalar_deleting_dtor(BSPCKeyboardDevice* 
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -275,7 +275,7 @@ BSInputDevice* BSPCMouseDevice_scalar_deleting_dtor(BSInputDevice* device, uint3
     BSTScatterTableBase_dtor_BSInputDevice(&device->bindings);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(device, false);
+        operator delete(device);
     }
     return device;
 }

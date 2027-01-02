@@ -10,6 +10,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysFieldModifier.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c67a40  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:62
 namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateClone {
@@ -40,7 +41,7 @@ struct NiPSysAirFieldAirFrictionCtlr
 NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldAirFrictionCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAirFieldAirFrictionCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysAirFieldAirFrictionCtlr));
 	NiPSysAirFieldAirFrictionCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -420,7 +421,7 @@ void* NiPSysAirFieldAirFrictionCtlr_scalar_deleting_dtor(void* apArg1, int apArg
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

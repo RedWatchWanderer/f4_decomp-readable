@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -2136,7 +2137,7 @@ void BSTScatterTableBase_KillTable_lambda_7e3a8f9c(BSTScatterTableBase* self, vo
         if (abFreeMemory)
         {
             BSTScatterTableEntry* released = self->pTable;
-            MemoryManager::Instance().Deallocate((OwnedObject*)released, false);
+            ourFree((OwnedObject*)released);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -2888,7 +2889,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_36(void** self, uint32_t flags) {
@@ -2908,7 +2909,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSXAudio2DataSrc(OwnedObject* ob
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2928,7 +2929,7 @@ void* ScalarDeletingDestructor(BSAudioDataSrcBase* object, unsigned int flags)
 {
     object->BSAudioDataSrcBase::~BSAudioDataSrcBase();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2946,7 +2947,7 @@ void* ScalarDeletingDestructor(BSXAudio2DataSrc* object, unsigned int flags)
 {
     BSXAudio2DataSrc_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2958,7 +2959,7 @@ void* BSXAudio2DataSrc_StreamPacket_scalar_deleting_dtor(void* apArg1, unsigned 
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

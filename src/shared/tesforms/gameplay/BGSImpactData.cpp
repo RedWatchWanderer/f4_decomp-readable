@@ -9,7 +9,7 @@
 #include "NiPoint3.h"
 #include "BaseFormComponent.h"
 #include <DirectXMath.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/IFormFactory.h"
 #include "shared/TESModel.h"
@@ -940,7 +940,7 @@ ConcreteFormFactory<BGSImpactData, 103>* ConcreteFormFactory_BGSImpactData_103_s
 {
     object->ConcreteFormFactory<BGSImpactData, 103>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -971,7 +971,7 @@ ConcreteFormFactory<BGSImpactData, 103>* ConcreteObjectFormFactory_BGSImpactData
 {
     object->ConcreteFormFactory<BGSImpactData, 103>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1016,7 +1016,7 @@ public:
 BGSImpactData* BGSImpactData_scalar_deleting_dtor(BGSImpactData* data, uint32_t flags) {
     data->~BGSImpactData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
     return data;
 }
@@ -1030,7 +1030,7 @@ void BGSImpactData_ctor(void* entry);
 // Allocates a 0xC0-byte cache entry and hands it to the initializer.
 void ConcreteFormFactory_BGSImpactData_103_Create()
 {
-    void* entry = MemoryManager::Instance().Allocate(0xc0, 0, false);
+    void* entry = operator new(0xc0);
     if (entry)
         BGSImpactData_ctor(entry);
 }

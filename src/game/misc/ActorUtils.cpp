@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "Actor.h"
@@ -4161,7 +4162,7 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
 // @f4 0x140ca9cc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType(void** self, uint32_t flags) {

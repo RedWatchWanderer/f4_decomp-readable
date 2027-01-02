@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -157,7 +158,7 @@ void BSNiNode::SetNewName(NiNode* apNode, const char* apAppend)
     size_t ilen;
     if (poldName) ilen = static_cast<unsigned int>(strlen(poldName)); else ilen = 0;
     size_t ilen2 = ilen + strlen(apAppend) + 1;
-    char* pnewName = static_cast<char*>(MemoryManager::Instance().Allocate(ilen2, 0, false));
+    char* pnewName = static_cast<char*>(operator new[](ilen2));
     if (poldName) strcpy_s(pnewName, ilen2, poldName);
     strcat_s(pnewName, ilen2, apAppend);
 }

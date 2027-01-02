@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <new>
 #include "types/NiCloningProcess.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c770c0  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:211
 namespace ns_NiPSysRadialFieldModifier_CreateClone {
@@ -29,7 +29,6 @@ public:
     NiPSysRadialFieldModifier() { m_fRadialType = 0.0f; }
     virtual ~NiPSysRadialFieldModifier();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
     float m_fRadialType;
 };
 static_assert(sizeof(NiPSysRadialFieldModifier) == 88, "class layout");
@@ -81,10 +80,6 @@ public:
 NiObject* NiPSysRadialFieldModifier::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysRadialFieldModifier), 0, false);
-    if (memory) {
-        return new (memory) NiPSysRadialFieldModifier;
-    }
-    return 0;
+    return new NiPSysRadialFieldModifier;
 }
 }   // namespace ns_NiPSysRadialFieldModifier_CreateObject

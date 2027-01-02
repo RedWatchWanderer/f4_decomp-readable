@@ -51,6 +51,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4040,7 +4041,7 @@ void BSFixedString_dtor(void* object);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct BGSBehaviorRootData
@@ -4074,7 +4075,7 @@ void* CollectQualifyingIdlesHelperData_scalar_deleting_dtor(void* apArg1, int ap
     BSFixedString_dtor((char*)apArg1 + 8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4105,7 +4106,7 @@ CollectQualifyingSubgraphsHelperData* CollectQualifyingSubgraphsHelperData_scala
     BSTArrayBase_dtor(&apArg1->ActorKeywordA_iSize);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4121,7 +4122,7 @@ void* InteractionCombatDataCollectFunctor_scalar_deleting_dtor(void* object, uin
     IAnimationEventDataForEachFunctor_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4136,7 +4137,7 @@ void* InteractionUtils_InteractionData_scalar_deleting_dtor(void* object, uint32
     InteractionUtils_InteractionData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4191,7 +4192,7 @@ void* InteractionUtils_MarkerData_scalar_deleting_dtor(InteractionUtils::MarkerD
 {
     p->InteractionUtils::MarkerData::~MarkerData();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_InteractionUtils_MarkerData_scalar_deleting_dtor
@@ -4206,7 +4207,7 @@ void* AnimationSystemUtils_UtilsClipData_scalar_deleting_dtor(void* object, uint
     AnimationSystemUtils_UtilsClipData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

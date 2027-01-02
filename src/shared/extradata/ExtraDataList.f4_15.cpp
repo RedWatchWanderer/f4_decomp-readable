@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/TBO_InstanceData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140089dc0  shared/extradata/ExtraDataList.cpp:17469
 
@@ -24,7 +24,7 @@ public:
     {
         T* pData = pString;
         if (pData) {
-            MemoryManager::Instance().Deallocate(pData, false);
+            operator delete[](pData);
         }
     }
 
@@ -42,7 +42,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08

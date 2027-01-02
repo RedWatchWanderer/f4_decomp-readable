@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiTriShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -30,7 +30,6 @@ public:
     NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
         NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture,
         unsigned int uiTriangles, unsigned short* pusTriList);
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     char data[0x90];
 };
 
@@ -80,10 +79,6 @@ struct NiTriShapeData
     NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
                    NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::DataFlags eNBTMethod,
                    unsigned int uiTriangles, unsigned short* pusTriList);
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void*) {}
 
     void* vtable;

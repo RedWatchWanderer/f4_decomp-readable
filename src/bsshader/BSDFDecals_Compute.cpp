@@ -1,7 +1,7 @@
 // Functions of bsshader/BSDFDecals_Compute in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
@@ -16,7 +16,7 @@ void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64
 
 void BSDFDecals_Compute_InitSDM(unsigned __int64 apStream)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x50);
 	unsigned __int64 v0 = r1;
 	if (r1)
 	{

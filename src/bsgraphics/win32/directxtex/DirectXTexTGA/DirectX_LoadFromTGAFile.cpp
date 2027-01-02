@@ -1,15 +1,10 @@
 // src: PC_PDB_2019 0x141d3b710
 // src: DirectXTex (MIT, Microsoft) DirectXTexTGA.cpp, 2012 release: LoadFromTGAFile
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <memory>
 #include <dxgiformat.h>
-
-// the game's array delete goes to its memory manager
-inline void operator delete[](void* apMemory) {
-  MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 namespace DirectX {
 

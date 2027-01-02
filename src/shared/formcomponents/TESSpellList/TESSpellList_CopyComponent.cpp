@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 class SpellItem;
 class TESLevSpell;
 class TESShout;
@@ -16,9 +17,6 @@ struct SpellData {
     TESShout** pShoutsA;
     unsigned uiNumSpells, uiNumLevSpells, uiNumShouts;
     SpellData() : pSpellsA(0), pLevSpellsA(0), pShoutsA(0), uiNumSpells(0), uiNumLevSpells(0), uiNumShouts(0) {}
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 enum SpellAllocation { spellArray };
 inline void* operator new[](size_t size, SpellAllocation) {
@@ -60,7 +58,7 @@ void TESSpellList::CopyComponent(BaseFormComponent* apCopyFC) {
             }
             if (pCopy->pSpellData->uiNumLevSpells != pSpellData->uiNumLevSpells) {
                 void* old = pSpellData->pLevSpellsA;
-                MemoryManager::Instance().Deallocate(old, false);
+                operator delete[](old);
                 pSpellData->pLevSpellsA = 0;
             }
             if (pCopy->pSpellData->uiNumLevSpells) {
@@ -75,7 +73,7 @@ void TESSpellList::CopyComponent(BaseFormComponent* apCopyFC) {
             }
             if (pCopy->pSpellData->uiNumShouts != pSpellData->uiNumShouts) {
                 void* old = pSpellData->pShoutsA;
-                MemoryManager::Instance().Deallocate(old, false);
+                operator delete[](old);
                 pSpellData->pShoutsA = 0;
             }
             if (pCopy->pSpellData->uiNumShouts) {

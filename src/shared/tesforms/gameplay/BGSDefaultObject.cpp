@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -229,7 +229,7 @@ void* BGSDefaultObject_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSDefaultObject_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -246,7 +246,7 @@ void* DeleteDefaultObjectFormFactory(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(111);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -264,7 +264,7 @@ void BGSDefaultObject_ctor(void*, const char*, int, const char*);
 
 void DefaultObjectFormFactory_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(56, 0, false);
+    void* result = operator new(56);
     if (result != 0) {
         BGSDefaultObject_ctor(result, "", 0, "");
     }

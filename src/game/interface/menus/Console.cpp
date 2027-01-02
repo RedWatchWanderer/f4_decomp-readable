@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <type_traits>
 #include "BSTArray_inst.h"
@@ -350,7 +351,7 @@ void Console::InitSDM()
         BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer = ConsoleHotkeyManager_vftable;
         BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
     }
-    void* p = MemoryManager::Instance().Allocate(1, 0, false);
+    void* p = operator new(1);
     Console_pCompiler = p ? ScriptCompiler_ctor(p) : nullptr;
 }
 
@@ -3069,7 +3070,7 @@ void* Rumble_AutoRumblePause_scalar_deleting_dtor(void* apArg1, int apArg2)
     Rumble_AutoRumblePause_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3128,10 +3129,6 @@ public:
 class Pair
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* ConsoleCommand_scalar_deleting_dtor(uint32_t flags);
 
@@ -3157,7 +3154,7 @@ void* ConsoleHotkey_scalar_deleting_dtor(void* apArg1, int apArg2)
     ConsoleHotkey_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3193,7 +3190,7 @@ namespace ns_ConsoleLogPrinter_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Receiver of forwarded text.  src: RTTI
@@ -3232,7 +3229,7 @@ void* ConsoleMacro_scalar_deleting_dtor(void* apArg1, int apArg2)
     ConsoleMacro_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3253,7 +3250,7 @@ void* IStringForwarder::IStringForwarder_scalar_deleting_dtor(unsigned int flags
 {
 	this->IStringForwarder::~IStringForwarder();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -1,6 +1,7 @@
 // Functions of game/interface/UIMessageData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -1377,7 +1378,7 @@ struct DialogueMessagePtr {
 // Creates an empty dialogue message on the default heap.
 DialogueMessagePtr UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(DialogueMessageData), 0, false);
+    void* memory = operator new(sizeof(DialogueMessageData));
     return DialogueMessagePtr(memory ? new (memory) DialogueMessageData() : 0);
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData

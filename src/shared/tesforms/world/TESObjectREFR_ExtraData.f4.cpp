@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -291,8 +292,6 @@ public:
 class BSExtraData
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* pVTable;
 };
@@ -580,8 +579,6 @@ public:
 class BSExtraData
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* pVTable;
 };
@@ -841,16 +838,6 @@ enum EXTRA_DATA_TYPE : uint8_t { kExtraRadioData = 0x64 };
 class BSExtraData {
 public:
     virtual ~BSExtraData();
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
 protected:
     explicit BSExtraData(EXTRA_DATA_TYPE extraType) : pNext(nullptr), usFlags(0), cEtype(extraType) {}
@@ -1500,11 +1487,6 @@ public:
         void IncRefCount() { _InterlockedIncrement(&iRefCount); }
         long DecRefCount() { return _InterlockedDecrement(&iRefCount); }
 
-        static void* operator new(size_t auiSize)
-        {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
-
         static void operator delete(void* apMemory)
         {
             MemoryManager::Instance().Deallocate(apMemory, false);
@@ -1525,11 +1507,6 @@ public:
 
     ExtraAnimSounds() : BSExtraData(TYPE) {}
     virtual ~ExtraAnimSounds();
-
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 
 private:
     char pad18[8];
@@ -2829,9 +2806,6 @@ class AIProcess {
 public:
   char data[0xe8];
   AIProcess() throw();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 
 enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1 };
@@ -2846,7 +2820,7 @@ public:
 
 static inline void DeleteNode(ObjectRefHandleList *apNode) {
   BSSimpleList_RemoveAll(apNode, 0, 0);
-  MemoryManager::Instance().Deallocate(apNode, false);
+  operator delete(apNode);
 }
 
 // src: PC_PDB_2019 0x140482090
@@ -3214,7 +3188,7 @@ public:
 
 static inline void DeleteNode(ObjectRefHandleList *apNode) {
   BSSimpleList_RemoveAll(apNode, 0, 0);
-  MemoryManager::Instance().Deallocate(apNode, false);
+  operator delete(apNode);
 }
 
 // src: PC_PDB_2019 0x140482bb0
@@ -4423,7 +4397,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_24564d09(co
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);

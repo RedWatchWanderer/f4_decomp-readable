@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -614,7 +615,7 @@ JetpackEffect* JetpackEffect_scalar_deleting_dtor(JetpackEffect* apThis, unsigne
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

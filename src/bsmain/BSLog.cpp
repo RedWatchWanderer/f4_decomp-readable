@@ -18,7 +18,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include "shared/PoolState.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSLog.h"
 #include "shared/BSSystemFile.h"
 #include "BSTArray.inl"
@@ -63,7 +63,7 @@ void BSLog::BSLog_dtor() {
     if (pBuffer) BSTSingletonImplicit_LogWriteThread_QInstance()->LogWriteThread_RemoveLog(this);
     BSLog_WriteEntry("Log closed\n", true);
     void* p = pBuffer;
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete[](p);
     pBuffer = 0;
     pWritePos = 0;
     pReadPos = 0;
@@ -800,7 +800,7 @@ void* LogWriteThread_scalar_deleting_dtor(void* apArg1, int apArg2)
     LogWriteThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

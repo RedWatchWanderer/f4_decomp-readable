@@ -15,7 +15,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTPoint2.h"
@@ -1278,7 +1278,7 @@ void PipboyManager::LowerPipboy(int aeReason)
         {
             if (bResult)
             {
-                void* memory = MemoryManager::Instance().Allocate(0 + 0x28, 0, false);
+                void* memory = operator new(0 + 0x28);
                 Object2* pparams;
                 if (memory != 0)
                 {
@@ -3682,7 +3682,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveE
 {
     object->BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3702,7 +3702,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<IsPipboyActiveEvent>* object,
 {
     BSTValueEventSource_IsPipboyActiveEvent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3717,7 +3717,7 @@ void* PipboyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     PipboyManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

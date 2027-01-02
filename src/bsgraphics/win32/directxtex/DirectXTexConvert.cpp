@@ -1,6 +1,6 @@
 // Functions of bsgraphics/win32/directxtex/DirectXTexConvert in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include <windows.h>
 #include <dxgiformat.h>
@@ -1545,7 +1545,7 @@ enum DXGI_FORMAT
 
 struct aligned_deleter
 {
-    void operator()(void* p) throw() { MemoryManager::Instance().Deallocate(p, true); }
+    void operator()(void* p) throw() { ourMemalignFree(p); }
 };
 
 namespace DirectX
@@ -1572,7 +1572,7 @@ void _ConvertScanline(XMVECTOR* pBuffer, size_t count, DXGI_FORMAT outFormat, DX
 HRESULT _Convert(const Image& srcImage, DWORD filter, const Image& destImage) throw()
 {
     const size_t scanlineSize = sizeof(XMVECTOR) * srcImage.width;
-    ScopedAlignedArrayXMVECTOR scanline(reinterpret_cast<XMVECTOR*>(MemoryManager::Instance().Allocate(scanlineSize, 16, true)));
+    ScopedAlignedArrayXMVECTOR scanline(reinterpret_cast<XMVECTOR*>(ourMemalign(16, scanlineSize)));
     if (!scanline)
         return static_cast<HRESULT>(0x8007000eL);
 
@@ -1607,7 +1607,7 @@ void std_unique_ptr_m128_aligned_deleter_dtor(void** blockHolder) {
     if (block == nullptr) {
         return;
     }
-    return MemoryManager::Instance().Deallocate(block, true);
+    return ourMemalignFree(block);
 }
 }   // namespace ns_std_unique_ptr_m128_aligned_deleter_dtor
 
@@ -1616,7 +1616,7 @@ namespace ns_aligned_deleter_operator_call {
 void aligned_deleter_operator_call(void*, void* p)
 {
     if (p != 0) {
-        MemoryManager::Instance().Deallocate(p, true);
+        ourMemalignFree(p);
     }
 }
 }   // namespace ns_aligned_deleter_operator_call
@@ -2487,7 +2487,7 @@ extern "C" void std_unique_ptr_m128_aligned_deleter_Delete(void** self)
 {
     void* ptr = *self;
     if (ptr != nullptr) {
-        MemoryManager::Instance().Deallocate(ptr, true);
+        ourMemalignFree(ptr);
     }
 }
 }   // namespace ns_std_unique_ptr_m128_aligned_deleter_Delete

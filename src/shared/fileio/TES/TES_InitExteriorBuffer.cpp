@@ -1,10 +1,6 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
-
-inline void* operator new[](size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 extern int32_t uGridsToLoad_uValue_str;
 extern int32_t iExteriorBufferSize_uValue_str;
@@ -20,7 +16,7 @@ struct TES {
 void TES::TES_InitExteriorBuffer() {
     void** old = pExteriorBuffer;
     if (old) {
-        MemoryManager::Instance().Deallocate(old, false);
+        operator delete[](old);
     }
     uint32_t needed = (uGridsToLoad_uValue_str + 4) * uGridsToLoad_uValue_str + 2;
     if (static_cast<uint32_t>(iExteriorBufferSize_uValue_str) < needed) {

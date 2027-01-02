@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
@@ -318,7 +319,7 @@ extern "C" void BufferDesc_dtor(BufferDesc* self)
 {
     void* ptr = self->pBase;
     if (ptr != nullptr) {
-        MemoryManager::Instance().Deallocate(ptr, true);
+        ourMemalignFree(ptr);
     }
     BSTSingletonSDMBase_pinstanceS_BufferDesc = nullptr;
 }
@@ -358,7 +359,7 @@ BufferDesc* BufferDesc_scalar_deleting_dtor(BufferDesc* apArg1, int apArg2)
     BSTSingletonSDMBase_pinstanceS_BufferDesc = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

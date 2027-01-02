@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include <stdint.h>
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include <new>
 #include <windows.h>
@@ -1171,7 +1171,7 @@ struct BSTScatterTableBase {  // src: reasoned
     typedef void (*EntryCallback)(uint64_t* key, CachedShape* value);
 
     void FreeBuffer(void* ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        ourFree(ptr);
     }
 
     void BSTScatterTableBase_KillTable_CachedShape(EntryCallback callback, bool deallocate);  // src: reasoned
@@ -1224,7 +1224,7 @@ struct EntryTable
 
 inline void FreeEntries(void* entries)
 {
-    MemoryManager::Instance().Deallocate(entries, false);
+    ourFree(entries);
 }
 
 void BSTScatterTableBase_KillTable_ShapeRef(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, uint64_t*), bool abFreeMemory)
@@ -1281,7 +1281,7 @@ void BSTScatterTableBase_KillTable_hknpBodyId_uint(layout::BSTScatterTableBase_h
         }
         if (abFreeMemory) {
             unsigned char* storage = entries;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -1595,7 +1595,7 @@ namespace ns_std_Allocate_std_List_node_std_pair_double_double_void {
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // A 32-byte container element.
@@ -1634,7 +1634,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_std_Tree_node_std_pair_char_double_void(size_t _Count)
@@ -1668,7 +1668,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_std_Tree_node_std_pair_char_std_pair_long_double_void(size_t _Count)
@@ -1826,7 +1826,7 @@ public:
 
 RBTreeIterator std__Tree::std_Tree_Insert_at_long(bool _Addleft, std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Wherenode, const void* _Val, std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Node) {
     if (MaxSize() - 1 <= _Mysize) {
-        MemoryManager::Instance().Deallocate(_Node, false);
+        operator delete(_Node);
         imp_Xlength_error_std_YAXPEBD_Z("map/set<T> too long");
     }
 
@@ -1957,7 +1957,7 @@ struct std__Tree
 
 	void FreeNode(std__Tree_node_std_pair_char_double_void_ptr* a_node)
 	{
-		MemoryManager::Instance().Deallocate(a_node, false);
+		operator delete(a_node);
 	}
 
 	TreeInsertResult std_Tree_Insert_nohint_Tmap_traits_double(bool a_leftish, TreeValue& a_value, std__Tree_node_std_pair_char_double_void_ptr* a_node);
@@ -2065,7 +2065,7 @@ struct std__Tree
 
 	void FreeNode(std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* a_node)
 	{
-		MemoryManager::Instance().Deallocate(a_node, false);
+		operator delete(a_node);
 	}
 
 	TreeInsertResult std_Tree_Insert_nohint_long(bool a_leftish, TreeValue& a_value, std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* a_node);
@@ -2497,7 +2497,7 @@ NVFlex_Timer_NVFlex_timer_CPU* NVFlex_Timer_NVFlex_timer_CPU_ctor(NVFlex_Timer_N
         double value = scope->enterTime;
         Node* oldNext = head->next;
 
-        Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+        Node* node = static_cast<Node*>(operator new(0x20));
         if (node == 0)
             std::_Xbad_alloc();
 
@@ -2816,7 +2816,7 @@ void BSTScatterTableBase_dtor_CachedShape(BSTScatterTableBase* self)
             entries += 32;
         }
         void* buf = self->pTable;
-        MemoryManager::Instance().Deallocate(buf, false);
+        ourFree(buf);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -2862,7 +2862,7 @@ void BSTScatterTableBase_dtor_ShapeRef(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -2881,7 +2881,7 @@ void BSTScatterTableKernel_NoOpFunctor_hknpBodyId_uint(void* key, void* val);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void BSTScatterTableBase_dtor_hknpBodyId_uint(layout::BSTScatterTableBase_hknpBodyId_unsigned_int* self) {
@@ -3228,7 +3228,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CachedShape(BSTScatterTableEntry
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apObject, false);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -3247,7 +3247,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_ShapeRef(BSTScat
     object->pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3270,7 +3270,7 @@ BSTScatterTableEntry_hknpBodyId_unsigned_int* BSTScatterTableEntry_hknpBodyId_un
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3296,7 +3296,7 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CollisionObjectInfo:
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CachedShape {
 void* BSTScatterTableHeapAllocator_Allocate_FlexTriangleMesh(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<uint64_t>(auiCount) * 32, 0, false);
+    return ourMalloc(static_cast<uint64_t>(auiCount) * 32);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CachedShape
 
@@ -3305,7 +3305,7 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_ShapeRef {
 // src: memory manager allocation with a 24-byte element stride.
 void* Allocate24ByteEntries(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<size_t>(auiCount) * 24, 0, false);
+    return ourMalloc(static_cast<size_t>(auiCount) * 24);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ShapeRef
 
@@ -3313,7 +3313,7 @@ void* Allocate24ByteEntries(void*, uint32_t auiCount)
 namespace ns_BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTScatterTableDefaultKVStorage {
 void* BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTScatterTableDefaultKVStorage(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<uint64_t>(auiCount) * 16, 0, false);
+    return ourMalloc(static_cast<uint64_t>(auiCount) * 16);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTScatterTableDefaultKVStorage
 
@@ -3437,7 +3437,7 @@ void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Clear(BSTArray_NiPoint4_NVFle
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CachedShape {
 void BSTScatterTableHeapAllocator_Deallocate_CachedShape(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CachedShape
 
@@ -3445,7 +3445,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CachedShape(void*, void* apBlock)
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ShapeRef {
 void BSTScatterTableHeapAllocator_Deallocate_ShapeRef(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ShapeRef
 
@@ -3453,7 +3453,7 @@ void BSTScatterTableHeapAllocator_Deallocate_ShapeRef(void*, void* apBlock)
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_uint {
 void BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_uint(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_uint
 
@@ -3974,7 +3974,7 @@ void BSTScatterTableBase_Rehash_CachedShape(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -3994,7 +3994,7 @@ void BSTScatterTableBase_Rehash_CachedShape(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache_2(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CachedShape
@@ -4024,7 +4024,7 @@ void BSTScatterTableBase_Rehash_ShapeRef(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -4044,7 +4044,7 @@ void BSTScatterTableBase_Rehash_ShapeRef(unsigned char* table)
                 BSTScatterTableKernel_SetAt_CollisionGeometryCache_2(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ShapeRef
@@ -4074,7 +4074,7 @@ void BSTScatterTableBase_Rehash_hknpBodyId_uint(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -4094,7 +4094,7 @@ void BSTScatterTableBase_Rehash_hknpBodyId_uint(unsigned char* table)
                 BSTScatterTableKernel_SetAt_hknpBodyId_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_hknpBodyId_uint
@@ -4756,7 +4756,7 @@ struct std__Tree_buy_std_pair_char_double
 // Allocate a node for a std::map<char const*, double> tree and link it to the head.  // src: PDB 1.10.155
 LinkNode* std_Tree_buy_Buynode0_char_double(std__Tree_buy_std_pair_char_double* self)
 {
-    LinkNode** node = (LinkNode**)MemoryManager::Instance().Allocate(0x30, 0, false);
+    LinkNode** node = (LinkNode**)operator new(0x30);
     if (node == nullptr)
     {
         std::_Xbad_alloc();
@@ -4789,7 +4789,7 @@ struct Entry
 Entry* std_Tree_buy_Buynode0_long(const Entry& initialValue)
 {
     const size_t capacity = 7;
-    Entry* entries = static_cast<Entry*>(MemoryManager::Instance().Allocate(capacity * sizeof(Entry), 0, false));
+    Entry* entries = static_cast<Entry*>(operator new(capacity * sizeof(Entry)));
     if (!entries)
         std::_Xbad_alloc();
 
@@ -4804,7 +4804,7 @@ Entry* std_Tree_buy_Buynode0_long(const Entry& initialValue)
 namespace ns_std_Tree_Destroy_if_not_nil_char_double {
 void std_Tree_Destroy_if_not_nil_char_double(void*, void* _Newnode)
 {
-    MemoryManager::Instance().Deallocate(_Newnode, false);
+    operator delete(_Newnode);
 }
 }   // namespace ns_std_Tree_Destroy_if_not_nil_char_double
 
@@ -4812,7 +4812,7 @@ void std_Tree_Destroy_if_not_nil_char_double(void*, void* _Newnode)
 namespace ns_std_Tree_Destroy_if_not_nil_long {
 void std_Tree_Destroy_if_not_nil_long(void*, void* _Newnode)
 {
-    MemoryManager::Instance().Deallocate(_Newnode, false);
+    operator delete(_Newnode);
 }
 }   // namespace ns_std_Tree_Destroy_if_not_nil_long
 
@@ -4820,7 +4820,7 @@ void std_Tree_Destroy_if_not_nil_long(void*, void* _Newnode)
 namespace ns_std_Tree_buy_Freenode0_char_double {
 void std_Tree_buy_Freenode0_char_double(void*, void* _Pnode)
 {
-    MemoryManager::Instance().Deallocate(_Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_Tree_buy_Freenode0_char_double
 
@@ -4828,7 +4828,7 @@ void std_Tree_buy_Freenode0_char_double(void*, void* _Pnode)
 namespace ns_std_Tree_buy_Freenode0_long {
 void std_Tree_buy_Freenode0_long(void*, void* _Pnode)
 {
-    MemoryManager::Instance().Deallocate(_Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_Tree_buy_Freenode0_long
 
@@ -4836,7 +4836,7 @@ void std_Tree_buy_Freenode0_long(void*, void* _Pnode)
 namespace ns_std_List_buy_Freenode {
 void std_List_buy_Freenode(void*, void* _Pnode)
 {
-    MemoryManager::Instance().Deallocate(_Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_List_buy_Freenode
 
@@ -5427,7 +5427,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -5460,7 +5460,7 @@ void* std_Wrap_alloc_allocate_char_double(void* owner, size_t _Count) {
     void* block = nullptr;
     if (_Count != 0) {
         if (_Count <= SIZE_MAX / 48) {
-            block = MemoryManager::Instance().Allocate(_Count * 48, 0, false);
+            block = operator new(_Count * 48);
         }
         if (block == nullptr) {
             std::_Xbad_alloc();
@@ -5478,7 +5478,7 @@ const size_t recordSize = 56;
 
 inline void* AllocateRecords(size_t count)
 {
-    return MemoryManager::Instance().Allocate(count * recordSize, 0, false);
+    return operator new(count * recordSize);
 }
 
 void* std_Wrap_alloc_allocate_long(RecordAllocator* allocator, size_t _Count)
@@ -5509,7 +5509,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -5541,7 +5541,7 @@ void* std_allocator_std_Tree_node_std_pair_char_double_void_allocate(void* unuse
     void* result = 0;
     if (_Count) {
         if (_Count <= 0x555555555555555) {
-            result = MemoryManager::Instance().Allocate(_Count * 48, 0, false);
+            result = operator new(_Count * 48);
         }
         if (!result) {
             std::_Xbad_alloc();
@@ -5570,7 +5570,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -5633,7 +5633,7 @@ void hkArray_clearAndDeallocate_short(hkArray_hkHandle_short_32767_hknpShapeInst
 namespace ns_std_Wrap_alloc_deallocate_List_node {
 void std_Wrap_alloc_deallocate_List_node(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_List_node
 
@@ -5641,7 +5641,7 @@ void std_Wrap_alloc_deallocate_List_node(void*, void* _Ptr, unsigned __int64 _Co
 namespace ns_std_Wrap_alloc_deallocate_Tree_node_char {
 void std_Wrap_alloc_deallocate_Tree_node_char(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_Tree_node_char
 
@@ -5649,7 +5649,7 @@ void std_Wrap_alloc_deallocate_Tree_node_char(void*, void* _Ptr, unsigned __int6
 namespace ns_std_Wrap_alloc_deallocate_long {
 void std_Wrap_alloc_deallocate_long(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_long
 
@@ -5657,7 +5657,7 @@ void std_Wrap_alloc_deallocate_long(void*, void* _Ptr, unsigned __int64 _Count)
 namespace ns_std_allocator_std_List_node_std_pair_double_double_void_deallocate {
 void std_allocator_std_List_node_std_pair_double_double_void_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_std_List_node_std_pair_double_double_void_deallocate
 
@@ -5665,7 +5665,7 @@ void std_allocator_std_List_node_std_pair_double_double_void_deallocate(void*, v
 namespace ns_std_allocator_std_Tree_node_std_pair_char_double_void_deallocate {
 void std_allocator_std_Tree_node_std_pair_char_double_void_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_std_Tree_node_std_pair_char_double_void_deallocate
 
@@ -5673,7 +5673,7 @@ void std_allocator_std_Tree_node_std_pair_char_double_void_deallocate(void*, voi
 namespace ns_std_allocator_deallocate_long {
 void std_allocator_deallocate_long(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_long
 
@@ -5719,7 +5719,7 @@ std__List_const_iterator std_list_std_pair_double_double::std_list_erase(std__Li
     {
         _Pnode->_Prev->_Next = _Pnode->_Next;
         _Pnode->_Next->_Prev = _Pnode->_Prev;
-        MemoryManager::Instance().Deallocate(_Pnode, false);
+        operator delete(_Pnode);
         --_Mysize;
     }
     return _Where;
@@ -5794,7 +5794,7 @@ extern "C" void std_list_pop_back(std_list_std_pair_double_double* self)
     if (node != sentinel) {
         node->_Prev->_Next = node->_Next;
         node->_Next->_Prev = node->_Prev;
-        MemoryManager::Instance().Deallocate(node, false);
+        operator delete(node);
         --self->_Mysize;
     }
 }

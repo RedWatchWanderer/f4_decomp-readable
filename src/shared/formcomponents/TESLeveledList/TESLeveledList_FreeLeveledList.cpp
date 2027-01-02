@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "types/ContainerItemExtra.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x14015ba50
 // Shared/FormComponents/TESLeveledList.cpp
@@ -69,16 +69,6 @@ public:
 private:
     uint32_t m_uiPrevious;
 };
-
-inline void operator delete(void* pData)
-{
-    MemoryManager::Instance().Deallocate(pData, false);
-}
-
-inline void operator delete[](void* pData)
-{
-    MemoryManager::Instance().Deallocate(pData, false);
-}
 
 void TESLeveledList::FreeLeveledList()
 {

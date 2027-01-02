@@ -30,6 +30,7 @@
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "shared/ChainTarget.h"
 #include "shared/CombatPathController.h"
@@ -2567,12 +2568,12 @@ void CombatController::AddDebugCombatArea(TESObjectREFR *apRef, const BGSWorldLo
     DebugSphere sphere = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType, 0, arWorldLocation.Point, afRadius};
     CombatArea *area = 0;
     if (apRef) {
-        void *storage = MemoryManager::Instance().Allocate(232, 0, false);
+        void *storage = operator new(232);
         if (storage) {
             area = CombatAreaReference_ctor(storage, this, apRef, sphere);
         }
     } else {
-        void *storage = MemoryManager::Instance().Allocate(216, 0, false);
+        void *storage = operator new(216);
         if (storage) {
             area = CombatAreaShape_ctor(storage, this, arWorldLocation.pSpace, sphere);
         }
@@ -6754,7 +6755,7 @@ void BSTScatterTableBase_KillTable_CombatController(BSTScatterTableBase* contain
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -6801,7 +6802,7 @@ void BSTScatterTableBase_KillTable_CombatController_2(BSTScatterTableBase* conta
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -8081,7 +8082,7 @@ void BSFixedString_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -8160,7 +8161,7 @@ void BSTScatterTableBase_dtor_CombatController_2(BSTScatterTableBase* thisTable)
             }
         }
         BSTScatterTableEntry* pAllocated = thisTable->pTable;
-        MemoryManager::Instance().Deallocate(pAllocated, false);
+        ourFree(pAllocated);
         thisTable->uiSize = 0;
         thisTable->uiFree = 0;
         thisTable->pTable = nullptr;
@@ -8369,7 +8370,7 @@ int BSContainer_HashMapDeleter_operator_call_BSTSmallArray(void* unused, void* u
 
         BSTArrayBase_dtor(&apItem->iSize);
 
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
 
     return BSContainer::Continue;
@@ -8387,7 +8388,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8404,7 +8405,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController(void* apArg1, i
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8420,7 +8421,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController_2(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8452,7 +8453,7 @@ NiPointer* NiPointer_CombatArea_scalar_deleting_dtor(NiPointer* holder, uint32_t
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -8484,7 +8485,7 @@ NiPointer* NiPointer_CombatObject_scalar_deleting_dtor(NiPointer* holder, uint32
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -8499,7 +8500,7 @@ void* BSPathingStart_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8520,7 +8521,7 @@ CombatArea* CombatArea::CombatArea_scalar_deleting_dtor(uint32_t deletionFlags)
     CombatArea_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8534,7 +8535,7 @@ void* CombatAreaShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatArea_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8548,7 +8549,7 @@ void* CombatBehaviorController_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBehaviorController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8570,7 +8571,7 @@ CombatBlackboard* CombatBlackboard::CombatBlackboard_scalar_deleting_dtor(uint32
     CombatBlackboard_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8585,7 +8586,7 @@ void* CombatInventory_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatInventory_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8602,7 +8603,7 @@ CombatState *CombatState_scalar_deleting_dtor(CombatState *thisPtr, int isDeallo
     CombatState_dtor(thisPtr);
     if (isDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }

@@ -14,6 +14,7 @@
 #include <emmintrin.h>
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <comdef.h>
 #include "NiTransform.h"
 #include "NiPoint3.h"
@@ -782,7 +783,6 @@ public:
     };
 
     ~BSTObjectArena();
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Removes the first page and frees it.  src: reasoned
     void RemoveHeadPage()
@@ -11220,7 +11220,7 @@ PixelShader* Renderer::CreatePixelShaderFromBuffer(const void* apBuffer, size_t 
     PixelShader* pshader = 0;
     if (apBuffer && auiBufferSize) {
         pshader = static_cast<PixelShader*>(
-            MemoryManager::Instance().Allocate(sizeof(PixelShader), 0, false));
+            operator new(sizeof(PixelShader)));
         pshader->uiID = auiID;
         if (apConstantTable)
             memcpy_s(pshader->ConstantTable, sizeof(pshader->ConstantTable), apConstantTable, sizeof(pshader->ConstantTable));
@@ -14319,10 +14319,6 @@ namespace BSGraphics {
     class Context {
     public:
         Context() throw();
-
-        static void* operator new(size_t aSize) {
-            return MemoryManager::Instance().Allocate(aSize, 0, false);
-        }
 
         ID3D11DeviceContext* pDeferredContext;
         uint8_t pad08[12272 - 8];
@@ -19649,7 +19645,7 @@ extern "C" PixelShader* BSGraphics_CreatePixelShader()
 {
     if (uiCurrent < 0x800)
         return &Cache_BSGraphicsRenderer[uiCurrent++];
-    void* p = MemoryManager::Instance().Allocate(0x78, 0, false);
+    void* p = operator new(0x78);
     uiCurrent++;
     return (PixelShader*)p;
 }
@@ -20585,7 +20581,7 @@ void BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSContainer(BSTScatt
         if (abFreeMemory)
         {
             slot = table->pTable;
-            MemoryManager::Instance().Deallocate((OwnedObject*)slot, false);
+            ourFree((OwnedObject*)slot);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -21424,7 +21420,7 @@ void* BSTObjectArena_scalar_deleting_dtor_BSGraphics(void* apArg1, int apArg2)
     BSTObjectArena_dtor_BSGraphics(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -21438,7 +21434,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ID3D11InputLayout(OwnedObject* o
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -21453,7 +21449,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_32_BSGraph
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -21468,7 +21464,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_40_BSGraph
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -21483,7 +21479,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_48_BSGraph
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -21498,7 +21494,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_56_BSGraph
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -21536,7 +21532,7 @@ _com_error* _com_error::com_error_scalar_deleting_dtor(uint32_t deletionFlags)
 
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -22518,7 +22514,7 @@ void* TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpi
 namespace ns_BSGraphics_ResourceCacheAllocator_Allocate {
 void* BSGraphics_ResourceCacheAllocator_Allocate(size_t aiSize)
 {
-    return MemoryManager::Instance().Allocate(aiSize, 0, false);
+    return ourMalloc(aiSize);
 }
 }   // namespace ns_BSGraphics_ResourceCacheAllocator_Allocate
 
@@ -23242,7 +23238,7 @@ void TLockingUserPool<56, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpin
 namespace ns_BSGraphics_ResourceCacheAllocator_Deallocate {
 void BSGraphics_ResourceCacheAllocator_Deallocate(void* apPtr)
 {
-    MemoryManager::Instance().Deallocate(apPtr, false);
+    ourFree(apPtr);
 }
 }   // namespace ns_BSGraphics_ResourceCacheAllocator_Deallocate
 
@@ -23271,7 +23267,7 @@ extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSG
             pallocPage = arPool->pPageList;
         }
     } else {
-        void* pbase = MemoryManager::Instance().Allocate(0x2000, false, false);
+        void* pbase = ourMalloc(0x2000);
         pallocPage = static_cast<uint8_t*>(pbase) + 0x1fe0;
         BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, pallocPage);
     }

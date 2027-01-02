@@ -9,7 +9,7 @@
 #include "enums/BSCRC32.h"
 #include "NiRefObject.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142884610  bsshader/shaders/BSEffectShaderMaterial.cpp:60
 namespace ns_BSEffectShaderMaterial_ctor {
@@ -281,7 +281,7 @@ void BSEffectShaderMaterial_ctor(void*);
 
 void BSEffectShaderMaterial_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(184, 0, false);
+    void* result = operator new(184);
     if (result != 0) {
         BSEffectShaderMaterial_ctor(result);
     }
@@ -638,7 +638,7 @@ void* BSEffectShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSEffectShaderMaterial_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -657,8 +657,6 @@ public:
     struct ItemBarterData
     {
         ItemBarterData() : CapsOwedByPlayer(0) {}
-        // src: PDB 1.10.155 (the static deleting destructor over the memory manager)
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
         BSTHashMap<unsigned int, int, BSTDefaultScatterTable> StackQuantityMap;
         unsigned int CapsOwedByPlayer;
     };

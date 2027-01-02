@@ -1,7 +1,7 @@
 // Functions of shared/regions/TESRegionObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <math.h>
 #include <new>
@@ -98,8 +98,7 @@ TESRegionObject::TESRegionObject(TESRegionObject* apParent, TESForm* apForm, sho
         Data.sGenerateNearRadius = static_cast<uint16_t>(diagonal * 0.5f);
     }
 
-    void* memory = MemoryManager::Instance().Allocate(sizeof(TESRegionObjectList), 0, false);
-    pChildren = memory ? new (memory) TESRegionObjectList(true) : nullptr;
+    pChildren = new TESRegionObjectList(true);
     pParent = apParent;
     BSSimpleList<TESRegionObject*>* node = pChildren;
 

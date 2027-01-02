@@ -36,7 +36,7 @@
 #include "layout/BSPSysHavokUpdateModifier.h"
 #include "layout/NiPointer_NiPSysRotationModifier.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c605d0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:151
 uint64_t NiPSysMeshUpdateModifier_CopyMembers();
@@ -1153,7 +1153,7 @@ void* BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_scalar_deleting_dtor(
     NiPSysModifier_dtor(this);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

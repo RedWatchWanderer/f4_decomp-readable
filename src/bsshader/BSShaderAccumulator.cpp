@@ -5,7 +5,7 @@
 #include "NiPoint2.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "NiRefObject.h"
 #include <type_traits>
@@ -3281,7 +3281,7 @@ void* BSShaderAccumulator_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShaderAccumulator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

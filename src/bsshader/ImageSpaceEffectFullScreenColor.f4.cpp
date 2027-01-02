@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428a0e80  bsshader/ImageSpaceEffectFullScreenColor.cpp:40
 
@@ -15,7 +15,6 @@ namespace BSGraphics {
 class ImageSpaceShaderParam {
 public:
     ImageSpaceShaderParam();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void ResizeConstantGroup(int aiGroup, int aiCount);
     void SetPixelConstant(int aiIndex, float afX, float afY, float afZ, float afW);

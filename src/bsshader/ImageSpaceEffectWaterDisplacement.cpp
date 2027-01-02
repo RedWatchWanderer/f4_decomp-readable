@@ -11,7 +11,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.inl"
 
 // @f4 0x14288ee50  bsshader/ImageSpaceEffectWaterDisplacement.cpp:85
@@ -139,7 +139,7 @@ void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(Ren
 void ImageSpaceEffect_SetEffect(ImageSpaceEffectWaterDisplacement*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
-    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -238,7 +238,7 @@ void* ImageSpaceEffectWaterDisplacement_scalar_deleting_dtor(void* apArg1, int a
     ImageSpaceEffectWaterDisplacement_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

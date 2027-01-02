@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cf8d50  bsmain/BSBoneLODExtraData.cpp:85
 namespace ns_BSBoneLODExtraData_LoadBinary {
@@ -144,7 +144,7 @@ struct Node : NodeBase {
 
 Node* BSBoneLODExtraData_CreateObject()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Node), 0, false);
+    void* storage = operator new(sizeof(Node));
     Node* node = storage ? new(storage) Node : 0;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;

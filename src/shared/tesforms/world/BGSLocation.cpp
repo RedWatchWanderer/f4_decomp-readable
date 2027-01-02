@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSReadWriteLock.h"
 #include <atomic>
 #include <new>
@@ -2747,7 +2748,7 @@ public:
         }
         BSTArrayBase_dtor(this);
         BSTArrayHeapAllocator_dtor(this);
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 };
 
@@ -3740,7 +3741,7 @@ int BGSLocation_lambda_b6e3d904_operator_call(void* capture, SpecialRefData* arD
     consoleLog->PrintLine("%s%s:  (%08X) %s", form->GetFormEditorID(), bossMarker, arData->RefData_iRefID, statusText);
 
     if (pString != 0)
-        MemoryManager::Instance().Deallocate(pString, false);
+        operator delete[](pString);
 
     return BSContainer::Continue;
 }
@@ -6800,7 +6801,7 @@ void BSTScatterTableBase_KillTable_EnableParentData(unsigned char* table, void (
         }
         if (abFreeMemory) {
             unsigned char* storage = entries;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -6865,7 +6866,7 @@ void BSTScatterTableBase_KillTable_BSTArray_BSTTuple_BSContainer(BSTScatterTable
                         }
                         BSTArrayBase_dtor(&holder->base);
                         BSTArrayHeapAllocator_dtor(&holder->allocator);
-                        MemoryManager::Instance().Deallocate(holder, false);
+                        operator delete(holder);
                     }
                     entry->pNext = 0;
                 }
@@ -6874,7 +6875,7 @@ void BSTScatterTableBase_KillTable_BSTArray_BSTTuple_BSContainer(BSTScatterTable
         }
         if (abFreeMemory) {
             void* memory = table->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -7720,7 +7721,7 @@ void BSTScatterTableBase_dtor_EnableParentData(uint8_t* self)
             entries += 24;
         }
         void* buf = *reinterpret_cast<void**>(self + 0x20);
-        MemoryManager::Instance().Deallocate(buf, false);
+        ourFree(buf);
         *reinterpret_cast<uint64_t*>(self + 4) = 0;
         *reinterpret_cast<void**>(self + 0x20) = nullptr;
         *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
@@ -7869,7 +7870,7 @@ int32_t BSContainer_HashMapDeleter_operator_call_BSTTuple(void* context, void* u
         }
         BSTArrayBase_dtor(&apItem->iSize);
         BSTArrayHeapAllocator_dtor(apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -7897,7 +7898,7 @@ void* BSTArray_scalar_deleting_dtor_BSTTuple(BSTArray_BSTTuple_unsigned_int_unsi
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7920,7 +7921,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7934,7 +7935,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_EnableParentData(OwnedObject* ob
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7943,7 +7944,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_EnableParentData(OwnedObject* ob
 // @f4 0x140388d00
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_SpecialRefMetaData(void** self, uint32_t flags) {
@@ -7971,7 +7972,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7995,7 +7996,7 @@ BGSLocationFormFactory* BGSLocationFormFactory_DeletingDestructor(BGSLocationFor
     IFormFactory_UnregisterFormFactory(0x6b);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -8025,7 +8026,7 @@ ConcreteFormFactory<BGSLocation, 107>* ConcreteObjectFormFactory_BGSLocation_107
 {
     object->ConcreteFormFactory<BGSLocation, 107>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8042,7 +8043,7 @@ void* BGSLocation_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8078,7 +8079,7 @@ void* OverrideData_scalar_deleting_dtor(OverrideData* apArg1, int apArg2)
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8094,7 +8095,7 @@ void* QueuedPromoteLocationReferencesTask_scalar_deleting_dtor(void* object, uin
     QueuedPromoteReferencesTask_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8385,7 +8386,7 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_EnableParentData {
 // src: memory manager allocation with a 24-byte element stride.
 void* Allocate24ByteEntries(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<size_t>(auiCount) * 24, 0, false);
+    return ourMalloc(static_cast<size_t>(auiCount) * 24);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_EnableParentData
 
@@ -8580,7 +8581,7 @@ BGSLocation* ConcreteFormFactory_BGSLocation_107_Create()
 {
     const size_t locationSize = 0x140;
 
-    void* storage = MemoryManager::Instance().Allocate(locationSize, 0, false);
+    void* storage = operator new(locationSize);
     return storage ? BGSLocation_ctor(storage) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_BGSLocation_107_Create
@@ -8592,7 +8593,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BS
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_EnableParentData {
 void BSTScatterTableHeapAllocator_Deallocate_EnableParentData(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_EnableParentData
 
@@ -9710,7 +9711,7 @@ void BSTScatterTableBase_Rehash_EnableParentData(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -9730,7 +9731,7 @@ void BSTScatterTableBase_Rehash_EnableParentData(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_EnableParentData

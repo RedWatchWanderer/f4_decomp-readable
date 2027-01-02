@@ -9,7 +9,7 @@
 #include "types/ImageSpaceEffectParam.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142895e70  bsshader/ImageSpaceEffectPipboyScreen.cpp:37
 namespace ns_ImageSpaceEffectPipboyScreen_ctor {
@@ -117,7 +117,7 @@ void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
     {
         void* pscanlines = apArg1->pTextures_m_pBase->m10;
         ImageSpaceTexture_dtor(apArg1->pTextures_m_pBase->m10);
-        MemoryManager::Instance().Deallocate(pscanlines, false);
+        operator delete(pscanlines);
         value7 = pscanlines;
     }
     void* value12 = apArg1->pTextures_m_pBase->m18;
@@ -125,7 +125,7 @@ void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
     {
         void* pvscan = apArg1->pTextures_m_pBase->m18;
         ImageSpaceTexture_dtor(apArg1->pTextures_m_pBase->m18);
-        MemoryManager::Instance().Deallocate(pvscan, false);
+        operator delete(pvscan);
         value12 = pvscan;
     }
     if (apArg1->spVScanTexture != 0)
@@ -280,7 +280,7 @@ ImageSpaceEffectPipboyScreen* ImageSpaceEffectPipboyScreen_scalar_deleting_dtor(
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(effect, false);
+        operator delete(effect);
     }
     return effect;
 }
@@ -295,7 +295,7 @@ void* ImageSpaceTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceTexture_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

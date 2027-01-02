@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSCRC32.h"
 
 // @f4 0x142536860  bspathfinding/MovementMessageBlocked.cpp:29
@@ -231,7 +231,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -254,7 +254,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -276,7 +276,7 @@ void *CreatorStub::Destroy(unsigned char flag)
     *(void **)this = &IBSTCreator_MovementMessage_vftable;
 
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -300,7 +300,7 @@ void* IBSTCreator<MovementMessage>::BSTDerivedCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -324,7 +324,7 @@ void* MovementMessageBlocked::MovementMessageBlocked_scalar_deleting_dtor(unsign
 {
 	this->MovementMessageBlocked::~MovementMessageBlocked();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -336,7 +336,7 @@ extern uint8_t MovementMessageBlocked_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Create(void) {

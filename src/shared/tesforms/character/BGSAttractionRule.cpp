@@ -1,6 +1,6 @@
 // Functions of shared/tesforms/character/BGSAttractionRule in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -381,7 +381,7 @@ ConcreteFormFactory<BGSAttractionRule, 151>* ConcreteFormFactory_BGSAttractionRu
 {
     object->ConcreteFormFactory<BGSAttractionRule, 151>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -412,7 +412,7 @@ ConcreteFormFactory<BGSAttractionRule, 151>* ConcreteObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<BGSAttractionRule, 151>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -453,7 +453,7 @@ BGSAttractionRule* BGSAttractionRule::BGSAttractionRule_scalar_deleting_dtor(uin
     TESForm_dtor(this);
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -489,7 +489,7 @@ void TESForm_SetInitialized(Result1*, unsigned char);
 
 Result1* ConcreteFormFactory_BGSAttractionRule_151_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x38));
 	if (r1)
 	{
 	TESForm_ctor(r1);

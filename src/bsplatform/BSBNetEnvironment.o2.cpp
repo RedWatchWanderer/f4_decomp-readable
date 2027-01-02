@@ -9,6 +9,7 @@
 #include <chrono>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1425b2070  bsplatform/BSBNetEnvironment.cpp:337
 namespace ns_BSPlatform_BSBNetEnvironment_SetToTesting {
@@ -210,7 +211,7 @@ protected:
     }
     void Deallocate(T*& buffer) {
         T* allocation = buffer;
-        MemoryManager::Instance().Deallocate(allocation, false);
+        operator delete[](allocation);
         buffer = 0;
     }
 };

@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include <Windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ConstructedObject.h"
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
@@ -412,7 +412,7 @@ void* ScalarDeletingDestructor(IMemoryHeap* object, unsigned int flags)
 {
     IMemoryHeap_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -442,7 +442,7 @@ void* UnitTestZeroOverheadHeap_scalar_deleting_dtor(UnitTestZeroOverheadHeap* ap
     IMemoryHeap_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -477,7 +477,7 @@ ZeroOverheadHeap* ZeroOverheadHeap::ZeroOverheadHeap_scalar_deleting_dtor(unsign
     }
     IMemoryHeap_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

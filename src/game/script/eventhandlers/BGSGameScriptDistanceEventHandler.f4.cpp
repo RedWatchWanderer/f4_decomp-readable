@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -1039,8 +1040,6 @@ public:
         : uiRefCount(0), spObject(apObject), hObj1(ahObj1), hObj2(ahObj2), fDistanceSq(afDistance * afDistance), eEventType(aeType)
     {
     }
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
@@ -1203,9 +1202,6 @@ public:
   DistanceEventData()
       : count(0), pObject(0), hObj1(0), hObj2(0), fDistanceSq(0),
         eEventType(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void Release() {
     if (!_InterlockedDecrement(&count))
       GameScript_Internal_DistanceEventData_scalar_deleting_dtor(this, 1);

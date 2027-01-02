@@ -2,7 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 
@@ -47,10 +47,7 @@ public:
 // src: PC_PDB_2019 0x14101d270
 template <> CombatObjectBase* BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>::Create() const
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(CombatMantlePathController), 0, false);
-    CombatObjectBase* created = 0;
-    if (memory)
-        created = new (memory) CombatMantlePathController;
+    CombatObjectBase* created = new CombatMantlePathController;
     return created;
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

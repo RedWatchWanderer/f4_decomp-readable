@@ -46,7 +46,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406c81b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1288,7 +1288,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureDialogue_ScalarDeleting
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1305,7 +1305,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureDialogue(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1323,7 +1323,7 @@ void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataTopic(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1339,7 +1339,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureDialogueParamTypes(void* 
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1362,7 +1362,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureDialogue_ScalarDeletingDe
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1384,7 +1384,7 @@ BGSProcedureDialogue* BGSProcedureDialogue_scalar_deleting_dtor(BGSProcedureDial
     BGSProcedureBase_dtor(procedure);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(procedure, false);
+        operator delete(procedure);
     }
     return procedure;
 }

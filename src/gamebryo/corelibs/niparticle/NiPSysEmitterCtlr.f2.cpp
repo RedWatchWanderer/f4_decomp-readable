@@ -5,7 +5,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <cmath>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiStream.h"
 #include "types/NiFloatKey.h"
 #include "types/NiBoolKey.h"
@@ -129,9 +129,6 @@ extern void NiBoolInterpolator_ReplaceKeys(NiBoolInterpolator *self, NiBoolKey *
 class NiInterpolator : public NiObject {
     char interpolatorState[0x20];
 public:
-    static void *operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 class NiFloatInterpolator : public NiInterpolator {
 public:

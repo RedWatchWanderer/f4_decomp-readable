@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
@@ -211,7 +212,7 @@ struct BSMultiBoundSphere {
 // src: RTTI / reasoned name - factory that allocates and constructs a BSMultiBoundSphere
 BSMultiBoundSphere* CreateBSMultiBoundSphere()
 {
-    void* block = MemoryManager::Instance().Allocate(0x28u, 0u, 0u);
+    void* block = operator new(0x28u);
     if (block) {
         BSMultiBoundShape_ctor(block);
         new (block) BSMultiBoundSphere();

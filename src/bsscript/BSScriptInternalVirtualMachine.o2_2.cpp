@@ -17,6 +17,7 @@
 #include <functional>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stddef.h>
 #include "shared/AlwaysMatch.h"
@@ -1675,7 +1676,7 @@ bool BSScript_Internal_VirtualMachine_GetVariableValue_uint64(VirtualMachine* se
 
     if (slot != 0 && BSScript_Object_DecRef(slot) == 0) {
         BSScript_Object_dtor(slot);
-        MemoryManager::Instance().Deallocate(slot, false);
+        ourFree(slot);
     }
 
     return bisValid;
@@ -3825,7 +3826,7 @@ bool BSScript::Internal::VirtualMachine::StartScriptExecution(BSScript::Stack* a
         _InterlockedIncrement(&task.ptr->uiRefCount);
         task.ptr->eResumeReason = ::BSScript::Internal::CodeTasklet_ResumeReason::FUNCTION_CALL;
     } else {
-        void* pMem = MemoryManager::Instance().Allocate(sizeof(CodeTasklet), 0, false);
+        void* pMem = operator new(sizeof(CodeTasklet));
         if (pMem) {
             CodeTasklet* pNew = BSScript_Internal_CodeTasklet_ctor(pMem, apStack, this, rkErrorLogger);
             if (pNew) {
@@ -6782,7 +6783,7 @@ uint32_t BSTObjectArena_Add_Object(BSTObjectArena* object, BSScript_Internal_Att
     uint64_t block = aP0->uiPtrAndFlagsStorage;
     if (block != 0 && BSScript_Object_DecRef(block) == 0) {
         BSScript_Object_dtor(block);
-        MemoryManager::Instance().Deallocate((void*)block, false);
+        ourFree((void*)block);
     }
     return remaining;
 }
@@ -6842,7 +6843,7 @@ void BSTSmallSharedArray_Add_Internal(BSTSmallSharedArray_BSScript_Internal_Atta
     {
         memcpy_s(newItems, (uint64_t)uinewSize * 8, *slot, (uint64_t)uioldSize * 8);
         uint64_t* oldItems = *slot;
-        MemoryManager::Instance().Deallocate(oldItems, false);
+        ourFree(oldItems);
     }
 
     uint64_t* append = newItems + uioldSize;
@@ -6964,7 +6965,7 @@ void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 appNode, __int64 arF
                 if (value3 != 0) {
                     if ((unsigned int)BSScript_Object_DecRef((void*)value3) == 0) {
                         BSScript_Object_dtor((void*)value3);
-                        MemoryManager::Instance().Deallocate((void*)value3, false);
+                        ourFree((void*)value3);
                     }
                 }
                 ppcurr += 8;
@@ -12241,7 +12242,7 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_Stack(BSTScatterTabl
                 if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
                     BSScript_Stack_dtor(holder);
-                    MemoryManager::Instance().Deallocate(holder, false);
+                    operator delete(holder);
                 }
             }
             ++pentry;
@@ -12249,7 +12250,7 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_Stack(BSTScatterTabl
         if (abFreeMemory)
         {
             BSTScatterTableEntry* storage = list->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             list->uiSize = 0;
             list->pTable = 0;
         }
@@ -12300,7 +12301,7 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_Stack_BSTScatterTableScra
                 if (ptr != nullptr) {
                     if (_InterlockedDecrement(&static_cast<RefCounted*>(ptr)->refCount) == 0) {
                         BSScript_Stack_dtor(ptr);
-                        MemoryManager::Instance().Deallocate(ptr, false);
+                        operator delete(ptr);
                     }
                 }
             }
@@ -12324,7 +12325,7 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_Stack_BSTScatterTableScra
 namespace ns_BSTScatterTableBase_KillTable_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount {
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 
@@ -12437,7 +12438,7 @@ extern "C" void BSTScatterTableBase_KillTable_ScriptNode(Cls* self, void (*aFunc
                 if (p != nullptr) {
                     if (_InterlockedDecrement(&p->refCount) == 0) {
                         BSScript_Internal_ScriptNode_dtor(p);
-                        MemoryManager::Instance().Deallocate(p, false);
+                        operator delete(p);
                     }
                 }
                 BSFixedString_dtor(pentry);
@@ -12446,7 +12447,7 @@ extern "C" void BSTScatterTableBase_KillTable_ScriptNode(Cls* self, void (*aFunc
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -12526,7 +12527,7 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_StructTypeInfo(BSTSc
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -12687,7 +12688,7 @@ extern uint32_t BSScript_Object_DecRef(void* p);
 extern void BSScript_Object_dtor(void* p);
 
 __forceinline void BSFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    ourFree(p);
 }
 
 struct BSTSmallSharedArray_BSScript_Internal_AttachedScript {
@@ -12875,14 +12876,14 @@ void __fastcall BSTScatterTableBase_KillTable_uint64_Object(BSTScatterTableBase 
                 if (pPtr != nullptr && BSScript_Object_DecRef(pPtr) == 0)
                 {
                     BSScript_Object_dtor(pPtr);
-                    MemoryManager::Instance().Deallocate(pPtr, false);
+                    ourFree(pPtr);
                 }
             }
         }
         if (abFreeMemory)
         {
             BSTScatterTableEntry *pTable2 = table->pTable;
-            MemoryManager::Instance().Deallocate(pTable2, false);
+            ourFree(pTable2);
             table->uiSize = 0;
             table->pTable = nullptr;
         }
@@ -12942,7 +12943,7 @@ void BSTScatterTableBase_KillTable_Struct(BSTScatterTableBase* list, EntryCallba
                 if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
                     BSScript_Struct_dtor(holder);
-                    MemoryManager::Instance().Deallocate(holder, false);
+                    ourFree(holder);
                 }
             }
             ++pentry;
@@ -12950,7 +12951,7 @@ void BSTScatterTableBase_KillTable_Struct(BSTScatterTableBase* list, EntryCallba
         if (abFreeMemory)
         {
             BSTScatterTableEntry* storage = list->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             list->uiSize = 0;
             list->pTable = 0;
         }
@@ -17130,7 +17131,7 @@ void RemoveEntry(TimedEntryArray* entries, uint32_t index)
     }
     if (entry && _InterlockedDecrement(&entry->uiRefCount) == 0) {
         BSScript_Array_dtor(entry);
-        MemoryManager::Instance().Deallocate(entry, false);
+        operator delete(entry);
     }
     entries->base.MoveItems(entries->allocator.data, index, entries->base.size - count, count, sizeof(BSScript_Array*));
     --entries->base.size;
@@ -17207,7 +17208,7 @@ struct BSTSmartPointerIntrusiveRefCount {
     {
         if (apObject->DecRef() == 0) {
             apObject->~T();
-            MemoryManager::Instance().Deallocate(apObject, false);
+            ourFree(apObject);
         }
     }
 };
@@ -17369,7 +17370,7 @@ void RemoveEntry(TimedEntryArray* entries, uint32_t index)
     }
     if (entry && _InterlockedDecrement(&entry->uiRefCount) == 0) {
         BSScript_Struct_dtor(entry);
-        MemoryManager::Instance().Deallocate(entry, false);
+        ourFree(entry);
     }
     entries->base.MoveItems(entries->allocator.data, index, entries->base.size - count, count, sizeof(BSScript_Struct*));
     --entries->base.size;

@@ -11,6 +11,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/HashMap.h"
 #include "shared/HashMapEntry.h"
@@ -852,7 +853,7 @@ BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* BSTScatterTableEntry_un
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -882,7 +883,7 @@ ConcreteFormFactory<BGSCollisionLayer, 136>* ConcreteFormFactory_BGSCollisionLay
 {
     object->ConcreteFormFactory<BGSCollisionLayer, 136>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -913,7 +914,7 @@ ConcreteFormFactory<BGSCollisionLayer, 136>* ConcreteObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<BGSCollisionLayer, 136>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -938,7 +939,7 @@ void* BGSCollisionLayer::ScalarDeletingDestructor(uint32_t flags)
     BGSCollisionLayer_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -995,7 +996,7 @@ BGSCollisionLayer* ConcreteFormFactory<BGSCollisionLayer, static_cast<ENUM_FORM_
     const int initialized = 2;
 
     const size_t objectSize = 0x68;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSCollisionLayer_ctor(storage);
     }

@@ -11,7 +11,7 @@
 #include <emmintrin.h>
 #include <immintrin.h>
 #include "types/BSEyeCenterExtraData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428a28f0  bsshader/BSEyeCenterExtraData.cpp:26
 namespace ns_BSEyeCenterExtraData_CreateClone {
@@ -137,7 +137,7 @@ EyeCenterExtraData* BSEyeCenterExtraData_CreateObject()
 {
     AllocationContext context;
     context.Enter(0x3b);
-    void* storage = MemoryManager::Instance().Allocate(sizeof(EyeCenterExtraData), 0, false);
+    void* storage = operator new(sizeof(EyeCenterExtraData));
     EyeCenterExtraData* extra = storage ? new (storage) EyeCenterExtraData : 0;
     context.Leave();
     return extra;
@@ -246,7 +246,7 @@ void* BSEyeCenterExtraData_scalar_deleting_dtor(BSEyeCenterExtraData* apArg1, in
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

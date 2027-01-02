@@ -19,7 +19,7 @@
 #include "shared/OwnedRef.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterEntry.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiRefObj.h"
 #include "NiPointer.h"
 #include "shared/CombatObjectBase.h"
@@ -349,7 +349,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CombatObjectBase(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase
 

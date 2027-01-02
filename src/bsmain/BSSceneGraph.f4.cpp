@@ -5,6 +5,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -175,7 +176,7 @@ public:
 BSSceneGraph::BSSceneGraph(const char* apSceneGraphName, bool abMenuSceneGraph, NiCamera* apCamera)
     : NiNode(0), bMenuSceneGraph(abMenuSceneGraph)
 {
-    pCuller = new (MemoryManager::Instance().Allocate(sizeof(BSCullingProcess), 0, false)) BSCullingProcess(0);
+    pCuller = new BSCullingProcess(0);
     pVisArray = 0;
 
     char message[512];

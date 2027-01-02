@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/NiQuaternion.h"
@@ -1355,9 +1356,6 @@ class Parent : public BSIntrusiveRefCounted {
     NiPoint3 Pos;
     float fScale;
 public:
-    static void operator delete(void* ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
-    }
 };
 }
 

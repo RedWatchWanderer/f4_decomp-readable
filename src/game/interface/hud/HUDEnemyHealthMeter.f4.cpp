@@ -12,7 +12,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTSingletonSDM.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a2b780  game/interface/hud/HUDEnemyHealthMeter.cpp:32
 namespace ns_HUDEnemyHealthMeter_ctor {
@@ -665,7 +665,7 @@ void* BSTValueEventSink_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor(BSTValue
 {
     p->BSTValueEventSink<HUDEnemyHealthDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor

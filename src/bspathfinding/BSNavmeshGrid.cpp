@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <algorithm>
 #include <cstdint>
@@ -69,7 +70,7 @@ void BSNavmeshGrid::Clear()
             --slot;
             slot->destroy();
         }
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
         GridData = 0;
     }
     iGridSize = 0;

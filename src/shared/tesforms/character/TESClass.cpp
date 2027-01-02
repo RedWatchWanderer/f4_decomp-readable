@@ -16,7 +16,7 @@
 #include "types/TESDescription.h"
 #include "types/TESTexture.h"
 #include "enums/BSContainer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1405a30e0  shared/tesforms/character/TESClass.cpp:72
 namespace ns_TESClass_ctor {
@@ -877,7 +877,7 @@ void* DeleteConcreteFormFactoryOfTESClass(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(13);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -895,7 +895,7 @@ void* DeleteConcreteObjectFormFactoryOfTESClass(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(13);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -909,7 +909,7 @@ void TESClass_dtor(GameObject* object);
 
 inline void FreeObject(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 GameObject* TESClass_scalar_deleting_dtor(GameObject* object, uint32_t flags)
@@ -927,7 +927,7 @@ void TESClass_ctor(void*);
 
 void ConcreteFormFactory_TESClass_13_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(112, 0, false);
+    void* result = operator new(112);
     if (result != 0) {
         TESClass_ctor(result);
     }

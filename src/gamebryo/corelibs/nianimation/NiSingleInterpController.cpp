@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
 #include "NiPointer.h"
@@ -743,7 +743,7 @@ void* ScalarDeletingDestructor(NiSingleInterpController* object, unsigned int fl
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

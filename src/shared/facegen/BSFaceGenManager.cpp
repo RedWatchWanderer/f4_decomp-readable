@@ -9,6 +9,7 @@
 #include <atomic>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -3173,7 +3174,7 @@ struct LazyObjectOwner67d4d0
 NiPointer<IOTask>& LazyObjectOwner67d4d0::BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB()
 {
 	if (!m_object.m_object) {
-		void* memory = MemoryManager::Instance().Allocate(0xd0, 0, false);
+		void* memory = operator new(0xd0);
 		IOTask* object = memory ? BSFaceGenDB_TRI_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -3330,7 +3331,7 @@ void* BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles::DeletingDtor
         delete block;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3416,7 +3417,7 @@ extern uint8_t BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_BSFaceGenManager(void** self, uint32_t flags) {
@@ -3440,7 +3441,7 @@ void* BSTMessageQueue_scalar_deleting_dtor_BSFaceGenManager(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3457,7 +3458,7 @@ void* BSFaceGenPendingHeadData_scalar_deleting_dtor(void* object, uint32_t flags
     BSFaceGenPendingHeadData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3473,7 +3474,7 @@ void* BSFaceGenUtils_FaceGenData_scalar_deleting_dtor(void* object, uint32_t fla
     BSFaceGenUtils_FaceGenData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3617,7 +3618,7 @@ void* BSFaceGenManager_PendingCustomizationData_scalar_deleting_dtor(void* objec
     BSFaceGenManager_PendingCustomizationData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3687,7 +3688,7 @@ QueuedHandles* BSFaceGenDB_TRI_QueuedHandles_scalar_deleting_dtor(QueuedHandles*
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

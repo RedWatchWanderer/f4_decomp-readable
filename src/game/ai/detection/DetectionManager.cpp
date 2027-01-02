@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
@@ -1017,7 +1018,7 @@ NiPointer_DetectionState* NiPointer_DetectionState_scalar_deleting_dtor(NiPointe
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -1052,7 +1053,7 @@ DetectionManager* DetectionManager_scalar_deleting_dtor(DetectionManager* apThis
 	BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

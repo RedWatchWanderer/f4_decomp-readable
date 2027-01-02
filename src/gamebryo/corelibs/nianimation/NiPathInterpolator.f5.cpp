@@ -2,7 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "types/NiRTTI.h"
@@ -58,8 +58,6 @@ public:
 protected:
     NiObject();                                                     // 0x141b94ee0
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 };
 
 // src: PC_PDB_2019 (NiTFlags<T, Owner>)

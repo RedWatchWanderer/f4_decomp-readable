@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/pathing/PathingNumericIDVisitor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
@@ -97,7 +97,7 @@ void* BSPathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -113,7 +113,7 @@ void* PathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, ui
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

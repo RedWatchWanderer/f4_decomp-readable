@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <windows.h>
@@ -341,7 +342,7 @@ void BSTScatterTableBase_KillTable_BSThread(BSTScatterTableBase* table, Callback
                 if (object != nullptr && _InterlockedDecrement((long*)object) == 0)
                 {
                     bhkThreadMemoryRouter_dtor((RefCountedBlock*)object);
-                    MemoryManager::Instance().Deallocate(object, false);
+                    operator delete(object);
                 }
             }
             ++pentry;
@@ -874,7 +875,7 @@ void* HavokThreadMemorySink_scalar_deleting_dtor(void* apArg1, int apArg2)
     HavokThreadMemorySink_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -889,7 +890,7 @@ void* bhkThreadMemoryRouter_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkThreadMemoryRouter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1130,7 +1131,7 @@ void ReleaseReferencedResourceStorage(bhkThreadMemoryRouter* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         bhkThreadMemoryRouter_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_bhkThreadMemoryRouter_Release

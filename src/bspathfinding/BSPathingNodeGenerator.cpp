@@ -32,6 +32,7 @@
 #include "enums/ANGLE_DIRECTION.h"
 #include "types/WaterPathPathingNodeGenerator.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142557b50  bspathfinding/BSPathingNodeGenerator.cpp:506
 namespace ns_GroundPathRayValidator_ctor {
@@ -1428,7 +1429,7 @@ void* IPathingNodeGenerator::GroundPathPathingNodeGenerator_scalar_deleting_dtor
 {
 	this->IPathingNodeGenerator::~IPathingNodeGenerator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1449,7 +1450,7 @@ void* ISmoothingRayValidator::GroundPathRayValidator_scalar_deleting_dtor(unsign
 {
 	this->ISmoothingRayValidator::~ISmoothingRayValidator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1470,7 +1471,7 @@ void* IPathingNodeGenerator::IPathingNodeGenerator_scalar_deleting_dtor(unsigned
 {
 	this->IPathingNodeGenerator::~IPathingNodeGenerator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1491,7 +1492,7 @@ void* ISmoothingRayValidator::ISmoothingRayValidator_scalar_deleting_dtor(unsign
 {
 	this->ISmoothingRayValidator::~ISmoothingRayValidator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1512,7 +1513,7 @@ void* IPathingNodeGenerator::WaterPathPathingNodeGenerator_scalar_deleting_dtor(
 {
 	this->IPathingNodeGenerator::~IPathingNodeGenerator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1533,7 +1534,7 @@ void* ISmoothingRayValidator::WaterPathRayValidator_scalar_deleting_dtor(unsigne
 {
 	this->ISmoothingRayValidator::~ISmoothingRayValidator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

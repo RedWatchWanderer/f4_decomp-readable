@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiHalfSpaceBV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -27,7 +27,7 @@ NiBoundingVolume* NiHalfSpaceBV_ctor_NiPoint3(unsigned __int64, void*, void*);
 
 NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 kStream)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x28, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x28);
 	NiBoundingVolume* result;
 	if (r1)
 	{
@@ -483,7 +483,7 @@ void* NiBoundingVolume::NiHalfSpaceBV_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -497,7 +497,7 @@ void NiHalfSpaceBV_ctor_NiPoint3(void*, void*, void*);
 
 void NiHalfSpaceBV_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(40, 0, false);
+    void* result = operator new(40);
     if (result != 0) {
         NiHalfSpaceBV_ctor_NiPoint3(result, NiPoint3_ZERO, NiPoint3_UNIT_Y);
     }

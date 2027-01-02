@@ -3,7 +3,7 @@
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <float.h>
 #include "BSTArray_inst.h"
@@ -46,10 +46,6 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
     void CopyMembers(NiControllerSequence* pkDest, NiCloningProcess& kCloning);
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     uint8_t unk08[0xb8 - 8];
@@ -70,10 +66,6 @@ NiObject* NiControllerSequence::CreateClone(NiCloningProcess& kCloning)
 // @f4 0x141c12d00  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:63
 namespace ns_NiControllerSequence_ctor_BSFixedString {
 struct NiMemObject {
-  static void *operator new[](size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete[](void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 class NiObject;
 void NiObject_ctor(NiObject *);
@@ -207,10 +199,6 @@ unsigned int NiControllerSequence::AddInterpolator(NiInterpolator* pkInterpolato
 // @f4 0x141c13f50  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1967
 namespace ns_NiControllerSequence_SetArraySize {
 struct NiMemObject {
-  static void *operator new[](size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete[](void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 class BSFixedString {
 public:
@@ -562,9 +550,6 @@ void NiControllerSequence::PopulatePoseSequence(NiControllerSequence* pkPoseSequ
 namespace ns_NiControllerSequence_CopySequenceMembers {
 class NiMemObject {
 public:
-  static void operator delete[](void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 class NiObject {
 public:
@@ -858,12 +843,6 @@ namespace ns_NiControllerSequence_SortByBlendInterpolator {
 // src: PC_PDB_2019 0x141c17040 (function name, local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (the game's global array new over the memory manager, and its parameter)
-inline void* operator new[](unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
 
 // src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
 // as CommonLibF4 NiRefObject.h spells it
@@ -1061,12 +1040,6 @@ void NiControllerSequence::SortByBlendInterpolator()
 namespace ns_NiControllerSequence_ReallocateArrays {
 class NiMemObject {
 public:
-  static void *operator new[](size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete[](void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 class NiRefObject {
 public:
@@ -1471,7 +1444,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* pkRoot, Ni
             return false;
         }
         if (xformCount && !spCtlr) {
-            void* mem = MemoryManager::Instance().Allocate(0x60, 0, false);
+            void* mem = operator new(0x60);
             if (mem) {
                 NiMultiTargetTransformController* p = new (mem) NiMultiTargetTransformController(xformCount);
                 spCtlr = p;
@@ -1486,7 +1459,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* pkRoot, Ni
             }
         }
         if (treadEntries && !spTread) {
-            void* mem = MemoryManager::Instance().Allocate(0x68, 0, false);
+            void* mem = operator new(0x68);
             BSMultiTargetTreadTransfController* p = 0;
             if (mem)
                 p = new (mem) BSMultiTargetTreadTransfController(treadEntries, treadTargets);

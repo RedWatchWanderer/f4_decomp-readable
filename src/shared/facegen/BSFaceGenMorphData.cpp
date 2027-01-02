@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -608,7 +609,7 @@ extern "C" void BSFaceGenBaseMorphExtraData_FreeBaseVerts(BSFaceGenBaseMorphExtr
 {
     void* ptr = self->pBaseVerts;
     if (ptr != nullptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete[](ptr);
     }
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_FreeBaseVerts
@@ -760,7 +761,7 @@ void BSFaceGenBaseMorphExtraData_dtor(BSFaceGenBaseMorphExtraData* apThis)
 	apThis->pVtable = BSFaceGenBaseMorphExtraData_vftable;
 	if (u182)
 	{
-	MemoryManager::Instance().Deallocate((void*)u182, false);
+	operator delete[]((void*)u182);
 	}
 	NiExtraData_dtor(apThis);
 }
@@ -1012,7 +1013,7 @@ public:
 void WrinkleWeightData::WrinkleWeightData_dtor()
 {
     void* creator = this->pfData;
-    MemoryManager::Instance().Deallocate(creator, false);
+    operator delete[](creator);
     this->pfData = 0;
 }
 }   // namespace ns_WrinkleWeightData_dtor
@@ -1037,11 +1038,6 @@ struct BSFaceGenBaseMorphExtraData : NiExtraData_dtor_ {
             void* manager = &MemoryManager::Instance();
             MemoryManager_Deallocate(manager, buffer, false);
         }
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* BSFaceGenBaseMorphExtraData_scalar_deleting_dtor(uint32_t flags);
@@ -1075,7 +1071,7 @@ BSFaceGenMorphData* BSFaceGenMorphData::BSFaceGenMorphData_scalar_deleting_dtor(
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1099,7 +1095,7 @@ BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::BSFaceGenMorphDataHair_scalar_de
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1115,7 +1111,7 @@ void* BSFaceGenMorphDataHead_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFaceGenMorphDataHead_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

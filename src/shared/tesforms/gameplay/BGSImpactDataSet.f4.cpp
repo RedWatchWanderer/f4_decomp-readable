@@ -9,7 +9,7 @@
 #include "BSFixedString.h"
 #include "shared/QueuedFile.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSPreloadable.h"
 #include "types/BGSMaterialType.h"
 #include "types/BGSImpactData.h"
@@ -121,8 +121,7 @@ void BGSImpactDataSet::CreateDefaultImpactDataSet()
     TlsScopeGuard guard(0x62);
     BGSImpactDataSet_pDefaultImpactDataSet = dynamic_cast<BGSImpactDataSet*>(TESForm::GetFormByNumericID(0x276));
     if (!BGSImpactDataSet_pDefaultImpactDataSet) {
-        void* pMem = MemoryManager::Instance().Allocate(sizeof(BGSImpactDataSet), 0, false);
-        BGSImpactDataSet_pDefaultImpactDataSet = pMem ? new (pMem) BGSImpactDataSet() : 0;
+        BGSImpactDataSet_pDefaultImpactDataSet = new BGSImpactDataSet();
         BGSImpactDataSet_pDefaultImpactDataSet->SetFormID(0x276, true);
         BGSImpactDataSet_pDefaultImpactDataSet->SetFormEditorID("DefaultImpactDataSet");
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->AddFormToDataHandler(BGSImpactDataSet_pDefaultImpactDataSet);
@@ -626,7 +625,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1404af410
 TESForm* ConcreteFormFactory<BGSImpactDataSet, 104>::Create() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSImpactDataSet), 0, false);
+    void* storage = operator new(sizeof(BGSImpactDataSet));
     return new (storage) BGSImpactDataSet;
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_Create

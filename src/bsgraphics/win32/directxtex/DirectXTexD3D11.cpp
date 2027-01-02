@@ -9,7 +9,7 @@
 #include "types/D3D11_SUBRESOURCE_DATA.h"
 #include "types/DXGI_SAMPLE_DESC.h"
 #include "enums/D3D11_USAGE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141d47600  bsgraphics/win32/directxtex/DirectXTexD3D11.cpp:158
 namespace ns_DirectX_IsSupportedTexture {
@@ -371,7 +371,7 @@ struct ScopedSubresourceArray {
     D3D11_SUBRESOURCE_DATA* _Myptr;
     __forceinline ScopedSubresourceArray(D3D11_SUBRESOURCE_DATA* p) : _Myptr(p) {}
     __forceinline ~ScopedSubresourceArray() {
-        MemoryManager::Instance().Deallocate(_Myptr, false);
+        operator delete[](_Myptr);
     }
 };
 
@@ -1433,14 +1433,14 @@ void std_unique_ptr_dtor_D3D11_SUBRESOURCE_DATA(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d48960  VC/Memory:1169
 
 void std_default_delete_D3D11_SUBRESOURCE_DATA_0_operator_call(void*, void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d489a0  bsgraphics/win32/directxtex/directxtex.inl:164
@@ -1495,5 +1495,5 @@ void std_unique_ptr_Delete_D3D11_SUBRESOURCE_DATA(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }

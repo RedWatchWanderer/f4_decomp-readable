@@ -122,6 +122,7 @@
 #include "layout/NiTFlags_unsigned_short_bhkNPCollisionObjectBase.h"
 #include "layout/bhkNPCollisionObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace ActorItemEquipped { struct Event; }
@@ -17421,7 +17422,7 @@ void CombatController::QueueNotify<CombatAnimationEvent>(const CombatAnimationEv
                 eventLock.owningThread = threadId;
                 _mm_mfence();
             } else {
-                void *storage = MemoryManager::Instance().Allocate(0x20, 0, false);
+                void *storage = operator new(0x20);
                 CombatQueuedEvent* pEvent = static_cast<CombatQueuedEvent*>(storage);
                 if (storage != 0)
                     pEvent = static_cast<CombatQueuedEvent*>(

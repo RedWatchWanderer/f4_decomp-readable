@@ -49,6 +49,7 @@
 #include "types/NiCamera.h"
 #include "types/NiCullingProcess.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b984c0  gamebryo/corelibs/nimain/NiNode.cpp:845
 namespace ns_NiNode_CopyMembers {
@@ -2706,7 +2707,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface(void** self, uint32_t flags) {
@@ -2726,7 +2727,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {

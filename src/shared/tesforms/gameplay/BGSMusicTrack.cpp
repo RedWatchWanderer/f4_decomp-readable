@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSMusicTrack in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -133,7 +133,7 @@ void BGSMusicTrack_dtor(BGSMusicTrack* apThis)
 	if (u102)
 	{
 	TESCondition_dtor(u102);
-	MemoryManager::Instance().Deallocate((void*)u102, false);
+	operator delete((void*)u102);
 	apThis->pVtable = BSIMusicTrack_vftable;
 	return;
 	}
@@ -187,9 +187,9 @@ void BGSMusicTrack::LoadConditions(unsigned __int64 apFile)
 	if (u102)
 	{
 	TESCondition_dtor(u102);
-	MemoryManager::Instance().Deallocate((void*)u102, false);
+	operator delete((void*)u102);
 	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(8, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(8);
 	unsigned __int64 v1 = r4;
 	if (r4)
 	{
@@ -315,7 +315,7 @@ void* BGSMusicTrack_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMusicTrack_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -332,7 +332,7 @@ void* BSIMusicTrack_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

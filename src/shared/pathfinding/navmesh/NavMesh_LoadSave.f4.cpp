@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/TESChildCell.h"
 #include "TESForm.h"
@@ -334,7 +335,7 @@ void LoadPrecutMap(TESFile *apFile, PrecutMap &arOUTPrecuts) {
             ++entry;
         }
         PrecutEntry *toFree = table.entries;
-        MemoryManager::Instance().Deallocate(toFree, false);
+        ourFree(toFree);
         table.entries = 0;
         table.capacity = 0;
     } else {
@@ -354,7 +355,7 @@ void LoadPrecutMap(TESFile *apFile, PrecutMap &arOUTPrecuts) {
         TESForm_AddCompileIndex(formID, apFile);
         unsigned short count = *reinterpret_cast<unsigned short *>(pcurrent);
         pcurrent += sizeof(count);
-        void *memory = MemoryManager::Instance().Allocate(sizeof(UShortArray), 0, false);
+        void *memory = operator new(sizeof(UShortArray));
         UShortArray *array = memory ? new (memory) UShortArray : 0;
         unsigned hash = PrecutTable::Hash(formID);
         for (;;) {

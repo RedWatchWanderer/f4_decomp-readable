@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include "shared/BSFixedString_dtor_.h"
 #include "types/BSIOStreamTraits.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cc5880  bsmain/BSIOStream.cpp:17
 namespace ns_BSIOStreamTraits_ctor_char {
@@ -714,10 +714,6 @@ namespace BSTIOStream
     {
     public:
         virtual ~TIStream() throw() {}
-        static void operator delete(void* memory) throw()
-        {
-            MemoryManager::Instance().Deallocate(memory, false);
-        }
         void* BSTIOStream_TIStream_BSIOStreamTraits_scalar_deleting_dtor(uint32_t flags) throw();
 
         StreamPtr_141cc63f0 spStream;    // 0x08
@@ -776,10 +772,6 @@ namespace BSTIOStream
     {
     public:
         virtual ~TOStream() throw() {}
-        static void operator delete(void* memory) throw()
-        {
-            MemoryManager::Instance().Deallocate(memory, false);
-        }
         void* BSTIOStream_TOStream_BSIOStreamTraits_scalar_deleting_dtor(uint32_t flags) throw();
 
         StreamPtr_141cc6490 spStream;    // 0x08
@@ -807,7 +799,7 @@ void* BSIStream_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSIStream_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -820,7 +812,7 @@ void* BSOStream_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSOStream_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

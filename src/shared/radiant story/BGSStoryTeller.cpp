@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <atomic>
@@ -508,7 +509,7 @@ void BGSStoryTeller::Revert(BGSLoadGameBuffer* buffer)
                         ClearArray(object);
                         BSTArrayBase_dtor((void*)&object->base);
                         BSTArrayHeapAllocator_dtor((void*)&object->allocator);
-                        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
+                        operator delete((OwnedObject*)object);
                     }
                     entry->pNext = 0;
                 }
@@ -2645,7 +2646,7 @@ void* BSTEventSink_TESQuestStageItemDoneEvent_scalar_deleting_dtor(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2662,7 +2663,7 @@ void* BGSStoryTeller_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSStoryTeller_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

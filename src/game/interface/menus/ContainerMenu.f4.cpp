@@ -12,7 +12,7 @@
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
@@ -682,7 +682,7 @@ public:
   static void Release(T *apObject) {
     if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0) {
       ExtraDataList_dtor(apObject);
-      MemoryManager::Instance().Deallocate(apObject, false);
+      operator delete(apObject);
     }
   }
   T *pPtr;

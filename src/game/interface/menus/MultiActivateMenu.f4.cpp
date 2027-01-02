@@ -30,6 +30,7 @@
 #include "types/BGSEntryPointFunctionDataActivateChoice.h"
 #include "enums/BSEventNotifyControl.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b7a8a0  game/interface/menus/MultiActivateMenu.cpp:95
 namespace ns_MultiActivateManager_ctor {
@@ -95,7 +96,6 @@ public:
 class IMultiActivateUser : public BSIntrusiveRefCounted {
 public:
     virtual ~IMultiActivateUser() {}
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 // The listener for the activate choices.  src: PC_PDB_2019 (class name and bases); layout src: reasoned
 class ActivateChoiceListener : public IMultiActivateUser {
@@ -1333,7 +1333,7 @@ void* ActivateChoiceListener_scalar_deleting_dtor(ActivateChoiceListener* p, uns
 {
     p->ActivateChoiceListener::~ActivateChoiceListener();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_ActivateChoiceListener_scalar_deleting_dtor

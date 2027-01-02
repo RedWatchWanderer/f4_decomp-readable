@@ -8,15 +8,9 @@
 #include "BSTEventSink.h"
 #include "types/HUDModeInitParams.h"
 #include "types/ApplyColorUpdateEvent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 extern SettingT<INISettingCollection> HUDNamespace_iMaxExplosiveIndicators;   // iMaxExplosiveIndicators:Interface
-
-// The game's global new: its heap, no failure check (same body as the game's own copy at 0x1400030d0).
-inline void* __cdecl operator new(size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
 
 namespace BSStringPool { class Entry; }
 

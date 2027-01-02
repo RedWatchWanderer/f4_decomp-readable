@@ -14,7 +14,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "AITimer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -3571,7 +3571,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2(const char* 
 	condition.m_argument = *arChance;
 
 	AttackerTargetFunctionRandomConditionalNode* node =
-		static_cast<AttackerTargetFunctionRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(AttackerTargetFunctionRandomConditionalNode), 0, false));
+		static_cast<AttackerTargetFunctionRandomConditionalNode*>(operator new(sizeof(AttackerTargetFunctionRandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);

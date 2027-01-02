@@ -10,6 +10,7 @@
 #include "types/BGSReferenceEffect.h"
 #include "BSScript_IVirtualMachine.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b4b70  game/script/bindings/BGSBGSReferenceEffectBindings.cpp:75
 namespace ns_GameScript_mem_VisualEffect_Stop {
@@ -184,7 +185,7 @@ void GameScript_BindBGSReferenceEffectToScript(uint8_t *apVM)
     uint64_t v3 = 0;
 
     (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(self != nullptr ? BSScript_NativeFunction3_ctor_BGSReferenceEffect (self,"Play","VisualEffect",(vfunc_t (__cdecl *))(GameScript_mem_VisualEffect_Play),apVM) : v3));
-    uint8_t *this_00 = ((uint8_t *)(::MemoryManager::Instance().Allocate(0x58, 0, false)));
+    uint8_t *this_00 = ((uint8_t *)(operator new(0x58)));
     (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(this_00 != nullptr ? BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor (this_00,"Stop","VisualEffect",(vfunc_t (__cdecl *))(GameScript_mem_VisualEffect_Stop),apVM) : v3));
 }
 }   // namespace ns_GameScript_BindBGSReferenceEffectToScript

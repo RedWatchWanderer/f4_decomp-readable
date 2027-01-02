@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ExtraDataList;
 class ExtraLock;
@@ -35,12 +35,12 @@ public:
     if (v3 != (uint8_t *)0x0) {
         v2 = *(uint8_t **)(v3 + 0x18);
         if (v2 != a1) {
-            MemoryManager::Instance().Deallocate((void *)(v2), false);
+            operator delete((void *)(v2));
             *(uint8_t **)(v3 + 0x18) = a1;
         }
     }
     else {
-        v3 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
+        v3 = ((uint8_t *)(operator new(0x20)));
         if (v3 != (uint8_t *)0x0) {
             v3 = (uint8_t *)ExtraLock_ctor_REFR_LOCK(v3,a1);
         }

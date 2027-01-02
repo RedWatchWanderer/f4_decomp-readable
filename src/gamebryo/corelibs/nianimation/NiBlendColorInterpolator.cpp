@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c31ab0  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:145
 class NiCloningProcess;
@@ -308,7 +308,7 @@ void* NiBlendColorInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBlendInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

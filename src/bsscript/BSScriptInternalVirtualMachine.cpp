@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include "BSScrapArray.h"
 #include <new>
@@ -921,7 +922,7 @@ extern "C" void BSTPointerAndFlags_dtor(BSTPointerAndFlags* self)
         return;
     }
     BSScript_Object_dtor(rbx);
-    MemoryManager::Instance().Deallocate(rbx, false);
+    ourFree(rbx);
 }
 }   // namespace ns_BSTPointerAndFlags_dtor
 
@@ -1072,7 +1073,7 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_uint64_Object(BSTScatterTab
         return;
     }
     BSScript_Object_dtor(rbx);
-    MemoryManager::Instance().Deallocate(rbx, false);
+    ourFree(rbx);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_uint64_Object
 
@@ -1267,7 +1268,7 @@ extern "C" void BSTScatterTableEntry_dtor_uint64_Object(BSTScatterTableEntry* se
     if (rbx != nullptr) {
         if (BSScript_Object_DecRef(rbx) == 0) {
             BSScript_Object_dtor(rbx);
-            MemoryManager::Instance().Deallocate(rbx, false);
+            ourFree(rbx);
         }
     }
 }
@@ -2299,7 +2300,7 @@ void std_unique_ptr_dtor_VirtualMachine(std_unique_ptr* reference)
     if (object == NULL)
         return;
     BSScript_Variable_Cleanup(&object->unknown008);
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete(object);
 }
 }   // namespace ns_std_unique_ptr_dtor_VirtualMachine
 
@@ -2323,7 +2324,7 @@ extern "C" void BSScript_Internal_AttachedScript_dtor(AttachedScript* self)
         return;
     }
     BSScript_Object_dtor(rbx);
-    MemoryManager::Instance().Deallocate(rbx, false);
+    ourFree(rbx);
 }
 }   // namespace ns_BSScript_Internal_AttachedScript_dtor
 
@@ -2390,7 +2391,7 @@ void BSTScrapSet_Entry_dtor(Entry* holder)
     void* object = holder->Elem.pPtr;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        ourFree(object);
     }
 }
 }   // namespace ns_BSTScrapSet_Entry_dtor
@@ -2406,7 +2407,7 @@ void BSTBTreePolicy_EntryAccum_dtor_BSTSmartPointer(void** holder)
     void* object = *holder;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        ourFree(object);
     }
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_dtor_BSTSmartPointer
@@ -2494,7 +2495,7 @@ void BSScript_Internal_VirtualMachine_QueuedUnbindRefs_dtor(QueuedUnbindRefs* ho
     void* object = holder->pObj.pPtr;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        ourFree(object);
     }
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_QueuedUnbindRefs_dtor
@@ -2653,7 +2654,7 @@ void BSScript_Internal_WritableStringTable_dtor(WritableStringTable* apArg1)
     {
         void* oldStringTable = apArg1->spStringTable;
         BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(apArg1->spStringTable);
-        MemoryManager::Instance().Deallocate(oldStringTable, false);
+        operator delete(oldStringTable);
         value9 = oldStringTable;
     }
 }
@@ -2665,7 +2666,7 @@ namespace ns_BSScript_Object_operator_new {
 // src: reasoned name
 void* BSScript_Object_operator_new(uint64_t auiObjectSize, uint32_t auiVarCount)
 {
-    return MemoryManager::Instance().Allocate(auiObjectSize + ((uint64_t)auiVarCount << 4), 0, false);
+    return ourMalloc(auiObjectSize + ((uint64_t)auiVarCount << 4));
 }
 }   // namespace ns_BSScript_Object_operator_new
 
@@ -2674,7 +2675,7 @@ namespace ns_BSScript_Struct_operator_new {
 // Allocates base + count 16-byte entries on the engine heap.
 void* BSScript_Struct_operator_new(size_t auiStructSize, uint32_t auiVarCount)
 {
-    return MemoryManager::Instance().Allocate(auiStructSize + (static_cast<size_t>(auiVarCount) << 4), 0, false);
+    return ourMalloc(auiStructSize + (static_cast<size_t>(auiVarCount) << 4));
 }
 }   // namespace ns_BSScript_Struct_operator_new
 
@@ -3410,7 +3411,7 @@ void std_default_delete_operator_call_VirtualMachine(void* self, Object* _Ptr)
 {
     if (_Ptr) {
         BSScript_Variable_Cleanup(_Ptr->ReturnValue_VarType);
-        MemoryManager::Instance().Deallocate(_Ptr, false);
+        operator delete(_Ptr);
     }
 }
 }   // namespace ns_std_default_delete_operator_call_VirtualMachine
@@ -4715,7 +4716,7 @@ void* BSTCommonLLMessageQueue_scalar_deleting_dtor_BSScript(void* apArg1, int ap
     BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4737,7 +4738,7 @@ void* BSTCommonMessageQueue_scalar_deleting_dtor(TriggerEnterEventSink* sink, ui
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -4759,10 +4760,6 @@ template <class T, uint32_t N>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~BSTCommonStaticMessageQueue() throw() { used = 0; }
     void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_BSScript(uint32_t flags);
@@ -4805,7 +4802,7 @@ void* ScalarDeletingDestructor(BSTFreeList<BSScript::Internal::FunctionMessage>*
 {
     object->BSTFreeList<BSScript::Internal::FunctionMessage>::~BSTFreeList();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4834,7 +4831,7 @@ void* ScalarDeletingDestructor(BSTMessageQueue<BSScript::Internal::FunctionMessa
 {
     object->BSTMessageQueue<BSScript::Internal::FunctionMessage>::~BSTMessageQueue();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4863,7 +4860,7 @@ void* ScalarDeletingDestructor(BSTMessageQueue<BSScript::Internal::SuspendedStac
 {
     object->BSTMessageQueue<BSScript::Internal::SuspendedStack>::~BSTMessageQueue();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4908,7 +4905,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ScriptNode(void* apArg1, int apA
     BSTScatterTableEntry_dtor_ScriptNode(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4924,7 +4921,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TargetList(void* apArg1, int apA
     BSTScatterTableDefaultKVStorage_dtor_EventRelay(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5022,7 +5019,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_AttachedScript(BSTScatterTableEn
 {
     pEntry->~BSTScatterTableEntry();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(pEntry, false);
+        operator delete(pEntry);
     return pEntry;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AttachedScript
@@ -5036,7 +5033,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Internal_EventRelay(void* apArg1
     BSTScatterTableEntry_dtor_EventRelay(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5127,7 +5124,7 @@ BSTScatterTableEntry_unsigned___int64_unsigned___int64* BSTScatterTableEntry_uns
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5159,7 +5156,7 @@ BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_scalar_deleting_dtor_Ob
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -5177,7 +5174,7 @@ Object* BSTSmartPointer_scalar_deleting_dtor_ScriptNode(Object* object, uint32_t
 {
     BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(object->pPtr);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5201,7 +5198,7 @@ EventSink* EventSink::BSTStaticFreeList_scalar_deleting_dtor_BSScript(uint32_t f
     vftable = BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5227,7 +5224,7 @@ CachedErrorMessageImpl_0333d019* CachedErrorMessageImpl_0333d019::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5253,7 +5250,7 @@ CachedErrorMessageImpl_03937cd3* CachedErrorMessageImpl_03937cd3::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5279,7 +5276,7 @@ CachedErrorMessageImpl_09405778* CachedErrorMessageImpl_09405778::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5305,7 +5302,7 @@ CachedErrorMessageImpl_19622272* CachedErrorMessageImpl_19622272::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5357,7 +5354,7 @@ CachedErrorMessageImpl_1bea699f* CachedErrorMessageImpl_1bea699f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5383,7 +5380,7 @@ CachedErrorMessageImpl_305d2cc5* CachedErrorMessageImpl_305d2cc5::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5409,7 +5406,7 @@ CachedErrorMessageImpl_313bb608* CachedErrorMessageImpl_313bb608::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5435,7 +5432,7 @@ CachedErrorMessageImpl_3176f3e9* CachedErrorMessageImpl_3176f3e9::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5461,7 +5458,7 @@ CachedErrorMessageImpl_37f8c676* CachedErrorMessageImpl_37f8c676::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5487,7 +5484,7 @@ CachedErrorMessageImpl_3a565003* CachedErrorMessageImpl_3a565003::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5511,7 +5508,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_42ad8
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5538,7 +5535,7 @@ CachedErrorMessageImpl_48fecc7c* CachedErrorMessageImpl_48fecc7c::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5564,7 +5561,7 @@ CachedErrorMessageImpl_523ce1a6* CachedErrorMessageImpl_523ce1a6::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5590,7 +5587,7 @@ CachedErrorMessageImpl_5b5da570* CachedErrorMessageImpl_5b5da570::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5645,7 +5642,7 @@ CachedErrorMessageImpl_616ebea3* CachedErrorMessageImpl_616ebea3::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5671,7 +5668,7 @@ CachedErrorMessageImpl_65ce5eb2* CachedErrorMessageImpl_65ce5eb2::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5723,7 +5720,7 @@ CachedErrorMessageImpl_727d175a* CachedErrorMessageImpl_727d175a::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5749,7 +5746,7 @@ CachedErrorMessageImpl_7aa398cd* CachedErrorMessageImpl_7aa398cd::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5775,7 +5772,7 @@ CachedErrorMessageImpl_7ae6587c* CachedErrorMessageImpl_7ae6587c::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5801,7 +5798,7 @@ CachedErrorMessageImpl_7d3df9f8* CachedErrorMessageImpl_7d3df9f8::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5827,7 +5824,7 @@ CachedErrorMessageImpl_82258dc9* CachedErrorMessageImpl_82258dc9::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5853,7 +5850,7 @@ CachedErrorMessageImpl_86ddea8a* CachedErrorMessageImpl_86ddea8a::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5879,7 +5876,7 @@ CachedErrorMessageImpl_897dc3f8* CachedErrorMessageImpl_897dc3f8::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5905,7 +5902,7 @@ CachedErrorMessageImpl_8e322d14* CachedErrorMessageImpl_8e322d14::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5931,7 +5928,7 @@ CachedErrorMessageImpl_9455d53f* CachedErrorMessageImpl_9455d53f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5957,7 +5954,7 @@ CachedErrorMessageImpl_94a0b9b0* CachedErrorMessageImpl_94a0b9b0::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5986,7 +5983,7 @@ CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dto
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6012,7 +6009,7 @@ CachedErrorMessageImpl_9c72b51f* CachedErrorMessageImpl_9c72b51f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6038,7 +6035,7 @@ CachedErrorMessageImpl_be3baeb0* CachedErrorMessageImpl_be3baeb0::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6062,7 +6059,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_c87d9
     BSFixedString_dtor(&self->member_10);
     BSScript_ICachedErrorMessage_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6114,7 +6111,7 @@ CachedErrorMessageImpl_d3213256* CachedErrorMessageImpl_d3213256::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6166,7 +6163,7 @@ CachedErrorMessageImpl_f8b52b4d* CachedErrorMessageImpl_f8b52b4d::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6192,7 +6189,7 @@ CachedErrorMessageImpl_fb99de77* CachedErrorMessageImpl_fb99de77::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6242,12 +6239,12 @@ std_unique_ptr* std_unique_ptr_scalar_deleting_dtor_BSScript(std_unique_ptr* apA
     {
         void* value = apArg1->_Myptr;
         BSScript_Variable_Cleanup(&apArg1->_Myptr->m8, apArg2);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
         value5 = value;
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6327,7 +6324,7 @@ void* BSScript_Internal_EventRelay_scalar_deleting_dtor(EventRelay* object, uint
 {
     BSTScatterTableBase_KillTable_TargetList(object->members, BSTScatterTableKernel_NoOpFunctor_TargetList, true);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6342,7 +6339,7 @@ void* BSScript_Internal_FunctionMessage_scalar_deleting_dtor(void* apArg1, int a
     BSScript_Internal_FunctionMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6355,7 +6352,7 @@ extern uint8_t BSScript_Internal_IFuncCallQuery_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_Internal_IFuncCallQuery_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -6374,7 +6371,7 @@ extern uint8_t BSScript_IObjectProcessor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_IObjectProcessor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -6395,7 +6392,7 @@ void* BSScript_Internal_VirtualMachine_PendingLatentReturn_scalar_deleting_dtor(
     BSScript_Variable_Cleanup((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6435,7 +6432,7 @@ void* BSScript_Internal_RawFuncCallQuery_scalar_deleting_dtor(void* apArg1, int 
     BSScript_Internal_RawFuncCallQuery_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6450,7 +6447,7 @@ void* BSScript_Internal_ScriptNode_scalar_deleting_dtor(void* apArg1, int apArg2
     BSScript_Internal_ScriptNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6465,7 +6462,7 @@ void* BSScript_Internal_SuspendedStack_scalar_deleting_dtor(void* apArg1, int ap
     BSScript_Internal_SuspendedStack_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6485,7 +6482,7 @@ void* BSScript_Internal_EventRelay_TargetList_scalar_deleting_dtor(TargetList* o
 {
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(object->members, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6500,7 +6497,7 @@ void* BSScript_Internal_VirtualMachine_scalar_deleting_dtor(void* apArg1, int ap
     BSScript_Internal_VirtualMachine_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7433,7 +7430,7 @@ uint32_t Std_unique_ptrBSScript_Internal_VirtualMachine_PendingLatentReturnArray
 // @f4 0x142762360  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSScript {
 static inline void HeapFree(void* memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 struct Block;
@@ -7475,7 +7472,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_ScriptNode(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ScriptNode
 
@@ -7486,7 +7483,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_VirtualMachine(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 32;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_VirtualMachine
 
@@ -7497,7 +7494,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_AttachedScript(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 32;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AttachedScript
 
@@ -7508,7 +7505,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_Internal_EventRelay(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Internal_EventRelay
 
@@ -7626,7 +7623,7 @@ void ObjectArray::BSTArray_Clear_QueuedUnbindRefs(uint8_t abFreeMemory)
                 if (o && BSScript_Object_DecRef(o) == 0)
                 {
                     BSScript_Object_dtor(o);
-                    MemoryManager::Instance().Deallocate(o, false);
+                    ourFree(o);
                 }
                 ++e;
                 --i;
@@ -7806,7 +7803,7 @@ void BSTArray_Clear_Array(BSTArray* self, bool abFreeMemory)
                 if (obj) {
                     if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
                         BSScript_Array_dtor(obj);
-                        MemoryManager::Instance().Deallocate(obj, false);
+                        operator delete(obj);
                     }
                 }
                 ++data;
@@ -7914,7 +7911,7 @@ void BSTArray_Clear_Struct(BSTArray* self, bool abFreeMemory)
                 _InterlockedDecrement(&object->uiRefCount) == 0) {
                 BSScript_Struct_dtor(object);
 
-                MemoryManager::Instance().Deallocate(object, false);
+                ourFree(object);
             }
             ++data;
         } while (--remaining != 0);
@@ -7960,7 +7957,7 @@ void NamedItemArray::BSTArray_Clear_PendingLatentReturn(bool abFreeMemory) {
             NamedItem* item = items[i];
             if (item) {
                 item->name.~NameHolder();
-                MemoryManager::Instance().Deallocate(item, false);
+                operator delete(item);
             }
         }
         if (abFreeMemory) {
@@ -7979,9 +7976,6 @@ struct SharedData_BSScript_Stack_dtor {
 
     ~SharedData_BSScript_Stack_dtor() throw();
 
-    static void operator delete(void* memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 
@@ -8084,7 +8078,7 @@ void BSTObjectArena::BSTObjectArena_Clear_FunctionMessage(bool abFreeMemory) {
 // @f4 0x142763480  bscore/bstsmallsharedarray.h:297
 namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear {
 struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
-inline void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}struct Item{int BSScript_Object_DecRef();void BSScript_Object_dtor();};struct Storage{uintptr_t* entries;void BSScript_Internal_AttachedScript_scalar_deleting_dtor(unsigned);};struct BSTSmallSharedArray_BSScript_Internal_AttachedScript{unsigned uiSize,field4;Storage storage;void BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear();};
+inline void Free(void* p){ourFree(p);}struct Item{int BSScript_Object_DecRef();void BSScript_Object_dtor();};struct Storage{uintptr_t* entries;void BSScript_Internal_AttachedScript_scalar_deleting_dtor(unsigned);};struct BSTSmallSharedArray_BSScript_Internal_AttachedScript{unsigned uiSize,field4;Storage storage;void BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear();};
 void BSTSmallSharedArray_BSScript_Internal_AttachedScript::BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear(){if(uiSize==1){storage.BSScript_Internal_AttachedScript_scalar_deleting_dtor(0);uiSize=0;}else if(uiSize>1){for(unsigned uiindex=0;uiindex<uiSize;++uiindex){uintptr_t& slot=storage.entries[uiindex];slot&=~(uintptr_t)1;Item* p=(Item*)slot;if(p&&p->BSScript_Object_DecRef()==0){p->BSScript_Object_dtor();Free(p);}}Free(storage.entries);uiSize=0;}else uiSize=0;}
 }   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_Clear
 
@@ -8355,7 +8349,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, B
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ScriptNode {
 void BSTScatterTableHeapAllocator_Deallocate_ScriptNode(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ScriptNode
 
@@ -8371,7 +8365,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, B
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_VirtualMachine {
 void BSTScatterTableHeapAllocator_Deallocate_VirtualMachine(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_VirtualMachine
 
@@ -8379,7 +8373,7 @@ void BSTScatterTableHeapAllocator_Deallocate_VirtualMachine(void*, void* apBlock
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttachedScript {
 void BSTScatterTableHeapAllocator_Deallocate_AttachedScript(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttachedScript
 
@@ -8387,7 +8381,7 @@ void BSTScatterTableHeapAllocator_Deallocate_AttachedScript(void*, void* apBlock
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_Internal_EventRelay {
 void BSTScatterTableHeapAllocator_Deallocate_Internal_EventRelay(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Internal_EventRelay
 
@@ -8586,7 +8580,7 @@ void BSTArray_DestructItems_BSScript_Internal_SuspendedStack_BSScrapArrayAllocat
         BSScript_Stack* object = ploc->pStack;
         if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0) {
             BSScript_Stack_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            operator delete(object);
         }
 
         ++ploc;
@@ -8622,7 +8616,7 @@ namespace BSScript {
                 if (stack && !_InterlockedDecrement(&stack->uiRefCount))
                 {
                     BSScript_Stack_dtor(stack);
-                    MemoryManager::Instance().Deallocate(stack, false);
+                    operator delete(stack);
                 }
             }
         };
@@ -8664,7 +8658,7 @@ void BSTArray_DestructItems_Array(BSTArray* buffer, uint32_t aiStartIndex, uint3
         BSScript_Array* object = *entry;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             BSScript_Array_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            operator delete(object);
         }
     }
 }
@@ -8743,7 +8737,7 @@ void BSTArray_DestructItems_Struct(BSTArray* buffer, uint32_t aiStartIndex, uint
         BSScript_Struct* object = *entry;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             BSScript_Struct_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }
@@ -8770,9 +8764,6 @@ public:
         unsigned stackID;
         Variable returnValue;
 
-        static void operator delete(void* ptr) throw() {
-            MemoryManager::Instance().Deallocate(ptr, false);
-        }
     };
 };
 }

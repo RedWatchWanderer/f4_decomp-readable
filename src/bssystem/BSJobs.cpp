@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <intrin.h>
 #include <new>
@@ -73,7 +74,7 @@ extern "C" void BSJobs_JobList_dtor(JobList* self)
     void* node = self->pJob;
     if (node != nullptr) {
         BSJobs_JobListLocal_dtor(node);
-        MemoryManager::Instance().Deallocate(node, false);
+        operator delete(node);
     }
 }
 }   // namespace ns_BSJobs_JobList_dtor
@@ -1830,7 +1831,7 @@ void* BSJobs_JobListLocal_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSJobs_JobListLocal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1850,7 +1851,7 @@ void* ScalarDeletingDestructor(BSJobs::JobThread* object, unsigned int flags)
 {
     BSThread_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

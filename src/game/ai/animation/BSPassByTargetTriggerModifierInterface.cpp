@@ -16,7 +16,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140f9b590  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_3917b636_operator_call {
@@ -437,7 +437,7 @@ void* DeleteBSPassByTargetTriggerModifierInterface(void* object, uint32_t flags)
     BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface = nullptr;
     BSIPassByTargetTriggerModifierSingleton_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
