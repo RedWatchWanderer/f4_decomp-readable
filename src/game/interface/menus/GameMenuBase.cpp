@@ -720,8 +720,8 @@ void BSFixedString_operator_assign();
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTOptional_HUDModeType_SetValue(char* self, char* arValue)
 {
-    uint8_t value1 = *((self + 0x8));
-    if (value1 != 0) {
+    uint8_t hasValue = *((self + 0x8));
+    if (hasValue != 0) {
         if (self != arValue) {
             BSFixedString_operator_assign();
         }

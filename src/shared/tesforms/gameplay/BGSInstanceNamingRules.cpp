@@ -554,14 +554,14 @@ uint64_t BGSInstanceNamingRules_RuleData_ctor_2(uint64_t self, uint64_t arCopy)
     BSFixedStringCS_ctor_2();
     BGSKeywordForm_ctor(self + 0x8);
     *reinterpret_cast<uint32_t*>(self + 0x28) = *reinterpret_cast<const uint32_t*>(arCopy + 0x28);
-    const uint8_t value451 = *reinterpret_cast<const uint8_t*>(arCopy + 0x2c);
-    *reinterpret_cast<uint8_t*>(self + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value451));
-    const uint8_t value561 = *reinterpret_cast<const uint8_t*>(arCopy + 0x2d);
-    *reinterpret_cast<uint8_t*>(self + 0x2d) = static_cast<uint8_t>(static_cast<uint32_t>(value561));
-    const uint16_t value631 = *reinterpret_cast<const uint16_t*>(arCopy + 0x2e);
-    *reinterpret_cast<uint16_t*>(self + 0x2e) = static_cast<uint16_t>(static_cast<uint32_t>(value631));
-    const uint8_t value711 = *reinterpret_cast<const uint8_t*>(arCopy + 0x30);
-    *reinterpret_cast<uint8_t*>(self + 0x30) = static_cast<uint8_t>(static_cast<uint32_t>(value711));
+    const uint8_t propertyBridgeArrayIndex = *reinterpret_cast<const uint8_t*>(arCopy + 0x2c);
+    *reinterpret_cast<uint8_t*>(self + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(propertyBridgeArrayIndex));
+    const uint8_t ruleOperator = *reinterpret_cast<const uint8_t*>(arCopy + 0x2d);
+    *reinterpret_cast<uint8_t*>(self + 0x2d) = static_cast<uint8_t>(static_cast<uint32_t>(ruleOperator));
+    const uint16_t index = *reinterpret_cast<const uint16_t*>(arCopy + 0x2e);
+    *reinterpret_cast<uint16_t*>(self + 0x2e) = static_cast<uint16_t>(static_cast<uint32_t>(index));
+    const uint8_t revert = *reinterpret_cast<const uint8_t*>(arCopy + 0x30);
+    *reinterpret_cast<uint8_t*>(self + 0x30) = static_cast<uint8_t>(static_cast<uint32_t>(revert));
     reinterpret_cast<BGSKeywordForm*>(self + 0x8)->CopyComponent(reinterpret_cast<BaseFormComponent*>(arCopy + 0x8));
     return self;
 }

@@ -498,9 +498,9 @@ extern char* TESObjectREFR_pPlayerRefr;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t LevelUpMenu_ProcessEvent(char* self, char* arEvt)
 {
-    char* value1 = *reinterpret_cast<char**>(arEvt);
-    if (value1 != 0) {
-        if (value1 == TESObjectREFR_pPlayerRefr) {
+    char* adder = *reinterpret_cast<char**>(arEvt);
+    if (adder != 0) {
+        if (adder == TESObjectREFR_pPlayerRefr) {
             uint32_t value3 = *reinterpret_cast<uint32_t*>((self - 0xB8));
             char* value4 = *reinterpret_cast<char**>((self - 0xB0));
             char* value5 = *reinterpret_cast<char**>((self - 0xC0));

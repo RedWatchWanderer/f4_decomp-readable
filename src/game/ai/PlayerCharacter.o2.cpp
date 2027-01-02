@@ -4111,11 +4111,11 @@ uint64_t BSTArray_Add_BSTransformDeltaEvent(uint64_t, uint64_t);
 
 uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTransformDeltaEvent(uint64_t self, uint64_t aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
-    if (value1 == 0) {
+    const uint64_t graph = *reinterpret_cast<const uint64_t*>(aspGraph);
+    if (graph == 0) {
         return BSContainer::Continue;
     }
-    BSTArray_Add_BSTransformDeltaEvent(*reinterpret_cast<const uint64_t*>(self), value1);
+    BSTArray_Add_BSTransformDeltaEvent(*reinterpret_cast<const uint64_t*>(self), graph);
     *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
     return BSContainer::Continue;
 }

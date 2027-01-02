@@ -630,8 +630,8 @@ void* CookingMenu::ExamineMenu_GetInitialObjectInstanceExtra()
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* ExamineMenu_GetModdedInventoryItem(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x548));
-    if (value1 == 0) {
+    char* moddedObject = *reinterpret_cast<char**>((self + 0x548));
+    if (moddedObject == 0) {
         reinterpret_cast<ExamineMenu*>(self)->CreateModdedInventoryItem();
     }
     char* value4 = *reinterpret_cast<char**>((self + 0x548));
@@ -951,8 +951,8 @@ char* BGSInventoryItem_GetDisplayFullName_uint(char*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* ExamineMenu_GetCurrentName(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x548));
-    if (value1 == 0) {
+    char* moddedObject = *reinterpret_cast<char**>((self + 0x548));
+    if (moddedObject == 0) {
         reinterpret_cast<ExamineMenu*>(self)->CreateModdedInventoryItem();
         char* value4 = *reinterpret_cast<char**>((self + 0x548));
         if (value4 != 0) {

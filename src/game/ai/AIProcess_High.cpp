@@ -8494,12 +8494,12 @@ extern unsigned char NiPoint3_ZERO[];
 
 uint64_t AIProcess_GetWeaponLastPos(layout::AIProcess* self, uint64_t aEquipIndex)
 {
-    HighProcessData* value1 = self->pHigh;
-    if (value1 != 0) {
+    HighProcessData* high = self->pHigh;
+    if (high != 0) {
         if (static_cast<uint32_t>(aEquipIndex) != 0) {
-            return (reinterpret_cast<uint64_t>(&value1->LeftWeaponLastPos));
+            return (reinterpret_cast<uint64_t>(&high->LeftWeaponLastPos));
         }
-        return (reinterpret_cast<uint64_t>(&value1->RightWeaponLastPos));
+        return (reinterpret_cast<uint64_t>(&high->RightWeaponLastPos));
     }
     return reinterpret_cast<uintptr_t>(NiPoint3_ZERO);
 }

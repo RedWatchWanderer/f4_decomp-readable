@@ -648,9 +648,9 @@ uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t HelpMessageManager_lambda_94bd1de9_operator_call(char* self, char* arData)
 {
-    char* value1 = *reinterpret_cast<char**>(arData);
-    if (value1 != 0) {
-        *reinterpret_cast<uint32_t*>((arData + 0x30)) = BGSMessage_GetConvertedDescription(value1, (arData + 0x10));
+    char* messageForm = *reinterpret_cast<char**>(arData);
+    if (messageForm != 0) {
+        *reinterpret_cast<uint32_t*>((arData + 0x30)) = BGSMessage_GetConvertedDescription(messageForm, (arData + 0x10));
     }
     return 1;
 }
@@ -941,10 +941,10 @@ char* HelpMessageManager_Data_ctor(char* self, char* arg1)
     *reinterpret_cast<uint32_t*>((self + 0x2C)) = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
     *reinterpret_cast<uint32_t*>((self + 0x30)) = *reinterpret_cast<uint32_t*>((arg1 + 0x30));
     *reinterpret_cast<uint32_t*>((self + 0x34)) = *reinterpret_cast<uint32_t*>((arg1 + 0x34));
-    uint8_t value11 = *((arg1 + 0x38));
-    *((self + 0x38)) = value11;
-    uint8_t value12 = *((arg1 + 0x39));
-    *((self + 0x39)) = value12;
+    uint8_t active = *((arg1 + 0x38));
+    *((self + 0x38)) = active;
+    uint8_t generateCompletionEvent = *((arg1 + 0x39));
+    *((self + 0x39)) = generateCompletionEvent;
     return self;
 }
 

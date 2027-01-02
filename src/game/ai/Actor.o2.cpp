@@ -15388,11 +15388,11 @@ uint64_t AIProcess_QueueUpdateMovmentTypeCache(uint64_t, uint8_t);
 
 uint32_t Actor_ProcessEvent_BSMovementDataChangedEvent(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x1c8);
-    if (value1 == 0) {
+    const uint64_t currentProcess = *reinterpret_cast<const uint64_t*>(self + 0x1c8);
+    if (currentProcess == 0) {
         return Continue;
     }
-    AIProcess_QueueUpdateMovmentTypeCache(value1, 1);
+    AIProcess_QueueUpdateMovmentTypeCache(currentProcess, 1);
     return Continue;
 }
 
@@ -15413,14 +15413,14 @@ void AIProcess_ActivateSubGraphIdleManagerRoot(char*, char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_ProcessEvent_BSSubGraphActivationUpdate(char* self, char* arEventC)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x1B8));
-    if (value1 != 0) {
+    char* currentProcess = *reinterpret_cast<char**>((self + 0x1B8));
+    if (currentProcess != 0) {
         uint8_t value2 = *((arEventC + 0x8));
         if (value2 != 0) {
-            AIProcess_ActivateSubGraphIdleManagerRoot(value1, (self - 0x148), arEventC);
+            AIProcess_ActivateSubGraphIdleManagerRoot(currentProcess, (self - 0x148), arEventC);
             return Continue;
         }
-        AIProcess_DeactivateSubGraphIdleManagerRoot(value1, (self - 0x148), arEventC);
+        AIProcess_DeactivateSubGraphIdleManagerRoot(currentProcess, (self - 0x148), arEventC);
         return Continue;
     }
     return Continue;
@@ -16771,9 +16771,9 @@ bhkCharacterController* AIProcess_GetCharController(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float Actor_DoGetMovementPitch(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x1D8));
-    if (value1 != 0) {
-        bhkCharacterController* pcon = AIProcess_GetCharController(value1);
+    char* currentProcess = *reinterpret_cast<char**>((self + 0x1D8));
+    if (currentProcess != 0) {
+        bhkCharacterController* pcon = AIProcess_GetCharController(currentProcess);
         if (pcon != 0) {
             return pcon->fPitchAngle;
         }
@@ -17169,9 +17169,9 @@ uint32_t hknpCharacterContext_getState(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_DoGetCharacterState(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x1D8));
-    if (value1 != 0) {
-        char* pcon = AIProcess_GetCharController(value1);
+    char* currentProcess = *reinterpret_cast<char**>((self + 0x1D8));
+    if (currentProcess != 0) {
+        char* pcon = AIProcess_GetCharController(currentProcess);
         if (pcon != 0) {
             return hknpCharacterContext_getState((pcon + 0x2A0));
         }
@@ -17896,9 +17896,9 @@ void AIProcess_RunQueuedAnimationActionAndAdjustments(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DoPostAnimationChannelUpdate(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x198));
-    if (value1 != 0) {
-        AIProcess_RunQueuedAnimationActionAndAdjustments(value1, (self - 0x168));
+    char* currentProcess = *reinterpret_cast<char**>((self + 0x198));
+    if (currentProcess != 0) {
+        AIProcess_RunQueuedAnimationActionAndAdjustments(currentProcess, (self - 0x168));
     }
 }
 
@@ -21470,10 +21470,10 @@ void UnsubscribeControllerFromWorld(bhkCharacterController* arCon)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_f6b56162_operator_call(char* self, char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(aspGraph);
-    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(value1))[19](value1);
-    char* value4 = *reinterpret_cast<char**>(self);
-    *value4 = result3;
+    char* graph = *reinterpret_cast<char**>(aspGraph);
+    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(graph))[19](graph);
+    char* graphPhysicsDriven = *reinterpret_cast<char**>(self);
+    *graphPhysicsDriven = result3;
     uint8_t value6 = *reinterpret_cast<uint8_t*>(*reinterpret_cast<char**>(self));
     return value6 == 0;
 }

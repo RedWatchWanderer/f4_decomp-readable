@@ -1521,8 +1521,8 @@ void BSScript_Internal_WritableStringTable_AddToStringTable(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptCustomEventHandler_lambda_529dcc57_operator_call(char* self, char* asEventName)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    char* result3 = reinterpret_cast<char*>(&reinterpret_cast<BSScript::IVMSaveLoadInterface*>(value1)->GetWritableStringTable());
+    char* saveLoadInterface = *reinterpret_cast<char**>(self);
+    char* result3 = reinterpret_cast<char*>(&reinterpret_cast<BSScript::IVMSaveLoadInterface*>(saveLoadInterface)->GetWritableStringTable());
     BSScript_Internal_WritableStringTable_AddToStringTable(result3, asEventName);
     return BSContainer::Continue;
 }

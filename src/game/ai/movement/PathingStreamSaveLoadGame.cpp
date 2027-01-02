@@ -1175,11 +1175,11 @@ uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t self, uint64_t arFirst, 
 {
     *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arFirst);
     *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arSecond);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arSecond);
-    if (value5 == 0) {
+    const uint64_t idleResult = *reinterpret_cast<const uint64_t*>(arSecond);
+    if (idleResult == 0) {
         return self;
     }
-    reinterpret_cast<DispatchInterface_21*>(value5)->SelectIdleResultIncRef();
+    reinterpret_cast<DispatchInterface_21*>(idleResult)->SelectIdleResultIncRef();
     return self;
 }
 

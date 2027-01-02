@@ -4320,11 +4320,11 @@ uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t self, uint64_t auiSlotIn
         if (static_cast<uint32_t>(auiSlotIndex) != 0) {
             return CombatInventoryItem::NONE;
         }
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x24);
-        return (static_cast<uint32_t>((static_cast<int32_t>(value3) >> 4)) & 15);
+        const uint32_t flags = *reinterpret_cast<const uint32_t*>(self + 0x24);
+        return (static_cast<uint32_t>((static_cast<int32_t>(flags) >> 4)) & 15);
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x24);
-    return (static_cast<uint32_t>((static_cast<int32_t>(value3) >> 4)) & 15);
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(self + 0x24);
+    return (static_cast<uint32_t>((static_cast<int32_t>(flags) >> 4)) & 15);
 }
 
 // @f4 0x1410508b0  game/ai/combat/CombatInventoryItem.cpp:865

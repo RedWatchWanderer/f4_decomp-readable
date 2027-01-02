@@ -5975,10 +5975,10 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 
 bool BSTSetBase_SetForEachConstShimFunctor_lambda_6c7925db_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t functor = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(akKey));
-    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(value1)) = callResult1;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value1));
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(functor)) = callResult1;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(functor));
     return value7 == static_cast<uint64_t>(0);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_6c7925db_operator_call

@@ -19459,9 +19459,9 @@ uint64_t BSScript_Object_IncRef(uint64_t);
 
 uint64_t BSTSmallSharedArray_BSScript_Internal_AttachedScript_ctor(uint64_t self, uint64_t arOther)
 {
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arOther);
-    *reinterpret_cast<uint32_t*>(self) = value101;
-    if (value101 == 1) {
+    const uint32_t size = *reinterpret_cast<const uint32_t*>(arOther);
+    *reinterpret_cast<uint32_t*>(self) = size;
+    if (size == 1) {
         if (self + 0x8 != 0) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
             *reinterpret_cast<uint64_t*>(self + 0x8) = (value391 & 0xfffffffffffffffeULL);

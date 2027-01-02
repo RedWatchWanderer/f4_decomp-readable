@@ -10566,12 +10566,12 @@ uint64_t TESObjectREFR_CopyInventoryList(uint64_t, uint64_t, uint32_t, uint8_t);
 
 uint32_t Workshop_lambda_02b4f902_operator_call(uint64_t self, uint64_t arspRef)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspRef);
-    if (value1 == 0) {
+    const uint64_t reference = *reinterpret_cast<const uint64_t*>(arspRef);
+    if (reference == 0) {
         return 1;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
-    TESObjectREFR_CopyInventoryList(value1, value3, 0, 1);
+    TESObjectREFR_CopyInventoryList(reference, value3, 0, 1);
     return 1;
 }
 

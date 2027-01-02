@@ -6529,11 +6529,11 @@ void SmallArray::BSTSmallArray_SpellItem_1_dtor()
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        uint32_t result3 = reinterpret_cast<IMovementPlayIdleResult*>(value1)->SelectIdleResultDecRef();
+    char* idleResult = *reinterpret_cast<char**>(self);
+    if (idleResult != 0) {
+        uint32_t result3 = reinterpret_cast<IMovementPlayIdleResult*>(idleResult)->SelectIdleResultDecRef();
         if (result3 == 0) {
-            delete reinterpret_cast<IMovementPlayIdleResult*>(value1);
+            delete reinterpret_cast<IMovementPlayIdleResult*>(idleResult);
         }
         return;
     }
@@ -8451,9 +8451,9 @@ namespace ns_GetBestFoodItemFunctor_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GetBestFoodItemFunctor_operator_call(char* arg0, char* arItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arItem);
-    if (value1 != 0) {
-        uint8_t isMagicItem = reinterpret_cast<TESBoundObject*>(value1)->IsMagicItem();
+    char* object = *reinterpret_cast<char**>(arItem);
+    if (object != 0) {
+        uint8_t isMagicItem = reinterpret_cast<TESBoundObject*>(object)->IsMagicItem();
         if (isMagicItem != 0) {
             char* value4 = *reinterpret_cast<char**>(arItem);
             uint8_t result6 = (*reinterpret_cast<uint8_t (***)(char*)>(value4))[113](value4);

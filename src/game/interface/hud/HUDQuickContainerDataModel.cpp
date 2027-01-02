@@ -3622,9 +3622,9 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 Arg1* HUDQuickContainerDataModel_lambda_511d3e05_operator_call(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->ahPickRef;
+	unsigned __int64 pickRef = apThis->ahPickRef;
 	apArg1->m_pObject = 0;
-	BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(v0);
+	BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pickRef);
 	return apArg1;
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_511d3e05_operator_call

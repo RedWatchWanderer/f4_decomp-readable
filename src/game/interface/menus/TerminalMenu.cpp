@@ -4961,8 +4961,8 @@ char* HackingGame_WordMapping_ctor_TerminalMenu(char* self, char* arg1)
 {
     BSFixedStringCS_ctor_2(self);
     reinterpret_cast<HackingGame::WordMapping*>(self)->uiPosition = reinterpret_cast<HackingGame::WordMapping*>(arg1)->uiPosition;
-    uint8_t value3 = *((arg1 + 0xC));
-    *((self + 0xC)) = value3;
+    uint8_t removed = *((arg1 + 0xC));
+    *((self + 0xC)) = removed;
     return self;
 }
 }   // namespace ns_HackingGame_WordMapping_ctor_TerminalMenu
@@ -5232,8 +5232,8 @@ char* HackingGame_WordMapping_operator_assign(char* arg0, char* arg1)
 {
     BSFixedStringCS_operator_assign(arg0);
     reinterpret_cast<HackingGame::WordMapping*>(arg0)->uiPosition = reinterpret_cast<HackingGame::WordMapping*>(arg1)->uiPosition;
-    uint8_t value3 = *((arg1 + 0xC));
-    *((arg0 + 0xC)) = value3;
+    uint8_t removed = *((arg1 + 0xC));
+    *((arg0 + 0xC)) = removed;
     return arg0;
 }
 }   // namespace ns_HackingGame_WordMapping_operator_assign
@@ -5302,9 +5302,9 @@ extern char* appTimer_uiLastTime;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void TerminalRunResultsCallback_operator_call(char* arg0)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
-    if (value1 != 0) {
-        if (appTimer_uiLastTime < value1) {
+    char* timeout = *reinterpret_cast<char**>((arg0 + 0x18));
+    if (timeout != 0) {
+        if (appTimer_uiLastTime < timeout) {
             TerminalRunResultsCallback_Run();
         }
         return;

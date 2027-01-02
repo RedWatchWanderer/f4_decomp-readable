@@ -919,9 +919,9 @@ void BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
     const uint8_t oldCullActive = *reinterpret_cast<const uint8_t*>(self + 0x3a);
     if (oldCullActive != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x35) = *reinterpret_cast<const uint32_t*>(arCullState);
-        const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
+        const uint8_t cullInstanced = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
         *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;
-        *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
+        *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(cullInstanced));
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(self + 0x35);

@@ -3239,12 +3239,12 @@ uint64_t bhkPhysicsSystem_ContainsBodyId(uint64_t, uint32_t);
 
 bool BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t functor = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(akKey);
-    const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value3, *reinterpret_cast<const uint32_t*>(value1 + 0x8));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value3, *reinterpret_cast<const uint32_t*>(functor + 0x8));
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(functor);
     *reinterpret_cast<uint8_t*>(value5) = static_cast<uint8_t>(callResult1);
-    const uint8_t value8 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(value1));
+    const uint8_t value8 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(functor));
     return value8 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call

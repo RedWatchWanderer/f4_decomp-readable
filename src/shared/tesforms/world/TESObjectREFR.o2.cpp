@@ -1631,20 +1631,20 @@ uint64_t TESObjectREFR_AttachEmbeddedWeapon(TESObjectREFR*, uint64_t, uint64_t);
 
 uint32_t TESObjectREFR_lambda_e4ebf25c_operator_call(lambda_e4ebf25c* self, BGSInventoryItem* arItem)
 {
-    TESBoundObject* value1 = arItem->pObject;
-    if (value1->cFormType != 0x2b) {
+    TESBoundObject* object = arItem->pObject;
+    if (object->cFormType != 0x2b) {
         return BSContainer::Continue;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x2a8);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(object) + 0x2a8);
     if ((static_cast<uint8_t>((value3 >> 0x13)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value1) + 0x2e0);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(object) + 0x2e0);
     if (value4 == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self->apRef3D);
-    TESObjectREFR_AttachEmbeddedWeapon(self->__this, reinterpret_cast<uint64_t>(value1), value7);
+    TESObjectREFR_AttachEmbeddedWeapon(self->__this, reinterpret_cast<uint64_t>(object), value7);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_e4ebf25c_operator_call
@@ -3454,9 +3454,9 @@ uint64_t BGSInventoryItem_GetInventoryValue(uint64_t, uint8_t);
 
 uint32_t TESObjectREFR_lambda_c68653e8_operator_call(lambda_c68653e8* self, uint64_t arItem)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->ivalue);
+    const uint64_t inventoryValue = reinterpret_cast<uint64_t>(self->ivalue);
     const uint64_t callResult1 = BGSInventoryItem_GetInventoryValue(arItem, 1);
-    *reinterpret_cast<uint32_t*>(value1) = (*reinterpret_cast<const uint32_t*>(value1) + static_cast<uint32_t>(callResult1));
+    *reinterpret_cast<uint32_t*>(inventoryValue) = (*reinterpret_cast<const uint32_t*>(inventoryValue) + static_cast<uint32_t>(callResult1));
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectREFR_lambda_c68653e8_operator_call

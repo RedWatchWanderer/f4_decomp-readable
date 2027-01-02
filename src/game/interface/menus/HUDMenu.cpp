@@ -706,8 +706,8 @@ bool HUDMenu::OnHUDMessage(const HUDData& arHUDData)
 uint32_t HUDMenu_ProcessEvent_RequestHUDModesEvent(char* self, char* arEvent)
 {
     char* v1 = *reinterpret_cast<char**>(arEvent);
-    char* v2 = *reinterpret_cast<char**>((v1 + 0xE8));
-    (*reinterpret_cast<void (***)(char*, char*, char*)>(v2))[5](v2, (self + 0x118), self);
+    char* powerArmorCompass = *reinterpret_cast<char**>((v1 + 0xE8));
+    (*reinterpret_cast<void (***)(char*, char*, char*)>(powerArmorCompass))[5](powerArmorCompass, (self + 0x118), self);
     return Continue;
 }
 

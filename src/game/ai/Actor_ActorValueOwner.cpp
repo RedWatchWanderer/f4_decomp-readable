@@ -2527,10 +2527,10 @@ extern char FixedStrings_strReloadSpeedMult[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_ActorValueOwner_lambda_c2498440_operator_call(char* self, char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(aspGraph);
-    if (value1 != 0) {
-        float value3 = *reinterpret_cast<float*>(*reinterpret_cast<char**>(self));
-        BShkbAnimationGraph_SetVariableImpl_float(value1, FixedStrings_strReloadSpeedMult, value3);
+    char* graph = *reinterpret_cast<char**>(aspGraph);
+    if (graph != 0) {
+        float reloadSpeed = *reinterpret_cast<float*>(*reinterpret_cast<char**>(self));
+        BShkbAnimationGraph_SetVariableImpl_float(graph, FixedStrings_strReloadSpeedMult, reloadSpeed);
     }
     return 1;
 }

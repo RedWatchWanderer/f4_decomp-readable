@@ -868,9 +868,9 @@ namespace ns_Actor_lambda_df9493e8_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_df9493e8_operator_call(char* self, char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(aspGraph);
-    if (value1 != 0) {
-        (*reinterpret_cast<void (***)(char*)>(value1))[20](value1);
+    char* graph = *reinterpret_cast<char**>(aspGraph);
+    if (graph != 0) {
+        (*reinterpret_cast<void (***)(char*)>(graph))[20](graph);
         char* value4 = *reinterpret_cast<char**>(aspGraph);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[5](value4, 0);
     }
@@ -882,9 +882,9 @@ uint32_t Actor_lambda_df9493e8_operator_call(char* self, char* aspGraph)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_df9493e8_helper_func_cdecl(char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(aspGraph);
-    if (value1 != 0) {
-        (*reinterpret_cast<void (***)(char*)>(value1))[20](value1);
+    char* graph = *reinterpret_cast<char**>(aspGraph);
+    if (graph != 0) {
+        (*reinterpret_cast<void (***)(char*)>(graph))[20](graph);
         char* value4 = *reinterpret_cast<char**>(aspGraph);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[5](value4, 0);
     }

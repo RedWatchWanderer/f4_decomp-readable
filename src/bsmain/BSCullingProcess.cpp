@@ -2272,11 +2272,11 @@ uint8_t BSCullingProcess_lambda_b7c0f22d_operator_call(uint64_t self, uint64_t a
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arData + 0x18);
     if ((value1 & 1) == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x18);
+        const uint32_t flags = *reinterpret_cast<const uint32_t*>(arData + 0x18);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
-        BSCullingGroup_AddP1(value4, value6, arData, (static_cast<uint8_t>((value2 >> 2)) & 1), (static_cast<uint8_t>((value2 >> 4)) & 1), (static_cast<uint8_t>((value2 >> 3)) & 1), value5);
+        BSCullingGroup_AddP1(value4, value6, arData, (static_cast<uint8_t>((flags >> 2)) & 1), (static_cast<uint8_t>((flags >> 4)) & 1), (static_cast<uint8_t>((flags >> 3)) & 1), value5);
         return 1;
     }
     return 1;

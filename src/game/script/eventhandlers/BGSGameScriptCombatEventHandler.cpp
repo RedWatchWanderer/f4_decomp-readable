@@ -15452,9 +15452,9 @@ void BSScript_Object_IncRef(char*);
 char* BSTSetKeyValuePolicy_ctor(char* self, char* arKey, const BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>&)
 {
     *reinterpret_cast<char**>(self) = *reinterpret_cast<char**>(arKey);
-    char* value2 = *reinterpret_cast<char**>(arKey);
-    if (value2 != 0) {
-        BSScript_Object_IncRef(value2);
+    char* scriptObject = *reinterpret_cast<char**>(arKey);
+    if (scriptObject != 0) {
+        BSScript_Object_IncRef(scriptObject);
     }
     return self;
 }

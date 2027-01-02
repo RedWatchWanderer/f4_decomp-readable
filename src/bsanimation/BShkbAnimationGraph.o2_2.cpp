@@ -4545,8 +4545,8 @@ uint64_t hkbBehaviorGraph_updateSyncOnActiveNodes(uint64_t, uint64_t);
 
 void hkbBehaviorGraph_publicUpdateActiveNodes(uint64_t self, uint64_t arContext)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1ac);
-    if (value1 == 0) {
+    const uint8_t updateActiveNodes = *reinterpret_cast<const uint8_t*>(self + 0x1ac);
+    if (updateActiveNodes == 0) {
         return;
     }
     hkbBehaviorGraph_updateActiveNodes(self, arContext, 0);

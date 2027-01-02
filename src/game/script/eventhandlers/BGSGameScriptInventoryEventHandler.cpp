@@ -4187,12 +4187,12 @@ void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_InventoryFilter(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    char* filter = *reinterpret_cast<char**>(self);
+    if (filter != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(filter));
         if (interlockedDecrement == 0) {
-            BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((value1 + 0x10));
-            MemoryManager::Instance().Deallocate(value1, false);
+            BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((filter + 0x10));
+            MemoryManager::Instance().Deallocate(filter, false);
         }
         return;
     }

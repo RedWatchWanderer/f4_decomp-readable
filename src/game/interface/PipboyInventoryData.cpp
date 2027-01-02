@@ -5057,8 +5057,8 @@ void PipboyArray_CreateElement_unsigned_int(char*, uint32_t);
 uint32_t PipboyInventoryData_lambda_88d973a9_operator_call(char* self, char* apItementry)
 {
     uint32_t id = PipboyValue_GetId(apItementry);
-    char* value3 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
-    PipboyArray_CreateElement_unsigned_int(value3, id);
+    char* sortedItemsData = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
+    PipboyArray_CreateElement_unsigned_int(sortedItemsData, id);
     return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_88d973a9_operator_call

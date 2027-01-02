@@ -24933,9 +24933,9 @@ bool Actor::IsFleeing()
     bool v1;
     struct { int64_t v; } w_v2;
 
-    uint8_t *this_00 = *(uint8_t **)(self + 0x328);
-    if (((this_00 != nullptr) && (this_00[0x18c] == (uint8_t)0x0)) && (this_00[0x18b] == (uint8_t)0x0)) {
-        v1 = ((CombatController *)(this_00))->IsFleeing();
+    uint8_t *combatController = *(uint8_t **)(self + 0x328);
+    if (((combatController != nullptr) && (combatController[0x18c] == (uint8_t)0x0)) && (combatController[0x18b] == (uint8_t)0x0)) {
+        v1 = ((CombatController *)(combatController))->IsFleeing();
         return v1;
     }
     if ((*(uint8_t ***)(self + 0x300) != nullptr) && (v1 = ((AIProcess *)(*(uint8_t ***)(self + 0x300)))->GetFleeing(), v1)) {

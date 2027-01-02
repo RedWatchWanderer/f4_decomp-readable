@@ -3468,8 +3468,8 @@ uint32_t BSScript_Internal_CollectObjectTypesFunctor_operator_call(uint64_t arg1
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    BSFixedString_operator_assign(value3 + (static_cast<uint64_t>(value2) * 8), asTypeName, value3, value2);
+    const uint64_t buffer = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+    BSFixedString_operator_assign(buffer + (static_cast<uint64_t>(value2) * 8), asTypeName, buffer, value2);
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 1);
     return BSContainer::Continue;
 }
@@ -3823,11 +3823,11 @@ uint64_t BSScript_Internal_IFuncCallQuery_PreSave(uint64_t, uint64_t);
 
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage(uint64_t arg1, uint64_t aMsg)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aMsg + 0x10);
-    if (value1 == 0) {
+    const uint64_t funcQuery = *reinterpret_cast<const uint64_t*>(aMsg + 0x10);
+    if (funcQuery == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Internal_IFuncCallQuery_PreSave(value1, *reinterpret_cast<const uint64_t*>(arg1));
+    BSScript_Internal_IFuncCallQuery_PreSave(funcQuery, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage
@@ -3857,11 +3857,11 @@ uint64_t BSScript_Array_PreSave(uint64_t, uint64_t);
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Array(uint64_t arg1, uint64_t apArray)
 {
     *reinterpret_cast<uint32_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x18) + 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apArray);
-    if (value2 == 0) {
+    const uint64_t scriptArray = *reinterpret_cast<const uint64_t*>(apArray);
+    if (scriptArray == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Array_PreSave(value2, *reinterpret_cast<const uint64_t*>(arg1));
+    BSScript_Array_PreSave(scriptArray, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 
@@ -3888,11 +3888,11 @@ uint64_t BSScript_Struct_PreSave(uint64_t, uint64_t);
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Struct(uint64_t arg1, uint64_t apStruct)
 {
     *reinterpret_cast<uint32_t*>(arg1 + 0x14) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x14) + 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apStruct);
-    if (value2 == 0) {
+    const uint64_t scriptStruct = *reinterpret_cast<const uint64_t*>(apStruct);
+    if (scriptStruct == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Struct_PreSave(value2, *reinterpret_cast<const uint64_t*>(arg1));
+    BSScript_Struct_PreSave(scriptStruct, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 
@@ -4024,11 +4024,11 @@ uint64_t BSScript_Internal_EventRelay_PreSave(uint64_t, uint64_t);
 
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint64(uint64_t arg1, uint64_t arg2, uint64_t aRelay)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aRelay);
-    if (value1 == 0) {
+    const uint64_t eventRelay = *reinterpret_cast<const uint64_t*>(aRelay);
+    if (eventRelay == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Internal_EventRelay_PreSave(value1, *reinterpret_cast<const uint64_t*>(arg1));
+    BSScript_Internal_EventRelay_PreSave(eventRelay, *reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 

@@ -2499,12 +2499,12 @@ extern "C" {
 
 void BSTScrapSet_SubgraphIdentifier_ForEach_lambda_d21a29df(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* treeRoot = *(void**)((uint8_t*)self + 0x10);
     void* param_rdx_ptr = arFunctor;
 
-    if (param_rcx_10 != nullptr)
+    if (treeRoot != nullptr)
     {
-        BSTBTreePolicy_IterateNode_SubgraphIdentifier(param_rcx_10, &param_rdx_ptr);
+        BSTBTreePolicy_IterateNode_SubgraphIdentifier(treeRoot, &param_rdx_ptr);
     }
 }
 
@@ -3625,15 +3625,15 @@ uint64_t BShkbUtils_GetActiveSyncInfo(uint64_t, uint64_t, uint64_t, uint64_t, ui
 
 uint32_t GetSyncInfoFunctor_operator_call(uint64_t arg1, uint64_t arGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arGraph + 0x370);
-    if (value1 == 0) {
+    const uint64_t projectDBData = *reinterpret_cast<const uint64_t*>(arGraph + 0x370);
+    if (projectDBData == 0) {
         return BSContainer::Stop;
     }
-    if (value1 + 0xd8 == 0) {
+    if (projectDBData + 0xd8 == 0) {
         return BSContainer::Stop;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    BShkbUtils_GetActiveSyncInfo(arGraph + 0x1c8, value1 + 0xd8, value2 + 0x40, value2 + 0x44, value2 + 0x48, value2);
+    BShkbUtils_GetActiveSyncInfo(arGraph + 0x1c8, projectDBData + 0xd8, value2 + 0x40, value2 + 0x44, value2 + 0x48, value2);
     return BSContainer::Stop;
 }
 }   // namespace ns_GetSyncInfoFunctor_operator_call

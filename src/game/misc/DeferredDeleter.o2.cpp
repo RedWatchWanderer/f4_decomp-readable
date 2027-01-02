@@ -1191,12 +1191,12 @@ uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, 
 uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
     char* oldProcessedItem = *reinterpret_cast<char**>(arProcessedItem);
-    char* value2 = *reinterpret_cast<char**>(aItem);
-    if (oldProcessedItem != value2) {
-        if (value2 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x30)));
+    char* queuedFile = *reinterpret_cast<char**>(aItem);
+    if (oldProcessedItem != queuedFile) {
+        if (queuedFile != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((queuedFile + 0x30)));
         }
-        *reinterpret_cast<char**>(arProcessedItem) = value2;
+        *reinterpret_cast<char**>(arProcessedItem) = queuedFile;
         if (oldProcessedItem != 0) {
             long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldProcessedItem + 0x30)));
             if (interlockedDecrement == 0) {

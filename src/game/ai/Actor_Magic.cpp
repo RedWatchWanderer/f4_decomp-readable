@@ -7416,15 +7416,15 @@ uint32_t Actor_Magic_lambda_b12e2cbe_operator_call(uint64_t self, uint64_t arIte
 {
     const uint64_t callResult1 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
+        const uint64_t functor = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(functor);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arItem);
         if (value4 == value3) {
-            BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(arItem, value2);
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
+            BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(arItem, functor);
+            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(functor + 0x18);
             return static_cast<uint32_t>(value6 == static_cast<uint64_t>(0));
         }
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(functor + 0x18);
         return static_cast<uint32_t>(value5 == static_cast<uint64_t>(0));
     }
     return 1;

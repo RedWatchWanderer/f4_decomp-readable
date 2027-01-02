@@ -1623,12 +1623,12 @@ extern "C" {
 
 void BSTScrapSet_ForEach(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* treeRoot = *(void**)((uint8_t*)self + 0x10);
     void* param_rdx_ptr = arFunctor;
 
-    if (param_rcx_10 != nullptr)
+    if (treeRoot != nullptr)
     {
-        BSTBTreePolicy_IterateNode_BSPointerHandle(param_rcx_10, &param_rdx_ptr);
+        BSTBTreePolicy_IterateNode_BSPointerHandle(treeRoot, &param_rdx_ptr);
     }
 }
 

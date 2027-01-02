@@ -2507,8 +2507,8 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* self, void* pForm)
 {
-    char* v2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
-    BGSSaveGameBuffer_SaveFormID_TESForm(v2, pForm, 0);
+    char* saveGameBuffer = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
+    BGSSaveGameBuffer_SaveFormID_TESForm(saveGameBuffer, pForm, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_FavoritesMenu_lambda_1cbf6be0_operator_call

@@ -2461,8 +2461,8 @@ uint64_t PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(uint64_t self,
     if (static_cast<uint8_t>(aSuppressMessages) != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter + 1);
     }
-    const uint8_t value421 = *reinterpret_cast<const uint8_t*>(self + 0x1);
-    if (value421 != 0) {
+    const uint8_t suppressAudio = *reinterpret_cast<const uint8_t*>(self + 0x1);
+    if (suppressAudio != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter + 1);
     }
     return self;

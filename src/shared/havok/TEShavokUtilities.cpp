@@ -2341,10 +2341,10 @@ uint64_t bhkUtilFunctions_GetTriangleCountOfShape(uint64_t);
 
 uint32_t TEShavokUtilities_lambda_b390bd1b_operator_call(uint64_t self, uint64_t apColObj)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t colTriCount = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult1 = bhkNPCollisionObject_GetShape(apColObj);
     const uint64_t callResult2 = bhkUtilFunctions_GetTriangleCountOfShape(callResult1);
-    *reinterpret_cast<uint32_t*>(value1) = (*reinterpret_cast<const uint32_t*>(value1) + static_cast<uint32_t>(callResult2));
+    *reinterpret_cast<uint32_t*>(colTriCount) = (*reinterpret_cast<const uint32_t*>(colTriCount) + static_cast<uint32_t>(callResult2));
     return 0;
 }
 

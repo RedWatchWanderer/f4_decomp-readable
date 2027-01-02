@@ -17833,12 +17833,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 uint32_t TESObjectCELL_lambda_5848695d_operator_call(uint64_t self, layout::NiPointer_NiNode* arspNode)
 {
-    NiNode* value1 = arspNode->m_pObject;
-    if (value1 == 0) {
+    NiNode* node = arspNode->m_pObject;
+    if (node == 0) {
         return BSContainer::Continue;
     }
     const uint64_t multiCellVisibilityData = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(value1));
+    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(node));
     return BSContainer::Continue;
 }
 }   // namespace ns_TESObjectCELL_lambda_5848695d_operator_call
@@ -17850,12 +17850,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(layout::NiPointer_NiNode* arspNode)
 {
-    NiNode* value1 = arspNode->m_pObject;
-    if (value1 == 0) {
+    NiNode* node = arspNode->m_pObject;
+    if (node == 0) {
         return 1;
     }
     const uint64_t multiCellVisibilityData = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(value1));
+    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(multiCellVisibilityData, reinterpret_cast<uint64_t>(node));
     return 1;
 }
 

@@ -535,8 +535,8 @@ void BSSystemFileStreamer_QueryHitMissStats(uint64_t aHit, uint64_t aMiss, uint6
 {
     const uint64_t callResult1 = BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1a8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b0);
-    *reinterpret_cast<uint64_t*>(aHit) = (value2 - value3);
+    const uint64_t misses = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b0);
+    *reinterpret_cast<uint64_t*>(aHit) = (value2 - misses);
     *reinterpret_cast<uint64_t*>(aMiss) = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b0);
     *reinterpret_cast<uint64_t*>(aPinHit) = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b8);
     *reinterpret_cast<uint64_t*>(aPinMiss) = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1c0);

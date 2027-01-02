@@ -1015,13 +1015,13 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_29f1d852_operator_call(char* self, 
         char* f18;
     };
     Local20 out1;
-    char* value1 = *reinterpret_cast<char**>(aspCallbackList);
-    if (value1 != 0) {
+    char* callbackList = *reinterpret_cast<char**>(aspCallbackList);
+    if (callbackList != 0) {
         out1.f0 = *reinterpret_cast<char**>(self);
         out1.f8 = *reinterpret_cast<char**>((self + 0x8));
         out1.f10 = *reinterpret_cast<char**>((self + 0x10));
         out1.f18 = *reinterpret_cast<char**>((self + 0x18));
-        BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce((value1 + 0x30), &out1);
+        BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce((callbackList + 0x30), &out1);
     }
     return BSContainer::Continue;
 }
@@ -1042,9 +1042,9 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_ebcbc740_operator_call(lambda_ebcbc
     char* result2 = BSTObjectArena_Reserve_GameScript(self->objsToDestruct);
     if (result2 != 0) {
         *reinterpret_cast<char**>(result2) = reinterpret_cast<char*>(aspCallbacks->pPtr);
-        AnimationCallbacks* value4 = aspCallbacks->pPtr;
-        if (value4 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value4->uiRefCount));
+        AnimationCallbacks* callbacks = aspCallbacks->pPtr;
+        if (callbacks != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&callbacks->uiRefCount));
         }
     }
     return BSContainer::Continue;
