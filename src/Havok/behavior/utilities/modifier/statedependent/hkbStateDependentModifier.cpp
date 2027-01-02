@@ -34,9 +34,9 @@ public:
 class hkbModifier : public hkbNode
 {
 public:
-    hkbModifier(hkbNodeType c0) : hkbNode(c0), m_enable((uint8_t)0x1) {}
+    hkbModifier(hkbNodeType c0) : hkbNode(c0), m_enable_m_bool((uint8_t)0x1) {}
 
-    uint8_t m_enable;   // 50
+    uint8_t m_enable_m_bool;   // 50
     uint8_t pad51[0x7];
 };
 

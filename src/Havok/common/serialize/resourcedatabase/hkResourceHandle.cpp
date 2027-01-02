@@ -290,13 +290,13 @@ class hkMemoryResourceHandle
 {
 public:
     uint8_t unknown008[0x10];
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     virtual char const* getName(hkStringBuf& string) const;
 };
 
 char const* hkMemoryResourceHandle_getName(hkMemoryResourceHandle const* object, hkStringBuf& buffer)
 {
-    uint64_t name = object->m_name & 0xfffffffffffffffeull;
+    uint64_t name = object->m_name_m_stringAndFlag & 0xfffffffffffffffeull;
     if (name != 0)
         return (char const*)name;
     return "null";

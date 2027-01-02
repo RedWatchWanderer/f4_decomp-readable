@@ -7,7 +7,7 @@ extern const float real_40000000;   // 2.0f
 struct hkbBlenderGeneratorChild {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
@@ -20,7 +20,7 @@ public:
     enum { FLAG_SMOOTH_GENERATOR_WEIGHTS = 4, FLAG_PARAMETRIC_BLEND = 16 };
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;

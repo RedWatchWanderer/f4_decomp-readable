@@ -571,15 +571,15 @@ struct MotionPropertiesIdTag;
 struct hknpMotionPropertiesId:hkHandle<unsigned short,0xffff,MotionPropertiesIdTag>{enum Preset { PRESET_DYNAMIC=1 };};
 class hknpMotionProperties {public:
  struct FreeListArrayOperations;
- unsigned m_isExclusive,field04;unsigned __int64 field08,field10,field18,field20,field28,field30;
+ unsigned m_nextFree,field04;unsigned __int64 field08,field10,field18,field20,field28,field30;
  unsigned char m_numDeactivationFrequencyPasses,field39;unsigned short field3a;unsigned field3c;
  void setPreset(hknpMotionPropertiesId::Preset,float,float);
- __forceinline hknpMotionProperties():m_isExclusive(0){setPreset(hknpMotionPropertiesId::PRESET_DYNAMIC,9.81f,1.0f);}
+ __forceinline hknpMotionProperties():m_nextFree(0){setPreset(hknpMotionPropertiesId::PRESET_DYNAMIC,9.81f,1.0f);}
 };
 struct hknpMotionProperties::FreeListArrayOperations {
  __forceinline static void setEmpty(hknpMotionProperties& value,int next) {
   new(&value)hknpMotionProperties;
-  value.m_isExclusive=next;
+  value.m_nextFree=next;
   value.m_numDeactivationFrequencyPasses=0xff;
  }
 };

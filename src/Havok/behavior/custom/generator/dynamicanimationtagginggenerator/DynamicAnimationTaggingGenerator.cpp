@@ -19,12 +19,12 @@ struct GeneratorPartitionInfoStandIn {
 struct DynamicAnimationTaggingGenerator {
     const void* vtable;                           // 0x00
     unsigned char pad08[0x28];                    // 0x08
-    uint64_t m_userData;                               // 0x30
+    uint64_t flags;                               // 0x30
     unsigned char pad38[0x18];                    // 0x38
     GeneratorPartitionInfoStandIn partitionInfo;  // 0x50
     uint64_t m_syncInfo;                             // 0x78
     unsigned char pad80[0x10];                    // 0x80
-    DynamicAnimationTaggingGenerator* m_pDefaultGenerator;           // 0x90
+    DynamicAnimationTaggingGenerator* defaultGenerator;           // 0x90
 };
 
 extern "C" {
@@ -39,9 +39,9 @@ DynamicAnimationTaggingGenerator* DynamicAnimationTaggingGenerator_ctor(DynamicA
     self->vtable = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&self->partitionInfo);
     self->m_syncInfo = 0;
-    self->m_userData |= 1;
+    self->flags |= 1;
     self->vtable = DynamicAnimationTaggingGenerator_vftable;
-    self->m_pDefaultGenerator = nullptr;
+    self->defaultGenerator = nullptr;
     return self;
 }
 

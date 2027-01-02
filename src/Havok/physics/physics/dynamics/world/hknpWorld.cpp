@@ -11142,7 +11142,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_coreShape;
+    __declspec(align(16)) const hknpShape* m_shape;
     const void* m_maskOwner; // not read by these functions
     const hknpShapeKeyMask* m_mask;
 };
@@ -11407,7 +11407,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_coreShape;
+    __declspec(align(16)) const hknpShape* m_shape;
     const void* m_maskOwner; // not read by these functions
     const hknpShapeKeyMask* m_mask;
 };
@@ -16323,7 +16323,7 @@ struct hkMemoryRouter;
 struct hknpConstraint
 {
     uint8_t pad0[0x8];
-    hkpConstraintData* m_data; // +0x8
+    hkpConstraintData* m_data_m_pntr; // +0x8
     uint8_t pad10[0x16];
     unsigned short m_runtimeSize; // +0x26
     void* m_runtime; // +0x28
@@ -16371,11 +16371,11 @@ hknpConstraint* hknpConstraint_ScalarDeletingDestructor(hknpConstraint* self, in
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m_heap->blockFree(value, runtimeSize);
         value3 = value;
     }
-    if (self->m_data != 0)
+    if (self->m_data_m_pntr != 0)
     {
-        HkRemoveReference(self->m_data);
+        HkRemoveReference(self->m_data_m_pntr);
     }
-    self->m_data = 0;
+    self->m_data_m_pntr = 0;
     if ((flags & 1) != 0)
     {
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m_heap->blockFree(self, 0x38);

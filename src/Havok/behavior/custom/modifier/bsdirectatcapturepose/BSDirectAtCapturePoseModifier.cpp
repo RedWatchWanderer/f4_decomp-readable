@@ -120,18 +120,18 @@ public:
     int unk50;
     int unk54;
     int m_capturePoseEventId;
-    unsigned char m_capturePoseOnActivate;
-    unsigned char m_capturePose;
+    unsigned char m_capturePoseOnActivate_m_bool;
+    unsigned char m_capturePose_m_bool;
 };
 
-static_assert(offsetof(BSDirectAtCapturePoseModifier, m_capturePoseOnActivate) == 0x5C, "");
-static_assert(offsetof(BSDirectAtCapturePoseModifier, m_capturePose) == 0x5D, "");
+static_assert(offsetof(BSDirectAtCapturePoseModifier, m_capturePoseOnActivate_m_bool) == 0x5C, "");
+static_assert(offsetof(BSDirectAtCapturePoseModifier, m_capturePose_m_bool) == 0x5D, "");
 
 // Reads one byte of state and copies it to the adjacent byte, returning the value.
 int BSDirectAtCapturePoseModifier::activate()
 {
-    int result = m_capturePoseOnActivate;
-    m_capturePose = result;
+    int result = m_capturePoseOnActivate_m_bool;
+    m_capturePose_m_bool = result;
     return result;
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_activate

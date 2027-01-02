@@ -1724,13 +1724,13 @@ public:
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
-    uint64_t m_userData;   // meaning unknown
+    uint64_t m_userData;
     uint64_t uiUnknown28;   // meaning unknown
-    uint64_t m_generatorOutput;   // meaning unknown
-    uint64_t m_name;   // meaning unknown
-    uint64_t m_ragdollDriver;   // meaning unknown
-    uint64_t m_ragdollInterface;   // meaning unknown
-    uint64_t m_characterControllerDriver;   // meaning unknown
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
     hkbFootIkDriver* m_footIkDriver;   // +0x58, name guessed from the call made on it
 };
 

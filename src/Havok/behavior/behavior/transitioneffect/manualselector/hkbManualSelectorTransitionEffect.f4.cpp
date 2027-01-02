@@ -266,7 +266,7 @@ public:
     uint64_t m_userData;
     uint64_t unk28;
     uint64_t m_generatorOutput;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t m_ragdollDriver_m_pntr;
     uint64_t m_ragdollInterface_m_pntr;
     uint64_t m_characterControllerDriver_m_pntr;
@@ -319,12 +319,12 @@ public:
     virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const;
 
     uint64_t unk08;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     short m_id;  // src: Havok
 };
 
@@ -361,12 +361,12 @@ public:
 
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;

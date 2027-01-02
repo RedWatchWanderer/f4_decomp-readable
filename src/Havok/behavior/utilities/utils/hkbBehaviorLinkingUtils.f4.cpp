@@ -318,12 +318,12 @@ class hkbSequence
 public:
     uint64_t unk00; // src: reasoned name
     uint64_t unk08; // src: reasoned name
-    uint64_t m_variableBindingSet; // src: reasoned name
+    uint64_t m_variableBindingSet_m_pntr; // src: reasoned name
     uint64_t m_cachedBindables_m_data; // src: reasoned name
     uint64_t unk20; // src: reasoned name
     uint64_t unk28; // src: reasoned name
     uint64_t m_userData; // src: PDB 1.10.155 (name)
-    uint64_t m_name; // src: reasoned name
+    uint64_t m_name_m_stringAndFlag; // src: reasoned name
     uint64_t unk40; // src: reasoned name
     uint64_t m_nodeInfo; // src: PDB 1.10.155 (name)
     uint64_t unk50; // src: reasoned name
@@ -483,12 +483,12 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint16_t m_id;
     uint8_t m_cloneState_m_storage;
     uint8_t m_type;  // src: PDB 1.10.155 (name)

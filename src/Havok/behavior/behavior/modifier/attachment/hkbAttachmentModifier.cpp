@@ -360,7 +360,7 @@ public:
     uint64_t m_userData;
     uint64_t unk28;
     uint64_t m_generatorOutput;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     hkbRagdollDriver* m_ragdollDriver;
 };
 
@@ -403,12 +403,12 @@ class hkbBehaviorGraph {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
     uint64_t m_nodeInfo;
     uint64_t unk50;
@@ -479,12 +479,12 @@ public:
 
 class hkbModifier : public hkReferencedObject {
 public:
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
     uint64_t m_nodeInfo;
     uint64_t unk50;

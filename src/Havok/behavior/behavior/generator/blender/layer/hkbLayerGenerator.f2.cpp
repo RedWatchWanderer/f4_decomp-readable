@@ -180,7 +180,7 @@ class hkbLayer {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
@@ -193,7 +193,7 @@ public:
     virtual ~hkbGenerator();
     virtual bool isValid(hkbCharacter const* character, hkStringPtr& errorString) const;
     uint64_t unk08;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;

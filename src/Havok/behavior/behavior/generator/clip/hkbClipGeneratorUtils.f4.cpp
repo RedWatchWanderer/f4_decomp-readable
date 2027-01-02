@@ -111,7 +111,7 @@ class hkaSkeleton
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t m_parentIndices_m_data;
     uint64_t unk20;
     uint64_t m_bones_m_data;
@@ -211,7 +211,7 @@ public:
 
     uint64_t m_userData;
 
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
 
     uint64_t unk40;
 

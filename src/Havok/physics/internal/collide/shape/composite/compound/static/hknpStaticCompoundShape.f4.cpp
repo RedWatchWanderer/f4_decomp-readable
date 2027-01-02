@@ -1933,7 +1933,7 @@ struct hknpStaticCompoundShapeTree : hkcdStaticTree::Tree<hkcdStaticTree::Dynami
 class hknpStaticCompoundShapeData : public hkReferencedObject
 {
 public:
-    hknpStaticCompoundShapeTree m_aabbTree;  // meaning unknown
+    hknpStaticCompoundShapeTree m_aabbTree;
 };
 
 class hkRefCountedProperties;
@@ -1979,7 +1979,7 @@ struct hkFreeListArray
 
 struct hknpShapeSignals
 {
-    void* m_shapeMutated;  // meaning unknown
+    void* m_shapeMutated;
     void* uiUnknown08;  // meaning unknown
 };
 

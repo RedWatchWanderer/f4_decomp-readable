@@ -266,7 +266,7 @@ struct hkpWrappedConstraintData
 {
     void SetWrappedConstraintData(void* apData);
     uint8_t pad0[0x18];
-    void* m_constraintData; // +0x18
+    void* m_constraintData_m_pntr; // +0x18
 };
 
 static inline void HkAddReference(void* p)
@@ -310,19 +310,19 @@ void hkpWrappedConstraintData::SetWrappedConstraintData(void* apData)
     {
         HkAddReference(apData);
     }
-    if (this->m_constraintData != 0)
+    if (this->m_constraintData_m_pntr != 0)
     {
-        HkRemoveReference(this->m_constraintData);
+        HkRemoveReference(this->m_constraintData_m_pntr);
     }
     if (apData != 0)
     {
         HkAddReference(apData);
     }
-    if (this->m_constraintData != 0)
+    if (this->m_constraintData_m_pntr != 0)
     {
-        HkRemoveReference(this->m_constraintData);
+        HkRemoveReference(this->m_constraintData_m_pntr);
     }
-    this->m_constraintData = apData;
+    this->m_constraintData_m_pntr = apData;
 }
 
 // @f4 0x1419c8ca0  Havok/physics/constraint/data/wrapper/hkpWrappedConstraintData.h:23

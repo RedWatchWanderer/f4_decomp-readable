@@ -15,10 +15,10 @@ struct BSIsActiveModifier
     uint8_t pad8[0x28];
     __int64 m_userData; // +0x30
     uint8_t pad38[0x18];
-    unsigned char m_enable; // +0x50
+    unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0x7];
     void* m58; // +0x58
-    uint8_t m_bIsActive4;
+    uint8_t m_bIsActive4_m_bool;
     uint8_t m_bInvertActive4; // +0x60
     BSIsActiveModifier();
 };
@@ -29,10 +29,10 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 BSIsActiveModifier::BSIsActiveModifier()
 {
     hkbNode_ctor_hkbNodeType(this, 0x71);
-    this->m_enable = 1;
+    this->m_enable_m_bool = 1;
     (&this->m0)[0] = BSIsActiveModifier_vftable;
     (&this->m58)[0] = 0;
-    this->m_bIsActive4 = 0x0; this->m_bInvertActive4 = 0x0;
+    this->m_bIsActive4_m_bool = 0x0; this->m_bInvertActive4 = 0x0;
     (&this->m_userData)[0] |= 2;
 }
 }   // namespace ns_BSIsActiveModifier_ctor

@@ -132,7 +132,7 @@ struct Object2;
 struct hkbTwistModifier
 {
     uint8_t pad0[0x50];
-    unsigned char m_enable; // +0x50
+    unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0xf];
     unsigned char m60; // +0x60
 };
@@ -164,7 +164,7 @@ void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m_enable = mod->m_enable;
+    apArg1->m_enable = mod->m_enable_m_bool;
     apArg1->m0 = hkbTwistModifier_vftable;
     (&apArg1->m_boneChainIndices_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m_boneChainIndices_m_data = 0;

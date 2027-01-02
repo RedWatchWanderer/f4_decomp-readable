@@ -35,7 +35,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
     uint64_t m_nodeInfo;
     uint64_t unk50;
@@ -46,7 +46,7 @@ public:
     uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t m_patchedBindingInfo;
+    uint64_t m_patchedBindingInfo_m_pntr;
     uint64_t m_fromGenerator;
     uint64_t m_toGenerator;
 };
@@ -97,7 +97,7 @@ public:
     uint64_t m_userData;
     uint64_t unk28;
     uint64_t m_generatorOutput;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t m_ragdollDriver_m_pntr;
     uint64_t m_ragdollInterface_m_pntr;
     uint64_t m_characterControllerDriver_m_pntr;
@@ -170,7 +170,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
 };
 
@@ -188,7 +188,7 @@ public:
     int8_t m_selfTransitionMode;  // src: Havok
     int8_t m_eventMode;           // src: Havok
     int8_t m_defaultEventMode;    // src: Havok
-    uint64_t m_patchedBindingInfo;
+    uint64_t m_patchedBindingInfo_m_pntr;
     hkbGenerator* m_fromGenerator;  // src: Havok
     hkbGenerator* m_toGenerator;    // src: Havok
 };

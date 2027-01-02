@@ -86,12 +86,12 @@ public:
     uint8_t unknown008[0x78];
     float m_timeSinceBegin;
     float m_timeStep;
-    uint8_t m_initNextModify;
+    uint8_t m_initNextModify_m_bool;
 };
 
 void hkbGetUpModifier_activate(hkbGetUpModifier* object, const hkbContext& context)
 {
-    object->m_initNextModify = 1;
+    object->m_initNextModify_m_bool = 1;
     object->m_timeSinceBegin = 0.0f;
     object->m_timeStep = 0.0f;
 }

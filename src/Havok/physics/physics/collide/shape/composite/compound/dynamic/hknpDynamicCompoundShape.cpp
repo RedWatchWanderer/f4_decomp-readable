@@ -186,7 +186,7 @@ struct hkSignal1
 class hknpShapeSignals
 {
 public:
-    hkSignal1<unsigned char> m_shapeMutated;  // meaning unknown
+    hkSignal1<unsigned char> m_shapeMutated;
 };
 
 class hknpCompoundShape : public hknpCompositeShape

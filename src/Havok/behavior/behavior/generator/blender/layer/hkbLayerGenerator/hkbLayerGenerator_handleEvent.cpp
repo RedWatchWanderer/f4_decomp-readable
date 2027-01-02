@@ -26,7 +26,7 @@ public:
     void* m_userData;
     void* unk28;
     hkbGeneratorOutput* m_generatorOutput;
-    void* m_name;
+    void* m_name_m_stringAndFlag;
     hkbRagdollDriver* m_ragdollDriver_m_pntr;
     hkbRagdollInterface* m_ragdollInterface_m_pntr;
     hkbCharacterControllerDriver* m_characterControllerDriver_m_pntr;
@@ -55,7 +55,7 @@ class hkbVariableBindingSet;
 class hkbLayer : public hkReferencedObject
 {
 public:
-    hkbVariableBindingSet* m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet_m_pntr;
     void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
@@ -75,12 +75,12 @@ class hkbNodeInfo;
 class hkbNode : public hkReferencedObject
 {
 public:
-    hkbVariableBindingSet* m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet_m_pntr;
     void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
     void* m_userData;
-    void* m_name;
+    void* m_name_m_stringAndFlag;
     void* unk40;
     hkbNodeInfo* m_nodeInfo;
     void* unk50;

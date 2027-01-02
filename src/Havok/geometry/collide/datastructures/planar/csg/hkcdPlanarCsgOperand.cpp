@@ -4157,7 +4157,7 @@ class hkcdPlanarCsgOperand : public hkReferencedObject
 public:
     void setDanglingGeometry(hkcdPlanarGeometry* geom);
 
-    uint64_t m_geometry;
+    uint64_t m_geometry_m_pntr;
     hkRefPtr<hkcdPlanarGeometry> m_danglingGeometry;
 };
 
@@ -4206,8 +4206,8 @@ class hkcdPlanarCsgOperand : public hkReferencedObject
 public:
     void setRegions(hkcdConvexCellsTree3D* regions);
 
-    uint64_t m_geometry;
-    uint64_t m_danglingGeometry;
+    uint64_t m_geometry_m_pntr;
+    uint64_t m_danglingGeometry_m_pntr;
     uint64_t m_solid_m_pntr;
     uint64_t m_geomSources_m_data;
     uint64_t unk030;
@@ -4306,8 +4306,8 @@ class hkcdPlanarCsgOperand : public hkReferencedObject
 public:
     void setSolid(hkcdPlanarSolid* solid);
 
-    uint64_t m_geometry;
-    uint64_t m_danglingGeometry;
+    uint64_t m_geometry_m_pntr;
+    uint64_t m_danglingGeometry_m_pntr;
     hkRefPtr<hkcdPlanarSolid> m_solid;
 };
 

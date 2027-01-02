@@ -52,7 +52,7 @@ struct Object2;
 struct hkbMoveBoneAttachmentModifier
 {
     uint8_t pad0[0x50];
-    unsigned char m_enable; // +0x50
+    unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0x7];
     int m_activateEventId; // +0x58
     uint8_t pad5c[0x4];
@@ -83,7 +83,7 @@ void* hkbMoveBoneAttachmentModifier_ctor_2(Object2* apArg1, hkbMoveBoneAttachmen
 {
     hkbNode_ctor(apArg1, other);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m_enable = other->m_enable;
+    apArg1->m_enable = other->m_enable_m_bool;
     apArg1->m0 = hkbMoveBoneAttachmentModifier_vftable;
     apArg1->m_activateEventId = other->m_activateEventId;
     hkStringPtr_ctor_2(&apArg1->m_attachment, &other->m60);

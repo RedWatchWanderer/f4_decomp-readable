@@ -7868,7 +7868,7 @@ template void hkArrayBase<hkArray<hkVector4f,hkContainerHeapAllocator> >::_clear
 // @f4 0x141825c30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkFourTransposedPointsf_clearAndDeallocate {
 struct hkFourTransposedPointsf {
-    uint64_t m_vertices[6];   // size 0x30
+    uint64_t f[6];   // size 0x30
 };
 }   // namespace ns_hkArrayBase_hkFourTransposedPointsf_clearAndDeallocate
 template void hkArrayBase<ns_hkArrayBase_hkFourTransposedPointsf_clearAndDeallocate::hkFourTransposedPointsf>::_clearAndDeallocate(hkMemoryAllocator&);
@@ -7876,7 +7876,7 @@ template void hkArrayBase<ns_hkArrayBase_hkFourTransposedPointsf_clearAndDealloc
 // @f4 0x141825c80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkSphere_clearAndDeallocate {
 struct hkSphere {
-    uint64_t m_pos[2];
+    uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_hkSphere_clearAndDeallocate
 template void hkArrayBase<ns_hkArrayBase_hkSphere_clearAndDeallocate::hkSphere>::_clearAndDeallocate(hkMemoryAllocator&);
@@ -7926,7 +7926,7 @@ template ns_hkArrayBase_hkgpConvexHullImpl_SortedEdge_expandOne::SortedEdge& hkA
 // @f4 0x141825da0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkSphere_expandOne {
 struct hkSphere {
-    uint64_t m_pos[2];   // size 0x10
+    uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkSphere_expandOne
 template ns_hkArrayBase_hkSphere_expandOne::hkSphere& hkArrayBase<ns_hkArrayBase_hkSphere_expandOne::hkSphere>::_expandOne(hkMemoryAllocator&);
@@ -9234,7 +9234,7 @@ template void hkArray<hkArray<hkVector4f,hkContainerHeapAllocator>, hkContainerH
 // @f4 0x141827a40  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkFourTransposedPointsf {
 struct hkFourTransposedPointsf {
-    uint64_t m_vertices[6];
+    uint64_t f[6];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkFourTransposedPointsf
 template void hkArray<ns_hkArray_clearAndDeallocate_hkFourTransposedPointsf::hkFourTransposedPointsf, hkContainerHeapAllocator>::clearAndDeallocate();
@@ -9242,7 +9242,7 @@ template void hkArray<ns_hkArray_clearAndDeallocate_hkFourTransposedPointsf::hkF
 // @f4 0x141827aa0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkSphere_hkContainerTempAllocator_clearAndDeallocate {
 struct hkSphere {
-    uint64_t m_pos[2];
+    uint64_t f[2];
 };
 }   // namespace ns_hkArray_hkSphere_hkContainerTempAllocator_clearAndDeallocate
 template void hkArray<ns_hkArray_hkSphere_hkContainerTempAllocator_clearAndDeallocate::hkSphere, hkContainerTempAllocator>::clearAndDeallocate();

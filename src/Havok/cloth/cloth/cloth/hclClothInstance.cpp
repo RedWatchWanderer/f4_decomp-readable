@@ -580,7 +580,7 @@ public:
         hkUint64 uiUnknown18;      // meaning unknown
     };
 
-    hkUint64 m_name;   // meaning unknown
+    hkUint64 m_name;
     hkUint64 uiUnknown18;   // meaning unknown
     hkUint64 uiUnknown20;   // meaning unknown
     hkArray<BufferEntry, hkContainerHeapAllocator> m_usedBuffers;                // name is a guess

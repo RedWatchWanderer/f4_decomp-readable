@@ -12,9 +12,9 @@ class hknpWorld;
 class hkaSkeleton : public hkReferencedObject
 {
 public:
-    hkStringPtr m_name;  // meaning unknown
-    hkArray<hkInt16> m_parentIndices;  // meaning unknown
-    hkArray<hkaBone> m_bones;  // meaning unknown
+    hkStringPtr m_name;
+    hkArray<hkInt16> m_parentIndices;
+    hkArray<hkaBone> m_bones;
 };
 
 
@@ -62,8 +62,8 @@ namespace hknpRagdollKeyFrameHierarchyUtility
 // The source control records have a 64-byte stride.
 struct __declspec(align(16)) hkbRigidBodyRagdollControlData
 {
-    hknpRagdollKeyFrameHierarchyUtility::ControlData m_keyFrameControlData;  // meaning unknown
-    hkReal m_durationToBlend;  // meaning unknown
+    hknpRagdollKeyFrameHierarchyUtility::ControlData m_keyFrameControlData;
+    hkReal m_durationToBlend;
 };
 
 // src: PC_PDB_2019 layout

@@ -3346,7 +3346,7 @@ namespace ns_hkpRagdollMotorConstraintAtom_operator_assign {
 
 struct hkpConstraintAtom
 {
-    uint16_t m_type;
+    uint16_t m_type_m_storage;
 };
 
 
@@ -3363,7 +3363,7 @@ struct hkpRagdollMotorConstraintAtom : hkpConstraintAtom
 
 hkpRagdollMotorConstraintAtom& hkpRagdollMotorConstraintAtom_operator_assign(hkpRagdollMotorConstraintAtom* object, const hkpRagdollMotorConstraintAtom& source)
 {
-    object->m_type = source.m_type;
+    object->m_type_m_storage = source.m_type_m_storage;
     object->m_isEnabled = source.m_isEnabled;
     object->m_initializedOffset = source.m_initializedOffset;
     object->m_previousTargetAnglesOffset = source.m_previousTargetAnglesOffset;

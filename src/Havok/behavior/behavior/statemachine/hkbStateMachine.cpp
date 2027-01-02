@@ -202,7 +202,7 @@ struct hkbStateMachine
     uint8_t pad0[0x30];
     void* m_userData; // +0x30
     uint8_t pad38[0x90];
-    unsigned char m_isActive; // +0xc8
+    unsigned char m_isActive_m_bool; // +0xc8
     uint8_t padc9[0x2f];
     int m_activeTransitions_m_size; // +0xf8
     uint8_t padfc[0x4];
@@ -242,7 +242,7 @@ void* hkbStateMachine_sendCurrentStateOnExit(hkbStateMachine*, void*);
 void hkbStateMachine::deactivate(void* context)
 {
     __int64 tmp;
-    if (this->m_isActive != 0)
+    if (this->m_isActive_m_bool != 0)
     {
         if (this->m_userData != 0 && IStateMachineCallbackSingleton_pInstance != 0)
         {
@@ -261,7 +261,7 @@ void hkbStateMachine::deactivate(void* context)
         {
             hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, sub2, 0, 1);
         }
-        this->m_isActive = 0;
+        this->m_isActive_m_bool = 0;
     }
 }
 }   // namespace ns_hkbStateMachine_deactivate
@@ -1020,7 +1020,7 @@ class hkbStateMachine : public hkbGenerator {
 public:
     virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const;
     uint64_t unk08;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
@@ -3532,7 +3532,7 @@ struct GlobalTransitionData {
 
 class hkbBehaviorGraph {
 public:
-    uint64_t f00, f08, m_variableBindingSet, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
+    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
     uint64_t f40, m_nodeInfo, f50, f58, f60, f68, f70, m_syncInfo;
     uint64_t f80, f88, m_uniqueIdPool_m_data, f98, m_idToStateMachineTemplateMap, m_mirroredExternalIdMap_m_data, fB0, m_pseudoRandomGenerator;
     uint64_t m_rootGenerator, m_data, m_template, m_rootGeneratorClone, m_activeNodes;
@@ -3581,7 +3581,7 @@ public:
         uint64_t m_variableBindingSet_m_pntr;
     };
 
-    uint64_t f00, f08, m_variableBindingSet, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
+    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
     uint64_t f40, m_nodeInfo, f50, f58, f60, f68, f70, m_syncInfo;
     uint64_t f80, f88, m_eventToSendWhenStateOrTransitionChanges_m_payload, m_eventToSendWhenStateOrTransitionChanges_m_sender, m_startStateIdSelector, fA8, fB0, fB8;
     uint64_t fC0, fC8;

@@ -33,10 +33,10 @@ public:
 
     uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk018;
-    uint64_t m_animationSkeleton;
-    uint64_t m_ragdollToAnimationSkeletonMapper;
-    uint64_t m_animationToRagdollSkeletonMapper;
-    uint64_t m_animationBindingSet;
+    uint64_t m_animationSkeleton_m_pntr;
+    uint64_t m_ragdollToAnimationSkeletonMapper_m_pntr;
+    uint64_t m_animationToRagdollSkeletonMapper_m_pntr;
+    uint64_t m_animationBindingSet_m_pntr;
     hkRefPtr<hkbCharacterData> m_data;
 };
 
@@ -130,12 +130,12 @@ public:
 
     uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk018;
-    uint64_t m_animationSkeleton;
-    uint64_t m_ragdollToAnimationSkeletonMapper;
-    uint64_t m_animationToRagdollSkeletonMapper;
-    uint64_t m_animationBindingSet;
-    uint64_t m_data;
-    uint64_t m_unscaledAnimationSkeleton;
+    uint64_t m_animationSkeleton_m_pntr;
+    uint64_t m_ragdollToAnimationSkeletonMapper_m_pntr;
+    uint64_t m_animationToRagdollSkeletonMapper_m_pntr;
+    uint64_t m_animationBindingSet_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_unscaledAnimationSkeleton_m_pntr;
     hkRefPtr<hkaMirroredSkeleton> m_mirroredSkeleton;
 };
 
@@ -195,12 +195,12 @@ public:
     uint64_t unk08;
     uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk18;
-    uint64_t m_animationSkeleton;
-    uint64_t m_ragdollToAnimationSkeletonMapper;
-    uint64_t m_animationToRagdollSkeletonMapper;
-    uint64_t m_animationBindingSet;
-    uint64_t m_data;
-    uint64_t m_unscaledAnimationSkeleton;
+    uint64_t m_animationSkeleton_m_pntr;
+    uint64_t m_ragdollToAnimationSkeletonMapper_m_pntr;
+    uint64_t m_animationToRagdollSkeletonMapper_m_pntr;
+    uint64_t m_animationBindingSet_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_unscaledAnimationSkeleton_m_pntr;
     uint64_t m_mirroredSkeleton_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;   // 58
 };

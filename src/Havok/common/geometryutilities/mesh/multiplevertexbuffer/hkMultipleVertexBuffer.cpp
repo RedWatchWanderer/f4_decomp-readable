@@ -36,7 +36,7 @@ struct hkMultipleVertexBuffer
     uint8_t pad11[0x107];
     unsigned char m118; // +0x118
     uint8_t pad119[0xf];
-    hkMemoryMeshVertexBuffer* m_lockedBuffer; // +0x128
+    hkMemoryMeshVertexBuffer* m_lockedBuffer_m_pntr; // +0x128
     void* m_elementInfos_m_data; // +0x130
     int m_elementInfos_m_size; // +0x138
     unsigned int m_elementInfos_m_capacityAndFlags; // +0x13c
@@ -44,11 +44,11 @@ struct hkMultipleVertexBuffer
     int m_vertexBufferInfos_m_size; // +0x148
     unsigned int m_vertexBufferInfos_m_capacityAndFlags; // +0x14c
     int m_numVertices; // +0x150
-    unsigned char m_isLocked; // +0x154
+    unsigned char m_isLocked_m_bool; // +0x154
     uint8_t pad155[0x3];
     int m_updateCount; // +0x158
     uint8_t pad15c[0x2];
-    unsigned char m_constructionComplete; // +0x15e
+    unsigned char m_constructionComplete_m_bool; // +0x15e
 };
 
 struct Object2
@@ -81,7 +81,7 @@ hkMultipleVertexBuffer::hkMultipleVertexBuffer(hkVertexFormat* format, int numVe
     sub->m0 = 0;
     sub->m8 = 0;
     sub->mc = 0x80000000;
-    this->m_lockedBuffer = 0;
+    this->m_lockedBuffer_m_pntr = 0;
     this->m_elementInfos_m_data = 0;
     this->m_elementInfos_m_size = 0;
     this->m_elementInfos_m_capacityAndFlags = 0x80000000;
@@ -90,9 +90,9 @@ hkMultipleVertexBuffer::hkMultipleVertexBuffer(hkVertexFormat* format, int numVe
     this->m_vertexBufferInfos_m_capacityAndFlags = 0x80000000;
     hkVertexFormat_operator_assign(&this->m10, format);
     this->m_numVertices = numVertices;
-    this->m_isLocked = 0;
+    this->m_isLocked_m_bool = 0;
     this->m_updateCount = 1;
-    this->m_constructionComplete = 0;
+    this->m_constructionComplete_m_bool = 0;
     int value6 = format->m_numElements;
     if (((int)(sub->mc & 0x3fffffff)) < format->m_numElements)
     {

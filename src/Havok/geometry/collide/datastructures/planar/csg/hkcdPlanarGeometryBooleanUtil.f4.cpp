@@ -230,9 +230,9 @@ public:
         hkArray<Node> uiUnknown10; // meaning unknown
         NodeId uiUnknown20; // meaning unknown
     };
-    hkcdPlanarEntityDebugger* m_debugger; // meaning unknown
-    NodeStorage* m_nodes; // meaning unknown
-    const hkcdPlanarGeometryPlanesCollection* m_planes; // meaning unknown
+    hkcdPlanarEntityDebugger* m_debugger;
+    NodeStorage* m_nodes;
+    const hkcdPlanarGeometryPlanesCollection* m_planes;
     NodeId uiUnknown28; // meaning unknown
 };
 class hkcdPlanarCsgOperand : public hkReferencedObject {

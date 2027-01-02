@@ -140,7 +140,7 @@ struct hkbComputeRotationToTargetModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m_enable; // +0x50
+    unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0xf];
     __m128 m_rotationOut; // +0x60
     __m128 m_targetPosition; // +0x70
@@ -148,7 +148,7 @@ struct hkbComputeRotationToTargetModifier
     __m128 m_currentRotation; // +0x90
     __m128 m_localAxisOfRotation; // +0xa0
     __m128 m_localFacingDirection; // +0xb0
-    unsigned char m_resultIsDelta; // +0xc0
+    unsigned char m_resultIsDelta_m_bool; // +0xc0
 };
 
 struct Object2
@@ -174,7 +174,7 @@ void* hkbComputeRotationToTargetModifier_ctor(hkbComputeRotationToTargetModifier
 {
     hkbNode_ctor(apThis, mod);
     apThis->m0 = hkbModifier_vftable;
-    apThis->m_enable = mod->m_enable;
+    apThis->m_enable_m_bool = mod->m_enable;
     apThis->m0 = hkbComputeRotationToTargetModifier_vftable;
     apThis->m_rotationOut = mod->m_rotationOut;
     apThis->m_targetPosition = mod->m_targetPosition;
@@ -182,7 +182,7 @@ void* hkbComputeRotationToTargetModifier_ctor(hkbComputeRotationToTargetModifier
     apThis->m_currentRotation = mod->m_currentRotation;
     apThis->m_localAxisOfRotation = mod->m_localAxisOfRotation;
     apThis->m_localFacingDirection = mod->m_localFacingDirection;
-    apThis->m_resultIsDelta = mod->m_resultIsDelta;
+    apThis->m_resultIsDelta_m_bool = mod->m_resultIsDelta;
     return apThis;
 }
 }   // namespace ns_hkbComputeRotationToTargetModifier_ctor_2

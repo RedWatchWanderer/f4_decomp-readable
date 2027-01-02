@@ -39,12 +39,12 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setRootGenerator(hkbGenerator* rootGenerator);
 
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;
@@ -171,12 +171,12 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setData(hkbBehaviorGraphData* data);
 
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;
@@ -193,7 +193,7 @@ public:
     uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0B0;
     uint64_t m_pseudoRandomGenerator;
-    uint64_t m_rootGenerator;
+    uint64_t m_rootGenerator_m_pntr;
     hkRefPtr<hkbBehaviorGraphData> m_data;
 };
 
@@ -284,12 +284,12 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setEventIdMap(hkbSymbolIdMap* eventIdMap);
 
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;
@@ -306,12 +306,12 @@ public:
     uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0B0;
     uint64_t m_pseudoRandomGenerator;
-    uint64_t m_rootGenerator;
-    uint64_t m_data;
-    uint64_t m_template;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
     uint64_t m_rootGeneratorClone;
     uint64_t m_activeNodes;
-    uint64_t m_globalTransitionData;
+    uint64_t m_globalTransitionData_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_eventIdMap;
 };
 
@@ -334,12 +334,12 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setAttributeIdMap(hkbSymbolIdMap* attributeIdMap);
 
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;
@@ -356,13 +356,13 @@ public:
     uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0B0;
     uint64_t m_pseudoRandomGenerator;
-    uint64_t m_rootGenerator;
-    uint64_t m_data;
-    uint64_t m_template;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
     uint64_t m_rootGeneratorClone;
     uint64_t m_activeNodes;
-    uint64_t m_globalTransitionData;
-    uint64_t m_eventIdMap;
+    uint64_t m_globalTransitionData_m_pntr;
+    uint64_t m_eventIdMap_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_attributeIdMap;
 };
 
@@ -383,12 +383,12 @@ public:
     void setVariableIdMap(hkbSymbolIdMap* variableIdMap);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
     uint64_t m_nodeInfo;
     uint64_t unk50;
@@ -405,14 +405,14 @@ public:
     uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkb0;
     uint64_t m_pseudoRandomGenerator;
-    uint64_t m_rootGenerator;
-    uint64_t m_data;
-    uint64_t m_template;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
     uint64_t m_rootGeneratorClone;
     uint64_t m_activeNodes;
-    uint64_t m_globalTransitionData;
-    uint64_t m_eventIdMap;
-    uint64_t m_attributeIdMap;
+    uint64_t m_globalTransitionData_m_pntr;
+    uint64_t m_eventIdMap_m_pntr;
+    uint64_t m_attributeIdMap_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_variableIdMap;   // 100
 };
 
@@ -434,12 +434,12 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setCharacterPropertyIdMap(hkbSymbolIdMap* characterPropertyIdMap);
 
-    uint64_t m_variableBindingSet;
+    uint64_t m_variableBindingSet_m_pntr;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;
@@ -456,14 +456,14 @@ public:
     uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0B0;
     uint64_t m_pseudoRandomGenerator;
-    uint64_t m_rootGenerator;
-    uint64_t m_data;
-    uint64_t m_template;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
     uint64_t m_rootGeneratorClone;
     uint64_t m_activeNodes;
-    uint64_t m_globalTransitionData;
-    uint64_t m_eventIdMap;
-    uint64_t m_attributeIdMap;
+    uint64_t m_globalTransitionData_m_pntr;
+    uint64_t m_eventIdMap_m_pntr;
+    uint64_t m_attributeIdMap_m_pntr;
     uint64_t m_variableIdMap_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;
 };

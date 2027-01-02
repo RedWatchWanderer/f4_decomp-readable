@@ -644,7 +644,7 @@ class hknpCollisionFilter;
 struct hknpPairCollisionFilter
 {
     uint8_t unknown000[0x28];
-    hknpCollisionFilter* m_childFilter;
+    hknpCollisionFilter* m_childFilter_m_pntr;
 };
 
 struct hknpCollisionFilter
@@ -661,7 +661,7 @@ struct hknpCollisionFilter
 
 bool hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData(const hknpPairCollisionFilter* object, hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body)
 {
-    hknpCollisionFilter* callback = object->m_childFilter;
+    hknpCollisionFilter* callback = object->m_childFilter_m_pntr;
     if (callback != NULL)
     {
         if (!callback->unknown038())

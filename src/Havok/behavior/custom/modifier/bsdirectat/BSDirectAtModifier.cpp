@@ -827,11 +827,11 @@ public:
     BSDirectAtModifier(const BSDirectAtModifier&);
     virtual ~BSDirectAtModifier();
 
-    uint8_t m_directAtOn;
-    uint8_t m_target;
-    uint8_t m_context;
+    uint8_t m_directAtOn_m_bool;
+    uint8_t m_target_m_storage;
+    uint8_t m_context_m_storage;
     uint16_t m_sourceBoneIndex;
-    uint8_t m_offsetsCharacterRelative;
+    uint8_t m_offsetsCharacterRelative_m_bool;
     uint16_t m_startBoneIndex;
     uint16_t m_endBoneIndex;
     float m_limitHeadingDegreesCCW;
@@ -845,31 +845,31 @@ public:
     uint32_t m_initialHeadingOffset;
     uint32_t m_initialPitchOffset;
     uint32_t m_initialGain;
-    uint8_t m_allowSourceBonePoseCapture;
+    uint8_t m_allowSourceBonePoseCapture_m_bool;
     uint32_t m_sourceBonePoseCaptureBlendGain;
     uint32_t m_useCurrentSourceBonePoseEventId;
-    uint8_t m_counteractSourceBoneWorldSpaceDelta;
+    uint8_t m_counteractSourceBoneWorldSpaceDelta_m_bool;
     uint32_t m_snapToTargetEventId;
     uint32_t m_directAtCameraX;
     uint32_t m_directAtCameraY;
     uint32_t m_directAtCameraZ;
-    uint8_t m_drawDebugInfo;
-    uint8_t m_active;
+    uint8_t m_drawDebugInfo_m_bool;
+    uint8_t m_active_m_bool;
     uint32_t m_currentHeadingOffset;
     uint32_t m_currentPitchOffset;
     uint32_t m_currentGain;
-    uint8_t m_firstModify;
+    uint8_t m_firstModify_m_bool;
     uint32_t m_headingOffset;
     uint32_t m_pitchOffset;
-    uint8_t m_buseSourceBonePoseCapture;
+    uint8_t m_buseSourceBonePoseCapture_m_bool;
     uint32_t m_sourceBonePoseGain;
     __m128 m_sourceBonePoseCapture_m_translation;
     __m128 m_sourceBonePoseCapture_m_rotation;
     __m128 m_sourceBonePoseCapture_m_scale;
     DirectAtVectorState tracking;
-    uint8_t m_snapToTarget;
+    uint8_t m_snapToTarget_m_bool;
     uint32_t m_timeStep;
-    uint8_t m_directAtTarget;
+    uint8_t m_directAtTarget_m_bool;
     __m128 m_targetLocation;
     hkQsTransformf m_worldTransform;
     DirectAtRuntimeChain m_boneChainIndices;
@@ -877,11 +877,11 @@ public:
 
 BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& mod)
     : hkbModifier(mod),
-      m_directAtOn(mod.m_directAtOn),
-      m_target(mod.m_target),
-      m_context(mod.m_context),
+      m_directAtOn_m_bool(mod.m_directAtOn_m_bool),
+      m_target_m_storage(mod.m_target_m_storage),
+      m_context_m_storage(mod.m_context_m_storage),
       m_sourceBoneIndex(mod.m_sourceBoneIndex),
-      m_offsetsCharacterRelative(mod.m_offsetsCharacterRelative),
+      m_offsetsCharacterRelative_m_bool(mod.m_offsetsCharacterRelative_m_bool),
       m_startBoneIndex(mod.m_startBoneIndex),
       m_endBoneIndex(mod.m_endBoneIndex),
       m_limitHeadingDegreesCCW(mod.m_limitHeadingDegreesCCW),
@@ -895,31 +895,31 @@ BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& mod)
       m_initialHeadingOffset(mod.m_initialHeadingOffset),
       m_initialPitchOffset(mod.m_initialPitchOffset),
       m_initialGain(mod.m_initialGain),
-      m_allowSourceBonePoseCapture(mod.m_allowSourceBonePoseCapture),
+      m_allowSourceBonePoseCapture_m_bool(mod.m_allowSourceBonePoseCapture_m_bool),
       m_sourceBonePoseCaptureBlendGain(mod.m_sourceBonePoseCaptureBlendGain),
       m_useCurrentSourceBonePoseEventId(mod.m_useCurrentSourceBonePoseEventId),
-      m_counteractSourceBoneWorldSpaceDelta(mod.m_counteractSourceBoneWorldSpaceDelta),
+      m_counteractSourceBoneWorldSpaceDelta_m_bool(mod.m_counteractSourceBoneWorldSpaceDelta_m_bool),
       m_snapToTargetEventId(mod.m_snapToTargetEventId),
       m_directAtCameraX(mod.m_directAtCameraX),
       m_directAtCameraY(mod.m_directAtCameraY),
       m_directAtCameraZ(mod.m_directAtCameraZ),
-      m_drawDebugInfo(mod.m_drawDebugInfo),
-      m_active(mod.m_active),
+      m_drawDebugInfo_m_bool(mod.m_drawDebugInfo_m_bool),
+      m_active_m_bool(mod.m_active_m_bool),
       m_currentHeadingOffset(mod.m_currentHeadingOffset),
       m_currentPitchOffset(mod.m_currentPitchOffset),
       m_currentGain(mod.m_currentGain),
-      m_firstModify(mod.m_firstModify),
+      m_firstModify_m_bool(mod.m_firstModify_m_bool),
       m_headingOffset(mod.m_headingOffset),
       m_pitchOffset(mod.m_pitchOffset),
-      m_buseSourceBonePoseCapture(mod.m_buseSourceBonePoseCapture),
+      m_buseSourceBonePoseCapture_m_bool(mod.m_buseSourceBonePoseCapture_m_bool),
       m_sourceBonePoseGain(mod.m_sourceBonePoseGain),
       m_sourceBonePoseCapture_m_translation(mod.m_sourceBonePoseCapture_m_translation),
       m_sourceBonePoseCapture_m_rotation(mod.m_sourceBonePoseCapture_m_rotation),
       m_sourceBonePoseCapture_m_scale(mod.m_sourceBonePoseCapture_m_scale),
       tracking(mod.tracking),
-      m_snapToTarget(mod.m_snapToTarget),
+      m_snapToTarget_m_bool(mod.m_snapToTarget_m_bool),
       m_timeStep(mod.m_timeStep),
-      m_directAtTarget(mod.m_directAtTarget),
+      m_directAtTarget_m_bool(mod.m_directAtTarget_m_bool),
       m_targetLocation(mod.m_targetLocation),
       m_worldTransform(mod.m_worldTransform)
 {
