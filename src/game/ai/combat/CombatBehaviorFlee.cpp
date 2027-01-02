@@ -5225,34 +5225,34 @@ CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehavi
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTrackTarget_ctor
 
 // @f4 0x141143930  game/ai/combat/CombatBlackboard.inl:513
-namespace ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_TESObjectREFRSet_ctor {
-extern void* CombatBlackboardKey_BSTTuple_TESObjectREFR_TESObjectREFRSet_vftable[];  // the vtable of CombatBlackboardKey<BSTTuple<TESObjectREFR *, AITimeStamp>> (src: RTTI)
+namespace ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor {
+extern void* CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_vftable[];  // the vtable of CombatBlackboardKey<BSTTuple<TESObjectREFR *, AITimeStamp>> (src: RTTI)
 extern __declspec(thread) uint32_t etMemContextS;  // this thread's context word
 
 class CombatBlackboardKeyRegistry;
 
 // src: RTTI (CombatBlackboardKey<BSTTuple<TESObjectREFR *, AITimeStamp>>), seen as its vtable.
-struct CombatBlackboardKeyView_TESObjectREFRSet {
+struct CombatBlackboardKeyView {
     void** vtable;  // 00
 };
 
-void CombatBlackboardMemberBase_ctor(CombatBlackboardKeyView_TESObjectREFRSet* key);  // the base part's constructor
+void CombatBlackboardMemberBase_ctor(CombatBlackboardKeyView* key);  // the base part's constructor
 CombatBlackboardKeyRegistry* BSTSingletonImplicit_CombatBlackboardManager_QInstance();  // the registry
-void CombatBlackboardManager_AddMember(CombatBlackboardKeyRegistry* registry, CombatBlackboardKeyView_TESObjectREFRSet* key);  // registers the key
+void CombatBlackboardManager_AddMember(CombatBlackboardKeyRegistry* registry, CombatBlackboardKeyView* key);  // registers the key
 
 // src: RTTI (CombatBlackboardKey<BSTTuple<TESObjectREFR *, AITimeStamp>>'s constructor, written out as a free function). Builds the base part,
 // sets the vtable and registers the key with the thread's context word set to 0x71 for the call; returns it.
-CombatBlackboardKeyView_TESObjectREFRSet* CombatBlackboardKey_BSTTuple_TESObjectREFR_TESObjectREFRSet_ctor(CombatBlackboardKeyView_TESObjectREFRSet* key)
+CombatBlackboardKeyView* CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor(CombatBlackboardKeyView* key)
 {
     CombatBlackboardMemberBase_ctor(key);
-    key->vtable = CombatBlackboardKey_BSTTuple_TESObjectREFR_TESObjectREFRSet_vftable;
+    key->vtable = CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_vftable;
     uint32_t saved = etMemContextS;
     etMemContextS = 0x71;
     CombatBlackboardManager_AddMember(BSTSingletonImplicit_CombatBlackboardManager_QInstance(), key);
     etMemContextS = saved;
     return key;
 }
-}   // namespace ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_TESObjectREFRSet_ctor
+}   // namespace ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor
 
 // @f4 0x1411439a0  game/ai/combat/CombatBlackboard.h:54
 namespace ns_CombatBlackboardMember_ctor_BSTTuple {

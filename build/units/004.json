@@ -34883,7 +34883,7 @@
 },
 {
 "address":"0x140fffd40",
-"symbol":"?CombatBlackboardKey_ctor@ns_CombatBlackboardKey_ctor_TESObjectREFR@@YAPEAUCombatBlackboardKeyView_TESObjectREFRSet@1@PEAU21@@Z",
+"symbol":"?CombatBlackboardKey_ctor@ns_CombatBlackboardKey_ctor_TESObjectREFR@@YAPEAUCombatBlackboardKeyView@1@PEAU21@@Z",
 "size":105
 },
 {
@@ -35698,11 +35698,11 @@
 "?CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable@ns_init_CombatCurrentCoverLocationKey@@3DA":"0x142d5ad68",
 "?CombatBlackboardKey_vftable_TESObjectREFR@ns_CombatBlackboardKey_ctor_TESObjectREFR@@3PAPEAXA":"0x142d59e28",
 "?CombatBlackboardKey_vftable_TESObjectREFR@ns_init_CombatAreaInvalidatedAreaSetKey@@3DA":"0x142d59e28",
-"?CombatBlackboardManager_AddMember@ns_CombatBlackboardKey_ctor_TESObjectREFR@@YAXPEAVCombatBlackboardKeyRegistry@1@PEAUCombatBlackboardKeyView_TESObjectREFRSet@1@@Z":"0x141001b70",
+"?CombatBlackboardManager_AddMember@ns_CombatBlackboardKey_ctor_TESObjectREFR@@YAXPEAVCombatBlackboardKeyRegistry@1@PEAUCombatBlackboardKeyView@1@@Z":"0x141001b70",
 "?CombatBlackboardManager_AddMember@ns_CombatBlackboardManager_AddMember@@YAXPEAUObject2@1@PEAUObject@1@@Z":"0x141001b70",
 "?CombatBlackboardManager_AddMember@ns_init_CombatAreaInvalidatedAreaSetKey@@YAXPEAXPEAUKeyObject@@@Z":"0x141001b70",
 "?CombatBlackboardManager_AddMember@ns_init_CombatCurrentCoverLocationKey@@YAXPEAXPEAUKeyObject@1@@Z":"0x141001b70",
-"?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardKey_ctor_TESObjectREFR@@YAXPEAUCombatBlackboardKeyView_TESObjectREFRSet@1@@Z":"0x141001360",
+"?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardKey_ctor_TESObjectREFR@@YAXPEAUCombatBlackboardKeyView@1@@Z":"0x141001360",
 "?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardMemberBase_ctor@@YA_K_K@Z":"0x141001360",
 "?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardMember_ctor_BSTSet_BSPointerHandle@@YAXPEAUConstructedObject@@@Z":"0x141001360",
 "?CombatBlackboardMemberBase_ctor@ns_init_CombatAreaInvalidatedAreaSetKey@@YAXPEAUKeyObject@@PEBD@Z":"0x141001360",
@@ -88536,7 +88536,7 @@
 },
 {
 "address":"0x141143930",
-"symbol":"?CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor@ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor@@YAPEAUCombatBlackboardKeyView_AITimeStamp@1@PEAU21@@Z",
+"symbol":"?CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor@ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor@@YAPEAUCombatBlackboardKeyView@1@PEAU21@@Z",
 "size":105
 },
 {
@@ -90003,8 +90003,8 @@
 "?CombatBehaviorTree_ctor@ns_CombatBehaviorTreeFlee_ctor@@YAXPEAXPEBD@Z":"0x1410c9500",
 "?CombatBehaviorTree_ctor@ns_CombatBehaviorTreeHide_ctor@@YAXPEAXPEBD@Z":"0x1410c9500",
 "?CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_vftable@ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor@@3PAPEAXA":"0x142d6e038",
-"?CombatBlackboardManager_AddMember@ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor@@YAXPEAVCombatBlackboardKeyRegistry@1@PEAUCombatBlackboardKeyView_AITimeStamp@1@@Z":"0x141001b70",
-"?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor@@YAXPEAUCombatBlackboardKeyView_AITimeStamp@1@@Z":"0x141001360",
+"?CombatBlackboardManager_AddMember@ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor@@YAXPEAVCombatBlackboardKeyRegistry@1@PEAUCombatBlackboardKeyView@1@@Z":"0x141001b70",
+"?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardKey_BSTTuple_TESObjectREFR_AITimeStamp_ctor@@YAXPEAUCombatBlackboardKeyView@1@@Z":"0x141001360",
 "?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardMember_ctor_BSTTuple@@YAXPEAUCombatBlackboardMember@1@@Z":"0x141001360",
 "?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardMember_ctor_BSTTuple@@YAXPEAUCombatInventoryItem@1@@Z":"0x141001360",
 "?CombatBlackboardMemberBase_dtor@ns_CombatBlackboardKey_scalar_deleting_dtor_BSTTuple@@YAXPEAV?$CombatBlackboardKey@U?$BSTTuple@PEAVTESObjectREFR@ns_CombatBlackboardKey_scalar_deleting_dtor_BSTTuple@@VAITimeStamp@2@@ns_CombatBlackboardKey_scalar_deleting_dtor_BSTTuple@@@1@@Z":"0x141001390",
@@ -168948,7 +168948,7 @@
 },
 {
 "address":"0x141018390",
-"symbol":"?CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor@@YAPEAUCombatBlackboardKeyView_TESObjectREFRSet@1@PEAU21@@Z",
+"symbol":"?CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor@@YAPEAUCombatBlackboardKeyView@1@PEAU21@@Z",
 "size":105
 },
 {
@@ -170193,8 +170193,8 @@
 "?CombatAnimation_Execute_Actor@ns_CombatCoverActorUtilities_StartAttackFromCover@@YA_NPEAUObject@1@II@Z":"0x140ffa0d0",
 "?CombatAnimation_Execute_Actor@ns_CombatCoverActorUtilities_StopAttackFromCover@@YAXPEAUActor@1@II@Z":"0x140ffa0d0",
 "?CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor@@3PAPEAXA":"0x142d5ad68",
-"?CombatBlackboardManager_AddMember@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor@@YAXPEAVCombatBlackboardKeyRegistry@1@PEAUCombatBlackboardKeyView_TESObjectREFRSet@1@@Z":"0x141001b70",
-"?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor@@YAXPEAUCombatBlackboardKeyView_TESObjectREFRSet@1@@Z":"0x141001360",
+"?CombatBlackboardManager_AddMember@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor@@YAXPEAVCombatBlackboardKeyRegistry@1@PEAUCombatBlackboardKeyView@1@@Z":"0x141001b70",
+"?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor@@YAXPEAUCombatBlackboardKeyView@1@@Z":"0x141001360",
 "?CombatBlackboardMemberBase_ctor@ns_CombatBlackboardMember_ctor_NiPointer@@YAXPEAUConstructedObject@@@Z":"0x141001360",
 "?CombatBlackboardMemberBase_dtor@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_scalar_deleting_dtor@@YAXPEAV?$CombatBlackboardKey@V?$NiPointer@VCombatCoverLocation@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_scalar_deleting_dtor@@@ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_scalar_deleting_dtor@@@1@@Z":"0x141001390",
 "?CombatBlackboardMemberBase_dtor@ns_CombatBlackboardMember_scalar_deleting_dtor_NiPointer@@YAXPEAV?$CombatBlackboardMember@VCombatBlackboardMemberBase@ns_CombatBlackboardMember_scalar_deleting_dtor_NiPointer@@V?$NiPointer@VCombatCoverLocation@ns_CombatBlackboardMember_scalar_deleting_dtor_NiPointer@@@2@@1@@Z":"0x141001390",
