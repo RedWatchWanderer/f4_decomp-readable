@@ -557,7 +557,7 @@ public:
     void SetAccumulator(BSShaderAccumulator* apAccumulator);
 
     unsigned char pad_000[0x28];
-    NiNode* pSunBaseNode;   // 0x28
+    BSTriShape* pSunQuery;   // 0x28
 };
 
 class Precipitation
@@ -699,9 +699,9 @@ namespace DrawWorld
 {
 BSGeometryListCullingProcess* QWorldAccum();
 void Set1stPersonCameraLocation(const NiPoint3& arLocation);
-void SetSkyRoot(BSTriShape* apGeom);
+void SetSkyRoot(BSMultiBoundNode* apSkyRoot);
 void SetWeatherRoot(NiNode* apRoot);
-void SetSunQueryGeom(NiNode* apRoot);
+void SetSunQueryGeom(BSTriShape* apGeom);
 void Set1stPerson(NiAVObject* apObject);
 void SetInterior(NiAVObject* apObject);
 void SetWaterRoot(NiAVObject* apObject);
@@ -761,7 +761,7 @@ extern NiPoint3 Precipitation_kRainDirection;
 extern Sky* Main_pSky;
 extern TES* tes;
 extern SceneGraph* Main_spWorldRoot;
-extern BSTriShape* Main_spSkyRoot;
+extern BSMultiBoundNode* Main_spSkyRoot;
 extern NiNode* Main_spWeatherRoot;
 extern PlayerCharacter* pPlayer;
 extern float BSDFCompositeShader_DirectionalFogPower;
@@ -851,7 +851,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     DrawWorld_SetCullingProcess(Main_spWorldRoot->pCullingProcess);
     DrawWorld::SetSkyRoot(Main_spSkyRoot);
     DrawWorld::SetWeatherRoot(Main_spWeatherRoot);
-    DrawWorld::SetSunQueryGeom(Main_pSky->pSun->pSunBaseNode);
+    DrawWorld::SetSunQueryGeom(Main_pSky->pSun->pSunQuery);
     DrawWorld::Set1stPerson(reinterpret_cast<NiAVObject*>(pPlayer->Get3D(true)));
     NiNode* pCellRoot = 0;
     if (tes->pInteriorCell)
